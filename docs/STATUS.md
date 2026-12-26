@@ -9,7 +9,7 @@ GTOCEuM is in development. GTOCore's content is ported as far as this pack can u
 | Area | State |
 | --- | --- |
 | [Materials, items and blocks](core/materials.md) | Ported |
-| [Mineralogy](core/ores.md) | 156 grid veins and four special deposits across 20 worlds, with all 205 specimens assigned |
+| [Mineralogy](core/ores.md) | 157 grid veins and four special deposits across 20 worlds, with all 213 specimens assigned |
 | [Recipes](core/recipes.md) | Ported, except for mods and systems that the pack lacks |
 | [Machines](core/machines.md) | Ported. Every machine left out has a [reason](core/machine-coverage.md). |
 | [Research](core/research.md) | All 153 nodes, templates, data centers and sampling |
@@ -29,7 +29,7 @@ GTOCEuM is in development. GTOCore's content is ported as far as this pack can u
 | Servers | Longer runs with several teams, chunk unloading and many players. Test ME power, optical computation and extraction together. |
 | Factories | Build the [supply of the Eye of Harmony](progression/factory.md#sustained-load) for real, and measure late factories before changing their costs. |
 | Space | Try more seeds than the two tested ones. |
-| Mineralogy | Test fresh chunks, actual ore yields, prospecting and shared variety processing in game. Revisit dimension-wide miners with their redesign. |
+| Mineralogy | Test fresh chunks, yields, gem pockets, Blacklight reactions, prospecting and variety processing in game. Revisit dimension-wide miners with their redesign. |
 | Settings | Review permissions and claims on servers, performance, and defaults of client mods. |
 | Release | Review the pinned mods and follow the [rules for publishing](LICENSING.md#publishing). |
 

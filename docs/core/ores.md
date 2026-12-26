@@ -1,41 +1,74 @@
 # Mineralogy and ore generation
 
-[GregTech Mineralogy](../../mods/gregtech-mineralogy/README.md) supplies **156 grid veins and four special
+[GregTech Mineralogy](../../mods/gregtech-mineralogy/README.md) supplies **157 grid veins and four special
 deposits across 20 worlds** in the full pack. GregTech registers the selected blocks, generates the grid
 and records discoveries. Its 40 standalone defaults load only when no addon supplies the catalog.
 Far Orbits supplies the terrain.
 
 ## Mineral catalog
 
-[minerals.json](../../mods/gregtech-mineralogy/src/main/catalog/minerals.json) classifies 399 named materials.
+[minerals.json](../../mods/gregtech-mineralogy/src/main/catalog/minerals.json) classifies 407 named materials.
 Some already have a GT8 or Core identity and some have no ore form. Groups are named sets of materials,
 including subgroups and varieties. A family starts at a particular parent and includes its descendants.
 There are 32 groups and 27 families. Empty groups such as Axinite reserve a name without creating a block.
 
-[Specimens](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/Specimens.java) adds **205**
-materials with distinct ore identities. These comprise 167 mineral species, 36 varieties, Amber as an
-organic specimen and Chert as a rock. There are 105 gem entries and 100 dust entries. Iolite is the gem
-name for Cordierite. The grid covers 199 specimens. The other six occur only in special deposits.
+[Specimens](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/Specimens.java) adds **213**
+materials with distinct ore identities. These comprise 173 mineral species, 38 varieties, Amber as an
+organic specimen and Chert as a rock. There are 109 gem entries and 104 dust entries. Iolite is the gem
+name for Cordierite. The grid covers 206 specimens. Six more occur only in the Ancient
+World features, and Schreibersite occurs only in Saturn Ring meteorites.
 
 A variety retains its own ore, raw ore, crushed forms, impure and pure dusts and available gem grades.
-All 36 new varieties use their parent's ore settings where available. Clean dust, small dust and tiny
+All 38 new varieties use their parent's ore settings where available. Clean dust, small dust and tiny
 dust come from the final parent. For example, Moss Agate descends through Agate and Chalcedony from
 Quartz. Grinding it to clean dust yields Quartz dust. Aquamarine and Morganite both yield Beryl dust.
 The 12 varieties already in GT8 or Core, including Emerald, Ruby and Amethyst, keep their own processing.
 
-Use `#gregtech_mineralogy:families/beryl/gems` to accept regular Beryl, Aquamarine, Heliodor, Morganite
-and Emerald gems together. Use `#gregtech_mineralogy:groups/feldspar/gems` for a wider group.
+Use `#gregtech_mineralogy:families/beryl/gems` to accept regular Beryl, Aquamarine, Heliodor, Morganite,
+Red Beryl and Emerald gems together. Use `#gregtech_mineralogy:groups/feldspar/gems` for a wider group.
 Each quality has its own tag. An exact `#c:gems/beryl` recipe still requires Beryl. The
 [Java API](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/MineralCatalog.java)
 exposes group and family membership independently of item form.
 
+### Collectible pockets
+
+Three veins can contain a small cluster of an optional gem. The chance applies once to the whole
+vein, regardless of its size or how many chunks it crosses.
+
+| Gem | World | Look inside | Chance per vein |
+| --- | --- | --- | ---: |
+| Red Beryl | Nether | [Beryllium Root](../../mods/gregtech-mineralogy/src/main/resources/veins/nether/beryl.json) | 1 in 64 |
+| Taaffeite | Overworld | [Corundum Belt](../../mods/gregtech-mineralogy/src/main/resources/veins/overworld/sapphire.json) | 1 in 128 |
+| Grandidierite | Alfheim | [Mana Tourmalines](../../mods/gregtech-mineralogy/src/main/resources/veins/alfheim/mana.json) | 1 in 256 |
+
+A successful roll targets **two to four face-connected blocks** inside the main ore or bands. The
+[generator](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/GemPocket.java) skips
+the pocket if it cannot fit. Host rock and exposure checks can reduce the final yield. These gems
+are optional for progression. Red Beryl refines to Beryl dust. The other two are independent species.
+
+### Field clues
+
+- In Dripstone Caves, White Cliffs and White Mesa, look for a Zincite indicator above the
+  [Fluorescent Zinc Lens](../../mods/gregtech-mineralogy/src/main/resources/veins/overworld/franklinite.json).
+  The biome sample is at Y 32. Six of the Zinc Replacement Front's 36 local tickets go to the lens.
+  Franklinite and Willemite form the main body, with bands of Calcite and Zincite.
+- Use a GregTech [Blacklight](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/Blacklight.java)
+  on exposed ore for a brief flash and a reading. Willemite fluoresces green, Calcite orange-red and
+  Fluorite violet. Look for Fluorite in the Oxidised Lead Contact.
+- In Alfheim's Dreamwood Forest, follow the green agate pods to their tips for Amazonite. Hover over
+  the minerals in the vein recipe viewer for field clues and regional requirements.
+- Overworld Tin Pegmatites also carry Rose Quartz. Garnet Contacts carry Magnesio-hornblende.
+  Look for Watermelon Tourmaline in Alfheim's Mana Tourmalines, Pigeonite in the Moon's Dark Mare
+  Flows and Rutile in Barnarda C's Heavy Black Sands.
+
 ### Industrial deposits
 
 [Minerals](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/Minerals.java) defines two
-deposits that supply existing industrial compounds.
+replacement deposits and supplies Fluorite as a shared calcium fluoride material for Core.
 
 | Deposit | Where it occurs | Processing |
 | --- | --- | --- |
+| Fluorite · 萤石 | Oxidised Lead Contact in the Overworld | An electrolyzer converts three dust into one calcium dust and 2,000 mB of fluorine in 72 ticks at 60 EU/t, matching Lepidolite's power requirement. |
 | Wolframite · 黑钨矿 | Tungsten veins in the End, Ceres, Glacio and Mars | A chemical bath converts 12 dust and 4,000 mB hydrochloric acid to 14 tungstic acid dust, three manganese(II) chloride dust and 1,000 mB iron(II) chloride. |
 | Phosphorite · 磷块岩 | Phosphate veins in the Overworld, Barnarda C, Mars, Pluto and Titan | A centrifuge recovers three tricalcium phosphate dust and one calcite dust from four rock dust. The ore multiplier is four. |
 
@@ -52,7 +85,7 @@ vein essences use the same Cooperite and Niter names as their deposits.
 
 | World | Veins | Pools | Features |
 | --- | ---: | ---: | ---: |
-| [Overworld](../../mods/gregtech-mineralogy/src/main/resources/veins/overworld) | 33 | 4 | 0 |
+| [Overworld](../../mods/gregtech-mineralogy/src/main/resources/veins/overworld) | 34 | 4 | 0 |
 | [Nether](../../mods/gregtech-mineralogy/src/main/resources/veins/nether) | 14 | 2 | 0 |
 | [The End](../../mods/gregtech-mineralogy/src/main/resources/veins/end) | 7 | 1 | 0 |
 | [Alfheim](../../mods/gregtech-mineralogy/src/main/resources/veins/alfheim) | 11 | 2 | 0 |
@@ -72,7 +105,7 @@ vein essences use the same Cooperite and Niter names as their deposits.
 | [Glacio](../../mods/gregtech-mineralogy/src/main/resources/veins/glacio) | 9 | 1 | 0 |
 | Solar Surface | 0 | 0 | 1 |
 | [Barnarda C](../../mods/gregtech-mineralogy/src/main/resources/veins/barnarda_c) | 8 | 1 | 0 |
-| **Total** | **156** | **26** | **4** |
+| **Total** | **157** | **26** | **4** |
 
 Each eligible grid point has one weighted draw per pool. The default grid spacing is three chunks on
 each axis. The 27 layers share 26 pools because the Moon Cheese dike competes with lunar minerals.
@@ -81,14 +114,14 @@ or desh seam with relative weights 16, 10 and 6.
 
 [VeinPools](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/VeinPools.java)
 uses a repeatable horizontal center for each pool. It samples biomes there at Y 80 by default,
-Y 96 on the Moon and Y 48 in the Nether and End. Cave rules can sample other heights. Fourteen
+Y 96 on the Moon and Y 48 in the Nether and End. Cave rules can sample other heights. Fifteen
 veins require a matching biome. Eleven more gain weight in matching biomes. For example, in the
 Badlands the [oxidised copper cap](../../mods/gregtech-mineralogy/src/main/resources/veins/overworld/oxide.json)
 takes 35 of the shelf's 1,000 tickets from the regular copper vein. Golden Fields adds five harvest
 tickets to the native Alfheim pool. A deposit can cross biome boundaries after selection.
 
 The [shape generator](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/OreBody.java)
-plans 139 deposits as beds, folded beds, lenses, forks, pods, bars, pans, vugs, pipes and arcs. The
+plans 140 deposits as beds, folded beds, lenses, forks, pods, bars, pans, vugs, pipes and arcs. The
 main minerals, bands and traces occupy different parts of each body. Seven centered dikes, one
 cuboid and nine layered seams cover the other 17 veins. Size, density and mix describe the planned
 body. Height bounds, host rocks and air exposure can reduce the actual yield. Adding a candidate
@@ -112,8 +145,8 @@ When any dependency is absent, Stellaris keeps its own generation.
 The [catalog compiler](../../mods/gregtech-mineralogy/gradle/catalog.gradle) reads the authored vein files,
 [special deposits](../../mods/gregtech-mineralogy/src/main/resources/deposits),
 [meteorite palettes](../../mods/gregtech-mineralogy/src/main/catalog/hosts.json) and pack rules.
-The full pack requests **1,046 distinct GT ore blocks** across 360 ore materials. The grid and features
-use 840 pairs of host and material. The meteorite recipe palettes need another 148 pairs, and existing
+The full pack requests **1,058 distinct GT ore blocks** across 371 ore materials. The grid and features
+use 852 pairs of host and material. The meteorite recipe palettes need another 148 pairs, and existing
 processing or machine routes keep 58 additional stone forms. A specimen only gets the hosts it uses.
 The map and recipe viewer can show an ore even when its stone form does not exist.
 

@@ -258,8 +258,8 @@ def audit_ores(as_json=False, built=False, origins=False):
     veins, placements = data['veins'], data['placements']
     if any(not key.startswith(f'{ADDON}:') for key in veins):
         raise ValueError('Veins outside the Mineralogy catalog')
-    if len(veins) != 156 or set(data['features']) != FEATURES:
-        raise ValueError(f"Expected 156 Mineralogy veins and four features, got {len(veins)} and {data['features']}")
+    if len(veins) != 157 or set(data['features']) != FEATURES:
+        raise ValueError(f"Expected 157 Mineralogy veins and four features, got {len(veins)} and {data['features']}")
     for key, feature in data['features'].items():
         path = mineralogy.RESOURCES / 'deposits' / key.split(':')[1] / 'configured.json'
         if feature != json.loads(path.read_text(encoding='utf-8')):

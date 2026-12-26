@@ -9,6 +9,7 @@ import cc.aoii.mineralogy.NativeLayer;
 import cc.aoii.mineralogy.OrePlacements;
 import cc.aoii.mineralogy.VeinPools;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.data.worldgen.GTOreDefinition;
@@ -22,6 +23,7 @@ import com.gregtechceu.gtceu.common.data.GTMaterialItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.config.ConfigHolder;
+import dev.gtoceum.core.common.data.GTOMaterials;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -58,6 +60,7 @@ final class MineralogyTest {
         planetaryPack(helper, planetary);
         selection(helper, planetary);
         geometry(helper);
+        MineralPocketTest.check(helper, mods.isLoaded("masterfulbotany"));
         placements(helper, planetary);
         helper.succeed();
     }
@@ -94,7 +97,7 @@ final class MineralogyTest {
                         expected.equals(BuiltInRegistries.ITEM.getKey(ore.get().asItem())), "Missing ore pair " + expected);
             }
         }
-        helper.assertTrue(specimens == 205, "All mineral specimens registered");
+        helper.assertTrue(specimens == 213, "All mineral specimens registered");
     }
 
     private static void hierarchy(GameTestHelper helper) {
@@ -153,10 +156,28 @@ final class MineralogyTest {
                         "Shared final dust without reverse crafting " + material);
             }
         }
-        helper.assertTrue(shared == 36, "Expected 36 shared variety processes, got " + shared);
+        helper.assertTrue(shared == 38, "Expected 38 shared variety processes, got " + shared);
+        var watermelon = GTRegistries.MATERIALS.getValue(Identifier.parse("gregtech_mineralogy:watermelon_tourmaline"));
+        var redBeryl = GTRegistries.MATERIALS.getValue(Identifier.parse("gregtech_mineralogy:red_beryl"));
+        helper.assertTrue(watermelon.getProcessingMaterial().getName().equals("elbaite")
+                        && MineralCatalog.group("tourmaline").contains(watermelon)
+                        && redBeryl.getProcessingMaterial() == beryl && MineralCatalog.family(beryl).contains(redBeryl),
+                "Collectible gems refine through their respective parents");
+        helper.assertTrue(MineralCatalog.group("amphibole").containsAll(MineralCatalog.group("hornblende"))
+                        && MineralCatalog.group("hornblende").size() == 1,
+                "Magnesio-hornblende fills the hornblende subgroup");
     }
 
     private static void deposits(GameTestHelper helper) {
+        helper.assertTrue(GTOMaterials.Fluorite == Minerals.FLUORITE &&
+                        Minerals.FLUORITE.hasProperty(PropertyKey.FLUID) && Minerals.FLUORITE.hasProperty(PropertyKey.ORE)
+                        && !ChemicalHelper.get(TagPrefix.gem, Minerals.FLUORITE).isEmpty()
+                        && !ChemicalHelper.get(TagPrefix.dust, Minerals.FLUORITE).isEmpty(),
+                "Fluorite ore, gem and Core chemistry share one identity");
+        helper.assertTrue(GTMaterials.Zincite.hasProperty(PropertyKey.ORE) &&
+                        GTMaterials.Rutile.hasProperty(PropertyKey.ORE) ==
+                                (ModList.get().isLoaded("stellaris") && ModList.get().isLoaded("stellaris_far_orbits")),
+                "Zincite is a base ore and Rutile belongs to the planetary profile");
         for (var chemical : List.of(GTMaterials.Tungstate, GTMaterials.TricalciumPhosphate)) {
             helper.assertTrue(!chemical.hasProperty(PropertyKey.ORE), "No ore forms for " + chemical.getId());
             for (var prefix : List.of(TagPrefix.dust, TagPrefix.dustSmall, TagPrefix.dustTiny)) {
@@ -169,6 +190,19 @@ final class MineralogyTest {
                         wolframite.getWashedIn().first() == GTMaterials.Mercury.get(),
                 "Wolframite retains the lithium byproduct and mercury wash");
         var recipes = helper.getLevel().getServer().getRecipeManager().recipeMap();
+        var electrolysis = recipes.byType(GTRecipeTypes.ELECTROLYZER_RECIPES.get()).stream()
+                .filter(holder -> holder.id().identifier().equals(Identifier.parse(
+                        "gregtech_mineralogy:electrolyzer/fluorine_from_fluorite")))
+                .findFirst().orElseThrow().value();
+        var input = RecipeHelper.getInputItems(electrolysis).getFirst();
+        var calcium = RecipeHelper.getOutputItems(electrolysis).getFirst();
+        var fluorine = RecipeHelper.getOutputFluids(electrolysis).getFirst();
+        helper.assertTrue(Minerals.FLUORITE.get().hasFlag(MaterialFlags.DISABLE_DECOMPOSITION)
+                        && electrolysis.getInputEUt().getTotalEU() == 60 && electrolysis.duration == 72
+                        && input.is(ChemicalHelper.get(TagPrefix.dust, Minerals.FLUORITE).getItem()) && input.getCount() == 3
+                        && calcium.is(ChemicalHelper.get(TagPrefix.dust, GTMaterials.Calcium).getItem()) && calcium.getCount() == 1
+                        && fluorine.getFluid() == GTMaterials.Fluorine.get().getFluid() && fluorine.getAmount() == 2000,
+                "Fluorite keeps the calcium fluoride batch at the same voltage as Lepidolite");
         helper.assertTrue(recipes.byType(GTRecipeTypes.CHEMICAL_BATH_RECIPES.get()).stream().anyMatch(holder ->
                         holder.id().identifier().equals(Identifier.parse(
                                 "gregtech_mineralogy:chemical_bath/tungstic_acid_from_wolframite"))),
@@ -231,15 +265,16 @@ final class MineralogyTest {
         var crystals = candidates.stream().filter(vein -> vein.vein().value().layer().getSerializedName()
                 .equals("gtoceum_core:overworld")).toList();
         helper.assertTrue(crystals.size() == 2 && crystals.stream().allMatch(v -> v.weight() == 20) &&
-                        candidates.size() == (titanium ? 33 : 32), "Overworld deposit count");
+                        candidates.size() == (titanium ? 34 : 33), "Overworld deposit count");
         var normal = VeinPools.regionalWeights(candidates, y -> Identifier.parse("minecraft:plains"));
         var river = VeinPools.regionalWeights(candidates, y -> Identifier.parse(
                 y == 80 ? "minecraft:river" : y == 32 ? "minecraft:dripstone_caves" : "minecraft:plains"));
-        helper.assertTrue(normal.size() + 6 == candidates.size() && river.size() == normal.size() + 2,
+        helper.assertTrue(normal.size() + 7 == candidates.size() && river.size() == normal.size() + 3,
                 "Independent surface and cave gates");
         helper.assertTrue(weight(river, "placer") == 32 && weight(river, "carbonate") == 25 &&
                         weight(river, "sands") == 43 && weight(normal, "sands") == 100 &&
-                        weight(river, "zinc") - weight(normal, "zinc") == 12,
+                        weight(normal, "franklinite") == 0 && weight(river, "franklinite") == 6 &&
+                        weight(river, "zinc") == 30 && weight(normal, "zinc") == 24,
                 "Multiple active gates conserve donor tickets");
         for (var list : List.of(normal, river)) {
             helper.assertTrue(list.stream().mapToInt(WeightedVein::weight).sum() == 1490 + (titanium ? 6 : 0),
@@ -342,7 +377,7 @@ final class MineralogyTest {
         var veins = registries.lookupOrThrow(GTRegistries.Keys.ORE_VEIN);
         helper.assertTrue(veins.keySet().stream().allMatch(id -> id.getNamespace().equals(Mineralogy.ID)),
                 "Mineralogy owns the full vein catalog");
-        helper.assertTrue(veins.stream().filter(vein -> vein.layer().getSerializedName().startsWith("gtceu:")).count() == 50,
+        helper.assertTrue(veins.stream().filter(vein -> vein.layer().getSerializedName().startsWith("gtceu:")).count() == 51,
                 "Shelf, basement, mantle and island deposits use GT layers");
 
         // Multiple native height profiles may now share a single registered deposit.

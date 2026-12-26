@@ -19,7 +19,10 @@ def targets(generator):
         return [target for profile in generator['profiles']
                 for target in targets(dict(profile, type='gtceu:layer'))]
     if kind == 'deposit':
-        return [entry['block'] for zone in ('main', 'band', 'trace') for entry in generator.get(zone, [])]
+        palette = [entry['block'] for zone in ('main', 'band', 'trace') for entry in generator.get(zone, [])]
+        if pocket := generator.get('pocket'):
+            palette.append(pocket['block'])
+        return palette
     if kind == 'layer':
         return [target for pattern in generator['layer_patterns'] for layer in pattern for target in layer['targets']]
     if kind == 'classic':
@@ -75,6 +78,8 @@ def ore_properties(definitions):
     folder = CORE_JAVA / 'common/data/material'
     source = (mineralogy.JAVA / 'OreProperties.java').read_text(encoding='utf-8')
     extensions = set(re.findall(r'\bore\((\w+), new OreProperty\(', source))
+    base = (mineralogy.JAVA.parent / 'Minerals.java').read_text(encoding='utf-8')
+    extensions.update(re.findall(r'\b(\w+)\.setProperty\(ORE, new OreProperty\(', base))
     for path in (GREGTECH_JAVA / 'common/data/materials').glob('*.java'):
         text = path.read_text(encoding='utf-8')
         for key, name, body in re.findall(r'(\w+)\s*=\s*REGISTRATE\.material\("(\w+)",(.*?);', text, re.S):
@@ -209,11 +214,16 @@ def verify_gem_tags(jar, catalog):
 def verify_host_profiles(catalog, config, veins):
     """Compare packs separately, since matching the union can conceal a disabled dependency."""
     expected = defaultdict(set)
+    pockets = defaultdict(list)
     for path, source in mineralogy.server_data().items():
         profile = path.split('/')[1] if path.startswith('gtoceum/') else 'base'
         if '/gtceu/ore_vein/' in path:
             name = path.split('/gtceu/ore_vein/')[1].removesuffix('.json')
-            expected[profile].update(pairs(veins[f'{ADDON}:{name}']))
+            vein = veins[f'{ADDON}:{name}']
+            expected[profile].update(pairs(vein))
+            if pocket := vein['generator'].get('pocket'):
+                pockets[pocket['block']].append(dict(profile=profile, vein=name, oneIn=pocket['one_in'],
+                                                     minBlocks=pocket['min_blocks'], maxBlocks=pocket['max_blocks']))
         elif '/worldgen/configured_feature/' in path:
             data = json.loads(source.read_text(encoding='utf-8'))['config']
             expected[profile].update(('stone', mat) for mat in data.get('core', []))
@@ -221,6 +231,8 @@ def verify_host_profiles(catalog, config, veins):
     expected['stellaris'].update((host, mat) for host, ids in config['meteorites'].items() for mat in ids)
     actual = {profile: {(host, mat) for host, ids in entries.items() for mat in ids}
               for profile, entries in catalog['hosts'].items()}
+    if catalog.get('pockets') != pockets:
+        raise ValueError('Collectible pocket locations or rates differ from the packaged catalog')
     if set(catalog['managed']) != set(config['managed']) or actual.keys() != expected.keys():
         raise ValueError('Managed hosts or pack profiles differ from the catalog')
     for profile, wanted in expected.items():
@@ -233,7 +245,9 @@ def origins(veins, built=False):
     out, definitions = mineralogy.catalog()
     mineralogy.check_catalog(out)
     gt, extensions, pack = ore_properties(definitions)
-    extra = {f'{ADDON}:{name}' for name in mineralogy.ORE_REPLACEMENTS.values()}
+    base = (mineralogy.JAVA.parent / 'Minerals.java').read_text(encoding='utf-8')
+    extra = {f'{ADDON}:{name}' for name, body in re.findall(r'OWNER\.material\("(\w+)",([^;]+);', base)
+             if '.ore(' in body}
     categories = {mat: kind for materials_in_kind, kind in [
         (gt, 'GT8'), (extensions, 'Mineralogy extension'), (pack, 'Mineralogy material'),
         (extra, 'Mineralogy deposit'), (specimens(), 'Mineralogy specimen'),

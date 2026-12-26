@@ -162,7 +162,7 @@ hash = "e4c524bca41d8b3a2d44e2b724901f1bf2c18bb7fe0c1e180f835979c1e5d927"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/tech_4.json5"
-hash = "5116f0b1fb471c150d90890c8b88ff177ce18f74f869c592caec12d7e4da7f4a"
+hash = "fbf7dbbc9dca044b0aaa77b497a3c4d85a970cf0a88cc3671cfc720bfe480c59"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/tech_5.json5"
@@ -234,7 +234,7 @@ hash = "72aa6fc420c51e3e27f8e7ff42a3bf7d8e9d15740ea77c59d734137cb4e7b21f"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/tech_4.json5"
-hash = "02556de3433e481629ddd3c352ffab77496554984f190a60bdec643b2410328f"
+hash = "7a51ce3a0b8e64f2932bf6fdbca3d92d6d6298763f47d2327f6e634ac6ae3b4c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/tech_5.json5"

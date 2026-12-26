@@ -71,10 +71,11 @@ class MineralCatalogTests(unittest.TestCase):
 
     def test_specimens_and_translations(self):
         source = (mineralogy.JAVA.parent / 'Specimens.java').read_text(encoding='utf-8')
-        entries = re.findall(r'^\s+(?:gem|dust)\("(\w+)", 0x[0-9a-f]{6}, [A-Z_]+\);', source, re.M)
-        self.assertEqual(len(set(entries)), 205)
+        entries = re.findall(r'^\s+(?:gem|dust)\("(\w+)", 0x[0-9a-f]{6}, [A-Z_]+(?:, 0x[0-9a-f]{6})?\);',
+                             source, re.M)
+        self.assertEqual(len(set(entries)), 213)
         self.assertEqual(len(set(entries)), len(entries))
-        names = set(entries) | {'phosphorite', 'wolframite', 'manganese_ii_chloride', 'cheese'}
+        names = set(entries) | {'fluorite', 'phosphorite', 'wolframite', 'manganese_ii_chloride', 'cheese'}
         self.assertNotIn('iolite', names)
         for lang in self.labels:
             prefix = 'material.gregtech_mineralogy.'
@@ -86,15 +87,30 @@ class MineralCatalogTests(unittest.TestCase):
             self.assertEqual([lang[f'material.gtceu.{key}.ore'] for lang in self.labels], [en, zh])
             self.assertFalse(any(f'material.gtceu.{key}' in lang for lang in self.labels))
 
+    def test_field_hints_and_pocket_translations(self):
+        hints = {name: v['generator']['hint'] for name, v in self.veins.items() if 'hint' in v['generator']}
+        self.assertEqual(hints['alfheim/agate'], 'mineralogy.hint.dreamwood')
+        self.assertEqual(hints['overworld/galena'], 'mineralogy.hint.lead')
+        self.assertEqual(hints['overworld/zinc'], hints['overworld/franklinite'])
+        for lang in self.labels:
+            self.assertEqual(set(hints.values()), {k for k in lang if k.startswith('mineralogy.hint.')})
+            for key in [*hints.values(), 'mineralogy.uv.hint']:
+                self.assertTrue(lang[key].strip(), key)
+            for reaction in ('green', 'orange_red', 'violet', 'none'):
+                self.assertEqual(lang['mineralogy.uv.' + reaction].count('%s'), 1)
+            for key, args in [('mineralogy.pocket', 4), ('mineralogy.collectible', 2)]:
+                self.assertCountEqual(re.findall(r'%(\d+)\$s', lang[key]), map(str, range(1, args + 1)))
+
     def test_only_assigned_minerals_generate(self):
         targets = {key: materials(vein) for key, vein in self.veins.items()}
         ores = set().union(*targets.values())
         self.assertTrue(ores.isdisjoint({'gtceu:tungstate', 'gtceu:tricalcium_phosphate'}))
         features = {mat for ids in feature_materials().values() for mat in ids}
-        self.assertEqual(len(ores & specimens()), 199)
+        self.assertEqual(len(ores & specimens()), 206)
         self.assertEqual((ores | features) & specimens(), specimens())
         self.assertEqual({key for key in ores - specimens() if key.startswith('gregtech_mineralogy:')},
-                         {'gregtech_mineralogy:cheese', 'gregtech_mineralogy:wolframite', 'gregtech_mineralogy:phosphorite'})
+                         {'gregtech_mineralogy:cheese', 'gregtech_mineralogy:wolframite',
+                          'gregtech_mineralogy:fluorite', 'gregtech_mineralogy:phosphorite'})
         self.assertEqual({key for key, ids in targets.items() if 'gregtech_mineralogy:phosphorite' in ids},
                          {d + '/phosphate' for d in ('barnarda_c', 'mars', 'overworld', 'pluto', 'titan')})
         scheelite = {key for key, ids in targets.items() if 'gregtech_mineralogy:wolframite' in ids}
@@ -116,9 +132,9 @@ class MineralCatalogTests(unittest.TestCase):
         grid = set().union(*(pairs(vein) for vein in self.veins.values()))
         features = {('stone', mat) for ids in feature_materials().values() for mat in ids}
         deposits = {ore_id(*pair) for pair in grid | features}
-        self.assertEqual((len(deposits), len(inventory), len(inventory - deposits)), (840, 415, 148))
+        self.assertEqual((len(deposits), len(inventory), len(inventory - deposits)), (852, 415, 148))
         registered = specimens()
-        self.assertEqual(sum(mat in registered for _, mat in grid | features), 369)
+        self.assertEqual(sum(mat in registered for _, mat in grid | features), 378)
         self.assertEqual({key.split(':')[1]: count for key, count in blocks.items()
                           if key.endswith(('wolframite_ore', 'phosphorite_ore'))}, {
             'ceres_stone_wolframite_ore': 1, 'mars_stone_wolframite_ore': 1, 'phosphorite_ore': 2,

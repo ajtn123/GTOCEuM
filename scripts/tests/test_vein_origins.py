@@ -23,6 +23,9 @@ class VeinOriginsTests(unittest.TestCase):
             self.assertEqual(len(entries), 18)
             keys.extend(entries)
         self.assertEqual(len(set(keys)), 36)
+        material_b = (CORE_JAVA / 'common/data/material/MaterialB.java').read_text()
+        self.assertIn('Fluorite = Minerals.FLUORITE;', material_b)
+        self.assertNotIn('material("fluorite"', material_b)
         if mineralogy.JAVA.is_dir():
             text = (mineralogy.JAVA / 'OreMaterial.java').read_text()
             self.assertEqual(re.findall(r'^    ([A-Z0-9_]+)\(', text, re.M), keys)
@@ -107,7 +110,7 @@ class MineralogyResourceTests(unittest.TestCase):
 
     def test_mineralogy_vein_targets(self):
         self.assertFalse(any('/veins/' in path for path in mineralogy.outputs().previous))
-        self.assertEqual(len(self.grid), 156)
+        self.assertEqual(len(self.grid), 157)
         ores, states = set(), set()
         for path in self.grid:
             vein = json.loads(path.read_text())
@@ -117,7 +120,7 @@ class MineralogyResourceTests(unittest.TestCase):
                 if isinstance(target, list):
                     states.update(option['state']['Name'] for option in target)
         self.assertEqual(Counter(mat.split(':')[0] for mat in ores),
-                         {'gtceu': 111, 'gtoceum_core': 23, 'gregtech_mineralogy': 202})
+                         {'gtceu': 113, 'gtoceum_core': 23, 'gregtech_mineralogy': 210})
         self.assertIn('gregtech_mineralogy:cheese_block', states)
         cheese = json.loads((self.resources / 'veins/moon/cheese.json').read_text())
         self.assertEqual(pairs(cheese), {('moon_stone', 'gregtech_mineralogy:cheese')})
@@ -149,10 +152,13 @@ class MineralogyResourceTests(unittest.TestCase):
             expected = f'data/gregtech_mineralogy/gtceu/ore_vein/{path}'
             self.assertEqual(name, f'{prefix}/{expected}' if prefix else expected)
             self.assertNotIn(path, names)
+            if not prefix:
+                self.assertFalse(any(mat.startswith('gtoceum_core:') for mat in materials(json.loads(source.read_text()))),
+                                 f'Base deposit requires Core in {path}')
             names.add(path)
             counts[prefix] += 1
-        self.assertEqual(len(names), 156)
-        self.assertEqual(counts, {'': 66, 'gtoceum/overworld': 2, 'gtoceum/ancient_world': 1,
+        self.assertEqual(len(names), 157)
+        self.assertEqual(counts, {'': 67, 'gtoceum/overworld': 2, 'gtoceum/ancient_world': 1,
                                   'gtoceum/alfheim': 7, 'gtoceum/stellaris': 80})
         with self.assertRaisesRegex(ValueError, 'No Mineralogy resource path'):
             mineralogy.packaged_path(self.resources / 'unknown/iron.json')

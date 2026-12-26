@@ -35,8 +35,8 @@ class VeinDistributionTests(unittest.TestCase):
         self.assertEqual(len(groups), 32)
         self.assertFalse(groups['axinite'])
         self.assertEqual(Counter(kinds[key] for key in self.specimens),
-                         {'species': 167, 'varieties': 36, 'rocks': 1, 'organic': 1})
-        self.assertEqual(len(parents), 48)
+                         {'species': 173, 'varieties': 38, 'rocks': 1, 'organic': 1})
+        self.assertEqual(len(parents), 50)
         self.assertEqual(parents['gtceu:emerald'], 'gregtech_mineralogy:beryl')
         self.assertEqual(parents['gtceu:ruby'], 'gregtech_mineralogy:corundum')
         self.assertEqual(parents['gregtech_mineralogy:aquamarine'], parents['gregtech_mineralogy:morganite'])
@@ -63,6 +63,53 @@ class VeinDistributionTests(unittest.TestCase):
         for vein in self.veins.values():
             self.assertLessEqual(materials(vein), kinds.keys())
 
+    def test_collectible_pockets_are_outside_the_weighted_palette(self):
+        expected = {
+            'nether/beryl': ('red_beryl', 'netherrack', 64),
+            'overworld/sapphire': ('taaffeite', 'deepslate', 128),
+            'alfheim/mana': ('grandidierite', 'living_rock', 256),
+        }
+        tagged = {k.split(':')[1] for k, v in self.veins.items() if 'pocket' in v['generator']}
+        self.assertEqual(tagged, expected.keys())
+        ordinary = {item for v in self.veins.values()
+                    for item in targets(dict(v['generator'], pocket=None)) if isinstance(item, str)}
+        ordinary.update(item for ids in feature_materials().values() for item in ids)
+        ordinary.update(item for ids in host_config()['meteorites'].values() for item in ids)
+        for path, (name, host, odds) in expected.items():
+            identifier = 'gregtech_mineralogy:' + name
+            vein = self.veins['gregtech_mineralogy:' + path]
+            self.assertIn(identifier, self.specimens)
+            self.assertNotIn(identifier, ordinary)
+            self.assertIn((host, identifier), pairs(vein))
+            self.assertEqual(vein['generator']['pocket'],
+                             dict(block=identifier, one_in=odds, min_blocks=2, max_blocks=4))
+        beryl = self.catalog['ring_silicates']['varieties']
+        self.assertEqual(beryl['gregtech_mineralogy:red_beryl'], 'gregtech_mineralogy:beryl')
+        self.assertEqual(beryl['gregtech_mineralogy:watermelon_tourmaline'], 'gregtech_mineralogy:elbaite')
+
+    def test_regional_zinc_and_new_mineral_routes(self):
+        def routes(material):
+            return {path.split(':')[1] for path, v in self.veins.items() if material in materials(v)}
+
+        self.assertEqual(routes('gregtech_mineralogy:fluorite'), {'overworld/galena'})
+        self.assertEqual(routes('gtceu:rutile'), {'barnarda_c/sands'})
+        self.assertEqual(routes('gregtech_mineralogy:rose_quartz'), {'overworld/tin', 'alfheim/agate'})
+        self.assertEqual(routes('gregtech_mineralogy:magnesio_hornblende'), {'overworld/garnet'})
+        self.assertEqual(routes('gregtech_mineralogy:pigeonite'), {'moon/mare'})
+        self.assertEqual(routes('gregtech_mineralogy:watermelon_tourmaline'), {'alfheim/mana'})
+        self.assertIn('gregtech_mineralogy:schreibersite', feature_materials()['meteorite'])
+        self.assertFalse(routes('gtoceum_core:jasper') | routes('gtoceum_core:bloodstone'))
+        zinc = self.veins['gregtech_mineralogy:overworld/zinc']
+        lens = self.veins['gregtech_mineralogy:overworld/franklinite']
+        self.assertEqual(materials(lens), {'gtceu:calcite', 'gtceu:zincite', 'gregtech_mineralogy:franklinite',
+                                           'gregtech_mineralogy:willemite'})
+        self.assertEqual(lens['generator']['shape'], 'lens')
+        region = lens['generator']['region']
+        self.assertEqual((region['only'], region['from'], region['amount']),
+                         (True, 'gregtech_mineralogy:overworld/zinc', 6))
+        for key in ('biomes', 'y'):
+            self.assertEqual(region[key], zinc['generator']['region'][key])
+
     def test_geometries_and_host_limits(self):
         shapes = Counter()
         managed = set(host_config()['managed'])
@@ -82,7 +129,7 @@ class VeinDistributionTests(unittest.TestCase):
             self.assertTrue(all(part['weight'] > 0 for part in mix))
             self.assertEqual(sum(part['weight'] for part in mix), 6 if key.endswith('/iron_gold') else 100, key)
             self.assertEqual(len(mix), len({str(part['block']) for part in mix}), key)
-        self.assertEqual(shapes, dict(bed=27, pods=14, fork=24, lens=29, bar=4, pan=5, vug=9, fold=13, pipe=12, arc=2))
+        self.assertEqual(shapes, dict(bed=27, pods=14, fork=24, lens=30, bar=4, pan=5, vug=9, fold=13, pipe=12, arc=2))
         self.assertEqual(sum(host in ('sculkstone', 'echo_slade') for host, mat in inventory), 9)
         self.assertEqual({host for host, mat in pairs(self.veins['gregtech_mineralogy:nether/basalt'])},
                          {'basalt', 'blackstone'})
@@ -105,7 +152,7 @@ class VeinDistributionTests(unittest.TestCase):
             elif isinstance(vein.get('biomes'), list):
                 self.assertEqual(key, 'gregtech_mineralogy:alfheim/harvest')
                 rules[key] = dict(y=80, biomes=vein['biomes'], only=True, amount=5)
-        self.assertEqual((len(pools), len(rules), sum(v['only'] for v in rules.values())), (26, 25, 14))
+        self.assertEqual((len(pools), len(rules), sum(v['only'] for v in rules.values())), (26, 26, 15))
         totals = {'gtceu:stone': 1000, 'gtceu:deepslate': 450, 'gtceu:endstone': 160, 'gtceu:netherrack': 600,
                   'gtoceum_core:moon': 400, 'gtoceum_core:alfheim': 120, 'gtoceum_core:ancient_world': 5,
                   'gtoceum_core:overworld': 40, 'gregtech_mineralogy:titanium': 6, 'gregtech_mineralogy:moon': 32,
@@ -176,7 +223,7 @@ class VeinDistributionTests(unittest.TestCase):
                 continue
             world = key.split(':')[1].split('/')[0]
             established.update(materials(vein) - self.specimens)
-            for block in targets(dict(gen, trace=[])):
+            for block in targets(dict(gen, trace=[], pocket=None)):
                 if isinstance(block, str):
                     sources[world].add(block.split(':')[1])
                 else:
@@ -184,6 +231,6 @@ class VeinDistributionTests(unittest.TestCase):
         features = feature_materials()
         for key in ('ancient_certus', 'ancient_sky_stone'):
             sources['ancient_world'].update(mat.split(':')[1] for mat in features[key])
-        self.assertEqual(len(established), 137)
+        self.assertEqual(len(established), 139)
         for world, ids in required.items():
             self.assertFalse(set(ids.split()) - sources[world], world)

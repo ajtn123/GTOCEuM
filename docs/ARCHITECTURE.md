@@ -34,10 +34,12 @@ and the ore blocks needed outside the vein grid. Gradle reads it together with t
 to determine eligible rock and mineral pairs before block registration. The fork supplies the factories,
 links varieties to their processing materials and keeps its standalone veins disabled when Mineralogy is installed.
 
-The full pack loads 156 grid veins and four features. A vein's ID is its path below `veins/` in the
+The full pack loads 157 grid veins and four features. A vein's ID is its path below `veins/` in the
 `gregtech_mineralogy` namespace. Mineralogy samples biomes at each draw's horizontal center, adjusts
 relative weights and returns the winners to GregTech. Moon Cheese shares a draw with the lunar minerals
-and has its own ground filter for sand.
+and has its own ground filter for sand. Three veins can replace a few connected ore positions with a
+[collectible pocket](core/ores.md#collectible-pockets). The generator rolls once per body before GregTech
+splits the plan by chunk. This adds no grid draws or terrain scans.
 
 The [replacement rules](../mods/gregtech-mineralogy/src/main/resources/replacements) remove 52 named
 placements at default settings. Eighteen veins cover 28 of those placements using the source mods' own

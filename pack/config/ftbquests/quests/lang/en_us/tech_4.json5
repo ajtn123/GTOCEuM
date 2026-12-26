@@ -56,7 +56,7 @@
   "quest.0000000000A4100C.title": "A tougher plastic",
   "quest.0000000000A4100C.quest_desc": [
     "Methane and 6,000 mB of chlorine make chloroform on circuit 1. In an HV reactor two parts of chloroform and four of hydrofluoric acid make tetrafluoroethylene, and oxygen turns every 144 mB of that into 216 mB of plastic.",
-    "Fluorine comes from electrolyzed lepidolite. PTFE pipes carry acids that would eat steel."
+    "Electrolyze lepidolite or fluorite dust for fluorine. Look for fluorite near galena. PTFE pipes carry acids that would eat steel."
   ],
   "quest.0000000000A4100D.quest_desc": [
     "Every reactor recipe runs here too, and it overclocks without waste. The cube needs one heating coil next to its PTFE pipe core.",

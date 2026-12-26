@@ -169,6 +169,14 @@ def port():
     fluids = set()
     for path, (convert, changes) in FILES.items():
         text = convert(port_common((GTO_JAVA / path).read_text()))
+        if path.endswith('/MaterialB.java'):
+            # The base lead deposit needs Fluorite even when Core is absent. Keep Core's field for recipes.
+            text, count = re.subn(r'(?m)^        Fluorite = material\("fluorite", [^;]+;',
+                                  '        Fluorite = Minerals.FLUORITE;', text)
+            if count != 1:
+                raise ValueError('Expected one Fluorite declaration in MaterialB')
+            text = add_import(text, 'cc.aoii.mineralogy.Minerals')
+            changes = [*changes, "Use Mineralogy's Fluorite for calcium fluoride dust and fluid."]
         if convert is port_materials and '.ore(' in text:
             text = bind_ores(text)
             changes = [*changes, "Bind ore declarations to Mineralogy in their original order."]
