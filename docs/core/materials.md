@@ -5,7 +5,8 @@
 Core registers 74 elements and 1,436 materials under `gtoceum_core`. [Mineralogy](ores.md) defines the 36 ore
 materials in [OreMaterial](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/gto/OreMaterial.java).
 Core binds 18 in `MagicMaterial` and 18 in `MaterialA`, preserving their order, IDs and Chinese names.
-With Far Orbits installed, Mineralogy also registers its own `gregtech_mineralogy:cheese` material.
+Mineralogy separately registers [205 specimens, two deposits](ores.md#mineral-catalog) and the manganese(II)
+chloride byproduct under `gregtech_mineralogy`. The planetary pack also registers `gregtech_mineralogy:cheese`.
 The pack adds the `LEGEND` and `COSMIC` rarities and three fluid storage keys.
 [Materials with moving cosmic textures and halos](../pack/rendering.md) have art of their own.
 

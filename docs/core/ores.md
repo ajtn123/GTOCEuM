@@ -2,7 +2,7 @@
 
 The full pack has **182 GregTech veins across 18 dimensions** with default settings.
 [GregTech Mineralogy](../../mods/gregtech-mineralogy/README.md) supplies all 182 definitions. It ships the
-40 GT8 defaults, 28 layered conversions of native deposits and 114 pack entries. The 28 conversions place the
+40 adapted GT8 defaults, 28 layered conversions of native deposits and 114 pack entries. The 28 conversions place the
 original blocks so their drops stay available. The GregTech fork mounts its own 40 defaults only when an
 addon does not supply them.
 
@@ -12,6 +12,32 @@ cheese dike can replace Moon sand. The seven pools for converted deposits draw a
 Terrain, height and exposure affect how many blocks actually appear. Fresh-world testing is still needed
 for the new cluster sizes and densities.
 
+## Mineral catalog
+
+The [specimen catalog](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/Specimens.java)
+adds 167 mineral entries, 37 varieties or specimen names and one rock, Chert. GT8 gives these 205 materials
+stone and deepslate ore blocks, with 105 gem and 100 dust entries. They have no assigned veins or surface
+indicators. Iolite is the gem name for Cordierite. Broad families group related names without duplicating
+their members as generic ores.
+
+[Minerals](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/Minerals.java) defines the two
+deposits with dedicated processing. Their original slots, weights, heights, biome filters and densities stay
+the same. The miners, vein essences, Botania Orechid and eight meteorite palettes also use the new ore IDs.
+
+| Deposit | Where it occurs | Processing |
+| --- | --- | --- |
+| Wolframite · 黑钨矿 | Four Scheelite veins in the End, Ceres, Glacio and Mars | A chemical bath converts 12 dust and 4,000 mB hydrochloric acid to 14 tungstic acid dust, three manganese(II) chloride dust and 1,000 mB iron(II) chloride. |
+| Phosphorite · 磷块岩 | Five Apatite veins in the Overworld, Barnarda C, Mars, Pluto and Titan | A centrifuge recovers three tricalcium phosphate dust and one calcite dust from four rock dust. The ore multiplier is four. |
+
+Wolframite uses an equal mix of the iron and manganese end members for recipe accounting. Each Scheelite
+vein still includes Lithium, and Wolframite keeps Lithium as a byproduct. Its bath no longer produces lithium
+chloride. The original lithium tungstate bath remains available. Both industrial compounds retain regular,
+small and tiny dusts. Their ore forms are disabled while Mineralogy is installed.
+
+Ore forms of Salt, Rock Salt, Saltpeter and Yellow Limonite display as Halite, Sylvite, Niter and Limonite.
+Their product IDs and labels are unchanged. Cooperite and Opal display as 硫铂矿 and 蛋白石. The two renamed
+vein essences use the same Cooperite and Niter names as their deposits.
+
 ## Finding a vein
 
 Open [veins](../../mods/gregtech-mineralogy/src/main/resources/veins) and choose a dimension. The path below
@@ -20,6 +46,7 @@ is `gregtech_mineralogy:mars/iron` and competes with the other Mars veins. Overw
 crystals and titanium each get their own draw. Gradle selects the optional pack using
 [resource-paths.json](../../mods/gregtech-mineralogy/gradle/resource-paths.json).
 The JSON controls the dimension, layer, weight and biome filter.
+Each `ore_vein.gregtech_mineralogy.<path>` translation serves the map, discovery message and recipe viewer.
 
 The [extra gold vein](../../mods/gregtech-mineralogy/src/main/resources/veins/alfheim/botany/extra_gold.json)
 only enters the draw in Golden Fields. GregTech samples the biome at Y=0 near the grid point before choosing
@@ -49,13 +76,13 @@ handles Certus Quartz, suspicious Sky Stone and Sky Stone separately. The 18 Oth
 World of Silence. The [host registration](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/gto/OreLayers.java),
 Solar Surface blobs and Saturn Ring meteorites use separate Java code.
 
-Of the 114 entries, 88 share a short filename with a GT8 default, 80 have the same set of ore
-materials as a GT8 vein and 53 have identical generator JSON. These comparisons are independent. For example,
+Of the 114 entries, 88 share a short filename with one of the 40 adapted defaults, 80 have the same set of ore
+materials as a default and 53 have identical generator JSON. These comparisons are independent. For example,
 lunar Bauxite shares materials with End Bauxite, whose generator also includes an End Stone layer.
 
 ## Which blocks already exist
 
-The 114 entries can place **465 distinct ore block IDs**. **55** exist in stock GT8 and **410** require
+The 114 entries can place **465 distinct ore block IDs**. **53** exist in stock GT8 and **412** require
 Mineralogy. GT8 registers each selected material and host pair. The counts exclude indicators, processing
 items, fillers, the edible cheese storage block and variants registered only for other rocks.
 
@@ -74,9 +101,9 @@ items, fillers, the edible cheese storage block and variants registered only for
 | Enceladus | 7 | 23 | 0 |
 | Titan | 8 | 25 | 0 |
 | Pluto | 8 | 24 | 0 |
-| Glacio | 13 | 41 | 33 |
-| Barnarda C | 9 | 1 | 22 |
-| **Total** | **114** | **410** | **55** |
+| Glacio | 13 | 42 | 32 |
+| Barnarda C | 9 | 2 | 21 |
+| **Total** | **114** | **412** | **53** |
 
 - **323 variants use the ported hosts.** Eleven planetary stones account for 305 and livingrock for 18.
   GT8 uses the material's namespace. For example, `gtceu:mars_stone_iron_ore` needs the Mars prefix
@@ -87,16 +114,19 @@ items, fillers, the edible cheese storage block and variants registered only for
   That gives 81 variants. Glacio adds three deepslate variants and Barnarda C adds stone Calorite.
 - **One variant is deepslate Tungsten.** [OreProperties](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/gto/OreProperties.java)
   enables the ore property on GT8's Tungsten. Glacio stone Tungsten is already among the 323.
+- **Two variants use Mineralogy deposits in standard rocks.** Glacio has deepslate Wolframite and
+  Barnarda C has stone Phosphorite. Their planetary rock variants are already among the 323.
 - **One variant is Moon Cheese.** GT8 combines `moon_stone` and `gregtech_mineralogy:cheese` to create
   `gregtech_mineralogy:moon_stone_cheese_ore`. It drops edible cheese. The dike's weights are four for
   the ore and one for `gregtech_mineralogy:cheese_block`.
 
 ### Materials and equivalent names
 
-The veins reference **135 ore materials**. Of these, 111 belong to GT8, 23 use the pack namespace
-and cheese belongs to Mineralogy. GT8 already has ore forms for 108, including 106 represented in its default
-veins. Cobalt and trona have ore forms outside the defaults. Of the other 27, **four** have same-mineral ore
-blocks elsewhere. Stellaris has titanium and desh. Masterful Botany has dragonstone and elementium.
+The veins reference **135 ore materials**. Of these, 109 belong to GT8, 23 use the pack namespace,
+and Wolframite, Phosphorite and Cheese belong to Mineralogy. GT8 already has ore forms for 106, including
+104 represented in its default veins. Cobalt and trona have ore forms outside the defaults. Of the other 29,
+**four** have same-mineral ore blocks elsewhere. Stellaris has titanium and desh. Masterful Botany has
+dragonstone and elementium.
 Comparing names alone cannot establish identical drops, processing, tool levels or host rocks.
 
 ### Planetary pack

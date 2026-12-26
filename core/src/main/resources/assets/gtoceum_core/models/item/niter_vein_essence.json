@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "gtoceum_core:item/essence/saltpeter_vein"
+    "layer0": "gtoceum_core:item/essence/niter_vein"
   }
 }

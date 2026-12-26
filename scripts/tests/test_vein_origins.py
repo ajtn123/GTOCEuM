@@ -95,8 +95,9 @@ class MineralogyResourceTests(unittest.TestCase):
                 if isinstance(target, list):
                     states.update(option['state']['Name'] for option in target)
         self.assertEqual(len(ores), 135)
-        self.assertEqual(sum(key.startswith('gtceu:') for key in ores), 111)
-        self.assertIn('gregtech_mineralogy:cheese', ores)
+        self.assertEqual(sum(key.startswith('gtceu:') for key in ores), 109)
+        self.assertEqual({key.split(':')[1] for key in ores if key.startswith('gregtech_mineralogy:')},
+                         {'cheese', 'wolframite', 'phosphorite'})
         self.assertEqual(states, {'gregtech_mineralogy:cheese_block'})
         cheese = self.resources / 'veins/moon/minerals/cheese.json'
         self.assertEqual(json.loads(cheese.read_text()), mineralogy.moon_cheese())
@@ -134,16 +135,15 @@ class MineralogyResourceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'No Mineralogy resource path'):
             mineralogy.packaged_path(self.resources / 'unknown/iron.json')
 
-    def test_vein_labels_cover_both_gt_lookups(self):
+    def test_vein_labels_use_the_registry_id(self):
         root = self.resources / 'veins'
         ids = {source.relative_to(root).with_suffix('').as_posix() for source in root.rglob('*.json')}
         for locale in ('en_us', 'zh_cn'):
             lang = json.loads((self.resources / f'assets/gregtech_mineralogy/lang/{locale}.json').read_text())
-            def labels(prefix):
-                return {k.removeprefix(prefix): v for k, v in lang.items() if k.startswith(prefix)}
-            veins = labels('gtceu.jei.ore_vein.')
+            prefix = 'ore_vein.gregtech_mineralogy.'
+            veins = {k[len(prefix):]: v for k, v in lang.items() if k.startswith(prefix)}
             self.assertEqual(veins.keys(), ids)
-            self.assertEqual(veins, labels('ore_vein.gregtech_mineralogy.'))
+            self.assertFalse(any(k.startswith('gtceu.jei.ore_vein.') for k in lang))
             self.assertTrue(all(veins.values()))
 
     def test_stellaris_conversions_and_removals_share_one_pack(self):
@@ -194,7 +194,7 @@ class MineralogyResourceTests(unittest.TestCase):
     def test_lunar_cheese_resources(self):
         for locale in ('en_us', 'zh_cn'):
             lang = json.loads((self.resources / f'assets/gregtech_mineralogy/lang/{locale}.json').read_text())
-            self.assertIn('gtceu.jei.ore_vein.moon/minerals/cheese', lang)
+            self.assertIn('ore_vein.gregtech_mineralogy.moon/minerals/cheese', lang)
             self.assertIn('item.gregtech_mineralogy.cheese', lang)
         self.assertFalse(list(self.resources.glob('assets/*/blockstates/*_ore.json')))
         food = self.data[self.space + 'c/tags/item/raw_materials/cheese.json']

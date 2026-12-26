@@ -3,6 +3,7 @@ package dev.gtoceum.core;
 
 import cc.aoii.mineralogy.Mineralogy;
 import cc.aoii.mineralogy.MineralogyAddon;
+import cc.aoii.mineralogy.Minerals;
 import cc.aoii.mineralogy.NativeLayer;
 import cc.aoii.mineralogy.OrePlacements;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
@@ -15,6 +16,8 @@ import com.gregtechceu.gtceu.api.data.worldgen.generator.veins.LayeredVeinGenera
 import com.gregtechceu.gtceu.api.data.worldgen.ores.OreGenerationProvider;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.data.GTMaterialBlocks;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.config.ConfigHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -47,6 +50,7 @@ final class MineralogyTest {
         var mods = ModList.get();
         boolean planetary = mods.isLoaded("stellaris") && mods.isLoaded("stellaris_far_orbits");
         blocks(helper);
+        deposits(helper);
         planetaryPack(helper, planetary);
         selection(helper, planetary);
         placements(helper, planetary);
@@ -54,16 +58,23 @@ final class MineralogyTest {
     }
 
     private static void blocks(GameTestHelper helper) {
+        int specimens = 0;
         for (var material : GTRegistries.MATERIALS) {
             if (!material.hasProperty(PropertyKey.ORE)) continue;
             var indicator = GTMaterialBlocks.SURFACE_ROCK_BLOCKS.get(material);
             boolean cheese = material.getResourceLocation().equals(Identifier.parse("gregtech_mineralogy:cheese"));
-            helper.assertTrue(cheese ? indicator == null : indicator != null && indicator.getId().equals(
+            boolean specimen = material.getModid().equals(Mineralogy.ID) && !cheese &&
+                    material != Minerals.WOLFRAMITE.get() && material != Minerals.PHOSPHORITE.get();
+            if (specimen) specimens++;
+            helper.assertTrue(cheese || specimen ? indicator == null : indicator != null && indicator.getId().equals(
                     material.getResourceLocation().withSuffix("_indicator")), "Wrong indicator for " + material);
             for (var host : TagPrefix.ORES.keySet()) {
                 var ore = GTMaterialBlocks.MATERIAL_BLOCKS.get(host, material);
                 if (cheese) helper.assertTrue((ore != null) == host.name.equals("moon_stone"),
                         "Cheese ore must be limited to Moon stone, checking " + host.name);
+                if (specimen) helper.assertTrue((ore != null) ==
+                                (host == TagPrefix.ore.value() || host == TagPrefix.oreDeepslate.value()),
+                        "Unexpected host selection for " + material + " in " + host.name);
                 if (host.isIgnored(material)) {
                     helper.assertTrue(ore == null, "Ignored pair registered for " + host.name + " and " + material);
                     continue;
@@ -74,6 +85,29 @@ final class MineralogyTest {
                         expected.equals(BuiltInRegistries.ITEM.getKey(ore.get().asItem())), "Missing ore pair " + expected);
             }
         }
+        helper.assertTrue(specimens == 205, "All unassigned mineral specimens registered");
+    }
+
+    private static void deposits(GameTestHelper helper) {
+        for (var chemical : List.of(GTMaterials.Tungstate, GTMaterials.TricalciumPhosphate)) {
+            helper.assertTrue(!chemical.hasProperty(PropertyKey.ORE), "No ore forms for " + chemical.getId());
+            for (var prefix : List.of(TagPrefix.dust, TagPrefix.dustSmall, TagPrefix.dustTiny)) {
+                helper.assertTrue(!ChemicalHelper.get(prefix, chemical).isEmpty(),
+                        "Missing " + prefix.getId() + " for " + chemical.getId());
+            }
+        }
+        var wolframite = Minerals.WOLFRAMITE.getPropertyOrThrow(PropertyKey.ORE);
+        helper.assertTrue(wolframite.getOreByProduct(2) == GTMaterials.Lithium.get() &&
+                        wolframite.getWashedIn().first() == GTMaterials.Mercury.get(),
+                "Wolframite retains the lithium byproduct and mercury wash");
+        var recipes = helper.getLevel().getServer().getRecipeManager().recipeMap();
+        helper.assertTrue(recipes.byType(GTRecipeTypes.CHEMICAL_BATH_RECIPES.get()).stream().anyMatch(holder ->
+                        holder.id().identifier().equals(Identifier.parse(
+                                "gregtech_mineralogy:chemical_bath/tungstic_acid_from_wolframite"))),
+                "Wolframite can be processed into tungstic acid");
+        helper.assertTrue(recipes.byType(GTRecipeTypes.CENTRIFUGE_RECIPES.get()).stream().anyMatch(holder ->
+                        holder.id().identifier().getPath().endsWith("_phosphorite")),
+                "Phosphorite can be separated into tricalcium phosphate and calcite");
     }
 
     private static void planetaryPack(GameTestHelper helper, boolean enabled) {

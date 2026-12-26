@@ -10,6 +10,7 @@ import re
 from port.common import (
     ASSETS, CORE_JAVA, GREGTECH_JAVA, GTO_GENERATED, GTO_JAVA, NAMESPACE, RESOURCES, Outputs, gto_json, header)
 from port.java import argument, call, snake, statements, string
+from port.mineralogy import rename_vein_essences
 from workspace import write_changed
 
 TIERS = ['ULV', 'LV', 'MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV', 'UHV', 'UEV', 'UIV', 'UXV', 'OpV', 'MAX']
@@ -224,7 +225,7 @@ class Items:
         return True
 
     def read(self):
-        source = (GTO_JAVA / 'common/data/GTOItems.java').read_text()
+        source = rename_vein_essences((GTO_JAVA / 'common/data/GTOItems.java').read_text())
         # Some plain items are declared without the usual final modifier.
         source = source.replace('public static ItemEntry<Item> ', 'public static final ItemEntry<Item> ')
         for field, item_id, expression in OWN_ITEMS:
@@ -308,7 +309,10 @@ def models(ids, out):
             define(item_id, tints=[{'type': 'minecraft:constant', 'value': tint}])
             continue
         model = GTO_GENERATED / f'assets/gtocore/models/item/{item_id}.json'
-        if item_id in artwork or item_id in effects or not model.exists():
+        if item_id.endswith('_vein_essence'):
+            sprite = item_id.removesuffix('_essence')
+            out.json(target, {'parent': flat, 'textures': {'layer0': f'{NAMESPACE}:item/essence/{sprite}'}})
+        elif item_id in artwork or item_id in effects or not model.exists():
             layers = {'layer0': f'{NAMESPACE}:item/' + ('effects/' if item_id in effects else '') + item_id}
             if item_id == 'magnetized_mana_cookie':
                 layers['layer1'] = 'gtceu:item/material_sets/magnetic/magnetic_overlay'
@@ -323,7 +327,8 @@ def tags(ids, tagged, out):
     names = set(ids)
     own = GTO_GENERATED / 'data/gtocore/tags/items'
     for path in sorted(own.rglob('*.json')):
-        values = [value.removeprefix('gtocore:') for value in json.loads(path.read_text())['values']
+        values = [rename_vein_essences(value.removeprefix('gtocore:'))
+                  for value in json.loads(path.read_text())['values']
                   if isinstance(value, str) and value.startswith('gtocore:')]
         if values := [value for value in values if value in names]:
             name = path.relative_to(own).with_suffix('').as_posix()

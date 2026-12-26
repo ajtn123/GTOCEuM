@@ -516,6 +516,7 @@ gtoceum_core:
 
 item:
   gtoceum_core:
+    cooperite_vein_essence: Cooperite Vein Essence
     cryo_fuel_bucket: Cryogenic Rocket Fuel Bucket
     debris_deflector: Debris Deflector
     frozen_pearl: Frozen Pearl
@@ -527,6 +528,7 @@ item:
     mana_storage_cell_64k: 64K Mana Storage Cell
     mana_storage_cell_256k: 256K Mana Storage Cell
     mogler_sample: Mogler Sample
+    niter_vein_essence: Niter Vein Essence
     cell_pickup_card: Portable Cell Pickup Card
     cell_magnet_card: Portable Cell Magnet Card
     cell_restock_card: Portable Cell Restock Card

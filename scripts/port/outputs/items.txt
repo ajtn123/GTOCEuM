@@ -118,6 +118,7 @@ src/main/resources/assets/gtoceum_core/items/conversion_simulate_card.json
 src/main/resources/assets/gtoceum_core/items/coolant_cell_10k.json
 src/main/resources/assets/gtoceum_core/items/coolant_cell_30k.json
 src/main/resources/assets/gtoceum_core/items/coolant_cell_60k.json
+src/main/resources/assets/gtoceum_core/items/cooperite_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/copper_tin_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/copper_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/corporeal_matter.json
@@ -434,6 +435,7 @@ src/main/resources/assets/gtoceum_core/items/neutron_plasma_containment_cell.jso
 src/main/resources/assets/gtoceum_core/items/neutronium_antimatter_fuel_rod.json
 src/main/resources/assets/gtoceum_core/items/neutronium_sphere.json
 src/main/resources/assets/gtoceum_core/items/nickel_vein_essence.json
+src/main/resources/assets/gtoceum_core/items/niter_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/nm_chip.json
 src/main/resources/assets/gtoceum_core/items/nm_wafer.json
 src/main/resources/assets/gtoceum_core/items/non_linear_optical_lens.json
@@ -540,7 +542,6 @@ src/main/resources/assets/gtoceum_core/items/ruby_crystal_circuit.json
 src/main/resources/assets/gtoceum_core/items/rutherfordium_amprosium_boule.json
 src/main/resources/assets/gtoceum_core/items/rutherfordium_amprosium_wafer.json
 src/main/resources/assets/gtoceum_core/items/rydberg_spinorial_assembly.json
-src/main/resources/assets/gtoceum_core/items/saltpeter_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/salts_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/sapphire_crystal_circuit.json
 src/main/resources/assets/gtoceum_core/items/sapphire_vein_essence.json
@@ -552,7 +553,6 @@ src/main/resources/assets/gtoceum_core/items/scrap.json
 src/main/resources/assets/gtoceum_core/items/scrap_box.json
 src/main/resources/assets/gtoceum_core/items/sealed_exotic_singularity_platform.json
 src/main/resources/assets/gtoceum_core/items/separation_electromagnet.json
-src/main/resources/assets/gtoceum_core/items/sheldonite_vein_essence.json
 src/main/resources/assets/gtoceum_core/items/shewanella_petri_dish.json
 src/main/resources/assets/gtoceum_core/items/sic_wide_bandgap_semiconductor_single_crystal.json
 src/main/resources/assets/gtoceum_core/items/sic_wide_bandgap_semiconductor_wafer.json
@@ -844,6 +844,7 @@ src/main/resources/assets/gtoceum_core/models/item/conversion_simulate_card.json
 src/main/resources/assets/gtoceum_core/models/item/coolant_cell_10k.json
 src/main/resources/assets/gtoceum_core/models/item/coolant_cell_30k.json
 src/main/resources/assets/gtoceum_core/models/item/coolant_cell_60k.json
+src/main/resources/assets/gtoceum_core/models/item/cooperite_vein_essence.json
 src/main/resources/assets/gtoceum_core/models/item/copper_tin_vein_essence.json
 src/main/resources/assets/gtoceum_core/models/item/copper_vein_essence.json
 src/main/resources/assets/gtoceum_core/models/item/corporeal_matter.json
@@ -1176,6 +1177,7 @@ src/main/resources/assets/gtoceum_core/models/item/neutron_plasma_containment_ce
 src/main/resources/assets/gtoceum_core/models/item/neutronium_antimatter_fuel_rod.json
 src/main/resources/assets/gtoceum_core/models/item/neutronium_sphere.json
 src/main/resources/assets/gtoceum_core/models/item/nickel_vein_essence.json
+src/main/resources/assets/gtoceum_core/models/item/niter_vein_essence.json
 src/main/resources/assets/gtoceum_core/models/item/nm_chip.json
 src/main/resources/assets/gtoceum_core/models/item/nm_wafer.json
 src/main/resources/assets/gtoceum_core/models/item/non_linear_optical_lens.json
@@ -1282,7 +1284,6 @@ src/main/resources/assets/gtoceum_core/models/item/ruby_crystal_circuit.json
 src/main/resources/assets/gtoceum_core/models/item/rutherfordium_amprosium_boule.json
 src/main/resources/assets/gtoceum_core/models/item/rutherfordium_amprosium_wafer.json
 src/main/resources/assets/gtoceum_core/models/item/rydberg_spinorial_assembly.json
-src/main/resources/assets/gtoceum_core/models/item/saltpeter_vein_essence.json
 src/main/resources/assets/gtoceum_core/models/item/salts_vein_essence.json
 src/main/resources/assets/gtoceum_core/models/item/sapphire_crystal_circuit.json
 src/main/resources/assets/gtoceum_core/models/item/sapphire_vein_essence.json
@@ -1294,7 +1295,6 @@ src/main/resources/assets/gtoceum_core/models/item/scrap.json
 src/main/resources/assets/gtoceum_core/models/item/scrap_box.json
 src/main/resources/assets/gtoceum_core/models/item/sealed_exotic_singularity_platform.json
 src/main/resources/assets/gtoceum_core/models/item/separation_electromagnet.json
-src/main/resources/assets/gtoceum_core/models/item/sheldonite_vein_essence.json
 src/main/resources/assets/gtoceum_core/models/item/shewanella_petri_dish.json
 src/main/resources/assets/gtoceum_core/models/item/sic_wide_bandgap_semiconductor_single_crystal.json
 src/main/resources/assets/gtoceum_core/models/item/sic_wide_bandgap_semiconductor_wafer.json

@@ -112,11 +112,11 @@ final class Crystals extends Icon {
             case "olivine_vein" -> fruit(0x9ecc38, 0x758279, "..+##... .+#-##.. .+#-##.. .+#-##o. .+#-##oo .-#-#oo. ..--oo.. ...--...");
             case "pitchblende_vein" -> fruit(0x485643, 0xc4ee34, "...++... .oo##oo. +oo--oo- ##-oo-## -#-oo-#- .#-..-#. .-oooo-. ..----..");
             case "redstone_vein" -> fruit(0xee2737, 0xff8a65, "....+##. ...+##-. ..+#o-.. .+####-. .---o##. ...+#-.. ..+#-... ..#-....");
-            case "saltpeter_vein" -> fruit(0xf3eecb, 0x6ac8fe, "..+..... .+#-..+o .+#-.+oo +##-+##. -##oo#-. ..+##--. .+####-. .------.");
+            case "niter_vein" -> fruit(0xf3eecb, 0x6ac8fe, "..+..... .+#-..+o .+#-.+oo +##-+##. -##oo#-. ..+##--. .+####-. .------.");
             case "salts_vein" -> fruit(0xeaf3fc, 0xfa929d, "...***.. ...*oo.. +++*oo-. +##-..++ +##-.+#- ---+*##- ..*oo--. ..ooo...");
             case "sapphire_vein" -> fruit(0x4068ed, 0x36c994, "...++... ..+#-#.. .+#--##. +##--##- .###--#. ..o##o.. ..*oo*.. ...oo...");
             case "scheelite_vein" -> fruit(0xeebe52, 0x88bdeb, "..+..+.. .+##+#-. .+##-#-. .+#--#-. oo#oo##o .o##oo-. ..--#-.. ...--...");
-            case "sheldonite_vein" -> fruit(0xf6efbc, 0xc67669, "...+++#. ..+####- .+##-o-- .-oo*o.. .*oo#++# +##-##-- -###--.. .---....");
+            case "cooperite_vein" -> fruit(0xf6efbc, 0xc67669, "...+++#. ..+####- .+##-o-- .-oo*o.. .*oo#++# +##-##-- -###--.. .---....");
             case "sulfur_vein" -> fruit(0xffe540, 0xf39a43, "....+... ...+#... .+.+##.. .#+###-. +###oo#- #++#o##- .#-#oo-. ..----..");
             case "tetrahedrite_vein" -> fruit(0xa94842, 0xf2995c, "...+.... ..+#-... ..+#-+.. .+##-#-. .+oo-##. +oo#-##- ####---- .------.");
             case "topaz_vein" -> fruit(0xf2a13b, 0x67dcf7, "...++... ..+##-.. .+o##o-. .+o##o-. .-o##o-. ..-##-.. ...--... ...-....");

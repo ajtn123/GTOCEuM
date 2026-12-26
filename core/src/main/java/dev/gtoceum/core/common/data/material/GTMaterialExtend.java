@@ -17,7 +17,7 @@
 // - The high-pressure gases are stored without also queueing a GregTech fluid for the same key, which GregTech
 //   skipped with a warning.
 // - Properties that GregTech Modern 8 refuses to overwrite are removed first, as GTOCore did for Neutron's tool and
-//   rotor. Ore properties are added only to materials without one, so GregTech Modern 8's own ores stay.
+//   rotor. Keep the smaller chemical dusts after Mineralogy moves the two deposits to their own materials.
 // - Mineralogy supplies ore properties and byproducts during this event.
 // - Rhodium-Plated Palladium does not get DISABLE_ALLOY_PROPERTY: GTOCore also removes its blast property, which the
 //   flag requires, and without one GregTech adds no alloy blast property anyway.
@@ -131,6 +131,8 @@ public final class GTMaterialExtend {
         flags(Meat, GENERATE_TINY_DUST);
         flags(Obsidian, GENERATE_TINY_DUST);
         flags(Stone, GENERATE_SMALL_DUST);
+        flags(TricalciumPhosphate, GENERATE_SMALL_DUST, GENERATE_TINY_DUST);
+        flags(Tungstate, GENERATE_SMALL_DUST, GENERATE_TINY_DUST);
         flags(Silicon, GENERATE_CRYSTAL_SEED);
         flags(EnderPearl, GENERATE_CRYSTAL_SEED);
         flags(Diamond, GENERATE_ARTIFICIAL_GEM);

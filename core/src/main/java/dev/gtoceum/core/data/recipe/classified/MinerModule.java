@@ -11,6 +11,7 @@
 package dev.gtoceum.core.data.recipe.classified;
 
 import appeng.core.definitions.AEBlocks;
+import cc.aoii.mineralogy.Minerals;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
@@ -86,12 +87,12 @@ final class MinerModule {
         buildMinerModuleInputOres(15, 1, ore(210, BlueTopaz), ore(140, Topaz), ore(240, BasalticMineralSand), ore(160, GraniticMineralSand), ore(160, FullersEarth), ore(80, Gypsum));
         buildMinerModuleInputOres(16, 1, ore(150, RockSalt), ore(10, Salt), ore(50, Lepidolite), ore(50, Spodumene), ore(140, Chalcocite), ore(70, Bornite));
         buildMinerModule(17, 1, new ItemStack[] { ChemicalHelper.get(TagPrefix.ore, Redstone, 180), ChemicalHelper.get(TagPrefix.ore, Ruby, 120), ChemicalHelper.get(TagPrefix.ore, Cinnabar, 60), ChemicalHelper.get(TagPrefix.ore, NetherQuartz, 240), ChemicalHelper.get(TagPrefix.ore, Quartzite, 80), new ItemStack(Blocks.ANCIENT_DEBRIS.asItem(), 50) });
-        buildMinerModuleInputOres(18, 1, ore(120, Apatite), ore(80, TricalciumPhosphate), ore(40, Pyrochlore), ore(300, Sulfur), ore(200, Pyrite), ore(100, Sphalerite));
+        buildMinerModuleInputOres(18, 1, ore(120, Apatite), ore(80, Minerals.PHOSPHORITE), ore(40, Pyrochlore), ore(300, Sulfur), ore(200, Pyrite), ore(100, Sphalerite));
         buildMinerModuleInputOres(19, 1, ore(180, Magnetite), ore(120, VanadiumMagnetite), ore(240, CassiteriteSand), ore(160, GarnetSand), ore(160, Asbestos), ore(80, Diatomite));
         buildMinerModuleInputOres(20, 1, ore(240, Oilsands), ore(60, Gold), ore(80, InfusedGold), ore(160, Bauxite), ore(80, Ilmenite), ore(80, Aluminium));
         buildMinerModuleInputOres(21, 1, ore(60, Bornite), ore(40, Cooperite), ore(120, Graphite), ore(80, Diamond), ore(40, Coal), ore(40, Titanium));
         buildMinerModuleInputOres(22, 1, ore(120, Garnierite), ore(80, Nickel), ore(80, Cobaltite), ore(40, Pentlandite), ore(40, Platinum), ore(20, Palladium));
-        buildMinerModuleInputOres(23, 1, ore(120, Scheelite), ore(80, Tungstate), ore(40, Lithium), ore(20, Tellurium), ore(30, Tungsten), ore(180, Pitchblende));
+        buildMinerModuleInputOres(23, 1, ore(120, Scheelite), ore(80, Minerals.WOLFRAMITE), ore(40, Lithium), ore(20, Tellurium), ore(30, Tungsten), ore(180, Pitchblende));
         buildMinerModuleInputOres(24, 1, ore(180, Naquadah), ore(120, Chromite), ore(60, Plutonium239), ore(30, NaquadahEnriched), ore(90, TriniumCompound), ore(30, Indium));
         buildMinerModuleInputOres(25, 2, ore(20, Jasper), ore(140, GarnetRed), ore(60, Topaz), ore(40, Emerald), ore(40, Amethyst), ore(20, Celestine));
         buildMinerModuleInputOres(26, 3, ore(140, Iron), ore(140, Tin), ore(60, Nickel), ore(60, Uruium), ore(40, Force), ore(20, Cobalt));

@@ -8,8 +8,9 @@ import re
 
 from port import magic
 from port.common import CORE_JAVA, GTO_JAVA, Rewrites
-from port.java import Source, add_import, argument, replace, replace_calls, split_args, sub
+from port.java import Source, add_import, argument, replace, replace_calls, snake, split_args, sub
 from port.javac import class_names
+from port.mineralogy import ORE_REPLACEMENTS, rename_vein_essences
 
 before, after = Rewrites(), Rewrites()
 LOADED = 'net.neoforged.fml.ModList.get().isLoaded("%s")'
@@ -58,6 +59,7 @@ RENAMED_PATTERNS = {
 
 
 def renamed(text):
+    text = rename_vein_essences(text)
     for old, new in RENAMED.items():
         text = text.replace(old, new)
     for pattern, new in RENAMED_PATTERNS.items():
@@ -203,6 +205,21 @@ def assembly_line_a_presses(text):
         'GCYMMachines.LARGE_FORMING.': 'GCYMMachines.LARGE_MATERIAL_PRESS.',
         drill: f'if ({stone} != null) {drill}',
         'RegistriesUtils.getItem("ad_astra:mercury_stone")': stone})
+
+
+@after('classified/Incubator.java', 'classified/MinerModule.java', 'classified/LargeVoidMiner.java',
+       'classified/ExpertFluidProcessing.java', 'magic/BotaniaRecipes.java')
+def mineral_ores(text):
+    """Replace mined materials without redirecting recipes for the refined chemicals."""
+    for field, mineral in ORE_REPLACEMENTS.items():
+        text = text.replace(f'"ores/{snake(field)}"', f'"ores/{mineral}"')
+        entry = f'Minerals.{mineral.upper()}'
+        text = re.sub(rf'(\bore\(\d+, ){field}\b', rf'\1{entry}', text)
+        text = re.sub(rf'(TagPrefix\.(?:ore|dustImpure), )GTMaterials\.{field}\b', rf'\1{entry}', text)
+        # Botania uses arrays of materials for its Orechid pools. Other recipes can use the chemicals.
+        text = re.sub(r'new Material\[\] \{[^{}]+\}',
+                      lambda row: re.sub(rf'\bGTMaterials\.{field}\b', entry, row[0]), text)
+    return add_import(text, 'cc.aoii.mineralogy.Minerals') if 'Minerals.' in text else text
 
 
 @before('classified/MinerModule.java')

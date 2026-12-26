@@ -78,12 +78,25 @@ def outputs():
 
 MATERIALS = {'GarnetRed': 'red_garnet', 'GarnetYellow': 'yellow_garnet', 'Plutonium239': 'plutonium_239',
              'GTOMaterials.SourceGem': 'gtoceum_core:sourcegem'}
+# Ore identities only. Mining machines and meteorites use the same substitutions as natural deposits.
+ORE_REPLACEMENTS = {'Tungstate': 'wolframite', 'TricalciumPhosphate': 'phosphorite'}
+VEIN_NAMES = {'sheldonite': 'cooperite', 'saltpeter': 'niter'}
 # Vein settings that map one to one
 VEINED_KEYS = ('rareBlockChance', 'veininessThreshold', 'maxRichnessThreshold', 'minRichness', 'maxRichness',
                'edgeRoundoffBegin', 'maxEdgeRoundoff')
 
 
+def rename_vein_essences(text):
+    """Keep the item ID, Java field, recipes and tags in sync with the deposit name."""
+    for source, target in VEIN_NAMES.items():
+        text = text.replace(source + '_vein', target + '_vein')
+        text = text.replace(source.upper() + '_VEIN', target.upper() + '_VEIN')
+    return text
+
+
 def material(name):
+    if name in ORE_REPLACEMENTS:
+        return f'{MOD_ID}:{ORE_REPLACEMENTS[name]}'
     if name.startswith('GTOMaterials.'):
         return MATERIALS.get(name, f'{NAMESPACE}:' + snake(name.split('.')[1]))
     return 'gtceu:' + MATERIALS.get(name, snake(name))
@@ -174,7 +187,7 @@ def vein_name(dimension, stem):
     pool = {'overworld': 'overworld/crystals', 'alfheim': 'alfheim/minerals',
             'moon': 'moon/minerals'}.get(dimension, dimension)
     short = stem.removesuffix('_vein').removeprefix('crystal_vein_')
-    return f'{pool}/{short}'
+    return f'{pool}/{VEIN_NAMES.get(short, short)}'
 
 
 def read_veins(out):

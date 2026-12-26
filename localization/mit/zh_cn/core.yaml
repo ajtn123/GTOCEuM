@@ -516,6 +516,7 @@ gtoceum_core:
 
 item:
   gtoceum_core:
+    cooperite_vein_essence: 硫铂精华
     cryo_fuel_bucket: 低温火箭燃料桶
     debris_deflector: 碎片偏转器
     frozen_pearl: 冰冻珍珠
@@ -527,6 +528,7 @@ item:
     mana_storage_cell_64k: 64K 魔力存储元件
     mana_storage_cell_256k: 256K 魔力存储元件
     mogler_sample: 星际疣猪兽样本
+    niter_vein_essence: 钾硝石精华
     cell_pickup_card: 便携元件拾取卡
     cell_magnet_card: 便携元件磁力卡
     cell_restock_card: 便携元件补货卡

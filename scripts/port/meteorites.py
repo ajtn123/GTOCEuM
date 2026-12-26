@@ -5,6 +5,7 @@ import re
 
 from audit.graph import exported
 from port.common import GTO_JAVA, NAMESPACE, RESOURCES
+from port.mineralogy import MOD_ID, ORE_REPLACEMENTS
 from workspace import write_changed
 
 GT, CORE, FAR = 'gtceu:', 'gtoceum_core:', 'stellaris_far_orbits:'
@@ -29,7 +30,10 @@ def values(body):
 
 
 def ore(prefix, material):
-    return prefix + name(material.split('.')[-1]) + '_ore'
+    key = material.split('.')[-1]
+    if key in ORE_REPLACEMENTS:
+        return f'{MOD_ID}:{prefix}{ORE_REPLACEMENTS[key]}_ore'
+    return prefix + name(key) + '_ore'
 
 
 def convert(source, items):
@@ -115,7 +119,10 @@ def convert(source, items):
 
 def port():
     source = (GTO_JAVA / 'data/recipe/mod/MeteoriteRecipe.java').read_text()
-    palettes = convert(source, set(exported('supply-survival')['items']))
+    write_palettes(convert(source, set(exported('supply-survival')['items'])))
+
+
+def write_palettes(palettes):
     if len(palettes) != 48:
         raise ValueError('Review the upstream palette count and pack reload expectations')
     for key, data in palettes.items():

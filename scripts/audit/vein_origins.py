@@ -8,6 +8,7 @@ from zipfile import ZipFile
 from audit.ores import ADDON, active_path, archives, folders
 from port import mineralogy, space
 from port.common import CORE_JAVA, GREGTECH_JAVA, NAMESPACE
+from port.java import snake
 from workspace import ROOT
 
 
@@ -67,6 +68,7 @@ def ore_properties(definitions):
         bindings.extend(re.findall(r'(\w+) = oreMaterial\(OreMaterial\.(\w+),', text))
     if bindings != [(field, key.upper()) for key, (field, _) in definitions.items()]:
         raise ValueError('Core ore bindings disagree with Mineralogy or changed order')
+    gt.difference_update('gtceu:' + snake(field) for field in mineralogy.ORE_REPLACEMENTS)
     return gt, extended, {f'{NAMESPACE}:{key}' for key in definitions}
 
 
@@ -173,10 +175,12 @@ def origins(veins, built=False):
     standard = standard_hosts()
     hosts = hosts_by_layer(allowed, tags, standard)
     defaults = {name: entry for name, entry in veins.items() if entry['layer'].startswith('gtceu:')}
-    stock_minerals = {key: materials(vein) for key, vein in defaults.items()}
-    stock_targets = set().union(*stock_minerals.values())
+    default_minerals = {key: materials(vein) for key, vein in defaults.items()}
+    stock_targets = gt.intersection(set().union(*default_minerals.values()))
     entries, blocks, minerals = {}, {}, {}
+    deposits = {mineralogy.material(name) for name in mineralogy.ORE_REPLACEMENTS}
     categories = {mat: origin for names, origin in [(gt, 'GT8'), (extensions, 'Mineralogy extension'),
+                  (deposits, 'Mineralogy deposit'),
                   (pack, 'Mineralogy material'), (['gregtech_mineralogy:cheese'], 'Mineralogy cheese')] for mat in names}
     allowed['moon_cheese'] = {'gregtech_mineralogy:cheese'}
     for key, path in sorted(paths.items()):
@@ -210,7 +214,7 @@ def origins(veins, built=False):
                         raise ValueError(f'Unrecognized ore target {name}')
                     other.add(name)
         entries[key] = dict(path=path, blocks=sorted(ids), other_blocks=sorted(other), materials=sorted(ores),
-                            same_materials=sorted(k for k, m in stock_minerals.items() if m == ores),
+                            same_materials=sorted(k for k, m in default_minerals.items() if m == ores),
                             same_generator=sorted(k for k, v in defaults.items() if v['generator'] == vein['generator']))
     return dict(source_definitions=len(definitions), used_definitions=len(used), omitted=sorted(definitions - used),
                 independent=independent, revision=mineralogy.REVISION,

@@ -276,11 +276,11 @@ public final class GTOItems {
     public static final ItemEntry<Item> OLIVINE_VEIN_ESSENCE = item("olivine_vein_essence");
     public static final ItemEntry<Item> PITCHBLENDE_VEIN_ESSENCE = item("pitchblende_vein_essence");
     public static final ItemEntry<Item> REDSTONE_VEIN_ESSENCE = item("redstone_vein_essence");
-    public static final ItemEntry<Item> SALTPETER_VEIN_ESSENCE = item("saltpeter_vein_essence");
+    public static final ItemEntry<Item> NITER_VEIN_ESSENCE = item("niter_vein_essence");
     public static final ItemEntry<Item> SALTS_VEIN_ESSENCE = item("salts_vein_essence");
     public static final ItemEntry<Item> SAPPHIRE_VEIN_ESSENCE = item("sapphire_vein_essence");
     public static final ItemEntry<Item> SCHEELITE_VEIN_ESSENCE = item("scheelite_vein_essence");
-    public static final ItemEntry<Item> SHELDONITE_VEIN_ESSENCE = item("sheldonite_vein_essence");
+    public static final ItemEntry<Item> COOPERITE_VEIN_ESSENCE = item("cooperite_vein_essence");
     public static final ItemEntry<Item> SULFUR_VEIN_ESSENCE = item("sulfur_vein_essence");
     public static final ItemEntry<Item> TETRAHEDRITE_VEIN_ESSENCE = item("tetrahedrite_vein_essence");
     public static final ItemEntry<Item> TOPAZ_VEIN_ESSENCE = item("topaz_vein_essence");
