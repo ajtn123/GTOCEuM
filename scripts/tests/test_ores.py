@@ -106,7 +106,7 @@ class OreTests(unittest.TestCase):
         name = 'data/gtoceum_core/gtceu/ore_vein/moon/moon_cheese_vein.json'
         for prefix in ('gtoceum/moon_cheese/', 'gtoceum/overworld/', 'far_orbits/'):
             self.assertEqual(active_path(prefix + name), name)
-        for prefix in ('default_ore_veins/', 'far_orbits_standalone/', 'gtoceum/unknown/'):
+        for prefix in ('default_ore_veins/', 'gtoceum/unknown/'):
             self.assertEqual(active_path(prefix + name), prefix + name)
 
     @unittest.skipUnless(mineralogy.PACKS.is_dir(), 'Mineralogy submodule required')

@@ -88,12 +88,9 @@ Comparing names alone cannot establish identical drops, processing, tool levels 
 
 ### Far Orbits without Core
 
-Far Orbits supplies terrain. With GT8 and Mineralogy it gains the cheese dike and a
-[standalone profile](../../mods/gregtech-mineralogy/src/main/resources/far_orbits_standalone)
-with 12 layered veins. Glacio has coal, copper, iron and lapis in planetary stone and deepslate.
-Venus has coal, diamond and gold. Mercury has iron. GT8 supplies the ore models and drops.
-With Core installed these 12 entries stay disabled and the pack uses its 105 planetary entries instead.
-The eight former custom stone ores have no duplicate registrations or old-ID redirects.
+Far Orbits supplies terrain. With GT8 and Mineralogy, the Moon Cheese dike and storage recipes work
+without Core. Core enables the [85 veins on Far Orbits worlds](../../mods/gregtech-mineralogy/src/main/resources/gtoceum/stellaris_far_orbits),
+including those on Glacio, Venus and Mercury.
 
 ## Reproduce the counts
 

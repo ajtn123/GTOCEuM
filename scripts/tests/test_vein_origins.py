@@ -47,24 +47,22 @@ class VeinOriginsTests(unittest.TestCase):
         self.assertEqual(json.loads(cheese.read_text()), mineralogy.moon_cheese())
 
     @unittest.skipUnless(mineralogy.PACKS.is_dir(), 'Mineralogy submodule required')
-    def test_far_orbits_uses_gt_materials(self):
+    def test_mineralogy_ships_only_full_pack_veins(self):
         resources = mineralogy.PACKS.parent
-        standalone = resources / 'far_orbits_standalone/data/gregtech_mineralogy/gtceu/ore_vein/far_orbits'
-        expected = {'glacio': {'coal', 'copper', 'iron', 'lapis'}, 'mercury': {'iron'},
-                    'venus': {'coal', 'diamond', 'gold'}}
-        expected['glacio_deepslate'] = expected['glacio']
-        paths = {path.stem: path for path in standalone.glob('*.json')}
-        self.assertEqual(set(paths), {f'{layer}_{ore}_ore' for layer, ores in expected.items() for ore in ores})
+        defaults = set((resources / 'data/gtceu/gtceu/ore_vein').rglob('*.json'))
+        converted = set((resources / 'data/gregtech_mineralogy/gtceu/ore_vein').rglob('*.json'))
+        ported = {mineralogy.ADDON / path for path in mineralogy.outputs().previous if '/ore_vein/' in path}
+        self.assertEqual((len(defaults), len(converted), len(ported)), (40, 28, 114))
+        self.assertEqual(set(resources.rglob('ore_vein/**/*.json')), defaults | converted | ported)
+
+    @unittest.skipUnless(mineralogy.PACKS.is_dir(), 'Mineralogy submodule required')
+    def test_far_orbits_cheese_resources(self):
+        resources = mineralogy.PACKS.parent
+        self.assertTrue((resources / 'far_orbits/pack.mcmeta').is_file())
         for locale in ('en_us', 'zh_cn'):
             lang = json.loads((resources / f'assets/gregtech_mineralogy/lang/{locale}.json').read_text())
-            self.assertTrue(all(f'gtceu.jei.ore_vein.far_orbits/{name}' in lang for name in paths))
-        for name, path in paths.items():
-            layer, mineral, _ = name.rsplit('_', 2)
-            vein = json.loads(path.read_text())
-            self.assertEqual(vein['layer'], f'gregtech_mineralogy:{layer}')
-            self.assertEqual(vein['dimension_filter'], ['stellaris_far_orbits:' + layer.split('_')[0]])
-            self.assertEqual(targets(vein['generator']), [f'gtceu:{mineral}'])
-            self.assertTrue(vein['biomes'] and vein['weight'] > 0)
+            self.assertIn('gtceu.jei.ore_vein.moon/moon_cheese_vein', lang)
+            self.assertIn('tag_prefix.gregtech_mineralogy.moon_stone', lang)
         self.assertFalse(list(resources.glob('assets/*/blockstates/*_ore.json')))
         food = resources / 'far_orbits/data/c/tags/item/raw_materials/cheese.json'
         self.assertEqual(json.loads(food.read_text())['values'], ['gregtech_mineralogy:cheese'])

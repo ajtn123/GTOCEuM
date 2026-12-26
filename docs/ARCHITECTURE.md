@@ -38,9 +38,8 @@ and has its own ground filter so it can form in sand.
 With the full pack and default settings, [28 more veins](../mods/gregtech-mineralogy/src/main/resources/data/gregtech_mineralogy/gtceu/ore_vein)
 place the source mods' own blocks. Seven new weighted pools run after the existing draws. The Overworld gains
 Stellaris titanium. The [biome modifiers](../mods/gregtech-mineralogy/src/main/resources/data/gregtech_mineralogy/neoforge/biome_modifier)
-remove 52 named placements. With Far Orbits and no Core, Mineralogy enables a separate set of 12 planetary veins.
-GregTech's
-`removeVanillaOreGen` switch controls both the vanilla removals (including Terralith coal) and the new debris veins.
+remove 52 named placements. GregTech's `removeVanillaOreGen` switch controls both the vanilla removals
+(including Terralith coal) and the new debris veins.
 
 ## Core
 
