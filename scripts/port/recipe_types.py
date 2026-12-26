@@ -16,6 +16,8 @@ CIRCULAR = {'PROGRESS_BAR_BATH': 'PROGRESS_BATH', 'PROGRESS_BAR_MIXER': 'PROGRES
 RENAMED_BARS = {'PROGRESS_BAR_CIRCUIT': 'PROGRESS_CIRCUIT_ASSEMBLER'}
 # Six original illustrations for processes without a registered GregTech progress bar.
 CUSTOM_BARS = {'ARC_FURNACE', 'UNPACKER', 'REPLICATOR', 'RECYCLER', 'MINING_MODULE', 'DRILLING_MODULE'}
+ARROWS = {'PROGRESS_BAR_ARROW', 'PROGRESS_BAR_ARROW_MULTIPLE'}
+IMPLICIT_ARROWS = {'electric_implosion_compressor', 'neutron_activator', 'mana_heater', 'f1a1b'}
 # GT loops a recipe sound for the whole working state. Use a running press instead of a repeated explosion.
 MACHINE_LOOPS = {'electric_implosion_compressor', 'dimensionally_transcendent_plasma_forge', 'super_particle_collider'}
 # Keep the electrical crackle for arcs, lasers, plasma and discharges. Match other uses to their mechanisms.
@@ -57,6 +59,7 @@ CHANGES = [
     "Progress bars and slot overlays use GregTech Modern 8's UI layout builder. The bath and mixer bars "
     'are circular, as GregTech Modern 8\'s own are. Slot overlays name their slots: GTOCore\'s "last slot" overlays '
     "become ranges over the recipe type's slots.",
+    "Visible types with a generic arrow or no explicit bar use an illustrated Core progress strip.",
     "Three Core machine loops and process-specific GregTech sounds replace the explosion, the two upstream "
     "recordings and uses of ARC outside electrical processes.",
 ]
@@ -156,8 +159,10 @@ class RecipeTypes:
         return (f'.set{"Fluid" if fluid else "Item"}Slot{plural}Overlay(IO.{"OUT" if output else "IN"}, {slots}, '
                 f'GTGuiTextures.{texture})')
 
-    def progress(self, args, field):
+    def progress(self, args, field, recipe):
         texture = split_args(args)[0].split('.')[-1]
+        if texture in ARROWS:
+            return f'.setProgressBar(ProgressBarTextures.bar("{recipe}"))'
         if texture in CIRCULAR:
             textures = f'GTGuiTextures.{CIRCULAR[texture]}'
             return (f'.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable()'
@@ -205,11 +210,13 @@ class RecipeTypes:
             elif name in SINGLE_ARG_CALLS or name == 'prepareBuilder' and SIMPLE_PREPARE.fullmatch(arg):
                 builder.append(f'.{name}({arg})')
             elif name == 'setProgressBar':
-                ui += self.progress(arg, field)
+                ui += self.progress(arg, field, recipe)
             elif name == 'setSlotOverlay':
                 ui += self.overlay(arg, sizes, field)
             else:
                 self.left_out.setdefault(name, []).append(field)
+        if recipe in IMPLICIT_ARROWS and 'setProgressBar' not in dict(calls):
+            ui += f'.setProgressBar(ProgressBarTextures.bar("{recipe}"))'
         if ui:
             builder.append(f'.UI(b -> b{ui})')
         self.declarations.append(

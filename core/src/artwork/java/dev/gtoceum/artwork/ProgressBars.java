@@ -3,13 +3,21 @@ package dev.gtoceum.artwork;
 
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 
 /** Two 20-pixel views of each process. ModularUI reveals the lower image from left to right. */
 final class ProgressBars extends Icon {
     static final String PREFIX = "gui/progress_bar/progress_bar_";
-    static final List<String> NAMES = List.of(
-            "arc_furnace", "unpacker", "replicator", "recycler", "mining_module", "drilling_module");
+    private static final Map<String, RecipeGlyph> PROCESSES = RecipeGlyph.read("/processes.txt", 9);
+    static final List<String> NAMES;
+    static {
+        var names = new LinkedHashSet<>(List.of(
+                "arc_furnace", "unpacker", "replicator", "recycler", "mining_module", "drilling_module"));
+        names.addAll(PROCESSES.keySet());
+        NAMES = List.copyOf(names);
+    }
 
     private final int edge, shade, fill, light, glint;
 
@@ -30,14 +38,14 @@ final class ProgressBars extends Icon {
             case "recycler" -> GREEN;
             case "mining_module" -> 0xc398ff;
             case "drilling_module" -> 0x68b4ff;
-            default -> throw new IllegalArgumentException("Unknown progress bar " + id);
+            default -> PROCESSES.get(id).accent();
         };
         var image = new BufferedImage(20, 40, BufferedImage.TYPE_INT_ARGB);
         var g = image.createGraphics();
         try {
             for (int i = 0; i < 2; i++) {
                 var bar = new ProgressBars(g, color, i == 1);
-                bar.glyph(id);
+                bar.glyph(id, i == 1);
                 g.translate(0, 20);
             }
         } finally {
@@ -46,7 +54,7 @@ final class ProgressBars extends Icon {
         return image;
     }
 
-    private void glyph(String id) {
+    private void glyph(String id, boolean active) {
         // A continuous rail makes even a one-pixel advance visible through gaps in the drawing.
         box(edge, 0, 16, 20, 4);
         box(fill, 1, 17, 18, 2);
@@ -58,7 +66,7 @@ final class ProgressBars extends Icon {
             case "recycler" -> cycle();
             case "mining_module" -> pick();
             case "drilling_module" -> auger();
-            default -> throw new IllegalArgumentException(id);
+            default -> PROCESSES.get(id).paint(this, 1, 1, active);
         }
     }
 

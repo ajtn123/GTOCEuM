@@ -4,7 +4,7 @@ Core has GTOCore's recipes at its normal difficulty. `.\dev.ps1 port-recipe-type
 
 ## Recipe types
 
-GTOCore's 149 own recipe types register under `gtoceum_core`, in GTOCore's groups. They keep slots, EU direction, sounds, defaults, recipe viewer visibility and research slots. Nine recipe types use six original progress bars for arc furnaces, unpacking, replication, recycling, orbital mining and drilling. The others use GregTech Modern 8's textures.
+GTOCore's 149 own recipe types register under `gtoceum_core`, in GTOCore's groups. They keep slots, EU direction, sounds, defaults, recipe viewer visibility and research slots. 104 recipe types use 101 original progress bars. The other visible types keep GregTech Modern 8's specialised bars, including its circular mixer and bath.
 
 GTOLib's own viewer pages and slot layouts, the half-reaction screen of the electrochemical types and GTOCore's edits to GregTech's own types are listed in the header of `GTORecipeTypes`. `RecipeTypeModify` sets the slot limits that matter and the crystal scanner. The wiremill keeps its second input for the circuit selector. Cutter and circuit assembler work as in GregTech Modern 8.
 

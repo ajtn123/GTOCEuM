@@ -20,7 +20,7 @@ final class ProgressBarTextures {
 
     private ProgressBarTextures() {}
 
-    private static ProgressBarTextureSet bar(String name) {
+    static ProgressBarTextureSet bar(String name) {
         var texture = UITexture.fullImage(GtoceumCore.id(ROOT + name + ".png"), ColorType.DEFAULT);
         return new ProgressBarTextureSet(texture);
     }
