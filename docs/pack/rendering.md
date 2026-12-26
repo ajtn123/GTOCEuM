@@ -15,11 +15,16 @@ The companion ships with its [credits](../../resources/pastoral-compat/NOTICE.md
 ## Mineral textures
 
 Pastoral Compat uses [Mineralogy's existing artwork groups](../../mods/gregtech-mineralogy/RESOURCE_PACKS.md).
-Its [60 designs](../../resources/pastoral-compat/src/facets.mjs) cover **857 of 1,058 ore blocks**
-across 303 materials, including all 213 specimens. The other 201 blocks use the shared GT patterns.
+Its [83 designs](../../resources/pastoral-compat/src/facets.mjs) cover every registered host for
+**326 materials**, including all 213 specimens. The other 45 materials use the shared GT patterns.
 GT supplies the rock and material colors. Each design has two layouts that vary by block position.
 The inventory shows the first layout. Five designs give seven dark ore and rock combinations
 brighter edges on Echo Slade, Blackstone and Deepslate. Fluorescence still requires the Blacklight.
+
+In the Tropical Bauxite Cap, rounded nodules mark Bauxite, ochre bands mark Limonite and branching
+green cracks mark Garnierite. The Anima Leylines use amber cores, broken arcs, lavender blades and
+violet stars for the four glowing ores. On the Moon, silver grains with dark edges distinguish
+Cassiterite Sand from the rock. The Cheese Stratum uses Mineralogy's `moon_stone_cheese_ore`.
 
 The [32 inventory icons](../../resources/pastoral-compat/src/specimen-items.mjs) cover 14 raw pieces,
 12 gems and the flawless and exquisite cuts of Red Beryl, Taaffeite and Grandidierite.

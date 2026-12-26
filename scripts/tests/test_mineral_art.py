@@ -32,7 +32,7 @@ class MineralArtworkTests(unittest.TestCase):
     def test_ore_variation(self):
         root = TEXTURES / 'block/minerals'
         layouts = {p.parent for p in root.rglob('ore.png')}
-        self.assertEqual(len(layouts), 60)
+        self.assertEqual(len(layouts), 83)
         self.assertEqual(layouts, {p.parent for p in root.rglob('ore_2.png')})
         for layer in ('secondary', 'overlay'):
             self.assertEqual({p.parent for p in root.rglob(f'ore_{layer}.png')},
@@ -65,13 +65,31 @@ class MineralArtworkTests(unittest.TestCase):
         rows = mineral_art.examples(SOURCE)
         covered = {(r['id'], r['host']) for r in rows}
         self.assertEqual(len(covered), len(rows))
-        self.assertEqual(len(covered), 857)
-        self.assertEqual(len(pairs) - len(covered), 201)
-        self.assertEqual(len({r['id'] for r in rows}), 303)
+        # Meteorite recipes can add or remove host variants. Every covered material must
+        # have artwork for all of its registered hosts, including retained stone forms.
+        materials = {r['id'] for r in rows}
+        registered = {(m.split(':')[1], h) for m, h in pairs}
+        self.assertEqual(len(materials), 326)
+        self.assertEqual(len({m for m, _ in registered} - materials), 45)
+        self.assertEqual(covered, {(m, h) for m, h in registered if m in materials})
         self.assertEqual(len({r['host'] for r in rows}), 20)
-        self.assertEqual(len({r['scope'] for r in rows}), 60)
+        self.assertEqual(len({r['scope'] for r in rows}), 83)
         self.assertEqual(sum('/hosts/' in r['scope'] for r in rows), 7)
         specimen_ids = specimens()
         self.assertTrue({(m.split(':')[1], h) for m, h in pairs if m in specimen_ids} <= covered)
         icons = {p.parent.name for p in (TEXTURES / 'item').rglob('*.png')}
-        self.assertTrue(icons <= {r['id'] for r in rows})
+        self.assertTrue(icons <= materials)
+
+        # Materials that used to share the same pattern in mixed veins, or faded into the host.
+        individual = {
+            'cassiterite_sand', 'neodymium', 'oilsands', 'certus_quartz', 'nether_quartz', 'quartzite',
+            'bauxite', 'yellow_limonite', 'garnierite', 'origin_core_crystal', 'remnant_spirit_stone',
+            'soul_jade_crystal', 'star_blood_crystal', 'basaltic_mineral_sand', 'granitic_mineral_sand',
+            'garnet_sand', 'fullers_earth', 'desh', 'ostrum', 'calorite', 'naquadah', 'tartarite', 'cheese',
+        }
+        self.assertTrue(individual <= materials)
+        expected = {(m, h) for m, h in registered if m in individual}
+        self.assertEqual({(r['id'], r['host']) for r in rows if r['id'] in individual
+                          and r['scope'] == 'materials/' + r['id']}, expected)
+        self.assertEqual([(r['host'], r['colors']) for r in rows if r['id'] == 'cheese'],
+                         [('moon_stone', ['ffc345'])])

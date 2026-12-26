@@ -40,6 +40,7 @@ def material_colors():
                                                         if key in values]
 
     collect(ADDON, base / 'Minerals.java', r'OWNER\.material\("(\w+)",([^;]+);')
+    collect(ADDON, base / 'MoonCheese.java', r'owner\.material\("(\w+)",([^;]+);')
     collect(NAMESPACE, mineralogy.JAVA / 'OreMaterial.java',
             r'\n    ([A-Z_0-9]+)\([^\n]*\(b, inputs\) -> b(.*?)(?=\n    [A-Z_0-9]+\(|\n    // END port)')
     for source in (GREGTECH_JAVA / 'common/data/materials').glob('*.java'):
