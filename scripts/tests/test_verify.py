@@ -39,6 +39,7 @@ class EffectTests(unittest.TestCase):
             (stage / 'photon.zip.txt').write_text('player overrides')
             pin = Path(folder) / 'shaderpacks/photon-shader.pw.toml'
             pin.parent.mkdir()
+            (pin.parent / 'photon.zip.txt').write_text('NORMAL_MAPPING=true\n')
             pin.write_text('filename="photon.zip"\n[download]\nhash-format="sha512"\n'
                            f'hash="{hashlib.sha512(source.read_bytes()).hexdigest()}"\n')
             client = Path(folder) / 'client'
@@ -49,7 +50,8 @@ class EffectTests(unittest.TestCase):
             self.assertFalse((client / 'shaderpacks').exists())
             effects.set_shader(client, stage, 'photon')
             self.assertEqual(config.read_text(), 'enableShaders=true\nshaderPack=photon.zip\n')
-            self.assertEqual([path.name for path in (client / 'shaderpacks').iterdir()], ['photon.zip'])
+            self.assertEqual({path.name for path in (client / 'shaderpacks').iterdir()}, {'photon.zip', 'photon.zip.txt'})
+            self.assertEqual((client / 'shaderpacks/photon.zip.txt').read_text(), 'NORMAL_MAPPING=true\n')
             source.write_bytes(b'bad')
             with self.assertRaisesRegex(ValueError, 'Photon pin'):
                 effects.set_shader(client, stage, 'photon')

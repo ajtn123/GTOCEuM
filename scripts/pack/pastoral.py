@@ -14,7 +14,7 @@ def build(target):
         raise ValueError('Missing Pastoral Compat. Run git submodule update --init resources/pastoral-compat.')
     names = ['pack.mcmeta', 'pack.png', 'LICENSE', 'NOTICE.md']
     names += [path.relative_to(SOURCE).as_posix() for path in (SOURCE / 'assets').rglob('*')
-              if path.suffix in ('.json', '.png', '.mcmeta')]
+              if path.suffix in ('.json', '.png', '.mcmeta', '.properties')]
     with replacing(target) as pending, ZipFile(pending, 'w') as archive:
         for name in sorted(names):
             entry = ZipInfo(name, date_time=(2000, 1, 1, 0, 0, 0))  # Equal files give an equal archive.

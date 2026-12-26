@@ -21,6 +21,7 @@ public final class CheckArtwork {
         var small = new HashMap<IntBuffer, String>();
         var families = new TreeSet<String>();
         var fluidFrames = new HashSet<IntBuffer>();
+        int surfaces = 0, lights = 0;
         int icons = 0, layers = 0, masks = 0, animations = 0, parts = 0, fronts = 0;
         try (var zip = new ZipFile(args[0])) {
             var entries = zip.entries();
@@ -28,6 +29,13 @@ public final class CheckArtwork {
                 String path = entries.nextElement().getName();
                 if (!path.startsWith(ROOT) || !path.endsWith(".png")) continue;
                 String key = path.substring(ROOT.length(), path.length() - 4);
+                if (key.endsWith("_n") || key.endsWith("_s")) {
+                    String source = key.substring(0, key.length() - 2);
+                    if (!BlockMaterials.supports(source) || zip.getEntry(ROOT + source + ".png") == null
+                            || key.endsWith("_n") && BlockMaterials.light(source))
+                        throw new IOException("Orphaned material map " + key);
+                    continue;
+                }
                 if (key.startsWith(RecipeGlyph.PREFIX)) {
                     if (!RecipeGlyph.MARKS.containsKey(key.substring(RecipeGlyph.PREFIX.length())))
                         throw new IOException("Unknown recipe mark " + key);
@@ -51,6 +59,12 @@ public final class CheckArtwork {
                 int width = key.startsWith("entity/equipment/") || key.startsWith("item/effects/") ? 64 : 32;
                 int height = key.startsWith("entity/equipment/") ? 32 : width;
                 int[] pixels = read(zip, key, args[1], width, height);
+                if (BlockMaterials.supports(key)) {
+                    boolean lit = BlockMaterials.light(key);
+                    checkSurface(zip, key, args[1], pixels, lit);
+                    if (lit) lights++;
+                    else surfaces++;
+                }
                 String previous = drawings.putIfAbsent(IntBuffer.wrap(pixels), key);
                 // Isotope frames and payloads are composed with a material tint at runtime.
                 if (previous != null && !(key.startsWith("item/isotopes/") && previous.startsWith("item/isotopes/")))
@@ -102,14 +116,34 @@ public final class CheckArtwork {
             checkRecipeMarks(zip, args[1]);
             if (args.length >= 3) checkParts(zip, args[1], Path.of(args[2]));
         }
-        if (icons == 0 || layers == 0 || masks == 0 || parts == 0 || fronts == 0)
+        if (icons == 0 || layers == 0 || masks == 0 || parts == 0 || fronts == 0 || surfaces == 0 || lights == 0)
             throw new IOException("Missing artwork in " + args[0]);
+        System.out.printf("Checked %d LabPBR surfaces and %d emissive decals%n", surfaces, lights);
         System.out.printf("Checked four states on %d individual and %d shared machine designs at four sampling offsets%n",
                 fronts, families.size() - fronts);
         System.out.printf("Checked %d distinct static sprites, %d item layers, %d machine layers, %d glow masks, " +
                         "%d animations, %d fluid frames, %d part layers, %d progress bars and %d inventory-size samples%n",
                 drawings.size(), icons, layers, masks, animations, fluidFrames.size(), parts, ProgressBars.NAMES.size(),
                 small.size());
+    }
+
+    private static void checkSurface(ZipFile zip, String key, String resources, int[] pixels, boolean lit)
+            throws IOException {
+        int[] specular = read(zip, key + "_s", resources, 32, 32);
+        int[] normal = lit ? null : read(zip, key + "_n", resources, 32, 32);
+        for (int i = 0; i < pixels.length; i++) {
+            int n = lit ? BlockMaterials.FLAT : normal[i], s = specular[i];
+            if ((pixels[i] >>> 24) == 0) {
+                if (n != BlockMaterials.FLAT || s != 0) throw new IOException("Material outside " + key);
+                continue;
+            }
+            int dx = 2 * (n >> 16 & 255) - 255, dy = 2 * (n >> 8 & 255) - 255;
+            int emission = s >>> 24;
+            if (dx * dx + dy * dy > 255 * 255 || n >>> 24 != 255 || (n & 255) < 192)
+                throw new IOException("Invalid tangent normal, height or occlusion for " + key);
+            if ((s >> 16 & 255) == 0 || (s >> 8 & 255) == 0 || emission == 255 || (emission > 0) != lit)
+                throw new IOException("Wrong finish or light mask for " + key);
+        }
     }
 
     private static void checkParts(ZipFile zip, String resources, Path manifest) throws IOException {

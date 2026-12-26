@@ -140,7 +140,7 @@ final class IndustrialBlocks {
     }
 
     // Five TransparentBlock models use optical or containment names instead of the glass suffix.
-    private static boolean isWindow(String name) {
+    static boolean isWindow(String name) {
         return name.endsWith("_glass") || switch (name) {
             case "antimatter_containment_casing", "hawking_radiation_realignment_focus", "the_solaris_lens",
                  "laser_casing", "spatially_transcendent_gravitational_lens_block" -> true;

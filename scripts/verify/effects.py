@@ -10,7 +10,7 @@ from workspace import LOGS, PACK, digest, gradle, logged
 
 
 def set_shader(client, shaderpacks, mode):
-    """Turns shaders off, or on with an unchanged copy of the pinned Photon."""
+    """Use the shipped Photon defaults, independent of the staged player's options."""
     config = client / 'config/iris.properties'
     if mode == 'off':
         config.write_text('enableShaders=false\n')
@@ -23,6 +23,7 @@ def set_shader(client, shaderpacks, mode):
         raise ValueError(f'Staged {staged.name} does not match the Photon pin.')
     (client / 'shaderpacks').mkdir()
     staged.copy_into(client / 'shaderpacks')
+    (PACK / 'shaderpacks' / (staged.name + '.txt')).copy_into(client / 'shaderpacks')
     config.write_text(f'enableShaders=true\nshaderPack={staged.name}\n')
 
 

@@ -35,8 +35,9 @@ public final class Artwork {
             if (args.length < 3 || !Files.isRegularFile(Path.of(args[2], key + ".png"))) paths.add(key);
         }
         Path output = Path.of(args[1]);
+        Path overrides = args.length >= 3 ? Path.of(args[2]) : null;
         Files.createDirectories(output.getParent());
-        int animated = 0, fluids = 0;
+        int animated = 0, fluids = 0, materials = 0;
         try (var zip = new ZipOutputStream(Files.newOutputStream(output))) {
             for (String key : paths) {
                 if (!key.matches("(block|item|entity/equipment|gui/progress_bar|gui/recipe)/[a-z0-9_./-]+") || key.contains(".."))
@@ -46,20 +47,35 @@ public final class Artwork {
                 boolean fluid = key.startsWith("block/fluid/") || key.startsWith("block/fluids/");
                 var image = fluid ? FluidArt.sprite(key) : effect ? Effects.sprite(key, mask)
                         : key.startsWith("entity/equipment/") ? Equipment.insulation(key) : paint(key);
-                var png = new ByteArrayOutputStream();
-                ImageIO.write(image, "png", png);
-                var file = "assets/gtoceum_core/textures/" + key + ".png";
-                put(zip, file, png.toByteArray());
+                sprite(zip, key, image);
+                if (BlockMaterials.supports(key)) {
+                    var maps = new BlockMaterials(key, image);
+                    if (maps.normals != null) materials += companion(zip, key + "_n", maps.normals, overrides);
+                    materials += companion(zip, key + "_s", maps.specular, overrides);
+                }
                 if (fluid || effect && !mask) {
-                    put(zip, file + ".mcmeta", ("{\"animation\":{\"frametime\":" + (fluid ? 2 : 3) + ",\"interpolate\":true}}\n")
-                            .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                    String timing = "{\"animation\":{\"frametime\":" + (fluid ? 2 : 3) + ",\"interpolate\":true}}\n";
+                    put(zip, "assets/gtoceum_core/textures/" + key + ".png.mcmeta",
+                            timing.getBytes(java.nio.charset.StandardCharsets.UTF_8));
                     if (fluid) fluids++;
                     else animated++;
                 }
             }
         }
-        System.out.printf("Built %d original pack sprites including %d animated items and %d fluid sheets%n",
-                paths.size(), animated, fluids);
+        System.out.printf("Built %d original sprites including %d animated items and %d fluid sheets, plus %d LabPBR maps%n",
+                paths.size(), animated, fluids, materials);
+    }
+
+    private static int companion(ZipOutputStream zip, String key, BufferedImage image, Path overrides) throws IOException {
+        if (overrides != null && Files.isRegularFile(overrides.resolve(key + ".png"))) return 0;
+        sprite(zip, key, image);
+        return 1;
+    }
+
+    private static void sprite(ZipOutputStream zip, String key, BufferedImage image) throws IOException {
+        var png = new ByteArrayOutputStream();
+        ImageIO.write(image, "png", png);
+        put(zip, "assets/gtoceum_core/textures/" + key + ".png", png.toByteArray());
     }
 
     private static void put(ZipOutputStream zip, String name, byte[] data) throws IOException {
@@ -101,8 +117,7 @@ public final class Artwork {
             else if (key.contains("/overlay_")) MachineFaces.draw(key, art.g);
             else if (key.startsWith("block/cover/")) new Covers(art.g).mounted(key.substring(12));
             else if (key.startsWith("block/ae/")) new NetworkIcons(art.g).face(key.substring(9));
-            else if (key.startsWith("block/stone/") || key.startsWith("block/sand/") || key.endsWith("_obsidian")
-                    || key.equals("block/polished_andesite") || key.equals("block/star_stone")) art.grain(key);
+            else if (BlockMaterials.terrain(key)) art.grain(key);
             else IndustrialBlocks.draw(key, art.g);
         } finally {
             art.g.dispose();

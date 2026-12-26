@@ -12,6 +12,26 @@ Run `.\dev.ps1 pastoral-compat` to create `local/dev/pastoral-compat.zip` from t
 
 The companion ships with its [credits](../../resources/pastoral-compat/NOTICE.md) and [CC BY-NC-SA 4.0 license](../../resources/pastoral-compat/LICENSE). These terms also apply to its drawing code.
 
+## Surface lighting
+
+Fresh clients use [Photon's material settings](configuration.md#photon) with normal and specular mapping on and parallax off.
+Existing profiles keep their shader settings. In **Shader Pack Settings → Materials**, enable **Normal Mapping** and
+**Specular Mapping** and keep **Resource Pack Settings → Texture Format** on **labPBR**. Turn both maps off to compare
+lighting on the original color textures. Iris can allocate two additional texture atlases with these settings.
+
+| Artwork | Material maps | What to check |
+| --- | --- | --- |
+| Pastoral Beta 1.6.4 | 614 pairs for the base pack's own tiles | Stone, deepslate, planks, concrete, metals, glass and ores. The companion ships relief derived from Pastoral and leaves the original colors in the upstream ZIP. |
+| Pastoral Compat | 1,375 pairs covering every modded block sprite | Mineral facets continue across the two tint masks and painted highlights. Animated maps follow the original frame order. |
+| Core industrial blocks | 3,542 normal and specular pairs plus 3,004 emissive masks | Casing edges catch the light. A controller's symbol sits under flat glass. Status marks and coil lights follow their existing cutouts. |
+
+The [companion generator](../../resources/pastoral-compat/src/pbr.mjs) and [Core artwork generator](../../core/src/artwork/java/dev/gtoceum/artwork/BlockMaterials.java)
+write LabPBR 1.3 siblings next to each color sprite. In `_n.png`, red and green give the tangent direction,
+blue gives occlusion and alpha stays at full height so the ore and host line up. In `_s.png`, red controls
+smoothness, green controls reflectance or selects a metal, blue controls porosity or scattering and alpha
+controls emission. Keep RGB intact at zero alpha. Light-only machine decals use a flat normal and need just
+`_s.png`. No material maps are added to item icons, fluid sheets or GUI sprites.
+
 ## Mineral textures
 
 Pastoral Compat uses [Mineralogy's existing artwork groups](../../mods/gregtech-mineralogy/RESOURCE_PACKS.md).
@@ -35,6 +55,8 @@ Run `.\dev.ps1 pastoral-compat --gallery` to build the ZIP, verify the artwork a
 Mineralogy catalog from `compileMineralCatalog` or the mod JAR. Search by mineral, family or group,
 filter by host rock and select **With item art** to compare the grades. The vanilla rock samples are
 illustrations. In game, the active resource packs supply those textures.
+Select a rock or an ore in the gallery to view its normal map, smoothness and emission or move a light across it.
+The offline preview reads the exported maps and uses a single light. Check shadows, reflections and glow in a client.
 
 ## Where the artwork lives
 
@@ -119,7 +141,7 @@ The Digital Miner's settings have a button that shows its mining area. The Water
 
 Add an effect in [EffectKind](../../core/src/main/java/dev/gtoceum/core/client/effect/EffectKind.java) with its view distance and reach. Converted machines take theirs from the `EFFECTS` table in the machine converter. Hand-written machines call `.effect("name")`.
 
-`.\dev.ps1 verify-effects` stages the pack, builds the machines in a disposable world and presents them as running to the client. The default run uses a fresh copy of the pinned Photon ZIP with its default settings. `--shaders off` disables shaders for that run. `--shaders both` runs the two clients in sequence. Each run checks the Iris state and GregTech render path at capture time and requires a screenshot for each selected machine.
+`.\dev.ps1 verify-effects` stages the pack, builds the machines in a disposable world and presents them as running to the client. The default run uses the pinned Photon ZIP and the pack's shipped material settings. It ignores personal shader options. `--shaders off` disables shaders for that run. `--shaders both` runs the two clients in sequence. Each run checks the Iris state and GregTech render path at capture time and requires a screenshot for each selected machine.
 
 For a focused comparison, use `.\dev.ps1 verify-effects --shaders both --only "star,eye_of_harmony,black_hole,fusion,fusion_ring,vortex,assembly_beams"`. Add `--reuse` only when the current mods are already staged. Compare `local/dev/verify-effects-<name>.png` with `local/dev/verify-effects-off-<name>.png`. Check that the beam keeps its blue tint, the star has surface detail, and the ring and vortex have no seams. A passing capture cannot certify those visual details.
 
