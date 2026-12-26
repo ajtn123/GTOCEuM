@@ -159,6 +159,11 @@ def read_veins(out):
 
     def emit(source, folder, layer, dimension):
         name, data = vein_data(source, f'{NAMESPACE}:{layer}', dimension)
+        if layer == 'overworld':
+            # Anchor the two crystal dikes at the positions shown by GregTech's prospectors.
+            if data['generator']['type'] != 'gtceu:dike':
+                raise ValueError(f'Review the changed Overworld generator for {name}')
+            data['generator']['type'] = 'gregtech_mineralogy:dike'
         out.json(RESOURCES / folder / f'{NAMESPACE}/gtceu/ore_vein/{layer}/{name}.json', data)
 
     def emit_magic(source, *target):

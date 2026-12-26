@@ -4,10 +4,9 @@ package dev.gtoceum.core.ae;
 import java.util.Set;
 
 import appeng.core.definitions.AEBlocks;
+import cc.aoii.mineralogy.VeinPools;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
-import com.gregtechceu.gtceu.api.data.worldgen.SimpleWorldGenLayer;
-import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import dev.gtoceum.core.CoreRegistration;
 import dev.gtoceum.core.GtoceumCore;
@@ -35,10 +34,8 @@ import net.minecraft.world.phys.BlockHitResult;
 public final class AncientWorld extends Feature<NoneFeatureConfiguration> {
     public static final ResourceKey<Level> DIMENSION = ResourceKey.create(Registries.DIMENSION, GtoceumCore.id("ancient_world"));
     public static void registerOreLayer() {
-        var id = DIMENSION.identifier();
-        CoreRegistration.REGISTRATE.simple(id.getPath(), GTRegistries.Keys.WORLD_GEN_LAYER,
-                () -> new SimpleWorldGenLayer(id, () -> new TagMatchTest(TagKey.create(Registries.BLOCK,
-                        GtoceumCore.id("ancient_ore_replaceables"))), Set.of(DIMENSION)));
+        VeinPools.registerLayer(CoreRegistration.REGISTRATE, DIMENSION.identifier().getPath(), DIMENSION,
+                () -> new TagMatchTest(TagKey.create(Registries.BLOCK, GtoceumCore.id("ancient_ore_replaceables"))));
     }
 
     private final boolean certus;

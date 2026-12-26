@@ -35,6 +35,7 @@ class Mod(NamedTuple):
 MODS = [
     Mod('mods/modularui', 'modularui-*.jar', side='', published=True),  # Is inside GregTech Modern's JAR.
     Mod('mods/gregtech-modern', 'gtceu-26.1.2-*.jar', published=True),
+    Mod('mods/gregtech-mineralogy', 'gregtech-mineralogy-*.jar'),
     Mod('mods/applied-energistics-2', 'appliedenergistics2-*-gto.jar', published=True,
         replaces='applied-energistics-2.pw.toml'),
     # Ars Meteorites reads Ars Nouveau's shaded JAR, which publishing also builds.

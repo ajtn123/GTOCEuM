@@ -70,9 +70,18 @@ def extractNestedLibraries = tasks.register('extractNestedLibraries', Sync) {
 }
 
 dependencies {
+    // `dev.ps1 build` builds these local JARs before core.
+    def builtMod = { String project, String name ->
+        fileTree("../mods/${project}/build/libs") {
+            include "${name}-*.jar"
+            exclude '*-sources.jar', '*-javadoc.jar', '*-raw.jar'
+        }
+    }
     def gregtech = "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
+    def mineralogy = builtMod('gregtech-mineralogy', 'gregtech-mineralogy')
     def ae2 = "org.appliedenergistics:appliedenergistics2:${ae2_version}"
     compileOnly gregtech
+    compileOnly mineralogy
     // GregTech Modern only needs ModularUI at runtime, so its metadata leaves it out of compiling.
     compileOnly "brachy.modularui:modularui-mc${minecraft_version}:${modularui_version}"
     compileOnly ae2
@@ -80,16 +89,10 @@ dependencies {
     // A staged pack brings its own copies.
     if (!providers.gradleProperty('game_run_root').isPresent()) {
         localRuntime gregtech
+        localRuntime mineralogy
         localRuntime ae2
     }
 
-    // `dev.ps1 build` builds these two before core.
-    def builtMod = { String project, String name ->
-        fileTree("../mods/${project}/build/libs") {
-            include "${name}-*.jar"
-            exclude '*-sources.jar'
-        }
-    }
     compileOnly builtMod('ars-meteorites', 'arsmeteorites') // Only the optional Saturn Ring feature calls its registry.
     gameTestCompileOnly builtMod('betterp2p', 'betterp2p') // Only BetterP2pClient uses its screen and packets.
 

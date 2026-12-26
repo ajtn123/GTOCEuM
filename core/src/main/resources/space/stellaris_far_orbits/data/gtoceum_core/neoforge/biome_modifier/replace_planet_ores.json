@@ -1,5 +1,5 @@
 {
-  "type": "neoforge:remove_features",
+  "type": "gregtech_mineralogy:ore_placements",
   "biomes": [
     "stellaris_far_orbits:glacio_ice_peaks",
     "stellaris_far_orbits:glacio_snowy_barrens",
@@ -7,7 +7,7 @@
     "stellaris_far_orbits:infernal_venus_barrens",
     "stellaris_far_orbits:venus_wastelands"
   ],
-  "features": [
+  "remove": [
     "stellaris_far_orbits:glacio_coal_ore",
     "stellaris_far_orbits:glacio_copper_ore",
     "stellaris_far_orbits:glacio_iron_ore",

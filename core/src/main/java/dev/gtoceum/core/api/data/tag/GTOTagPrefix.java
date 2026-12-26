@@ -18,6 +18,7 @@ package dev.gtoceum.core.api.data.tag;
 
 import java.util.regex.Pattern;
 
+import cc.aoii.mineralogy.VeinPools;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.gregtechceu.gtceu.api.data.chemical.material.event.PostMaterialEvent;
@@ -28,14 +29,11 @@ import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.item.TagPrefixItem;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.TagPrefixEntry;
-import com.gregtechceu.gtceu.api.data.worldgen.SimpleWorldGenLayer;
-import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import dev.gtoceum.core.GtoceumCore;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
-import java.util.Set;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.BlockTags;
@@ -263,9 +261,8 @@ public final class GTOTagPrefix {
         PlanetaryOres.init();
         dev.gtoceum.core.ae.AncientWorld.registerOreLayer();
         // GTOCore's elemental crystal dikes span stone and deepslate, like its all-host Overworld layer.
-        REGISTRATE.simple("overworld", GTRegistries.Keys.WORLD_GEN_LAYER,
-                () -> new SimpleWorldGenLayer(GtoceumCore.id("overworld"), () -> new TagMatchTest(TagKey.create(
-                        Registries.BLOCK, GtoceumCore.id("overworld_ore_replaceables"))), Set.of(Level.OVERWORLD)));
+        VeinPools.registerLayer(REGISTRATE, "overworld", Level.OVERWORLD,
+                () -> new TagMatchTest(TagKey.create(Registries.BLOCK, GtoceumCore.id("overworld_ore_replaceables"))));
     }
 
     /**

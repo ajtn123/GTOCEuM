@@ -15,6 +15,10 @@
 	path = mods/gregtech-modern
 	url = https://github.com/ajtn123/GregTech-Modern.git
 	branch = 26.1.2-gto
+[submodule "mods/gregtech-mineralogy"]
+	path = mods/gregtech-mineralogy
+	url = https://github.com/ajtn123/GregTech-Mineralogy.git
+	branch = 26.1.2
 
 [submodule "mods/ars-nouveau"]
 	path = mods/ars-nouveau

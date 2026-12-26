@@ -2,14 +2,14 @@
 // src/main/java/com/gtocore/api/data/tag/GTOTagPrefix.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Resolve host stone lazily by ID and restrict Modern's ore blocks to actual vein materials.
+// Changes: Resolve host stone lazily by ID and give Mineralogy the vein layers and allowed ore materials.
 package dev.gtoceum.core.api.space;
 
+import cc.aoii.mineralogy.OreHosts;
+import cc.aoii.mineralogy.VeinPools;
 import com.gregtechceu.gtceu.api.block.OreBlock;
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconType;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
-import com.gregtechceu.gtceu.api.data.worldgen.SimpleWorldGenLayer;
-import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.TagPrefixEntry;
 import com.gregtechceu.gtceu.utils.TagUtil;
@@ -36,7 +36,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
 
@@ -69,22 +68,20 @@ public final class PlanetaryOres {
         for (var body : SpaceBody.values()) {
             if (!body.installed() || (body != SpaceBody.BARNARDA_C && PlanetaryMaterials.forBody(body).isEmpty())) continue;
             var stone = body.surface().identifier().withSuffix("_stone");
-            REGISTRATE.simple(body.path(), GTRegistries.Keys.WORLD_GEN_LAYER,
-                    () -> new SimpleWorldGenLayer(GtoceumCore.id(body.path()),
-                            () -> body == SpaceBody.GLACIO || body == SpaceBody.MOON ?
-                                    new TagMatchTest(TagKey.create(Registries.BLOCK,
-                                            GtoceumCore.id(body.path() + "_ore_replaceables"))) :
-                                    new BlockMatchTest(body == SpaceBody.BARNARDA_C ? Blocks.STONE :
-                                    BuiltInRegistries.BLOCK.getValue(stone)), Set.of(body.surface())));
+            VeinPools.registerLayer(REGISTRATE, body.path(), body.surface(),
+                    () -> body == SpaceBody.GLACIO || body == SpaceBody.MOON ?
+                            new TagMatchTest(TagKey.create(Registries.BLOCK,
+                                    GtoceumCore.id(body.path() + "_ore_replaceables"))) :
+                            new BlockMatchTest(body == SpaceBody.BARNARDA_C ? Blocks.STONE :
+                                    BuiltInRegistries.BLOCK.getValue(stone)));
             if (body == SpaceBody.BARNARDA_C) continue;
             PREFIXES.put(body, prefix(stone.getPath(), stone,
                     Character.toUpperCase(body.path().charAt(0)) + body.path().substring(1)));
         }
         if (!alfheimInstalled()) return;
         var livingrock = Identifier.fromNamespaceAndPath("botania", "livingrock");
-        REGISTRATE.simple("alfheim", GTRegistries.Keys.WORLD_GEN_LAYER,
-                () -> new SimpleWorldGenLayer(GtoceumCore.id("alfheim"),
-                        () -> new BlockMatchTest(BuiltInRegistries.BLOCK.getValue(livingrock)), Set.of(ALFHEIM)));
+        VeinPools.registerLayer(REGISTRATE, "alfheim", ALFHEIM,
+                () -> new BlockMatchTest(BuiltInRegistries.BLOCK.getValue(livingrock)));
         alfheim = prefix("living_rock", livingrock, "Livingrock");
     }
 
@@ -112,10 +109,7 @@ public final class PlanetaryOres {
     }
 
     private static void restrict(TagPrefixEntry entry, Set<MaterialRegistryEntry> materials) {
-        var allowed = materials.stream().map(holder -> holder.get()).collect(Collectors.toSet());
-        for (var material : GTRegistries.MATERIALS) {
-            if (!allowed.contains(material)) entry.value().setIgnored(material);
-        }
+        OreHosts.restrict(entry.value(), materials.stream().map(MaterialRegistryEntry::get).toList());
     }
 
     public static @Nullable TagPrefix prefix(SpaceBody body) {

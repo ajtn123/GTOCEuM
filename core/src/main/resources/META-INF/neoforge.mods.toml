@@ -100,3 +100,10 @@ type = "required"
 versionRange = "[${gtceu_version},)"
 ordering = "AFTER"
 side = "BOTH"
+
+[[dependencies.gtoceum_core]]
+modId = "gregtech_mineralogy"
+type = "required"
+versionRange = "[0.1.0-dev,)"
+ordering = "AFTER"
+side = "BOTH"

@@ -23,7 +23,7 @@
     }
   },
   "generator": {
-    "type": "gtceu:dike",
+    "type": "gregtech_mineralogy:dike",
     "min_y": -60,
     "max_y": 20,
     "blocks": [
