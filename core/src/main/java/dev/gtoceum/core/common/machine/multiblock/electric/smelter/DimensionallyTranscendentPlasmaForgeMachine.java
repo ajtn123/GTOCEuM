@@ -2,7 +2,7 @@
 // Source: src/main/java/com/gtocore/common/machine/multiblock/electric/smelter/DimensionallyTranscendentPlasmaForgeMachine.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Read the matched coil states from the Modern pattern cache and reject mixed coils.
+// Changes: Check the matched coil states, reject mixed coils and share the Uruium limit with the viewer.
 package dev.gtoceum.core.common.machine.multiblock.electric.smelter;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
@@ -17,6 +17,7 @@ import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 
 public final class DimensionallyTranscendentPlasmaForgeMachine extends CoilCrossRecipeMultiblockMachine {
+    public static final int URUIUM_TEMPERATURE = 32_000;
     @SyncToClient private boolean uruium;
 
     public DimensionallyTranscendentPlasmaForgeMachine(BlockEntityCreationInfo info) {
@@ -49,7 +50,7 @@ public final class DimensionallyTranscendentPlasmaForgeMachine extends CoilCross
         getSyncDataHolder().markClientSyncFieldDirty("uruium");
     }
 
-    @Override public int getTemperature() { return uruium ? 32000 : super.getTemperature(); }
+    @Override public int getTemperature() { return uruium ? URUIUM_TEMPERATURE : super.getTemperature(); }
 
     @Override
     public @Nullable Component rejectRecipe(GTRecipe recipe) {

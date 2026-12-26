@@ -155,6 +155,22 @@ gtoceum_core:
     work: 扫描后 %s → %s CWU
     needs: "%s 项前置研究 • %s 类研究点数"
     parameters: 工艺参数（%s）
+    simulation_tier: 模拟等级 %s
+    water_tier: 净化阶段 %s
+    base_coils: 这些线圈无需电压加成即可达到所需温度。
+    coil_heat: 此配方仅计算线圈自身的温度。
+    spool_hatch: 将此线轴装入线轴仓。
+    pulse_cost: 每次共振的基础消耗。配方等级越高，共振之花的消耗越少。
+    pulse_item: 每 %2$s 刻消耗 %1$s 个
+    pulse_fluid: 每 %2$s 刻消耗 %1$s mB
+    charge: 电荷量 %s
+    pairing: 选择电解质相同、电荷相反的两个半反应。隔膜须允许所需离子通过。
+    fuel_energy: 燃料能量 %s EU
+    charge_density: 储能密度 %s EU/mB
+    ion_in: 所需离子
+    ion_out: 产生离子
+    no_ions: 无
+    ion_amount: "%s × %s"
     discovery: 发现%s • 星际工程学 +%s
     once: 每个团队只能发现一次。返还空白芯片。
     survey: 探测%s • 引擎等级 %s

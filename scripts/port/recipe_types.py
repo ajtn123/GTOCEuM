@@ -18,6 +18,27 @@ RENAMED_BARS = {'PROGRESS_BAR_CIRCUIT': 'PROGRESS_CIRCUIT_ASSEMBLER'}
 CUSTOM_BARS = {'ARC_FURNACE', 'UNPACKER', 'REPLICATOR', 'RECYCLER', 'MINING_MODULE', 'DRILLING_MODULE'}
 ARROWS = {'PROGRESS_BAR_ARROW', 'PROGRESS_BAR_ARROW_MULTIPLE'}
 IMPLICIT_ARROWS = {'electric_implosion_compressor', 'neutron_activator', 'mana_heater', 'f1a1b'}
+# Only stable input positions get permanent backgrounds. RecipeMark identifies reusable inputs after GT binds them.
+INPUT_MARKS = {
+    'radiation_hatch': ('RADIATION',),
+    'fission_reactor': ('RADIATION',),
+    'neutron_irradiation': ('SAMPLE',),
+    'crystal_scan': ('CRYSTAL',),
+    'data_form_density_testing': ('SAMPLE', 'SELECTOR'),
+    'bio_research': ('CULTURE', 'SAMPLE'),
+    'world_data_scanner': ('SELECTOR', 'CARRIER', 'SAMPLE'),
+    'satellite_launch': ('SATELLITE', 'CARRIER', 'DRIVE', 'SELECTOR'),
+    'cosmos_simulation': ('CARRIER',),
+}
+GRID_LAYOUTS = {
+    'SINGLE_ROW': 'LAUNCH', 'HEAT_EXCHANGER_LAYOUT': 'HEAT_EXCHANGER', 'COMPONENT_ASSEMBLY': 'COMPONENTS',
+    'WIDE_OUTPUT': 'WIDE', 'ASSEMBLY_LINE': 'ASSEMBLY', 'PRECISION_ASSEMBLER': 'PRECISION',
+    'DIMENSIONAL_FOCUS_ENGRAVING_ARRAY': 'ENGRAVING',
+}
+DETAILS = {
+    'dimensionally_transcendent_plasma_forge': 'plasmaForge', 'cosmos_simulation': 'simulation',
+    'drawing': 'drawing', 'water_purification_plant': 'purification', 'elemental_resonance': 'resonance',
+}
 # GT loops a recipe sound for the whole working state. Use a running press instead of a repeated explosion.
 MACHINE_LOOPS = {'electric_implosion_compressor', 'dimensionally_transcendent_plasma_forge', 'super_particle_collider'}
 # Keep the electrical crackle for arcs, lasers, plasma and discharges. Match other uses to their mechanisms.
@@ -60,6 +81,8 @@ CHANGES = [
     'are circular, as GregTech Modern 8\'s own are. Slot overlays name their slots: GTOCore\'s "last slot" overlays '
     "become ranges over the recipe type's slots.",
     "Visible types with a generic arrow or no explicit bar use an illustrated Core progress strip.",
+    "RecipeLayouts arranges ordinary and half-cell ingredients. RecipeDetails shows temperature, spools, tiers "
+    "and resonance. RecipeMark supplies fixed and content-dependent slot backgrounds.",
     "Three Core machine loops and process-specific GregTech sounds replace the explosion, the two upstream "
     "recordings and uses of ARC outside electrical processes.",
 ]
@@ -75,6 +98,9 @@ import com.gregtechceu.gtceu.common.data.GCYMRecipeTypes;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.data.GTSoundEntries;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
+import dev.gtoceum.core.common.recipe.RecipeDetails;
+import dev.gtoceum.core.common.recipe.RecipeLayouts;
+import dev.gtoceum.core.common.recipe.RecipeMark;
 
 import static com.gregtechceu.gtceu.common.data.GTRecipeTypes.*;
 import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
@@ -191,14 +217,15 @@ class RecipeTypes:
         group = args[-1]
         if helper == 'halfReactionType':
             group = 'MULTIBLOCK'
-            self.left_out.setdefault('half reaction UI', []).append(field)
         calls = method_calls(chain)
         if field in SIZES:
             calls = [(name, SIZES[field] if name == 'setMaxIOSize' else arg) for name, arg in calls]
         if field == 'SATELLITE_LAUNCH_RECIPES':
             calls = [(name, arg) for name, arg in calls if name != 'setXEIVisible']  # Surveys are visible.
         sizes = [int(size) for size in split_args(dict(calls).get('setMaxIOSize', '0, 0, 0, 0'))]
-        builder, ui = [], ''
+        builder, ui, panels = [], '', []
+        if helper == 'halfReactionType':
+            panels.append('.customRecipeTypeUI(RecipeLayouts.HALF_REACTION)')
         for name, arg in calls:
             if name == 'setSound' and recipe in MACHINE_LOOPS:
                 builder.append(f'.setSound(REGISTRATE.sound("{recipe}").register())')
@@ -213,12 +240,27 @@ class RecipeTypes:
                 ui += self.progress(arg, field, recipe)
             elif name == 'setSlotOverlay':
                 ui += self.overlay(arg, sizes, field)
+            elif name == 'setSlotLayout':
+                panels.append(f'.customRecipeTypeUI(RecipeLayouts.{GRID_LAYOUTS[arg.split(".")[-1]]})')
+            elif name == 'setUiBuilder':
+                detail = 'coil' if arg.endswith('COIL_UI') else DETAILS[recipe]
+                panels.append(f'.addRecipeUIModifier(RecipeDetails::{detail})')
+            elif name == 'addDataInfo' and arg in {'TEMPERATURE', 'COIL'} and 'setUiBuilder' in dict(calls):
+                continue  # RecipeDetails displays the temperature and matching coils together.
+            elif helper == 'halfReactionType' and (name == 'setPlaceholderEnergy' or
+                                                   name == 'addDataProperty' and 'CONVERTED_ENERGY' in arg):
+                continue  # The viewer shows what the charged fluid stores, or what the fuel contributes.
             else:
                 self.left_out.setdefault(name, []).append(field)
         if recipe in IMPLICIT_ARROWS and 'setProgressBar' not in dict(calls):
             ui += f'.setProgressBar(ProgressBarTextures.bar("{recipe}"))'
-        if ui:
-            builder.append(f'.UI(b -> b{ui})')
+        for i, mark in enumerate(INPUT_MARKS.get(recipe, ())):
+            if i >= sizes[0]:
+                raise ValueError(f'Missing item input {i} on {recipe}')
+            panels.append(f'.setItemSlotOverlay(IO.IN, {i}, RecipeMark.{mark}.overlay)')
+        if ui or panels:
+            additions = ''.join(f'\n                    {line}' for line in panels)
+            builder.append(f'.UI(b -> b{ui}{additions})')
         self.declarations.append(
             f'    public static final GTRecipeTypeEntry {field} = register("{recipe}", {group})'
             + ''.join(f'\n            {line}' for line in [*builder, '.register();']))

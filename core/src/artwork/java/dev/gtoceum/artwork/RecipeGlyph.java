@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.artwork;
 
+import java.awt.image.BufferedImage;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -14,6 +15,20 @@ import java.util.Objects;
 
 /** Two texels per cell, leaving room for a one-texel keyline on either side of the drawing. */
 record RecipeGlyph(int accent, String cells, int width) {
+    static final String PREFIX = "gui/recipe/";
+    static final Map<String, RecipeGlyph> MARKS = read("/recipe_marks.txt", 7);
+
+    BufferedImage slot() {
+        var image = new BufferedImage(18, 18, BufferedImage.TYPE_INT_ARGB);
+        var g = image.createGraphics();
+        try {
+            paint(new Icon(g) {}, 2, 2, true);
+        } finally {
+            g.dispose();
+        }
+        return image;
+    }
+
     static Map<String, RecipeGlyph> read(String resource, int width) {
         var drawings = new LinkedHashMap<String, RecipeGlyph>();
         var shapes = new HashSet<String>();

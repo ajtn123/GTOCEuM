@@ -2,7 +2,7 @@
 // src/main/java/com/gtocore/api/electrochemistry/HalfReaction.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Store ions and the fuel role in Modern recipe data for plating and charging.
+// Changes: Store ions and the fuel role in Modern recipe data and expose both immutable sides to the viewer.
 package dev.gtoceum.core.api.electrochemistry;
 
 import net.minecraft.nbt.CompoundTag;
@@ -45,6 +45,10 @@ public final class HalfReaction {
     public boolean fuel() {
         return fuel;
     }
+
+    public ElectrolyteType electrolyte() { return electrolyte; }
+    public Map<Ions, Long> required() { return required; }
+    public Map<Ions, Long> produced() { return produced; }
 
     public boolean canSupply(long batches, HalfReaction other, long otherBatches) {
         if (electrolyte != other.electrolyte) return false;

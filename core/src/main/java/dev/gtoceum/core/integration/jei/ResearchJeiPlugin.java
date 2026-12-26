@@ -8,6 +8,7 @@ import dev.gtoceum.core.api.research.ResearchTemplate;
 import dev.gtoceum.core.common.data.machines.ExResearchMachines;
 import dev.gtoceum.core.common.item.EssenceItem;
 import dev.gtoceum.core.common.recipe.NaniteCategories;
+import dev.gtoceum.core.common.recipe.RecipeMark;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -50,8 +51,11 @@ public final class ResearchJeiPlugin implements IModPlugin {
         var modules = NaniteCategories.modules();
         for (int i = 0; i < modules.size(); i++)
             NaniteCategories.forModule(i + 1).setIcon(new CategoryIcon(modules.get(i).asStack()));
-        var icon = registry.getJeiHelpers().getGuiHelper().createDrawableItemStack(ExResearchMachines.DATA_CENTER.asStack());
-        registry.addRecipeCategories(new Category(icon));
+        var gui = registry.getJeiHelpers().getGuiHelper();
+        var icon = gui.createDrawableItemStack(ExResearchMachines.DATA_CENTER.asStack());
+        var sample = gui.drawableBuilder(RecipeMark.SAMPLE.location, 0, 0, 18, 18).setTextureSize(18, 18).build();
+        var carrier = gui.drawableBuilder(RecipeMark.CARRIER.location, 0, 0, 18, 18).setTextureSize(18, 18).build();
+        registry.addRecipeCategories(new Category(icon, sample, carrier));
     }
 
     @Override public void registerItemSubtypes(ISubtypeRegistration registry) {
@@ -92,7 +96,7 @@ public final class ResearchJeiPlugin implements IModPlugin {
         return Component.translatable("gtoceum_core.jei." + name, args);
     }
 
-    private record Category(IDrawable icon) implements IRecipeCategory<ResearchGuide> {
+    private record Category(IDrawable icon, IDrawable sample, IDrawable carrier) implements IRecipeCategory<ResearchGuide> {
         @Override public RecipeType<ResearchGuide> getRecipeType() { return TYPE; }
         @Override public Component getTitle() { return text("research"); }
         @Override public IDrawable getIcon() { return icon; }
@@ -132,8 +136,14 @@ public final class ResearchJeiPlugin implements IModPlugin {
             details.add(Component.translatable("gtoceum_core.tree.scan", node.scanName()));
             details.add(Component.translatable("gtoceum_core.tree.work", node.requiredWork(false), node.requiredWork(true)));
             extras.addText(node.title(), 166, 10).setPosition(3, 2).setTooltip(details);
-            extras.addText(text("scan"), 57, 10).setPosition(3, 12).setTooltip(node.scanName());
-            if (page.recordsTemplates) extras.addText(text("carrier"), 56, 10).setPosition(63, 12);
+            if (page.hasSample()) {
+                extras.addText(text("scan"), 57, 10).setPosition(3, 12).setTooltip(node.scanName());
+                extras.addDrawableWidget(sample).setPosition(24, 22).setTooltip(text("discount"));
+            }
+            if (page.recordsTemplates) {
+                extras.addText(text("carrier"), 56, 10).setPosition(63, 12);
+                extras.addDrawableWidget(carrier).setPosition(84, 22).setTooltip(text("record"));
+            }
             if (page.hasProducts()) extras.addText(text("unlocks"), 48, 10).setPosition(123, 12);
             extras.addText(text("work", node.requiredWork(false), node.requiredWork(true)), 166, 10)
                     .setPosition(3, 44).setTooltip(details);

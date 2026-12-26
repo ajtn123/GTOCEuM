@@ -6,9 +6,27 @@ Core has GTOCore's recipes at its normal difficulty. `.\dev.ps1 port-recipe-type
 
 GTOCore's 149 own recipe types register under `gtoceum_core`, in GTOCore's groups. They keep slots, EU direction, sounds, defaults, recipe viewer visibility and research slots. 104 recipe types use 101 original progress bars. The other visible types keep GregTech Modern 8's specialised bars, including its circular mixer and bath.
 
-GTOLib's own viewer pages and slot layouts, the half-reaction screen of the electrochemical types and GTOCore's edits to GregTech's own types are listed in the header of `GTORecipeTypes`. `RecipeTypeModify` sets the slot limits that matter and the crystal scanner. The wiremill keeps its second input for the circuit selector. Cutter and circuit assembler work as in GregTech Modern 8.
+The header of `GTORecipeTypes` lists upstream options the converter still omits. `RecipeTypeModify` sets the slot limits that matter and the crystal scanner. The wiremill keeps its second input for the circuit selector. Cutter and circuit assembler work as in GregTech Modern 8.
 
 The Electric Implosion Compressor, Dimensionally Transcendent Plasma Forge and Super Particle Collider have original mono loops with English and Chinese subtitles. GregTech plays them from the working block until it stops or unloads. The recipe type converter assigns 35 processes a more specific GregTech sound, such as computation for a scan and a centrifuge for plasma separation. Eight electrical processes keep the arc sound.
+
+### Recipe viewer
+
+[RecipeLayouts](../../core/src/main/java/dev/gtoceum/core/common/recipe/RecipeLayouts.java) keeps GregTech's slot names and ingredient roles. Ten recipe types use custom layouts for launch, heat exchange, assembly, engraving and large output grids. The two half-cell pages also use these native widgets. The simulation output grid shows up to four rows of twelve slots at a time. Scroll for the remaining products.
+
+[RecipeDetails](../../core/src/main/java/dev/gtoceum/core/common/recipe/RecipeDetails.java) adds details to sixteen types and draws the two half-reaction panels. The extra slots are for inspection only.
+
+| Recipe | What to look for |
+| --- | --- |
+| Eleven heated processes | The temperature comes from `ebf_temp`. The rotating slot shows coils that meet it on base heat alone. A tooltip identifies recipes that require the coil's own heat. |
+| Plasma forge | Uruium appears as an option up to 32,000 K when the forge can use its special coil rating. |
+| Drawing | Install the pictured spool in the Spool Hatch. The machine and the viewer share the same five tiers. |
+| Cosmos Simulation and Water Purification | The simulation tier or purification stage appears next to its symbol. |
+| Elemental Resonance | The extra item or fluid is the recurring cost. Hover for its name and the base amount per pulse. |
+| Electrochemical deposition | The two columns list required and produced ions separately, even when the same species occurs on both sides. Match the electrolyte and opposite charges, then check the membrane. |
+| Fuel cell charging | A fuel half contributes EU. A storage half gives the density in EU/mB. These replace the placeholder 1 EU/t in the viewer. |
+
+[RecipeMark](../../core/src/main/java/dev/gtoceum/core/common/recipe/RecipeMark.java) restores slot backgrounds when ModularUI binds a value or refreshes an overclock. A green ring marks retained inputs. The amber pellet marks a catalyst that a normal bus consumes or a Catalyst Hatch wears down. Those catalysts keep their input role for transfers. Electrodes have two contacts. The research guide shows a magnifier for samples and a cartridge for carriers.
 
 ## IDs
 

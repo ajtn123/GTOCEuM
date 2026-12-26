@@ -12,6 +12,7 @@
 //   their features.
 // - GregTech Modern 8's boilers work out solid fuels from burn times, so FurnaceFuels gives the Thermal Generator and
 //   Mana Garden theirs. Only the fluid fuels are copied as the boiler's recipes are built.
+// - The native half-cell layouts now own ion, electrolyte and charging details.
 package dev.gtoceum.core.common.recipe;
 
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
@@ -19,8 +20,6 @@ import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import dev.gtoceum.core.api.research.scanning.CrystalScanner;
-import dev.gtoceum.core.api.electrochemistry.HalfReaction;
-import brachy.modularui.api.drawable.Text;
 
 import com.gregtechceu.gtceu.api.GTValues;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -34,15 +33,6 @@ public final class RecipeTypeModify {
 
     /** Runs once the recipe types are registered and before any recipe is built. */
     public static void init() {
-        for (var type : java.util.List.of(ELECTROPLATING_RECIPES, FUEL_CELL_ENERGY_ABSORPTION_RECIPES,
-                FUEL_CELL_ENERGY_RELEASE_RECIPES)) {
-            type.get().getUiLayout().getRecipeUIModifiers().add((recipe, widget) -> {
-                if (recipe.data.get(HalfReaction.KEY) instanceof net.minecraft.nbt.CompoundTag tag) {
-                    for (var line : HalfReaction.decode(tag).displayLines())
-                        widget.textComponents.child(Text.dynamic(() -> line).asWidget());
-                }
-            });
-        }
         boilerFuels();
         NaniteCategories.setup();
         ProcessInformation.init();

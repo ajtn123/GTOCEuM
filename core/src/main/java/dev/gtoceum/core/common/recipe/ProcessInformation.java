@@ -34,18 +34,25 @@ public final class ProcessInformation {
 
     static void init() {
         GTRegistries.RECIPE_CATEGORIES.stream().map(category -> category.getRecipeType()).distinct()
-                .filter(type -> type.id.getNamespace().equals(GtoceumCore.ID) || type == GTORecipeTypes.SCANNER_RECIPES.get())
-                .forEach(type -> type.getUiLayout().getRecipeUIModifiers().add((recipe, widget) -> {
-                    var details = lines(recipe);
-                    if (details.isEmpty()) return;
-                    var tip = new RichTooltip();
-                    for (var line : details) tip.addLine(Text.comp(line));
-                    var summary = details.size() == 1 ? details.getFirst() : label("parameters", details.size());
-                    widget.textComponents.child(Text.of(summary).asWidget().tooltip(tip));
-                }));
+                .forEach(type -> {
+                    RecipeMark.install(type);
+                    if (!type.id.getNamespace().equals(GtoceumCore.ID) && type != GTORecipeTypes.SCANNER_RECIPES.get()) return;
+                    type.getUiLayout().getRecipeUIModifiers().add((recipe, widget) -> {
+                        var details = lines(recipe, true);
+                        if (details.isEmpty()) return;
+                        var tip = new RichTooltip();
+                        for (var line : details) tip.addLine(Text.comp(line));
+                        var summary = details.size() == 1 ? details.getFirst() : label("parameters", details.size());
+                        widget.textComponents.child(Text.of(summary).asWidget().tooltip(tip));
+                    });
+                });
     }
 
     public static List<Component> lines(GTRecipe recipe) {
+        return lines(recipe, false);
+    }
+
+    private static List<Component> lines(GTRecipe recipe, boolean withPanels) {
         var lines = new ArrayList<Component>();
         if (recipe.data.contains("survey_body") && ModList.get().isLoaded("stellaris"))
             survey(recipe, lines);
@@ -53,12 +60,16 @@ public final class ProcessInformation {
                 recipe.recipeType == GTORecipeTypes.MINER_MODULE_RECIPES.get()) {
             if (recipe.data.contains(TIER)) lines.add(label("drone", recipe.data.getIntOr(TIER, 0)));
         }
-        var resonance = ResonanceFlowerMachine.describe(recipe);
-        if (resonance != null) lines.add(resonance);
+        if (!withPanels || recipe.recipeType != GTORecipeTypes.ELEMENTAL_RESONANCE.get()) {
+            var resonance = ResonanceFlowerMachine.describe(recipe);
+            if (resonance != null) lines.add(resonance);
+        }
         for (var kind : CelestialLight.KINDS) light(recipe, kind, lines);
         light(recipe, CelestialLight.ANY, lines);
         for (var key : PARAMETERS) {
             if (!(recipe.data.get(key) instanceof NumericTag value)) continue;
+            if (withPanels && key.equals(SPOOL) && recipe.recipeType == GTORecipeTypes.DRAWING_RECIPES.get()) continue;
+            if (withPanels && key.equals(CONVERTED_ENERGY) && RecipeDetails.hasChargeData(recipe)) continue;
             if (key.equals(MODULE) && value.intValue() >= 1 && value.intValue() <= NaniteCategories.modules().size())
                 lines.add(NaniteCategories.forModule(value.intValue()).getName());
             else lines.add(label(key, value.box()));

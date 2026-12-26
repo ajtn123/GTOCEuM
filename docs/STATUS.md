@@ -16,7 +16,7 @@ GTOCEuM is in development. GTOCore's content is ported as far as this pack can u
 | [AE2](core/ae2.md) and [power](core/power.md) | ME machines, the Ancient World and power over ME networks |
 | [Magic](core/magic.md) | Mana and Source, Alfheim, Gaia Spirits and resonance |
 | [Quests](pack/quests.md) | 15 tech and two magic chapters |
-| [Artwork](pack/rendering.md) | Our own textures for items, blocks, machines and parts, progress bars, and effects on 22 machine types |
+| [Artwork](pack/rendering.md) | Original textures for items, blocks, machines and parts, progress bars, recipe panels, machine sounds and effects on 22 machine types |
 | [Settings](pack/configuration.md) | Defaults for the mods that affect progression |
 
 ## What is left
@@ -24,7 +24,7 @@ GTOCEuM is in development. GTOCore's content is ported as far as this pack can u
 | Area | Work |
 | --- | --- |
 | Playing | Play the [survival route](progression/survival.md) and all quest chapters by hand, with the layout of the quest book and the hard Guardian of Gaia. Everything up to now was checked by tests and audits. |
-| Looks | See the [286 controller fronts](pack/rendering.md#reading-a-controller), newest parts, machine effects, magic blocks, resonance machines and the reactor window in a client, with and without Photon. Check Far Orbits' skies. Translate what is still untranslated. |
+| Looks | Check [four states on 501 machine fronts](pack/rendering.md#reading-a-controller), the [recipe panels](core/recipes.md#recipe-viewer), machine sounds, newest parts, machine effects, magic blocks, resonance machines and the reactor window in a client, with and without Photon. Check Far Orbits' skies. Translate what is still untranslated. |
 | Servers | Longer runs with several teams, chunk unloading and many players. Test ME power, optical computation and extraction together. |
 | Factories | Build the [supply of the Eye of Harmony](progression/factory.md#sustained-load) for real, and measure late factories before changing their costs. |
 | Space | Try more seeds than the two tested ones. |

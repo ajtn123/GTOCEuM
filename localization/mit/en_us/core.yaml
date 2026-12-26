@@ -155,6 +155,22 @@ gtoceum_core:
     work: "%s → %s CWU after scanning"
     needs: "%s prerequisites • %s point types"
     parameters: Process details (%s)
+    simulation_tier: Simulation tier %s
+    water_tier: Purification stage %s
+    base_coils: These coils meet the temperature requirement before voltage bonuses.
+    coil_heat: Only the coil's own heat counts for this recipe.
+    spool_hatch: Install this spool in the Spool Hatch.
+    pulse_cost: Base cost per pulse. The Resonance Flower reduces it as the recipe levels up.
+    pulse_item: "×%s every %s ticks"
+    pulse_fluid: "%s mB every %s ticks"
+    charge: Charge %s
+    pairing: Pair opposite charges in the same electrolyte. The membrane must pass the required ions.
+    fuel_energy: Fuel energy %s EU
+    charge_density: Storage density %s EU/mB
+    ion_in: Required ions
+    ion_out: Produced ions
+    no_ions: None
+    ion_amount: "%s × %s"
     discovery: Discover %s • +%s interstellar engineering
     once: One discovery per team. Returns the blank chip.
     survey: Survey %s • Drive tier %s

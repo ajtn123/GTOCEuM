@@ -8,6 +8,7 @@
 // - A missing resonance ingredient stops the machine before the tick's mana is spent, and the machine waits for it.
 // - Nether Stars and Stabilizer Cores go in with a right click, in place of GTOCore's slot in the machine's screen.
 // - A resonance ingredient is kept in the recipe data by its ID and amount, without components.
+// - Share the displayed item or fluid and frequency with the recipe viewer.
 package dev.gtoceum.core.common.machine.mana;
 
 import brachy.modularui.api.drawable.Text;
@@ -99,16 +100,33 @@ public final class ResonanceFlowerMachine extends WorkableMultiblockMachine impl
         return tag;
     }
 
-    /** The line a recipe viewer shows, or null for a recipe without resonance. */
-    public static @Nullable Component describe(GTRecipe recipe) {
+    public record Pulse(ItemStack item, FluidStack fluid, int frequency) {
+        public Component description() {
+            return item.isEmpty() ? Component.translatable("gtoceum_core.machine.resonance_flower.fluid",
+                    fluid.getAmount(), fluid.getHoverName(), frequency) :
+                    Component.translatable("gtoceum_core.machine.resonance_flower.item",
+                            item.getCount(), item.getHoverName(), frequency);
+        }
+    }
+
+    /** The base cost per pulse, before applying the machine's level discount. */
+    public static @Nullable Pulse displayPulse(GTRecipe recipe) {
         if (!(recipe.data.get(GTORecipeDataKeys.RESONANCE) instanceof CompoundTag tag)) return null;
         int amount = tag.getIntOr(AMOUNT, 1), frequency = tag.getIntOr(FREQUENCY, 1);
-        var item = tag.getString(ITEM);
-        return item.isPresent() ? Component.translatable("gtoceum_core.machine.resonance_flower.item", amount,
-                new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(item.get()))).getHoverName(), frequency) :
-                Component.translatable("gtoceum_core.machine.resonance_flower.fluid", amount,
-                        new FluidStack(BuiltInRegistries.FLUID.getValue(Identifier.parse(tag.getStringOr(FLUID, ""))), 1)
-                                .getHoverName(), frequency);
+        var item = tag.contains(ITEM);
+        var id = Identifier.tryParse(tag.getStringOr(item ? ITEM : FLUID, ""));
+        if (id == null || amount < 1 || frequency < 1) return null;
+        if (item) {
+            var stack = new ItemStack(BuiltInRegistries.ITEM.getValue(id), amount);
+            return stack.isEmpty() ? null : new Pulse(stack, FluidStack.EMPTY, frequency);
+        }
+        var stack = new FluidStack(BuiltInRegistries.FLUID.getValue(id), amount);
+        return stack.isEmpty() ? null : new Pulse(ItemStack.EMPTY, stack, frequency);
+    }
+
+    public static @Nullable Component describe(GTRecipe recipe) {
+        var pulse = displayPulse(recipe);
+        return pulse == null ? null : pulse.description();
     }
 
     /** What the machine takes on this tick of the recipe, or null for nothing. The amount ignores parallel runs. */

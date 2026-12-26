@@ -30,12 +30,16 @@ public final class Artwork {
             String key = ProgressBars.PREFIX + id;
             if (args.length < 3 || !Files.isRegularFile(Path.of(args[2], key + ".png"))) paths.add(key);
         }
+        for (String id : RecipeGlyph.MARKS.keySet()) {
+            String key = RecipeGlyph.PREFIX + id;
+            if (args.length < 3 || !Files.isRegularFile(Path.of(args[2], key + ".png"))) paths.add(key);
+        }
         Path output = Path.of(args[1]);
         Files.createDirectories(output.getParent());
         int animated = 0, fluids = 0;
         try (var zip = new ZipOutputStream(Files.newOutputStream(output))) {
             for (String key : paths) {
-                if (!key.matches("(block|item|entity/equipment|gui/progress_bar)/[a-z0-9_./-]+") || key.contains(".."))
+                if (!key.matches("(block|item|entity/equipment|gui/progress_bar|gui/recipe)/[a-z0-9_./-]+") || key.contains(".."))
                     throw new IOException("Invalid sprite key " + key);
                 boolean effect = key.startsWith("item/effects/");
                 boolean mask = key.startsWith("item/effects/cosmic_base/");
@@ -82,6 +86,7 @@ public final class Artwork {
     }
 
     private static BufferedImage paint(String key) {
+        if (key.startsWith(RecipeGlyph.PREFIX)) return RecipeGlyph.MARKS.get(key.substring(RecipeGlyph.PREFIX.length())).slot();
         if (key.startsWith(ProgressBars.PREFIX)) return ProgressBars.sprite(key.substring(ProgressBars.PREFIX.length()));
         if (key.contains("/arcade/")) return Arcade.paint(key.substring(key.lastIndexOf('/') + 1));
         var image = new BufferedImage(32, 32, BufferedImage.TYPE_INT_ARGB);

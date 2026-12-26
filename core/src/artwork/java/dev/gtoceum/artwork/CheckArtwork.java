@@ -28,6 +28,11 @@ public final class CheckArtwork {
                 String path = entries.nextElement().getName();
                 if (!path.startsWith(ROOT) || !path.endsWith(".png")) continue;
                 String key = path.substring(ROOT.length(), path.length() - 4);
+                if (key.startsWith(RecipeGlyph.PREFIX)) {
+                    if (!RecipeGlyph.MARKS.containsKey(key.substring(RecipeGlyph.PREFIX.length())))
+                        throw new IOException("Unknown recipe mark " + key);
+                    continue;
+                }
                 if (key.startsWith(ProgressBars.PREFIX)) {
                     String id = key.substring(ProgressBars.PREFIX.length());
                     if (!ProgressBars.NAMES.contains(id)) throw new IOException("Unknown progress bar " + key);
@@ -94,6 +99,7 @@ public final class CheckArtwork {
             }
             for (String family : families) checkFaces(zip, family, args[1]);
             checkProgress(zip, args[1]);
+            checkRecipeMarks(zip, args[1]);
             if (args.length >= 3) checkParts(zip, args[1], Path.of(args[2]));
         }
         if (icons == 0 || layers == 0 || masks == 0 || parts == 0 || fronts == 0)
@@ -136,6 +142,23 @@ public final class CheckArtwork {
             checkSmall(part[0], composite, small);
         }
         System.out.printf("Checked %d assembled machine parts at four sampling offsets%n", rows.size());
+    }
+
+    private static void checkRecipeMarks(ZipFile zip, String resources) throws IOException {
+        var seen = new HashSet<IntBuffer>();
+        for (String id : RecipeGlyph.MARKS.keySet()) {
+            int[] pixels = read(zip, RecipeGlyph.PREFIX + id, resources, 18, 18);
+            if (!seen.add(IntBuffer.wrap(pixels))) throw new IOException("Duplicate recipe mark " + id);
+            int samples = 0;
+            for (int i = 0; i < pixels.length; i++) {
+                if ((pixels[i] >>> 24) == 0) continue;
+                int x = i % 18, y = i / 18;
+                if (x == 0 || y == 0 || x == 17 || y == 17) throw new IOException("Mark covers slot rim " + id);
+                samples |= 1 << (2 * (y & 1) + (x & 1));
+            }
+            if (samples != 15) throw new IOException("Mark can disappear at half scale " + id);
+        }
+        System.out.printf("Checked %d recipe marks and slot margins%n", seen.size());
     }
 
     private static void checkProgress(ZipFile zip, String resources) throws IOException {

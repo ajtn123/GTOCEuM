@@ -8,6 +8,7 @@
 //   meets costs that catalyst one durability point per run, whatever the parallel.
 // - The slot counts are GTOCore's, 4 and 36, through the item bus's tier sizing; the bus's screen and colour
 //   settings stand in for GTOCore's.
+// - The recipe viewer uses the same item check without building display stacks.
 package dev.gtoceum.core.common.machine.multiblock.part;
 
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
@@ -20,6 +21,7 @@ import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableItemStackHan
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
 
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 
@@ -43,7 +45,11 @@ public final class CatalystHatchPartMachine extends ItemBusPartMachine {
     }
 
     public static boolean isCatalyst(ItemStack stack) {
-        return stack.getItem() instanceof TagPrefixItem item && item.tagPrefix == GTOTagPrefix.CATALYST.get();
+        return isCatalystItem(stack.getItem());
+    }
+
+    public static boolean isCatalystItem(Item candidate) {
+        return candidate instanceof TagPrefixItem item && item.tagPrefix == GTOTagPrefix.CATALYST.get();
     }
 
     @Override
