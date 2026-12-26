@@ -6,7 +6,9 @@ Core has GTOCore's recipes at its normal difficulty. `.\dev.ps1 port-recipe-type
 
 GTOCore's 149 own recipe types register under `gtoceum_core`, in GTOCore's groups. They keep slots, EU direction, sounds, defaults, recipe viewer visibility and research slots. Nine recipe types use six original progress bars for arc furnaces, unpacking, replication, recycling, orbital mining and drilling. The others use GregTech Modern 8's textures.
 
-Left out, as the header of `GTORecipeTypes` lists in detail: GTOLib's own viewer pages and slot layouts, the half-reaction screen of the electrochemical types, GTOCore's sounds and its edits to GregTech's own types. `RecipeTypeModify` sets the slot limits that matter and the crystal scanner. The wiremill keeps its second input for the circuit selector. Cutter and circuit assembler work as in GregTech Modern 8.
+GTOLib's own viewer pages and slot layouts, the half-reaction screen of the electrochemical types and GTOCore's edits to GregTech's own types are listed in the header of `GTORecipeTypes`. `RecipeTypeModify` sets the slot limits that matter and the crystal scanner. The wiremill keeps its second input for the circuit selector. Cutter and circuit assembler work as in GregTech Modern 8.
+
+The Electric Implosion Compressor, Dimensionally Transcendent Plasma Forge and Super Particle Collider have original mono loops with English and Chinese subtitles. GregTech plays them from the working block until it stops or unloads. The recipe type converter assigns 35 processes a more specific GregTech sound, such as computation for a scan and a centrifuge for plasma separation. Eight electrical processes keep the arc sound.
 
 ## IDs
 

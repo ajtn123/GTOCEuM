@@ -87,6 +87,10 @@ ftbquests:
       research: 研究科技
 
 gtoceum_core:
+  subtitle:
+    electric_implosion_compressor: 聚爆压缩机砰砰作响
+    dimensionally_transcendent_plasma_forge: 等离子体轰鸣
+    super_particle_collider: 粒子束嗡嗡作响
   tip:
     source: 出自：%s
     laser: 可使用激光仓

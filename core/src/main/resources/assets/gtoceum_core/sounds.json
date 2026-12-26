@@ -1,0 +1,29 @@
+{
+  "electric_implosion_compressor": {
+    "sounds": [
+      {
+        "name": "gtoceum_core:electric_implosion_compressor",
+        "type": "file"
+      }
+    ],
+    "subtitle": "gtoceum_core.subtitle.electric_implosion_compressor"
+  },
+  "dimensionally_transcendent_plasma_forge": {
+    "sounds": [
+      {
+        "name": "gtoceum_core:dimensionally_transcendent_plasma_forge",
+        "type": "file"
+      }
+    ],
+    "subtitle": "gtoceum_core.subtitle.dimensionally_transcendent_plasma_forge"
+  },
+  "super_particle_collider": {
+    "sounds": [
+      {
+        "name": "gtoceum_core:super_particle_collider",
+        "type": "file"
+      }
+    ],
+    "subtitle": "gtoceum_core.subtitle.super_particle_collider"
+  }
+}

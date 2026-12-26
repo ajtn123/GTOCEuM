@@ -16,6 +16,25 @@ CIRCULAR = {'PROGRESS_BAR_BATH': 'PROGRESS_BATH', 'PROGRESS_BAR_MIXER': 'PROGRES
 RENAMED_BARS = {'PROGRESS_BAR_CIRCUIT': 'PROGRESS_CIRCUIT_ASSEMBLER'}
 # Six original illustrations for processes without a registered GregTech progress bar.
 CUSTOM_BARS = {'ARC_FURNACE', 'UNPACKER', 'REPLICATOR', 'RECYCLER', 'MINING_MODULE', 'DRILLING_MODULE'}
+# GT loops a recipe sound for the whole working state. Use a running press instead of a repeated explosion.
+MACHINE_LOOPS = {'electric_implosion_compressor', 'dimensionally_transcendent_plasma_forge', 'super_particle_collider'}
+# Keep the electrical crackle for arcs, lasers, plasma and discharges. Match other uses to their mechanisms.
+ARC_REPLACEMENTS = {
+    'ASSEMBLER': ('nanites_integrated_processing_center', 'three_dimensional_printer', 'microgravity_nanofabrication'),
+    'BATH': ('water_purification_plant', 'mana_garden'),
+    'BOILER': ('dehydrator',),
+    'CENTRIFUGE': ('plasma_centrifuge',),
+    'CHEMICAL': ('fuel_refining', 'dissolution_treatment', 'biochemical_extraction'),
+    'COMPUTATION': ('world_data_scanner', 'cosmos_simulation', 'space_probe_surface_reception', 'dyson_sphere'),
+    'ELECTROLYZER': ('fuel_cell_energy_release', 'plasma_extraction'),
+    'FORGE_HAMMER': ('nano_forge', 'rarity_forge'),
+    'FURNACE': ('liquefaction_furnace', 'reaction_furnace'),
+    'MOTOR': ('physical_vapor_deposition',),
+    'REPLICATOR': ('element_copying', 'mass_fabricator', 'block_conversion', 'aggregation_device',
+                   'quantum_force_transformer', 'molecular_transformer', 'terra_plate'),
+    'SCIENCE': ('transcending_crafting', 'decay_hastener', 'industrial_altar', 'runic_altar'),
+    'TURBINE': ('fission_reactor', 'hyper_reactor', 'advanced_hyper_reactor'),
+}
 # prepareBuilder bodies that only set GregTech builder values
 SIMPLE_PREPARE = re.compile(r'\w+ -> \w+(\.(EUt|duration)\([\w.\[\] ]+\))+')
 SINGLE_ARG_CALLS = {'setMaxIOSize', 'setEUIO', 'setXEIVisible', 'setHasResearchSlot'}
@@ -38,6 +57,8 @@ CHANGES = [
     "Progress bars and slot overlays use GregTech Modern 8's UI layout builder. The bath and mixer bars "
     'are circular, as GregTech Modern 8\'s own are. Slot overlays name their slots: GTOCore\'s "last slot" overlays '
     "become ranges over the recipe type's slots.",
+    "Three Core machine loops and process-specific GregTech sounds replace the explosion, the two upstream "
+    "recordings and uses of ARC outside electrical processes.",
 ]
 BODY = '''\
 package dev.gtoceum.core.common.data;
@@ -161,6 +182,7 @@ class RecipeTypes:
 
     def add(self, field, init):
         helper, args, chain = call(init)
+        recipe = string(args[0])
         group = args[-1]
         if helper == 'halfReactionType':
             group = 'MULTIBLOCK'
@@ -173,8 +195,14 @@ class RecipeTypes:
         sizes = [int(size) for size in split_args(dict(calls).get('setMaxIOSize', '0, 0, 0, 0'))]
         builder, ui = [], ''
         for name, arg in calls:
-            if name in SINGLE_ARG_CALLS or name == 'prepareBuilder' and SIMPLE_PREPARE.fullmatch(arg) or \
-                    name == 'setSound' and arg.removeprefix('GTSoundEntries.') in self.sounds:
+            if name == 'setSound' and recipe in MACHINE_LOOPS:
+                builder.append(f'.setSound(REGISTRATE.sound("{recipe}").register())')
+            elif name == 'setSound' and arg.removeprefix('GTSoundEntries.') in self.sounds:
+                if arg == 'GTSoundEntries.ARC':
+                    sound = next((key for key, ids in ARC_REPLACEMENTS.items() if recipe in ids), 'ARC')
+                    arg = f'GTSoundEntries.{sound}'
+                builder.append(f'.setSound({arg})')
+            elif name in SINGLE_ARG_CALLS or name == 'prepareBuilder' and SIMPLE_PREPARE.fullmatch(arg):
                 builder.append(f'.{name}({arg})')
             elif name == 'setProgressBar':
                 ui += self.progress(arg, field)
@@ -185,7 +213,7 @@ class RecipeTypes:
         if ui:
             builder.append(f'.UI(b -> b{ui})')
         self.declarations.append(
-            f'    public static final GTRecipeTypeEntry {field} = register("{string(args[0])}", {group})'
+            f'    public static final GTRecipeTypeEntry {field} = register("{recipe}", {group})'
             + ''.join(f'\n            {line}' for line in [*builder, '.register();']))
 
 

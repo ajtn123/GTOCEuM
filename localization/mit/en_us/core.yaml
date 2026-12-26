@@ -87,6 +87,10 @@ ftbquests:
       research: Research technology
 
 gtoceum_core:
+  subtitle:
+    electric_implosion_compressor: Implosion press thumps
+    dimensionally_transcendent_plasma_forge: Plasma roars
+    super_particle_collider: Particle beam whirs
   tip:
     source: "From: %s"
     laser: Accepts Laser Hatches
