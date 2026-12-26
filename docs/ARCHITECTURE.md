@@ -35,10 +35,11 @@ The [114 pack entries](../mods/gregtech-mineralogy/src/main/resources/gtoceum) c
 draws. Both elemental dikes use the recorded vein center. Moon Cheese shares a draw with other lunar minerals
 and has its own ground filter so it can form in sand.
 
-With the full pack and default settings, [28 more veins](../mods/gregtech-mineralogy/src/main/resources/data/gregtech_mineralogy/gtceu/ore_vein)
-place the source mods' own blocks. Seven new weighted pools run after the existing draws. The Overworld gains
-Stellaris titanium. The [biome modifiers](../mods/gregtech-mineralogy/src/main/resources/data/gregtech_mineralogy/neoforge/biome_modifier)
-remove 52 named placements. GregTech's `removeVanillaOreGen` switch controls both the vanilla removals
+The [24 base conversions](../mods/gregtech-mineralogy/src/main/resources/data/gregtech_mineralogy/gtceu/ore_vein)
+and [four Stellaris conversions](../mods/gregtech-mineralogy/src/main/resources/gtoceum/stellaris/data/gregtech_mineralogy/gtceu/ore_vein/stellaris)
+place the source mods' own blocks. Seven weighted pools run after the existing draws. Each catalog carries its
+own biome modifiers. Together they remove 52 named placements at the full pack's default settings.
+GregTech's `removeVanillaOreGen` switch controls both the vanilla removals
 (including Terralith coal) and the new debris veins.
 
 ## Core

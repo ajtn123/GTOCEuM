@@ -51,9 +51,23 @@ class VeinOriginsTests(unittest.TestCase):
         resources = mineralogy.PACKS.parent
         defaults = set((resources / 'data/gtceu/gtceu/ore_vein').rglob('*.json'))
         converted = set((resources / 'data/gregtech_mineralogy/gtceu/ore_vein').rglob('*.json'))
+        stellaris = set((mineralogy.PACKS / 'stellaris/data/gregtech_mineralogy/gtceu/ore_vein').rglob('*.json'))
         ported = {mineralogy.ADDON / path for path in mineralogy.outputs().previous if '/ore_vein/' in path}
-        self.assertEqual((len(defaults), len(converted), len(ported)), (40, 28, 114))
-        self.assertEqual(set(resources.rglob('ore_vein/**/*.json')), defaults | converted | ported)
+        self.assertEqual((len(defaults), len(converted), len(stellaris), len(ported)), (40, 24, 4, 114))
+        self.assertEqual(set(resources.rglob('ore_vein/**/*.json')), defaults | converted | stellaris | ported)
+
+    @unittest.skipUnless(mineralogy.PACKS.is_dir(), 'Mineralogy submodule required')
+    def test_stellaris_conversions_and_removals_share_one_pack(self):
+        data = mineralogy.PACKS / 'stellaris/data/gregtech_mineralogy'
+        modifier = data / 'neoforge/biome_modifier/stellaris_ores.json'
+        self.assertEqual(list(mineralogy.PACKS.parent.rglob('stellaris_ores.json')), [modifier])
+        rule = json.loads(modifier.read_text())
+        files = list((data / 'gtceu/ore_vein/stellaris').glob('*.json'))
+        self.assertEqual({file.stem for file in files},
+                         {'ore_titanium', 'moon_desh_ore', 'moon_stone_iron_ore', 'moon_titanium_ore'})
+        self.assertCountEqual(rule['remove'], [f'stellaris:{file.stem}' for file in files])
+        layers = Counter(json.loads(file.read_text())['layer'] for file in files)
+        self.assertEqual(layers, {'gregtech_mineralogy:titanium': 1, 'gregtech_mineralogy:moon': 3})
 
     @unittest.skipUnless(mineralogy.PACKS.is_dir(), 'Mineralogy submodule required')
     def test_combined_planetary_pack(self):

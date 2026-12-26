@@ -108,7 +108,7 @@ The silo's recipe takes GregTech's energy clusters for the Extremely MAX Battery
 
 Mineralogy supplies [105 planetary veins](ores.md) for 12 worlds and 306 ore variants in 11 planetary stones, including Moon Cheese. Each vein layer belongs to one dimension. Barnarda C uses normal stone. Glacio accepts deepslate too and has no bedrock fluid deposit. Pluto's Certus Quartz uses GregTech Modern 8's layered generator. Core's `port-space` writes the 20 bedrock fluid deposits.
 
-Mineralogy adds a separate lunar draw for Stellaris desh, iron and titanium. The Starcore Miner, Void Miner and cosmic surveys read GT material entries. Native Stellaris ores and the cheese storage block are explicit targets. Edible cheese is a raw ore with no dust or industrial processing chain.
+The same [Stellaris pack](ores.md#planetary-pack) includes four more veins. Overworld titanium has its own draw. Lunar desh, iron and titanium share a separate lunar draw. The Starcore Miner, Void Miner and cosmic surveys read GT material entries. Native Stellaris ores and the cheese storage block are explicit targets. Edible cheese is a raw ore with no dust or industrial processing chain.
 
 - **Magic:** the Ancient World has the Anima Tree Leyline, the Overworld two crystal dikes, and Alfheim six veins with ores in livingrock.
 - **Moon Cheese** competes with the other pack minerals on the Moon at Y 84 to 94. Its dike can replace both stone and sand. GT8 generates the lunar cheese ore, which drops edible cheese. Silk Touch keeps the ore. The dike also places one storage block per four ore blocks on average. Nine pieces of cheese craft into one block and back.

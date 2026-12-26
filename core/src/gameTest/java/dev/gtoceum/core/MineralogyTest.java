@@ -38,10 +38,12 @@ final class MineralogyTest {
                         !helper.getLevel().getServer().getPackRepository().getSelectedIds()
                                 .contains("mod/gtceu:default_ore_veins"),
                 "Mineralogy replaces the standalone GregTech vein pack");
+        var mods = ModList.get();
+        boolean planetary = mods.isLoaded("stellaris") && mods.isLoaded("stellaris_far_orbits");
         blocks(helper);
-        planetaryPack(helper);
-        selection(helper);
-        placements(helper);
+        planetaryPack(helper, planetary);
+        selection(helper, planetary);
+        placements(helper, planetary);
         helper.succeed();
     }
 
@@ -68,9 +70,7 @@ final class MineralogyTest {
         }
     }
 
-    private static void planetaryPack(GameTestHelper helper) {
-        var mods = ModList.get();
-        boolean enabled = mods.isLoaded("stellaris") && mods.isLoaded("stellaris_far_orbits");
+    private static void planetaryPack(GameTestHelper helper, boolean enabled) {
         var packs = helper.getLevel().getServer().getPackRepository().getSelectedIds();
         helper.assertTrue(packs.contains("mod/gregtech_mineralogy:gtoceum/stellaris") == enabled,
                 "The planetary pack requires both Stellaris and Far Orbits");
@@ -80,7 +80,11 @@ final class MineralogyTest {
         helper.assertTrue((lunar != null) == enabled && (cheese != null) == enabled &&
                         BuiltInRegistries.ITEM.containsKey(Identifier.parse("gregtech_mineralogy:cheese")) == enabled,
                 "Lunar layers and edible cheese must load with the planetary pack");
-        if (!mods.isLoaded("stellaris")) return;
+        for (var layer : List.of("titanium", "moon")) {
+            helper.assertTrue(layers.containsKey(Identifier.fromNamespaceAndPath(Mineralogy.ID, layer)) == enabled,
+                    "Stellaris layer must follow the planetary pack: " + layer);
+        }
+        if (!ModList.get().isLoaded("stellaris")) return;
         var state = BuiltInRegistries.BLOCK.getValue(Identifier.parse("stellaris:moon_sand")).defaultBlockState();
         helper.assertTrue(ChemicalHelper.getOrePrefix(state).map(p -> p.name.equals("moon_stone")).orElse(false) == enabled,
                 "Moon sand should resolve to the lunar stone host when cheese is enabled");
@@ -105,7 +109,7 @@ final class MineralogyTest {
                 .map(entry -> new Draw(entry.getKey().identifier(), random.nextLong())).toList();
     }
 
-    private static void selection(GameTestHelper helper) {
+    private static void selection(GameTestHelper helper, boolean titanium) {
         var access = helper.getLevel().registryAccess();
         var layers = access.lookupOrThrow(GTRegistries.Keys.WORLD_GEN_LAYER).stream()
                 .filter(layer -> layer.isApplicableForLevel(Level.OVERWORLD)).toList();
@@ -114,7 +118,6 @@ final class MineralogyTest {
                 .map(vein -> new WeightedVein(vein, vein.value().weight())).toList();
         var crystals = candidates.stream().filter(vein -> vein.vein().value().layer().getSerializedName()
                 .equals("gtoceum_core:overworld")).toList();
-        boolean titanium = ModList.get().isLoaded("stellaris");
         var previousLayers = layers.stream().filter(layer ->
                 !layer.getSerializedName().startsWith(Mineralogy.ID + ":")).toList();
         var previous = candidates.stream().filter(v -> previousLayers.contains(v.vein().value().layer())).toList();
@@ -157,7 +160,7 @@ final class MineralogyTest {
         }
     }
 
-    private static void placements(GameTestHelper helper) {
+    private static void placements(GameTestHelper helper, boolean planetary) {
         var registries = helper.getLevel().registryAccess();
         var attached = new HashSet<Identifier>();
         boolean replaceVanilla = ConfigHolder.INSTANCE.worldgen.oreVeins.removeVanillaOreGen;
@@ -183,7 +186,7 @@ final class MineralogyTest {
         helper.assertTrue(veins.keySet().stream().filter(id -> id.getNamespace().equals("gtceu")).count() == 40,
                 "The managed catalog retains the 40 GT8 vein IDs");
         int expected = (replaceVanilla ? 2 : 0) + (ModList.get().isLoaded("masterfulbotany") ? 4 : 0) +
-                (ModList.get().isLoaded("stellaris") ? 4 : 0) + (ModList.get().isLoaded("world_of_silence") ? 18 : 0);
+                (planetary ? 4 : 0) + (ModList.get().isLoaded("world_of_silence") ? 18 : 0);
         int converted = 0;
         for (var id : veins.keySet()) {
             if (!id.getNamespace().equals(Mineralogy.ID)) continue;
@@ -200,6 +203,14 @@ final class MineralogyTest {
                     "Preserve all native outputs for " + source);
         }
         helper.assertTrue(converted == expected, "Expected " + expected + " converted veins, got " + converted);
+        if (ModList.get().isLoaded("stellaris")) {
+            for (var feature : Set.of("ore_titanium", "moon_desh_ore", "moon_stone_iron_ore", "moon_titanium_ore")) {
+                var original = Identifier.fromNamespaceAndPath("stellaris", feature);
+                var replacement = Identifier.fromNamespaceAndPath(Mineralogy.ID, "stellaris/" + feature);
+                helper.assertTrue(veins.containsKey(replacement) == planetary && attached.contains(original) != planetary,
+                        "Exactly one source for " + original);
+            }
+        }
         if (replaceVanilla) {
             helper.assertTrue(!attached.contains(Identifier.parse("terralith:cave/fungal/ore_coal_extra")),
                     "Fungal caves use GregTech coal");

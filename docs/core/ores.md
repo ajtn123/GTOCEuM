@@ -89,10 +89,13 @@ Comparing names alone cannot establish identical drops, processing, tool levels 
 ### Planetary pack
 
 The [Stellaris pack](../../mods/gregtech-mineralogy/src/main/resources/gtoceum/stellaris) loads when
-GTOCEuM Core, Stellaris and Far Orbits are all installed. It groups the 105 planetary veins with their
-host tags, Moon Cheese recipes and loot, Saturn Ring meteorites and Solar Surface Tartarite.
-The four conversions of Stellaris's own deposits require only Stellaris alongside GT8 and Mineralogy.
-Core loads its two bedrock fluid packs separately.
+GTOCEuM Core, Stellaris and Far Orbits are all installed. It contains **109 veins**. The converter generates
+105 entries under `gtoceum_core`. The other four under `gregtech_mineralogy` replace Stellaris's Overworld
+titanium and lunar desh, iron and titanium. Their [biome modifier](../../mods/gregtech-mineralogy/src/main/resources/gtoceum/stellaris/data/gregtech_mineralogy/neoforge/biome_modifier/stellaris_ores.json)
+loads with the replacements. When the pack is disabled, Stellaris keeps its own ore generation.
+
+The pack also supplies the host tags, Moon Cheese recipes and loot, Saturn Ring meteorites and Solar Surface
+Tartarite. Core loads its two bedrock fluid packs separately.
 
 ## Reproduce the counts
 
