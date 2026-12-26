@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: MIT
-"""Packs the committed files of resources/pastoral-compat. Needs neither Node nor a copy of Pastoral."""
+"""Pack the companion without Node or Pastoral. Only the optional gallery uses Node."""
+import json
+import subprocess
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
 from workspace import LOGS, ROOT, replacing
@@ -20,7 +22,13 @@ def build(target):
             archive.writestr(entry, (SOURCE / name).read_bytes())
 
 
-def pastoral_compat():
+def pastoral_compat(gallery=False):
     target = LOGS / 'pastoral-compat.zip'
     build(target)
     print(target)
+    if gallery:
+        from audit.mineral_art import examples
+        page = LOGS / 'pastoral-compat.html'
+        subprocess.run(['node', '--v8-pool-size=1', 'draw.mjs', '--check', '--catalog', page], cwd=SOURCE,
+                       input=json.dumps(examples(SOURCE)), text=True, encoding='utf-8', check=True)
+        print(page)

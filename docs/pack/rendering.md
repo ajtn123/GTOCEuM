@@ -14,15 +14,22 @@ The companion ships with its [credits](../../resources/pastoral-compat/NOTICE.md
 
 ## Mineral textures
 
-GT combines each ore's host model with a tinted pattern from a shared icon set. Pastoral Compat currently
-changes those shared patterns. For a narrower change, [Mineralogy's resource-pack guide](../../mods/gregtech-mineralogy/RESOURCE_PACKS.md)
-lists the individual material, family, group, section and host folders.
+Pastoral Compat uses [Mineralogy's existing artwork groups](../../mods/gregtech-mineralogy/RESOURCE_PACKS.md).
+Its [60 designs](../../resources/pastoral-compat/src/facets.mjs) cover **857 of 1,058 ore blocks**
+across 303 materials, including all 213 specimens. The other 201 blocks use the shared GT patterns.
+GT supplies the rock and material colors. Each design has two layouts that vary by block position.
+The inventory shows the first layout. Five designs give seven dark ore and rock combinations
+brighter edges on Echo Slade, Blackstone and Deepslate. Fluorescence still requires the Blacklight.
 
-Under `assets/gregtech_mineralogy/textures/`, a pack can put `ore.png` and `ore_2.png` in
-`block/minerals/families/beryl/` to vary the pattern by position while keeping the rock intact.
-The inventory uses the first layout unless the pack supplies a flat icon. A painted
-`item/minerals/materials/red_beryl/gem_overlay.png` changes only the Red Beryl gem. Missing forms
-continue to use GT's models. The addon supplies the lookup rules and leaves the artwork to resource packs.
+The [32 inventory icons](../../resources/pastoral-compat/src/specimen-items.mjs) cover 14 raw pieces,
+12 gems and the flawless and exquisite cuts of Red Beryl, Taaffeite and Grandidierite.
+Only the exquisite cuts have a moving reflection. Other grades and processing stages keep their usual models.
+
+Run `.\dev.ps1 pastoral-compat --gallery` to build the ZIP, verify the artwork and create
+`local/dev/pastoral-compat.html`. The offline gallery needs Node.js 22.2 or newer to build and a current
+Mineralogy catalog from `compileMineralCatalog` or the mod JAR. Search by mineral, family or group,
+filter by host rock and select **With item art** to compare the grades. The vanilla rock samples are
+illustrations. In game, the active resource packs supply those textures.
 
 ## Where the artwork lives
 
@@ -34,7 +41,7 @@ The mod that owns a block or item supplies its default artwork. Disabling Pastor
 | [GregTech pack fork](../../mods/gregtech-modern/tools/gto-sprites.mjs) | 22 textures for filters, covers, buttons, infinite spray can, four nano saber tiers and the machine lighting surface, plus four animation files. | In `mods/gregtech-modern`, run `node tools/gto-sprites.mjs`. Append `--check` to verify without writing. |
 | [Far Orbits](../../mods/stellaris-far-orbits/scripts/draw_skies.mjs) | 14 sky bodies and 12 altitude bars. | In `mods/stellaris-far-orbits`, run `node scripts/draw_skies.mjs --check`. |
 | [Core](../../core/src/artwork/java/dev/gtoceum/artwork/) | Icons, equipment, industrial blocks, covers, machine faces, basins, arcade cabinets and fluid animations. | In `core`, run `./gradlew checkArtwork checkEffects` with JDK 25. |
-| [Pastoral Compat](../../resources/pastoral-compat/) | Optional terrain and vegetation overrides. | Build the companion separately as described above. |
+| [Pastoral Compat](../../resources/pastoral-compat/) | Terrain, vegetation, minerals and inventory icons. | In `resources/pastoral-compat`, run `node draw.mjs` after editing the drawings. Then build the companion as described above. |
 
 The Large Source Jar fits a 3×3×3 unit. The centre column draws the base, glass and lid. Stacking replaces the intervening lid and base with glass and one joining band. The Source renderer still fills the column from the bottom. The Laureril variant reuses the same sections and adds [clamps](../../core/src/main/resources/assets/gtoceum_core/models/block/large_laureril_jar_bands.json). Both [inventory layers](../../core/src/main/resources/assets/gtoceum_core/items/large_laureril_source_jar.json) use three-quarter scale about the centre of the unit.
 

@@ -14,7 +14,7 @@ Which mods the pack uses in place of GTO's, how core connects them, and what pla
 | [Better P2P](../forks/better-p2p.md) | Links and names P2P tunnels |
 | [Ars Meteorites](../forks/ars-meteorites.md) | Calls meteorites, with 49 palettes in use |
 | [Far Orbits](../forks/stellaris.md) | More worlds for Stellaris, replacing Ad Astra Rocketed |
-| Pastoral Compat | [Terrain and plants of other mods](rendering.md#pastoral-compat) in the style of Pastoral |
+| Pastoral Compat | [Terrain, plants, ores and mineral icons](rendering.md#pastoral-compat) in the style of Pastoral |
 
 ## In place of GTO's mods
 

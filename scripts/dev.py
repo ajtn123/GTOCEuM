@@ -92,7 +92,8 @@ def commands():
     command.add_argument('--build-local', action='store_true', help='build the mods in mods/ first')
     command.add_argument('--published', dest='forks', action='store_false',
                          help='use the published mods instead of those in mods/')
-    cli.add('pastoral-compat', 'pack.pastoral:pastoral_compat', 'write local/dev/pastoral-compat.zip')
+    command = cli.add('pastoral-compat', 'pack.pastoral:pastoral_compat', 'write local/dev/pastoral-compat.zip')
+    command.add_argument('--gallery', action='store_true', help='also verify and preview mineral and item art offline')
 
     command = cli.add('verify-core', 'verify.gametests:verify_core', "build core and run its GameTests")
     command.add_argument('test', nargs='?', help='run only this GameTest, without a build')

@@ -34,6 +34,7 @@ ModularUI, GregTech, AE2 and Ars Nouveau are published to `local/maven`, where t
 | `.\dev.ps1 pack --server` | `pack-server.zip` for a server with the same NeoForge. Install it and accept the EULA yourself. |
 | `.\dev.ps1 stage` | Installs the pack for tests in `local/pack-runs/` and prints the folder |
 | `.\dev.ps1 pastoral-compat` | `local/dev/pastoral-compat.zip` |
+| `.\dev.ps1 pastoral-compat --gallery` | The same ZIP and an [offline mineral and texture gallery](pack/rendering.md#mineral-textures) in `local/dev/pastoral-compat.html` |
 
 `play` updates the mods and keeps worlds and your own settings. A default setting changes only while you have not edited it. Close the game first.
 

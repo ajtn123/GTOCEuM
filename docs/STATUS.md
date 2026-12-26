@@ -9,7 +9,7 @@ GTOCEuM is in development. GTOCore's content is ported as far as this pack can u
 | Area | State |
 | --- | --- |
 | [Materials, items and blocks](core/materials.md) | Ported |
-| [Mineralogy](core/ores.md) | 157 grid veins and four special deposits across 20 worlds, with all 213 specimens assigned |
+| [Mineralogy](core/ores.md) | 157 grid veins and four special deposits across 20 worlds. All 213 specimens have [Pastoral ore textures](pack/rendering.md#mineral-textures). |
 | [Recipes](core/recipes.md) | Ported, except for mods and systems that the pack lacks |
 | [Machines](core/machines.md) | Ported. Every machine left out has a [reason](core/machine-coverage.md). |
 | [Research](core/research.md) | All 153 nodes, templates, data centers and sampling |

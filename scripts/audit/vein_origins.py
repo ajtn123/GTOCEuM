@@ -73,7 +73,7 @@ def specimens():
 
 
 def ore_properties(definitions):
-    """Verify the caller binds each of Mineralogy's 36 declarations to the intended material field."""
+    """Read current material bindings. The port audit also compares them against the source revision."""
     gt, extended = set(), set()
     folder = CORE_JAVA / 'common/data/material'
     source = (mineralogy.JAVA / 'OreProperties.java').read_text(encoding='utf-8')
@@ -91,10 +91,10 @@ def ore_properties(definitions):
     for name in ('MagicMaterial', 'MaterialA'):
         text = (folder / f'{name}.java').read_text(encoding='utf-8')
         bindings.extend(re.findall(r'(\w+) = oreMaterial\(OreMaterial\.(\w+),', text))
-    if bindings != [(field, key.upper()) for key, (field, _) in definitions.items()]:
+    if definitions is not None and bindings != [(field, key.upper()) for key, (field, _) in definitions.items()]:
         raise ValueError('Core ore bindings disagree with Mineralogy or changed order')
     gt.difference_update('gtceu:' + snake(field) for field in mineralogy.ORE_REPLACEMENTS)
-    return gt, extended, {f'{NAMESPACE}:{key}' for key in definitions}
+    return gt, extended, {f'{NAMESPACE}:{key.lower()}' for _, key in bindings}
 
 
 def standard_hosts():
@@ -241,18 +241,28 @@ def verify_host_profiles(catalog, config, veins):
     return {ore_id(*pair) for entries in actual.values() for pair in entries}
 
 
-def origins(veins, built=False):
-    out, definitions = mineralogy.catalog()
-    mineralogy.check_catalog(out)
+def ore_categories(definitions=None):
+    """All ore materials, including retained stone forms absent from world generation."""
     gt, extensions, pack = ore_properties(definitions)
     base = (mineralogy.JAVA.parent / 'Minerals.java').read_text(encoding='utf-8')
     extra = {f'{ADDON}:{name}' for name, body in re.findall(r'OWNER\.material\("(\w+)",([^;]+);', base)
              if '.ore(' in body}
-    categories = {mat: kind for materials_in_kind, kind in [
+    return {mat: kind for materials_in_kind, kind in [
         (gt, 'GT8'), (extensions, 'Mineralogy extension'), (pack, 'Mineralogy material'),
         (extra, 'Mineralogy deposit'), (specimens(), 'Mineralogy specimen'),
         ({'gtoceum_core:starmetal'}, 'Core byproduct ore'),
         ({f'{ADDON}:cheese'}, 'Mineralogy cheese')] for mat in materials_in_kind}
+
+
+def retained_stone_ores(categories):
+    """GT also registers the stone form of processing materials without a stone vein."""
+    return {mat for mat, kind in categories.items() if kind not in ('Mineralogy specimen', 'Mineralogy cheese')}
+
+
+def origins(veins, built=False):
+    out, definitions = mineralogy.catalog()
+    mineralogy.check_catalog(out)
+    categories = ore_categories(definitions)
     tags, external = block_data(built)
     config = host_config()
     standard = standard_hosts()
@@ -309,9 +319,9 @@ def origins(veins, built=False):
     if meteorites != expected:
         raise ValueError(f'Meteorite ore inventory mismatch: {sorted(meteorites ^ expected)}')
     after_meteorites = sum(block['material'] is not None for block in blocks.values())
-    for mat, kind in sorted(categories.items()):
-        if kind not in ('Mineralogy specimen', 'Mineralogy cheese'):
-            register('stone', mat)
+    stone = retained_stone_ores(categories)
+    for mat in sorted(stone):
+        register('stone', mat)
     registered = {name for name, data in blocks.items() if data['material']}
     if built:
         path = next(p for p in archives(True) if p.name.startswith('gregtech-mineralogy-'))
@@ -321,8 +331,7 @@ def origins(veins, built=False):
         if missing := categories.keys() - catalog['minerals'].keys():
             raise ValueError(f'Ore materials missing from hierarchy: {sorted(missing)}')
         generated = verify_host_profiles(catalog, config, veins)
-        generated.update(ore_id('stone', mat) for mat, kind in categories.items()
-                         if kind not in ('Mineralogy specimen', 'Mineralogy cheese'))
+        generated.update(ore_id('stone', mat) for mat in stone)
         if generated != registered:
             raise ValueError(f'Generated host inventory differs: {sorted(generated ^ registered)}')
     return dict(veins=entries, features=features, blocks=blocks, materials=minerals, registered=len(registered),
