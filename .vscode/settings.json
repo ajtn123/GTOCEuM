@@ -2,5 +2,13 @@
   "files.associations": {
     "*.json5": "json",
     "*.mcmeta": "json"
+  },
+  "[json]": {
+    "editor.unicodeHighlight.allowedLocales": {
+      "zh-hans": true,
+      "zh-hant": true,
+      "ja": true,
+      "ru": true
+    }
   }
 }
