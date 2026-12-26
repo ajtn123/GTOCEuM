@@ -113,7 +113,8 @@ def install(root, runs, forks=True):
         if RUNS[run] == 'client' and any(pin.metafile == 'pastoral.pw.toml' for pin in pins):
             pastoral.build(folder / 'resourcepacks/pastoral-compat.zip')
         for file, entry in entries.items():
-            if entry.get('metafile') or RUNS[run] == 'server' and file in CLIENT_SETTINGS:
+            client_only = file in CLIENT_SETTINGS or file.startswith('shaderpacks/')
+            if entry.get('metafile') or RUNS[run] == 'server' and client_only:
                 continue
             if not entry.get('preserve') or not (folder / file).exists():
                 copy(PACK / file, folder / file)

@@ -275,8 +275,18 @@ Core uses the full JEI search row for text. The gear and its mouse shortcuts are
 
 | Config | Default | Value | Why |
 | --- | --- | --- | --- |
-| `shaderPack` | Empty | `photon_v1.4.zip` | Select [Photon v1.4](https://modrinth.com/shader/photon-shader/version/BnGklH5y) with its own graphics settings. |
+| `shaderPack` | Empty | `photon_v1.4.zip` | Select [Photon v1.4](https://modrinth.com/shader/photon-shader/version/BnGklH5y). |
 | `enableShaders` | `true` | `true` | Start with Photon enabled. Players can disable shaders in Video Settings. |
+
+### Photon
+
+[Shader options](../../pack/shaderpacks/photon_v1.4.zip.txt) apply to Photon 1.4. Existing player edits are preserved.
+
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `NORMAL_MAPPING` | `false` | `true` | Light follows rock grain, crystal facets and machine bevels. |
+| `SPECULAR_MAPPING` | `false` | `true` | Give stone, metals and glass different reflections and keep glows local to lit pixels. |
+| `POM` | `false` | `false` | Keep parallax occlusion mapping off. Ore cutouts must stay aligned with their host rock. |
 
 ## Stellaris
 

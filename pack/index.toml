@@ -924,3 +924,8 @@ metafile = true
 file = "shaderpacks/photon-shader.pw.toml"
 hash = "1e4109987a9d4b0bab4302601e08b365b0e3d5b3a39b14b7134f8655c29a6bcc"
 metafile = true
+
+[[files]]
+file = "shaderpacks/photon_v1.4.zip.txt"
+hash = "0e456ace42fa93b9d31595f0d14157bedda70ecf98c30da4ec52f4002d79f329"
+preserve = true

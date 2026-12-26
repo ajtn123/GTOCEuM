@@ -17,6 +17,12 @@ BINARY_DIRS = {'mods', 'resourcepacks', 'shaderpacks'}
 ARCHIVES = {'launcher': 'pack.mrpack', 'client': 'pack-full.zip', 'server': 'pack-server.zip'}
 
 
+def is_binary(key):
+    """Shader option sidecars are text settings, so player edits should survive refreshes."""
+    return key.split('/')[0] in BINARY_DIRS and not (
+        key.startswith('shaderpacks/') and key.endswith('.zip.txt'))
+
+
 def files(folder):
     return {path.relative_to(folder).as_posix(): path for path in sorted(folder.rglob('*')) if path.is_file()}
 
@@ -42,7 +48,7 @@ def sync_client(source, profile):
     for key, path in files(source).items():
         target = managed_path(client, key)
         current = digest(target) if target.exists() else None
-        binary = key.split('/')[0] in BINARY_DIRS
+        binary = is_binary(key)
         if current and not binary and (key in ('options.txt', 'config/iris.properties') or current != old.get(key)):
             continue
         new[key] = digest(path)
@@ -50,7 +56,7 @@ def sync_client(source, profile):
             with replacing(target) as pending:
                 path.copy(pending)
     for key in old.keys() - new.keys():
-        if key.split('/')[0] in BINARY_DIRS:
+        if is_binary(key):
             target = managed_path(client, key)
             if target.is_file() and digest(target) == old[key]:
                 target.unlink()
