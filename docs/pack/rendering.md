@@ -42,7 +42,7 @@ The Large Source Jar fits a 3×3×3 unit. The centre column draws the base, glas
 | Circuits, crystals and cultures | Board stacks, chip layouts, mineral cuts and colony shapes distinguish variants. Planet data chips and rocket drives have their own destination or tier marks. |
 | Mana pools and arcade | Pool rims surround the fill surface. Cabinets retain their individual game displays and inventory transforms. |
 | Fluids | 31 fluids use 43 animated sheets. 12 have separate still and flowing animations. The remaining 19 are custom GregTech material sprites. |
-| Machine families | 81 sets across 215 machines, each with front, side, back, top and bottom faces in idle, active and paused states. Each face has a matching glow mask. The generator's energy port stays on the front and its machine symbol is on the back. |
+| Machine families | 81 sets across 215 machines, each with front, side, back, top and bottom faces in idle, working, waiting and suspended states. Each face has a matching glow mask. The generator's energy port stays on the front and its machine symbol is on the back. |
 | Individual controllers | 286 distinct front symbols and 46 additional panels on the 21 machines with side, top, bottom or rear fittings. Each panel has four states and matching glow masks. |
 | Machine parts | 100 face designs across 611 machines. Mana uses a drop, Source a cut gem, item buses a parcel and fluid hatches a drop above a chute. Filters and tag filters have different symbols. |
 | Recessed parts | Six optical assemblies have stepped apertures. Six instruments have inset displays, eleven data holders have deep slots and four vents have grille bars in front of the fan or coolant lines. |
@@ -50,7 +50,7 @@ The Large Source Jar fits a 3×3×3 unit. The centre column draws the base, glas
 
 ### Reading a controller
 
-The centre symbol identifies the process. For example, the Dyson receiver has a dish under the Sun, the Greenhouse has a sprout under glass and the ME Energy Monitor has a lightning bolt on a screen. The bottom right mark shows the state GregTech reports.
+The centre symbol identifies the process. For example, the Dyson receiver has a dish under the Sun, the Greenhouse has a sprout under glass and the ME Energy Monitor has a lightning bolt on a screen. All 501 machine fronts show the state GregTech reports in the lower right. The two steam vacuum pumps read the state from multipart conditions. The other models use variants.
 
 | Mark | State |
 | --- | --- |
@@ -110,7 +110,7 @@ The [part converter](../../scripts/port/part_art.py) selects the front textures 
 
 The [Gradle artwork task](../../core/gradle/artwork.gradle) runs [Artwork](../../core/src/artwork/java/dev/gtoceum/artwork/Artwork.java) and [Effects](../../core/src/artwork/java/dev/gtoceum/artwork/Effects.java) in a separate build source set. `processResources` adds the generated ZIP contents to the mod. A checked-in PNG under `core/src/main/resources/assets/gtoceum_core/textures/` takes precedence at build time. Add the matching `.png.mcmeta` alongside a hand-authored animation. Player resource packs can still override either file.
 
-The current build produces 6,660 sprites. Each fluid sheet has 16 frames at two ticks per frame. The 33 animated item forms and 11 shared rings each have 24 frames, three ticks per frame. [MaterialHalos](../../core/src/main/java/dev/gtoceum/core/client/MaterialHalos.java) composes the baked layers again on a resource reload. It stores only IDs between reloads.
+The current build produces 7,470 sprites. Each fluid sheet has 16 frames at two ticks per frame. The 33 animated item forms and 11 shared rings each have 24 frames, three ticks per frame. [MaterialHalos](../../core/src/main/java/dev/gtoceum/core/client/MaterialHalos.java) composes the baked layers again on a resource reload. It stores only IDs between reloads.
 
 [Artwork](../../core/src/artwork/java/dev/gtoceum/artwork/Artwork.java) dispatches items to the appropriate drawing class. Unknown item IDs fail generation. Add a drawing to the matching family before introducing a new standalone icon. [MachineFaces](../../core/src/artwork/java/dev/gtoceum/artwork/MachineFaces.java) draws the sided overlays and voltage markings. [IndustrialBlocks](../../core/src/artwork/java/dev/gtoceum/artwork/IndustrialBlocks.java) draws the underlying surfaces. [FluidArt](../../core/src/artwork/java/dev/gtoceum/artwork/FluidArt.java) supplies the still and flowing animations. The cover and armor textures that bypass the model graph are indexed in the Gradle task.
 

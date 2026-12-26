@@ -46,6 +46,33 @@ class ControllerArtTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             controller_art('example', {'textures': {'overlay_front': 'gtceu:block/machines/miner/overlay_front'}})
 
+    def test_family_panels_have_four_states_on_every_face(self):
+        for path in MODELS.glob('*/part_0.json'):
+            front = json.loads(path.read_text()).get('textures', {}).get('overlay_front', '')
+            if not front or front.startswith(CONTROLLERS):
+                continue
+            family = front.rsplit('/', 1)[0]
+            machine = path.parent.name
+            states = controller_states(json.loads((MODELS / f'{machine}.json').read_text()))
+            suffixes = {'idle': '', 'working': '_active', 'waiting': '_waiting', 'suspend': '_paused'}
+            self.assertCountEqual(states.values(), suffixes, machine)
+            for part, state in states.items():
+                model = json.loads((path.parent / f'{part}.json').read_text())
+                for side in ('front', 'side', 'back', 'bottom', 'top'):
+                    slot = 'overlay_' + side
+                    sprite = f'{family}/{slot}{suffixes[state]}'
+                    self.assertEqual(model['textures'][slot], sprite, machine)
+                    self.assertEqual(model['textures'][slot + '_emissive'], sprite + '_emissive', machine)
+
+    def test_multipart_waiting_uses_the_hourglass_even_if_bound_to_active(self):
+        machine = 'hp_steam_vacuum_pump'
+        states = controller_states(json.loads((MODELS / f'{machine}.json').read_text()))
+        part, = (name for name, state in states.items() if state == 'waiting')
+        panel = {'textures': {'overlay_front': 'gtoceum_core:block/machines/pump/overlay_front_active'}}
+        controller_art(machine, panel, states[part])
+        self.assertEqual(panel['textures']['overlay_front'],
+                         'gtoceum_core:block/machines/steam_vacuum_pump/overlay_front_waiting')
+
     def test_distinct_symbols_without_color_or_frame(self):
         shapes = {}
         panels = [(machine, drawing) for machine, _, drawing in designs()]

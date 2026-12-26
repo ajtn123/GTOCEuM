@@ -38,7 +38,7 @@ abstract class Icon {
         }
     }
 
-    private final Graphics2D g;
+    final Graphics2D g;
 
     Icon(Graphics2D g) {
         this.g = g;

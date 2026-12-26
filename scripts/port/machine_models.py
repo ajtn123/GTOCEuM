@@ -26,29 +26,27 @@ STATUS = {'idle': '', 'working': '_active', 'waiting': '_waiting', 'suspend': '_
 
 
 def controller_states(model):
-    """Look up the state from the variant binding. GT can number the parts in any order."""
-    return {variant['model'].rsplit('/', 1)[-1]: key.removeprefix('recipe_logic_status=')
-            for key, variant in model.get('variants', {}).items() if key.startswith('recipe_logic_status=')}
+    """Read GT's variant and multipart bindings. Part numbering is independent of state."""
+    states = {variant['model'].rsplit('/', 1)[-1]: key.removeprefix('recipe_logic_status=')
+              for key, variant in model.get('variants', {}).items() if key.startswith('recipe_logic_status=')}
+    for part in model.get('multipart', []):
+        if state := part.get('when', {}).get('recipe_logic_status'):
+            states[part['apply']['model'].rsplit('/', 1)[-1]] = state
+    return states
 
 
 def controller_art(machine, model, state=None):
     """Keep each shell's casing and fitted panels. Replace stock controller markings in every state."""
     textures = model.get('textures', {})
     front = textures.get('overlay_front', '')
-    if front.startswith(('gtceu:block/', CONTROLLERS)):
-        if state not in STATUS:
-            raise ValueError(f'Missing controller state for {machine}: {state}')
-        for face in ('front', 'side', 'top', 'bottom', 'back'):
-            slot = f'overlay_{face}'
-            if slot in textures:
-                sprite = f'{CONTROLLERS}{machine}/{slot}{STATUS[state]}'
-                textures[slot] = sprite
-                textures[slot + '_emissive'] = sprite + '_emissive'
+    if not front.startswith(('gtceu:block/', f'{NAMESPACE}:block/')):
         return
-    if not front.startswith(f'{NAMESPACE}:block/'):
-        return
+    if state not in STATUS:
+        raise ValueError(f'Missing controller state for {machine}: {state}')
     folder = front.rsplit('/', 1)[0]
-    if folder in {f'{NAMESPACE}:block/multiblock/general{i}' for i in range(3)} or machine in {
+    if front.startswith(('gtceu:block/', CONTROLLERS)):
+        target = CONTROLLERS + machine
+    elif folder in {f'{NAMESPACE}:block/multiblock/general{i}' for i in range(3)} or machine in {
             'large_steam_mixer', 'large_steam_ore_washer', 'steam_separator'}:
         target = f'{NAMESPACE}:block/multiblock/{machine}'
     elif machine in {'lp_steam_vacuum_pump', 'hp_steam_vacuum_pump'}:
@@ -56,10 +54,14 @@ def controller_art(machine, model, state=None):
     elif machine in {'data_export_machine', 'primitive_blast_furnace_hatch'}:
         target = f'{NAMESPACE}:block/machines/{machine}'
     else:
-        return
-    for key, value in textures.items():
-        if value.startswith(folder + '/overlay_'):
-            textures[key] = target + value[len(folder):]
+        target = folder
+    # GT binds the active art to waiting on the source models. Retain each casing and its fitted sides.
+    for face in ('front', 'side', 'top', 'bottom', 'back'):
+        slot = f'overlay_{face}'
+        if slot in textures:
+            sprite = f'{target}/{slot}{STATUS[state]}'
+            textures[slot] = sprite
+            textures[slot + '_emissive'] = sprite + '_emissive'
 
 
 def cabinet_item(machine, model):

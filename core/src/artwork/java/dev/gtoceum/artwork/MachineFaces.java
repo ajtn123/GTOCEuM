@@ -94,14 +94,17 @@ final class MachineFaces {
     private final Graphics2D g;
     private final Design design;
     private final Shell shell;
-    private final boolean active, paused, emissive;
+    private final MachineStatus status;
+    private final boolean active, emissive;
     private final int mark, tint, alloy, edge, shade;
 
     static void draw(String key, Graphics2D g) {
         int split = key.lastIndexOf("/overlay_");
         String folder = key.substring("block/".length(), split);
-        String[] suffix = key.substring(split + "/overlay_".length()).split("_");
-        var face = new MachineFaces(g, folder, suffix.length > 1 ? suffix[1] : "", key.endsWith("_emissive"));
+        boolean glow = key.endsWith("_emissive");
+        String[] suffix = key.substring(split + "/overlay_".length(), key.length() - (glow ? "_emissive".length() : 0))
+                .split("_", 2);
+        var face = new MachineFaces(g, folder, suffix.length > 1 ? suffix[1] : "", glow);
         boolean generator = key.startsWith("block/generators/");
         switch (suffix[0]) {
             case "front" -> {
@@ -122,8 +125,8 @@ final class MachineFaces {
     private MachineFaces(Graphics2D g, String folder, String state, boolean emissive) {
         this.g = g;
         this.emissive = emissive;
-        active = state.equals("active");
-        paused = state.equals("paused");
+        status = MachineStatus.from(state);
+        active = status == MachineStatus.ACTIVE;
         int mk = folder.lastIndexOf("_mk");
         mark = mk < 0 ? 0 : Integer.parseInt(folder.substring(mk + 3));
         // Only the voltage-tier lightning rods use the generator template with a front energy port.
@@ -201,19 +204,9 @@ final class MachineFaces {
         }
     }
 
-    // Dash, play and pause stay distinct even on a monochrome display.
     private void lamp(int x, int y) {
-        box(INK, x - 1, y - 1, 7, 7);
-        if (paused) {
-            light(0xffb643, x, y, 2, 5);
-            light(0xffb643, x + 3, y, 2, 5);
-        } else if (active) {
-            light(0x5bffc3, x, y, 2, 5);
-            light(0x5bffc3, x + 2, y + 1, 2, 3);
-            light(0xc1ffe5, x + 4, y + 2, 1, 1);
-        } else {
-            light(0x7896ad, x, y + 2, 5, 2);
-        }
+        box(INK, x - 1, y - 1, 8, 8);
+        status.draw(g, x, y);
     }
 
     // Read left to right in banks of five. These are the mark numbers printed in the model folders.
@@ -479,7 +472,7 @@ final class MachineFaces {
             box(shade, 13, 6, 11, 3);
             light(tint, 14, 6, 9, 2);
         }
-        lamp(6, 5);
+        lamp(5, 5);
     }
 
     private void bottom() {
@@ -515,7 +508,7 @@ final class MachineFaces {
         }
         rim(8, 9, 16, 14, 3);
         for (int x : new int[]{10, 20}) light(tint, x, 13, 2, 6);
-        lamp(14, 14);
+        lamp(13, 13);
         if (mark > 0) rank(9, 23);
     }
 }

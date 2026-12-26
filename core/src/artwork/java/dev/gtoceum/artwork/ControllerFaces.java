@@ -33,21 +33,6 @@ final class ControllerFaces extends Icon {
         }
     }
 
-    private enum Status {
-        IDLE(0x87acc6, "...... ...... ###### ###### ...... ......"),
-        ACTIVE(0x5ff9b9, "##.... ####.. ###### ###### ####.. ##...."),
-        WAITING(0xffce56, "###### .#..#. ..##.. ..##.. .####. ######"),
-        PAUSED(0xff8669, "##..## ##..## ##..## ##..## ##..## ##..##");
-
-        final int color;
-        final String mark;
-
-        Status(int color, String mark) {
-            this.color = color;
-            this.mark = mark.replace(" ", "");
-        }
-    }
-
     private record Design(Frame frame, int tier, int accent, String drawing) {}
 
     private static final Map<String, Design> DESIGNS = readDesigns();
@@ -109,24 +94,18 @@ final class ControllerFaces extends Icon {
                 .split("_", 2);
         Design design = DESIGNS.get(suffix[0].equals("front") ? id : id + "/" + suffix[0]);
         if (design == null) throw new IllegalArgumentException("No controller drawing for " + key);
-        Status status = switch (suffix.length == 1 ? "" : suffix[1]) {
-            case "" -> Status.IDLE;
-            case "active" -> Status.ACTIVE;
-            case "waiting" -> Status.WAITING;
-            case "paused" -> Status.PAUSED;
-            default -> throw new IllegalArgumentException(key);
-        };
+        var status = MachineStatus.from(suffix.length == 1 ? "" : suffix[1]);
         var panel = new ControllerFaces(g, design, status, glow);
         if (suffix[0].equals("front")) panel.console();
         else panel.auxiliary(suffix[0]);
     }
 
     private final Design design;
-    private final Status status;
+    private final MachineStatus status;
     private final boolean glow;
     private final int tint, metal, edge, shade, glass;
 
-    private ControllerFaces(Graphics2D g, Design design, Status status, boolean glow) {
+    private ControllerFaces(Graphics2D g, Design design, MachineStatus status, boolean glow) {
         super(g);
         this.design = design;
         this.status = status;
@@ -135,7 +114,7 @@ final class ControllerFaces extends Icon {
         metal = blend(design.frame.metal, tint, .14);
         edge = blend(metal, LIGHT, .66);
         shade = blend(metal, INK, .59);
-        glass = blend(0x091322, tint, status == Status.ACTIVE ? .13 : .065);
+        glass = blend(0x091322, tint, status == MachineStatus.ACTIVE ? .13 : .065);
     }
 
     @Override
@@ -231,7 +210,7 @@ final class ControllerFaces extends Icon {
                 bevel(INK, x, 5, 5, 16, 1);
                 box(metal, x + 1, 6, 3, 14);
                 box(glass, x + 1, 8, 3, 10);
-                int level = status == Status.ACTIVE ? 9 : x == 1 ? 6 : 4;
+                int level = status == MachineStatus.ACTIVE ? 9 : x == 1 ? 6 : 4;
                 box(lo(tint), x + 1, 18 - level, 3, level);
                 box(tint, x + 1, 18 - level, 3, 2);
                 box(edge, x + 1, 8, 1, 8);
@@ -268,7 +247,7 @@ final class ControllerFaces extends Icon {
             if (cell == '.') continue;
             int x = 6 + 2 * (i % 10), y = top + 2 * (i / 10);
             int c = switch (cell) {
-                case '+' -> blend(tint, LIGHT, status == Status.ACTIVE ? .91 : .63);
+                case '+' -> blend(tint, LIGHT, status == MachineStatus.ACTIVE ? .91 : .63);
                 case '#' -> tint;
                 case '-' -> blend(tint, glass, .41);
                 case '=' -> 0xdef0fa;
@@ -280,7 +259,7 @@ final class ControllerFaces extends Icon {
                 case 'r' -> 0xfc6545;
                 default -> throw new IllegalArgumentException("Unknown material " + cell);
             };
-            if (cell == '+' || cell == '#' && status == Status.ACTIVE) {
+            if (cell == '+' || cell == '#' && status == MachineStatus.ACTIVE) {
                 light(c, x, y, 2, 2);
             } else {
                 box(c, x, y, 2, 2);
@@ -317,8 +296,7 @@ final class ControllerFaces extends Icon {
             }
         }
         box(INK, 19, 23, 8, 7);
-        for (int i = 0; i < status.mark.length(); i++) if (status.mark.charAt(i) == '#')
-            light(status.color, 20 + i % 6, 24 + i / 6, 1, 1);
+        status.draw(g, 20, 24);
     }
 
     // Ports, service hatches and vents keep the controller's alloy and accent, with a smaller status light.

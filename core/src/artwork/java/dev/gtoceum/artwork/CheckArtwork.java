@@ -98,8 +98,8 @@ public final class CheckArtwork {
         }
         if (icons == 0 || layers == 0 || masks == 0 || parts == 0 || fronts == 0)
             throw new IOException("Missing artwork in " + args[0]);
-        System.out.printf("Checked %d individual controller fronts and their fitted panels at four sampling offsets%n",
-                fronts);
+        System.out.printf("Checked four states on %d individual and %d shared machine designs at four sampling offsets%n",
+                fronts, families.size() - fronts);
         System.out.printf("Checked %d distinct static sprites, %d item layers, %d machine layers, %d glow masks, " +
                         "%d animations, %d fluid frames, %d part layers, %d progress bars and %d inventory-size samples%n",
                 drawings.size(), icons, layers, masks, animations, fluidFrames.size(), parts, ProgressBars.NAMES.size(),
@@ -206,8 +206,8 @@ public final class CheckArtwork {
     private static void checkFaces(ZipFile zip, String family, String resources) throws IOException {
         boolean controller = family.startsWith(ControllerFaces.PREFIX);
         String id = controller ? family.substring(ControllerFaces.PREFIX.length(), family.length() - 1) : "";
-        String[] states = controller ? new String[]{"", "_active", "_waiting", "_paused"}
-                : new String[]{"", "_active", "_paused"};
+        String[] states = {"", "_active", "_waiting", "_paused"};
+        boolean port = family.startsWith("block/generators/");
         for (String side : new String[]{"front", "back", "side", "top", "bottom"}) {
             // A controller has only the auxiliary panels present on its actual casing.
             if (controller && !side.equals("front") && !ControllerFaces.hasFitting(id, side)) continue;
@@ -218,20 +218,31 @@ public final class CheckArtwork {
                         throw new IOException("Missing machine layer " + path);
                 }
             }
+            if (!controller || side.equals("front")) {
+                String key = family + "overlay_" + side;
+                if (controller) checkIndicators(zip, key, resources, states, 20, 24);
+                else switch (side) {
+                    case "front" -> checkIndicators(zip, key, resources, states, port ? 21 : 22, port ? 25 : 23);
+                    case "back" -> checkIndicators(zip, key, resources, states, port ? 22 : 21, port ? 23 : 5);
+                    case "side" -> checkIndicators(zip, key, resources, states, 22, 22);
+                    case "top" -> checkIndicators(zip, key, resources, states, 5, 5);
+                    case "bottom" -> checkIndicators(zip, key, resources, states, 13, 13);
+                }
+            }
         }
-        if (controller) checkIndicators(zip, family, resources, states);
     }
 
-    private static void checkIndicators(ZipFile zip, String family, String resources, String[] states) throws IOException {
+    private static void checkIndicators(ZipFile zip, String face, String resources, String[] states, int left, int top)
+            throws IOException {
         // Compare only the silhouette of the 6 by 6 status light, ignoring its colour and the adjacent meter.
         var seen = new HashSet<Integer>();
         for (String state : states) {
-            String key = family + "overlay_front" + state + "_emissive";
+            String key = face + state + "_emissive";
             int[] pixels = read(zip, key, resources, 32, 32);
             for (int offset = 0; offset < 4; offset++) {
                 int mask = 0;
-                for (int y = 24 + offset / 2; y < 30; y += 2)
-                    for (int x = 20 + offset % 2; x < 26; x += 2)
+                for (int y = top + offset / 2; y < top + 6; y += 2)
+                    for (int x = left + offset % 2; x < left + 6; x += 2)
                         mask = (mask << 1) | (pixels[y * 32 + x] >>> 31);
                 if (mask == 0 || !seen.add((mask << 2) | offset))
                     throw new IOException("Indistinct status light at 16 pixels on " + key);
