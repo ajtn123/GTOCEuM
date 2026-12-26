@@ -12,6 +12,18 @@ Run `.\dev.ps1 pastoral-compat` to create `local/dev/pastoral-compat.zip` from t
 
 The companion ships with its [credits](../../resources/pastoral-compat/NOTICE.md) and [CC BY-NC-SA 4.0 license](../../resources/pastoral-compat/LICENSE). These terms also apply to its drawing code.
 
+## Mineral textures
+
+GT combines each ore's host model with a tinted pattern from a shared icon set. Pastoral Compat currently
+changes those shared patterns. For a narrower change, [Mineralogy's resource-pack guide](../../mods/gregtech-mineralogy/RESOURCE_PACKS.md)
+lists the individual material, family, group, section and host folders.
+
+Under `assets/gregtech_mineralogy/textures/`, a pack can put `ore.png` and `ore_2.png` in
+`block/minerals/families/beryl/` to vary the pattern by position while keeping the rock intact.
+The inventory uses the first layout unless the pack supplies a flat icon. A painted
+`item/minerals/materials/red_beryl/gem_overlay.png` changes only the Red Beryl gem. Missing forms
+continue to use GT's models. The addon supplies the lookup rules and leaves the artwork to resource packs.
+
 ## Where the artwork lives
 
 The mod that owns a block or item supplies its default artwork. Disabling Pastoral leaves the industrial parts, machine faces and Source jars intact.

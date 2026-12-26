@@ -28,7 +28,8 @@ Use `#gregtech_mineralogy:families/beryl/gems` to accept regular Beryl, Aquamari
 Red Beryl and Emerald gems together. Use `#gregtech_mineralogy:groups/feldspar/gems` for a wider group.
 Each quality has its own tag. An exact `#c:gems/beryl` recipe still requires Beryl. The
 [Java API](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/MineralCatalog.java)
-exposes group and family membership independently of item form.
+exposes group and family membership independently of item form. Resource packs can use the same
+hierarchy for [mineral textures](../pack/rendering.md#mineral-textures), including individual varieties.
 
 ### Collectible pockets
 
