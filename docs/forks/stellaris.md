@@ -39,7 +39,7 @@
 - **Terrain:** GTO's worlds use vanilla's Overworld shape. The value 26.1 needs for it (`preliminary_surface_level`) is built as in vanilla.
 - **Far Orbits** adds 22 terrain and vegetation blocks with recolored Stellaris textures. The Sky Stone is Far Orbits' own, and the Sun's sea is lava.
 - **Skies:** `node scripts/draw_skies.mjs` draws 14 bodies and 12 altitude bars. `--check` compares them.
-- **Mineralogy** supplies Moon Cheese with or without Core. Core enables Mineralogy's [planetary veins](../core/ores.md) and special deposits. Far Orbits alone registers no ores, cheese or ore placements.
+- **Mineralogy** loads its [planetary veins](../core/ores.md#planetary-pack), special deposits and Moon Cheese together when Core, Stellaris and Far Orbits are all installed. Far Orbits alone registers no ores, cheese or ore placements.
 
 Nine globe textures and `barnard_star.png` of GTO are recolored from Ad Astra, so they cannot be used.
 

@@ -39,6 +39,7 @@ final class MineralogyTest {
                                 .contains("mod/gtceu:default_ore_veins"),
                 "Mineralogy replaces the standalone GregTech vein pack");
         blocks(helper);
+        planetaryPack(helper);
         selection(helper);
         placements(helper);
         helper.succeed();
@@ -65,27 +66,34 @@ final class MineralogyTest {
                         expected.equals(BuiltInRegistries.ITEM.getKey(ore.get().asItem())), "Missing ore pair " + expected);
             }
         }
-        if (ModList.get().isLoaded("stellaris")) {
-            var sand = BuiltInRegistries.BLOCK.getValue(Identifier.parse("stellaris:moon_sand"));
-            var state = sand.defaultBlockState();
-            boolean far = ModList.get().isLoaded("stellaris_far_orbits");
-            helper.assertTrue(ChemicalHelper.getOrePrefix(state).map(p -> p.name.equals("moon_stone")).orElse(false) == far,
-                    "Moon sand should resolve to the lunar stone host when cheese is enabled");
-            var layers = helper.getLevel().registryAccess().lookupOrThrow(GTRegistries.Keys.WORLD_GEN_LAYER);
-            var lunar = layers.getValue(Identifier.parse("gtoceum_core:moon"));
-            helper.assertTrue(!lunar.getTarget().test(state, helper.getLevel().getRandom()),
-                    "Ordinary lunar veins must leave sand intact");
-            if (far) {
-                var cheese = layers.getValue(Identifier.parse("gregtech_mineralogy:moon_cheese"));
-                helper.assertTrue(cheese.getTarget().test(state, helper.getLevel().getRandom()),
-                        "Moon cheese must also accept lunar sand");
-                var candidates = helper.getLevel().registryAccess().lookupOrThrow(GTRegistries.Keys.ORE_VEIN)
-                        .listElements().filter(v -> v.value().layer() == lunar || v.value().layer() == cheese)
-                        .map(v -> new WeightedVein(v, v.value().weight())).toList();
-                helper.assertTrue(draw(OreGenerationProvider.get(), List.of(lunar, cheese), candidates, 42L).size() == 1,
-                        "Moon cheese and lunar minerals must share one draw");
-            }
-        }
+    }
+
+    private static void planetaryPack(GameTestHelper helper) {
+        var mods = ModList.get();
+        boolean enabled = mods.isLoaded("stellaris") && mods.isLoaded("stellaris_far_orbits");
+        var packs = helper.getLevel().getServer().getPackRepository().getSelectedIds();
+        helper.assertTrue(packs.contains("mod/gregtech_mineralogy:gtoceum/stellaris") == enabled,
+                "The planetary pack requires both Stellaris and Far Orbits");
+        var layers = helper.getLevel().registryAccess().lookupOrThrow(GTRegistries.Keys.WORLD_GEN_LAYER);
+        var lunar = layers.getValue(Identifier.parse("gtoceum_core:moon"));
+        var cheese = layers.getValue(Identifier.parse("gregtech_mineralogy:moon_cheese"));
+        helper.assertTrue((lunar != null) == enabled && (cheese != null) == enabled &&
+                        BuiltInRegistries.ITEM.containsKey(Identifier.parse("gregtech_mineralogy:cheese")) == enabled,
+                "Lunar layers and edible cheese must load with the planetary pack");
+        if (!mods.isLoaded("stellaris")) return;
+        var state = BuiltInRegistries.BLOCK.getValue(Identifier.parse("stellaris:moon_sand")).defaultBlockState();
+        helper.assertTrue(ChemicalHelper.getOrePrefix(state).map(p -> p.name.equals("moon_stone")).orElse(false) == enabled,
+                "Moon sand should resolve to the lunar stone host when cheese is enabled");
+        if (!enabled) return;
+        helper.assertTrue(!lunar.getTarget().test(state, helper.getLevel().getRandom()),
+                "Ordinary lunar veins must leave sand intact");
+        helper.assertTrue(cheese.getTarget().test(state, helper.getLevel().getRandom()),
+                "Moon cheese must also accept lunar sand");
+        var candidates = helper.getLevel().registryAccess().lookupOrThrow(GTRegistries.Keys.ORE_VEIN)
+                .listElements().filter(v -> v.value().layer() == lunar || v.value().layer() == cheese)
+                .map(v -> new WeightedVein(v, v.value().weight())).toList();
+        helper.assertTrue(draw(OreGenerationProvider.get(), List.of(lunar, cheese), candidates, 42L).size() == 1,
+                "Moon cheese and lunar minerals must share one draw");
     }
 
     private record Draw(Identifier id, long centerSeed) {}

@@ -16,7 +16,7 @@ from workspace import CORE, MODS, PACK, ROOT
 ADDON = 'gregtech_mineralogy'
 VANILLA = {'type': f'{ADDON}:replace_vanilla_ores'}
 CATALOGS = ('mods/gregtech-modern', 'mods/gregtech-mineralogy', 'mods/stellaris-far-orbits')
-PROFILES = tuple(f'gtoceum/{name}/' for name in mineralogy.PROFILES) + ('far_orbits/',)
+PROFILES = tuple(f'gtoceum/{name}/' for name in mineralogy.PROFILES)
 RESOURCES = CORE / 'src/main/resources'
 RESOURCE = re.compile(r'data/([^/]+)/(worldgen/configured_feature|worldgen/placed_feature|'
                       r'neoforge/biome_modifier|gtceu/ore_vein)/(.+)\.json')

@@ -104,9 +104,10 @@ class OreTests(unittest.TestCase):
 
     def test_pack_selection(self):
         name = 'data/gtoceum_core/gtceu/ore_vein/moon/moon_cheese_vein.json'
-        for prefix in ('gtoceum/moon_cheese/', 'gtoceum/overworld/', 'far_orbits/'):
+        for prefix in ('gtoceum/stellaris/', 'gtoceum/overworld/', 'gtoceum/ancient_world/', 'gtoceum/alfheim/'):
             self.assertEqual(active_path(prefix + name), name)
-        for prefix in ('default_ore_veins/', 'gtoceum/unknown/'):
+        for prefix in ('default_ore_veins/', 'gtoceum/unknown/', 'gtoceum/moon_cheese/',
+                       'gtoceum/stellaris_far_orbits/', 'far_orbits/'):
             self.assertEqual(active_path(prefix + name), prefix + name)
 
     @unittest.skipUnless(mineralogy.PACKS.is_dir(), 'Mineralogy submodule required')

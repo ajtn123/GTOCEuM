@@ -4,6 +4,7 @@ package dev.gtoceum.core.api.space;
 import cc.aoii.mineralogy.gto.MeteoriteFeature;
 import cc.aoii.mineralogy.gto.MeteoriteFeature.Deposit;
 import cc.aoii.mineralogy.gto.SolarSurfaceBlobFeature;
+import cc.aoii.mineralogy.gto.VeinPack;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import net.minecraft.core.registries.Registries;
@@ -19,6 +20,7 @@ public final class SpaceDeposits {
     private SpaceDeposits() {}
 
     public static void register(IEventBus bus) {
+        if (!VeinPack.STELLARIS.enabled()) return;
         DeferredRegister<Feature<?>> features = DeferredRegister.create(Registries.FEATURE, GtoceumCore.ID);
         features.register("meteorite", () -> new MeteoriteFeature(
                 ModList.get().isLoaded("arsmeteorites") ? Ars::select : random -> null));

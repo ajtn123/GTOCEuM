@@ -16,11 +16,11 @@ import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.level.Level;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
+import java.util.List;
 
 /** Bind Mineralogy's ore catalog to the pack's destinations. Core's planetary packs carry bedrock fluids. */
 public final class PlanetaryOres {
@@ -30,20 +30,21 @@ public final class PlanetaryOres {
 
     public static void addPacks(AddPackFindersEvent event) {
         VeinPack.OVERWORLD.add(event);
-        if (SpaceBody.MOON.installed()) planet(event, "stellaris", VeinPack.STELLARIS);
-        if (SpaceBody.IO.installed()) planet(event, "stellaris_far_orbits", VeinPack.STELLARIS_FAR_ORBITS);
-        if (ModList.get().isLoaded("masterfulbotany")) VeinPack.ALFHEIM.add(event);
+        VeinPack.STELLARIS.add(event);
+        VeinPack.ALFHEIM.add(event);
+        if (SpaceBody.MOON.installed()) deposits(event, "stellaris");
+        if (SpaceBody.IO.installed()) deposits(event, "stellaris_far_orbits");
     }
 
-    private static void planet(AddPackFindersEvent event, String name, VeinPack ores) {
-        ores.add(event);
+    private static void deposits(AddPackFindersEvent event, String name) {
         event.addPackFinders(GtoceumCore.id("space/" + name), PackType.SERVER_DATA,
                 Component.literal("GTOCEuM planetary deposits (" + name + ")"), PackSource.BUILT_IN, true, Pack.Position.TOP);
     }
 
     public static void init() {
-        LAYERS.register(CoreRegistration.REGISTRATE, Arrays.stream(SpaceBody.values())
-                .filter(SpaceBody::installed).map(SpaceBody::surface).toList());
+        LAYERS.register(CoreRegistration.REGISTRATE, VeinPack.STELLARIS.enabled()
+                ? Arrays.stream(SpaceBody.values()).map(SpaceBody::surface).toList()
+                : List.of());
     }
 
     public static void restrictMaterials() {

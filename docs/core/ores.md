@@ -86,11 +86,13 @@ veins. Cobalt and trona have ore forms outside the defaults. Of the other 27, **
 blocks elsewhere. Stellaris has titanium and desh. Masterful Botany has dragonstone and elementium.
 Comparing names alone cannot establish identical drops, processing, tool levels or host rocks.
 
-### Far Orbits without Core
+### Planetary pack
 
-Far Orbits supplies terrain. With GT8 and Mineralogy, the Moon Cheese dike and storage recipes work
-without Core. Core enables the [85 veins on Far Orbits worlds](../../mods/gregtech-mineralogy/src/main/resources/gtoceum/stellaris_far_orbits),
-including those on Glacio, Venus and Mercury.
+The [Stellaris pack](../../mods/gregtech-mineralogy/src/main/resources/gtoceum/stellaris) loads when
+GTOCEuM Core, Stellaris and Far Orbits are all installed. It groups the 105 planetary veins with their
+host tags, Moon Cheese recipes and loot, Saturn Ring meteorites and Solar Surface Tartarite.
+The four conversions of Stellaris's own deposits require only Stellaris alongside GT8 and Mineralogy.
+Core loads its two bedrock fluid packs separately.
 
 ## Reproduce the counts
 

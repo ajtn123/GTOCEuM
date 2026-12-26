@@ -199,6 +199,7 @@ public final class SpaceProgressionTest {
         var mods = ModList.get();
         boolean stellaris = mods.isLoaded("stellaris");
         boolean far = mods.isLoaded("stellaris_far_orbits");
+        boolean planetaryOres = stellaris && far;
         var assembler = helper.getLevel().getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE,
                 dev.gtoceum.core.GtoceumCore.id("shaped/rocket_assembler")));
         var orbital = recipes.byType(GTORecipeTypes.ROCKET_ASSEMBLER_RECIPES.get());
@@ -238,7 +239,7 @@ public final class SpaceProgressionTest {
             }
             var prefix = PlanetaryOres.prefix(body);
             var ores = HostMaterials.resolve(body.path());
-            helper.assertTrue((prefix != null) == (body.installed() && !ores.isEmpty()), "Unexpected prefix for " + body);
+            helper.assertTrue((prefix != null) == (planetaryOres && !ores.isEmpty()), "Unexpected prefix for " + body);
             if (prefix == null) continue;
             var stone = TagPrefix.ORES.get(prefix).stoneType().get();
             helper.assertTrue(!stone.isAir() && BuiltInRegistries.BLOCK.getKey(stone.getBlock())
@@ -254,9 +255,9 @@ public final class SpaceProgressionTest {
                         !entry.key().identifier().getPath().startsWith("ancient_world/") &&
                         !entry.key().identifier().getPath().startsWith("alfheim/") &&
                         !entry.key().identifier().getPath().startsWith("overworld/")).toList();
-        int expectedVeins = (stellaris ? 19 : 0) + (far ? 86 : 0);
-        helper.assertTrue(veins.stream().anyMatch(v -> v.key().identifier().getPath().equals("moon/moon_cheese_vein")) == far,
-                "Mineralogy enables the Moon Cheese Vein with Far Orbits");
+        int expectedVeins = planetaryOres ? 105 : 0;
+        helper.assertTrue(veins.stream().anyMatch(v -> v.key().identifier().getPath().equals("moon/moon_cheese_vein")) == planetaryOres,
+                "Mineralogy enables Moon Cheese with the planetary veins");
         helper.assertTrue(veins.size() == expectedVeins, "Expected " + expectedVeins + " veins, got " + veins.size());
         // Every chunk in every dimension searches as far as the largest vein. The leyline must not widen that.
         int searchSize = com.gregtechceu.gtceu.common.data.GTOreVeins.getLargestVeinSize();

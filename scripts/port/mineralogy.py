@@ -16,15 +16,16 @@ REVISION = '4c4e354d2287be04f1f9ebe92234f104ac60ba3c'
 ADDON = ROOT / 'mods/gregtech-mineralogy'
 JAVA = ADDON / 'src/main/java/cc/aoii/mineralogy/gto'
 PACKS = ADDON / 'src/main/resources/gtoceum'
-PROFILES = {'overworld': 2, 'stellaris': 19, 'stellaris_far_orbits': 85, 'alfheim': 6, 'ancient_world': 1,
-            'moon_cheese': 1}
+PROFILES = {'overworld': 2, 'stellaris': 105, 'alfheim': 6, 'ancient_world': 1}
 CHEESE = 'moon/moon_cheese_vein'
 STONE = ['#minecraft:stone_ore_replaceables', '#minecraft:deepslate_ore_replaceables']
 HOST_TAGS = {
-    'overworld': ('overworld', STONE),
-    'ancient_world': ('ancient', STONE),
-    'stellaris': ('moon', ['stellaris:moon_stone']),
-    'stellaris_far_orbits': ('glacio', ['stellaris_far_orbits:glacio_stone', 'minecraft:deepslate']),
+    'overworld': {'overworld': STONE},
+    'ancient_world': {'ancient': STONE},
+    'stellaris': {
+        'moon': ['stellaris:moon_stone'],
+        'glacio': ['stellaris_far_orbits:glacio_stone', 'minecraft:deepslate'],
+    },
 }
 
 
@@ -178,7 +179,7 @@ def read_veins(out):
             magic(spec, 'overworld', 'minecraft:overworld')
             continue
         for planet in sorted(body.lower() for body in dimensions & (hosts | {'BARNARDA_C'})):
-            convert(spec, mod_of(planet), planet, f'{mod_of(planet)}:{planet}')
+            convert(spec, 'stellaris', planet, f'{mod_of(planet)}:{planet}')
         materials = re.findall(r'(?:\.mat|DikeBlockDefinition|VeinBlockDefinition)\(((?:GTOMaterials\.)?\w+)[,)]', vein)
         for body in dimensions & hosts:
             if not materials:
@@ -186,16 +187,17 @@ def read_veins(out):
             ores[body].update(materials)
     if hosts != ores.keys():
         raise ValueError(f'Missing planetary ore sets: {hosts - ores.keys()}')
-    emit('moon_cheese', CHEESE, moon_cheese())
-    out.json(PACKS / 'moon_cheese/data/gregtech_mineralogy/tags/block/moon_cheese_ore_replaceables.json',
+    emit('stellaris', CHEESE, moon_cheese())
+    out.json(PACKS / 'stellaris/data/gregtech_mineralogy/tags/block/moon_cheese_ore_replaceables.json',
              {'values': ['stellaris:moon_stone', 'stellaris:moon_sand']})
     if counts != PROFILES:
         raise ValueError(f'Review the Mineralogy profiles: {counts}')
     for profile in PROFILES:
         out.json(PACKS / profile / 'pack.mcmeta', {'pack': {
             'description': f'GregTech Mineralogy ({profile})', 'min_format': [101, 1], 'max_format': [101, 1]}})
-    for profile, (name, ids) in HOST_TAGS.items():
-        out.json(PACKS / profile / f'data/{NAMESPACE}/tags/block/{name}_ore_replaceables.json', {'values': ids})
+    for profile, tags in HOST_TAGS.items():
+        for name, ids in tags.items():
+            out.json(PACKS / profile / f'data/{NAMESPACE}/tags/block/{name}_ore_replaceables.json', {'values': ids})
     allowed = {body.lower(): {material(key) for key in keys} for body, keys in ores.items()}
     allowed['alfheim'] = {material('GTOMaterials.' + name) for name in alfheim}
     return allowed
