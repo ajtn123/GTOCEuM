@@ -144,13 +144,16 @@ def inventory(entries):
     return dict(veins=veins, placements=deposits)
 
 
-def audit_ores(as_json=False, built=False):
+def audit_ores(as_json=False, built=False, origins=False):
     data = inventory(resources(built))
     veins, placements = data['veins'], data['placements']
     fallback = ROOT / CATALOGS[0] / 'src/generated/resources/default_ore_veins/data/gtceu/gtceu/ore_vein'
     keys = {f'gtceu:{path.stem}' for path in fallback.glob('*.json')}
     if not keys or keys != {key for key in veins if key.startswith('gtceu:')}:
         raise ValueError('Mineralogy and the GregTech standalone pack must supply the same default vein IDs')
+    if origins:
+        from audit import vein_origins
+        data['origins'] = vein_origins.origins(veins)
     if as_json:
         print(json.dumps(data, indent=2, sort_keys=True))
         return
@@ -161,3 +164,5 @@ def audit_ores(as_json=False, built=False):
     print(f'{len(placements)} direct placements removed, {replacements} converted to GT veins')
     for source, count in sorted(Counter(key.split(':')[0] for key in placements).items()):
         print(f'  {source:24} {count:3}')
+    if origins:
+        vein_origins.print_origins(data['origins'])

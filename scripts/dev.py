@@ -142,6 +142,7 @@ def commands():
     cli.add('audit-meteorites', 'audit.meteorites:audit_meteorites', 'check what meteorites give')
     command = with_json(cli.add('audit-ores', 'audit.ores:audit_ores', 'check Mineralogy without starting Minecraft'))
     command.add_argument('--built', action='store_true', help='read GregTech and Mineralogy from their built JARs')
+    command.add_argument('--origins', action='store_true', help='verify GTOCore port provenance and ore block ownership')
     command = cli.add('audit-harmony', 'audit.harmony:audit_harmony', 'plan the supply of the Eye of Harmony')
     command.add_argument('--batches', type=number, default=128)
     cli.add('audit-dependencies', 'audit.dependencies:audit_dependencies', 'write the dependency forest of the mods')

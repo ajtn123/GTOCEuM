@@ -110,6 +110,7 @@ Core replaces the title and pause menus with Modern UI if that mod is there. `-D
 
 `audit-ores` uses source data for GregTech, Mineralogy and core, plus the cached Minecraft JAR, server-side
 downloads and other local mod JARs. Use `--built` after a build to check the GregTech and Mineralogy JARs too.
+Add `--origins` with the GTOCore checkout to reproduce [the 114 converted veins and their ore block counts](core/ores.md).
 The audit matches the default vein IDs to GT's standalone catalog. It checks the removal of named ore and
 scattered ore placements and compares the 28 converted veins' block states, hosts, heights, weights and air
 exposure to their sources. Mixed terrain, structures and code-driven deposits have separate generation paths.

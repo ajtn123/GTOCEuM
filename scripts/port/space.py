@@ -237,18 +237,21 @@ def rows(names, size, separator):
     return separator.join(', '.join(names[i:i + size]) for i in range(0, len(names), size))
 
 
-def port():
-    out = Outputs('space')
-    ores, alfheim = read_veins(out)
-    fluids = deposits(out)
-    out.close()
+def planetary_materials(ores, alfheim):
     separator = ',\n                    '
     cases = [f'            case {body} -> Set.of(\n                    {rows(materials, 5, separator)});'
              for body, materials in sorted(ores.items())]
     livingrock = rows([f'GTOMaterials.{name}' for name in alfheim], 4, ',\n                ')
     changes = ['The ores of each host stone, from the dimension filters and the materials of the veins.']
-    write_changed(CORE_JAVA / 'api/space/PlanetaryMaterials.java',
-                  header('common/data/GTOOres.java', 'port-space', changes) + BODY % ('\n'.join(cases), livingrock))
+    return header('common/data/GTOOres.java', 'port-space', changes) + BODY % ('\n'.join(cases), livingrock)
+
+
+def port():
+    out = Outputs('space')
+    ores, alfheim = read_veins(out)
+    fluids = deposits(out)
+    out.close()
+    write_changed(CORE_JAVA / 'api/space/PlanetaryMaterials.java', planetary_materials(ores, alfheim))
     veins = sum('/ore_vein/' in name for name in out.written)
     print(f'{veins} ore veins, {fluids} fluid deposits, {len(ores)} host stones with '
           f'{sum(map(len, ores.values()))} ores')

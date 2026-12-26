@@ -16,6 +16,7 @@ What GTOCEuM Core has, how to use it and where it differs from GTOCore.
 | Page | Contents |
 | --- | --- |
 | [Materials](core/materials.md) | Materials and tag prefixes |
+| [Ore generation](core/ores.md) | Vein conversion, host rocks and ore block ownership |
 | [Items, blocks and fluids](core/items-and-blocks.md) | Converted content, tools and equipment |
 | [Recipes](core/recipes.md) | Recipe types, IDs and differences |
 | [Machines](core/machines.md) | The structure system and the machines without a page of their own |
