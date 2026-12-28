@@ -374,6 +374,10 @@ CATALOG_REPLACEMENTS = {
         ('MIXER_RECIPES', 'rocket_fuel_cn3h7o3'),
         ('MIXER_RECIPES', 'rocket_fuel_rp_1'),
         ('MIXER_RECIPES', 'dense_hydrazine_fuel_mixture'),
+        *(('MIXER_RECIPES', path) for path in (
+            'actinoids_dust', 'znfealcl_dust', 'silica_alumina_gel_dust', 'perlite_dust',
+            'lanthanum_fullerene_mix_dust', 'rhodium_rhenium_naquadah_dust', 'potin', 'tin_alloy',
+        )),
     },
     'classified/Centrifuge.java': {('CENTRIFUGE_RECIPES', 'iodine_dust')},
     'classified/Distillery.java': {

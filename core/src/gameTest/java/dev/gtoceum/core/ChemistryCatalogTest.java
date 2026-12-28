@@ -59,6 +59,11 @@ final class ChemistryCatalogTest {
                     "Unexpected CO2 and water shortcut in a Solvay reactor " + shortcut);
         }
         checkNaquadah(h);
+        for (var shortcut : List.of(GTRecipeTypes.MIXER_RECIPES.get().id.withSuffix("/tin_alloy"),
+                Chemistry.id("mixer/tin_alloy_from_dust"), GtoceumCore.id("mixer/tin_alloy_from_dust"))) {
+            h.assertTrue(h.getLevel().recipeAccess().recipeMap().byKey(ResourceKey.create(Registries.RECIPE, shortcut)) == null,
+                    "Unexpected cold powder route past the tin alloy heat requirement " + shortcut);
+        }
         checkWorkpieces(h);
         checkElectrodes(h);
         checkEngraving(h);

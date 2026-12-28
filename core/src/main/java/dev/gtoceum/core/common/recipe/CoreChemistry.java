@@ -84,8 +84,6 @@ public final class CoreChemistry {
         if (type == CHEMICAL_RECIPES &&
                 (id.equals("sapphire_sodium_aluminate_dust") || id.equals("greensapphire_sodium_aluminate_dust"))) {
             recipe.addCondition(new HeatCondition(false, 650));
-        } else if (type == MIXER_RECIPES && id.equals("tin_alloy")) {
-            recipe.addCondition(new HeatCondition(false, 800));
         } else if (type == AUTOCLAVE_RECIPES && (id.equals("impregnated_alkane_filled_mfpc_dust")
                 || id.equals("impregnated_alkane_filled_recycled_mfpc_dust"))) {
             recipe.addCondition(new VacuumCondition(4));
