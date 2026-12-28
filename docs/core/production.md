@@ -30,6 +30,10 @@ The greenhouse works by the weakest light over its nine plants. Darkness stops i
 
 **Infinite Cell Component.** It is an ingredient, not a cell: the Suprachronal Assembly Line needs 64 of them, and scanning one gives 120 Data Storage points. Each takes 64 of the 256M components and 64 Creative Energy Cells (Inert), which are crafted from a UV Field Generator and eight Dense Energy Cells. The crafted cell cannot power a network.
 
+## Chemical Reactors
+
+Use **K** on the [reactor panel](../../mods/gregtech-chemistry/README.md#setting-a-reactor) to set temperature and absolute pressure. Single blocks offer 28 adjustable recipes across their voltage tiers. The large reactor adds ten. Both keep the stock lock, diagnostics and inventory. Zero selects the fastest point for that control. An invalid setting holds the next charge. Fixed recipes ignore both fields. A partial tank, fresh feed or changed setpoint cannot affect a paid charge.
+
 ## Chemical Plant
 
 Unlock the LuV controller through chemical plant environment control research. The [chamber guide](../../mods/gregtech-chemistry/README.md#running-independent-chambers) lists the pipe upgrades, hatch colors and operating ranges. A and B are always present in a formed plant. Install one or two High-Pressure Pipe Casings in the inner PTFE pipe positions to enable C and D.
@@ -38,7 +42,7 @@ For example, put salt, water, carbon dioxide and ammonia on blue inputs and run 
 
 For four bicarbonate batches at 400 kPa, keep 1,800 mB of high-pressure nitrogen in a [cyan fluid input hatch](../../mods/gregtech-chemistry/README.md#supplying-pressure) on the plant. The first batch in each chamber needs no external reservoir. Each extra batch in A reserves 600 mB. B needs none at 100 kPa. The plant reads the gas without consuming it. A shared physical hatch connected to another controller cannot supply pressure. If capacity drops, the first paid job that lost the supply to another chamber gets priority on the next tick.
 
-In JEI, hover the Chemical Plant line on either reactor recipe to see a supported direction, range and suggested targets. The [chamber panel](../../core/src/main/java/dev/gtoceum/core/common/chemistry/ChamberInformation.java) shows the next batch at your coil rating. Its cost is for one batch before GT modifiers. A paid batch retains its stored operating point. Press **Auto temperature and pressure** to reset both targets while retaining the selected recipe.
+In JEI, hover **Reactor settings** on either reactor recipe to see a supported direction, range and suggested targets. The [chamber panel](../../core/src/main/java/dev/gtoceum/core/common/chemistry/ChamberInformation.java) shows the next batch at your coil rating. Its cost is for one batch before GT modifiers. A paid batch retains its stored operating point. Press **Auto temperature and pressure** to reset both targets while retaining the selected recipe.
 
 The access link records the first active recipe shown by GT. Pause the other chambers when choosing a step for encapsulation. The full-world [FactoryLines check](../../core/src/gameTest/java/dev/gtoceum/core/api/pattern/FactoryLines.java) uses a real plant, records silica sol, locks a paused batch, blocks a second chamber, saves and restores the controller logic, and removes and reinstalls D's pipe. It counts both exported fluids after each delivery.
 

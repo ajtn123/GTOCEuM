@@ -201,7 +201,7 @@ gtoceum_core:
     capacity: "%s chambers · ×%s · %s K"
     power: "%s / %s EU/t"
     reservoir: "HP N₂ held · %s / %s mB"
-    gas_extra: "%s mB HP N₂ per extra batch"
+    gas_extra: "Plant · %s mB HP N₂ per extra batch"
     gas_target: "At ×%s · %s mB HP N₂"
     gas_needed: Current job needs %s mB HP N₂
     gas_hint: Fill a cyan GT fluid input hatch with high-pressure nitrogen. Use a local hatch attached only to this plant. The gas stays in the tank. Each chamber runs one batch without it.
@@ -215,8 +215,8 @@ gtoceum_core:
     fluid: "%s mB %s"
     automatic: Auto · Wait for one match
     locked: Locked to %s
-    plant: Chemical Plant · %s
-    plant_hint: Chemical Plant only. Enter 0 for automatic control. Keep high-pressure nitrogen in a cyan fluid input hatch for extra pressurized batches.
+    plant: Reactor settings · %s
+    plant_hint: Use K on the reactor or a chamber button on the Chemical Plant. Enter 0 for automatic control. Only the plant uses a cyan nitrogen hatch for extra pressurized batches.
     forward: Forward
     reverse: Reverse
     next: "Next · %s · %s K · %s kPa"

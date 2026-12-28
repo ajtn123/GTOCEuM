@@ -411,6 +411,37 @@ class ChemistryIntegrationTests(unittest.TestCase):
         del hand['circuit']
         self.assertEqual(batch, {name: count * amount for name, amount in hand.items()})
 
+    def test_ordinary_reactors_get_optional_logic_before_gt_modifiers(self):
+        gt = GREGTECH / 'src/main/java/com/gregtechceu/gtceu'
+        if not gt.is_dir():
+            self.skipTest('Requires the GT8 fork')
+        provider = (gt / 'api/addon/ChemistryProvider.java').read_text()
+        self.assertIn('owner == null ? new RecipeLogic() : owner.createReactorLogic()', provider)
+        single = (gt / 'common/data/GTMachines.java').read_text()
+        self.assertEqual(single.count('ChemistryProvider::reactorLogic'), 1)
+        self.assertRegex(single, r'GTRecipeTypes.CHEMICAL_RECIPES\)\s*\.recipeLogic\(ChemistryProvider::reactorLogic\)')
+        multi = (gt / 'common/data/machines/GTMultiMachines.java').read_text()
+        self.assertEqual(multi.count('ChemistryProvider.reactorLogic()'), 1)
+        self.assertRegex(multi, r'multiblock\("large_chemical_reactor",\s*info -> '
+                                r'new WorkableElectricMultiblockMachine\(info, ChemistryProvider.reactorLogic\(\)\)')
+        ulv = (CORE_JAVA / 'api/registry/MachineRegisterUtils.java').read_text()
+        self.assertRegex(ulv, r'recipeType == GTRecipeTypes.CHEMICAL_RECIPES\s*\? '
+                              r'new SimpleTieredMachine\(info, tier, ChemistryProvider.reactorLogic\(\)')
+        host = (gt / 'api/machine/feature/IRecipeLogicMachine.java').read_text()
+        self.assertLess(host.index('setup.prepareRecipe(recipe)'), host.index('recipe = doModifyRecipe('))
+
+    def test_ordinary_reactor_settings_are_bilingual(self):
+        keys = 'current defaults empty fastest fixed forward hint pressure reverse temperature title'.split()
+        for lang in ('en_us', 'zh_cn'):
+            messages = read_json(ASSETS / f'assets/gregtech_chemistry/lang/{lang}.json')
+            for key in keys:
+                text = messages[f'gregtech_chemistry.reactor.{key}']
+                self.assertTrue(text.strip())
+                placeholders = 2 if key in ('current', 'fastest', 'forward', 'reverse') else 0
+                self.assertEqual(text.count('%s'), placeholders, (lang, key))
+            pack = read_json(ROOT / f'localization/gtoceum_core/{lang}.json')
+            self.assertIn('K', pack['gtoceum_core.chamber.plant_hint'])
+
     def test_native_fallback_and_pack_conditions(self):
         gt = GREGTECH / 'src/main/java/com/gregtechceu/gtceu'
         if not gt.is_dir():

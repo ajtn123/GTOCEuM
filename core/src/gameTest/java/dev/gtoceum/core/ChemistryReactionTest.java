@@ -3,6 +3,7 @@ package dev.gtoceum.core;
 
 import cc.aoii.chemistry.Chemistry;
 import cc.aoii.chemistry.machine.ProcessMachines;
+import cc.aoii.chemistry.machine.ReactorLogic;
 import cc.aoii.chemistry.machine.VesselMachine;
 import cc.aoii.chemistry.material.IndustrialGases;
 import com.gregtechceu.gtceu.api.GTValues;
@@ -10,8 +11,13 @@ import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.SimpleTieredMachine;
+import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.data.machines.GTMultiMachines;
+import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
+import dev.gtoceum.core.common.data.GTOMachines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
@@ -37,7 +43,18 @@ final class ChemistryReactionTest {
         h.setBlock(nitrogen, ProcessMachines.COMPACT_GAS_COMPRESSORS[GTValues.LV].get().getBlock());
         h.setBlock(oxygen, ProcessMachines.COMPACT_GAS_COMPRESSORS[GTValues.MV].get().getBlock());
         h.setBlock(hydrogen, ProcessMachines.COMPACT_GAS_COMPRESSORS[GTValues.HV].get().getBlock());
+        var ordinary = new BlockPos(5, 4, 5);
+        var primitive = new BlockPos(3, 2, 3);
+        var large = new BlockPos(3, 4, 3);
+        h.setBlock(ordinary, GTMachines.CHEMICAL_REACTOR[GTValues.LV].get().getBlock());
+        h.setBlock(primitive, GTOMachines.ULV_CHEMICAL_REACTOR[0].get().getBlock());
+        h.setBlock(large, GTMultiMachines.LARGE_CHEMICAL_REACTOR.get().getBlock());
         h.runAfterDelay(2, () -> {
+            var small = (SimpleTieredMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(primitive));
+            var multi = (WorkableElectricMultiblockMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(large));
+            h.assertTrue(small.getRecipeLogic() instanceof ReactorLogic && multi.getRecipeLogic() instanceof ReactorLogic,
+                    "Both Core's ULV and GT's large reactor must install Chemistry controls");
+            reactor(h, (SimpleTieredMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(ordinary)), small);
             var lv = (VesselMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(low));
             var mv = (VesselMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(medium));
             roundTrip(h, lv);
@@ -52,6 +69,58 @@ final class ChemistryReactionTest {
                     GTMaterials.Steam.getFluid(1000));
             h.succeed();
         });
+    }
+
+    private static void reactor(GameTestHelper h, SimpleTieredMachine machine, SimpleTieredMachine primitive) {
+        var control = (ReactorLogic) machine.getRecipeLogic();
+        machine.importItems.setStackInSlot(0, ChemicalHelper.get(TagPrefix.dust, GTMaterials.Calcite, 10));
+        machine.importItems.setStackInSlot(1, IntCircuitBehaviour.stack(1));
+        charge(machine);
+        control.setTargets(500, 100);
+        control.findAndHandleRecipe();
+        h.assertTrue(control.isIdle() && control.getBestFailureReason() != null
+                        && machine.importItems.getStackInSlot(0).getCount() == 10,
+                "An ordinary reactor must leave an invalid charge untouched");
+
+        control.setRecipeLocked(true);
+        control.setTargets(1050, 200);
+        control.findAndHandleRecipe();
+        var lock = control.getLockedRecipe();
+        h.assertTrue(control.isWorking() && lock != null && !lock.data.contains("vessel_kelvin")
+                        && control.preview(lock).cost().ticks() == 300 && control.preview(lock).cost().euPerTick() == 15,
+                "Lock the original recipe and prepare a slower, lower-power charge");
+        var ulv = (ReactorLogic) primitive.getRecipeLogic();
+        ulv.setTargets(1050, 200);
+        h.assertTrue(ulv.prepareRecipe(lock) == null, "Tuning must still require the nominal voltage tier");
+
+        control.serverTick();
+        control.setTargets(500, 600);
+        var lookup = h.getLevel().registryAccess();
+        var saved = control.getSyncDataHolder().serializeNBT(lookup);
+        control.resetRecipeLogic();
+        control.setTargets(0, 0);
+        control.getSyncDataHolder().deserializeNBT(lookup, saved);
+        h.assertTrue(control.kelvin() == 500 && control.kpa() == 600 && control.getProgress() == 1
+                        && control.getLastRecipe().data.getIntOr("vessel_kelvin", 0) == 1050
+                        && control.getLastRecipe().data.getIntOr("vessel_kpa", 0) == 200,
+                "The next targets and paid conditions survive separately");
+        finish(h, machine);
+        control.findAndHandleRecipe();
+        h.assertTrue(control.isIdle() && machine.importItems.getStackInSlot(0).getCount() == 5
+                        && machine.exportFluids.getFluidInTank(0).getAmount() == 1000,
+                "Changing the next settings must only hold the second charge");
+        control.setTargets(0, 0);
+        charge(machine);
+        control.findAndHandleRecipe();
+        h.assertTrue(control.isWorking() && control.getLastRecipe().data.getIntOr("vessel_kelvin", 0) == 1600
+                        && control.getLastRecipe().data.getIntOr("vessel_kpa", 0) == 100
+                        && control.getLockedRecipe().id.equals(lock.id),
+                "Automatic setup must restore nominal conditions without changing the lock");
+        finish(h, machine);
+        h.assertTrue(machine.importItems.getStackInSlot(0).isEmpty()
+                        && machine.exportItems.getStackInSlot(0).getCount() == 4
+                        && machine.exportFluids.getFluidInTank(0).getAmount() == 2000,
+                "Both charges must yield the same amounts at different settings");
     }
 
     private static void roundTrip(GameTestHelper h, VesselMachine machine) {

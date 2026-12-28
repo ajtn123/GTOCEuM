@@ -50,6 +50,12 @@ The [Core converter](../scripts/port/recipe_rewrites.py) passes its ULV machine 
 builder in Core's own recipe pass. Only the shaped craft registers recycling data. Core derives
 dismantling from the actual Assembler batch size.
 
+The provider supplies a fresh [ReactorLogic](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/machine/ReactorLogic.java)
+for each ordinary reactor and the large controller. Core uses the same factory for ULV. GT8 alone
+creates standard recipe logic. The optional [preparation hook](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/api/machine/feature/IRecipeLogicMachine.java)
+applies settings before GT modifiers. The lock retains the registry recipe and only the working copy
+gets the operating point. The Chemical Plant calls the same calculation separately for each chamber.
+
 Chemistry builds the [reaction catalog](core/recipes.md#chemical-reactions) once from material IDs,
 phases and formula units. Each reload resolves the GT8 materials. The registration group selects the
 base pass or the industrial recipe book independently of the equipment. The latter uses Core's

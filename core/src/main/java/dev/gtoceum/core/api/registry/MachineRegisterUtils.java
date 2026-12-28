@@ -3,6 +3,7 @@ package dev.gtoceum.core.api.registry;
 
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.addon.ChemistryProvider;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
@@ -18,6 +19,7 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.registry.registrate.builder.MachineBuilder;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
+import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.data.machines.GTMachineUtils;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.EnergyHatchPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.LaserHatchPartMachine;
@@ -138,7 +140,9 @@ public final class MachineRegisterUtils {
                                                                            Int2IntFunction tankScalingFunction,
                                                                            Identifier workableModel, int... tiers) {
         return registerTieredMachines(name, null,
-                (info, tier) -> new SimpleTieredMachine(info, tier, tankScalingFunction), (tier, builder) -> builder
+                (info, tier) -> recipeType == GTRecipeTypes.CHEMICAL_RECIPES
+                        ? new SimpleTieredMachine(info, tier, ChemistryProvider.reactorLogic(), tankScalingFunction)
+                        : new SimpleTieredMachine(info, tier, tankScalingFunction), (tier, builder) -> builder
                         .langValue("%s %s %s".formatted(VLVH[tier], FormattingUtil.toEnglishName(name), VLVT[tier]))
                         .nonYAxisRotation()
                         .recipeType(recipeType)
