@@ -204,6 +204,11 @@ gtoceum_core:
     gas_extra: "Plant · %s mB HP N₂ per extra batch"
     gas_target: "At ×%s · %s mB HP N₂"
     gas_needed: Current job needs %s mB HP N₂
+    pump: "Pump load · %s / %s kPa"
+    vacuum_needed: Current job needs a %s kPa drop
+    vacuum_target: "At ×%s · %s kPa total drop"
+    vacuum_range: "Plant vacuum · %s–%s kPa. Each pump tier supplies a %s kPa drop."
+    vacuum_hint: Place a working vacuum pump beside the controller. Each tier lowers pressure by 20 kPa for one batch, saving 5%% of its time. Chambers share the strongest pump.
     gas_hint: Fill a cyan GT fluid input hatch with high-pressure nitrogen. Use a local hatch attached only to this plant. The gas stays in the tank. Each chamber runs one batch without it.
     ports: Select A–D to configure. Blue, orange, lime and purple mark dedicated ports. Unpainted ports are shared. Cyan holds high-pressure nitrogen.
     open: Configure chamber. Paint dedicated hatches %s.
@@ -221,7 +226,7 @@ gtoceum_core:
     reverse: Reverse
     next: "Next · %s · %s K · %s kPa"
     yield: One batch gives %s
-    fastest: "Fastest · %s K · %s kPa"
+    standard: "Automatic · %s K · %s kPa"
     coil: Coils reach %s K. Need %s K.
     defaults: Auto temperature and pressure
     defaults_hint: Reset both controls to 0 for the next batch. Keep the recipe lock and parallel limit.
@@ -243,8 +248,8 @@ gtoceum_core:
     temperature: Temperature (K)
     temperature_hint: 293–1600 K within the installed coil limit. Enter 0 for automatic heat.
     pressure: Pressure (kPa)
-    pressure_hint: 100–600 kPa absolute. Enter 0 for automatic pressure. Each extra batch reserves 2 mB of high-pressure nitrogen per kPa above 100.
-    settings: Set either control to 0 for its fastest setting. Base cost is for one batch before coil discounts, overclocking and parallel work. Changes apply to the next batch.
+    pressure_hint: 100–600 kPa absolute. Vacuum recipes also accept 20–99 kPa. Each extra batch reserves 2 mB of high-pressure nitrogen per kPa above 100.
+    settings: Set either control to 0 for its fastest standard setting without a vacuum pump. Base cost is for one batch before coil discounts, overclocking and parallel work. Changes apply to the next batch.
     state:
       missing: Pipe required
       paused: Paused
@@ -255,6 +260,7 @@ gtoceum_core:
       power: Waiting for power
       parallels: Parallel limit
       nitrogen: Need HP N₂
+      vacuum: Need vacuum
       output: Output blocked
       running: Running
   charger:

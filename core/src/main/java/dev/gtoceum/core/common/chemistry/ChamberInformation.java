@@ -28,7 +28,7 @@ public final class ChamberInformation {
         var range = program.window();
         var best = range.fastest(ChamberProgram.rating(ChamberProgram.MAX_KELVIN));
         return List.of(Component.translatable(KEY + "plant", direction(program)),
-                VesselCondition.range(range, null), fastest(best), extraNitrogen(best),
+                VesselCondition.range(range, null), automatic(best), service(program, best, 1),
                 Component.translatable(KEY + "plant_hint"));
     }
 
@@ -41,18 +41,23 @@ public final class ChamberInformation {
         boolean supported = range.limit(logic.rating(), best) == Limit.NONE;
         var rows = new ArrayList<Component>(6);
         rows.add(Component.translatable(KEY + "next", direction(program), next.point().kelvin(), next.point().kpa()));
-        rows.add(VesselCondition.range(range, supported ? logic.rating() : null));
+        // The normal reactor range starts at atmospheric pressure. Plant settings can include a pump.
+        if (program.vacuumAssist()) {
+            int high = supported ? Math.min(logic.heatLimit(), range.maxKelvin()) : range.maxKelvin();
+            rows.add(Component.translatable("gregtech_chemistry.vessel.window",
+                    range.minKelvin(), high, ChamberPressure.MIN_KPA, range.maxKpa()));
+        } else {
+            rows.add(VesselCondition.range(range, supported ? logic.rating() : null));
+        }
         if (next.limit() == Limit.NONE) {
             rows.add(Component.translatable("gregtech_chemistry.vessel.preview", next.cost().ticks(),
                     next.cost().euPerTick()));
-            int parallels = logic.requested(slot);
-            rows.add(parallels == 1 ? extraNitrogen(next.point()) : Component.translatable(KEY + "gas_target",
-                    parallels, ChamberPressure.required(next.point().kpa(), parallels)));
+            rows.add(service(program, next.point(), logic.requested(slot)));
         } else {
             rows.add(problem(next.limit()));
         }
         if (!supported) rows.add(Component.translatable(KEY + "coil", logic.heatLimit(), range.minKelvin()));
-        else if (!best.equals(next.point())) rows.add(fastest(best));
+        else if (!best.equals(next.point())) rows.add(automatic(best));
         var source = logic.nextTemplate(slot);
         // Never imply a random yield is guaranteed or expose a future roll.
         if (source.outputs.values().stream().noneMatch(group -> group.stream().anyMatch(c -> c.isChanced()))) {
@@ -80,12 +85,21 @@ public final class ChamberInformation {
         return Component.translatable(KEY + (program.direction() == Direction.REVERSE ? "reverse" : "forward"));
     }
 
-    private static Component fastest(Point point) {
-        return Component.translatable(KEY + "fastest", point.kelvin(), point.kpa());
+    private static Component automatic(Point point) {
+        return Component.translatable(KEY + "standard", point.kelvin(), point.kpa());
     }
 
-    private static Component extraNitrogen(Point point) {
-        return Component.translatable(KEY + "gas_extra", ChamberPressure.perExtraBatch(point.kpa()));
+    private static Component service(ChamberProgram program, Point point, int parallels) {
+        if (ChamberPressure.belowAtmosphere(point.kpa())) {
+            return Component.translatable(KEY + "vacuum_target", parallels,
+                    ChamberPressure.vacuumRequired(point.kpa(), parallels));
+        }
+        if (program.vacuumAssist() && point.kpa() == ChamberPressure.ATMOSPHERE) {
+            return Component.translatable(KEY + "vacuum_range", ChamberPressure.MIN_KPA,
+                    ChamberPressure.ATMOSPHERE - 1, ChamberPressure.KPA_PER_TIER);
+        }
+        return parallels == 1 ? Component.translatable(KEY + "gas_extra", ChamberPressure.perExtraBatch(point.kpa()))
+                : Component.translatable(KEY + "gas_target", parallels, ChamberPressure.required(point.kpa(), parallels));
     }
 
     static Component problem(Limit limit) {

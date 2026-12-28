@@ -3,6 +3,7 @@ package dev.gtoceum.core.common.chemistry;
 
 import brachy.modularui.api.widget.IWidget;
 import brachy.modularui.value.sync.PanelSyncManager;
+import cc.aoii.chemistry.machine.ChamberPressure;
 import cc.aoii.chemistry.machine.ChamberRecipeLogic;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
@@ -10,12 +11,13 @@ import com.gregtechceu.gtceu.api.capability.recipe.IRecipeHandler;
 import com.gregtechceu.gtceu.api.capability.recipe.RecipeCapability;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeHandlerList;
 import dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine;
+import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
 
 import java.util.List;
 import java.util.Map;
 
 /** The pack keeps its coil and recipe modifiers. Chemistry owns the chamber jobs and port selection. */
-public final class ChemicalPlantMachine extends CoilMultiblockMachine {
+public final class ChemicalPlantMachine extends CoilMultiblockMachine implements ChamberPressure.VacuumSource {
     private final ChamberRecipeLogic chambers;
 
     public ChemicalPlantMachine(BlockEntityCreationInfo info) {
@@ -28,6 +30,9 @@ public final class ChemicalPlantMachine extends CoilMultiblockMachine {
     }
 
     public ChamberRecipeLogic chambers() { return chambers; }
+
+    /** The sealed chambers only see the connected pump. The outside atmosphere cannot change an order. */
+    @Override public int vacuumTier() { return VacuumCondition.suppliedTier(this); }
 
     @Override public void formStructure(String name) {
         super.formStructure(name);

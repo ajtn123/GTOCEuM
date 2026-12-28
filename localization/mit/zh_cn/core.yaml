@@ -204,6 +204,11 @@ gtoceum_core:
     gas_extra: 化工厂每多并行一批需 %s mB 高压氮气
     gas_target: "并行 ×%s · 需 %s mB 高压氮气"
     gas_needed: 当前任务需 %s mB 高压氮气
+    pump: "真空泵负荷 · %s / %s kPa"
+    vacuum_needed: 当前任务需降压 %s kPa
+    vacuum_target: "并行 ×%s · 共需降压 %s kPa"
+    vacuum_range: "化工厂可抽真空至 %s–%s kPa。真空泵每级可降压 %s kPa。"
+    vacuum_hint: 在控制器水平方向紧邻处放置运行中的真空泵。每级可为单批降压 20 kPa，节省 5%% 的时间。各反应室共用最高真空等级的泵。
     gas_hint: 将高压氮气注入青色的 GT 流体输入仓。请使用仅连接本厂的本地输入仓。氮气留在仓内，不会消耗。每个反应室单批运行时无需供气。
     ports: 点击 A–D 进行设置。蓝色、橙色、黄绿色和紫色为专用端口，未染色的端口可以共用。青色输入仓储存高压氮气。
     open: 设置反应室。专用端口请喷涂%s。
@@ -221,7 +226,7 @@ gtoceum_core:
     reverse: 逆向
     next: "下一批 · %s · %s K · %s kPa"
     yield: 每批产出%s
-    fastest: "最快 · %s K · %s kPa"
+    standard: "自动 · %s K · %s kPa"
     coil: 线圈上限 %s K，至少需要 %s K。
     defaults: 自动调温调压
     defaults_hint: 将下一批的温度和压强设置重置为 0，保留配方锁定和并行上限。
@@ -243,8 +248,8 @@ gtoceum_core:
     temperature: 温度（K）
     temperature_hint: 293–1600 K，受线圈温度限制。输入 0 自动调温。
     pressure: 压强（kPa）
-    pressure_hint: 绝对压强 100–600 kPa。输入 0 自动调压。超过 100 kPa 的部分，每升高 1 kPa，每多并行一批需预留 2 mB 高压氮气。
-    settings: 温度或压强设为 0 时，该项自动取最快的设置。基础耗时和功率按单批计算，未计入线圈节能、超频和并行。更改从下一批起生效。
+    pressure_hint: 绝对压强 100–600 kPa。支持抽真空的配方还可设为 20–99 kPa。超过 100 kPa 的部分，每升高 1 kPa，每多并行一批需预留 2 mB 高压氮气。
+    settings: 温度或压强设为 0 时，该项自动取无需真空泵的最快设置。基础耗时和功率按单批计算，未计入线圈节能、超频和并行。更改从下一批起生效。
     state:
       missing: 需要高压管道
       paused: 已暂停
@@ -255,6 +260,7 @@ gtoceum_core:
       power: 等待供电
       parallels: 并行已满
       nitrogen: 等待高压氮气
+      vacuum: 等待抽真空
       output: 输出受阻
       running: 运行中
   charger:

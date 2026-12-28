@@ -23,6 +23,7 @@ import dev.gtoceum.core.api.machine.multiblock.*;
 import dev.gtoceum.core.common.chemistry.ChemicalPlantMachine;
 import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.data.machines.*;
+import dev.gtoceum.core.common.machine.steam.SteamVacuumPumpMachine;
 import dev.gtoceum.core.common.wireless.energy.WirelessEnergyHatch;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -275,13 +276,56 @@ public final class FactoryLines {
         if (reverse == null || reverse.program().direction() != Direction.REVERSE ||
                 !new OperatingWindow.Cost(120, 30).equals(reverse.cost()))
             throw new IllegalStateException("A reverse selection did not update the program");
-        logic.findAndHandleRecipe();
-        var returning = logic.batch(3);
-        if (returning == null) throw new IllegalStateException("Missing reverse batch");
-        run(plant, returning.duration + 1);
+        evacuate(plant, hatch);
         if (logic.batch(3) != null || stored(plant, feed) != 2000 || stored(plant, product) != 0)
             throw new IllegalStateException("A direction pair must return exactly the original gas");
         checkProducts(plant, 3);
+    }
+
+    private void evacuate(ChemicalPlantMachine plant, FluidHatchPartMachine feed) {
+        var logic = plant.chambers();
+        logic.setKpa(3, 80);
+        logic.setRequested(3, 2);
+        var quote = logic.preview(3);
+        if (quote == null || !new OperatingWindow.Cost(114, 30).equals(quote.cost()))
+            throw new IllegalStateException("An 80 kPa reverse order should save 5% of its nominal duration");
+        logic.findAndHandleRecipe();
+        if (logic.batch(3) != null || logic.state(3) != ChamberSchedule.State.VACUUM ||
+                feed.tank.getFluidInTank(0).getAmount() != 1000)
+            throw new IllegalStateException("An unsupported vacuum charge left its input tank");
+
+        var pos = plant.getBlockPos().relative(plant.getFrontFacing());
+        if (!level.isEmptyBlock(pos)) throw new IllegalStateException("The pump test needs a free controller face");
+        level.setBlockAndUpdate(pos, GTOMachines.STEAM_VACUUM_PUMP.first().get().getBlock().defaultBlockState());
+        try {
+            var pump = (SteamVacuumPumpMachine) MetaMachine.getMachine(level, pos);
+            for (int i = 0; i < 60; i++) pump.updateVacuum(true);
+            logic.findAndHandleRecipe();
+            var returning = logic.batch(3);
+            if (returning == null || returning.parallels != 1 || logic.requiredVacuum(3) != 20 ||
+                    logic.reservedVacuum() != 20 || !feed.tank.getFluidInTank(0).isEmpty())
+                throw new IllegalStateException("Missing tier-one vacuum order");
+
+            logic.setKpa(3, 0);
+            logic.setRequested(3, 1);
+            pump.updateVacuum(false);
+            run(plant, 2);
+            if (logic.state(3) != ChamberSchedule.State.VACUUM || logic.elapsed(3) != 0 || logic.usedPower() != 0)
+                throw new IllegalStateException("An edited target let a paid batch bypass the missing pump");
+            var snapshot = logic.getSyncDataHolder().serializeNBT(level.registryAccess());
+            plant.invalidateStructure();
+            logic.getSyncDataHolder().deserializeNBT(level.registryAccess(), snapshot);
+            plant.checkAndFormStructure();
+            run(plant, 1);
+            if (logic.state(3) != ChamberSchedule.State.VACUUM || logic.requiredVacuum(3) != 20)
+                throw new IllegalStateException("Reload forgot the paid vacuum requirement");
+            pump.updateVacuum(true);
+            pump.updateVacuum(true);
+            run(plant, returning.duration + 1);
+            if (logic.reservedVacuum() != 0) throw new IllegalStateException("Finished work retained pump capacity");
+        } finally {
+            level.removeBlock(pos, false);
+        }
     }
 
     /** Reuse the link socket after the recording test. The cyan port must never become a reactant inlet. */

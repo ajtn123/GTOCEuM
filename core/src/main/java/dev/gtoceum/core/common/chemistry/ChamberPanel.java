@@ -12,6 +12,7 @@ import brachy.modularui.widgets.ListWidget;
 import brachy.modularui.widgets.ToggleButton;
 import brachy.modularui.widgets.layout.Flow;
 import brachy.modularui.widgets.textfield.TextFieldWidget;
+import cc.aoii.chemistry.machine.ChamberPressure;
 import cc.aoii.chemistry.machine.ChamberProgram;
 import cc.aoii.chemistry.machine.ChamberRecipeLogic;
 import cc.aoii.chemistry.machine.ChamberSchedule;
@@ -64,6 +65,11 @@ final class ChamberPanel {
         list.child(SyncedText.line(sync, "reservoir", () -> reservoir(logic)));
         list.child(SyncedText.line(sync, "gas_needed", () -> logic.requiredNitrogen(slot) == 0 ? null
                 : Component.translatable(KEY + "gas_needed", logic.requiredNitrogen(slot))));
+        list.child(SyncedText.line(sync, "pump", () -> !logic.enabled(slot) ||
+                !ChamberPressure.belowAtmosphere(logic.kpa(slot)) && logic.requiredVacuum(slot) == 0 ? null
+                : Component.translatable(KEY + "pump", logic.reservedVacuum(), logic.vacuum())));
+        list.child(SyncedText.line(sync, "vacuum_needed", () -> logic.requiredVacuum(slot) == 0 ? null
+                : Component.translatable(KEY + "vacuum_needed", logic.requiredVacuum(slot))));
         list.child(SyncedText.line(sync, "outputs", () -> ChamberInformation.outputs(logic.batch(slot))));
         list.child(SyncedText.line(sync, "lock", () -> logic.lock(slot).isEmpty()
                 ? Component.translatable(KEY + "automatic")
@@ -91,6 +97,7 @@ final class ChamberPanel {
                 v -> logic.setSharedOutputs(slot, v))));
         list.child(Text.lang(KEY + "settings").asWidget());
         list.child(Text.lang(KEY + "gas_hint").asWidget());
+        list.child(Text.lang(KEY + "vacuum_hint").asWidget());
         list.child(Text.lang(KEY + "install").asWidget());
         return PopupPanel.createPopupPanel("chemical_chamber_" + slot, 204, 209).child(list.margin(6));
     }
