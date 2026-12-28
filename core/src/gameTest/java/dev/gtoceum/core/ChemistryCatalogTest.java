@@ -6,14 +6,12 @@ import cc.aoii.chemistry.electrochemistry.HalfReaction;
 import cc.aoii.chemistry.item.ChemicalForms;
 import cc.aoii.chemistry.machine.ProcessMachines;
 import cc.aoii.chemistry.machine.VesselCondition;
-import cc.aoii.chemistry.material.InorganicCompounds;
 import cc.aoii.chemistry.reaction.Batch;
 import cc.aoii.chemistry.reaction.Recovery;
 import cc.aoii.chemistry.reaction.ResinColumn;
 import cc.aoii.chemistry.reaction.ReactionCatalog.Equipment;
 import cc.aoii.chemistry.reaction.ReactionCatalog.Group;
 import cc.aoii.chemistry.reaction.ReactionCatalog.Plan;
-import cc.aoii.chemistry.reaction.Reactions;
 import cc.aoii.chemistry.reaction.Species;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
@@ -34,6 +32,7 @@ import dev.gtoceum.core.common.chemistry.ChamberInformation;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
+import dev.gtoceum.core.common.recipe.CoreChemistry;
 import dev.gtoceum.core.common.recipe.CoreReagents;
 import dev.gtoceum.core.common.recipe.condition.HeatCondition;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -42,7 +41,6 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.List;
@@ -60,10 +58,10 @@ final class ChemistryCatalogTest {
             h.assertTrue(h.getLevel().recipeAccess().recipeMap().byKey(ResourceKey.create(Registries.RECIPE, shortcut)) == null,
                     "Unexpected CO2 and water shortcut in a Solvay reactor " + shortcut);
         }
-        checkSpecials(h);
+        checkWorkpieces(h);
         checkElectrodes(h);
         checkEngraving(h);
-        for (var plan : Reactions.CATALOG.plans()) {
+        for (var plan : CoreChemistry.catalog().plans()) {
             checkRoute(h, plan, plan.route().equipment());
             if (plan.route().equipment() == Equipment.REACTOR) checkRoute(h, plan, Equipment.LARGE_REACTOR);
             if (plan.route().conditions().towerOnly()) {
@@ -96,7 +94,7 @@ final class ChemistryCatalogTest {
         var nanites = ChemicalHelper.get(CoreReagents.INSTANCE.nanites(), GTMaterials.Carbon);
         var lens = ChemicalHelper.get(TagPrefix.lens, GTMaterials.NetherStar);
         h.assertTrue(!nanites.isEmpty() && !lens.isEmpty(), "Resin carrier and lens must exist");
-        for (var column : Reactions.CATALOG.resins()) {
+        for (var column : CoreChemistry.catalog().resins()) {
             for (var type : List.of(laser, CoreReagents.INSTANCE.engravingArray())) {
                 var key = GtoceumCore.id(type.get().id.getPath() + "/" + column.engravingPath());
                 var job = recipe(h, type, key);
@@ -122,67 +120,21 @@ final class ChemistryCatalogTest {
         }
     }
 
-    private static void checkSpecials(GameTestHelper h) {
-        var type = GTRecipeTypes.ELECTROLYZER_RECIPES;
-        for (var program : Reactions.CATALOG.specials()) {
-            var route = program.route();
-            var key = route.group() == Group.BASE ? type.get().id.withSuffix("/" + route.path())
-                    : GtoceumCore.id(type.get().id.getPath() + "/" + route.path());
-            var job = recipe(h, type, key);
-            h.assertTrue(program.reaction().equals(job.data.getStringOr("chemistry_reaction", ""))
-                            && job.duration == route.cost().ticks() && job.getInputEUt().voltage() == route.cost().euPerTick(),
-                    "Missing exception costs or metadata for " + key);
-            switch (program) {
-                case SPHALERITE -> {
-                    checkSpecialItems(h, job, ChemicalHelper.get(TagPrefix.dust, GTMaterials.Sphalerite, 2),
-                            ChemicalHelper.get(TagPrefix.dust, GTMaterials.Zinc),
-                            ChemicalHelper.get(TagPrefix.dust, GTMaterials.Sulfur),
-                            ChemicalHelper.get(TagPrefix.dust, GTMaterials.Gallium));
-                    h.assertTrue(job.getOutputContents(ItemRecipeCapability.CAP).getLast().chance() == 750,
-                            "Expected a 7.5% gallium roll in " + key);
-                }
-                case SAND -> checkSpecialItems(h, job, new ItemStack(Items.SAND, 8),
-                        ChemicalHelper.get(TagPrefix.dust, GTMaterials.SiliconDioxide));
-                case BONE_MEAL -> checkSpecialItems(h, job, new ItemStack(Items.BONE_MEAL, 3),
-                        ChemicalHelper.get(TagPrefix.dust, GTMaterials.Calcium));
-                case TRINIUM_COMPOUND -> checkSpecialItems(h, job,
-                        ChemicalHelper.get(TagPrefix.dust, GTOMaterials.TriniumCompound, 14),
-                        ChemicalHelper.get(TagPrefix.dust, GTMaterials.Trinium, 3),
-                        ChemicalHelper.get(TagPrefix.dust, GTMaterials.Actinium, 3),
-                        ChemicalHelper.get(TagPrefix.dust, GTMaterials.Selenium, 4),
-                        ChemicalHelper.get(TagPrefix.dust, GTMaterials.Astatine, 4));
-                case RAW_ALUMINUM -> {
-                    checkSpecialItems(h, job, ChemicalHelper.get(TagPrefix.dust, InorganicCompounds.Alumina, 10),
-                            GTOItems.RAW_ALUMINUM.asStack(4),
-                            ChemicalHelper.get(TagPrefix.dust, InorganicCompounds.SodiumFluoride, 6),
-                            ChemicalHelper.get(TagPrefix.dust, InorganicCompounds.AluminiumTrifluoride, 4));
-                    var bath = RecipeHelper.getInputFluids(job);
-                    var gas = RecipeHelper.getOutputFluids(job);
-                    h.assertTrue(bath.size() == 1 && bath.getFirst().is(InorganicCompounds.SodiumHexafluoroaluminate.getFluid())
-                                    && bath.getFirst().getAmount() == 1000 && gas.size() == 1
-                                    && gas.getFirst().is(GTMaterials.Oxygen.getFluid()) && gas.getFirst().getAmount() == 6000,
-                            "Changed aluminum electrolyte or oxygen recovery in " + key);
-                }
-            }
-        }
-    }
-
-    private static void checkSpecialItems(GameTestHelper h, GTRecipe job, ItemStack input, ItemStack... outputs) {
-        var items = job.getInputContents(ItemRecipeCapability.CAP);
-        var feed = ItemRecipeCapability.CAP.of(items.getFirst().content());
-        var products = RecipeHelper.getOutputItems(job);
-        h.assertTrue(items.size() == 1 && !input.isEmpty() && feed.test(input) && feed.count() == input.getCount()
-                        && products.size() == outputs.length, "Changed feed or output slots in " + job.id);
-        for (int i = 0; i < outputs.length; i++) {
-            var product = products.get(i);
-            h.assertTrue(!product.isEmpty() && product.is(outputs[i].getItem()) && product.getCount() == outputs[i].getCount(),
-                    "Wrong product in slot " + i + " of " + job.id);
-        }
+    private static void checkWorkpieces(GameTestHelper h) {
+        var catalog = CoreChemistry.catalog();
+        var trinium = catalog.find(Equipment.ELECTROLYZER, "trinium_compound_dust");
+        var aluminum = catalog.find(Equipment.ELECTROLYZER, "sodium_hexafluoroaluminate");
+        h.assertTrue(trinium != null && trinium.equation().inputs().entrySet().stream().anyMatch(e ->
+                        e.getKey().id().equals(GTOMaterials.TriniumCompound.getId().toString()) && e.getValue() == 14),
+                "The trinium feed must resolve to the pack ore");
+        h.assertTrue(aluminum != null && aluminum.equation().outputs().getOrDefault(
+                        Species.item(GTOItems.RAW_ALUMINUM.getId().toString(), "Al"), 0) == 4,
+                "The alumina cell must produce four smeltable raw aluminum items");
     }
 
     private static void checkElectrodes(GameTestHelper h) {
         var type = GTORecipeTypes.ELECTROPLATING_RECIPES;
-        for (var program : Reactions.CATALOG.electrodes()) {
+        for (var program : CoreChemistry.catalog().electrodes()) {
             var key = GtoceumCore.id(type.get().id.getPath() + "/" + program.path());
             var job = recipe(h, type, key);
             var half = HalfReaction.decode(job.data.getCompound(HalfReaction.KEY).orElseThrow());

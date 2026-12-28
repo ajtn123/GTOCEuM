@@ -65,7 +65,7 @@ public final class $ClassifiedRecipe {
         Cutter.init();
         cc.aoii.chemistry.recipe.Distillation.register(CoreChemistry.book());
         Distillery.init();
-        cc.aoii.chemistry.recipe.Electrolysis.register(CoreChemistry.book(), CoreReagents.INSTANCE);
+        cc.aoii.chemistry.recipe.Electrolysis.register(CoreChemistry.book());
         PrecisionAssembler.init();
         CircuitAssemblyLine.init();
         DecayHastener.init();

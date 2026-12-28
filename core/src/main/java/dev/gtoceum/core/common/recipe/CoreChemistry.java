@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.common.recipe;
 
+import cc.aoii.chemistry.reaction.ReactionCatalog;
+import cc.aoii.chemistry.reaction.Reactions;
 import cc.aoii.chemistry.recipe.ChemicalProcess;
 import cc.aoii.chemistry.recipe.FuelCellFuel;
 import cc.aoii.chemistry.recipe.FuelOxidation;
@@ -11,6 +13,7 @@ import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.common.data.GTOCleanroomTypes;
+import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
 import dev.gtoceum.core.common.recipe.condition.HeatCondition;
@@ -23,8 +26,19 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
 public final class CoreChemistry {
     private CoreChemistry() {}
 
+    // First used after registration. Only registry keys survive a reload, never the writer or live stacks.
+    private static final class Programs {
+        static final ReactionCatalog CATALOG = Reactions.withPackMaterials(
+                GTOMaterials.TriniumCompound.getId().toString(), GTOItems.RAW_ALUMINUM.getId().toString());
+    }
+
+    public static ReactionCatalog catalog() {
+        return Programs.CATALOG;
+    }
+
     public static RecipeBook book() {
-        return new RecipeBook(CoreRecipes.output(), GtoceumCore.ID, CoreChemistry::machine, CoreChemistry::requirements);
+        return new RecipeBook(CoreRecipes.output(), GtoceumCore.ID, CoreChemistry::machine, CoreChemistry::requirements,
+                catalog());
     }
 
     public static void fuelOxidation(int multiplier) {

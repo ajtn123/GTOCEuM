@@ -216,6 +216,15 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertNotIn(old_fuel, (ADDON / 'base/MixerRecipes.java').read_text())
         self.assertNotIn(old_fuel, (CORE_JAVA / 'api/recipe/CoreRecipes.java').read_text())
 
+    def test_pack_workpieces_extend_the_common_catalog_after_registration(self):
+        bridge = (CORE_JAVA / 'common/recipe/CoreChemistry.java').read_text()
+        self.assertEqual(bridge.count('Reactions.withPackMaterials('), 1)
+        self.assertIn('GTOMaterials.TriniumCompound.getId()', bridge)
+        self.assertIn('GTOItems.RAW_ALUMINUM.getId()', bridge)
+        self.assertIn('book.catalog().group(group)', (ADDON / 'ReactionRecipes.java').read_text())
+        self.assertFalse(chemistry.needs_inputs('Electrolysis'))
+        self.assertNotIn('gtoceum_core:', (chemistry.JAVA / 'reaction/ElectrolysisReactions.java').read_text())
+
     def test_each_industrial_catalog_group_has_one_recipe_pass(self):
         catalog = (chemistry.JAVA / 'reaction/ReactionCatalog.java').read_text()
         groups = catalog.split('public enum Group {', 1)[1].split(';', 1)[0]
@@ -452,7 +461,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
             if name == 'RareEarthProcessing':
                 self.assertEqual(text.count('register(book, null);'), 1)
                 self.assertEqual(text.count('engraving(book, inputs);'), 1)
-                self.assertIn('for (var column : Reactions.CATALOG.resins())', text)
+                self.assertIn('for (var column : book.catalog().resins())', text)
                 self.assertIn('LARGE_CHEMICAL_RECIPES, path).inputItems(dust, Carbon)', text)
                 self.assertIn('LASER_ENGRAVER_RECIPES, path).inputItems(inputs.nanites(), Carbon)', text)
                 self.assertIn('inputs.engravingArray(), path).inputItems(inputs.nanites(), Carbon)', text)
@@ -462,7 +471,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
             elif name == 'Electroplating':
                 # Both installations use one catalog loop. Only pack workpieces need the extra bindings.
                 self.assertEqual(text.count('register(book, null);'), 1)
-                self.assertEqual(text.count('for (var program : CATALOG.electrodes())'), 1)
+                self.assertEqual(text.count('for (var program : book.catalog().electrodes())'), 1)
                 self.assertIn('if (program.requiresPack() && inputs == null) continue;', text)
                 self.assertEqual(text.count('HalfReaction.encode(program.transfer())'), 1)
             elif 'void register(RecipeBook book)' in text:

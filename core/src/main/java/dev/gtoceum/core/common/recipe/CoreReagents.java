@@ -23,7 +23,6 @@ public enum CoreReagents implements
         Dehydration.Inputs,
         Digestion.Inputs,
         Dissolution.Inputs,
-        Electrolysis.Inputs,
         Electroplating.Inputs,
         Fermentation.Inputs,
         Heating.Inputs,
@@ -209,7 +208,6 @@ public enum CoreReagents implements
     @Override public Item protonatedFullereneSievingMatrix() {
         return GTOItems.PROTONATED_FULLERENE_SIEVING_MATRIX.asItem();
     }
-    @Override public Item rawAluminum() { return GTOItems.RAW_ALUMINUM.asItem(); }
     @Override public Item rawPhotonCarryingWafer() { return GTOItems.RAW_PHOTON_CARRYING_WAFER.asItem(); }
     @Override public Item redAlgae() { return GTOItems.RED_ALGAE.asItem(); }
     @Override public Item resonatingGem() { return GTOItems.RESONATING_GEM.asItem(); }
