@@ -6,7 +6,7 @@ The quest book has [four groups](../../pack/config/ftbquests/quests/chapter_grou
 | --- | --- | --- | ---: |
 | Technology | `A00000` | Tech I to XV | 442 |
 | Magic | `B00000` | Magic I and II | 38 |
-| Natural History | `E00000` | Mineralogy | 239 |
+| Natural History | `E00000` | Mineralogy | 454 |
 | Miscellaneous | `F00000` | GregTech | 6 |
 
 ## Miscellaneous
@@ -45,17 +45,22 @@ Tech and magic prerequisites follow the recipes. If a quest cannot be done witho
 
 [Mineralogy](../../pack/config/ftbquests/quests/chapters/mineralogy.json5) is a field guide and a collection for the team. It never gates technology or magic. The book opens at the field notebook. The ten method entries below it cover indicators, ore bodies, prospecting, Blacklight, washing, sampling, surveying, open pits, density maps and satellite leads. The first two use reading checkmarks. The others check equipment, so handling a tool is enough to complete its entry.
 
-Each of the 213 materials registered in [Specimens.java](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/Specimens.java) has one independent quest. The [mineral catalog](../core/ores.md#mineral-catalog) classifies them as 173 species, 38 varieties, Amber and Chert. Ore hosts and gem grades share the same quest. The four other Mineralogy entries in the catalog have separate registrations. Fluorite, Wolframite, Phosphorite and Moon Cheese have no specimen quest.
+There is one quest for each of the 407 entries in the [mineral catalog](../core/ores.md#mineral-catalog). Mineralogy contributes 217 materials, including its 213 additional specimens, Fluorite, Wolframite, Phosphorite and Moon Cheese. GregTech supplies 148 entries and Core supplies 42. Ore hosts and gem grades share a single quest. Any player can record a sample for the team without consuming it.
 
-Follow the round icons in any order. A named sample in a player's inventory records a find without consuming it. The three diamond frames for Red Beryl, Taaffeite and Grandidierite are optional. Each collection has a different coloured bundle. Tick it after finding its contents. The fourteen bundles account for all 210 ordinary specimens and unlock the curator entry. The bundles and curator are optional too. All progress uses FTB Quests and its team data.
+| Frame | Samples | Completion |
+| --- | ---: | --- |
+| Circle | 357 | Record every field sample, then tick the 24 hexagonal bundle and shulker box badges to unlock the curator entry. |
+| Diamond | 3 | Red Beryl, Taaffeite and Grandidierite are optional. |
+| Rounded square | 47 | Four optional reference cases cover catalog materials without a direct Mineralogy deposit. Their notes describe terrain, processing and orbital cargo. |
+| Rounded square beside the Ender Chest | 6 | Ancient Debris, Resonant Quarz, Sculk Ore, Silence Ore, Novite and Astrum Vitreus are optional finds outside the catalog. |
 
-Each specimen has a [Smart Filter](../../scripts/port/mineralogy_quests.py) for its own item tag. A sample can be an ore in any registered host, raw ore, a storage block, crushed or washed ore, named dust or an available gem grade. Aquamarine and Morganite both refine to Beryl dust. The clean dust records Beryl alone. Deposits in the guide are leads. An item check cannot tell how a team obtained its sample.
+The [Smart Filter](../../scripts/port/mineralogy_quests.py) reads `#gregtech_mineralogy:specimens/<name>` for a catalog entry or [`#gregtech_mineralogy:native_finds/<name>`](../../mods/gregtech-mineralogy/src/main/resources/native_finds) for one of the six additional finds. A named ore, raw sample, storage block, crushed or washed ore, dust or gem can count. The item check cannot tell where the sample came from. Aquamarine and Morganite both refine to Beryl dust. The clean dust records Beryl alone. A vanilla Nether Quartz item records Nether Quartz, while Mineralogy's Quartz has a separate entry.
 
 ### Maintaining the collection
 
-1. Put new specimens at the end of the appropriate case in [the layout](../../scripts/port/mineralogy_quests.py). Each case holds 24 slots. Keep existing slots in order so quest IDs stay stable. Reserve case F for collectible pockets.
-2. Add the matching short IDs, names, subtitles and field notes to [English](../../localization/mit/en_us/quests/mineralogy.yaml) and [Chinese](../../localization/mit/zh_cn/quests/mineralogy.yaml). Check the deposit names, centre heights, regional restrictions and processing parents against [Mineralogy](../core/ores.md).
-3. With Mineralogy checked out, run `.\dev.ps1 port-lang` to regenerate the chapter, [item tags](../../core/src/main/resources/data/gtoceum_core/tags/item/specimens) and languages. Run `packwiz refresh` in `pack/`, then `.\dev.ps1 check-tools`. The [chapter checks](../../scripts/tests/test_mineralogy_quests.py) compare the roster with the addon and check layout, membership, translations and eligibility.
+1. Add the material to [Mineralogy's catalog](../../mods/gregtech-mineralogy/src/main/catalog/minerals.json). Its [build](../../mods/gregtech-mineralogy/gradle/catalog.gradle) generates all specimen tags. Add any native items or substitutions in [sample_items.json](../../mods/gregtech-mineralogy/src/main/catalog/sample_items.json). Keep each item exclusive to one material.
+2. Append the short name to the appropriate case in [the layout](../../scripts/port/mineralogy_quests.py). Each case holds 24 slots. Keep existing slots in order so quest IDs stay stable. Case F holds rare pockets from slot 01 and the separate native collection from slot 80. Update the English and Chinese field notes in [the quest sources](../../localization/README.md#format), checking deposit names, heights, regional restrictions and processing parents.
+3. With Mineralogy checked out, run `.\\dev.ps1 port-lang` to regenerate the chapter and languages. Run `packwiz refresh` in `pack/`, then `.\\dev.ps1 check-tools`. The [chapter checks](../../scripts/tests/test_mineralogy_quests.py) compare the roster with the addon and check placement, translations and eligibility. Run Mineralogy's `SpecimenTagTest` after changing sample data.
 
 ## Editing texts
 
@@ -83,7 +88,7 @@ Every chapter group, chapter, quest, task and reward has its own ID of ten zeros
 | 1 | Line | `A` Technology, `B` Magic, `E` Natural History, `F` Miscellaneous |
 | 2 | Chapter in the line | `0` for a group, `1` to `F` for chapters. Mineralogy uses `E1`, GregTech uses `F1` |
 | 3 | Type | `0` group or chapter, `1` quest, `2` task, `3` reward |
-| 4 to 6 | Number | Hexadecimal, from `001`. Groups and chapters use `000`. In Mineralogy the first of the three digits selects the case and the last two select a slot. Case 0 is the field guide. Slot 00 in cases 1 to E is the collection badge. |
+| 4 to 6 | Number | Hexadecimal, from `001`. Groups and chapters use `000`. In Mineralogy the first digit selects the case. In cases 1 to E the bundle badge uses slot 00 and the shulker box badge uses 80. Each badge is followed by its samples. Case 0 is the field guide. |
 
 Use a letter from `A` to `F` for a new line too. YAML tools take an ID like `1E1001` for a number.
 

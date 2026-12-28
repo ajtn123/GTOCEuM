@@ -9,9 +9,10 @@ quests:
       title: Field notebook
       quest_subtitle: Natural History · Mineralogy
       quest_desc:
-        - Pick up one identifiable sample to record it for your team. Ore blocks, raw ore, crushed ore and named gems count. Keep the sample or process it afterward. These quests take nothing.
-        - Start anywhere. The two rows here cover field methods. The round icons nearby are individual specimens. Open a bundle to see which finds complete that collection.
-        - The Y ranges describe possible vein centres. A body can extend past them. Diamond frames mark three optional finds. Tick this page when you’re ready to explore.
+        - Collect one identifiable sample to record it for your team. A block of ore, raw ore, a crushed sample, a gem or a named dust can qualify. The task shows the accepted items and takes nothing.
+        - Start anywhere among the 407 catalog entries. The two rows here explain field methods. Round frames mark the 357 field specimens. Open a bundle or shulker box to see its checklist. The Ender Chest below holds six more optional finds.
+        - The Y ranges give possible vein centres, or the mineral’s height band in a dike. A body may extend past its centre range. The listed biomes are examples of suitable terrain.
+        - Diamond frames mark three rare pockets. The last four cases hold 47 optional reference samples with rounded square frames. Their notes cover terrain, processing and orbital sources. Tick this page when ready.
     E11002:
       title: Reading the ground
       quest_subtitle: Field methods · Surface indicators
@@ -74,10 +75,10 @@ quests:
         - The satellite predicts industrial deposits. Confirm a lead on the ground before moving equipment. Terrain, previous mining and tiny collectible pockets are beyond the satellite’s report.
     E1100C:
       title: Keeper of the collection
-      quest_subtitle: Fourteen collections · 210 specimens
+      quest_subtitle: 24 field collections · 357 specimens
       quest_desc:
-        - Complete the fourteen bundle entries and sign the register. Your team has documented every ordinary specimen, from the Overworld to the Saturn Ring.
-        - Red Beryl, Taaffeite and Grandidierite each have their own diamond frame. They remain optional even here.
+        - Record all 357 field specimens, then tick the 24 hexagonal collection badges. Sign this register to complete the field collection.
+        - The four reference cases and the three rare pockets are optional. Red Beryl, Taaffeite and Grandidierite each have a diamond frame.
 
     # Meteorites, elements and curiosities
     E11100:
@@ -1585,6 +1586,1306 @@ quests:
         - Enceladus · Zeolite Brine Cracks · Y 12–40 · traces
         - While exploring Zeolite Brine Cracks, look for Analcime and Epsomite in the same deposit.
 
+    # Native metals and elements
+    E11180:
+      title: Native metals and elements
+      quest_subtitle: Collection 15 · 13 specimens
+      quest_desc:
+        - Look for a single element with more than one appearance. Diamond and Graphite make a good starting pair in the same carbon deposit.
+        - Record all 13 specimens, then tick this shulker box to complete the collection.
+    E11181:
+      title: Diamond
+      quest_subtitle: Native metals and elements · Mineral species
+      quest_desc:
+        - Overworld · Diamond Pipe · Y -56–-30 · main body
+        - Venus · Carbon Roots · Y -54–-30 · main body
+        - A Minecraft Diamond or Diamond Ore counts. Carbonado has its own specimen entry.
+    E11182:
+      title: Graphite
+      quest_subtitle: Native metals and elements · Mineral species
+      quest_desc:
+        - Overworld · Diamond Pipe · Y -56–-30 · main body
+        - Venus · Carbon Roots · Y -54–-30 · main body
+    E11183:
+      title: Sulfur
+      quest_subtitle: Native metals and elements · Mineral species
+      quest_desc:
+        - Nether · Sulfur Fumarole · Y 12–34 · main body
+        - Venus · Sulfur Domes · Y 10–38 · main body
+    E11184:
+      title: Copper
+      quest_subtitle: Native metals and elements · Mineral species
+      quest_desc:
+        - Overworld · Copper Stockwork · Y 8–60 · main body
+        - Nether · Antimony Chimney · Y 76–114 · main body
+        - Keep a piece of Raw Copper. The copper sulfides in the neighbouring collection need separate samples.
+    E11185:
+      title: Tin
+      quest_subtitle: Native metals and elements · Mineral species
+      quest_desc:
+        - Overworld · Tin Pegmatite · Y 14–62 · main body
+        - Moon · Tin-Rich Ejecta · Y 12–60 · main body
+    E11186:
+      title: Lead
+      quest_subtitle: Native metals and elements · Mineral species
+      quest_desc:
+        - Overworld · Oxidised Lead Contact · Y 8–38 · main body
+        - Venus · Lead and Silver Furnace · Y -26–10 · bands
+    E11187:
+      title: Iron
+      quest_subtitle: Native metals and elements · Mineral species
+      quest_desc:
+        - Overworld · Nickel Sulfide Keel · Y -38–-10 · bands
+        - The End (End Highlands) · Shattered Island Ring · Y 32–54 · bands
+        - A piece of Raw Iron is enough. Hematite, Magnetite and Goethite each have their own entries.
+    E11188:
+      title: Nickel
+      quest_subtitle: Native metals and elements · Mineral species
+      quest_desc:
+        - Overworld · Nickel Sulfide Keel · Y -38–-10 · main body
+        - Mercury · Iron and Nickel Blebs · Y 4–36 · main body
+    E11189:
+      title: Gold
+      quest_subtitle: Native metals and elements · Mineral species
+      quest_desc:
+        - Overworld · Vanadium Iron · Y 10–58 · bands
+        - Nether · Ferric Bands · Y 18–44 · bands
+        - Both Overworld and Nether Gold Ore count. A nugget from the Nether works too.
+    E1118A:
+      title: Silver
+      quest_subtitle: Native metals and elements · Mineral species
+      quest_desc:
+        - Overworld · Ruby Silver · Y -40–-12 · main body
+        - Venus · Lead and Silver Furnace · Y -26–10 · main body
+    E1118B:
+      title: Platinum
+      quest_subtitle: Native metals and elements · Mineral species
+      quest_desc:
+        - The End · Platinum Reef · Y 18–50 · main body
+        - Mercury · Platinum Keel · Y -8–25 · main body
+    E1118C:
+      title: Palladium
+      quest_subtitle: Native metals and elements · Mineral species
+      quest_desc:
+        - The End · Platinum Reef · Y 18–50 · bands
+        - Mercury · Platinum Keel · Y -8–25 · main body
+    E1118D:
+      title: Aluminium
+      quest_subtitle: Native metals and elements · Mineral species
+      quest_desc:
+        - The End · Titanium Laterite · Y 24–60 · bands
+        - Moon · Highland Anorthosite · Y 14–66 · main body
+
+    # Metal sulfides
+    E11280:
+      title: Metal sulfides
+      quest_subtitle: Collection 16 · 14 specimens
+      quest_desc:
+        - Compare the copper ores in a single section. Pyrite and Chalcopyrite may share a deposit. They still need separate samples.
+        - Record all 14 specimens, then tick this shulker box to complete the collection.
+    E11281:
+      title: Pyrite
+      quest_subtitle: Metal sulfides · Mineral species
+      quest_desc:
+        - Overworld · Copper Stockwork · Y 8–60 · bands
+        - Nether · Antimony Chimney · Y 76–114 · bands
+    E11282:
+      title: Chalcopyrite
+      quest_subtitle: Metal sulfides · Mineral species
+      quest_desc:
+        - Overworld · Copper Stockwork · Y 8–60 · main body
+        - Mars · Copper Fractures · Y -30–6 · main body
+    E11283:
+      title: Bornite
+      quest_subtitle: Metal sulfides · Mineral species
+      quest_desc:
+        - Nether · Antimony Chimney · Y 76–114 · bands
+        - Enceladus · Platinum Chimneys · Y 2–36 · bands
+    E11284:
+      title: Chalcocite
+      quest_subtitle: Metal sulfides · Mineral species
+      quest_desc:
+        - Nether · Antimony Chimney · Y 76–114 · bands
+        - Enceladus · Copper and Silver Vents · Y -28–12 · bands
+    E11285:
+      title: Tetrahedrite
+      quest_subtitle: Metal sulfides · Aggregate
+      quest_desc:
+        - Nether · Antimony Chimney · Y 76–114 · main body
+        - Mars · Copper Fractures · Y -30–6 · main body
+    E11286:
+      title: Galena
+      quest_subtitle: Metal sulfides · Mineral species
+      quest_desc:
+        - Overworld · Oxidised Lead Contact · Y 8–38 · main body
+        - Venus · Lead and Silver Furnace · Y -26–10 · main body
+    E11287:
+      title: Sphalerite
+      quest_subtitle: Metal sulfides · Mineral species
+      quest_desc:
+        - Nether · Sulfur Fumarole · Y 12–34 · main body
+        - Venus · Lead and Silver Furnace · Y -26–10 · main body
+    E11288:
+      title: Cinnabar
+      quest_subtitle: Metal sulfides · Mineral species
+      quest_desc:
+        - Overworld · Cinnabar Fracture · Y -58–-12 · main body
+        - Nether · Redstone Vent · Y 8–39 · main body
+    E11289:
+      title: Realgar
+      quest_subtitle: Metal sulfides · Mineral species
+      quest_desc:
+        - Overworld · Cinnabar Fracture · Y -58–-12 · bands
+        - Nether · Redstone Vent · Y 8–39 · bands
+    E1128A:
+      title: Stibnite
+      quest_subtitle: Metal sulfides · Mineral species
+      quest_desc:
+        - Nether · Antimony Chimney · Y 76–114 · bands
+        - Mars · Copper Fractures · Y -30–6 · bands
+    E1128B:
+      title: Molybdenite
+      quest_subtitle: Metal sulfides · Mineral species
+      quest_desc:
+        - Nether · Molybdenum Stockwork · Y 20–48 · main body
+        - Venus · Molybdenum Pipes · Y 12–45 · main body
+    E1128C:
+      title: Cobaltite
+      quest_subtitle: Metal sulfides · Mineral species
+      quest_desc:
+        - Overworld · Nickel Sulfide Keel · Y -38–-10 · bands
+        - Mercury · Calorite Core · Y -46–-14 · bands
+    E1128D:
+      title: Pentlandite
+      quest_subtitle: Metal sulfides · Mineral species
+      quest_desc:
+        - Overworld · Nickel Sulfide Keel · Y -38–-10 · main body
+        - The End · Platinum Reef · Y 18–50 · bands
+    E1128E:
+      title: Cooperite
+      quest_subtitle: Metal sulfides · Mineral species
+      quest_desc:
+        - The End · Platinum Reef · Y 18–50 · main body
+        - Mercury · Platinum Keel · Y -8–25 · main body
+
+    # Iron oxides and corundum
+    E11380:
+      title: Iron oxides and corundum
+      quest_subtitle: Collection 17 · 17 specimens
+      quest_desc:
+        - Trace a band of Magnetite, then check the same formation for vanadium-bearing grains. The three colours of corundum here also have separate records.
+        - Record all 17 specimens, then tick this shulker box to complete the collection.
+    E11381:
+      title: Hematite
+      quest_subtitle: Iron oxides and corundum · Mineral species
+      quest_desc:
+        - Overworld · Banded Iron · Y 12–58 · main body
+        - Nether · Ferric Bands · Y 18–44 · main body
+    E11382:
+      title: Magnetite
+      quest_subtitle: Iron oxides and corundum · Mineral species
+      quest_desc:
+        - Overworld · Vanadium Iron · Y 10–58 · main body
+        - Nether (Basalt Deltas) · Basalt Flow Front · Y 36–78 · main body
+    E11383:
+      title: Vanadium-bearing Magnetite
+      quest_subtitle: Iron oxides and corundum · Variety of Magnetite
+      quest_desc:
+        - Overworld · Vanadium Iron · Y 10–58 · main body
+        - The End · Chromite Keel · Y 24–58 · main body
+        - Collect the named variety. Its processing route preserves its own material name, so its own dust also counts.
+    E11384:
+      title: Goethite
+      quest_subtitle: Iron oxides and corundum · Mineral species
+      quest_desc:
+        - Overworld (Swamp) · Bog Iron · Y 32–58 · main body
+        - Nether · Ferric Bands · Y 18–44 · bands
+    E11385:
+      title: Chromite
+      quest_subtitle: Iron oxides and corundum · Mineral species
+      quest_desc:
+        - The End · Chromite Keel · Y 24–58 · main body
+        - Mercury · Chromite Cumulates · Y 10–46 · main body
+    E11386:
+      title: Ilmenite
+      quest_subtitle: Iron oxides and corundum · Mineral species
+      quest_desc:
+        - The End · Titanium Laterite · Y 24–60 · main body
+        - Moon · Dark Mare Flows · Y 8–36 · main body
+    E11387:
+      title: Rutile
+      quest_subtitle: Iron oxides and corundum · Mineral species
+      quest_desc:
+        - Barnarda C · Heavy Black Sands · Y 12–44 · bands
+        - Look for Rutile among the mineral sands of Barnarda C. The named gem and dust also count.
+    E11388:
+      title: Cassiterite
+      quest_subtitle: Iron oxides and corundum · Mineral species
+      quest_desc:
+        - Overworld · Tin Greisen · Y -44–-12 · main body
+        - Moon (Moon Craters) · Shocked Crater Ring · Y 14–48 · main body
+    E11389:
+      title: Zincite
+      quest_subtitle: Iron oxides and corundum · Mineral species
+      quest_desc:
+        - Overworld (Dripstone Caves) · Fluorescent Zinc Lens · Y 12–42 · bands
+        - Use the other minerals in the same lens as clues. Willemite and Calcite both react under a Blacklight.
+    E1138A:
+      title: Pyrolusite
+      quest_subtitle: Iron oxides and corundum · Mineral species
+      quest_desc:
+        - Overworld · Manganese Skarn · Y -34–-10 · main body
+        - Nether · Ferric Bands · Y 18–44 · main body
+    E1138B:
+      title: Uraninite
+      quest_subtitle: Iron oxides and corundum · Mineral species
+      quest_desc:
+        - The End · Pitchblende Lens · Y 30–55 · main body
+        - Moon · Uranium Fractures · Y 8–34 · main body
+    E1138C:
+      title: Pitchblende
+      quest_subtitle: Iron oxides and corundum · Variety of Uraninite
+      quest_desc:
+        - The End · Pitchblende Lens · Y 30–55 · main body
+        - Moon · Uranium Fractures · Y 8–34 · main body
+        - Collect the named variety. Its processing route preserves its own material name, so its own dust also counts.
+    E1138D:
+      title: Pyrochlore
+      quest_subtitle: Iron oxides and corundum · Aggregate
+      quest_desc:
+        - Overworld · Tin Greisen · Y -44–-12 · bands
+        - The End · Titanium Laterite · Y 24–60 · bands
+    E1138E:
+      title: Tantalite
+      quest_subtitle: Iron oxides and corundum · Aggregate
+      quest_desc:
+        - Overworld · Tin Greisen · Y -44–-12 · bands
+        - Nether · Beryllium Root · Y 8–30 · bands
+    E1138F:
+      title: Ruby
+      quest_subtitle: Iron oxides and corundum · Variety of Corundum
+      quest_desc:
+        - Overworld · Corundum Belt · Y -42–-10 · main body
+        - Nether · Redstone Vent · Y 8–39 · traces
+        - Collect the named variety. Its processing route preserves its own material name, so its own dust also counts.
+    E11390:
+      title: Sapphire
+      quest_subtitle: Iron oxides and corundum · Variety of Corundum
+      quest_desc:
+        - Overworld · Corundum Belt · Y -42–-10 · main body
+        - Titan · Cat’s-Eye Belt · Y -42–-10 · main body
+        - Collect the named variety. Its processing route preserves its own material name, so its own dust also counts.
+    E11391:
+      title: Green Sapphire
+      quest_subtitle: Iron oxides and corundum · Variety of Corundum
+      quest_desc:
+        - Overworld · Corundum Belt · Y -42–-10 · main body
+        - Titan · Cat’s-Eye Belt · Y -42–-10 · main body
+        - Collect the named variety. Its processing route preserves its own material name, so its own dust also counts.
+
+    # Salts and ore concentrates
+    E11480:
+      title: Salts and ore concentrates
+      quest_subtitle: Collection 18 · 20 specimens
+      quest_desc:
+        - Follow the beds in a dried basin for salts. For heavier specimens, compare the tungsten minerals in one ore body.
+        - Record all 20 specimens, then tick this shulker box to complete the collection.
+    E11481:
+      title: Calcite
+      quest_subtitle: Salts and ore concentrates · Mineral species
+      quest_desc:
+        - Overworld (Dripstone Caves) · Cave Carbonates · Y 12–46 · main body
+        - Moon · Highland Anorthosite · Y 14–66 · bands
+    E11482:
+      title: Magnesite
+      quest_subtitle: Salts and ore concentrates · Mineral species
+      quest_desc:
+        - Overworld · Serpentinised Mantle · Y -34–-10 · main body
+        - Nether (Basalt Deltas) · Blackstone Contact · Y 22–54 · bands
+    E11483:
+      title: Malachite
+      quest_subtitle: Salts and ore concentrates · Mineral species
+      quest_desc:
+        - Overworld (Badlands) · Oxidised Copper Cap · Y 20–54 · main body
+        - Mars · Nitrate Channels · Y 14–50 · bands
+    E11484:
+      title: Trona
+      quest_subtitle: Salts and ore concentrates · Mineral species
+      quest_desc:
+        - Io · Celestine Shelf · Y 4–36 · main body
+        - Glacio · Blue Sulfate Bench · Y 10–40 · main body
+    E11485:
+      title: BastnäSite
+      quest_subtitle: Salts and ore concentrates · Aggregate
+      quest_desc:
+        - Nether · Monazite Seam · Y 18–44 · main body
+        - Moon · Uranium Fractures · Y 8–34 · bands
+    E11486:
+      title: Halite
+      quest_subtitle: Salts and ore concentrates · Mineral species
+      quest_desc:
+        - Overworld · Buried Salt Basin · Y 20–58 · main body
+        - Nether · Niter Shelf · Y 10–42 · bands
+        - The Halite sample also appears under the processing name Salt. The neighbouring Sylvite entry uses Rock Salt.
+    E11487:
+      title: Sylvite
+      quest_subtitle: Salts and ore concentrates · Mineral species
+      quest_desc:
+        - Overworld · Buried Salt Basin · Y 20–58 · main body
+        - Mars · Vanished Lakes · Y 12–48 · main body
+        - Keep a Rock Salt sample to record Sylvite. Ordinary Salt records Halite.
+    E11488:
+      title: Fluorite
+      quest_subtitle: Salts and ore concentrates · Mineral species
+      quest_desc:
+        - Overworld · Oxidised Lead Contact · Y 8–38 · bands
+        - Look around the lead minerals for a violet response to a GregTech Blacklight.
+    E11489:
+      title: Borax
+      quest_subtitle: Salts and ore concentrates · Mineral species
+      quest_desc:
+        - Mars · Vanished Lakes · Y 12–48 · main body
+        - Ceres · Borate Brines · Y 16–44 · main body
+    E1148A:
+      title: Niter
+      quest_subtitle: Salts and ore concentrates · Mineral species
+      quest_desc:
+        - Nether · Niter Shelf · Y 10–42 · main body
+        - Mars · Nitrate Channels · Y 14–50 · main body
+        - Processing screens may call this material Saltpeter. Its named dust counts here.
+    E1148B:
+      title: Gypsum
+      quest_subtitle: Salts and ore concentrates · Mineral species
+      quest_desc:
+        - Overworld (Desert) · Desert Rose Pan · Y 28–58 · main body
+        - Mars · Rust Beds · Y 14–50 · bands
+    E1148C:
+      title: Baryte
+      quest_subtitle: Salts and ore concentrates · Mineral species
+      quest_desc:
+        - Nether · Barite Roof · Y 80–114 · main body
+        - Io · Celestine Shelf · Y 4–36 · bands
+    E1148D:
+      title: Celestine
+      quest_subtitle: Salts and ore concentrates · Mineral species
+      quest_desc:
+        - Io · Celestine Shelf · Y 4–36 · main body
+        - Glacio · Blue Sulfate Bench · Y 10–40 · main body
+    E1148E:
+      title: Alunite
+      quest_subtitle: Salts and ore concentrates · Mineral species
+      quest_desc:
+        - Nether · Sulfur Fumarole · Y 12–34 · bands
+        - Venus · Oxidised Iron Crust · Y 18–46 · bands
+    E1148F:
+      title: Apatite
+      quest_subtitle: Salts and ore concentrates · Aggregate
+      quest_desc:
+        - Overworld · Phosphate Nodules · Y 18–58 · main body
+        - Mars · Phosphate Shelf · Y 20–56 · main body
+    E11490:
+      title: Monazite
+      quest_subtitle: Salts and ore concentrates · Aggregate
+      quest_desc:
+        - Nether · Monazite Seam · Y 18–44 · main body
+        - The End · Pitchblende Lens · Y 30–55 · bands
+    E11491:
+      title: Powellite
+      quest_subtitle: Salts and ore concentrates · Mineral species
+      quest_desc:
+        - Nether · Molybdenum Stockwork · Y 20–48 · bands
+        - Enceladus · Molybdenum Blades · Y 12–42 · bands
+    E11492:
+      title: Scheelite
+      quest_subtitle: Salts and ore concentrates · Mineral species
+      quest_desc:
+        - The End · Tungsten Contact · Y 22–54 · main body
+        - Mars · Tungsten and Lithium Belt · Y 10–46 · main body
+    E11493:
+      title: Wulfenite
+      quest_subtitle: Salts and ore concentrates · Mineral species
+      quest_desc:
+        - Nether · Molybdenum Stockwork · Y 20–48 · bands
+        - Venus · Molybdenum Pipes · Y 12–45 · bands
+    E11494:
+      title: Wolframite
+      quest_subtitle: Salts and ore concentrates · Aggregate
+      quest_desc:
+        - The End · Tungsten Contact · Y 22–54 · main body
+        - Mars · Tungsten and Lithium Belt · Y 10–46 · main body
+
+    # Quartz, topaz and garnets
+    E11580:
+      title: Quartz, topaz and garnets
+      quest_subtitle: Collection 19 · 15 specimens
+      quest_desc:
+        - Keep each coloured stone separate. A family recipe may accept several of these gems, but a collection entry needs its own named sample.
+        - Record all 15 specimens, then tick this shulker box to complete the collection.
+    E11581:
+      title: Amethyst
+      quest_subtitle: Quartz, topaz and garnets · Variety of Quartz
+      quest_desc:
+        - Overworld (Dripstone Caves) · Cave Carbonates · Y 12–46 · bands
+        - Nether · Quartz Reef · Y 42–80 · traces
+        - An Amethyst Shard from a geode counts. The same shard cannot fill the Quartz entry.
+    E11582:
+      title: Jasper
+      quest_subtitle: Quartz, topaz and garnets · Variety of Chalcedony
+      quest_desc:
+        - Overworld · Coal Measures · Y 14–104 · traces
+        - Collect the named variety. Its processing route preserves its own material name, so its own dust also counts.
+    E11583:
+      title: Opal
+      quest_subtitle: Quartz, topaz and garnets · Mineraloid
+      quest_desc:
+        - Overworld · Garnet Contact · Y 8–46 · bands
+        - Pluto · Opal Bands · Y 6–42 · main body
+    E11584:
+      title: Emerald
+      quest_subtitle: Quartz, topaz and garnets · Variety of Beryl
+      quest_desc:
+        - Nether · Beryllium Root · Y 8–30 · main body
+        - Alfheim · Dragonstone Garden · Y 24–74 · bands
+        - A Minecraft Emerald records this variety of Beryl. The other green gemstones have separate entries.
+    E11585:
+      title: Topaz
+      quest_subtitle: Quartz, topaz and garnets · Mineral species
+      quest_desc:
+        - Nether · Topaz Cavities · Y 78–114 · main body
+        - Venus (Infernal Venus Barrens) · Obsidian Cavities · Y 18–42 · main body
+    E11586:
+      title: Blue Topaz
+      quest_subtitle: Quartz, topaz and garnets · Variety of Topaz
+      quest_desc:
+        - Nether · Topaz Cavities · Y 78–114 · main body
+        - Venus (Infernal Venus Barrens) · Obsidian Cavities · Y 18–42 · main body
+        - Collect the named variety. Its processing route preserves its own material name, so its own dust also counts.
+    E11587:
+      title: Kyanite
+      quest_subtitle: Quartz, topaz and garnets · Mineral species
+      quest_desc:
+        - Overworld · Mica Schist · Y -44–-10 · main body
+        - Ganymede · Bauxite Sheets · Y 18–55 · main body
+    E11588:
+      title: Zircon
+      quest_subtitle: Quartz, topaz and garnets · Mineral species
+      quest_desc:
+        - Pluto · Zircon and Tungsten Keel · Y -44–-10 · main body
+        - Glacio · Tungsten Massif · Y -46–-12 · main body
+    E11589:
+      title: Olivine
+      quest_subtitle: Quartz, topaz and garnets · Aggregate
+      quest_desc:
+        - Overworld · Serpentinised Mantle · Y -34–-10 · main body
+        - The End · Chromite Keel · Y 24–58 · bands
+    E1158A:
+      title: Grossular
+      quest_subtitle: Quartz, topaz and garnets · Mineral species
+      quest_desc:
+        - Overworld · Manganese Skarn · Y -34–-10 · main body
+        - Nether (Basalt Deltas) · Blackstone Contact · Y 22–54 · bands
+    E1158B:
+      title: Pyrope
+      quest_subtitle: Quartz, topaz and garnets · Mineral species
+      quest_desc:
+        - Overworld · Diamond Pipe · Y -56–-30 · bands
+        - Titan · Cat’s-Eye Belt · Y -42–-10 · bands
+    E1158C:
+      title: Almandine
+      quest_subtitle: Quartz, topaz and garnets · Mineral species
+      quest_desc:
+        - Overworld · Mica Schist · Y -44–-10 · bands
+        - Overworld (River) · Buried Placer · Y 26–55 · bands
+    E1158D:
+      title: Spessartine
+      quest_subtitle: Quartz, topaz and garnets · Mineral species
+      quest_desc:
+        - Overworld · Manganese Skarn · Y -34–-10 · bands
+        - Nether · Ferric Bands · Y 18–44 · bands
+    E1158E:
+      title: Red Garnet
+      quest_subtitle: Quartz, topaz and garnets · Aggregate
+      quest_desc:
+        - Overworld · Garnet Contact · Y 8–46 · main body
+        - Pluto · Opal Bands · Y 6–42 · main body
+    E1158F:
+      title: Yellow Garnet
+      quest_subtitle: Quartz, topaz and garnets · Aggregate
+      quest_desc:
+        - Overworld · Garnet Contact · Y 8–46 · main body
+        - Pluto · Opal Bands · Y 6–42 · main body
+
+    # Silicates and their host rocks
+    E11680:
+      title: Silicates and their host rocks
+      quest_subtitle: Collection 20 · 12 specimens
+      quest_desc:
+        - Lazurite and Lapis Lazuli have separate records. Find the mineral and its host rock, then look for the other blue grains nearby.
+        - Record all 12 specimens, then tick this shulker box to complete the collection.
+    E11681:
+      title: Spodumene
+      quest_subtitle: Silicates and their host rocks · Mineral species
+      quest_desc:
+        - Overworld · Tin Pegmatite · Y 14–62 · bands
+        - Mars · Tungsten and Lithium Belt · Y 10–46 · bands
+    E11682:
+      title: Talc
+      quest_subtitle: Silicates and their host rocks · Mineral species
+      quest_desc:
+        - Overworld · Soapstone Shear · Y 8–45 · main body
+        - Ceres · Altered Ultramafics · Y 0–36 · main body
+    E11683:
+      title: Mica
+      quest_subtitle: Silicates and their host rocks · Aggregate
+      quest_desc:
+        - Overworld · Mica Schist · Y -44–-10 · main body
+        - Nether · Beryllium Root · Y 8–30 · bands
+    E11684:
+      title: Lepidolite
+      quest_subtitle: Silicates and their host rocks · Aggregate
+      quest_desc:
+        - Overworld · Tin Pegmatite · Y 14–62 · bands
+        - Mars · Tungsten and Lithium Belt · Y 10–46 · bands
+    E11685:
+      title: Asbestos
+      quest_subtitle: Silicates and their host rocks · Rock or mixture
+      quest_desc:
+        - Overworld · Soapstone Shear · Y 8–45 · bands
+        - Look for Soapstone and Talc in the same deposit.
+    E11686:
+      title: Sodalite
+      quest_subtitle: Silicates and their host rocks · Mineral species
+      quest_desc:
+        - Overworld · Lapis Contact · Y -48–-10 · bands
+        - Glacio · Lapis Schist · Y -40–-10 · bands
+    E11687:
+      title: Lazurite
+      quest_subtitle: Silicates and their host rocks · Mineral species
+      quest_desc:
+        - Overworld · Lapis Contact · Y -48–-10 · main body
+        - Glacio · Lapis Schist · Y -40–-10 · bands
+        - Look for the ore or gem named Lazurite. Lapis Lazuli records the mixed rock separately.
+    E11688:
+      title: Lapis Lazuli
+      quest_subtitle: Silicates and their host rocks · Rock or mixture
+      quest_desc:
+        - Overworld · Lapis Contact · Y -48–-10 · main body
+        - Glacio (Glacio Ice Peaks) · Alpine Crystal Cleft · Y -38–-10 · main body
+        - A piece of Lapis Lazuli counts here. Compare it with the separate Lazurite entry.
+    E11689:
+      title: Pollucite
+      quest_subtitle: Silicates and their host rocks · Mineral species
+      quest_desc:
+        - Overworld · Mica Schist · Y -44–-10 · bands
+        - Ganymede · Lithium Pegmatite · Y -44–-12 · main body
+    E1168A:
+      title: Zeolite
+      quest_subtitle: Silicates and their host rocks · Aggregate
+      quest_desc:
+        - Overworld · Copper Stockwork · Y 8–60 · bands
+        - Enceladus · Zeolite Brine Cracks · Y 12–40 · bands
+    E1168B:
+      title: Quartzite
+      quest_subtitle: Silicates and their host rocks · Rock or mixture
+      quest_desc:
+        - Nether · Quartz Reef · Y 42–80 · main body
+        - Venus (Infernal Venus Barrens) · Obsidian Cavities · Y 18–42 · bands
+    E1168C:
+      title: Soapstone
+      quest_subtitle: Silicates and their host rocks · Rock or mixture
+      quest_desc:
+        - Overworld · Soapstone Shear · Y 8–45 · main body
+        - Ceres · Altered Ultramafics · Y 0–36 · main body
+
+    # Sands, sediments and ore mixtures
+    E11780:
+      title: Sands, sediments and ore mixtures
+      quest_subtitle: Collection 21 · 14 specimens
+      quest_desc:
+        - Trace a placer across a river bed. Compare its mineral sands with the clay-rich and carbon-rich deposits in this case.
+        - Record all 14 specimens, then tick this shulker box to complete the collection.
+    E11781:
+      title: Basaltic Mineral Sand
+      quest_subtitle: Sands, sediments and ore mixtures · Rock or mixture
+      quest_desc:
+        - Overworld · Heavy Mineral Sands · Y 15–55 · main body
+        - Io · Olivine Bombs · Y -18–12 · bands
+    E11782:
+      title: Granitic Mineral Sand
+      quest_subtitle: Sands, sediments and ore mixtures · Rock or mixture
+      quest_desc:
+        - Overworld · Heavy Mineral Sands · Y 15–55 · main body
+        - Barnarda C · Heavy Black Sands · Y 12–44 · main body
+    E11783:
+      title: Cassiterite Sand
+      quest_subtitle: Sands, sediments and ore mixtures · Rock or mixture
+      quest_desc:
+        - Overworld (River) · Buried Placer · Y 26–55 · main body
+        - Moon · Tin-Rich Ejecta · Y 12–60 · bands
+    E11784:
+      title: Garnet Sand
+      quest_subtitle: Sands, sediments and ore mixtures · Rock or mixture
+      quest_desc:
+        - Overworld (River) · Buried Placer · Y 26–55 · main body
+        - Moon · Tin-Rich Ejecta · Y 12–60 · bands
+    E11785:
+      title: Glauconite Sand
+      quest_subtitle: Sands, sediments and ore mixtures · Rock or mixture
+      quest_desc:
+        - Overworld · Phosphate Nodules · Y 18–58 · bands
+        - Ceres · Hydrated Clay Beds · Y -30–8 · main body
+    E11786:
+      title: Bentonite
+      quest_subtitle: Sands, sediments and ore mixtures · Rock or mixture
+      quest_desc:
+        - Overworld · Oil-Bearing Shale · Y 26–62 · bands
+        - Ceres · Hydrated Clay Beds · Y -30–8 · main body
+    E11787:
+      title: Diatomite
+      quest_subtitle: Sands, sediments and ore mixtures · Rock or mixture
+      quest_desc:
+        - Overworld · Oil-Bearing Shale · Y 26–62 · bands
+        - Ceres · Hydrated Clay Beds · Y -30–8 · bands
+    E11788:
+      title: Fuller’s Earth
+      quest_subtitle: Sands, sediments and ore mixtures · Rock or mixture
+      quest_desc:
+        - Overworld · Heavy Mineral Sands · Y 15–55 · bands
+        - Ceres · Hydrated Clay Beds · Y -30–8 · bands
+    E11789:
+      title: Bauxite
+      quest_subtitle: Sands, sediments and ore mixtures · Rock or mixture
+      quest_desc:
+        - Overworld (Jungle) · Tropical Bauxite Cap · Y 26–58 · main body
+        - The End · Titanium Laterite · Y 24–60 · main body
+    E1178A:
+      title: Garnierite
+      quest_subtitle: Sands, sediments and ore mixtures · Rock or mixture
+      quest_desc:
+        - Overworld · Soapstone Shear · Y 8–45 · bands
+        - Barnarda C · Weathered Calorite · Y -40–-12 · bands
+    E1178B:
+      title: Limonite
+      quest_subtitle: Sands, sediments and ore mixtures · Rock or mixture
+      quest_desc:
+        - Overworld (Swamp) · Bog Iron · Y 32–58 · bands
+        - Mars · Rust Beds · Y 14–50 · bands
+    E1178C:
+      title: Phosphorite
+      quest_subtitle: Sands, sediments and ore mixtures · Rock or mixture
+      quest_desc:
+        - Overworld · Phosphate Nodules · Y 18–58 · main body
+        - Mars · Phosphate Shelf · Y 20–56 · main body
+    E1178D:
+      title: Coal
+      quest_subtitle: Sands, sediments and ore mixtures · Rock or mixture
+      quest_desc:
+        - Overworld · Coal Measures · Y 14–104 · main body
+        - Titan · Tar Seams · Y 20–54 · main body
+    E1178E:
+      title: Oil Sands
+      quest_subtitle: Sands, sediments and ore mixtures · Rock or mixture
+      quest_desc:
+        - Overworld · Oil-Bearing Shale · Y 26–62 · main body
+        - Titan · Tar Seams · Y 20–54 · main body
+
+    # Industrial and exotic ores
+    E11880:
+      title: Industrial and exotic ores
+      quest_subtitle: Collection 22 · 17 specimens
+      quest_desc:
+        - Follow the clues into the Nether, the End and beyond. The Solar Surface has separate Tartarite deposits.
+        - Record all 17 specimens, then tick this shulker box to complete the collection.
+    E11881:
+      title: Beryllium
+      quest_subtitle: Industrial and exotic ores · Pack material
+      quest_desc:
+        - Nether · Beryllium Root · Y 8–30 · main body
+        - Ganymede · Beryllium Books · Y 6–38 · main body
+    E11882:
+      title: Lithium
+      quest_subtitle: Industrial and exotic ores · Pack material
+      quest_desc:
+        - The End · Tungsten Contact · Y 22–54 · main body
+        - Mars · Tungsten and Lithium Belt · Y 10–46 · main body
+    E11883:
+      title: Cobalt
+      quest_subtitle: Industrial and exotic ores · Pack material
+      quest_desc:
+        - Mercury · Calorite Core · Y -46–-14 · main body
+        - Barnarda C · Weathered Calorite · Y -40–-12 · main body
+    E11884:
+      title: Molybdenum
+      quest_subtitle: Industrial and exotic ores · Pack material
+      quest_desc:
+        - Nether · Molybdenum Stockwork · Y 20–48 · main body
+        - Venus · Molybdenum Pipes · Y 12–45 · main body
+    E11885:
+      title: Neodymium
+      quest_subtitle: Industrial and exotic ores · Pack material
+      quest_desc:
+        - Nether · Monazite Seam · Y 18–44 · bands
+        - Moon · Rare-Earth Breccia · Y 18–42 · main body
+    E11886:
+      title: Titanium
+      quest_subtitle: Industrial and exotic ores · Pack material
+      quest_desc:
+        - Enceladus · Titanium Vent Roots · Y -40–-18 · main body
+        - Stellaris Titanium Ore in Overworld stone, deepslate or Moon stone also counts.
+    E11887:
+      title: Tungsten
+      quest_subtitle: Industrial and exotic ores · Pack material
+      quest_desc:
+        - Pluto · Zircon and Tungsten Keel · Y -44–-10 · main body
+        - Glacio · Tungsten Massif · Y -46–-12 · main body
+    E11888:
+      title: Thorium
+      quest_subtitle: Industrial and exotic ores · Pack material
+      quest_desc:
+        - Nether · Monazite Seam · Y 18–44 · bands
+        - The End · Pitchblende Lens · Y 30–55 · bands
+    E11889:
+      title: Plutonium-239
+      quest_subtitle: Industrial and exotic ores · Pack material
+      quest_desc:
+        - The End · Naquadah Slab · Y 24–54 · dispersed
+        - Io · Naquadah Throat · Y -24–26 · bands
+    E1188A:
+      title: Electrotine
+      quest_subtitle: Industrial and exotic ores · Pack material
+      quest_desc:
+        - Nether · Niter Shelf · Y 10–42 · main body
+        - Mars · Nitrate Channels · Y 14–50 · main body
+    E1188B:
+      title: Enderium
+      quest_subtitle: Industrial and exotic ores · Pack material
+      quest_desc:
+        - The End (End Highlands) · Shattered Island Ring · Y 32–54 · traces
+        - Look for Stishovite and Magnetite in the same deposit.
+    E1188C:
+      title: Mithril
+      quest_subtitle: Industrial and exotic ores · Pack material
+      quest_desc:
+        - Alfheim · Dragonstone Garden · Y 24–74 · traces
+        - Look for Dragonstone and Elementium in the same deposit.
+    E1188D:
+      title: Orichalcum
+      quest_subtitle: Industrial and exotic ores · Pack material
+      quest_desc:
+        - Alfheim · Gaia Heart · Y -18–56 · traces
+        - Look for Gaia Core and Thaumium in the same deposit.
+    E1188E:
+      title: Force
+      quest_subtitle: Industrial and exotic ores · Pack material
+      quest_desc:
+        - Glacio · Monazite Gravel · Y 16–40 · traces
+        - Look for Monazite and BastnäSite in the same deposit.
+    E1188F:
+      title: Trinium Compound
+      quest_subtitle: Industrial and exotic ores · Pack material
+      quest_desc:
+        - Pluto · Radioactive Core · Y -26–20 · traces
+        - Look for Naquadah and Plutonium-239 in the same deposit.
+    E11890:
+      title: Naquadah
+      quest_subtitle: Industrial and exotic ores · Pack material
+      quest_desc:
+        - The End · Naquadah Slab · Y 24–54 · layers
+        - Io · Naquadah Throat · Y -24–26 · main body
+        - The enriched product of the separation line has its own entry in Advanced recovery and orbital cargo.
+    E11891:
+      title: Tartarite
+      quest_subtitle: Industrial and exotic ores · Pack material
+      quest_desc:
+        - Solar Surface · Tartarite deposits · core
+        - Look for the central ore among the small deposits on the Solar Surface. Moissanite, Spinel, Periclase and Corundum can occur around their edges.
+
+    # Crystals and mana deposits
+    E11980:
+      title: Crystals and mana deposits
+      quest_subtitle: Collection 23 · 14 specimens
+      quest_desc:
+        - Compare the crystals in Overworld dikes with the minerals of Alfheim. The Botania and Ars items named in the entries count alongside ore samples.
+        - Record all 14 specimens, then tick this shulker box to complete the collection.
+    E11981:
+      title: Gnome Crystal
+      quest_subtitle: Crystals and mana deposits · Pack material
+      quest_desc:
+        - Overworld · Earth and Air · Y -60–20 · dike
+        - Alfheim · Spring Roots · Y -60–20 · dike
+    E11982:
+      title: Sylph Crystal
+      quest_subtitle: Crystals and mana deposits · Pack material
+      quest_desc:
+        - Overworld · Earth and Air · Y -60–20 · dike
+        - Alfheim · Ember Plume · Y -60–20 · dike
+    E11983:
+      title: Undine Crystal
+      quest_subtitle: Crystals and mana deposits · Pack material
+      quest_desc:
+        - Overworld · Fire and Water · Y -60–20 · dike
+        - Alfheim · Spring Roots · Y -60–20 · dike
+    E11984:
+      title: Salamander Crystal
+      quest_subtitle: Crystals and mana deposits · Pack material
+      quest_desc:
+        - Overworld · Fire and Water · Y -60–20 · dike
+        - Alfheim · Ember Plume · Y -60–20 · dike
+    E11985:
+      title: Perditio Crystal
+      quest_subtitle: Crystals and mana deposits · Pack material
+      quest_desc:
+        - Overworld · Earth and Air · Y -60–20 · dike
+        - Alfheim · Gaia Heart · Y -18–56 · bands
+    E11986:
+      title: Nether Ember
+      quest_subtitle: Crystals and mana deposits · Pack material
+      quest_desc:
+        - Alfheim · Gaia Heart · Y -18–56 · bands
+        - Alfheim · Ember Plume · Y -60–20 · dike
+    E11987:
+      title: Source Gem
+      quest_subtitle: Crystals and mana deposits · Pack material
+      quest_desc:
+        - Alfheim · Mana Tourmalines · Y 22–72 · main body
+        - Alfheim (Dreamwood Forest) · Dreamwood Agates · Y 12–45 · bands
+        - The Source Gem from Ars Nouveau and its storage block both count.
+    E11988:
+      title: Mana Diamond
+      quest_subtitle: Crystals and mana deposits · Pack material
+      quest_desc:
+        - Alfheim · Mana Tourmalines · Y 22–72 · main body
+        - Alfheim (Dreamwood Forest) · Dreamwood Agates · Y 12–45 · bands
+        - A Mana Diamond or its storage block from Botania also works here.
+    E11989:
+      title: Dragonstone
+      quest_subtitle: Crystals and mana deposits · Pack material
+      quest_desc:
+        - Alfheim · Dragonstone Garden · Y 24–74 · main body
+        - Botania Dragonstone and the Dragonstone Ore from Masterful Botany both count.
+    E1198A:
+      title: Manasteel
+      quest_subtitle: Crystals and mana deposits · Pack material
+      quest_desc:
+        - Alfheim (Dreamwood Forest) · Dreamwood Agates · Y 12–45 · main body
+        - Alfheim · Mana Tourmalines · Y 22–72 · main body
+        - A Manasteel ingot from Botania is another way to record this material.
+    E1198B:
+      title: Elementium
+      quest_subtitle: Crystals and mana deposits · Pack material
+      quest_desc:
+        - Alfheim · Dragonstone Garden · Y 24–74 · main body
+        - Botania Elementium ingots and the Alfheim ore block both count.
+    E1198C:
+      title: Infused Gold
+      quest_subtitle: Crystals and mana deposits · Pack material
+      quest_desc:
+        - Alfheim · Dragonstone Garden · Y 24–74 · main body
+        - Alfheim · Anima Leyline · Y 21–100 · fringe
+    E1198D:
+      title: Thaumium
+      quest_subtitle: Crystals and mana deposits · Pack material
+      quest_desc:
+        - Alfheim · Gaia Heart · Y -18–56 · main body
+        - Look for Gaia Core and Nether Ember in the same deposit.
+    E1198E:
+      title: Gaia Core
+      quest_subtitle: Crystals and mana deposits · Pack material
+      quest_desc:
+        - Alfheim · Gaia Heart · Y -18–56 · main body
+        - Look for Thaumium and Nether Ember in the same deposit.
+
+    # Ancient worlds and distant moons
+    E11A80:
+      title: Ancient worlds and distant moons
+      quest_subtitle: Collection 24 · 11 specimens
+      quest_desc:
+        - Search by depth within a crystal dike, then compare those samples with the ores on moons and planets. Leave room for a piece of Moon Cheese.
+        - Record all 11 specimens, then tick this shulker box to complete the collection.
+    E11A81:
+      title: Nether Quartz
+      quest_subtitle: Ancient worlds and distant moons · Pack material
+      quest_desc:
+        - Nether · Quartz Reef · Y 42–80 · main body
+        - Nether · Barite Roof · Y 80–114 · bands
+        - Minecraft Nether Quartz and its ore count here. Mineralogy’s Quartz has its own entry beside the other silica specimens.
+    E11A82:
+      title: Redstone
+      quest_subtitle: Ancient worlds and distant moons · Pack material
+      quest_desc:
+        - Overworld · Cinnabar Fracture · Y -58–-12 · main body
+        - Nether · Redstone Vent · Y 8–39 · main body
+    E11A83:
+      title: Certus Quartz
+      quest_subtitle: Ancient worlds and distant moons · Pack material
+      quest_desc:
+        - Nether · Barite Roof · Y 80–114 · main body
+        - Pluto · Violet Quartz Chambers · Y 20–52 · main body
+        - AE2 Certus Quartz crystals count, including crystals harvested from growth. Check the Ancient World for another deposit.
+    E11A84:
+      title: Remnant Spirit Stone
+      quest_subtitle: Ancient worlds and distant moons · Pack material
+      quest_desc:
+        - Alfheim · Anima Leyline · Y 0–100 · dike
+        - Ancient World · Buried Anima Leyline · Y 0–100 · dike
+    E11A85:
+      title: Origin Core Crystal
+      quest_subtitle: Ancient worlds and distant moons · Pack material
+      quest_desc:
+        - Alfheim · Anima Leyline · Y -60–0 · dike
+        - Ancient World · Buried Anima Leyline · Y -60–0 · dike
+    E11A86:
+      title: Soul Jade Crystal
+      quest_subtitle: Ancient worlds and distant moons · Pack material
+      quest_desc:
+        - Alfheim · Anima Leyline · Y -20–80 · dike
+        - Ancient World · Buried Anima Leyline · Y -20–80 · dike
+    E11A87:
+      title: Star Blood Crystal
+      quest_subtitle: Ancient worlds and distant moons · Pack material
+      quest_desc:
+        - Alfheim · Anima Leyline · Y -40–60 · dike
+        - Ancient World · Buried Anima Leyline · Y -40–60 · dike
+    E11A88:
+      title: Desh
+      quest_subtitle: Ancient worlds and distant moons · Pack material
+      quest_desc:
+        - Venus · Desh Feeder · Y -42–-10 · main body
+        - Titan · Desh Keel · Y -42–-8 · main body
+        - A piece of Stellaris Raw Desh from the Moon also counts.
+    E11A89:
+      title: Ostrum
+      quest_subtitle: Ancient worlds and distant moons · Pack material
+      quest_desc:
+        - Ceres · Ostrum Feeder · Y -42–-12 · main body
+        - Glacio · Ostrum Shear · Y -42–-10 · main body
+    E11A8A:
+      title: Calorite
+      quest_subtitle: Ancient worlds and distant moons · Pack material
+      quest_desc:
+        - Mercury · Calorite Core · Y -46–-14 · main body
+        - Barnarda C · Weathered Calorite · Y -40–-12 · main body
+    E11A8B:
+      title: Moon Cheese
+      quest_subtitle: Ancient worlds and distant moons · Pack material
+      quest_desc:
+        - Moon · Cheese Stratum · Y 84–94 · dike
+        - Keep a piece of Moon Cheese before eating it. The ore in Moon stone and the full Cheese Block both count too.
+
+    # Recovered elements and alloys
+    E11B80:
+      title: Recovered elements and alloys
+      quest_subtitle: Optional reference 1 · 11 specimens
+      quest_desc:
+        - Check secondary outputs before emptying a processing line. Keep a bucket ready for Mercury.
+        - Tick this case when all 11 samples are recorded. It is optional for the field collection.
+    E11B81:
+      title: Antimony
+      quest_subtitle: Recovered elements and alloys · Mineral species
+      quest_desc:
+        - Follow the Stibnite processing chain. Keep some of the antimony recovered as a byproduct.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11B82:
+      title: Arsenic
+      quest_subtitle: Recovered elements and alloys · Mineral species
+      quest_desc:
+        - Centrifuge Realgar dust. The arsenic fraction and the original red mineral have separate entries.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11B83:
+      title: Bismuth
+      quest_subtitle: Recovered elements and alloys · Mineral species
+      quest_desc:
+        - Cassiterite can give bismuth as a byproduct. Check the secondary output slots while processing a batch of tin ore.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11B84:
+      title: Zinc
+      quest_subtitle: Recovered elements and alloys · Mineral species
+      quest_desc:
+        - Try smelting Sphalerite. A sample of the resulting zinc completes this entry.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11B85:
+      title: Selenium
+      quest_subtitle: Recovered elements and alloys · Mineral species
+      quest_desc:
+        - Use sulfur dioxide to reduce selenium oxide in a Chemical Reactor. Take the selenium dust from the output.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11B86:
+      title: Tellurium
+      quest_subtitle: Recovered elements and alloys · Mineral species
+      quest_desc:
+        - Look for the Chemical Reactor recipe that uses tellurium oxide and butane with a molybdenum trioxide catalyst. Set aside the tellurium dust.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11B87:
+      title: Mercury
+      quest_subtitle: Recovered elements and alloys · Mineral species
+      quest_desc:
+        - Separate Cinnabar dust in a centrifuge, then fill a bucket from the mercury output. Carry the filled Mercury Bucket to record this liquid sample.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11B88:
+      title: Iridium
+      quest_subtitle: Recovered elements and alloys · Mineral species
+      quest_desc:
+        - Follow the platinum group separation recipes to the iridium product. Reserve a little dust before sending it to the furnace.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11B89:
+      title: Osmium
+      quest_subtitle: Recovered elements and alloys · Mineral species
+      quest_desc:
+        - Look for osmium recovered in platinum group refining. Set some aside before combining it with iridium.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11B8A:
+      title: Electrum
+      quest_subtitle: Recovered elements and alloys · Mineral species
+      quest_desc:
+        - In a Mixer, combine equal amounts of gold and silver dust on circuit 1. Pick up the resulting Electrum dust.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11B8B:
+      title: Osmiridium
+      quest_subtitle: Recovered elements and alloys · Rock or mixture
+      quest_desc:
+        - Use circuit 1 in a Mixer with one part osmium dust and three parts iridium dust. Collect the alloy dust.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+
+    # Separation and synthesis
+    E11C80:
+      title: Separation and synthesis
+      quest_subtitle: Optional reference 2 · 13 specimens
+      quest_desc:
+        - Follow one material through separation or synthesis. Each note points to an actual output to collect.
+        - Tick this case when all 13 samples are recorded. It is optional for the field collection.
+    E11C81:
+      title: Bloodstone
+      quest_subtitle: Separation and synthesis · Variety of Chalcedony
+      quest_desc:
+        - The Space Elevator Miner Module can return Bloodstone ore on circuit 27 with tier 3 drones or better. Take one block from the cargo.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11C82:
+      title: Prasiolite
+      quest_subtitle: Separation and synthesis · Variety of Quartz
+      quest_desc:
+        - In a Chemical Reactor, combine silicon dust and iron dust with oxygen. Look for Prasiolite dust in the output.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11C83:
+      title: Andradite
+      quest_subtitle: Separation and synthesis · Mineral species
+      quest_desc:
+        - Check the byproducts of Yellow Garnet processing. Set aside Andradite before grinding a related green variety into the same parent dust.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11C84:
+      title: Uvarovite
+      quest_subtitle: Separation and synthesis · Mineral species
+      quest_desc:
+        - Centrifuge calcium sulfate stone dust to recover Uvarovite. Yellow Garnet processing can also yield it as a byproduct.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11C85:
+      title: Red Zircon
+      quest_subtitle: Separation and synthesis · Variety of Zircon
+      quest_desc:
+        - Sift diluted monazite slurry. A small share of batches yields Red Zircon dust, which keeps its own identity in Core.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11C86:
+      title: Thorite
+      quest_subtitle: Separation and synthesis · Mineral species
+      quest_desc:
+        - Use the dissolution treatment for monazite liquor with saltpeter and water. Collect Thorite dust beside the diluted slurry.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11C87:
+      title: Biotite
+      quest_subtitle: Separation and synthesis · Aggregate
+      quest_desc:
+        - Centrifuge ordinary stone dust and check the secondary products for Biotite. Keep a second sample of Potassium Feldspar if it appears.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11C88:
+      title: Ferrosilite
+      quest_subtitle: Separation and synthesis · Mineral species
+      quest_desc:
+        - The Reaction Furnace route for Chalcopyrite uses silicon dioxide and oxygen. Look beside the cupric oxide for Ferrosilite dust.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11C89:
+      title: Potassium Feldspar
+      quest_subtitle: Separation and synthesis · Aggregate
+      quest_desc:
+        - A centrifuge can recover Potassium Feldspar from stone dust. The same separation also has a chance to yield Biotite.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11C8A:
+      title: Massicot
+      quest_subtitle: Separation and synthesis · Mineral species
+      quest_desc:
+        - Run Galena dust and oxygen through a Reaction Furnace. Take a sample of the yellow lead oxide before further reduction.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11C8B:
+      title: Mirabilite
+      quest_subtitle: Separation and synthesis · Mineral species
+      quest_desc:
+        - Grind Diorite and centrifuge its dust. Mirabilite and clay are the two fractions of this separation.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11C8C:
+      title: Cryolite
+      quest_subtitle: Separation and synthesis · Mineral species
+      quest_desc:
+        - The Large Chemical Reactor combines sodium and aluminium powders with fluorine to produce Cryolite dust.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11C8D:
+      title: Hydroxylapatite
+      quest_subtitle: Separation and synthesis · Mineral species
+      quest_desc:
+        - Dry undried hydroxyapatite in the Dehydrator. Collect the hydroxyapatite ceramic dust before pressing it into a blank.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+
+    # Terrain and prepared samples
+    E11D80:
+      title: Terrain and prepared samples
+      quest_subtitle: Optional reference 3 · 14 specimens
+      quest_desc:
+        - Collect the unworked rocks first. Some entries use the powder or mixture made from them.
+        - Tick this case when all 14 samples are recorded. It is optional for the field collection.
+    E11D81:
+      title: Andesite
+      quest_subtitle: Terrain and prepared samples · Rock or mixture
+      quest_desc:
+        - Collect a plain Andesite block from a patch in the Overworld. Compare its grey grains with the nearby Diorite and Granite entries.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11D82:
+      title: Granite
+      quest_subtitle: Terrain and prepared samples · Rock or mixture
+      quest_desc:
+        - Look for pink, mottled patches in Overworld stone. Keep an unpolished Granite block before cutting it.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11D83:
+      title: Diorite
+      quest_subtitle: Terrain and prepared samples · Rock or mixture
+      quest_desc:
+        - Collect the pale speckled stone in the Overworld. Save a second block to grind for the Mirabilite entry.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11D84:
+      title: Red Granite
+      quest_subtitle: Terrain and prepared samples · Rock or mixture
+      quest_desc:
+        - Collect GregTech Red Granite or its dust. The pink Granite found in the Overworld belongs to the neighbouring entry.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11D85:
+      title: Basalt
+      quest_subtitle: Terrain and prepared samples · Rock or mixture
+      quest_desc:
+        - Look around the pillars in the Basalt Deltas. Bring back one plain Basalt block from the Nether.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11D86:
+      title: Tuff
+      quest_subtitle: Terrain and prepared samples · Rock or mixture
+      quest_desc:
+        - Look for patches of Tuff among the deeper rocks of the Overworld. Collect the unworked block.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11D87:
+      title: Marble
+      quest_subtitle: Terrain and prepared samples · Rock or mixture
+      quest_desc:
+        - Collect GregTech Marble or centrifuge stone dust for a chance at Marble dust. Calcite has its own entry.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11D88:
+      title: Obsidian
+      quest_subtitle: Terrain and prepared samples · Rock or mixture
+      quest_desc:
+        - Let water flow over a lava source and mine the resulting Obsidian with a suitable pickaxe. Reserve two pieces for Perlite.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11D89:
+      title: Perlite
+      quest_subtitle: Terrain and prepared samples · Rock or mixture
+      quest_desc:
+        - Combine two Obsidian dust with a bucket of water in a Mixer. Keep one of the three Perlite dust it produces.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11D8A:
+      title: Clay
+      quest_subtitle: Terrain and prepared samples · Rock or mixture
+      quest_desc:
+        - Check shallow water and lush caves. A clay ball or an intact Clay block records the find.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11D8B:
+      title: Fireclay
+      quest_subtitle: Terrain and prepared samples · Rock or mixture
+      quest_desc:
+        - Craft brick dust together with clay dust. Reserve a little Fireclay dust before compressing the batch.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11D8C:
+      title: Quartz Sand
+      quest_subtitle: Terrain and prepared samples · Rock or mixture
+      quest_desc:
+        - Macerate ordinary Sand. The Quartz Sand dust from the machine is the specimen for this entry.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11D8D:
+      title: Flint
+      quest_subtitle: Terrain and prepared samples · Rock or mixture
+      quest_desc:
+        - Break Gravel until a piece of Flint drops. Keep one before making the first tools.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11D8E:
+      title: Ice
+      quest_subtitle: Terrain and prepared samples · Mineral species
+      quest_desc:
+        - Use Silk Touch on a frozen surface. Ordinary Ice, Packed Ice and Blue Ice all count.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+
+    # Advanced recovery and orbital cargo
+    E11E80:
+      title: Advanced recovery and orbital cargo
+      quest_subtitle: Optional reference 4 · 9 specimens
+      quest_desc:
+        - Save a sample from the machine output or a returning shipment. For orbital cargo, check the drone tier and circuit together.
+        - Tick this case when all 9 samples are recorded. It is optional for the field collection.
+    E11E81:
+      title: Indium
+      quest_subtitle: Advanced recovery and orbital cargo · Pack material
+      quest_desc:
+        - In a Chemical Reactor, treat indium concentrate with aluminium dust on circuit 1. The small pile of Indium dust counts.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11E82:
+      title: Rubidium
+      quest_subtitle: Advanced recovery and orbital cargo · Pack material
+      quest_desc:
+        - Follow the separation branch for processed Lepidolite. Save a sample from the Rubidium output.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11E83:
+      title: Rare Earth Metal
+      quest_subtitle: Advanced recovery and orbital cargo · Pack material
+      quest_desc:
+        - Use hydrogen in digestion treatment to process rare earth oxide. Collect the resulting Rare Earth Metal dust.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11E84:
+      title: Adamantine Compounds
+      quest_subtitle: Advanced recovery and orbital cargo · Pack material
+      quest_desc:
+        - Centrifuge naquadah-bearing rare earths in the rare earth processing line. Adamantine Compounds dust is a possible output.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11E85:
+      title: Enriched Naquadah
+      quest_subtitle: Advanced recovery and orbital cargo · Pack material
+      quest_desc:
+        - Follow the enriched branch of Naquadah processing. Cool the hot ingot before recording a sample. Ordinary Naquadah has its own entry.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11E86:
+      title: Uruium
+      quest_subtitle: Advanced recovery and orbital cargo · Pack material
+      quest_desc:
+        - Recover Uruium ore with the Space Elevator Miner Module on circuit 26. The first eligible drones are tier 3.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11E87:
+      title: Vibranium
+      quest_subtitle: Advanced recovery and orbital cargo · Pack material
+      quest_desc:
+        - The Space Elevator Miner Module can retrieve Vibranium ore with tier 5 drones or better on circuit 31. A cooled ingot also counts.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11E88:
+      title: Starmetal
+      quest_subtitle: Advanced recovery and orbital cargo · Pack material
+      quest_desc:
+        - Set the Space Elevator Miner Module to circuit 32 with tier 6 drones. Collect a block of Starmetal ore from the cargo.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+    E11E89:
+      title: Alien Algae
+      quest_subtitle: Advanced recovery and orbital cargo · Pack material
+      quest_desc:
+        - The Space Elevator Miner Module can bring back Alien Algae ore on circuit 14 with tier 1 drones. The Barnarda debris route can also yield the dust.
+        - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
+
     # Extraordinary finds
     E11F01:
       title: Red Beryl
@@ -1593,6 +2894,50 @@ quests:
         - Nether · Beryllium Root · Y 8–30 · rare pocket
         - Each eligible vein has a 1 in 64 chance to form a pocket. Each success targets two to four touching blocks. Terrain may leave fewer.
         - Check a new vein after searching this one. Crossing a chunk boundary does not reroll the pocket. This find is optional.
+
+    # Finds from other worlds
+    E11F80:
+      title: Finds from other worlds
+      quest_subtitle: Optional collection · 6 finds
+      quest_desc:
+        - Follow the six rounded squares to the right of this Ender Chest. The first four finds come from veins. The two Stellaris finds share a structure in the Overworld.
+        - Collect all six and tick the chest. This case is independent of the mineral catalog and the curator badge.
+    E11F81:
+      title: Ancient Debris
+      quest_subtitle: Nether and Otherside · Minecraft
+      quest_desc:
+        - In the Nether, Buried Debris can form a dense pocket around Y 8–24 or a sparser seam across a wider height range. Look inside solid rock.
+        - In the Otherside, try Exposed Debris in Echo Slade at Y -64–0. A block of Ancient Debris or a piece of Netherite Scrap counts.
+    E11F82:
+      title: Resonant Quarz
+      quest_subtitle: Otherside · World of Silence
+      quest_desc:
+        - Check Blue Crystal Chamber at Y 0–45 and Resonant Fault at Y -64–0. Both hosts yield the same crystal.
+        - Keep a crystal, one of its ore blocks or its storage block. Quartz, Nether Quartz and Certus Quartz have separate entries.
+    E11F83:
+      title: Sculk Ore
+      quest_subtitle: Otherside · World of Silence
+      quest_desc:
+        - Try the Sculk Boundary, which has a deep band at Y -64–0 and a shallow band at Y 0–10. Muted Fissure can also hold the ore in Echo Slade at Y -64–0.
+        - Collect Sculk Scraps, an ingot, a storage block or the ore. An ordinary patch of Sculk belongs to the terrain.
+    E11F84:
+      title: Silence Ore
+      quest_subtitle: Otherside · World of Silence
+      quest_desc:
+        - Look for Sculk Silence Ore in Sculk Boundary at Y -64–10, or its Echo Slade form in Muted Fissure at Y -64–0.
+        - Keep the Silence Scraps from mining. Both ores, the ingot and its storage block count here too.
+    E11F85:
+      title: Novite
+      quest_subtitle: Overworld · Stellaris structure
+      quest_desc:
+        - Search the plains, sunflower plains, meadows, savannas and savanna plateaus for the Stellaris Novite structure. Look for the ore in its unusual surface rock.
+        - The ore, Raw Novite, the ingot and both storage blocks count. Check the same site for Astrum Vitreus.
+    E11F86:
+      title: Astrum Vitreus
+      quest_subtitle: Overworld · Stellaris structure
+      quest_desc:
+        - Look for clusters on the rocky surface of the Novite structure in plains, meadows or savannas. A vein survey can miss a structure like this.
+        - Bring back an Astrum Vitreus cluster or its block. Both forms record the same find.
         - Record the named variety before refining. The final dust is Beryl dust.
     E11F02:
       title: Taaffeite

@@ -22,7 +22,7 @@ class MineralogyQuestTests(unittest.TestCase):
         cls.entries = cls.chapter['quests']
         cls.specimens = {next(s.removeprefix('specimen_') for s in q['tags'] if s.startswith('specimen_')): q
                          for q in cls.entries if 'specimen' in q['tags']}
-        cls.tags = {p.stem: read(p)['values'] for p in guide.TAGS.glob('*.json')}
+        cls.references = {name for case in guide.REFERENCE_CASES for name in case.split()}
 
     def test_all_chapters_have_ordered_groups(self):
         groups = read(QUESTS / 'chapter_groups.json5')['chapter_groups']
@@ -57,11 +57,12 @@ class MineralogyQuestTests(unittest.TestCase):
                 self.assertLessEqual(set(q.get('dependencies', [])), ids, q['id'])
 
     def test_independent_specimens_and_optional_pockets(self):
-        self.assertEqual(len(self.specimens), 213)
-        self.assertEqual(len(self.entries), 239)
+        self.assertEqual(len(self.specimens), 407)
+        self.assertEqual(len(self.entries), 454)
         self.assertEqual(sum('field_method' in q['tags'] for q in self.entries), 10)
-        self.assertEqual(self.tags.keys(), self.specimens.keys())
-        self.assertEqual({n for n, q in self.specimens.items() if q.get('optional')}, set(guide.POCKETS))
+        self.assertEqual(len(self.references), 47)
+        self.assertEqual({n for n, q in self.specimens.items() if q.get('optional')},
+                         set(guide.POCKETS) | self.references)
         for q in self.entries:
             self.assertFalse(q.get('rewards'))
             self.assertEqual(len(q['tasks']), 1)
@@ -69,34 +70,50 @@ class MineralogyQuestTests(unittest.TestCase):
         for name, quest in self.specimens.items():
             self.assertFalse(quest.get('dependencies'), name)
             self.assertEqual(quest.get('shape') == 'diamond', name in guide.POCKETS)
+            self.assertEqual(quest.get('shape') == 'rsquare', name in self.references)
             task, = quest['tasks']
             self.assertEqual(task['type'], 'item')
             self.assertEqual(task['item']['id'], 'ftbfiltersystem:smart_filter')
             self.assertEqual(task['item']['components']['ftbfiltersystem:filter'],
-                             f'item_tag(gtoceum_core:specimens/{name})')
+                             f'item_tag(gregtech_mineralogy:specimens/{name})')
         seals = [q for q in self.entries if 'collection' in q['tags']]
-        regular = [q['id'] for n, q in self.specimens.items() if n not in guide.POCKETS]
-        self.assertEqual(len(seals), 14)
-        self.assertEqual(len({s['icon']['id'] for s in seals}), 14)
+        extras = [q for q in self.entries if 'reference_collection' in q['tags']]
+        regular = [q['id'] for q in self.specimens.values() if not q.get('optional')]
+        self.assertEqual((len(regular), len(seals), len(extras)), (357, 24, 4))
+        self.assertEqual(len({s['icon']['id'] for s in seals + extras}), 28)
         self.assertCountEqual([dep for seal in seals for dep in seal['dependencies']], regular)
+        self.assertCountEqual([dep for seal in extras for dep in seal['dependencies']],
+                              [self.specimens[n]['id'] for n in self.references])
         curator, = [q for q in self.entries if 'curator' in q['tags']]
         self.assertCountEqual(curator['dependencies'], [s['id'] for s in seals])
 
-    def test_identifiable_items_belong_to_one_specimen(self):
-        seen = Counter()
-        for name, entries in self.tags.items():
-            values = [v['id'] for v in entries]
-            self.assertTrue(all(v['required'] is False for v in entries))
-            self.assertIn(f'gregtech_mineralogy:raw_{name}', values)
-            self.assertIn(f'gregtech_mineralogy:crushed_{name}_ore', values)
-            self.assertIn(self.specimens[name]['icon']['id'], values)
-            seen.update(values)
-        self.assertTrue(all(n == 1 for n in seen.values()))
-        for name in ['aquamarine', 'morganite', 'red_beryl', 'moss_agate', 'tigers_eye']:
-            self.assertNotIn(f'gregtech_mineralogy:{name}_dust', seen)
-        self.assertIn('gregtech_mineralogy:beryl_dust', seen)
-        self.assertIn('gregtech_mineralogy:exquisite_aquamarine_gem', seen)
-        self.assertIn('gregtech_mineralogy:schreibersite_ore', seen)
+    def test_optional_native_finds(self):
+        finds = [q for q in self.entries if 'native_find' in q['tags']]
+        case, = [q for q in self.entries if 'native_collection' in q['tags']]
+        self.assertEqual(len(finds), 6)
+        self.assertTrue(case['optional'])
+        self.assertCountEqual(case['dependencies'], [q['id'] for q in finds])
+        self.assertFalse(set(guide.NATIVE) & self.specimens.keys())
+        for name, quest in zip(guide.NATIVE, finds, strict=True):
+            self.assertTrue(quest['optional'])
+            self.assertFalse(quest.get('dependencies'))
+            self.assertIn('native_find_' + name, quest['tags'])
+            item = quest['tasks'][0]['item']
+            self.assertEqual(item['components']['ftbfiltersystem:filter'],
+                             f'item_tag(gregtech_mineralogy:native_finds/{name})')
+
+    def test_new_materials_and_substitutions(self):
+        for name, icon in {
+            'diamond': 'minecraft:diamond', 'nether_quartz': 'minecraft:quartz',
+            'quartz': 'gregtech_mineralogy:quartz_gem', 'mercury': 'gtceu:mercury_bucket',
+            'andesite': 'minecraft:andesite', 'certus_quartz': 'ae2:certus_quartz_crystal',
+            'dragonstone': 'botania:dragonstone', 'sourcegem': 'ars_nouveau:source_gem',
+            'desh': 'stellaris:raw_desh', 'cheese': 'gregtech_mineralogy:cheese',
+            'fluorite': 'gregtech_mineralogy:raw_fluorite', 'bloodstone': 'gtoceum_core:bloodstone_dust',
+        }.items():
+            self.assertEqual(self.specimens[name]['icon']['id'], icon)
+        icons = Counter(q['icon']['id'] for q in self.specimens.values())
+        self.assertTrue(all(n == 1 for n in icons.values()))
 
     def test_book_layout_and_texts(self):
         self.assertEqual(self.chapter['autofocus_id'], guide.code(1))
@@ -119,6 +136,7 @@ class MineralogyQuestTests(unittest.TestCase):
         root = mineralogy.RESOURCES / 'veins'
         veins = {p.relative_to(root).with_suffix('').as_posix(): read(p) for p in root.glob('*/*.json')}
         special = {m for deposit in feature_materials().values() for m in deposit}
+        ids = guide.catalog()
         for language in LANGUAGES:
             labels = read(QUESTS / 'lang' / language / 'mineralogy.json5')
             assets = read(mineralogy.RESOURCES / f'assets/{guide.MOD}/lang/{language}.json')
@@ -126,18 +144,22 @@ class MineralogyQuestTests(unittest.TestCase):
             for key, vein in veins.items():
                 title = assets[f'ore_vein.{guide.MOD}.{key}']
                 height = vein['height_range']['height']
-                if fringe := vein['generator'].get('fringe'):
-                    low, high = fringe['min_y'], fringe['max_y']
-                    contents = [part['block'] for part in fringe['blocks']]
+                gen = vein['generator']
+                if gen['type'].endswith(':dike'):
+                    for block in gen['blocks']:
+                        if isinstance(block['block'], str):
+                            leads.add((block['block'], title, f"Y {block['min_y']}–{block['max_y']}"))
+                    if fringe := gen.get('fringe'):
+                        for block in fringe['blocks']:
+                            leads.add((block['block'], title, f"Y {fringe['min_y']}–{fringe['max_y']}"))
                 else:
                     low, high = height['min_inclusive'].get('absolute'), height['max_inclusive'].get('absolute')
-                    contents = materials(vein)
-                leads.update((m, title, f'Y {low}–{high}') for m in contents)
+                    leads.update((m, title, f'Y {low}–{high}') for m in materials(vein))
             for name, quest in self.specimens.items():
-                material = f'{guide.MOD}:{name}'
+                material = ids[name]
                 notes = labels[f"quest.{quest['id']}.quest_desc"]
                 locations = [line.split(' · ') for line in notes if line.count(' · ') >= 2]
-                self.assertTrue(locations, name)
+                self.assertEqual(bool(locations), name not in self.references, name)
                 for location in locations:
                     if len(location) == 3:  # Special features have no vein centre height.
                         self.assertIn(material, special)
@@ -147,12 +169,16 @@ class MineralogyQuestTests(unittest.TestCase):
 
     @unittest.skipUnless(mineralogy.RESOURCES.is_dir(), 'Mineralogy submodule required')
     def test_reproducible_from_current_catalog(self):
-        book, tags = guide.generate()
-        self.assertEqual(self.chapter, book)
-        self.assertEqual(self.tags, {n: tag['values'] for n, tag in tags.items()})
-        self.assertEqual({f'{guide.MOD}:{n}' for n in self.specimens}, specimens())
+        self.assertEqual(self.chapter, guide.generate())
+        ids = guide.catalog()
+        self.assertEqual(self.specimens.keys(), ids.keys())
+        self.assertEqual(Counter(m.split(':')[0] for m in ids.values()),
+                         {'gtceu': 148, 'gtoceum_core': 42, guide.MOD: 217})
+        original = [name for case in guide.CASES for name in case.split()] + list(guide.POCKETS)
+        self.assertEqual({ids[name] for name in original}, specimens())
         for language in LANGUAGES:
             labels = read(QUESTS / 'lang' / language / 'mineralogy.json5')
             assets = read(mineralogy.RESOURCES / f'assets/{guide.MOD}/lang/{language}.json')
-            for name, quest in self.specimens.items():
+            for name in original:
+                quest = self.specimens[name]
                 self.assertEqual(labels[f"quest.{quest['id']}.title"], assets[f'material.{guide.MOD}.{name}'])

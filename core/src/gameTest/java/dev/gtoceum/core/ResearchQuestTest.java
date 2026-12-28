@@ -21,6 +21,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
 import java.util.List;
@@ -104,6 +105,7 @@ final class ResearchQuestTest {
         }
         if (!net.neoforged.fml.ModList.get().isLoaded("gregtech_mineralogy")) return;
         int count = 0;
+        int nativeFinds = 0;
         for (var quest : chapter.getQuests()) {
             var task = quest.getTasksAsList().getFirst();
             if (task instanceof ItemTask item) {
@@ -111,12 +113,27 @@ final class ResearchQuestTest {
                         !missing(item.getItemStack()),
                         "Non-consuming field task " + quest.getCodeString());
             }
-            if (!quest.hasTag("specimen")) continue;
-            var name = quest.getTags().stream().filter(t -> t.startsWith("specimen_"))
-                    .findFirst().orElseThrow().substring("specimen_".length());
-            var sample = specimen("raw_" + name);
-            h.assertTrue(!sample.isEmpty() && task instanceof ItemTask item && item.test(sample) &&
-                    !item.test(net.minecraft.world.item.Items.STONE.getDefaultInstance()), "Smart Filter for " + name);
+            boolean nativeFind = quest.hasTag("native_find");
+            if (!nativeFind && !quest.hasTag("specimen")) continue;
+            var prefix = nativeFind ? "native_find_" : "specimen_";
+            var name = quest.getTags().stream().filter(t -> t.startsWith(prefix))
+                    .findFirst().orElseThrow().substring(prefix.length());
+            // Check the displayed sample against the real tag. This includes replacements such as
+            // vanilla diamonds, AE2 crystals, the Mercury bucket and the edible Moon Cheese item.
+            var data = new Json5Object();
+            quest.writeData(data, h.getLevel().registryAccess());
+            h.assertTrue(data.get("icon") instanceof Json5Object, "Missing icon for " + name);
+            var icon = (Json5Object) data.get("icon");
+            var sample = BuiltInRegistries.ITEM.getValue(Identifier.parse(icon.get("id").getAsString())).getDefaultInstance();
+            h.assertTrue(!sample.isEmpty() && !missing(sample) && task instanceof ItemTask item && item.test(sample) &&
+                    !item.test(Items.STONE.getDefaultInstance()), "Smart Filter for " + name);
+            if (name.equals("quartz") || name.equals("nether_quartz")) {
+                boolean nether = name.equals("nether_quartz");
+                var filter = (ItemTask) task;
+                h.assertTrue(filter.test(Items.QUARTZ.getDefaultInstance()) == nether &&
+                        filter.test(Items.NETHER_QUARTZ_ORE.getDefaultInstance()) == nether &&
+                        filter.test(specimen("raw_quartz")) != nether, "Distinct quartz samples");
+            }
             if (name.equals("aquamarine")) {
                 var filter = (ItemTask) task;
                 h.assertTrue(filter.test(specimen("aquamarine_gem")) &&
@@ -124,9 +141,10 @@ final class ResearchQuestTest {
                         !filter.test(specimen("morganite_gem")) && !filter.test(specimen("beryl_dust")),
                         "The variety keeps its identity until the last grind");
             }
-            count++;
+            if (nativeFind) nativeFinds++;
+            else count++;
         }
-        h.assertTrue(count == 213, "Every Mineralogy specimen has its own quest");
+        h.assertTrue(count == 407 && nativeFinds == 6, "Catalog specimens and independent native finds");
     }
 
     /** FTB Quests puts its own placeholder where an item does not exist. */

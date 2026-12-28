@@ -54,7 +54,7 @@ hash = "fea706c25a1d672d07f7d5985e1077c7f9bdef77e3cf9ce4555a08823ad27ec3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mineralogy.json5"
-hash = "1f464a94f3d12b82c69db9f5f6d43405649d6f6a835742b6dcb4861256a39f53"
+hash = "144f81f107e83500f9c95a8fbe5a090dd12ae1cd8c2dd8254d5ec3fbfeeb8b3e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tech_1.json5"
@@ -138,7 +138,7 @@ hash = "a9c4f0b3aab7dd8a43936a9d4b8cc964b87969bc6e29d19ed4b9ccc5ea38b8d2"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/mineralogy.json5"
-hash = "6bd2fefcccf04e28e6418746a6bb9004d3cd1ea6605f3fc69630b796dc8e09b7"
+hash = "2efb02435559a225bc43f4ab19fa94095e38c85582ef8de5a0cc9e22d1c4661c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/tech_1.json5"
@@ -218,7 +218,7 @@ hash = "924b3e6d166b91bc21f6c333e9b3ad556104b6b6f09d32cb8813e913a0004658"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/mineralogy.json5"
-hash = "2aacc430491a43ee56aa30fe063416f2a8ce674d484863c09710d28d34623b81"
+hash = "f0fcf3ea917e49b4de5ee90cd5ac9e8e6505809a520fac40dbd2847809275200"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/tech_1.json5"
