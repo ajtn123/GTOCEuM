@@ -27,6 +27,8 @@ both depend on GT8. Core loads after both and supplies research, progression and
 | Change | Where to edit |
 | --- | --- |
 | Chemical definitions, hazards, secondary phases, native and industrial reactions | [Chemistry](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry) |
+| Balanced reactions, grades, directions and allowed machines | [Reaction catalog](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/reaction) and [GT8 recipe output](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/recipe/ReactionRecipes.java) |
+| Pack recipe replacements and ownership checks | [Chemistry converter](../scripts/port/chemistry.py) and [conversion tests](../scripts/tests/test_chemistry.py) |
 | Equipment registration, plant layouts, port rules, machine logic and water treatment | [Chemistry machines](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/machine) |
 | Casings, glass, parts, hatches and industrial fluid textures | [Chemistry assets](../mods/gregtech-chemistry/src/main/resources/assets/gregtech_chemistry) |
 | Pack controllers, structure files and extension slots | [CorePlants](../core/src/main/java/dev/gtoceum/core/common/chemistry/CorePlants.java) and [patterns](../core/src/main/resources/gtoceum_core/pattern) |
@@ -40,6 +42,12 @@ selects Chemistry's implementations when installed. GT8 keeps the built-in recip
 Without Core, Chemistry provides a process plant, heated reactor and electrochemical cell with 19 modes.
 With Core, specialized controllers use Chemistry's plant definitions and shared equipment.
 GT8 chooses default deposits and atmospheric collection separately when Mineralogy is absent.
+
+Chemistry builds the [inorganic reactions](core/recipes.md#chemical-reactions) once from material IDs
+and formula units. Each recipe reload resolves the current GT8 materials and writes the eligible routes
+through the base pass or Core's recipe book. Both installations have [LV and MV Retorts](../mods/gregtech-chemistry/README.md#using-a-retort).
+Each Retort stores the operator's setpoints separately from its running recipe. A change wakes an idle
+machine and invalidates cached admission for the next batch. GT8 owns inventories, power and the recipe lock.
 
 Chemistry's optional [mixins](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/integration)
 bind Stellaris and Extra Botany to GT fluids. Mineralogy suppresses the separate Stellaris oil roll.

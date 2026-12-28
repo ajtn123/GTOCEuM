@@ -97,6 +97,26 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertTrue(calls)
         self.assertFalse([recipe for recipe, count in calls.items() if count > 1])
 
+    def test_catalog_replacements_are_unique_and_leave_other_machines_alone(self):
+        for source, ids in chemistry.CATALOG_REPLACEMENTS.items():
+            generated = (RECIPES / source).read_text()
+            self.assertFalse(ids.intersection(chemistry.PACK_RECIPE.findall(generated)), source)
+
+        source = 'MiscRecipe.java'
+        ids = sorted(chemistry.CATALOG_REPLACEMENTS[source])
+
+        def builder(machine, path):
+            return (f'        {machine}.recipeBuilder(CoreRecipes.id("{path}"))\n'
+                    '                .duration(20).EUt(7).save(CoreRecipes.output());\n\n')
+
+        original = ''.join(builder(*recipe) for recipe in ids)
+        unrelated = builder('MIXER_RECIPES', ids[0][1]) + builder('CHEMICAL_RECIPES', 'another_route')
+        self.assertEqual(chemistry.pack_recipes(source, original + unrelated), unrelated)
+        with self.assertRaisesRegex(ValueError, 'Check Chemistry ownership'):
+            chemistry.pack_recipes(source, unrelated)
+        with self.assertRaisesRegex(ValueError, 'Duplicate catalog replacement'):
+            chemistry.pack_recipes(source, original + builder(*ids[0]))
+
     def test_hatches_are_shared_and_core_registers_no_second_set(self):
         core = (DATA / 'GTOMachines.java').read_text()
         shared = (chemistry.JAVA / 'machine/ChemicalHatches.java').read_text()
@@ -136,7 +156,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
         standalone = (ADDON / 'StandaloneProcessing.java').read_text()
         controllers = set(re.findall(r'\.multiblock\("(\w+)"', standalone))
         self.assertIn('electrochemical_cell', controllers)
-        blocks = set(chemistry.HATCHES) | controllers
+        blocks = set(chemistry.HATCHES) | controllers | {'lv_retort', 'mv_retort'}
         items = set()
         for field, kind in chemistry.equipment().items():
             name = field.lower()
@@ -170,6 +190,27 @@ class ChemistryIntegrationTests(unittest.TestCase):
                 sprite = root / f'textures/block/fluid/{fluid}_{suffix}.png'
                 self.assertTrue(sprite.is_file(), sprite)
                 self.assertIn('animation', read_json(sprite.with_suffix('.png.mcmeta')))
+
+    def test_retort_models_and_controls(self):
+        root = ASSETS / 'assets/gregtech_chemistry'
+        states = ('idle', 'working', 'waiting', 'suspend')
+        for tier in ('lv', 'mv'):
+            name = f'{tier}_retort'
+            model = read_json(root / f'models/block/machine/{name}.json')
+            self.assertEqual(model['machine'], f'gregtech_chemistry:{name}')
+            for state in states:
+                ref = model['variants'][f'recipe_logic_status={state}']['model']
+                self.assertTrue(ref.startswith(f'gtceu:block/machine/{tier}_'))
+                if (GREGTECH / 'src').is_dir():
+                    part = GREGTECH / f'src/generated/resources/assets/gtceu/models/{ref.split(":")[1]}.json'
+                    self.assertTrue(part.is_file(), part)
+        keys = ('hint', 'preview', 'temperature', 'pressure', 'rating', 'window',
+                'cold', 'hot', 'low_pressure', 'high_pressure', 'vessel')
+        for locale in ('en_us', 'zh_cn'):
+            lang = read_json(root / f'lang/{locale}.json')
+            self.assertTrue(lang['recipe_type.gregtech_chemistry.retort'])
+            for key in keys:
+                self.assertTrue(lang[f'gregtech_chemistry.retort.{key}'], (key, locale))
 
     def test_chemical_block_material_maps(self):
         root = ASSETS / 'assets/gregtech_chemistry/textures/block'
@@ -218,6 +259,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertTrue(groups)
         self.assertEqual(re.findall(r'(\w+)\.init\(provider\);', new), groups)
         self.assertEqual(new.count('commonProcesses(provider);'), 1)
+        self.assertEqual(new.count('ReactionRecipes.base(provider);'), 1)
         self.assertEqual(set(groups), {p.stem for p in base.glob('*.java')} - {'BaseChemistry'})
         for path in chemistry.JAVA.rglob('*.java'):
             text = path.read_text()

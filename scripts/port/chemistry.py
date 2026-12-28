@@ -215,7 +215,7 @@ def bind_fluids(text):
 
 
 # Addon entry points replace each group in the same position in the progression loader.
-# Mixed loaders keep their pack-only recipes. No second recipe list lives in the converter.
+# Mixed loaders keep their pack-only recipes.
 PROCESSES = {
     'classified/DigestionTeatment.java': 'Digestion',
     'classified/Desulfurizer.java': 'Desulfurization',
@@ -274,6 +274,17 @@ PROCESS_CALL = re.compile(r'book\.recipe\(([A-Z_0-9]+_RECIPES), "([a-z0-9_./-]+)
 PACK_RECIPE = re.compile(r'(?m)^        ([A-Z_0-9]+_RECIPES)\.recipeBuilder\(CoreRecipes\.id\("([a-z0-9_./-]+)"\)\)'
                          r'\s*\.[^;]+?\.save\(CoreRecipes\.output\(\)\);\n?')
 
+# Source identities retired by catalog rules. The circuit choices from MiscRecipe are already part
+# of the native plans. These IDs also cover GT8's automatic copies into the large reactor.
+CATALOG_REPLACEMENTS = {
+    'MiscRecipe.java': {
+        ('CHEMICAL_RECIPES', 'calcium_hydroxide'),
+        ('CHEMICAL_RECIPES', 'calcite_from_quicklime'),
+        ('CHEMICAL_RECIPES', 'soda_ash_from_carbon_dioxide'),
+    },
+    'classified/ReactionFurnace.java': {('REACTION_FURNACE_RECIPES', 'carbon_dioxide')},
+}
+
 
 @cache
 def needs_inputs(group):
@@ -302,20 +313,30 @@ def bind_processes(text, classified):
 
 
 def pack_recipes(source, text):
-    if source not in PROCESSES or source in RETIRED_LOADERS:
+    if source in RETIRED_LOADERS or (source not in PROCESSES and source not in CATALOG_REPLACEMENTS):
         return text
-    file = JAVA / 'recipe' / f'{PROCESSES[source]}.java'
-    moved = set(PROCESS_CALL.findall(file.read_text()))
+    catalog_ids = CATALOG_REPLACEMENTS.get(source, set())
+    moved = catalog_ids.copy()
+    if source in PROCESSES:
+        file = JAVA / 'recipe' / f'{PROCESSES[source]}.java'
+        builders = set(PROCESS_CALL.findall(file.read_text()))
+        if builders & catalog_ids:
+            raise ValueError(f'Duplicate catalog replacement in {file.name}')
+        moved.update(builders)
     if not moved:
-        raise ValueError(f'Missing Chemistry recipes in {file.name}')
+        raise ValueError(f'Missing Chemistry recipes for {source}')
 
     def keep(match):
         if match.groups() not in moved:
+            if match.groups() in catalog_ids:
+                raise ValueError(f'Duplicate catalog replacement in {source}')
             return match[0]
         moved.remove(match.groups())
         return ''
 
-    text = PACK_RECIPE.sub(keep, text)
+    # Native overrides do not replace the surrounding loader or its helper methods.
+    pattern = PACK_RECIPE if source in PROCESSES else re.compile(PACK_RECIPE.pattern + r'\n?')
+    text = pattern.sub(keep, text)
     if source == 'classified/ReactionFurnace.java':
         # These five are built from a material name or a computed identifier, outside PACK_RECIPE.
         text, loops = re.subn(r'    private static void registerBlastFurnaceMetallurgyRecipes\(\).*?'
@@ -328,6 +349,8 @@ def pack_recipes(source, text):
             raise ValueError('Review computed roasting and chromic acid recipes')
     if moved:
         raise ValueError(f'Check Chemistry ownership of {source}: {sorted(moved)}')
+    if source not in PROCESSES:
+        return text
     # The names of the remaining hooks (and any calls to them) are local to their loader.
     for method in re.findall(r'private static void (\w+)\(\) \{\s*}', text):
         text = re.sub(rf'(?m)^ +{method}\(\);\n|^    private static void {method}\(\) \{{\s*}}\n', '', text)

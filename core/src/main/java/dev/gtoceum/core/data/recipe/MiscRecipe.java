@@ -496,20 +496,6 @@ public final class MiscRecipe {
                 .outputFluids(HydrochloricAcid.getFluid(2000))
                 .duration(200).EUt(VH[HV]).save(CoreRecipes.output());
 
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("calcium_hydroxide"))
-                .circuitMeta(1)
-                .inputItems(dust, Quicklime, 2)
-                .inputFluids(Water, 1000)
-                .outputItems(dust, CalciumHydroxide, 3)
-                .duration(100).EUt(VHA[MV]).save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("calcite_from_quicklime"))
-                .circuitMeta(1)
-                .inputItems(dust, Quicklime, 2)
-                .inputFluids(CarbonDioxide, 1000)
-                .outputItems(dust, Calcite, 5)
-                .duration(80).EUt(VA[LV]).save(CoreRecipes.output());
-
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("ethylene_from_ethanol"))
                 .circuitMeta(1)
                 .inputFluids(SulfuricAcid, 1000)
@@ -539,15 +525,6 @@ public final class MiscRecipe {
                 .outputFluids(Styrene.getFluid(1000))
                 .outputFluids(Hydrogen.getFluid(2000))
                 .duration(30).EUt(VA[LV])
-                .save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("soda_ash_from_carbon_dioxide"))
-                .circuitMeta(2)
-                .inputItems(dust, SodiumHydroxide, 6)
-                .inputFluids(CarbonDioxide, 1000)
-                .outputItems(dust, SodaAsh, 6)
-                .outputFluids(Water.getFluid(1000))
-                .duration(80).EUt(VA[HV])
                 .save(CoreRecipes.output());
 
         LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("iron_2_chloride"))

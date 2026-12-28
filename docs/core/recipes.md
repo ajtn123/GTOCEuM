@@ -2,7 +2,21 @@
 
 Core has GTOCore's recipes at its normal difficulty. `.\dev.ps1 port-recipe-types` and `port-recipes` convert them, `port-ae` the [AE2 progression](ae2.md) and `port-meteorites` the meteorites. [What `port-recipes` leaves out](../generated/left-out-recipes.md) is listed by what it is missing. Tests: `gto_recipe_types`, `gto_recipes`, `gto_circuits_and_chances`, `gto_digital_batch`.
 
-[GregTech Chemistry](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/recipe) supplies 740 fixed machine recipes plus steam cracking and the flow-cell charge and discharge pairs. The pack calls the groups in their original order through [CoreChemistry](../../core/src/main/java/dev/gtoceum/core/common/recipe/CoreChemistry.java), which supplies the pack namespace and the current reload's recipe output. Chemistry defines 22 process types used by the pack's controllers.
+## Chemical reactions
+
+[GregTech Chemistry](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/recipe) supplies 27 process types to the pack's controllers. The 33 industrial groups contain 933 fixed recipe builders and nine routes from the reaction catalog. Steam cracking, flow-cell pairs and other computed recipes are counted separately. [CoreChemistry](../../core/src/main/java/dev/gtoceum/core/common/recipe/CoreChemistry.java) supplies the pack namespace, gates and current reload's recipe output.
+
+The [first catalog](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/reaction/InorganicReactions.java) uses 53 material bindings in 45 transformations. One transformation can run on several machines or in two directions. These 57 routes overlap the industrial and base groups. The counts exclude GT8's automatic large reactor copies and distillery cuts.
+
+| Source | Routes | Coverage |
+| --- | ---: | --- |
+| GT8 base groups | 39 | Carbonates, Solvay, salt, alkalis, water, acids and nitrogen chemistry |
+| Pack industrial groups | 9 | Eight compressor programs and magnesite in the reaction furnace |
+| New | 9 | Five [Retort programs](../../mods/gregtech-chemistry/README.md#using-a-retort), two neutralizations and two acid dilutions |
+
+The [converter](../../scripts/port/chemistry.py) removes the three former Core reactor overrides for calcium hydroxide, calcite from quicklime and soda ash from carbon dioxide. The native plans carry circuits 1, 1 and 2 respectively. The furnace's `carbon_dioxide` program keeps its Core ID and 1,255 K coil requirement. The converter checks the old source IDs explicitly because family expansion hides the individual recipe builders.
+
+The [chemistry_reactions GameTest](../../core/src/gameTest/java/dev/gtoceum/core/ChemistryReactionTest.java) checks the final recipe map including large reactors, runs calcination and carbonation in one Retort, then tests LV and MV access to bicarbonate decomposition.
 
 ## Recipe types
 
