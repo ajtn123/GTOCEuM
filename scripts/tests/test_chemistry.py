@@ -128,6 +128,9 @@ class ChemistryIntegrationTests(unittest.TestCase):
         for source, ids in chemistry.CATALOG_REPLACEMENTS.items():
             generated = (RECIPES / source).read_text()
             self.assertFalse(ids.intersection(chemistry.PACK_RECIPE.findall(generated)), source)
+            if source in chemistry.PROCESSES:
+                module = ADDON / f'{chemistry.PROCESSES[source]}.java'
+                self.assertTrue(ids.isdisjoint(chemistry.PROCESS_CALL.findall(module.read_text())), source)
 
         source = 'MiscRecipe.java'
         ids = sorted(chemistry.CATALOG_REPLACEMENTS[source])
@@ -143,6 +146,37 @@ class ChemistryIntegrationTests(unittest.TestCase):
             chemistry.pack_recipes(source, unrelated)
         with self.assertRaisesRegex(ValueError, 'Duplicate catalog replacement'):
             chemistry.pack_recipes(source, original + builder(*ids[0]))
+
+    def test_catalog_groups_replace_their_old_fixed_builders_on_regeneration(self):
+        groups = {
+            'IndustrialCentrifuges': {'CENTRIFUGE': ('Centrifuge', 'CENTRIFUGE_RECIPES')},
+            'CeramicFeedstocks': {}, 'CeramicReactions': {}, 'BoardReactions': {},
+        }
+        ceramic = {
+            'REACTOR': ('ChemicaRreactor', 'CHEMICAL_RECIPES'),
+            'LARGE_REACTOR': ('ChemicaRreactor', 'LARGE_CHEMICAL_RECIPES'),
+            'REACTION_FURNACE': ('ReactionFurnace', 'REACTION_FURNACE_RECIPES'),
+            'MIXER': ('Mixer', 'MIXER_RECIPES'),
+        }
+        for name, machines in groups.items():
+            source = (ADDON.parent / 'reaction' / f'{name}.java').read_text()
+            routes = re.findall(r'\.(?:run|heated)\((\w+), "(\w+)"', source)
+            self.assertTrue(routes, name)
+            for machine, path in routes:
+                if machine == 'DEHYDRATOR':
+                    self.assertIn('classified/Dehydrator.java', chemistry.RETIRED_LOADERS)
+                    continue
+                loader, kind = (machines or ceramic)[machine]
+                self.assertIn((kind, path), chemistry.CATALOG_REPLACEMENTS[f'classified/{loader}.java'], name)
+
+        reactor = chemistry.CATALOG_REPLACEMENTS['classified/ChemicaRreactor.java']
+        for name in ('advanced', 'extreme', 'elite', 'wetware'):
+            for etchant in ('persulfate', 'iron3'):
+                self.assertIn(('LARGE_CHEMICAL_RECIPES', f'{name}_circuit_board_{etchant}'), reactor)
+        for suffix in ('', '1'):
+            self.assertIn(('LARGE_CHEMICAL_RECIPES', 'bioware_printed_circuit_board' + suffix), reactor)
+        for metal in ('sodium', 'potassium'):
+            self.assertIn(('CHEMICAL_RECIPES', f'{metal}_ethylxanthate_dust'), reactor)
 
     def test_organic_families_do_not_keep_legacy_feed_ratios(self):
         source = 'classified/ChemicaRreactor.java'

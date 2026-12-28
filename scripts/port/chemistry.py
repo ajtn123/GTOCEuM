@@ -351,6 +351,12 @@ CATALOG_REPLACEMENTS = {
     'classified/ReactionFurnace.java': {
         ('REACTION_FURNACE_RECIPES', 'zirconia_ceramic_dust'),
         *(('REACTION_FURNACE_RECIPES', path) for path in (
+            'strontium_europium_aluminate_dust', 'bismuth_germanate_dust', 'zeolite_sieving_pellets_dust',
+            'cubic_zirconia_dust', 'tungsten_tetraboride_ceramics_dust', 'tellurate_ceramics_dust',
+            'thulium_hexaboride_ceramics_dust', 'silicon_nitride_ceramic_dust', 'lithium_oxide_ceramics_dust',
+            'titanium_nitride_ceramic_dust',
+        )),
+        *(('REACTION_FURNACE_RECIPES', path) for path in (
             'hafnium_dust', 'boron_carbide_dust', 'rhenium_chloride_dust', 'hassium_chloride_dust',
             'cadmium_sulfide_dust', 'sodium_thiosulfate_dust', 'silver_iodide_dust', 'germanium_dust',
             'calcium_carbide_dust', 'phosphorus_pentasulfide_dust', 'cadmium_tungstate_dust',
@@ -438,6 +444,7 @@ CATALOG_REPLACEMENTS = {
     },
     'classified/Mixer.java': {
         *(('MIXER_RECIPES', path) for path in (
+            'sodium_ethylate_dust', 'tungsten_boron_mixture_dust',
             'viscoelastic_polyurethane', 'silica_gel_base', 'xenoxene_mixture',
             'viscoelastic_polyurethane_foam', 'naquadah_solution', 'enriched_xenoxene',
         )),
@@ -455,6 +462,11 @@ CATALOG_REPLACEMENTS = {
         )),
     },
     'classified/Centrifuge.java': {
+        *(('CENTRIFUGE_RECIPES', path) for path in (
+            'actinium_radium_nitrate_solution', 'clean_bedrock_solution', 'glacial_air', 'jupiter_air',
+            'recycle_basic_mfpc_dust', 'small_apatite_dust', 'superheavyradox',
+            'uranium_sulfate_waste_solution', 'water_gas',
+        )),
         ('CENTRIFUGE_RECIPES', 'heavily_fluorinated_trinium_solution'),
         ('CENTRIFUGE_RECIPES', 'iodine_dust'),
         ('CENTRIFUGE_RECIPES', 'rare_earth_chlorides'),
@@ -476,6 +488,19 @@ CATALOG_REPLACEMENTS = {
         ('CHEMICAL_BATH_RECIPES', 'naquadria_sulfate_dust'),
     },
     'classified/ChemicaRreactor.java': {
+        *(('CHEMICAL_RECIPES', path) for path in (
+            'phenolic_board', 'coated_board', 'phenolic_resin', 'sodium_ethylxanthate_dust', 'sodium_hydride_dust',
+            'germanium_tetrachloride_solution', 'potassium_ethylxanthate_dust', 'sodium_borohydride_dust',
+            'titanium_dioxide_dust', 'cobalt_oxide_ceramic_dust', 'strontium_carbonate_ceramic_dust',
+            'silica_ceramic_dust',
+        )),
+        *(('LARGE_CHEMICAL_RECIPES', path) for path in (
+            'bismuth_nitrate_solution', 'potassium_ethylate_dust', 'undried_hydroxyapatite_dust',
+            'phosphoric_acid_chromium_phosphate_cement', 'phosphoric_acid_magnesium_phosphate_cement',
+            'barium_titanate_ceramic_dust', 'bioware_printed_circuit_board', 'bioware_printed_circuit_board1',
+        )),
+        *(('LARGE_CHEMICAL_RECIPES', f'{board}_circuit_board_{bath}')
+          for board in ('advanced', 'extreme', 'elite', 'wetware') for bath in ('iron3', 'persulfate')),
         *(('CHEMICAL_RECIPES', path) for path in (
             'betaionone', 'citral', 'beta_pinene', 'aniline', 'lithium_aluminium_hydride_dust', 'ethylamine',
             'succinic_anhydride_dust', 'acrylic_acid', 'n_hydroxysuccinimide_dust', 'ethyleneglycol',
