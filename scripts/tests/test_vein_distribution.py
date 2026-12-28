@@ -183,6 +183,29 @@ class VeinDistributionTests(unittest.TestCase):
                 checked += 1
         self.assertEqual(checked, 175)
 
+    def test_budding_quartz_is_limited_to_certus_sites(self):
+        sites = {key: vein['generator'] for key, vein in self.veins.items() if 'growth' in vein['generator']}
+        self.assertEqual(set(sites), {'gregtech_mineralogy:pluto/violet'})
+        pluto = sites['gregtech_mineralogy:pluto/violet']
+        self.assertEqual(pluto['shape'], 'vug')
+        self.assertIn('gtceu:certus_quartz', [part['block'] for part in pluto['main']])
+        deposits = {path.parent.name: json.loads(path.read_text()) for path in
+                    (mineralogy.RESOURCES / 'deposits').glob('*/configured.json')}
+        self.assertEqual({name for name, data in deposits.items() if 'growth' in data['config']}, {'ancient_certus'})
+        for name in ('ancient_certus', 'ancient_sky_stone'):
+            self.assertEqual(deposits[name]['type'], 'gregtech_mineralogy:' + name)
+        ancient = deposits['ancient_certus']['config']
+        self.assertEqual(ancient['core'][1], 'gtceu:certus_quartz')
+        samples = json.loads((mineralogy.CATALOG / 'sample_items.json').read_text())['gtceu:certus_quartz']
+        for site, frequency, weights in ((ancient, 4, [70, 25, 5]), (pluto, 3, [20, 59, 20, 1])):
+            growth = site['growth']
+            self.assertEqual(growth['one_in'], frequency)
+            grades = ('damaged', 'chipped', 'flawed', 'flawless')
+            expected = {f'ae2:{grade}_budding_quartz': weight for grade, weight in zip(grades, weights)}
+            self.assertEqual(len(growth['variants']), len(expected))
+            self.assertEqual({v['block']: v['weight'] for v in growth['variants']}, expected)
+            self.assertTrue(expected.keys() <= set(samples))
+
     def test_feature_mixtures(self):
         expected = {
             'ancient_certus': (['gtceu:quartzite', 'gtceu:certus_quartz', 'gtceu:barite'], 10, 18),

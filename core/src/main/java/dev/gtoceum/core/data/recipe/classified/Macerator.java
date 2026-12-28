@@ -48,13 +48,6 @@ final class Macerator {
                 .duration(200)
                 .save(CoreRecipes.output());
 
-        MACERATOR_RECIPES.recipeBuilder(CoreRecipes.id("silicon_dust"))
-                .inputItems(AEItems.SILICON.asItem())
-                .outputItems(TagPrefix.dust, GTMaterials.Silicon)
-                .EUt(16)
-                .duration(200)
-                .save(CoreRecipes.output());
-
         MACERATOR_RECIPES.recipeBuilder(CoreRecipes.id("draconium_dust"))
                 .inputItems(GTOBlocks.DRACONIUM_BLOCK_CHARGED.asItem())
                 .outputItems(GTOItems.DRACONIUM_DIRT, 9)

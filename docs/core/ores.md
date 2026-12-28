@@ -11,6 +11,8 @@ Far Orbits supplies the terrain.
 Some already have a GT8 or Core identity and some have no ore form. Groups are named sets of materials,
 including subgroups and varieties. A family starts at a particular parent and includes its descendants.
 There are 32 groups and 27 families. Empty groups such as Axinite reserve a name without creating a block.
+The `silica_quartz` section includes Certus Quartz and Nether Quartz as special entries. Each has its
+own processing route, separate from the family of Quartz varieties.
 
 [Specimens](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/Specimens.java) adds **213**
 materials with distinct ore identities. These comprise 173 mineral species, 38 varieties, Amber as an
@@ -126,6 +128,10 @@ main minerals, bands and traces occupy different parts of each body. Seven cente
 cuboid and nine layered seams cover the other 17 veins. Size, density and mix describe the planned
 body. Height bounds, host rocks and air exposure can reduce the actual yield. Adding a candidate
 does not add a draw. Widening a body can increase GregTech's search radius for every chunk.
+
+Nine definitions use vugs. [The generator](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/DepositGenerator.java)
+checks the interior and a solid one-block wall before opening the cavity. Pluto's violet vein can
+grow [budding Certus Quartz](ae2.md#growing-certus-quartz) there. Other vugs keep their empty cores.
 
 **Large deposits** reuse 55 of the grid definitions in 16 worlds. Each 768 × 768 cell rolls once
 for a larger body. The eligible minerals come from the main and band lists, excluding specimens and

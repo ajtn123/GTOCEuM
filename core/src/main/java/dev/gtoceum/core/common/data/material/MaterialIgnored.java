@@ -13,6 +13,7 @@
 //   MythicBotany is replaced by Masterful Botany, which has the Alfsteel items. GTOCore skipped Alfsteel outside
 //   production because MythicBotany was not in its development runs.
 // - Pass the pack's processing materials to Mineralogy for byproducts and washing.
+// - AEMaterials groups AE2 bindings with the Fluix declaration.
 // - GregTech items are looked up with ChemicalHelper.getItemOrThrow: GregTech resolves these suppliers while tags load,
 //   before item components are bound, so no ItemStack may be made.
 package dev.gtoceum.core.common.data.material;
@@ -24,6 +25,7 @@ import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.chemical.material.event.PostMaterialEvent;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.TagPrefixEntry;
+import dev.gtoceum.core.ae.AEMaterials;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.ItemLike;
@@ -58,15 +60,7 @@ public final class MaterialIgnored {
         OreProperties.processing(SamariumRefinedPowder, GaiaCore, PerditioCrystal, NetherEmber, Gaia,
                 FlowingCiphers, Undine);
 
-        item(gem, Fluix, "ae2:fluix_crystal");
-        block(block, Fluix, "ae2:fluix_block");
-        item(dust, Fluix, "ae2:fluix_dust");
-
-        item(gem, CertusQuartz, "ae2:certus_quartz_crystal");
-        block(block, CertusQuartz, "ae2:quartz_block");
-        item(dust, CertusQuartz, "ae2:certus_quartz_dust");
-
-        item(dust, EnderPearl, "ae2:ender_dust");
+        AEMaterials.unify();
 
         item(rawOre, Desh, "stellaris:raw_desh");
         block(rawOreBlock, Desh, "stellaris:raw_desh_block");
@@ -140,13 +134,13 @@ public final class MaterialIgnored {
     }
 
     /** Uses another mod's item for a prefix and material, if that mod is loaded. */
-    private static void item(TagPrefixEntry prefix, MaterialRegistryEntry material, String id) {
+    public static void item(TagPrefixEntry prefix, MaterialRegistryEntry material, String id) {
         var key = Identifier.parse(id);
         ignore(prefix, material, key, () -> BuiltInRegistries.ITEM.getValue(key));
     }
 
     /** Uses another mod's block for a block prefix and material, if that mod is loaded. */
-    private static void block(TagPrefixEntry prefix, MaterialRegistryEntry material, String id) {
+    public static void block(TagPrefixEntry prefix, MaterialRegistryEntry material, String id) {
         var key = Identifier.parse(id);
         ignore(prefix, material, key, () -> BuiltInRegistries.BLOCK.getValue(key));
     }

@@ -141,10 +141,20 @@ final class ResearchQuestTest {
                         !filter.test(specimen("morganite_gem")) && !filter.test(specimen("beryl_dust")),
                         "The variety keeps its identity until the last grind");
             }
+            if (name.equals("certus_quartz")) {
+                var filter = (ItemTask) task;
+                for (var path : List.of("charged_certus_quartz_crystal", "flawless_budding_quartz",
+                        "flawed_budding_quartz", "chipped_budding_quartz", "damaged_budding_quartz",
+                        "small_quartz_bud", "medium_quartz_bud", "large_quartz_bud", "quartz_cluster")) {
+                    var crystal = BuiltInRegistries.ITEM.getOptional(Identifier.parse("ae2:" + path)).orElseThrow();
+                    h.assertTrue(filter.test(crystal.getDefaultInstance()), "Certus sample " + path);
+                }
+                h.assertTrue(!filter.test(Items.QUARTZ.getDefaultInstance()), "Nether Quartz is independent");
+            }
             if (nativeFind) nativeFinds++;
             else count++;
         }
-        h.assertTrue(count == 407 && nativeFinds == 6, "Catalog specimens and independent native finds");
+        h.assertTrue(count == 407 && nativeFinds == 7, "Catalog specimens and independent native finds");
     }
 
     /** FTB Quests puts its own placeholder where an item does not exist. */

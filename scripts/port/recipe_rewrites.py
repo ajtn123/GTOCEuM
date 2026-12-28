@@ -211,6 +211,13 @@ def classified_loaders(text):
     return replace(text, {'        LargeVoidMiner.init();\n': ''})
 
 
+@after('classified/Macerator.java')
+def silicon_dust(text):
+    """GT already grinds silicon ingots. The AE silicon shortcut is retired."""
+    return sub(r'(?m)^        MACERATOR_RECIPES\.recipeBuilder\(CoreRecipes\.id\("silicon_dust"\)\)'
+               r'\s+\.inputItems\(AEItems\.SILICON\.asItem\(\)\)[^;]+;\n\n', '', text, 1)
+
+
 @after('classified/Incubator.java')
 def space_essence(text):
     """Incubate the seed directly. The 37 vein variants only selected ore recipes on the former void miner."""

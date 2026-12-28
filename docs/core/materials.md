@@ -32,7 +32,7 @@ GTOCore changes the flags, properties, ore byproducts, plasmas, high-pressure ga
 
 | Mod | Items |
 | --- | --- |
-| AE2 | Fluix, certus quartz and ender dust |
+| AE2 | [AEMaterials](../../core/src/main/java/dev/gtoceum/core/ae/AEMaterials.java) binds the crystal, dust and storage block for Fluix and Certus Quartz, plus Ender Dust. GT supplies silicon. |
 | Stellaris | Desh ingot, block, raw ore and raw ore block |
 | Botania, Extra Botany, Masterful Botany | Metals, gems and blocks |
 | Ars Nouveau | Source gem |

@@ -169,6 +169,14 @@ def port():
     fluids = set()
     for path, (convert, changes) in FILES.items():
         text = convert(port_common((GTO_JAVA / path).read_text()))
+        if path.endswith('/MaterialA.java'):
+            # Leave the holder assignment in registry order. AEMaterials owns the definition and AE2 forms.
+            text, count = re.subn(r'(?m)^        Fluix = material\("fluix", [^;]+;',
+                                  '        Fluix = AEMaterials.fluix();', text)
+            if count != 1:
+                raise ValueError('Expected one Fluix declaration in MaterialA')
+            text = add_import(text, 'dev.gtoceum.core.ae.AEMaterials')
+            changes = [*changes, 'Register Fluix through AEMaterials.']
         if path.endswith('/MaterialB.java'):
             # The base lead deposit needs Fluorite even when Core is absent. Keep Core's field for recipes.
             text, count = re.subn(r'(?m)^        Fluorite = material\("fluorite", [^;]+;',

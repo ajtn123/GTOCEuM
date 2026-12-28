@@ -12,10 +12,10 @@ import net.minecraft.world.item.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Hides retired ExtendedAE interface items from JEI's ingredient list. */
+/** Hides the interfaces and material forms superseded by the pack. */
 @JeiPlugin
-public final class RetiredInterfaceJeiPlugin implements IModPlugin {
-    private static final Identifier UID = Identifier.fromNamespaceAndPath("gtoceum_core", "retired_interfaces");
+public final class RetiredAEJeiPlugin implements IModPlugin {
+    private static final Identifier UID = Identifier.fromNamespaceAndPath("gtoceum_core", "retired_ae_items");
 
     @Override
     public Identifier getPluginUid() {
@@ -25,6 +25,11 @@ public final class RetiredInterfaceJeiPlugin implements IModPlugin {
     @Override
     public void onRuntimeAvailable(IJeiRuntime runtime) {
         var retired = new ArrayList<ItemStack>();
+        if (dev.gtoceum.core.GtoceumCore.hasAE2Fork()) {
+            for (var id : AEMaterials.RETIRED_ITEMS) {
+                BuiltInRegistries.ITEM.getOptional(id).ifPresent(item -> retired.add(new ItemStack(item)));
+            }
+        }
         for (String path : List.of("ex_interface", "ex_interface_part", "interface_upgrade",
                 "oversize_interface", "oversize_interface_part")) {
             BuiltInRegistries.ITEM.getOptional(Identifier.fromNamespaceAndPath("extendedae", path))

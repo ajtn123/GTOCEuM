@@ -6,7 +6,7 @@ The quest book has [four groups](../../pack/config/ftbquests/quests/chapter_grou
 | --- | --- | --- | ---: |
 | Technology | `A00000` | Tech I to XV | 442 |
 | Magic | `B00000` | Magic I and II | 38 |
-| Natural History | `E00000` | Mineralogy | 454 |
+| Natural History | `E00000` | Mineralogy | 455 |
 | Miscellaneous | `F00000` | GregTech | 6 |
 
 ## Miscellaneous
@@ -52,9 +52,11 @@ There is one quest for each of the 407 entries in the [mineral catalog](../core/
 | Circle | 357 | Record every field sample, then tick the 24 hexagonal bundle and shulker box badges to unlock the curator entry. |
 | Diamond | 3 | Red Beryl, Taaffeite and Grandidierite are optional. |
 | Rounded square | 47 | Four optional reference cases cover catalog materials without a direct Mineralogy deposit. Their notes describe terrain, processing and orbital cargo. |
-| Rounded square beside the Ender Chest | 6 | Ancient Debris, Resonant Quarz, Sculk Ore, Silence Ore, Novite and Astrum Vitreus are optional finds outside the catalog. |
+| Rounded square beside the Ender Chest | 7 | Ancient Debris, Resonant Quarz, Sculk Ore, Silence Ore, Novite, Astrum Vitreus and Sky Stone are optional finds outside the catalog. |
 
-The [Smart Filter](../../scripts/port/mineralogy_quests.py) reads `#gregtech_mineralogy:specimens/<name>` for a catalog entry or [`#gregtech_mineralogy:native_finds/<name>`](../../mods/gregtech-mineralogy/src/main/resources/native_finds) for one of the six additional finds. A named ore, raw sample, storage block, crushed or washed ore, dust or gem can count. The item check cannot tell where the sample came from. Aquamarine and Morganite both refine to Beryl dust. The clean dust records Beryl alone. A vanilla Nether Quartz item records Nether Quartz, while Mineralogy's Quartz has a separate entry.
+The [Smart Filter](../../scripts/port/mineralogy_quests.py) reads `#gregtech_mineralogy:specimens/<name>` for a catalog entry or [`#gregtech_mineralogy:native_finds/<name>`](../../mods/gregtech-mineralogy/src/main/resources/native_finds) for an optional find. A named ore, raw sample, storage block, crushed or washed ore, dust or gem can count. The item check cannot tell where the sample came from. Aquamarine and Morganite both refine to Beryl dust. The clean dust records Beryl alone.
+
+Quartz, Nether Quartz and Certus Quartz have independent entries. Ordinary and charged Certus crystals, all four budding grades, the three bud sizes and the cluster record the same Certus sample. For Sky Stone, collect the plain AE2 block. The quest explains how to brush Suspicious Sky Stone. Tech III covers Printed Silicon, Fluix synthesis and Entro cultivation.
 
 ### Maintaining the collection
 

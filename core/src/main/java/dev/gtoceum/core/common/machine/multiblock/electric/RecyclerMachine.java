@@ -3,11 +3,10 @@
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes: Adapt the weighted table from common/item/ItemMap.java with recoverable ZPM fragments,
-// fix the batch remainder and preserve rolls on backpressure.
+// use GT silicon dust, fix the batch remainder and preserve rolls on backpressure.
 package dev.gtoceum.core.common.machine.multiblock.electric;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
-import appeng.core.definitions.AEItems;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
@@ -57,7 +56,7 @@ public final class RecyclerMachine extends ElectricMultiblockMachine implements 
             add(ChemicalHelper.getItem(TagPrefix.gem, GTMaterials.Olivine), 15);
             add(Items.CAKE, 31);
             add(GTItems.ELECTRONIC_CIRCUIT_MV.asItem(), 62);
-            add(AEItems.SILICON.asItem(), 62);
+            add(ChemicalHelper.getItem(TagPrefix.dust, GTMaterials.Silicon), 62);
             add(ChemicalHelper.getItem(TagPrefix.wireGtSingle, GTMaterials.Gold), 124);
             add(GTItems.ELECTRONIC_CIRCUIT_LV.asItem(), 124);
             add(Items.COOKED_CHICKEN, 124);

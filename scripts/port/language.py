@@ -63,7 +63,8 @@ def research(generated, templates):
 def materials():
     call = re.compile(rf'\b(?:material|magicMaterial)\("([a-z0-9_]+)",\s*{TEXT}(?:,\s*{TEXT})?,')
     ore = re.compile(rf'\boreMaterial\(OreMaterial\.([A-Z0-9_]+),\s*{TEXT}\)')
-    for path in sorted((CORE_JAVA / 'common/data/material').glob('*.java')):
+    files = sorted((CORE_JAVA / 'common/data/material').glob('*.java'))
+    for path in [*files, CORE_JAVA / 'ae/AEMaterials.java']:
         source = path.read_text()
         for name, first, second in call.findall(source):
             texts = (string(first), string(second)) if second else (spoken(name), string(first))

@@ -158,7 +158,6 @@ public final class AEProgression {
         result.put("extendedae:assembler/ex_pattern_provider", "shaped/ex_pattern_provider");
         result.put("extendedae:pattern_provider_upgrade", "shapeless/ex_pattern_provider_up");
         result.put("extendedae:me_packing_tape", "shaped/me_packing_tape");
-        result.put("extendedae:silicon_compress", "shapeless/aesilicon");
         for (String part : new String[] {"frame", "glass", "wall", "crafter", "pattern", "speed"}) {
             var folder = switch (part) {
                 case "frame", "glass", "wall" -> "";
@@ -171,6 +170,7 @@ public final class AEProgression {
     }
 
     public static void removeReplaced(Consumer<Identifier> removal) {
+        AEMaterials.RETIRED_RECIPES.forEach(removal);
         replacements().forEach((original, replacement) -> {
             if (CoreRecipes.wasAdded(replacement)) removal.accept(Identifier.parse(original));
         });

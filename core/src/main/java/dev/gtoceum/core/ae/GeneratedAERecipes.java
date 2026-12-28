@@ -927,8 +927,6 @@ final class GeneratedAERecipes {
 
         VanillaRecipeHelper.addShapelessRecipe(CoreRecipes.output(), GtoceumCore.id("ex_pattern_buffer_ultra_upgrader"), RegistriesUtils.getItemStack("gtoceum_core:ex_pattern_buffer_ultra_upgrader"), TagUtils.createCItemTag("ingots"), RegistriesUtils.getItem("gtoceum_core:me_extend_pattern_buffer_ultra_v2"));
         if (ModList.get().isLoaded("extendedae")) {
-            VanillaRecipeHelper.addShapelessRecipe(CoreRecipes.output(), GtoceumCore.id("aesilicon"), RegistriesUtils.getItemStack("extendedae:silicon_block"), AEItems.SILICON.asItem(), AEItems.SILICON.asItem(), AEItems.SILICON.asItem(), AEItems.SILICON.asItem(), AEItems.SILICON.asItem(), AEItems.SILICON.asItem(), AEItems.SILICON.asItem(), AEItems.SILICON.asItem(), AEItems.SILICON.asItem());
-
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("assembler_matrix_frame"))
                     .inputItems(GTBlocks.PLASTCRETE.asItem())
                     .inputItems(AEBlocks.QUARTZ_GLASS.block().asItem())

@@ -29,6 +29,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -98,6 +99,10 @@ final class ProgressionTest {
     }
 
     static void archaeology(GameTestHelper helper) {
+        for (var name : List.of("ancient_certus", "ancient_sky_stone")) {
+            helper.assertTrue(BuiltInRegistries.FEATURE.containsKey(Identifier.parse("gregtech_mineralogy:" + name))
+                    && !BuiltInRegistries.FEATURE.containsKey(CoreAE.id(name)), "Mineralogy feature " + name);
+        }
         var level = helper.getLevel();
         var pos = new BlockPos(2, 2, 2);
         var absolute = helper.absolutePos(pos);
@@ -135,6 +140,20 @@ final class ProgressionTest {
         var manager = helper.getLevel().getServer().getRecipeManager();
         var checks = new HashSet<String>();
         var failures = new ArrayList<String>();
+        for (var id : AEMaterials.RETIRED_RECIPES) {
+            if (manager.byKey(ResourceKey.create(Registries.RECIPE, id)).isPresent()) failures.add("bypass " + id);
+        }
+        for (var path : List.of("shapeless/aesilicon", "macerator/silicon_dust")) {
+            if (manager.byKey(ResourceKey.create(Registries.RECIPE, CoreAE.id(path))).isPresent())
+                failures.add("obsolete " + path);
+        }
+        var silicon = TagKey.create(Registries.ITEM, Identifier.parse("c:silicon"));
+        var storage = TagKey.create(Registries.ITEM, Identifier.parse("c:storage_blocks/silicon"));
+        if (!item("gtceu:silicon_ingot").getDefaultInstance().is(silicon)
+                || AEItems.SILICON.asItem().getDefaultInstance().is(silicon)
+                || !item("gtceu:silicon_block").getDefaultInstance().is(storage)) failures.add("silicon tags");
+        if (ModList.get().isLoaded("extendedae") && item("extendedae:silicon_block").getDefaultInstance().is(storage))
+            failures.add("ExtendedAE block still usable in GT silicon recipes");
         AEProgression.replacements().forEach((original, replacement) -> {
             var id = Identifier.parse(original);
             if (!ModList.get().isLoaded(id.getNamespace())) return;
@@ -196,11 +215,18 @@ final class ProgressionTest {
             if (holder.isEmpty()) {
                 failures.add("missing " + path);
             } else if (holder.get().value() instanceof GTRecipe recipe) {
+                var siliconPrint = path.equals("laser_engraver/printed_silicon");
+                boolean takesPlate = false;
                 for (var content : recipe.getInputContents(ItemRecipeCapability.CAP)) {
                     var ingredient = (SizedIngredient) content.content();
                     var items = SizedIngredientExtensions.getItems(ingredient);
                     if (items.length == 0 || items[0].is(Items.BARRIER)) failures.add(path + " " + ingredient);
+                    if (siliconPrint) for (var input : items) {
+                        if (input.is(item("gtceu:silicon_plate"))) takesPlate = true;
+                        if (input.is(AEItems.SILICON.asItem())) failures.add("raw AE silicon in the laser engraver");
+                    }
                 }
+                if (siliconPrint && !takesPlate) failures.add("missing GT silicon plate");
             } else if (holder.get().value() instanceof ShapedRecipe shaped) {
                 for (var ingredient : shaped.getIngredients()) {
                     if (ingredient.isPresent() && (SizedIngredientExtensions.hasNoItems(ingredient.get())

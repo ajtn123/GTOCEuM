@@ -61,7 +61,6 @@ RENAMED = {
     'new MaterialEntry(plateDouble,': 'new MaterialEntry(TagPrefix.plateDouble,',
     'GTMachines.HULL[HV])': 'GTMachines.HULL[HV].asItem())',
     '(Item) FIELD_GENERATOR.get(GTValues.HV)': 'GTItems.FIELD_GENERATOR_HV.asItem()',
-    'TagUtils.createForgeItemTag("silicon")': 'AEItems.SILICON.asItem()',
     'MultiBlockG.ANCIENT_REACTOR_CORE': 'CoreAE.REACTOR.get()',
     'MultiBlockG.ME_DISK_STORAGE': 'CoreAE.ARRAY.get()',
     'MultiBlockG.ME_CPU': 'CoreAE.SUPER.get()',
@@ -83,7 +82,6 @@ RENAMED = {
     'EPPItemAndBlock.EX_IO_PORT': extended('ex_io_port', 'AEBlocks.IO_PORT'),
     'EPPItemAndBlock.PATTERN_PROVIDER_UPGRADE.getDefaultInstance()':
         'RegistriesUtils.getItemStack("extendedae:pattern_provider_upgrade")',
-    'EPPItemAndBlock.SILICON_BLOCK': 'RegistriesUtils.getItemStack("extendedae:silicon_block")',
     'expatternprovider:': 'extendedae:',
     # The normal difficulty
     'basicMEHullTier': 'MV', 'advancedMEHullTier': 'HV',
@@ -171,8 +169,9 @@ def statements(loader, names):
         r'(?m)^ +(?:VanillaRecipeHelper\.addShape(?:d|less)Recipe|[A-Z_]+_RECIPES\.(?:recipeBuilder|builder))\([^;]+;',
         text)]
     if names is None:
+        # GT supplies silicon ingots, plates and storage. Never craft the ExtendedAE block from AE silicon.
         return [(name, statement) for name, statement in found
-                if not re.search(r'ManaMachine\.|botania:', statement) and name != 'quest_ae_detector']
+                if not re.search(r'ManaMachine\.|botania:', statement) and name not in {'quest_ae_detector', 'aesilicon'}]
     # Some loaders use a name again for an unrelated recipe. The first is the one meant.
     first = dict(reversed(found))
     if missing := names - first.keys():

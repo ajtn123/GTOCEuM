@@ -4,7 +4,7 @@
   "quest.0000000000E11001.quest_subtitle": "Natural History · Mineralogy",
   "quest.0000000000E11001.quest_desc": [
     "Collect one identifiable sample to record it for your team. A block of ore, raw ore, a crushed sample, a gem or a named dust can qualify. The task shows the accepted items and takes nothing.",
-    "Start anywhere among the 407 catalog entries. The two rows here explain field methods. Round frames mark the 357 field specimens. Open a bundle or shulker box to see its checklist. The Ender Chest below holds six more optional finds.",
+    "Start anywhere among the 407 catalog entries. The two rows here explain field methods. Round frames mark the 357 field specimens. Open a bundle or shulker box to see its checklist. The Ender Chest below holds seven more optional finds.",
     "The Y ranges give possible vein centres, or the mineral’s height band in a dike. A body may extend past its centre range. The listed biomes are examples of suitable terrain.",
     "Diamond frames mark three rare pockets. The last four cases hold 47 optional reference samples with rounded square frames. Their notes cover terrain, processing and orbital sources. Tick this page when ready."
   ],
@@ -2461,7 +2461,8 @@
   "quest.0000000000E11A83.quest_desc": [
     "Nether · Barite Roof · Y 80–114 · main body",
     "Pluto · Violet Quartz Chambers · Y 20–52 · main body",
-    "AE2 Certus Quartz crystals count, including crystals harvested from growth. Check the Ancient World for another deposit."
+    "In the Ancient World, look for a seam of Certus Quartz between Quartzite and Barite. Check exposed rock there and the walls of Pluto’s violet chambers for budding quartz.",
+    "Ordinary and charged crystals, budding blocks, buds and clusters all count. Leave a budding block in place and harvest the clusters as they grow."
   ],
   "quest.0000000000E11A84.title": "Remnant Spirit Stone",
   "quest.0000000000E11A84.quest_subtitle": "Ancient worlds and distant moons · Pack material",
@@ -2823,7 +2824,8 @@
   "quest.0000000000E11F01.quest_desc": [
     "Nether · Beryllium Root · Y 8–30 · rare pocket",
     "Each eligible vein has a 1 in 64 chance to form a pocket. Each success targets two to four touching blocks. Terrain may leave fewer.",
-    "Check a new vein after searching this one. Crossing a chunk boundary does not reroll the pocket. This find is optional."
+    "Check a new vein after searching this one. Crossing a chunk boundary does not reroll the pocket. This find is optional.",
+    "Record the named variety before refining. The final dust is Beryl dust."
   ],
   "quest.0000000000E11F02.title": "Taaffeite",
   "quest.0000000000E11F02.quest_subtitle": "Extraordinary finds · Mineral species",
@@ -2840,10 +2842,10 @@
     "Check a new vein after searching this one. Crossing a chunk boundary does not reroll the pocket. This find is optional."
   ],
   "quest.0000000000E11F80.title": "Finds from other worlds",
-  "quest.0000000000E11F80.quest_subtitle": "Optional collection · 6 finds",
+  "quest.0000000000E11F80.quest_subtitle": "Optional collection · 7 finds",
   "quest.0000000000E11F80.quest_desc": [
-    "Follow the six rounded squares to the right of this Ender Chest. The first four finds come from veins. The two Stellaris finds share a structure in the Overworld.",
-    "Collect all six and tick the chest. This case is independent of the mineral catalog and the curator badge."
+    "The seven rounded squares to the right of this Ender Chest track four ore deposits, two finds from the same Stellaris structure and a piece of Sky Stone.",
+    "Collect all seven and tick the chest. This case is independent of the mineral catalog and the curator badge."
   ],
   "quest.0000000000E11F81.title": "Ancient Debris",
   "quest.0000000000E11F81.quest_subtitle": "Nether and Otherside · Minecraft",
@@ -2879,8 +2881,13 @@
   "quest.0000000000E11F86.quest_subtitle": "Overworld · Stellaris structure",
   "quest.0000000000E11F86.quest_desc": [
     "Look for clusters on the rocky surface of the Novite structure in plains, meadows or savannas. A vein survey can miss a structure like this.",
-    "Bring back an Astrum Vitreus cluster or its block. Both forms record the same find.",
-    "Record the named variety before refining. The final dust is Beryl dust."
+    "Bring back an Astrum Vitreus cluster or its block. Both forms record the same find."
+  ],
+  "quest.0000000000E11F87.title": "Sky Stone",
+  "quest.0000000000E11F87.quest_subtitle": "Ancient World · Meteorite rock",
+  "quest.0000000000E11F87.quest_desc": [
+    "Bring back a block of Sky Stone. Look for dark masses of this meteorite rock between Y 20 and 120 in the Ancient World. The Ars Meteorites ritual can also summon it.",
+    "Carry a brush when exploring nearby Certus Quartz deposits. Suspicious Sky Stone can hold a processor press, an upgrade template or a crystal. Brush it before mining."
   ],
   "quest.0000000000E1100C.title": "Keeper of the collection",
   "quest.0000000000E1100C.quest_subtitle": "24 field collections · 357 specimens",

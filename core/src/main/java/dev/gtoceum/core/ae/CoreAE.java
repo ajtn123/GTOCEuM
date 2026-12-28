@@ -19,17 +19,18 @@ import appeng.items.tools.powered.WirelessTerminalItem;
 import appeng.items.tools.powered.powersink.PoweredItemCapabilities;
 import cc.aoii.mineralogy.gto.AncientDeposit;
 import dev.gtoceum.core.GtoceumCore;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
-import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.levelgen.feature.Feature;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -49,8 +50,6 @@ public final class CoreAE {
                     .withMenuTitle(PatternContentTerminal::getName).buildUnregistered(id));
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(GtoceumCore.ID);
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(GtoceumCore.ID);
-    private static final DeferredRegister<Feature<?>> FEATURES =
-            DeferredRegister.create(Registries.FEATURE, GtoceumCore.ID);
     public static net.minecraft.world.level.block.Block ancientReactor() { return REACTOR.get(); }
 
     static final DeferredBlock<AncientWorld.Reactor> REACTOR = BLOCKS.registerBlock("ancient_reactor_core",
@@ -128,15 +127,11 @@ public final class CoreAE {
 
     public static void register(IEventBus bus) {
         appeng.api.config.PowerUnit.setFePerEu(() -> com.gregtechceu.gtceu.api.capability.compat.FeCompat.ratio(false));
-        // The upstream AE2 fallback does not register the brushable block or our two feature types.
+        // The upstream AE2 fallback lacks the brushable block needed by the Ancient World.
         bus.addListener((AddPackFindersEvent event) -> event.addPackFinders(id("ae_progression"),
                 PackType.SERVER_DATA, Component.literal("GTOCEuM AE2"), PackSource.BUILT_IN, true, Pack.Position.TOP));
-        bus.addListener(cc.aoii.mineralogy.gto.VeinPack.ANCIENT_WORLD::add);
-        FEATURES.register("ancient_certus", () -> AncientDeposit.certus(AncientWorld.DIMENSION,
-                () -> AEBlocks.SUSPICIOUS_SKY_STONE.block()));
-        FEATURES.register("ancient_sky_stone", () -> AncientDeposit.skyStone(AncientWorld.DIMENSION,
-                () -> AEBlocks.SKY_STONE_BLOCK.block()));
-        FEATURES.register(bus);
+        AncientDeposit.register(bus, AncientWorld.DIMENSION,
+                () -> AEBlocks.SKY_STONE_BLOCK.block(), () -> AEBlocks.SUSPICIOUS_SKY_STONE.block());
         ITEMS.registerSimpleBlockItem(REACTOR);
         for (String suffix : List.of("ii", "iii", "iv", "v")) {
             int index = INTERFACES.size();
@@ -195,7 +190,7 @@ public final class CoreAE {
             event.register(AECapabilities.ME_STORAGE_INSERT, (part, ctx) -> part.getInterfaceLogic().getInsertInventory(), TieredInterface.Part.class);
         });
         appeng.api.networking.GridServices.register(PatternPreferences.class, PatternPreferences.class);
-        bus.addListener(CoreAE::creative);
+        bus.addListener(EventPriority.LOWEST, CoreAE::creative);
         bus.addListener(TerminalAction::register);
         NeoForge.EVENT_BUS.addListener(CoreAE::wirelessAccess);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.TagsUpdatedEvent event) -> TagSelection.tagGeneration++);
@@ -212,6 +207,10 @@ public final class CoreAE {
     }
 
     private static void creative(BuildCreativeModeTabContentsEvent event) {
+        for (var id : AEMaterials.RETIRED_ITEMS) {
+            BuiltInRegistries.ITEM.getOptional(id).ifPresent(item ->
+                    event.remove(item.getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS));
+        }
         if (event.getTabKey() == dev.gtoceum.core.common.data.GTOCreativeModeTabs.MACHINE.getKey()) {
             ITEMS.getEntries().forEach(item -> event.accept(item.get()));
         }

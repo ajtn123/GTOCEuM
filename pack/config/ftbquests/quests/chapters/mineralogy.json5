@@ -12859,7 +12859,8 @@
         "0000000000E11F83",
         "0000000000E11F84",
         "0000000000E11F85",
-        "0000000000E11F86"
+        "0000000000E11F86",
+        "0000000000E11F87"
       ],
       "tasks": [
         {
@@ -13042,6 +13043,36 @@
             "count": 1,
             "components": {
               "ftbfiltersystem:filter": "item_tag(gregtech_mineralogy:native_finds/astrum_vitreus)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11F87",
+      "x": 9.5,
+      "y": 4,
+      "icon": {
+        "id": "ae2:sky_stone_block",
+        "count": 1
+      },
+      "tags": [
+        "native_find",
+        "native_find_sky_stone"
+      ],
+      "shape": "rsquare",
+      "optional": true,
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12F87",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gregtech_mineralogy:native_finds/sky_stone)"
             }
           },
           "consume_items": false

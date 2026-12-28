@@ -6,15 +6,30 @@ Core adds GTOCore's AE2 progression, machines and the Ancient World on top of th
 
 Craft the Ancient Reactor Core from a block of Pulsating Alloy, steel plates in the corners and gold plates on the sides. In the Overworld, put it in the middle of a flat 3×3 with diamond blocks in the corners and steel blocks on the sides, and use it with an empty hand. The Return Anchor on the other side leads back above the reactor, or to a safe place if it is gone.
 
-**Certus quartz** lies between Y 20 and 120. Between its quartzite and barite layers is suspicious Sky Stone. Brushing it gives one of seven things with equal chances: a Logic, Calculation, Engineering or Silicon Press, a Fluix Upgrade Template, a Certus Quartz Crystal or a Fluix Crystal. Larger lumps of Sky Stone are separate.
+**Certus Quartz** lies between Quartzite and Barite in deposits centred at Y 20 to 120. Suspicious Sky Stone can occur in all three layers. Brushing it yields one of seven equally likely items. Four are the Logic, Calculation, Engineering and Silicon Presses. The other three are a Fluix Upgrade Template, a Certus Quartz Crystal and a Fluix Crystal. Larger masses of Sky Stone occur separately.
 
 As in GTO, AE2's meteorites do not appear in the Overworld. The [Ars Meteorites ritual](../forks/ars-meteorites.md) calls them. The data is in [`ae_progression`](../../core/src/main/resources/ae_progression) and only loads with the AE2 fork.
 
-GTOCore's generator for the dimension is private. Core uses the Overworld's terrain with one biome and puts a return block on the surface at the same X and Z. The frequency is a choice of the port: a certus deposit in every second chunk, Sky Stone in every fourth, and one in twelve certus blocks to brush. GTOCore's ruins are not ported.
+Core uses Overworld terrain with one biome and puts a return block on the surface at the same X and Z. Core supplies the dimension and native AE2 blocks to [Mineralogy](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/gto/AncientDeposit.java), which registers and places both features. Each chunk has a 1 in 2 chance of a Certus attempt and a 1 in 4 chance of a Sky Stone attempt. Each selected position in the Certus deposit has a 1 in 12 chance to hold Suspicious Sky Stone. GTOCore's original dimension generator is private and its ruins are not ported.
+
+### Growing Certus Quartz
+
+| Location | Attempt rate | Damaged | Chipped | Flawed | Flawless |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [Ancient World](../../mods/gregtech-mineralogy/src/main/resources/deposits/ancient_certus/configured.json) | 1 in 4 successful deposits | 70% | 25% | 5% | 0% |
+| [Pluto](../../mods/gregtech-mineralogy/src/main/resources/veins/pluto/violet.json) | 1 in 3 opened violet vugs | 20% | 59% | 20% | 1% |
+
+Each successful attempt places at most one budding block. In the Ancient World it needs an exposed Certus face with two air blocks in front. On Pluto it occupies a cell at the edge of the cavity. AE2 handles bud growth and wear. Flawless blocks keep growing crystals indefinitely. The Nether retains its bed of Certus and Barite.
+
+## Materials
+
+[AEMaterials](../../core/src/main/java/dev/gtoceum/core/ae/AEMaterials.java) defines Fluix and connects the crystal, dust and storage forms of Fluix and Certus Quartz to AE2. GT's Ender Pearl dust uses AE2 Ender Dust.
+
+GregTech supplies silicon dust, ingots, blocks and plates. The pack removes the Certus dust and quartz blend furnace shortcuts, the blend recipes and ExtendedAE's silicon block conversions. The recycler yields dust and the researcher buys GT ingots. The [pack data](../../core/src/main/resources/ae_progression/data/c/tags/item/storage_blocks/silicon.json) excludes ExtendedAE's block from the storage tag used by GT cutting recipes. A laser engraver and the Silicon Press turn a GT plate into AE2 Printed Silicon.
 
 ## Recipes
 
-`port-ae` converts 94 recipes of the normal preset. 11 need ExtendedAE and one ME Requester. [`AEProgression`](../../core/src/main/java/dev/gtoceum/core/ae/AEProgression.java) adds the access controller, Pattern Wildcard and pattern buffers. They cover processors, components from 1K to 256M, storage and crafting cores, terminals, the computer, disks and the Tesseract. AE2's own shortcuts are removed once the replacement has loaded. Converting parts and blocks and copying presses still work.
+`port-ae` converts 93 recipes of the normal preset. Ten need ExtendedAE and one ME Requester. [`AEProgression`](../../core/src/main/java/dev/gtoceum/core/ae/AEProgression.java) adds the access controller, Pattern Wildcard and pattern buffers. They cover processors, components from 1K to 256M, storage and crafting cores, terminals, the computer, disks and the Tesseract. AE2's processor shortcuts are removed once the replacement has loaded. Converting parts and blocks and copying presses still work.
 
 - GTOCore's coordinate card is a Memory Card here, its matrix parts are molecular assemblers and speed cards, and the first interface tier is AE2's own.
 - Matrix paint takes Matter Balls, which a 1k component makes from 256 cobblestone each.

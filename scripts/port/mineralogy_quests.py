@@ -90,7 +90,7 @@ CASE_COLORS = ('gray', 'pink', 'yellow', 'red', 'brown', 'white', 'light_blue',
                'cyan', 'lime', 'purple', 'magenta', 'blue', 'green', 'orange')
 POCKETS = ('red_beryl', 'taaffeite', 'grandidierite')
 # These items have their own tags and never enter the GT mineral catalog.
-NATIVE = ('ancient_debris', 'resonant_quarz', 'sculk_ore', 'silence_ore', 'novite', 'astrum_vitreus')
+NATIVE = ('ancient_debris', 'resonant_quarz', 'sculk_ore', 'silence_ore', 'novite', 'astrum_vitreus', 'sky_stone')
 # The field guide is always readable. Practical entries check tools, reading entries use a checkmark.
 METHODS = (
     ('minecraft:spyglass', False), ('minecraft:stone_pickaxe', False),

@@ -58,7 +58,7 @@ class MineralogyQuestTests(unittest.TestCase):
 
     def test_independent_specimens_and_optional_pockets(self):
         self.assertEqual(len(self.specimens), 407)
-        self.assertEqual(len(self.entries), 454)
+        self.assertEqual(len(self.entries), 455)
         self.assertEqual(sum('field_method' in q['tags'] for q in self.entries), 10)
         self.assertEqual(len(self.references), 47)
         self.assertEqual({n for n, q in self.specimens.items() if q.get('optional')},
@@ -90,7 +90,9 @@ class MineralogyQuestTests(unittest.TestCase):
     def test_optional_native_finds(self):
         finds = [q for q in self.entries if 'native_find' in q['tags']]
         case, = [q for q in self.entries if 'native_collection' in q['tags']]
-        self.assertEqual(len(finds), 6)
+        self.assertEqual(len(finds), 7)
+        sky, = [q for q in finds if 'native_find_sky_stone' in q['tags']]
+        self.assertEqual(sky['icon']['id'], 'ae2:sky_stone_block')
         self.assertTrue(case['optional'])
         self.assertCountEqual(case['dependencies'], [q['id'] for q in finds])
         self.assertFalse(set(guide.NATIVE) & self.specimens.keys())
@@ -129,6 +131,8 @@ class MineralogyQuestTests(unittest.TestCase):
             for name, chance in zip(guide.POCKETS, [64, 128, 256], strict=True):
                 desc = labels[f"quest.{self.specimens[name]['id']}.quest_desc"]
                 self.assertIn(str(chance), ' '.join(desc))
+            beryl = labels[f"quest.{self.specimens['red_beryl']['id']}.quest_desc"]
+            self.assertIn('Beryl dust' if language == 'en_us' else '绿柱石粉', ' '.join(beryl))
 
     @unittest.skipUnless(mineralogy.RESOURCES.is_dir(), 'Mineralogy submodule required')
     def test_field_notes_match_current_deposits(self):
