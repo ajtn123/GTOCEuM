@@ -476,6 +476,16 @@ CATALOG_REPLACEMENTS = {
         ('CHEMICAL_BATH_RECIPES', 'naquadria_sulfate_dust'),
     },
     'classified/ChemicaRreactor.java': {
+        *(('CHEMICAL_RECIPES', path) for path in (
+            'betaionone', 'citral', 'beta_pinene', 'aniline', 'lithium_aluminium_hydride_dust', 'ethylamine',
+            'succinic_anhydride_dust', 'acrylic_acid', 'n_hydroxysuccinimide_dust', 'ethyleneglycol',
+            'diethyleneglycol', 'edta_dust', 'chloroaceticacid', 'trimethylamine', 'butane_1_4_diol',
+            'bromo_succinimide_dust', 'ethyl_acrylate', 'sodium_toluenesulfonate', 'acetyl_chloride',
+            'acrylonitrile', 'tetraethylammonium_bromide', 'tert_butanol', 'ethylene_oxide',
+            'succinic_acid_dust', 'succinimidyl_acetate_dust', 'ethanolamine', 'oxydianiline',
+            'maleic_anhydride', 'ethylenediamine', 'pyridine', 'dimethylterephthalate', 'nmethylpyrolidone',
+            'isopropyl_alcohol', 'gammabutyrolactone', 'succinimide_dust', 'dimethoxyethane', 'benzaldehyde',
+        )),
         ('LARGE_CHEMICAL_RECIPES', 'diphenylmethanediisocyanatemixture'),
         ('LARGE_CHEMICAL_RECIPES', 'diaminodiphenylmethanmixture'),
         ('CHEMICAL_RECIPES', 'fluorite_dust'),
@@ -498,6 +508,10 @@ CATALOG_REPLACEMENTS = {
             'greensapphire_sodium_aluminate_dust',
         )),
         ('CHEMICAL_RECIPES', 'iodine_containing_slurry'),
+        *(('LARGE_CHEMICAL_RECIPES', path) for path in (
+            'dimethylacetamide', 'benzoic_acid', 'benzoic_anhydride', 'pentaerythritol_dust',
+            'succinaldehyde', 'glyoxal', 'acetonitrile_dust', 'sarcosine_dust',
+        )),
         *(('LARGE_CHEMICAL_RECIPES', path) for path in (
             'phosphorus_pentachloride', 'aluminium_sulfite_dust', 'barium_sulfide_dust',
             'osmium_tetroxide_dust', 'zirconium_oxide_dust', 'benzylamine', 'citric_acid',

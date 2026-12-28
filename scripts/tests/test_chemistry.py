@@ -144,6 +144,20 @@ class ChemistryIntegrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Duplicate catalog replacement'):
             chemistry.pack_recipes(source, original + builder(*ids[0]))
 
+    def test_organic_families_do_not_keep_legacy_feed_ratios(self):
+        source = 'classified/ChemicaRreactor.java'
+        migrated = chemistry.CATALOG_REPLACEMENTS[source]
+        remaining = set(chemistry.PROCESS_CALL.findall((ADDON / 'ChemicalReactions.java').read_text()))
+        for machine, paths in (
+                ('CHEMICAL_RECIPES', ('ethyleneglycol', 'dimethylterephthalate', 'ethyl_acrylate',
+                                      'n_hydroxysuccinimide_dust', 'trimethylamine')),
+                ('LARGE_CHEMICAL_RECIPES', ('benzoic_acid', 'dimethylacetamide', 'glyoxal'))):
+            for path in paths:
+                self.assertIn((machine, path), migrated)
+                self.assertNotIn((machine, path), remaining)
+        for new in ('recover_acrylic_acid', 'recover_terephthalic_acid', 'trimethylamine_from_methanol'):
+            self.assertNotIn(('CHEMICAL_RECIPES', new), migrated)
+
     def test_pack_polymer_overrides_have_one_owner_and_gt8_keeps_its_fallback(self):
         source = 'MiscRecipe.java'
         keys = {('CHEMICAL_RECIPES', name) for name in (
