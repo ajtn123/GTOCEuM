@@ -190,6 +190,8 @@ public final class CoreRecipeLoader {{
 def finish(file):
     """The final text of a converted loader, with its license header."""
     changes = list(CHANGES)
+    if file.source == 'MachineRecipe.java':
+        changes.append('Delegate the ULV Chemical Reactor crafts to GregTech Chemistry.')
     if what := file.left_out({'recipe': 'recipe', 'other': 'other statement'}):
         changes.append(f'Left out until what they use is ported: {what}. docs/generated/left-out-recipes.md lists '
                        'them.')

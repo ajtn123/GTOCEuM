@@ -444,6 +444,15 @@ def biochemical_extraction(text):
 
 
 @before('MachineRecipe.java')
+def ulv_reactor(text):
+    # Chemistry supplies the same hand and assembler recipes as the higher tiers. Core owns both ULV items.
+    return sub(r'VanillaRecipeHelper\.addShapedRecipe\(true, GTOCore\.id\("ulv_chemical_reactor"\), '
+               r'GTOMachines\.ULV_CHEMICAL_REACTOR\[0\]\.asItem\(\), [^;]*?GTOItems\.ULV_ELECTRIC_MOTOR\.asItem\(\)[^;]*;',
+               'cc.aoii.chemistry.recipe.ReactorCrafts.ulv(CoreRecipes.output(), GTOCore.id("ulv_chemical_reactor"), '
+               'GTOMachines.ULV_CHEMICAL_REACTOR[0].asStack(), GTOItems.ULV_ELECTRIC_MOTOR.asStack());', text, count=1)
+
+
+@before('MachineRecipe.java')
 def machine_recipe(text):
     # Modern's voltage coils stop at UV and MAX sensor defaults to LV. Resolve GTO's high tiers explicitly.
     def speed_hatch(match):

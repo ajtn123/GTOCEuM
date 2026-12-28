@@ -43,6 +43,12 @@ Without Core, Chemistry provides a process plant, heated reactor and electrochem
 With Core, specialized controllers use Chemistry's plant definitions and shared equipment.
 GT8 chooses default deposits and atmospheric collection separately when Mineralogy is absent.
 
+During machine recipe registration, the same provider hands single-block Chemical Reactor crafts
+to [ReactorCrafts](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/recipe/ReactorCrafts.java).
+The [Core converter](../scripts/port/recipe_rewrites.py) passes its ULV machine and motor to that
+builder in Core's own recipe pass. Only the shaped craft registers recycling data. Core derives
+dismantling from the actual Assembler batch size.
+
 Chemistry builds the [reaction catalog](core/recipes.md#chemical-reactions) once from material IDs,
 phases and formula units. Each reload resolves the GT8 materials. The registration group selects the
 base pass or the industrial recipe book independently of the equipment. The latter uses Core's

@@ -5,7 +5,7 @@ import re
 import unittest
 from collections import Counter
 
-from port import chemistry, materials, mineralogy
+from port import chemistry, materials, mineralogy, recipe_rewrites
 from port.common import CORE_JAVA, GREGTECH, RESOURCES
 
 DATA = CORE_JAVA / 'common/data'
@@ -25,6 +25,23 @@ def read_json(path):
 
 
 class ChemicalConversionTests(unittest.TestCase):
+    def test_ulv_reactor_crafts_are_delegated_exactly_once(self):
+        source = ('VanillaRecipeHelper.addShapedRecipe(true, GTOCore.id("ulv_chemical_reactor"), '
+                  'GTOMachines.ULV_CHEMICAL_REACTOR[0].asItem(), "GRG", "WEW", "CMC", '
+                  "'E', GTOItems.ULV_ELECTRIC_MOTOR.asItem());")
+        neighbor = source.replace('ulv_chemical_reactor', 'ulv_other_machine')
+        result = recipe_rewrites.ulv_reactor(source + '\n' + neighbor)
+        handoff, untouched = result.splitlines()
+        self.assertEqual(untouched, neighbor)
+        self.assertIn('ReactorCrafts.ulv(CoreRecipes.output()', handoff)
+        self.assertIn('GTOItems.ULV_ELECTRIC_MOTOR.asStack()', handoff)
+        loader = (RECIPES / 'MachineRecipe.java').read_text()
+        self.assertEqual(loader.count('"ulv_chemical_reactor"'), 1)
+        self.assertIn(handoff.replace('GTOCore.id(', 'GtoceumCore.id('), loader)
+        for changed in (neighbor, source + '\n' + source):
+            with self.assertRaises(ValueError):
+                recipe_rewrites.ulv_reactor(changed)
+
     def test_material_builder_skips_only_deprecated_overloads(self):
         source = """class MaterialBuilder {
             @Deprecated public MaterialBuilder legacy(int value) {}
@@ -282,10 +299,31 @@ class ChemistryIntegrationTests(unittest.TestCase):
             if 'gtoceum_core:block/' in text:
                 self.assertEqual(json.loads(text), chemistry.bind_model(json.loads(text)), path.name)
 
+    def test_reactor_hardware_is_conserved_across_batch_and_hand_crafts(self):
+        source = (ADDON / 'ReactorCrafts.java').read_text()
+        shape = re.search(r'addShapedRecipe\(.*?machine, ([^;]+)\);', source, re.S)[1]
+        bindings = dict(re.findall(r"'(\w)', (\w+)", shape))
+        hand = Counter(bindings[key] for row in re.findall(r'"(\w+)"', shape) for key in row)
+        self.assertEqual(hand, Counter('hull motor rotor pipe cable circuit'.split()))
+        count = int(re.search(r'outputItems\(machine.copyWithCount\((\d+)\)', source)[1])
+        self.assertEqual(count, 4)
+        batch = Counter()
+        for name, amount in re.findall(r'\.inputItems\((\w+), (\d+)\)', source):
+            batch[name] += int(amount)
+        self.assertEqual(batch.pop('circuit'), 2)
+        del hand['circuit']
+        self.assertEqual(batch, {name: count * amount for name, amount in hand.items()})
+
     def test_native_fallback_and_pack_conditions(self):
         gt = GREGTECH / 'src/main/java/com/gregtechceu/gtceu'
         if not gt.is_dir():
             self.skipTest('Requires the GT8 fork')
+        crafts = (gt / 'data/recipe/misc/MetaTileEntityLoader.java').read_text()
+        self.assertRegex(crafts, r'if \(chemistry == null\) chemicalReactors\(provider\);\s*'
+                                 r'else chemistry.addReactorCrafts\(provider, MetaTileEntityLoader::chemicalReactors\);')
+        self.assertEqual(crafts.count('registerMachineRecipe(provider, GTMachines.CHEMICAL_REACTOR,'), 1)
+        self.assertIn('GTMachines.CHEMICAL_REACTOR, "GRG", "WEW", "CMC"', crafts)
+        self.assertEqual((chemistry.JAVA / 'ChemistryAddon.java').read_text().count('ReactorCrafts.tiered(output);'), 1)
         source = (gt / 'common/data/GTRecipes.java').read_text()
         self.assertRegex(source, r'if \(chemistry == null\) ChemistryRecipes.init\(consumer\);\s*'
                                  r'else chemistry.addChemicalRecipes\(consumer\);')

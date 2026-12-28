@@ -45,6 +45,7 @@ final class ChemistryCatalogTest {
     private ChemistryCatalogTest() {}
 
     static void check(GameTestHelper h) {
+        ChemistryCraftTest.check(h);
         checkSpecials(h);
         checkElectrodes(h);
         for (var plan : Reactions.CATALOG.plans()) {
@@ -152,7 +153,7 @@ final class ChemistryCatalogTest {
         }
     }
 
-    private static GTRecipe recipe(GameTestHelper h, GTRecipeTypeEntry type, Identifier key) {
+    static GTRecipe recipe(GameTestHelper h, GTRecipeTypeEntry type, Identifier key) {
         var entry = h.getLevel().recipeAccess().recipeMap().byKey(ResourceKey.create(Registries.RECIPE, key));
         h.assertTrue(entry != null && entry.value() instanceof GTRecipe recipe && recipe.getType() == type.get(),
                 "Missing or replaced Chemistry program " + key);

@@ -26,6 +26,8 @@ The [converter](../../scripts/port/chemistry.py) checks 47 source IDs across ten
 
 GT8 derives 41 large reactor copies and 16 distillery cuts. A cut retains the selected fluid and any solid at the native scale. The [catalog check](../../core/src/gameTest/java/dev/gtoceum/core/ChemistryCatalogTest.java) expects 224 complete recipes and 21 electrode templates in the pack after replacement. It checks each entry by ID, by its input stacks in GT8's machine index and by its viewer category. The [chemistry_reactions GameTest](../../core/src/gameTest/java/dev/gtoceum/core/ChemistryReactionTest.java) also runs both carbonate directions, checks each compact compressor tier and transfers an actual batch from the Evaporator to the press.
 
+[Chemical Reactor crafts](../../mods/gregtech-chemistry/README.md#building-chemical-reactors) use one circuit by hand or two circuits per four machines in the Assembler. Both spend one hull, motor, rotor, cable and glass block or pipe per reactor. The [craft check](../../core/src/gameTest/java/dev/gtoceum/core/ChemistryCraftTest.java) covers the enabled tiers including Core's ULV machine, the recycling credit and the cost of recovering circuits through dismantling. Manufacturing these machines is separate from the reaction count.
+
 ## Recipe types
 
 GTOCore's 149 own recipe types register under `gtoceum_core`, in GTOCore's groups. They keep slots, EU direction, sounds, defaults, recipe viewer visibility and research slots. 104 recipe types use 101 original progress bars. The other visible types keep GregTech Modern 8's specialised bars, including its circular mixer and bath.
