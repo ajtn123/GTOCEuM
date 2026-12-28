@@ -28,6 +28,7 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
 import com.gregtechceu.gtceu.common.recipe.condition.CleanroomCondition;
+import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.chemistry.ChamberInformation;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
@@ -256,7 +257,11 @@ final class ChemistryCatalogTest {
                 .map(HeatCondition.class::cast).mapToInt(HeatCondition::threshold).findFirst().orElse(0);
         var rooms = job.conditions.stream().filter(CleanroomCondition.class::isInstance)
                 .map(CleanroomCondition.class::cast).map(CleanroomCondition::getCleanroom).toList();
-        var expectedRooms = route.conditions().cleanroom() ? List.of(CleanroomType.CLEANROOM) : List.of();
+        var expectedRooms = switch (route.conditions().room()) {
+            case NONE -> List.of();
+            case CLEAN -> List.of(CleanroomType.CLEANROOM);
+            case STERILE -> List.of(CleanroomType.STERILE_CLEANROOM);
+        };
         h.assertTrue(plan.reaction().equals(job.data.getStringOr("chemistry_reaction", ""))
                         && route.direction().name().toLowerCase(Locale.ROOT)
                         .equals(job.data.getStringOr("chemistry_direction", ""))
@@ -385,6 +390,9 @@ final class ChemistryCatalogTest {
             case INGOT -> TagPrefix.ingot;
             case NUGGET -> TagPrefix.nugget;
             case HOT_INGOT -> TagPrefix.ingotHot;
+            case PLATE -> TagPrefix.plate;
+            case FOIL -> TagPrefix.foil;
+            case FLAKE -> GTOTagPrefix.FLAKES;
             default -> throw new AssertionError("Unexpected solid form " + substance.form());
         };
         return ChemicalHelper.get(prefix, GTRegistries.MATERIALS.getValue(Identifier.parse(substance.id())), count);

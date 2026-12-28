@@ -3,15 +3,18 @@ package dev.gtoceum.core.common.recipe;
 
 import cc.aoii.chemistry.reaction.ReactionCatalog;
 import cc.aoii.chemistry.reaction.Reactions;
+import cc.aoii.chemistry.reaction.Species;
 import cc.aoii.chemistry.recipe.ChemicalProcess;
 import cc.aoii.chemistry.recipe.FuelCellFuel;
 import cc.aoii.chemistry.recipe.FuelOxidation;
+import cc.aoii.chemistry.recipe.ReactionRecipes;
 import cc.aoii.chemistry.recipe.RecipeBook;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import dev.gtoceum.core.GtoceumCore;
+import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 import dev.gtoceum.core.common.data.GTOItems;
@@ -35,6 +38,22 @@ public final class CoreChemistry {
             case RARE_EARTH_METAL -> GTOMaterials.RareEarthMetal.getId();
             case ZIRCON -> GTOMaterials.Zircon.getId();
             case ZIRCONIA_CERAMIC -> GTOMaterials.ZirconiaCeramic.getId();
+            case BARIUM_TITANATE_CERAMIC -> GTOMaterials.BariumTitanateCeramic.getId();
+            case COBALT_OXIDE_CERAMIC -> GTOMaterials.CobaltOxideCeramic.getId();
+            case STRONTIUM_CARBONATE_CERAMIC -> GTOMaterials.StrontiumCarbonateCeramic.getId();
+            case SILICA_CERAMIC -> GTOMaterials.SilicaCeramic.getId();
+            case TUNGSTEN_BORON_MIXTURE -> GTOMaterials.TungstenBoronMixture.getId();
+            case CUBIC_ZIRCONIA -> GTOMaterials.CubicZirconia.getId();
+            case TUNGSTEN_TETRABORIDE_CERAMICS -> GTOMaterials.TungstenTetraborideCeramics.getId();
+            case TELLURATE_CERAMICS -> GTOMaterials.TellurateCeramics.getId();
+            case THULIUM_HEXABORIDE_CERAMICS -> GTOMaterials.ThuliumHexaborideCeramics.getId();
+            case SILICON_NITRIDE_CERAMIC -> GTOMaterials.SiliconNitrideCeramic.getId();
+            case LITHIUM_OXIDE_CERAMICS -> GTOMaterials.LithiumOxideCeramics.getId();
+            case TITANIUM_NITRIDE_CERAMIC -> GTOMaterials.TitaniumNitrideCeramic.getId();
+            case HYDROXYAPATITE_CERAMIC -> GTOMaterials.HydroxyapatiteCeramic.getId();
+            case CALCIUM_OXIDE_CERAMIC -> GTOMaterials.CalciumOxideCeramic.getId();
+            case BIOWARE_CIRCUIT_BOARD -> GTOItems.BIOWARE_CIRCUIT_BOARD.getId();
+            case BIOWARE_PRINTED_CIRCUIT_BOARD -> GTOItems.BIOWARE_PRINTED_CIRCUIT_BOARD.getId();
             case FLUORITE -> GTOMaterials.Fluorite.getId();
             case ADAMANTINE_COMPOUNDS -> GTOMaterials.AdamantineCompounds.getId();
             case BEDROCK_GAS -> GTOMaterials.BedrockGas.getId();
@@ -80,7 +99,7 @@ public final class CoreChemistry {
 
     public static RecipeBook book() {
         return new RecipeBook(CoreRecipes.output(), GtoceumCore.ID, CoreChemistry::machine, CoreChemistry::requirements,
-                catalog());
+                catalog(), form -> form == Species.Form.FLAKE ? GTOTagPrefix.FLAKES : ReactionRecipes.itemPrefix(form));
     }
 
     public static void fuelOxidation(int multiplier) {
