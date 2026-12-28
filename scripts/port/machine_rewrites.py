@@ -279,8 +279,17 @@ def large_machines(text):
     return add_import(text, 'dev.gtoceum.core.api.machine.multiblock.GCYMMultiblockMachine')
 
 
+def chamber_plant(text):
+    text = add_import(text, 'dev.gtoceum.core.common.chemistry.ChemicalPlantMachine')
+    return in_definition(text, 'CHEMICAL_PLANT', {
+        'CoilMultiblockMachine.createCoilMachine(false, false)': 'ChemicalPlantMachine::new',
+        '.parallelizableTooltips()': '.parallelizableTooltips()\n            '
+                                     '.tips(Component.translatable("gtoceum_core.chamber.install"))'})
+
+
 @adapted('machines/MultiBlockA.java')
 def multiblock_a(text):
+    text = chamber_plant(text)
     text = modifiers(
         text, CHEMICAL_PLANT='.recipeModifier(ProductionModifiers.coilDiscount(0.25))',
         PLASMA_CONDENSER='.recipeModifier(ProductionModifiers.PLASMA).perfectOverclock()',

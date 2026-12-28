@@ -5,8 +5,9 @@ import re
 import unittest
 from collections import Counter
 
-from port import chemistry, materials, mineralogy, recipe_rewrites
+from port import chemistry, machine_rewrites, materials, mineralogy, recipe_rewrites
 from port.common import CORE_JAVA, GREGTECH, RESOURCES
+from workspace import ROOT
 
 DATA = CORE_JAVA / 'common/data'
 RECIPES = CORE_JAVA / 'data/recipe'
@@ -215,6 +216,34 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertFalse(list(ASSETS.rglob('*.mbs')))
         self.assertFalse(list(ASSETS.rglob('worldgen')))
         self.assertFalse(list(ASSETS.rglob('bedrock_fluid')))
+
+    def test_only_the_chemical_plant_gets_independent_chambers(self):
+        factory = 'CoilMultiblockMachine.createCoilMachine(false, false)'
+        field = f' CHEMICAL_PLANT = multiblock("chemical_plant", "plant", {factory}).parallelizableTooltips().register();'
+        neighbor = field.replace('CHEMICAL_PLANT', 'OTHER_PLANT')
+        result = machine_rewrites.chamber_plant('package example;\n' + field + '\n' + neighbor)
+        self.assertIn(neighbor, result)
+        self.assertEqual(result.count('ChemicalPlantMachine::new'), 1)
+        self.assertEqual(result.count('gtoceum_core.chamber.install'), 1)
+        controllers = (DATA / 'machines/MultiBlockA.java').read_text()
+        self.assertIn('CorePlants.create(IndustrialPlant.CHEMICAL_PLANT, ChemicalPlantMachine::new)', controllers)
+        self.assertIn('gtoceum_core.chamber.install', controllers)
+
+    def test_chamber_controls_and_wait_reasons_are_translated(self):
+        schedule = (chemistry.JAVA / 'machine/ChamberSchedule.java').read_text()
+        states = re.search(r'public enum State \{([^}]+)}', schedule)[1].split(',')
+        expected = {'state.' + state.strip().lower() for state in states}
+        panel = (CORE_JAVA / 'common/chemistry/ChamberPanel.java').read_text()
+        expected.update(key for key in re.findall(r'KEY \+ "([\w.]+)"', panel) if not key.endswith('.'))
+        expected.add('install')
+        for kind, name in re.findall(r'\b(action|number|toggle)\((?:sync, )?"(\w+)"', panel):
+            expected.update({name + '_on', name + '_off'} if kind == 'toggle' else {name})
+            expected.add(name + '_hint')
+        prefix = 'gtoceum_core.chamber.'
+        for locale in ('en_us', 'zh_cn'):
+            lang = read_json(ROOT / 'localization/gtoceum_core' / f'{locale}.json')
+            actual = {key[len(prefix):] for key, value in lang.items() if key.startswith(prefix) and value}
+            self.assertEqual(expected, actual, locale)
 
     def test_equipment_models_names_and_drops(self):
         root = ASSETS / 'assets/gregtech_chemistry'

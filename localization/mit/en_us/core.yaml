@@ -196,6 +196,51 @@ gtoceum_core:
     heat_detector_cover: Outputs a redstone signal from stored heat. Use a screwdriver to invert it.
     steam_pump: Transfers up to 1,000,000 mB/t of steam. Other fluids stay in the tank.
     grass_harvester: Use on grass, ferns or seagrass to harvest seeds and occasional vegetables.
+  chamber:
+    install: Replace up to two inner PTFE pipe casings with High Pressure Pipe Casings to unlock chambers C and D.
+    capacity: "%s chambers · ×%s · %s K"
+    power: "%s / %s EU/t"
+    ports: Select A–D to configure. Use blue, orange, lime and purple spray paint for dedicated ports. Unpainted ports are shared.
+    open: Configure chamber. Paint dedicated hatches %s.
+    title: Chamber %s · %s ports
+    progress: "%s · %s%% · ×%s"
+    current: "%s · %s EU/t"
+    point: " · %s K · %s kPa"
+    items: "%s × %s"
+    fluid: "%s mB %s"
+    automatic: Auto · Wait for one match
+    locked: Locked to %s
+    select: Lock / next
+    select_hint: Lock the running recipe or cycle through recipes that match this chamber’s inputs. Pause first to choose before the next start.
+    clear: Auto
+    clear_hint: Forget the lock. Multiple matching recipes stop this chamber until you choose one.
+    run_on: Chamber enabled
+    run_off: Chamber paused
+    run_hint: Pause or resume this chamber. Paid inputs, progress and products stay here.
+    input_on: Allow shared inputs
+    input_off: Dedicated inputs only
+    input_hint: Use this chamber’s color first. Allow unpainted ports to supply missing ingredients.
+    output_on: Allow shared outputs
+    output_off: Dedicated outputs only
+    output_hint: Prefer dedicated outputs. Keep finished products here if all allowed destinations are full.
+    parallels: Parallel limit
+    parallels_hint: Maximum simultaneous batches of this recipe. A Parallel Hatch raises the plant’s total allowance.
+    temperature: Temperature (K)
+    temperature_hint: 293–1600 K within the installed coil limit. Enter 0 for automatic heat.
+    pressure: Pressure (kPa)
+    pressure_hint: 100–600 kPa absolute. Enter 0 for automatic pressure.
+    settings: Temperature and pressure apply to the next batch of recipes with a displayed range. Set either to 0 for automatic control.
+    state:
+      missing: Pipe required
+      paused: Paused
+      idle: Waiting for inputs
+      ambiguous: Choose a recipe
+      unavailable: Lock unavailable
+      conditions: Check conditions
+      power: Waiting for power
+      parallels: Parallel limit
+      output: Output blocked
+      running: Running
   charger:
     enabled: ME charging covers enabled. Sneak-use with an empty hand to retrieve the field generator.
     tooltip: Charges nearby teammates’ gear. Install an HV field generator and connect the controller to ME for covers.

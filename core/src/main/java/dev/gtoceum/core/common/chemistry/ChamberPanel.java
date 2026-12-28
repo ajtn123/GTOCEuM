@@ -1,0 +1,158 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core.common.chemistry;
+
+import brachy.modularui.api.drawable.Text;
+import brachy.modularui.api.widget.IWidget;
+import brachy.modularui.screen.ModularPanel;
+import brachy.modularui.value.sync.BooleanSyncValue;
+import brachy.modularui.value.sync.IntSyncValue;
+import brachy.modularui.value.sync.PanelSyncManager;
+import brachy.modularui.widgets.ButtonWidget;
+import brachy.modularui.widgets.ListWidget;
+import brachy.modularui.widgets.ToggleButton;
+import brachy.modularui.widgets.layout.Flow;
+import brachy.modularui.widgets.textfield.TextFieldWidget;
+import cc.aoii.chemistry.machine.ChamberProgram;
+import cc.aoii.chemistry.machine.ChamberRecipeLogic;
+import cc.aoii.chemistry.machine.ChamberSchedule;
+import cc.aoii.chemistry.reaction.OperatingWindow;
+import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
+import com.gregtechceu.gtceu.common.mui.widgets.PopupPanel;
+import dev.gtoceum.core.api.machine.multiblock.SyncedText;
+import net.minecraft.network.chat.Component;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+/** A popup is bound to one slot for its whole lifetime, including when another player opens the plant. */
+final class ChamberPanel {
+    private static final String KEY = "gtoceum_core.chamber.";
+
+    private ChamberPanel() {}
+
+    static List<IWidget> overview(PanelSyncManager sync, ChamberRecipeLogic logic) {
+        var result = new ArrayList<IWidget>();
+        result.add(SyncedText.line(sync, "chamber_capacity", () -> Component.translatable(KEY + "capacity",
+                logic.installed(), logic.totalParallels(), logic.heatLimit())));
+        result.add(SyncedText.line(sync, "chamber_power", () -> Component.translatable(KEY + "power",
+                logic.usedPower(), logic.ratedPower())));
+        for (int i = 0; i < ChamberSchedule.SIZE; i++) {
+            int slot = i;
+            var name = "chamber_" + slot;
+            var popup = sync.syncedPanel(name, true, (manager, handler) -> settings(manager, logic, slot));
+            result.add(Flow.row().size(176, 17).childPadding(4)
+                    .child(new ButtonWidget<>().size(24, 16).overlay(Text.of(Component.literal(letter(slot))))
+                            .addTooltipLine(Text.lang(KEY + "open", color(logic, slot)))
+                            .onMousePressed((context, button) -> {
+                                popup.openPanel();
+                                return true;
+                            }))
+                    .child(SyncedText.line(sync, name + "_state", () -> status(logic, slot))));
+        }
+        result.add(Text.lang(KEY + "ports").asWidget());
+        return result;
+    }
+
+    private static ModularPanel<?> settings(PanelSyncManager sync, ChamberRecipeLogic logic, int slot) {
+        var list = new ListWidget<>().size(192, 197).collapseDisabledChildren();
+        list.child(Text.lang(KEY + "title", letter(slot), color(logic, slot)).asWidget());
+        list.child(SyncedText.line(sync, "state", () -> status(logic, slot)));
+        list.child(toggle("run", new BooleanSyncValue(() -> logic.enabled(slot), v -> logic.setEnabled(slot, v))));
+        list.child(SyncedText.line(sync, "batch", () -> current(logic.batch(slot))));
+        list.child(SyncedText.line(sync, "outputs", () -> outputs(logic.batch(slot))));
+        list.child(SyncedText.line(sync, "lock", () -> logic.lock(slot).isEmpty()
+                ? Component.translatable(KEY + "automatic")
+                : Component.translatable(KEY + "locked", shortName(logic.lock(slot)))));
+        list.child(Flow.row().size(184, 17).childPadding(4)
+                .child(action(sync, "select", () -> logic.selectRecipe(slot, false)))
+                .child(action(sync, "clear", () -> logic.selectRecipe(slot, true))));
+        list.child(SyncedText.line(sync, "range", () -> logic.operatingRange(slot)));
+        list.child(SyncedText.line(sync, "limit", () -> reason(logic, slot)));
+        list.child(number("parallels", 1, ChamberRecipeLogic.MAX_PARALLELS,
+                new IntSyncValue(() -> logic.requested(slot), v -> logic.setRequested(slot, v))));
+        list.child(number("temperature", 0, ChamberProgram.MAX_KELVIN,
+                new IntSyncValue(() -> logic.kelvin(slot), v -> logic.setKelvin(slot, v))));
+        list.child(number("pressure", 0, ChamberProgram.MAX_KPA,
+                new IntSyncValue(() -> logic.kpa(slot), v -> logic.setKpa(slot, v))));
+        list.child(toggle("input", new BooleanSyncValue(() -> logic.sharedInputs(slot),
+                v -> logic.setSharedInputs(slot, v))));
+        list.child(toggle("output", new BooleanSyncValue(() -> logic.sharedOutputs(slot),
+                v -> logic.setSharedOutputs(slot, v))));
+        list.child(Text.lang(KEY + "settings").asWidget());
+        list.child(Text.lang(KEY + "install").asWidget());
+        return PopupPanel.createPopupPanel("chemical_chamber_" + slot, 204, 209).child(list.margin(6));
+    }
+
+    private static String letter(int slot) {
+        return String.valueOf((char) ('A' + slot));
+    }
+
+    private static Component color(ChamberRecipeLogic logic, int slot) {
+        return Component.translatable("color.minecraft." + logic.color(slot).getName());
+    }
+
+    private static Component status(ChamberRecipeLogic logic, int slot) {
+        var state = Component.translatable(KEY + "state." + logic.state(slot).name().toLowerCase(Locale.ROOT));
+        var job = logic.batch(slot);
+        return job == null ? state : Component.translatable(KEY + "progress", state,
+                100L * logic.elapsed(slot) / Math.max(1, job.duration), job.parallels);
+    }
+
+    private static Component current(GTRecipe job) {
+        if (job == null) return null;
+        var line = Component.translatable(KEY + "current", shortName(job.id.toString()), job.getInputEUt().getTotalEU());
+        int temperature = job.data.getIntOr("vessel_kelvin", 0);
+        if (temperature > 0) line.append(Component.translatable(KEY + "point", temperature,
+                job.data.getIntOr("vessel_kpa", 0)));
+        return line;
+    }
+
+    private static Component outputs(GTRecipe job) {
+        if (job == null) return null;
+        var line = Component.empty();
+        for (var item : RecipeHelper.getOutputItems(job)) {
+            if (!line.getSiblings().isEmpty()) line.append(", ");
+            line.append(Component.translatable(KEY + "items", item.getCount(), item.getHoverName()));
+        }
+        for (var fluid : RecipeHelper.getOutputFluids(job)) {
+            if (!line.getSiblings().isEmpty()) line.append(", ");
+            line.append(Component.translatable(KEY + "fluid", fluid.getAmount(), fluid.getHoverName()));
+        }
+        return line.getSiblings().isEmpty() ? null : line;
+    }
+
+    private static String shortName(String id) {
+        return id.substring(id.indexOf('/') + 1).replace('_', ' ');
+    }
+
+    private static Component reason(ChamberRecipeLogic logic, int slot) {
+        if (logic.state(slot) != ChamberSchedule.State.CONDITIONS) return null;
+        var limit = logic.limit(slot);
+        if (limit == OperatingWindow.Limit.VOLTAGE) return Component.translatable("gtceu.recipe_modifier.insufficient_voltage");
+        if (limit == OperatingWindow.Limit.NONE) return null;
+        return Component.translatable("gregtech_chemistry.vessel." + limit.name().toLowerCase(Locale.ROOT));
+    }
+
+    private static IWidget action(PanelSyncManager sync, String name, Runnable change) {
+        sync.registerSyncedAction(name, false, true, buf -> change.run());
+        return new ButtonWidget<>().size(90, 16).overlay(Text.lang(KEY + name))
+                .addTooltipLine(Text.lang(KEY + name + "_hint")).onMousePressed((context, button) -> {
+                    sync.callSyncedAction(name, buf -> {});
+                    return true;
+                });
+    }
+
+    private static IWidget toggle(String name, BooleanSyncValue value) {
+        return new ToggleButton().size(184, 16).value(value.allowC2S())
+                .overlay(true, Text.lang(KEY + name + "_on")).overlay(false, Text.lang(KEY + name + "_off"))
+                .addTooltipLine(Text.lang(KEY + name + "_hint"));
+    }
+
+    private static IWidget number(String name, int min, int max, IntSyncValue value) {
+        return Flow.row().size(184, 17).childPadding(4)
+                .child(new TextFieldWidget().size(54, 16).setNumbers(min, max).value(value.allowC2S()))
+                .child(Text.lang(KEY + name).asWidget().addTooltipLine(Text.lang(KEY + name + "_hint")));
+    }
+}

@@ -40,6 +40,7 @@ import dev.gtoceum.core.api.tooltip.GTOTips;
 import dev.gtoceum.core.api.tooltip.StatKind;
 import dev.gtoceum.core.api.tooltip.TipRole;
 import dev.gtoceum.core.api.tooltip.Tips;
+import dev.gtoceum.core.common.chemistry.ChemicalPlantMachine;
 import dev.gtoceum.core.common.chemistry.CorePlants;
 import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.data.translation.GTOMachineStories;
@@ -358,11 +359,12 @@ public final class MultiBlockA {
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"), GTCEu.id("block/multiblock/large_miner"))
             .register();
 
-    public static final MachineEntry<MultiblockMachineDefinition> CHEMICAL_PLANT = CorePlants.create(IndustrialPlant.CHEMICAL_PLANT, CoilMultiblockMachine.createCoilMachine(false, false))
+    public static final MachineEntry<MultiblockMachineDefinition> CHEMICAL_PLANT = CorePlants.create(IndustrialPlant.CHEMICAL_PLANT, ChemicalPlantMachine::new)
             .allRotation()
             .tips(GTOMachineStories.ChemicalFactoryTooltips)
             .tips(GTOMachineTooltips.ChemicalFactoryTooltips)
             .parallelizableTooltips()
+            .tips(Component.translatable("gtoceum_core.chamber.install"))
             .perfectOCTooltips()
             .recipeModifier(ProductionModifiers.coilDiscount(0.25))
             .block(GTBlocks.CASING_PTFE_INERT)

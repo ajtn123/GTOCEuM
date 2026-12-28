@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.api.pattern;
 
+import cc.aoii.chemistry.machine.ChamberSchedule;
+import cc.aoii.chemistry.machine.ChemicalEquipment;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
@@ -15,6 +17,7 @@ import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.MachinePortTest;
 import dev.gtoceum.core.api.machine.multiblock.*;
+import dev.gtoceum.core.common.chemistry.ChemicalPlantMachine;
 import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.data.machines.*;
 import dev.gtoceum.core.common.wireless.energy.WirelessEnergyHatch;
@@ -23,7 +26,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.FluidStack;
 import java.util.ArrayList;
 import java.util.UUID;
 
@@ -88,9 +91,113 @@ public final class FactoryLines {
         inv.insertItem(1, ChemicalHelper.get(TagPrefix.dust, GTMaterials.Silicon), false);
         for (var part : host.getParts()) {
             if (part instanceof FluidHatchPartMachine hatch && hatch.tank.getHandlerIO() == IO.IN)
-                hatch.tank.fill(GTMaterials.Water.getFluid(288), IFluidHandler.FluidAction.EXECUTE);
+                hatch.tank.setFluidInTank(0, GTMaterials.Water.getFluid(288));
         }
         host.getEnergyContainer().changeEnergy(host.getEnergyContainer().getEnergyCapacity());
+    }
+
+    private static int stored(WorkableElectricMultiblockMachine plant, FluidStack fluid) {
+        int amount = 0;
+        for (var part : plant.getParts()) {
+            if (part instanceof FluidHatchPartMachine hatch && hatch.tank.getHandlerIO() == IO.OUT) {
+                for (int tank = 0; tank < hatch.tank.getTanks(); tank++) {
+                    var stack = hatch.tank.getFluidInTank(tank);
+                    if (stack.getFluid() == fluid.getFluid()) amount += stack.getAmount();
+                }
+            }
+        }
+        return amount;
+    }
+
+    private static void checkProducts(ChemicalPlantMachine plant, int batches) {
+        if (stored(plant, GTOMaterials.SilicaSol.getFluid(10000)) != 144 * batches ||
+                stored(plant, GTMaterials.Hydrogen.getFluid(10000)) != 288 * batches)
+            throw new IllegalStateException("Expected products of exactly " + batches + " silica sol batches");
+    }
+
+    private static void run(ChemicalPlantMachine plant, int ticks) {
+        for (int i = 0; i < ticks; i++) {
+            plant.getEnergyContainer().changeEnergy(16384);
+            plant.chambers().serverTick();
+        }
+    }
+
+    /** The access link just recorded a real, paid batch in A. Exercise the same controller with its full pattern. */
+    private void chambers(ChemicalPlantMachine plant) {
+        var logic = plant.chambers();
+        var silica = recipe("large_chemical_reactor/silicasol");
+        if (logic.installed() != 2 || logic.totalParallels() != 2 || logic.batch(0) == null || logic.batch(1) != null)
+            throw new IllegalStateException("A direct start must admit one batch in the two-chamber plant");
+        logic.selectRecipe(0, false);
+        logic.setEnabled(0, false);
+        supply(plant);
+        var dust = input(plant);
+        dust.setPaintingColor(logic.color(0).getMapColor().col);
+        if (logic.checkMatchedRecipeAvailable(silica)) throw new IllegalStateException("B took A's dust");
+        dust.setPaintingColor(logic.color(1).getMapColor().col);
+        logic.setSharedInputs(1, false);
+        if (logic.checkMatchedRecipeAvailable(silica)) throw new IllegalStateException("B took shared water");
+        logic.setSharedInputs(1, true);
+        logic.setSharedOutputs(1, false);
+        if (logic.checkMatchedRecipeAvailable(silica)) throw new IllegalStateException("B ignored outlet isolation");
+        logic.setSharedOutputs(1, true);
+        if (!logic.checkMatchedRecipeAvailable(silica) || logic.batch(1) == null || logic.elapsed(0) != 0)
+            throw new IllegalStateException("B did not combine dedicated dust with unpainted water");
+        logic.setSharedOutputs(1, false);
+        run(plant, 150);
+        if (!logic.finished(1) || logic.state(1) != ChamberSchedule.State.OUTPUT || logic.usedPower() != 0
+                || logic.elapsed(0) != 0) throw new IllegalStateException("B must wait for export without drawing power");
+        checkProducts(plant, 0);
+
+        var lookup = level.registryAccess();
+        var snapshot = logic.getSyncDataHolder().serializeNBT(lookup);
+        plant.invalidateStructure();
+        logic.setEnabled(0, true);
+        logic.setSharedOutputs(1, true);
+        logic.getSyncDataHolder().deserializeNBT(lookup, snapshot);
+        plant.checkAndFormStructure();
+        if (!plant.isFormed() || logic.enabled(0) || logic.sharedOutputs(1) || !logic.finished(1)
+                || !logic.lock(0).equals(silica.id.toString()) || logic.batch(0) == null)
+            throw new IllegalStateException("Plant save lost a lock, paid batch, progress or routing");
+        logic.setSharedOutputs(1, true);
+        run(plant, 2);
+        checkProducts(plant, 1);
+        logic.setEnabled(0, true);
+        run(plant, 150);
+        checkProducts(plant, 2);
+
+        var ptfe = GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get();
+        var upgrade = ChemicalEquipment.Casing.HIGH_PRESSURE_PIPE_CASING.entry.get();
+        var sockets = new ArrayList<BlockPos>();
+        for (var entry : plant.getDefaultPatternState().getCache().long2ObjectEntrySet()) {
+            if (entry.getValue().getBlockState().is(ptfe)) sockets.add(BlockPos.of(entry.getLongKey()));
+        }
+        if (sockets.size() != 12) throw new IllegalStateException("Unexpected Chemical Plant pipe count");
+        plant.invalidateStructure();
+        level.setBlockAndUpdate(sockets.get(0), upgrade.defaultBlockState());
+        level.setBlockAndUpdate(sockets.get(1), upgrade.defaultBlockState());
+        plant.checkAndFormStructure();
+        if (logic.installed() != 4) throw new IllegalStateException("Two pipe upgrades must enable C and D");
+        input(plant).setPaintingColor(logic.color(3).getMapColor().col);
+        supply(plant);
+        if (!logic.checkMatchedRecipeAvailable(silica) || logic.batch(3) == null)
+            throw new IllegalStateException("Dedicated feed must start D");
+        run(plant, 2);
+        int progress = logic.elapsed(3);
+        plant.invalidateStructure();
+        level.setBlockAndUpdate(sockets.get(1), ptfe.defaultBlockState());
+        plant.checkAndFormStructure();
+        run(plant, 3);
+        if (logic.installed() != 3 || progress == 0 || logic.elapsed(3) != progress || logic.batch(2) != null ||
+                logic.state(3) != ChamberSchedule.State.MISSING) throw new IllegalStateException("D moved or ran without its pipe");
+        checkProducts(plant, 2);
+        plant.invalidateStructure();
+        level.setBlockAndUpdate(sockets.get(1), upgrade.defaultBlockState());
+        plant.checkAndFormStructure();
+        run(plant, 150);
+        checkProducts(plant, 3);
+        if (logic.batch(3) != null || logic.scopedHandlers() != null || silica.data.contains("chemical_chamber"))
+            throw new IllegalStateException("A completed chamber leaked state into its controller or template");
     }
 
     public void check() {
@@ -126,13 +233,11 @@ public final class FactoryLines {
             module.getEnergyContainer().changeEnergy(8192);
             logic.serverTick();
         }
-        int produced = 0;
-        for (var part : module.getParts()) if (part instanceof FluidHatchPartMachine hatch &&
-                hatch.tank.getHandlerIO() == IO.OUT)
-            produced += hatch.tank.drain(GTOMaterials.SilicaSol.getFluid(1000), IFluidHandler.FluidAction.SIMULATE).getAmount();
+        int produced = stored(module, GTOMaterials.SilicaSol.getFluid(1));
         if (produced != 144) throw new IllegalStateException("Packaged silica sol " + produced + " " +
                 logic.getStatus() + " progress " + logic.getProgress() + " of " + logic.getDuration());
-        GtoceumCore.LOGGER.info("Powered encapsulation passed");
+        chambers((ChemicalPlantMachine) source);
+        GtoceumCore.LOGGER.info("Powered encapsulation and independent Chemical Plant chambers passed");
         var star = form(GeneratorMultiblock.ANNIHILATE_GENERATOR.get(), new BlockPos(1024, 196, 1024),
                 "annihilate_generator", 'N', 'K', bus, output, GTOMachines.WIRELESS_ENERGY_INTERFACE_HATCH.get().getBlock(),
                 GTBlocks.HIGH_POWER_CASING.get());

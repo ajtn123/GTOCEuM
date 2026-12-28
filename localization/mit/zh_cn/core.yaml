@@ -196,6 +196,51 @@ gtoceum_core:
     heat_detector_cover: 根据储热量输出红石信号。用螺丝刀反转信号。
     steam_pump: 每刻最多输送 1,000,000 mB 蒸汽，不抽取其他流体。
     grass_harvester: 右键草、蕨或海草收获种子，偶尔也能获得蔬菜。
+  chamber:
+    install: 将内部最多两个聚四氟乙烯管道方块换成高压管道方块，依次解锁反应室 C 和 D。
+    capacity: "%s 个反应室 · ×%s · %s K"
+    power: "%s / %s EU/t"
+    ports: 点击 A–D 进行设置。用蓝色、橙色、黄绿色和紫色喷漆分别标记专用端口。未染色的端口可以共用。
+    open: 设置反应室。专用端口请喷涂%s。
+    title: 反应室 %s · %s端口
+    progress: "%s · %s%% · ×%s"
+    current: "%s · %s EU/t"
+    point: " · %s K · %s kPa"
+    items: "%s × %s"
+    fluid: "%s mB %s"
+    automatic: 自动 · 仅在唯一匹配时启动
+    locked: 已锁定 %s
+    select: 锁定 / 下一个
+    select_hint: 锁定当前配方，或轮换选择符合本室输入的配方。可先暂停再选定下一批配方。
+    clear: 自动
+    clear_hint: 解除锁定。如果同时匹配多个配方，本室会等待你选择。
+    run_on: 反应室已启用
+    run_off: 反应室已暂停
+    run_hint: 暂停或恢复本室。已投入的原料、进度和产物都会保留。
+    input_on: 允许共用输入
+    input_off: 仅用专用输入
+    input_hint: 优先使用本室颜色的输入端口。允许从未染色的端口补充原料。
+    output_on: 允许共用输出
+    output_off: 仅用专用输出
+    output_hint: 优先使用专用输出。所有可用的输出端口都满时，产物会留在本室。
+    parallels: 并行上限
+    parallels_hint: 同一配方每次最多处理的批数。安装并行控制仓可提高全厂的并行上限。
+    temperature: 温度（K）
+    temperature_hint: 293–1600 K，受线圈温度限制。输入 0 自动调温。
+    pressure: 压强（kPa）
+    pressure_hint: 绝对压强 100–600 kPa。输入 0 自动调压。
+    settings: 温度和压强仅对显示适用范围的配方生效，从下一批开始使用。任一项设为 0 即可自动调节该项。
+    state:
+      missing: 需要高压管道
+      paused: 已暂停
+      idle: 等待原料
+      ambiguous: 请选择配方
+      unavailable: 锁定的配方不可用
+      conditions: 请检查反应条件
+      power: 等待供电
+      parallels: 并行已满
+      output: 输出受阻
+      running: 运行中
   charger:
     enabled: 已启用 ME 充能覆盖板。潜行空手使用以取回力场发生器。
     tooltip: 为附近队员的装备充能。安装 HV 力场发生器并将控制器接入 ME 网络可启用覆盖板。

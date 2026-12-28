@@ -30,6 +30,14 @@ The greenhouse works by the weakest light over its nine plants. Darkness stops i
 
 **Infinite Cell Component.** It is an ingredient, not a cell: the Suprachronal Assembly Line needs 64 of them, and scanning one gives 120 Data Storage points. Each takes 64 of the 256M components and 64 Creative Energy Cells (Inert), which are crafted from a UV Field Generator and eight Dense Energy Cells. The crafted cell cannot power a network.
 
+## Chemical Plant
+
+Unlock the LuV controller through chemical plant environment control research. The [chamber guide](../../mods/gregtech-chemistry/README.md#running-independent-chambers) lists the pipe upgrades, hatch colors and operating ranges. A and B are always present in a formed plant. Install one or two High-Pressure Pipe Casings in the inner PTFE pipe positions to enable C and D.
+
+For example, put salt, water, carbon dioxide and ammonia on blue inputs and run bicarbonate in A at 320 K and 400 kPa. Send ammonium chloride through a pipe to the orange input of B with quicklime. Run ammonia recovery at 420 K and 100 kPa. Keep a starting supply of ammonia. Unpainted hatches can be shared by both chambers. Disable shared inputs on each chamber for strict separation. A full outlet holds the products in that chamber and releases its power and parallel capacity.
+
+The access link records the first active recipe shown by GT. Pause the other chambers when choosing a step for encapsulation. The full-world [FactoryLines check](../../core/src/gameTest/java/dev/gtoceum/core/api/pattern/FactoryLines.java) uses a real plant, records silica sol, locks a paused batch, blocks a second chamber, saves and restores the controller logic, and removes and reinstalls D's pipe. It counts both exported fluids after each delivery.
+
 ## Heat and processing encapsulation
 
 Connect heater and consumer with copper heat pipes. A valve closes the path by redstone, and a screwdriver inverts it. A network has up to 256 nodes in loaded chunks. A boiler checks for room for the steam before it uses water. Test: `gto_heat_network`.
