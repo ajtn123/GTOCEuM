@@ -66,6 +66,16 @@ final class ChemistryCatalogTest {
         for (var plan : Reactions.CATALOG.plans()) {
             checkRoute(h, plan, plan.route().equipment());
             if (plan.route().equipment() == Equipment.REACTOR) checkRoute(h, plan, Equipment.LARGE_REACTOR);
+            if (plan.route().conditions().towerOnly()) {
+                for (var product : plan.batch().outputs().keySet()) {
+                    if (product.form().solid()) continue;
+                    var id = BuiltInRegistries.FLUID.getKey(fluid(product).getFluid());
+                    var key = GTRecipeTypes.DISTILLERY_RECIPES.get().id
+                            .withSuffix("/" + plan.route().path() + "_to_" + id.getPath());
+                    h.assertTrue(h.getLevel().recipeAccess().recipeMap().byKey(ResourceKey.create(Registries.RECIPE, key)) == null,
+                            "A tower-only recipe leaked into the distillery " + key);
+                }
+            }
             for (var cut : plan.distilleryCuts()) {
                 var still = GTRecipeTypes.DISTILLERY_RECIPES;
                 var product = BuiltInRegistries.FLUID.getKey(fluid(cut.fluid()).getFluid());
@@ -224,6 +234,7 @@ final class ChemistryCatalogTest {
             case REACTOR -> GTRecipeTypes.CHEMICAL_RECIPES;
             case LARGE_REACTOR -> GTRecipeTypes.LARGE_CHEMICAL_RECIPES;
             case MIXER -> GTRecipeTypes.MIXER_RECIPES;
+            case FERMENTER -> GTRecipeTypes.FERMENTING_RECIPES;
             case CENTRIFUGE -> GTRecipeTypes.CENTRIFUGE_RECIPES;
             case SIFTER -> GTRecipeTypes.SIFTER_RECIPES;
             case THERMAL_CENTRIFUGE -> GTRecipeTypes.THERMAL_CENTRIFUGE_RECIPES;
@@ -269,6 +280,7 @@ final class ChemistryCatalogTest {
                         .equals(job.data.getStringOr("chemistry_direction", ""))
                         && route.cost().ticks() == job.duration && route.cost().euPerTick() == job.getInputEUt().voltage()
                         && heat == job.data.getIntOr("ebf_temp", 0)
+                        && route.conditions().towerOnly() == job.data.getBooleanOr("disable_distillery", false)
                         && contact == route.conditions().contactKelvin()
                         && rooms.equals(expectedRooms)
                         && route.equipment().controlled() == job.conditions.stream().anyMatch(VesselCondition.class::isInstance),
@@ -369,6 +381,11 @@ final class ChemistryCatalogTest {
     }
 
     private static ItemStack solid(Species substance, int count) {
+        if (substance.form() == Species.Form.ITEM) {
+            var id = Identifier.parse(substance.id());
+            if (!BuiltInRegistries.ITEM.containsKey(id)) throw new AssertionError("Unregistered item " + id);
+            return new ItemStack(BuiltInRegistries.ITEM.getValue(id), count);
+        }
         var prefix = switch (substance.form()) {
             case DUST -> TagPrefix.dust;
             case SMALL_DUST -> TagPrefix.dustSmall;

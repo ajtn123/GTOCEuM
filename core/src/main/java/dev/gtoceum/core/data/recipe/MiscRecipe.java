@@ -420,12 +420,6 @@ public final class MiscRecipe {
                 .addCondition(RestrictedMachineCondition.multiblock())
                 .save(CoreRecipes.output());
 
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("pcb_coolant")).duration(200).EUt(VA[HV])
-                .inputFluids(PolychlorinatedBiphenyl, 750)
-                .inputFluids(GTOMaterials.CoolantLiquid, 250)
-                .outputFluids(PCBCoolant.getFluid(1000))
-                .save(CoreRecipes.output());
-
         MIXER_RECIPES.recipeBuilder(CoreRecipes.id("tantalum_carbide"))
                 .inputItems(dust, Tantalum)
                 .inputItems(dust, Carbon)

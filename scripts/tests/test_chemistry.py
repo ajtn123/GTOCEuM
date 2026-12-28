@@ -200,6 +200,22 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertEqual(chemistry.pack_recipes(source, gas + cast), cast.replace('MOLTEN', 'LIQUID'))
         self.assertNotIn('FluidStorageKeys.MOLTEN', (RECIPES / source).read_text())
 
+    def test_fuel_and_biomass_use_one_route_without_retiring_other_pack_recipes(self):
+        for loader, key, retained in (
+                ('Fermenting', 'fermented_biomass', 'taranium_dust'),
+                ('Distillery', 'cyclopentadiene', 'enriched_dragon_breath'),
+                ('Mixer', 'rocket_fuel_h8n4c2o4', 'sunnarium')):
+            source = f'classified/{loader}.java'
+            machine = loader.upper() + '_RECIPES'
+            self.assertIn((machine, key), chemistry.CATALOG_REPLACEMENTS[source])
+            self.assertIn((machine, retained), chemistry.PACK_RECIPE.findall((RECIPES / source).read_text()))
+            fixed = (ADDON / f'{chemistry.PROCESSES[source]}.java').read_text()
+            self.assertNotIn((machine, key), chemistry.PROCESS_CALL.findall(fixed))
+        self.assertNotIn('fermented_biomass', (ADDON / 'base/BaseChemistry.java').read_text())
+        old_fuel = 'rocket_fuel_from_dinitrogen_tetroxide'
+        self.assertNotIn(old_fuel, (ADDON / 'base/MixerRecipes.java').read_text())
+        self.assertNotIn(old_fuel, (CORE_JAVA / 'api/recipe/CoreRecipes.java').read_text())
+
     def test_each_industrial_catalog_group_has_one_recipe_pass(self):
         catalog = (chemistry.JAVA / 'reaction/ReactionCatalog.java').read_text()
         groups = catalog.split('public enum Group {', 1)[1].split(';', 1)[0]
@@ -413,7 +429,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertTrue(groups)
         # The addon replaces these complete GT8 loaders through ReactionRecipes.base.
         for moved in ('RareEarthRecipes', 'PlatGroupMetalsRecipes', 'PetrochemRecipes', 'PolymerRecipes',
-                      'AcidRecipes'):
+                      'AcidRecipes', 'DistillationRecipes', 'LCRCombined'):
             self.assertIn(moved, groups)
             groups.remove(moved)
         self.assertEqual(re.findall(r'(\w+)\.init\(provider\);', new), groups)

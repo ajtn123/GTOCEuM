@@ -304,6 +304,7 @@ CATALOG_REPLACEMENTS = {
         ('CHEMICAL_RECIPES', 'dimethylchlorosilane_from_chloromethane'),
         ('CHEMICAL_RECIPES', 'benzene_from_biphenyl'),
         ('CHEMICAL_RECIPES', 'polychlorinated_biphenyl'),
+        ('MIXER_RECIPES', 'pcb_coolant'),
     },
     'processing/NewResearchSystem.java': {
         ('CHEMICAL_RECIPES', 'polydimethylsiloxane_from_silicon'),
@@ -344,11 +345,27 @@ CATALOG_REPLACEMENTS = {
         ('VACUUM_RECIPES', 'liquid_jupiter_air'),
     },
     'classified/Mixer.java': {
+        ('MIXER_RECIPES', 'kelp_slurry'),
+        ('MIXER_RECIPES', 'coolant_liquid'),
         ('MIXER_RECIPES', 'sodium_nitrate_solution'),
         ('MIXER_RECIPES', 'aluminium_hydroxide_dust'),
+        ('MIXER_RECIPES', 'rocket_fuel_h8n4c2o4'),
+        ('MIXER_RECIPES', 'rocket_fuel_cn3h7o3'),
+        ('MIXER_RECIPES', 'rocket_fuel_rp_1'),
+        ('MIXER_RECIPES', 'dense_hydrazine_fuel_mixture'),
     },
     'classified/Centrifuge.java': {('CENTRIFUGE_RECIPES', 'iodine_dust')},
-    'classified/Distillery.java': {('DISTILLERY_RECIPES', 'enriched_potassium_iodide_slurry')},
+    'classified/Distillery.java': {
+        ('DISTILLERY_RECIPES', path) for path in (
+            'enriched_potassium_iodide_slurry', 'kerosene', 'cyclopentadiene', 'rp_1', 'fluoro_benzene',
+            'poly_aluminium_chloride',
+        )
+    },
+    'classified/Fermenting.java': {
+        ('FERMENTING_RECIPES', path) for path in (
+            'poisonous_potato', 'rotten_flesh', 'nutrient_distillation', 'fermented_biomass',
+        )
+    },
     'classified/ChemicaRreactor.java': {
         ('CHEMICAL_RECIPES', 'iodine_containing_slurry'),
         ('CHEMICAL_RECIPES', 'titanium_tetrachloride_1'),
