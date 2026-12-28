@@ -20,6 +20,7 @@ import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
+import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
@@ -28,10 +29,12 @@ import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
+import com.gregtechceu.gtceu.common.recipe.condition.CleanroomCondition;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.recipe.CoreReagents;
+import dev.gtoceum.core.common.recipe.condition.HeatCondition;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -255,11 +258,18 @@ final class ChemistryCatalogTest {
         var job = recipe(h, type, key);
         var route = plan.route();
         int heat = route.coil().resolve(s -> GTRegistries.MATERIALS.getValue(Identifier.parse(s.id())).getBlastTemperature());
+        int contact = job.conditions.stream().filter(HeatCondition.class::isInstance)
+                .map(HeatCondition.class::cast).mapToInt(HeatCondition::threshold).findFirst().orElse(0);
+        var rooms = job.conditions.stream().filter(CleanroomCondition.class::isInstance)
+                .map(CleanroomCondition.class::cast).map(CleanroomCondition::getCleanroom).toList();
+        var expectedRooms = route.environment().cleanroom() ? List.of(CleanroomType.CLEANROOM) : List.of();
         h.assertTrue(plan.reaction().equals(job.data.getStringOr("chemistry_reaction", ""))
                         && route.direction().name().toLowerCase(Locale.ROOT)
                         .equals(job.data.getStringOr("chemistry_direction", ""))
                         && route.cost().ticks() == job.duration && route.cost().euPerTick() == job.getInputEUt().voltage()
                         && heat == job.data.getIntOr("ebf_temp", 0)
+                        && contact == route.environment().contactKelvin()
+                        && rooms.equals(expectedRooms)
                         && route.equipment().controlled() == job.conditions.stream().anyMatch(VesselCondition.class::isInstance),
                 "Wrong direction, cost or conditions for " + key);
         checkBatch(h, job, plan.batch(), route.circuit(), plan.catalyst(), 1);
@@ -345,6 +355,7 @@ final class ChemistryCatalogTest {
             case TINY_DUST -> TagPrefix.dustTiny;
             case PURIFIED_ORE -> TagPrefix.crushedPurified;
             case CATALYST -> ChemicalForms.CATALYST;
+            case ROD -> TagPrefix.rod;
             case INGOT -> TagPrefix.ingot;
             case HOT_INGOT -> TagPrefix.ingotHot;
             default -> throw new AssertionError("Unexpected solid form " + substance.form());

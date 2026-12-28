@@ -65,7 +65,8 @@ public final class CoreChemistry {
         };
     }
 
-    private static void requirements(GTRecipeTypeEntry type, String id, GTRecipeBuilder recipe) {
+    private static void requirements(GTRecipeTypeEntry type, String id, GTRecipeBuilder recipe, int contactKelvin) {
+        if (contactKelvin > 0) recipe.addCondition(new HeatCondition(false, contactKelvin));
         if (type == CHEMICAL_RECIPES &&
                 (id.equals("sapphire_sodium_aluminate_dust") || id.equals("greensapphire_sodium_aluminate_dust"))) {
             recipe.addCondition(new HeatCondition(false, 650));

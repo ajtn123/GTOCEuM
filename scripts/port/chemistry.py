@@ -291,6 +291,12 @@ CATALOG_REPLACEMENTS = {
         ('CHEMICAL_RECIPES', 'calcite_from_quicklime'),
         ('CHEMICAL_RECIPES', 'soda_ash_from_carbon_dioxide'),
         ('CHEMICAL_RECIPES', 'formic_acid'),
+        ('CHEMICAL_RECIPES', 'polyethylene_from_air'),
+        ('CHEMICAL_RECIPES', 'polyethylene_from_oxygen'),
+        ('CHEMICAL_RECIPES', 'polyvinyl_chloride_from_oxygen'),
+        ('CHEMICAL_RECIPES', 'ethylene_from_ethanol'),
+        ('CHEMICAL_RECIPES', 'vinyl_chloride_from_ethane'),
+        ('CHEMICAL_RECIPES', 'styrene_from_ethylbenzene'),
     },
     'classified/ReactionFurnace.java': {
         ('REACTION_FURNACE_RECIPES', 'carbon_dioxide'),

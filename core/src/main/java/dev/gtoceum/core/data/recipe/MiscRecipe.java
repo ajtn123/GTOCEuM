@@ -31,7 +31,6 @@ import dev.gtoceum.core.api.recipe.MultiStepItemHelper;
 import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.machine.multiblock.electric.BlockConversionRoomMachine;
 import dev.gtoceum.core.common.recipe.condition.GravityCondition;
-import dev.gtoceum.core.common.recipe.condition.HeatCondition;
 import dev.gtoceum.core.common.recipe.condition.RestrictedMachineCondition;
 import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
 import dev.gtoceum.core.config.GTORules;
@@ -336,30 +335,6 @@ public final class MiscRecipe {
                 .outputItems(PLASTIC_CIRCUIT_BOARD)
                 .save(CoreRecipes.output());
 
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("polyethylene_from_oxygen"))
-                .circuitMeta(4)
-                .inputFluids(Oxygen, 1000)
-                .inputFluids(Ethylene.getFluid(L))
-                .outputFluids(Polyethylene.getFluid(144))
-                .addCondition(new HeatCondition(false, 600))
-                .duration(160).EUt(VA[LV]).save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("polyethylene_from_air"))
-                .notConsumable(TagPrefix.rod, GTMaterials.Ruby)
-                .inputFluids(Air, 1000)
-                .inputFluids(Ethylene.getFluid(L))
-                .outputFluids(Polyethylene.getFluid(126))
-                .addCondition(new HeatCondition(false, 600))
-                .duration(300).EUt(VA[ULV]).save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("polyvinyl_chloride_from_oxygen"))
-                .notConsumable(TagPrefix.rod, GTMaterials.Ruby)
-                .inputFluids(Oxygen, 1000)
-                .inputFluids(VinylChloride.getFluid(L))
-                .outputFluids(PolyvinylChloride.getFluid(144))
-                .addCondition(new HeatCondition(false, 700))
-                .duration(180).EUt(VA[LV]).save(CoreRecipes.output());
-
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("methanol_from_monoxide"))
                 .circuitMeta(1)
                 .inputFluids(Hydrogen, 4000)
@@ -489,36 +464,12 @@ public final class MiscRecipe {
                 .outputFluids(HydrochloricAcid.getFluid(2000))
                 .duration(200).EUt(VH[HV]).save(CoreRecipes.output());
 
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("ethylene_from_ethanol"))
-                .circuitMeta(1)
-                .inputFluids(SulfuricAcid, 1000)
-                .inputFluids(Ethanol, 1000)
-                .outputFluids(Ethylene.getFluid(1000))
-                .outputFluids(DilutedSulfuricAcid.getFluid(1000))
-                .duration(1200).EUt(VA[MV]).save(CoreRecipes.output());
-
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("dimethylchlorosilane_from_chloromethane"))
                 .circuitMeta(1)
                 .inputItems(dust, Silicon)
                 .inputFluids(Chloromethane, 2000)
                 .outputFluids(Dimethyldichlorosilane.getFluid(1000))
                 .duration(240).EUt(96).save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("vinyl_chloride_from_ethane"))
-                .circuitMeta(1)
-                .inputFluids(Chlorine, 4000)
-                .inputFluids(Ethane, 1000)
-                .outputFluids(VinylChloride.getFluid(1000))
-                .outputFluids(HydrochloricAcid.getFluid(3000))
-                .duration(160).EUt(VA[LV]).save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("styrene_from_ethylbenzene"))
-                .circuitMeta(1)
-                .inputFluids(Ethylbenzene, 1000)
-                .outputFluids(Styrene.getFluid(1000))
-                .outputFluids(Hydrogen.getFluid(2000))
-                .duration(30).EUt(VA[LV])
-                .save(CoreRecipes.output());
 
         LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("iron_2_chloride"))
                 .circuitMeta(1)

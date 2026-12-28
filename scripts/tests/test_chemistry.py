@@ -144,6 +144,21 @@ class ChemistryIntegrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Duplicate catalog replacement'):
             chemistry.pack_recipes(source, original + builder(*ids[0]))
 
+    def test_pack_polymer_overrides_have_one_owner_and_gt8_keeps_its_fallback(self):
+        source = 'MiscRecipe.java'
+        keys = {('CHEMICAL_RECIPES', name) for name in (
+            'polyethylene_from_air', 'polyethylene_from_oxygen', 'polyvinyl_chloride_from_oxygen',
+            'ethylene_from_ethanol', 'vinyl_chloride_from_ethane', 'styrene_from_ethylbenzene')}
+        self.assertTrue(keys <= chemistry.CATALOG_REPLACEMENTS[source])
+        self.assertFalse(keys.intersection(chemistry.PACK_RECIPE.findall((RECIPES / source).read_text())))
+        native = GREGTECH / 'src/main/java/com/gregtechceu/gtceu/data/recipe/serialized/chemistry/PolymerRecipes.java'
+        for _, name in keys:
+            for file in (ADDON / 'base/PolymerRecipes.java', ADDON / 'Polymerization.java'):
+                if file.is_file():
+                    self.assertNotIn(f'"{name}"', file.read_text())
+            if native.is_file():
+                self.assertIn(f'recipeBuilder("{name}")', native.read_text())
+
     def test_formic_acid_uses_the_catalog_in_both_installations(self):
         key = ('CHEMICAL_RECIPES', 'formic_acid')
         self.assertIn(key, chemistry.CATALOG_REPLACEMENTS['MiscRecipe.java'])
@@ -381,7 +396,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
         groups = re.findall(r'(\w+)\.init\(provider\);', fallback)
         self.assertTrue(groups)
         # The addon replaces these complete GT8 loaders through ReactionRecipes.base.
-        for moved in ('RareEarthRecipes', 'PlatGroupMetalsRecipes', 'PetrochemRecipes'):
+        for moved in ('RareEarthRecipes', 'PlatGroupMetalsRecipes', 'PetrochemRecipes', 'PolymerRecipes'):
             self.assertIn(moved, groups)
             groups.remove(moved)
         self.assertEqual(re.findall(r'(\w+)\.init\(provider\);', new), groups)
