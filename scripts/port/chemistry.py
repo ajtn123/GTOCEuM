@@ -337,6 +337,9 @@ CATALOG_REPLACEMENTS = {
         ('CHEMICAL_RECIPES', 'iodine_containing_slurry'),
         ('CHEMICAL_RECIPES', 'titanium_tetrachloride_1'),
         ('CHEMICAL_RECIPES', 'titanium_tetrafluoride'),
+        *(('CHEMICAL_RECIPES', f'desulfurize_{feed}') for feed in (
+            'heavy_fuel', 'light_fuel', 'naphtha', 'refinery_gas',
+        )),
     },
     'classified/ElectroPlating.java': {
         ('ELECTROPLATING_RECIPES', 'hydrogen_oxidation'),

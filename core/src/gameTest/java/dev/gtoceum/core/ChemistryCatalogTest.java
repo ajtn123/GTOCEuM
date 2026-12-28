@@ -230,6 +230,9 @@ final class ChemistryCatalogTest {
             case DISSOLUTION -> GTORecipeTypes.DISSOLUTION_TREATMENT_RECIPES;
             case RARE_EARTH_CENTRIFUGE -> GTORecipeTypes.RARE_EARTH_CENTRIFUGAL_RECIPES;
             case POLYMERIZER -> GTORecipeTypes.POLYMERIZATION_REACTOR_RECIPES;
+            case DESULFURIZER -> GTORecipeTypes.DESULFURIZER_RECIPES;
+            case PETROCHEMICAL_PLANT -> GTORecipeTypes.PETROCHEMICAL_PLANT_RECIPES;
+            case STEAM_CRACKER -> GTORecipeTypes.STEAM_CRACKING_RECIPES;
             case SOLIDIFIER -> GTRecipeTypes.FLUID_SOLIDFICATION_RECIPES;
             case ELECTROLYZER -> GTRecipeTypes.ELECTROLYZER_RECIPES;
             case DISTILLATION -> GTRecipeTypes.DISTILLATION_RECIPES;
@@ -312,8 +315,10 @@ final class ChemistryCatalogTest {
         for (var roll : rolls) {
             var content = job.getOutputContents(ItemRecipeCapability.CAP).get(out);
             var expected = solid(roll.product(), roll.count());
-            h.assertTrue(!expected.isEmpty() && ItemStack.matches(solids.get(out), expected)
-                    && content.chance() == roll.chance() && content.maxChance() == 10000,
+            var rolled = solids.get(out);
+            h.assertTrue(!expected.isEmpty() && ItemStack.isSameItemSameComponents(rolled, expected)
+                    && rolled.getCount() * factor == roll.count()
+                    && content.chance() == roll.chance() && content.maxChance() == roll.maxChance(),
                     "Wrong byproduct or roll " + out + " in " + job.id);
             out++;
         }
