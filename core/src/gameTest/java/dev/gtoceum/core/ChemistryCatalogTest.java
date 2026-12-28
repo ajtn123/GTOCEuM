@@ -30,6 +30,7 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
 import com.gregtechceu.gtceu.common.recipe.condition.CleanroomCondition;
+import dev.gtoceum.core.common.chemistry.ChamberInformation;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
@@ -272,6 +273,11 @@ final class ChemistryCatalogTest {
                         && rooms.equals(expectedRooms)
                         && route.equipment().controlled() == job.conditions.stream().anyMatch(VesselCondition.class::isInstance),
                 "Wrong direction, cost or conditions for " + key);
+        if (vessel == Equipment.REACTOR || vessel == Equipment.LARGE_REACTOR) {
+            var guide = ChamberInformation.guide(job);
+            h.assertTrue(route.conditions().chamber() == null ? guide.isEmpty() : guide.size() == 4,
+                    "Plant settings on the wrong viewer recipe " + key);
+        }
         checkBatch(h, job, plan.batch(), route.circuit(), plan.catalysts(), 1);
     }
 

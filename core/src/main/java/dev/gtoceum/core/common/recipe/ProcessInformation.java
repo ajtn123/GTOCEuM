@@ -10,6 +10,7 @@ import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.space.PlanetDiscovery;
 import dev.gtoceum.core.api.space.SpaceBody;
 import dev.gtoceum.core.api.space.SpaceTravel;
+import dev.gtoceum.core.common.chemistry.ChamberInformation;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.machine.mana.CelestialLight;
 import dev.gtoceum.core.common.machine.mana.ResonanceFlowerMachine;
@@ -36,6 +37,16 @@ public final class ProcessInformation {
         GTRegistries.RECIPE_CATEGORIES.stream().map(category -> category.getRecipeType()).distinct()
                 .forEach(type -> {
                     RecipeMark.install(type);
+                    if (type == GTORecipeTypes.CHEMICAL_RECIPES.get() || type == GTORecipeTypes.LARGE_CHEMICAL_RECIPES.get()) {
+                        type.getUiLayout().getRecipeUIModifiers().add((recipe, widget) -> {
+                            var settings = ChamberInformation.guide(recipe);
+                            if (settings.isEmpty()) return;
+                            var tip = new RichTooltip();
+                            for (var line : settings) tip.addLine(Text.comp(line));
+                            widget.textComponents.child(Text.of(settings.getFirst()).asWidget().tooltip(tip));
+                        });
+                        return;
+                    }
                     if (!type.id.getNamespace().equals(GtoceumCore.ID) && type != GTORecipeTypes.SCANNER_RECIPES.get()) return;
                     type.getUiLayout().getRecipeUIModifiers().add((recipe, widget) -> {
                         var details = lines(recipe, true);

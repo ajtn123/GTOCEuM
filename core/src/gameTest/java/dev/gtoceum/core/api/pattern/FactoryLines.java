@@ -3,6 +3,8 @@ package dev.gtoceum.core.api.pattern;
 
 import cc.aoii.chemistry.machine.ChamberSchedule;
 import cc.aoii.chemistry.machine.ChemicalEquipment;
+import cc.aoii.chemistry.reaction.OperatingWindow;
+import cc.aoii.chemistry.reaction.ReactionCatalog.Direction;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
@@ -200,6 +202,86 @@ public final class FactoryLines {
             throw new IllegalStateException("A completed chamber leaked state into its controller or template");
     }
 
+    /** Take the actual first product from the export hatch before feeding it to the reverse program. */
+    private static FluidStack take(ChemicalPlantMachine plant, FluidStack expected) {
+        for (var part : plant.getParts()) {
+            if (!(part instanceof FluidHatchPartMachine hatch) || hatch.tank.getHandlerIO() != IO.OUT) continue;
+            for (int tank = 0; tank < hatch.tank.getTanks(); tank++) {
+                var stack = hatch.tank.getFluidInTank(tank);
+                if (stack.getFluid() != expected.getFluid() || stack.getAmount() != expected.getAmount()) continue;
+                var result = stack.copy();
+                hatch.tank.setFluidInTank(tank, FluidStack.EMPTY);
+                return result;
+            }
+        }
+        throw new IllegalStateException("Missing exact chamber output " + expected);
+    }
+
+    private void directions(ChemicalPlantMachine plant) {
+        var logic = plant.chambers();
+        for (int slot = 0; slot < 4; slot++) logic.setEnabled(slot, false);
+        var bus = input(plant);
+        var hatch = plant.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(p -> p.tank.getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow();
+        bus.getCircuitSlot().setCurrentCircuit(2);
+        var feed = GTMaterials.NitrogenDioxide.getFluid(2000);
+        var product = GTMaterials.DinitrogenTetroxide.getFluid(1000);
+        hatch.tank.setFluidInTank(0, feed.copy());
+        logic.setKelvin(3, 510);
+        logic.selectRecipe(3, false);
+        var wrong = logic.preview(3);
+        if (wrong == null || wrong.program().direction() != Direction.FORWARD ||
+                wrong.limit() != OperatingWindow.Limit.HOT || wrong.cost() != null)
+            throw new IllegalStateException("A paused chamber must diagnose the next temperature");
+
+        // Restore the lock before enabling the chamber or running any lookup ticks.
+        var snapshot = logic.getSyncDataHolder().serializeNBT(level.registryAccess());
+        plant.invalidateStructure();
+        logic.getSyncDataHolder().deserializeNBT(level.registryAccess(), snapshot);
+        plant.checkAndFormStructure();
+        if (!wrong.equals(logic.preview(3))) throw new IllegalStateException("Lost the paused direction preview");
+        logic.setEnabled(3, true);
+        logic.findAndHandleRecipe();
+        if (logic.batch(3) != null || hatch.tank.getFluidInTank(0).getAmount() != 2000)
+            throw new IllegalStateException("An invalid chamber setting consumed gas");
+        logic.setKelvin(3, 0);
+        var quote = logic.preview(3);
+        if (quote == null || !new OperatingWindow.Cost(640, 30).equals(quote.cost()))
+            throw new IllegalStateException("The cold automatic program must quote one nominal batch");
+        logic.findAndHandleRecipe();
+        var paid = logic.batch(3);
+        if (paid == null || !hatch.tank.getFluidInTank(0).isEmpty())
+            throw new IllegalStateException("The forward lock did not start");
+        logic.setKelvin(3, 510);
+        logic.setKpa(3, 100);
+        if (logic.preview(3).limit() != OperatingWindow.Limit.HOT || paid.data.getIntOr("vessel_kelvin", 0) != 293
+                || paid.data.getIntOr("vessel_kpa", 0) != 600)
+            throw new IllegalStateException("Editing the next program changed a paid batch");
+        run(plant, paid.duration + 1);
+        if (logic.batch(3) != null || stored(plant, product) != 1000)
+            throw new IllegalStateException("A pending setting stopped or duplicated paid output");
+
+        hatch.tank.setFluidInTank(0, take(plant, product));
+        bus.getCircuitSlot().setCurrentCircuit(22);
+        logic.findAndHandleRecipe();
+        if (logic.batch(3) != null || logic.detail(3) == null)
+            throw new IllegalStateException("Changing the circuit bypassed the lock or hid the missing feed");
+        logic.selectRecipe(3, true);
+        logic.selectRecipe(3, false);
+        var reverse = logic.preview(3);
+        if (reverse == null || reverse.program().direction() != Direction.REVERSE ||
+                !new OperatingWindow.Cost(120, 30).equals(reverse.cost()))
+            throw new IllegalStateException("A reverse selection did not update the program");
+        logic.findAndHandleRecipe();
+        var returning = logic.batch(3);
+        if (returning == null) throw new IllegalStateException("Missing reverse batch");
+        run(plant, returning.duration + 1);
+        if (logic.batch(3) != null || stored(plant, feed) != 2000 || stored(plant, product) != 0)
+            throw new IllegalStateException("A direction pair must return exactly the original gas");
+        checkProducts(plant, 3);
+    }
+
     public void check() {
         var bus = GTMachines.ITEM_IMPORT_BUS[GTValues.IV].get().getBlock();
         var output = GTMachines.ITEM_EXPORT_BUS[GTValues.IV].get().getBlock();
@@ -237,6 +319,7 @@ public final class FactoryLines {
         if (produced != 144) throw new IllegalStateException("Packaged silica sol " + produced + " " +
                 logic.getStatus() + " progress " + logic.getProgress() + " of " + logic.getDuration());
         chambers((ChemicalPlantMachine) source);
+        directions((ChemicalPlantMachine) source);
         GtoceumCore.LOGGER.info("Powered encapsulation and independent Chemical Plant chambers passed");
         var star = form(GeneratorMultiblock.ANNIHILATE_GENERATOR.get(), new BlockPos(1024, 196, 1024),
                 "annihilate_generator", 'N', 'K', bus, output, GTOMachines.WIRELESS_ENERGY_INTERFACE_HATCH.get().getBlock(),

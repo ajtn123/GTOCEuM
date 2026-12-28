@@ -210,6 +210,16 @@ gtoceum_core:
     fluid: "%s mB %s"
     automatic: 自动 · 仅在唯一匹配时启动
     locked: 已锁定 %s
+    plant: 化工厂 · %s
+    plant_hint: 此处的温度和压强仅适用于化工厂。输入 0 可在当前线圈允许的范围内自动选择最快的设置。
+    forward: 正向
+    reverse: 逆向
+    next: "下一批 · %s · %s K · %s kPa"
+    yield: 每批产出%s
+    fastest: "最快 · %s K · %s kPa"
+    coil: 线圈上限 %s K，至少需要 %s K。
+    defaults: 自动调温调压
+    defaults_hint: 将下一批的温度和压强设置重置为 0，保留配方锁定和并行上限。
     select: 锁定 / 下一个
     select_hint: 锁定当前配方，或轮换选择符合本室输入的配方。可先暂停再选定下一批配方。
     clear: 自动
@@ -229,7 +239,7 @@ gtoceum_core:
     temperature_hint: 293–1600 K，受线圈温度限制。输入 0 自动调温。
     pressure: 压强（kPa）
     pressure_hint: 绝对压强 100–600 kPa。输入 0 自动调压。
-    settings: 温度和压强仅对显示适用范围的配方生效，从下一批开始使用。任一项设为 0 即可自动调节该项。
+    settings: 温度或压强设为 0 时，该项自动取最快的设置。基础耗时和功率按单批计算，未计入线圈节能、超频和并行。更改从下一批起生效。
     state:
       missing: 需要高压管道
       paused: 已暂停

@@ -17,7 +17,6 @@ import cc.aoii.chemistry.machine.ChamberRecipeLogic;
 import cc.aoii.chemistry.machine.ChamberSchedule;
 import cc.aoii.chemistry.reaction.OperatingWindow;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
-import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.common.mui.widgets.PopupPanel;
 import dev.gtoceum.core.api.machine.multiblock.SyncedText;
 import net.minecraft.network.chat.Component;
@@ -61,21 +60,27 @@ final class ChamberPanel {
         list.child(SyncedText.line(sync, "state", () -> status(logic, slot)));
         list.child(toggle("run", new BooleanSyncValue(() -> logic.enabled(slot), v -> logic.setEnabled(slot, v))));
         list.child(SyncedText.line(sync, "batch", () -> current(logic.batch(slot))));
-        list.child(SyncedText.line(sync, "outputs", () -> outputs(logic.batch(slot))));
+        list.child(SyncedText.line(sync, "outputs", () -> ChamberInformation.outputs(logic.batch(slot))));
         list.child(SyncedText.line(sync, "lock", () -> logic.lock(slot).isEmpty()
                 ? Component.translatable(KEY + "automatic")
                 : Component.translatable(KEY + "locked", shortName(logic.lock(slot)))));
         list.child(Flow.row().size(184, 17).childPadding(4)
                 .child(action(sync, "select", () -> logic.selectRecipe(slot, false)))
                 .child(action(sync, "clear", () -> logic.selectRecipe(slot, true))));
-        list.child(SyncedText.line(sync, "range", () -> logic.operatingRange(slot)));
         list.child(SyncedText.line(sync, "limit", () -> reason(logic, slot)));
+        for (var line : SyncedText.lines(sync, "preview", 5, () -> ChamberInformation.preview(logic, slot))) {
+            list.child(line);
+        }
         list.child(number("parallels", 1, ChamberRecipeLogic.MAX_PARALLELS,
                 new IntSyncValue(() -> logic.requested(slot), v -> logic.setRequested(slot, v))));
         list.child(number("temperature", 0, ChamberProgram.MAX_KELVIN,
                 new IntSyncValue(() -> logic.kelvin(slot), v -> logic.setKelvin(slot, v))));
         list.child(number("pressure", 0, ChamberProgram.MAX_KPA,
                 new IntSyncValue(() -> logic.kpa(slot), v -> logic.setKpa(slot, v))));
+        list.child(action(sync, "defaults", () -> {
+            logic.setKelvin(slot, 0);
+            logic.setKpa(slot, 0);
+        }).size(184, 16));
         list.child(toggle("input", new BooleanSyncValue(() -> logic.sharedInputs(slot),
                 v -> logic.setSharedInputs(slot, v))));
         list.child(toggle("output", new BooleanSyncValue(() -> logic.sharedOutputs(slot),
@@ -109,33 +114,20 @@ final class ChamberPanel {
         return line;
     }
 
-    private static Component outputs(GTRecipe job) {
-        if (job == null) return null;
-        var line = Component.empty();
-        for (var item : RecipeHelper.getOutputItems(job)) {
-            if (!line.getSiblings().isEmpty()) line.append(", ");
-            line.append(Component.translatable(KEY + "items", item.getCount(), item.getHoverName()));
-        }
-        for (var fluid : RecipeHelper.getOutputFluids(job)) {
-            if (!line.getSiblings().isEmpty()) line.append(", ");
-            line.append(Component.translatable(KEY + "fluid", fluid.getAmount(), fluid.getHoverName()));
-        }
-        return line.getSiblings().isEmpty() ? null : line;
-    }
-
     private static String shortName(String id) {
         return id.substring(id.indexOf('/') + 1).replace('_', ' ');
     }
 
     private static Component reason(ChamberRecipeLogic logic, int slot) {
-        if (logic.state(slot) != ChamberSchedule.State.CONDITIONS) return null;
-        var limit = logic.limit(slot);
-        if (limit == OperatingWindow.Limit.VOLTAGE) return Component.translatable("gtceu.recipe_modifier.insufficient_voltage");
-        if (limit == OperatingWindow.Limit.NONE) return null;
-        return Component.translatable("gregtech_chemistry.vessel." + limit.name().toLowerCase(Locale.ROOT));
+        // An editable next-batch error belongs to the live preview, even while a paid job is running.
+        if (logic.state(slot) == ChamberSchedule.State.CONDITIONS && logic.limit(slot) != OperatingWindow.Limit.NONE
+                && (logic.batch(slot) != null || logic.preview(slot) == null)) {
+            return ChamberInformation.problem(logic.limit(slot));
+        }
+        return logic.detail(slot);
     }
 
-    private static IWidget action(PanelSyncManager sync, String name, Runnable change) {
+    private static ButtonWidget<?> action(PanelSyncManager sync, String name, Runnable change) {
         sync.registerSyncedAction(name, false, true, buf -> change.run());
         return new ButtonWidget<>().size(90, 16).overlay(Text.lang(KEY + name))
                 .addTooltipLine(Text.lang(KEY + name + "_hint")).onMousePressed((context, button) -> {

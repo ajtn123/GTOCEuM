@@ -260,16 +260,20 @@ class ChemistryIntegrationTests(unittest.TestCase):
         states = re.search(r'public enum State \{([^}]+)}', schedule)[1].split(',')
         expected = {'state.' + state.strip().lower() for state in states}
         panel = (CORE_JAVA / 'common/chemistry/ChamberPanel.java').read_text()
+        panel += (CORE_JAVA / 'common/chemistry/ChamberInformation.java').read_text()
         expected.update(key for key in re.findall(r'KEY \+ "([\w.]+)"', panel) if not key.endswith('.'))
-        expected.add('install')
+        expected.update({'install', 'forward', 'reverse'})
         for kind, name in re.findall(r'\b(action|number|toggle)\((?:sync, )?"(\w+)"', panel):
             expected.update({name + '_on', name + '_off'} if kind == 'toggle' else {name})
             expected.add(name + '_hint')
         prefix = 'gtoceum_core.chamber.'
+        parameters = []
         for locale in ('en_us', 'zh_cn'):
             lang = read_json(ROOT / 'localization/gtoceum_core' / f'{locale}.json')
             actual = {key[len(prefix):] for key, value in lang.items() if key.startswith(prefix) and value}
             self.assertEqual(expected, actual, locale)
+            parameters.append({key: lang[prefix + key].count('%s') for key in actual})
+        self.assertEqual(parameters[0], parameters[1])
 
     def test_equipment_models_names_and_drops(self):
         root = ASSETS / 'assets/gregtech_chemistry'
@@ -330,7 +334,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
                     part = GREGTECH / f'src/generated/resources/assets/gtceu/models/{ref.split(":")[1]}.json'
                     self.assertTrue(part.is_file(), part)
         keys = ('hint', 'liquid_hint', 'preview', 'temperature', 'pressure', 'vacuum', 'rating', 'window',
-                'cold', 'hot', 'low_pressure', 'high_pressure', 'incompatible')
+                'cold', 'hot', 'low_pressure', 'high_pressure', 'incompatible', 'fastest')
         for locale in ('en_us', 'zh_cn'):
             lang = read_json(root / f'lang/{locale}.json')
             for machine in COMPACT_MACHINES:
@@ -339,6 +343,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
             for key in keys:
                 self.assertTrue(lang[f'gregtech_chemistry.vessel.{key}'], (key, locale))
             self.assertEqual(lang['gregtech_chemistry.vessel.rating'].count('%s'), 3)
+            self.assertEqual(lang['gregtech_chemistry.vessel.fastest'].count('%s'), 3)
 
     def test_chemical_block_material_maps(self):
         root = ASSETS / 'assets/gregtech_chemistry/textures/block'
