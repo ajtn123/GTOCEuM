@@ -22,7 +22,6 @@ public enum CoreReagents implements
         Electroplating.Inputs,
         Fermentation.Inputs,
         MembraneProcessing.Inputs,
-        Mixing.Inputs,
         RareEarthProcessing.Inputs,
         VaporDeposition.Inputs {
     INSTANCE;
@@ -71,12 +70,10 @@ public enum CoreReagents implements
     @Override public MaterialRegistryEntry extremeTemperatureInterfaceStabilizedMFPC() {
         return GTOMaterials.ExtremeTemperatureInterfaceStabilizedMFPC;
     }
-    @Override public MaterialRegistryEntry fluorite() { return GTOMaterials.Fluorite; }
     @Override public MaterialRegistryEntry freeAlphaGas() { return GTOMaterials.FreeAlphaGas; }
     @Override public MaterialRegistryEntry gluons() { return GTOMaterials.Gluons; }
     @Override public MaterialRegistryEntry heavyLeptonMixture() { return GTOMaterials.HeavyLeptonMixture; }
     @Override public MaterialRegistryEntry heavyQuarks() { return GTOMaterials.HeavyQuarks; }
-    @Override public MaterialRegistryEntry highEnergyMixture() { return GTOMaterials.HighEnergyMixture; }
     @Override public MaterialRegistryEntry highPressureStaticAdsorptionMFPC() {
         return GTOMaterials.HighPressureStaticAdsorptionMFPC;
     }
@@ -113,7 +110,6 @@ public enum CoreReagents implements
         return GTOMaterials.SolGelQDInterfaceModifiedMFPC;
     }
     @Override public MaterialRegistryEntry sunnarium() { return GTOMaterials.Sunnarium; }
-    @Override public MaterialRegistryEntry triniumCompoundFront() { return GTOMaterials.TriniumCompoundFront; }
     @Override public MaterialRegistryEntry tritiumNanonetLayer() { return GTOMaterials.TritiumNanonetLayer; }
     @Override public MaterialRegistryEntry unknowWater() { return GTOMaterials.UnknowWater; }
     @Override public MaterialRegistryEntry vibranium() { return GTOMaterials.Vibranium; }
@@ -128,20 +124,12 @@ public enum CoreReagents implements
     @Override public Item highStrengthConcrete() { return GTOBlocks.HIGH_STRENGTH_CONCRETE.asItem(); }
     @Override public Item highlyReflectiveMirror() { return GTOItems.HIGHLY_REFLECTIVE_MIRROR.asItem(); }
     @Override public Item magentaDyeMasterbatch() { return GTOItems.MAGENTA_DYE_MASTERBATCH.asItem(); }
-    @Override public Item micaBasedPulp() { return GTOItems.MICA_BASED_PULP.asItem(); }
     @Override public Item nafion() { return GTOItems.NAFION.asItem(); }
     @Override public Item opticalWafer() { return GTOItems.OPTICAL_WAFER.asItem(); }
     @Override public Item photonCarryingWafer() { return GTOItems.PHOTON_CARRYING_WAFER.asItem(); }
-    @Override public Item protonatedFullereneSievingMatrix() {
-        return GTOItems.PROTONATED_FULLERENE_SIEVING_MATRIX.asItem();
-    }
     @Override public Item rawPhotonCarryingWafer() { return GTOItems.RAW_PHOTON_CARRYING_WAFER.asItem(); }
     @Override public Item redAlgae() { return GTOItems.RED_ALGAE.asItem(); }
     @Override public Item resonatingGem() { return GTOItems.RESONATING_GEM.asItem(); }
-    @Override public Item saturatedFullereneSievingMatrix() {
-        return GTOItems.SATURATED_FULLERENE_SIEVING_MATRIX.asItem();
-    }
-    @Override public Item scrap() { return GTOItems.SCRAP.asItem(); }
     @Override public Item sterilizedPetriDish() { return GTOItems.STERILIZED_PETRI_DISH.asItem(); }
     @Override public Item whiteDyeMasterbatch() { return GTOItems.WHITE_DYE_MASTERBATCH.asItem(); }
     @Override public Item wovenKevlar() { return GTOItems.WOVEN_KEVLAR.asItem(); }

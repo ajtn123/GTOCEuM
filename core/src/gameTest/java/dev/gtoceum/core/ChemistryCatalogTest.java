@@ -3,6 +3,7 @@ package dev.gtoceum.core;
 
 import cc.aoii.chemistry.Chemistry;
 import cc.aoii.chemistry.electrochemistry.HalfReaction;
+import cc.aoii.chemistry.fluid.ChemicalPhases;
 import cc.aoii.chemistry.item.ChemicalForms;
 import cc.aoii.chemistry.machine.ProcessMachines;
 import cc.aoii.chemistry.machine.Refinery;
@@ -34,6 +35,7 @@ import com.gregtechceu.gtceu.common.recipe.condition.CleanroomCondition;
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.chemistry.ChamberInformation;
 import dev.gtoceum.core.common.recipe.condition.DryingCondition;
+import dev.gtoceum.core.common.recipe.condition.GravityCondition;
 import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
@@ -213,7 +215,7 @@ final class ChemistryCatalogTest {
                 h.assertTrue(reagent.chance() == 0 && ingredient.count() == tool.getCount() && ingredient.test(tool),
                         "Missing reusable electrode material in " + key);
             }
-            checkSolids(h, job, program.inputs(), program.outputs(), List.of(), tool.isEmpty() ? 0 : 1, 1);
+            checkSolids(h, job, program.inputs(), program.outputs(), Map.of(), List.of(), tool.isEmpty() ? 0 : 1, 1);
         }
     }
 
@@ -294,6 +296,10 @@ final class ChemistryCatalogTest {
             case STERILE -> List.of(CleanroomType.STERILE_CLEANROOM);
             case LAW -> List.of(GTOCleanroomTypes.LAW_CLEANROOM);
         };
+        var gravity = job.conditions.stream().filter(GravityCondition.class::isInstance)
+                .map(GravityCondition.class::cast).map(GravityCondition::isZero).toList();
+        h.assertTrue(gravity.equals(route.conditions().zeroGravity() ? List.of(true) : List.of()),
+                "Wrong gravity requirement for " + key);
         var drying = job.conditions.stream().filter(DryingCondition.class::isInstance)
                 .map(DryingCondition.class::cast).map(DryingCondition::requiresTrays).toList();
         h.assertTrue(drying.equals(vessel == Equipment.VACUUM_DRYER ?
@@ -354,18 +360,21 @@ final class ChemistryCatalogTest {
             h.assertTrue(item.chance() == 0 && !expected.isEmpty() && ingredient.test(expected)
                     && ingredient.count() == catalyst.amount(), "Wrong reusable catalyst in " + job.id);
         }
-        checkSolids(h, job, batch.inputs(), batch.outputs(), batch.rolls(), in, factor);
+        checkSolids(h, job, batch.inputs(), batch.outputs(), batch.inputChances(), batch.rolls(), in, factor);
     }
 
     private static void checkSolids(GameTestHelper h, GTRecipe job, Map<Species, Integer> inputs,
-                                    Map<Species, Integer> outputs, List<Recovery.Roll> rolls, int in, int factor) {
+                                    Map<Species, Integer> outputs, Map<Species, Integer> inputChances,
+                                    List<Recovery.Roll> rolls, int in, int factor) {
         var items = job.getInputContents(ItemRecipeCapability.CAP);
         for (var entry : inputs.entrySet()) {
             var substance = entry.getKey();
             if (!substance.form().solid()) continue;
             var stack = solid(substance, entry.getValue());
             var item = items.get(in++);
-            h.assertTrue(item.chance() == item.maxChance(), "Unexpected reusable input in " + job.id);
+            int expectedChance = inputChances.getOrDefault(substance, 10_000);
+            h.assertTrue((long) item.chance() * 10_000 == (long) expectedChance * item.maxChance(),
+                    "Wrong input consumption chance in " + job.id);
             var feed = ItemRecipeCapability.CAP.of(item.content());
             h.assertTrue(!stack.isEmpty() && feed.test(stack) && feed.count() * factor == entry.getValue(),
                     "Wrong solid input " + substance.id() + " in " + job.id);
@@ -445,6 +454,7 @@ final class ChemistryCatalogTest {
             case GAS -> FluidStorageKeys.GAS;
             case LIQUID -> FluidStorageKeys.LIQUID;
             case PLASMA -> FluidStorageKeys.PLASMA;
+            case DISCHARGED -> ChemicalPhases.ENERGY_RELEASE;
             default -> throw new AssertionError("Unexpected fluid form " + substance.form());
         };
         return GTRegistries.MATERIALS.getValue(Identifier.parse(substance.id())).getFluid(phase, 1);

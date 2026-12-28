@@ -155,16 +155,15 @@ class ChemistryIntegrationTests(unittest.TestCase):
         ceramic = {
             'REACTOR': ('ChemicaRreactor', 'CHEMICAL_RECIPES'),
             'LARGE_REACTOR': ('ChemicaRreactor', 'LARGE_CHEMICAL_RECIPES'),
-            'MIXER': ('Mixer', 'MIXER_RECIPES'),
         }
+        retired = {'DEHYDRATOR': 'Dehydrator', 'REACTION_FURNACE': 'ReactionFurnace', 'MIXER': 'Mixer'}
         for name, machines in groups.items():
             source = (ADDON.parent / 'reaction' / f'{name}.java').read_text()
             routes = re.findall(r'\.(?:run|heated)\((\w+), "(\w+)"', source)
             self.assertTrue(routes, name)
             for machine, path in routes:
-                if machine in ('DEHYDRATOR', 'REACTION_FURNACE'):
-                    loader = 'ReactionFurnace' if machine == 'REACTION_FURNACE' else 'Dehydrator'
-                    self.assertIn(f'classified/{loader}.java', chemistry.RETIRED_LOADERS)
+                if machine in retired:
+                    self.assertIn(f'classified/{retired[machine]}.java', chemistry.RETIRED_LOADERS)
                     continue
                 loader, kind = (machines or ceramic)[machine]
                 self.assertIn((kind, path), chemistry.CATALOG_REPLACEMENTS[f'classified/{loader}.java'], name)
@@ -251,8 +250,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
     def test_fuel_and_biomass_use_one_route_without_retiring_other_pack_recipes(self):
         for loader, key, retained in (
                 ('Fermenting', 'fermented_biomass', 'taranium_dust'),
-                ('Distillery', 'cyclopentadiene', 'enriched_dragon_breath'),
-                ('Mixer', 'rocket_fuel_h8n4c2o4', 'sunnarium')):
+                ('Distillery', 'cyclopentadiene', 'enriched_dragon_breath')):
             source = f'classified/{loader}.java'
             machine = loader.upper() + '_RECIPES'
             self.assertIn((machine, key), chemistry.CATALOG_REPLACEMENTS[source])
@@ -294,8 +292,24 @@ class ChemistryIntegrationTests(unittest.TestCase):
             self.assertNotIn('book.recipe(', (ADDON / f'{name}.java').read_text())
         bindings = (ADDON / 'ReactionRecipes.java').read_text()
         self.assertIn('case PLASMA -> FluidStorageKeys.PLASMA', bindings)
-        for path in ('naquadah_solution', 'xenoxene_mixture', 'enriched_xenoxene', 'silica_gel_base'):
-            self.assertIn(('MIXER_RECIPES', path), chemistry.CATALOG_REPLACEMENTS['classified/Mixer.java'])
+        for unit, paths in (('RefineryFinishing', ('naquadah_solution', 'xenoxene_mixture', 'enriched_xenoxene')),
+                            ('ResinFeedstocks', ('silica_gel_base',)), ('Blending', ('rocket_fuel_h8n4c2o4',))):
+            source = (chemistry.JAVA / 'reaction' / f'{unit}.java').read_text()
+            for path in paths:
+                self.assertIn(f'"{path}"', source)
+
+    def test_mixer_keeps_pack_constraints_and_uses_only_the_catalog(self):
+        self.assertIn('classified/Mixer.java', chemistry.RETIRED_LOADERS)
+        self.assertFalse(chemistry.needs_inputs('Mixing'))
+        self.assertNotIn('book.recipe(', (ADDON / 'Mixing.java').read_text())
+        loader = (RECIPES / 'classified/$ClassifiedRecipe.java').read_text()
+        self.assertNotIn('        Mixer.init();', loader)
+        self.assertIn('        DimensionallyTranscendentMixer.init();', loader)
+        self.assertEqual(loader.count('cc.aoii.chemistry.recipe.Mixing.register('), 1)
+        self.assertIn('case DISCHARGED -> ChemicalPhases.ENERGY_RELEASE', (ADDON / 'ReactionRecipes.java').read_text())
+        core = (CORE_JAVA / 'common/recipe/CoreChemistry.java').read_text()
+        self.assertIn('if (conditions.zeroGravity()) recipe.addCondition(new GravityCondition(true))', core)
+        self.assertIn('case FLUIX -> GTOMaterials.Fluix.getId()', core)
 
     def test_each_industrial_catalog_group_has_one_recipe_pass(self):
         catalog = (chemistry.JAVA / 'reaction/ReactionCatalog.java').read_text()

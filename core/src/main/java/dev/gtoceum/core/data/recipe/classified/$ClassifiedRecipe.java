@@ -81,8 +81,7 @@ public final class $ClassifiedRecipe {
         FluidSolidfication.init();
         FormingPress.init();
         Fusion.init();
-        cc.aoii.chemistry.recipe.Mixing.register(CoreChemistry.book(), CoreReagents.INSTANCE);
-        Mixer.init();
+        cc.aoii.chemistry.recipe.Mixing.register(CoreChemistry.book());
         Packer.init();
         LaserEngraver.init();
         CircuitAssembler.init();

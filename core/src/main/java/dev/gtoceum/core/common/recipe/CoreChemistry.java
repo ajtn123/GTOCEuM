@@ -16,10 +16,12 @@ import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOCleanroomTypes;
+import dev.gtoceum.core.common.data.GTOFluids;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
 import dev.gtoceum.core.common.recipe.condition.DryingCondition;
+import dev.gtoceum.core.common.recipe.condition.GravityCondition;
 import dev.gtoceum.core.common.recipe.condition.HeatCondition;
 import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -63,6 +65,57 @@ public final class CoreChemistry {
             case CALORITE -> GTOMaterials.Calorite.getId();
             case SANGUINITE -> GTOMaterials.Sanguinite.getId();
             case SALAMANDER -> GTOMaterials.Salamander.getId();
+            case HYPER_FUEL_4 -> GTOMaterials.HyperFuel4.getId();
+            case DIMENSIONALLY_TRANSCENDENT_CRUDE_CATALYST -> GTOMaterials.DimensionallyTranscendentCrudeCatalyst.getId();
+            case LIQUID_SUNSHINE -> GTOFluids.LIQUID_SUNSHINE.getId();
+            case SUNNARIUM -> GTOMaterials.Sunnarium.getId();
+            case PRASIOLITE -> GTOMaterials.Prasiolite.getId();
+            case MAGNETO_RESONATIC -> GTOMaterials.MagnetoResonatic.getId();
+            case REDSTONE_ALLOY -> GTOMaterials.RedstoneAlloy.getId();
+            case CIRCUIT_COMPOUND -> GTOMaterials.CircuitCompound.getId();
+            case RESONATING_GEM -> GTOItems.RESONATING_GEM.getId();
+            case COPPER_ALLOY -> GTOMaterials.CopperAlloy.getId();
+            case ESSENCE -> GTOItems.ESSENCE.getId();
+            case ESSENCE_SEED -> GTOItems.ESSENCE_SEED.getId();
+            case CONDUCTIVE_ALLOY -> GTOMaterials.ConductiveAlloy.getId();
+            case PULSATING_ALLOY -> GTOMaterials.PulsatingAlloy.getId();
+            case HASTELLOY_N -> GTOMaterials.HastelloyN.getId();
+            case DRAGON_BLOOD -> GTOMaterials.DragonBlood.getId();
+            case TURBID_DRAGON_BLOOD -> GTOMaterials.TurbidDragonBlood.getId();
+            case HEAVY_QUARKS -> GTOMaterials.HeavyQuarks.getId();
+            case LIGHT_QUARKS -> GTOMaterials.LightQuarks.getId();
+            case HEAVY_QUARK_ENRICHED_MIXTURE -> GTOMaterials.HeavyQuarkEnrichedMixture.getId();
+            case SCANDIUM_TITANIUM_50_MIXTURE -> GTOMaterials.ScandiumTitanium50Mixture.getId();
+            case POSITIVE_ELECTRON -> GTOMaterials.PositiveElectron.getId();
+            case ANTIPROTON -> GTOMaterials.Antiproton.getId();
+            case ANTIHYDROGEN -> GTOMaterials.Antihydrogen.getId();
+            case OGANESSON_BREEDING_BASE -> GTOMaterials.OganessonBreedingBase.getId();
+            case ALUMINIUM_BRONZE -> GTOMaterials.AluminiumBronze.getId();
+            case DARK_STEEL -> GTOMaterials.DarkSteel.getId();
+            case END_STEEL -> GTOMaterials.EndSteel.getId();
+            case FLUIX -> GTOMaterials.Fluix.getId();
+            case COSMIC_COMPUTING_MIXTURE -> GTOMaterials.CosmicComputingMixture.getId();
+            case CHARGED_CAESIUM_CERIUM_COBALT_INDIUM -> GTOMaterials.ChargedCaesiumCeriumCobaltIndium.getId();
+            case ENERGETIC_ALLOY -> GTOMaterials.EnergeticAlloy.getId();
+            case EGLIN_STEEL -> GTOMaterials.EglinSteel.getId();
+            case PULSATING_CRYSTAL -> GTOItems.PULSATING_CRYSTAL.getId();
+            case GREEN_ALGAE -> GTOItems.GREEN_ALGAE.getId();
+            case BROWN_ALGAE -> GTOItems.BROWN_ALGAE.getId();
+            case DEW_OF_THE_VOID -> GTOFluids.DEW_OF_THE_VOID.getId();
+            case PLURIPOTENCY_INDUCTION_GENE_PLASMIDS -> GTOMaterials.PluripotencyInductionGenePlasmids.getId();
+            case PLURIPOTENCY_INDUCTION_GENE_THERAPY_FLUID -> GTOMaterials.PluripotencyInductionGeneTherapyFluid.getId();
+            case NITINOL_A -> GTOMaterials.NitinolA.getId();
+            case TITANIUM_TB6 -> GTOMaterials.TitaniumTB6.getId();
+            case PHOTONIC_KRISTALLITE -> GTOMaterials.PhotonicKristallite.getId();
+            case TRANSCENDING_MATTER -> GTOMaterials.TranscendingMatter.getId();
+            case SPACE_ESSENCE -> GTOItems.SPACE_ESSENCE.getId();
+            case ESSENCE_MEDIUM_RAW -> GTOMaterials.EssenceMediumRaw.getId();
+            case BACTERIAL_GROWTH_MEDIUM -> GTOMaterials.BacterialGrowthMedium.getId();
+            case BLOOD_CELLS -> GTOMaterials.BloodCells.getId();
+            case HIGH_ENERGY_MIXTURE -> GTOMaterials.HighEnergyMixture.getId();
+            case ANIMAL_CELLS -> GTOMaterials.AnimalCells.getId();
+            case SCRAP -> GTOItems.SCRAP.getId();
+            case MICA_BASED_PULP -> GTOItems.MICA_BASED_PULP.getId();
             case TRINIUM_COMPOUND -> GTOMaterials.TriniumCompound.getId();
             case RAW_ALUMINUM -> GTOItems.RAW_ALUMINUM.getId();
             case METAL_COMPOUND_PARTICLES -> GTOMaterials.MetalCompoundParticles.getId();
@@ -202,8 +255,10 @@ public final class CoreChemistry {
         };
     }
 
-    private static void requirements(GTRecipeTypeEntry type, String id, GTRecipeBuilder recipe, int contactKelvin) {
-        if (contactKelvin > 0) recipe.addCondition(new HeatCondition(false, contactKelvin));
+    private static void requirements(GTRecipeTypeEntry type, String id, GTRecipeBuilder recipe,
+                                     ReactionCatalog.Conditions conditions) {
+        if (conditions.contactKelvin() > 0) recipe.addCondition(new HeatCondition(false, conditions.contactKelvin()));
+        if (conditions.zeroGravity()) recipe.addCondition(new GravityCondition(true));
         if (type == AUTOCLAVE_RECIPES && (id.equals("impregnated_alkane_filled_mfpc_dust")
                 || id.equals("impregnated_alkane_filled_recycled_mfpc_dust"))) {
             recipe.addCondition(new VacuumCondition(4));
