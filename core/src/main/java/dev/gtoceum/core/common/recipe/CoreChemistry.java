@@ -38,6 +38,12 @@ public final class CoreChemistry {
             case FLUORITE -> GTOMaterials.Fluorite.getId();
             case ADAMANTINE_COMPOUNDS -> GTOMaterials.AdamantineCompounds.getId();
             case BEDROCK_GAS -> GTOMaterials.BedrockGas.getId();
+            case BEDROCK_SOOT_SOLUTION -> GTOMaterials.BedrockSootSolution.getId();
+            case CLEAN_BEDROCK_SOLUTION -> GTOMaterials.CleanBedrockSolution.getId();
+            case AEROGEL_POROUS_PARTICLES -> GTOMaterials.AerogelPorousParticles.getId();
+            case NANO_SCALE_SILICON_CARBIDE -> GTOMaterials.NanoScaleSiliconCarbide.getId();
+            case INVALIDATION_CASCADE_MFPC -> GTOMaterials.InvalidationCascadeMFPC.getId();
+            case RECYCLE_BASIC_MFPC -> GTOMaterials.RecycleBasicMFPC.getId();
             case UNCOMMON_RESIDUES -> GTOMaterials.UncommonResidues.getId();
             case PARTIALLY_OXIDIZED_RESIDUES -> GTOMaterials.PartiallyOxidizedResidues.getId();
             case INERT_RESIDUES -> GTOMaterials.InertResidues.getId();

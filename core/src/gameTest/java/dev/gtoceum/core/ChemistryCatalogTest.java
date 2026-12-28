@@ -216,6 +216,7 @@ final class ChemistryCatalogTest {
             case MIXER -> GTRecipeTypes.MIXER_RECIPES;
             case FERMENTER -> GTRecipeTypes.FERMENTING_RECIPES;
             case CENTRIFUGE -> GTRecipeTypes.CENTRIFUGE_RECIPES;
+            case EXTRACTOR -> GTRecipeTypes.EXTRACTOR_RECIPES;
             case SIFTER -> GTRecipeTypes.SIFTER_RECIPES;
             case THERMAL_CENTRIFUGE -> GTRecipeTypes.THERMAL_CENTRIFUGE_RECIPES;
             case ELECTROMAGNETIC_SEPARATOR -> GTRecipeTypes.ELECTROMAGNETIC_SEPARATOR_RECIPES;
@@ -371,6 +372,7 @@ final class ChemistryCatalogTest {
             case DUST -> TagPrefix.dust;
             case SMALL_DUST -> TagPrefix.dustSmall;
             case TINY_DUST -> TagPrefix.dustTiny;
+            case ORE -> TagPrefix.ore;
             case CRUSHED_ORE -> TagPrefix.crushed;
             case PURIFIED_ORE -> TagPrefix.crushedPurified;
             case CATALYST -> ChemicalForms.CATALYST;

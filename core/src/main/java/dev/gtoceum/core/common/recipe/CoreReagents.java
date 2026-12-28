@@ -43,7 +43,6 @@ public enum CoreReagents implements
     @Override public TagPrefixEntry nano() { return GTOTagPrefix.NANO; }
     @Override public TagPrefixEntry particleSource() { return GTOTagPrefix.PARTICLE_SOURCE; }
 
-    @Override public MaterialRegistryEntry aerogelPorousParticles() { return GTOMaterials.AerogelPorousParticles; }
     @Override public MaterialRegistryEntry aluminumOxynitrideGlassCeramic() {
         return GTOMaterials.AluminumOxynitrideGlassCeramic;
     }
@@ -107,7 +106,6 @@ public enum CoreReagents implements
     @Override public MaterialRegistryEntry interfaceSupramolecularSelfAssemblyMFPC() {
         return GTOMaterials.InterfaceSupramolecularSelfAssemblyMFPC;
     }
-    @Override public MaterialRegistryEntry invalidationCascadeMFPC() { return GTOMaterials.InvalidationCascadeMFPC; }
     @Override public MaterialRegistryEntry lightQuarks() { return GTOMaterials.LightQuarks; }
     @Override public MaterialRegistryEntry liquidStarlight() { return GTOMaterials.LiquidStarlight; }
     @Override public MaterialRegistryEntry lithiumOxideCeramics() { return GTOMaterials.LithiumOxideCeramics; }
@@ -120,7 +118,6 @@ public enum CoreReagents implements
         return GTOMaterials.NanoGoldDepositedCarbonNanotubeModifiedNHSLipoicEsterQDot;
     }
     @Override public MaterialRegistryEntry nanoScaleRhenium() { return GTOMaterials.NanoScaleRhenium; }
-    @Override public MaterialRegistryEntry nanoScaleSiliconCarbide() { return GTOMaterials.NanoScaleSiliconCarbide; }
     @Override public MaterialRegistryEntry nanoScaleTungsten() { return GTOMaterials.NanoScaleTungsten; }
     @Override public MaterialRegistryEntry nickel64Source() { return GTOMaterials.Nickel64Source; }
     @Override public MaterialRegistryEntry osmoticPumpProtein() { return GTOMaterials.OsmoticPumpProtein; }
