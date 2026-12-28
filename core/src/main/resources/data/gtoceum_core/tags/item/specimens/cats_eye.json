@@ -1,0 +1,60 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_cats_eye",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_cats_eye_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_cats_eye_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_cats_eye_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_cats_eye_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_cats_eye_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_cats_eye_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:cats_eye_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:cats_eye_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_cats_eye_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_cats_eye_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_cats_eye_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_cats_eye_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:titan_stone_cats_eye_ore",
+      "required": false
+    }
+  ]
+}

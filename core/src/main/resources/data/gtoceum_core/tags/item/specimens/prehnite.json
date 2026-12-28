@@ -1,0 +1,72 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_prehnite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_prehnite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_prehnite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_prehnite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_prehnite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_prehnite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_prehnite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:prehnite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:prehnite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_prehnite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_prehnite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:prehnite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_prehnite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_prehnite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_prehnite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_prehnite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:enceladus_stone_prehnite_ore",
+      "required": false
+    }
+  ]
+}

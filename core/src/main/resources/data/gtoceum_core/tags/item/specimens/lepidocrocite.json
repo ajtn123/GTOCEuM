@@ -1,0 +1,56 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_lepidocrocite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_lepidocrocite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_lepidocrocite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_lepidocrocite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_lepidocrocite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_lepidocrocite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_lepidocrocite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:lepidocrocite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:lepidocrocite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_lepidocrocite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_lepidocrocite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:lepidocrocite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:mars_stone_lepidocrocite_ore",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_spinel",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_spinel_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_spinel_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_spinel_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_spinel_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_spinel_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_spinel_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:spinel_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:spinel_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_spinel_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_spinel_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:spinel_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_spinel_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_spinel_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_spinel_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_spinel_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:basalt_spinel_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:blackstone_spinel_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:endstone_spinel_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:mercury_stone_spinel_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:moon_stone_spinel_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:spinel_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:titan_stone_spinel_ore",
+      "required": false
+    }
+  ]
+}

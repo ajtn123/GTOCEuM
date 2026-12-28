@@ -1,21 +1,21 @@
 {
-  "chapter.0000000000C10000.title": "GregTech™ field equipment",
-  "quest.0000000000C11001.quest_desc": [
+  "chapter.0000000000F10000.title": "GregTech™ field equipment",
+  "quest.0000000000F11001.quest_desc": [
     "Your first crafting table grants a crafting terminal and an item cell. Open the terminal and place up to five portable item or fluid cells in the slots on the right."
   ],
-  "quest.0000000000C11002.quest_desc": [
+  "quest.0000000000F11002.quest_desc": [
     "Each player receives this cell through the personal advancement. Open the advancement screen to check your own progress."
   ],
-  "quest.0000000000C11003.quest_desc": [
+  "quest.0000000000F11003.quest_desc": [
     "Each player receives this cell through the personal advancement. Open the advancement screen to check your own progress."
   ],
-  "quest.0000000000C11004.quest_desc": [
+  "quest.0000000000F11004.quest_desc": [
     "Each player receives this cell through the personal advancement. Open the advancement screen to check your own progress."
   ],
-  "quest.0000000000C11005.quest_desc": [
+  "quest.0000000000F11005.quest_desc": [
     "Each player receives this cell through the personal advancement. Open the advancement screen to check your own progress."
   ],
-  "quest.0000000000C11006.quest_desc": [
+  "quest.0000000000F11006.quest_desc": [
     "Scan a Data Access Hatch to unlock the Data Bank. Click the research task to view your team's progress."
   ]
 }

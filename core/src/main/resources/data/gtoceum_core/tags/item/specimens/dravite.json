@@ -1,0 +1,72 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_dravite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_dravite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_dravite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_dravite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_dravite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_dravite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_dravite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:dravite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:dravite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_dravite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_dravite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:dravite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_dravite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_dravite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_dravite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_dravite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:dravite_ore",
+      "required": false
+    }
+  ]
+}

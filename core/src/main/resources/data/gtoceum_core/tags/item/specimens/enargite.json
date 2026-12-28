@@ -1,0 +1,56 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_enargite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_enargite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_enargite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_enargite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_enargite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_enargite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_enargite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:enargite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:enargite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_enargite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_enargite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:netherrack_enargite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:venus_stone_enargite_ore",
+      "required": false
+    }
+  ]
+}

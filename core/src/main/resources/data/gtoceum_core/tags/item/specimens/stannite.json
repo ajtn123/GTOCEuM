@@ -1,0 +1,60 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_stannite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_stannite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_stannite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_stannite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_stannite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_stannite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_stannite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:stannite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:stannite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_stannite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_stannite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:deepslate_stannite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:ganymede_stone_stannite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:moon_stone_stannite_ore",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_petalite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_petalite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_petalite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_petalite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_petalite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_petalite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_petalite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:petalite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:petalite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_petalite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_petalite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:petalite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_petalite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_petalite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_petalite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_petalite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:ceres_stone_petalite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:deepslate_petalite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:ganymede_stone_petalite_ore",
+      "required": false
+    }
+  ]
+}

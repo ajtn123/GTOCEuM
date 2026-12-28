@@ -1,0 +1,64 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_peridot",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_peridot_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_peridot_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_peridot_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_peridot_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_peridot_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_peridot_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:peridot_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:peridot_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_peridot_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_peridot_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_peridot_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_peridot_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:endstone_peridot_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:io_stone_peridot_ore",
+      "required": false
+    }
+  ]
+}

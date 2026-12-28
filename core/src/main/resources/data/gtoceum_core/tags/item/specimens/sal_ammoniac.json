@@ -1,0 +1,56 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_sal_ammoniac",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_sal_ammoniac_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_sal_ammoniac_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_sal_ammoniac_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_sal_ammoniac_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_sal_ammoniac_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_sal_ammoniac_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:sal_ammoniac_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:sal_ammoniac_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_sal_ammoniac_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_sal_ammoniac_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:io_stone_sal_ammoniac_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:netherrack_sal_ammoniac_ore",
+      "required": false
+    }
+  ]
+}

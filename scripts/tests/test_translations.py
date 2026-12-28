@@ -166,6 +166,20 @@ class QuestFiles(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'magic has no title'):
             self.files()
 
+    def test_chapter_groups_are_localized_and_own_their_chapters(self):
+        group = '0000000000A00000'
+        (self.folder / 'chapter_groups.json5').write_text(json.dumps({'chapter_groups': [{'id': group}]}))
+        with self.assertRaisesRegex(ValueError, 'Missing chapter group title'):
+            self.files()
+        files = self.files(quests__chapter_groups__A00000__title='Technology')
+        self.assertEqual(json.loads(files[self.folder / 'lang/en_us/chapter_group.json5']),
+                         {'chapter_group.0000000000A00000.title': 'Technology'})
+        chapter = {'id': '0000000000A10000', 'group': group, 'quests': []}
+        translations.check_ids({'tech': chapter}, [group])
+        for groups in ([group, group], [], ['0000000000B00000'], ['0000000000A10000']):
+            with self.subTest(groups=groups), self.assertRaises(ValueError):
+                translations.check_ids({'tech': chapter}, groups)
+
     def test_ids_follow_the_chapter(self):
         def check(*ids, tasks=(), rewards=()):
             first, *quests = ['0' * 10 + id for id in ids]

@@ -1,0 +1,64 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_periclase",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_periclase_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_periclase_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_periclase_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_periclase_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_periclase_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_periclase_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:periclase_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:periclase_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_periclase_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_periclase_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:basalt_periclase_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:blackstone_periclase_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:periclase_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:venus_stone_periclase_ore",
+      "required": false
+    }
+  ]
+}

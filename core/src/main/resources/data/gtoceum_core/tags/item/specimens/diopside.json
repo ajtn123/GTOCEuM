@@ -1,0 +1,84 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_diopside",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_diopside_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_diopside_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_diopside_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_diopside_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_diopside_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_diopside_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:diopside_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:diopside_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_diopside_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_diopside_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:diopside_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_diopside_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_diopside_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_diopside_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_diopside_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:basalt_diopside_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:blackstone_diopside_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:deepslate_diopside_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:diopside_ore",
+      "required": false
+    }
+  ]
+}

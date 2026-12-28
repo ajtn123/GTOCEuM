@@ -1,0 +1,60 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_hokutolite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_hokutolite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_hokutolite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_hokutolite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_hokutolite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_hokutolite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_hokutolite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:hokutolite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:hokutolite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_hokutolite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_hokutolite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_hokutolite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_hokutolite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:io_stone_hokutolite_ore",
+      "required": false
+    }
+  ]
+}

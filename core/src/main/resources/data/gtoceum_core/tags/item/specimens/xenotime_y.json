@@ -1,0 +1,88 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_xenotime_y",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_xenotime_y_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_xenotime_y_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_xenotime_y_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_xenotime_y_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_xenotime_y_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_xenotime_y_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:xenotime_y_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:xenotime_y_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_xenotime_y_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_xenotime_y_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:xenotime_y_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_xenotime_y_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_xenotime_y_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_xenotime_y_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_xenotime_y_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:endstone_xenotime_y_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:ganymede_stone_xenotime_y_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:glacio_stone_xenotime_y_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:moon_stone_xenotime_y_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:xenotime_y_ore",
+      "required": false
+    }
+  ]
+}

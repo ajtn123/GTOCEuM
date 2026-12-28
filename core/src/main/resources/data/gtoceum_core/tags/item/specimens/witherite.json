@@ -1,0 +1,52 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_witherite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_witherite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_witherite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_witherite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_witherite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_witherite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_witherite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:witherite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:witherite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_witherite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_witherite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:witherite_ore",
+      "required": false
+    }
+  ]
+}

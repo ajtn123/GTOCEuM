@@ -1,0 +1,72 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_tremolite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_tremolite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_tremolite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_tremolite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_tremolite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_tremolite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_tremolite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tremolite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tremolite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_tremolite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_tremolite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tremolite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_tremolite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_tremolite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_tremolite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_tremolite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:deepslate_tremolite_ore",
+      "required": false
+    }
+  ]
+}

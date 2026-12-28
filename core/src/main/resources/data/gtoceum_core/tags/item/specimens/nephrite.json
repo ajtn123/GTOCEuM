@@ -1,0 +1,68 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_nephrite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_nephrite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_nephrite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_nephrite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_nephrite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_nephrite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_nephrite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:nephrite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:nephrite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_nephrite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_nephrite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_nephrite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_nephrite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:deepslate_nephrite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:nephrite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:titan_stone_nephrite_ore",
+      "required": false
+    }
+  ]
+}

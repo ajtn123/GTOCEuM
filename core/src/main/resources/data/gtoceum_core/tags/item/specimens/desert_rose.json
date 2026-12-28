@@ -1,0 +1,64 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_desert_rose",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_desert_rose_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_desert_rose_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_desert_rose_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_desert_rose_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_desert_rose_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_desert_rose_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:desert_rose_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:desert_rose_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_desert_rose_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_desert_rose_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_desert_rose_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_desert_rose_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:desert_rose_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:mars_stone_desert_rose_ore",
+      "required": false
+    }
+  ]
+}

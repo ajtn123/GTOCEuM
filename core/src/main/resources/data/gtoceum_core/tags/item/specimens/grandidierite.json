@@ -1,0 +1,72 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_grandidierite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_grandidierite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_grandidierite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_grandidierite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_grandidierite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_grandidierite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_grandidierite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:grandidierite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:grandidierite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_grandidierite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_grandidierite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:grandidierite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_grandidierite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_grandidierite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_grandidierite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_grandidierite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:living_rock_grandidierite_ore",
+      "required": false
+    }
+  ]
+}

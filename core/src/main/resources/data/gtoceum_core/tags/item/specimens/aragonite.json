@@ -1,0 +1,72 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_aragonite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_aragonite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_aragonite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_aragonite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_aragonite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_aragonite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_aragonite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:aragonite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:aragonite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_aragonite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_aragonite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:aragonite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_aragonite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_aragonite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_aragonite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_aragonite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:aragonite_ore",
+      "required": false
+    }
+  ]
+}

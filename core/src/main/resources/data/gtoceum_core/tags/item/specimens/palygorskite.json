@@ -1,0 +1,52 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_palygorskite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_palygorskite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_palygorskite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_palygorskite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_palygorskite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_palygorskite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_palygorskite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:palygorskite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:palygorskite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_palygorskite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_palygorskite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:ceres_stone_palygorskite_ore",
+      "required": false
+    }
+  ]
+}

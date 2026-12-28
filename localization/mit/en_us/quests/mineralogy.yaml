@@ -1,0 +1,1610 @@
+# SPDX-License-Identifier: MIT
+
+quests:
+  mineralogy:
+    title: Mineralogy
+
+    # Field guide
+    E11001:
+      title: Field notebook
+      quest_subtitle: Natural History · Mineralogy
+      quest_desc:
+        - Pick up one identifiable sample to record it for your team. Ore blocks, raw ore, crushed ore and named gems count. Keep the sample or process it afterward. These quests take nothing.
+        - Start anywhere. The two rows here cover field methods. The round icons nearby are individual specimens. Open a bundle to see which finds complete that collection.
+        - The Y ranges describe possible vein centres. A body can extend past them. Diamond frames mark three optional finds. Tick this page when you’re ready to explore.
+    E11002:
+      title: Reading the ground
+      quest_subtitle: Field methods · Surface indicators
+      quest_desc:
+        - Look for loose mineral rocks on the surface. Mark the spot, then cut a stairway down beside it. The rock is a clue to what lies nearby. It does not reveal the vein’s exact depth.
+        - In Dripstone Caves, White Cliffs or White Mesa, a Zincite indicator can lead you to a Fluorescent Zinc Lens. Tick this note after examining a surface clue.
+    E11003:
+      title: A cut through a vein
+      quest_subtitle: Field methods · Bodies, bands and traces
+      quest_desc:
+        - Expose a short cross section. First identify the main ore, then look for bands of a second mineral. Trace minerals occupy fewer sites. A pocket forms a small cluster only in some veins.
+        - Open the vein recipe in JEI and hover over its minerals for field clues. Some deposits need a particular biome. Tick this note once you can identify two parts of a vein.
+    E11004:
+      title: A closer look
+      quest_subtitle: Field methods · LV prospector
+      quest_desc:
+        - Obtain an LV Ore Prospector. Charge it and scan near a surface indicator. Move and scan again to narrow down the target before opening a shaft.
+        - Use a local scan to check what remains in the rock. A map of an old discovery can outlast the deposit itself.
+    E11005:
+      title: Under ultraviolet light
+      quest_subtitle: Field methods · Blacklight
+      quest_desc:
+        - Obtain a GregTech Blacklight and use it on an exposed ore block. Willemite flashes green, Calcite orange-red and Fluorite violet. The reading leaves the block intact.
+        - Compare two faces in a Fluorescent Zinc Lens. For the violet reaction, try an Oxidised Lead Contact.
+    E11006:
+      title: Before the final grind
+      quest_subtitle: Field methods · Preserving varieties
+      quest_desc:
+        - Obtain an LV Ore Washing Plant. Keep a named sample before the last processing step. Aquamarine and Morganite both yield Beryl dust. The dust alone cannot identify which variety you held.
+        - The same rule applies to Moss Agate. Its catalog path runs through Agate and Chalcedony to Quartz.
+    E11007:
+      title: A single borehole
+      quest_subtitle: Field methods · Steam sampling
+      quest_desc:
+        - Obtain a low-pressure steam miner. With a regular compass, review a shaft plan and request a survey. The steam machine samples the column directly beneath its drill.
+        - An empty column can pass beside a rich vein. Try another position before leaving the area.
+    E11008:
+      title: Marking a site
+      quest_subtitle: Field methods · Compass and survey
+      quest_desc:
+        - Obtain a regular compass. Sneak and use it on the ground to mark a pit centre, then use it on a powered miner. Select the marked site, review the plan and inspect its outline.
+        - Survey before starting. LV and MV machines list mineral names from the planned area. A report is a snapshot. Review it again if another miner has worked here.
+    E11009:
+      title: Cut and refill
+      quest_subtitle: Field methods · Open pits
+      quest_desc:
+        - Obtain the MV Digital Miner. Choose an open pit to expose an entire cross section. Each bench is four blocks deep and steps inward by two blocks on each side. Leave space for spoil.
+        - Place a chest against the controller and choose that side as the feed. Supply blocks of your choice for backfill. Starting backfill early ends the cut.
+    E1100A:
+      title: Reading a density map
+      quest_subtitle: Field methods · HV survey
+      quest_desc:
+        - Obtain an HV Miner and compare the initial estimate with a fresh survey. The 8 × 8 map helps you choose where to dig. IV and higher machines can also show eight depth slices.
+        - Rare pockets are omitted from survey totals. Even a familiar deposit deserves a second look.
+    E1100B:
+      title: Leads from orbit
+      quest_subtitle: Field methods · Satellite prospecting
+      quest_desc:
+        - Obtain a Satellite Control Center. Use a compass on the formed, enabled controller with Dimension Data or a destination chip in your off hand. Leave the off hand empty for the current world.
+        - The satellite predicts industrial deposits. Confirm a lead on the ground before moving equipment. Terrain, previous mining and tiny collectible pockets are beyond the satellite’s report.
+    E1100C:
+      title: Keeper of the collection
+      quest_subtitle: Fourteen collections · 210 specimens
+      quest_desc:
+        - Complete the fourteen bundle entries and sign the register. Your team has documented every ordinary specimen, from the Overworld to the Saturn Ring.
+        - Red Beryl, Taaffeite and Grandidierite each have their own diamond frame. They remain optional even here.
+
+    # Meteorites, elements and curiosities
+    E11100:
+      title: Meteorites, elements and curiosities
+      quest_subtitle: Collection 1 · 8 specimens
+      quest_desc:
+        - Compare the metal-rich edges of Saturn Ring meteorites with the carbon deposits of the Overworld. This case also holds Amber, an organic specimen, and Chert, a rock.
+        - Record all 8 specimens in this case, then tick the bundle to seal your collection.
+    E11101:
+      title: Kamacite
+      quest_subtitle: Meteorites, elements and curiosities · Mineral species
+      quest_desc:
+        - Mercury · Iron and Nickel Blebs · Y 4–36 · bands
+        - Saturn Ring · Meteorites · outer fringe
+        - At a metallic meteorite, compare the outer grains with Taenite. Both can occur on the same rim.
+    E11102:
+      title: Taenite
+      quest_subtitle: Meteorites, elements and curiosities · Mineral species
+      quest_desc:
+        - Mercury · Iron and Nickel Blebs · Y 4–36 · bands
+        - Saturn Ring · Meteorites · outer fringe
+        - Follow a second band through the nickel deposit. Kamacite can turn up in the same body, and each has its own entry.
+    E11103:
+      title: Schreibersite
+      quest_subtitle: Meteorites, elements and curiosities · Mineral species
+      quest_desc:
+        - Saturn Ring · Meteorites · outer fringe
+        - Only natural meteorites in the Saturn Ring carry this specimen. Work around the outside of the body first. Summoning an Ars meteorite at home cannot produce it.
+    E11104:
+      title: Troilite
+      quest_subtitle: Meteorites, elements and curiosities · Mineral species
+      quest_desc:
+        - Moon · Dark Mare Flows · Y 8–36 · bands
+        - Saturn Ring · Meteorites · outer fringe
+        - On the Moon, compare the dark layers with Pigeonite and Fayalite. A later trip to the Saturn Ring offers another chance.
+    E11105:
+      title: Moissanite
+      quest_subtitle: Meteorites, elements and curiosities · Mineral species
+      quest_desc:
+        - Moon (Moon Craters) · Shocked Crater Ring · Y 14–48 · traces
+        - Saturn Ring · Meteorites · outer fringe
+        - Try the rim of a lunar crater before travelling to the Saturn Ring. The Solar Surface also carries small amounts around Tartarite.
+    E11106:
+      title: Carbonado
+      quest_subtitle: Meteorites, elements and curiosities · Variety of Diamond
+      quest_desc:
+        - Overworld · Diamond Pipe · Y -56–-30 · traces
+        - The End (End Highlands) · Shattered Island Ring · Y 32–54 · traces
+        - Record the named variety before refining. The final dust is Diamond dust.
+    E11107:
+      title: Amber
+      quest_subtitle: Meteorites, elements and curiosities · Organic specimen
+      quest_desc:
+        - Overworld (Swamp) · Bog Iron · Y 32–58 · traces
+        - Alfheim · Anima Leyline · Y 21–100 · fringe
+        - Amber is the organic specimen in this collection. Search the wetland deposits before trying the high edges of the Alfheim leyline.
+    E11108:
+      title: Chert
+      quest_subtitle: Meteorites, elements and curiosities · Rock
+      quest_desc:
+        - Overworld · Coal Measures · Y 14–104 · bands
+        - Ancient World · Certus Quartz deposits · fringe
+        - Chert is a rock. Look along the beds beside coal, or inspect the fringe around Certus Quartz in the Ancient World.
+
+    # Quartz and its relatives
+    E11200:
+      title: Quartz and its relatives
+      quest_subtitle: Collection 2 · 17 specimens
+      quest_desc:
+        - Follow a variety through its parents. Moss Agate belongs to Agate, then Chalcedony, then Quartz. Coesite and Stishovite have their own entries.
+        - Record all 17 specimens in this case, then tick the bundle to seal your collection.
+    E11201:
+      title: Quartz
+      quest_subtitle: Quartz and its relatives · Mineral species
+      quest_desc:
+        - Overworld · Tin Pegmatite · Y 14–62 · bands
+        - Nether · Molybdenum Stockwork · Y 20–48 · bands
+        - Look for Quartz beside tin and save the named sample. Nether Quartz and Certus Quartz have different identities.
+    E11202:
+      title: Milky Quartz
+      quest_subtitle: Quartz and its relatives · Variety of Quartz
+      quest_desc:
+        - Overworld · Coal Measures · Y 14–104 · bands
+        - Nether · Quartz Reef · Y 42–80 · bands
+        - Record the named variety before refining. The final dust is Quartz dust.
+    E11203:
+      title: Rose Quartz
+      quest_subtitle: Quartz and its relatives · Variety of Quartz
+      quest_desc:
+        - Overworld · Tin Pegmatite · Y 14–62 · bands
+        - Alfheim (Dreamwood Forest) · Dreamwood Agates · Y 12–45 · bands
+        - A tin expedition can start your Quartz collection. Follow the bands away from the main Cassiterite and Tin.
+        - Record the named variety before refining. The final dust is Quartz dust.
+    E11204:
+      title: Citrine
+      quest_subtitle: Quartz and its relatives · Variety of Quartz
+      quest_desc:
+        - Pluto · Violet Quartz Chambers · Y 20–52 · traces
+        - While exploring Violet Quartz Chambers, look for Ametrine and Sugilite in the same deposit.
+        - Record the named variety before refining. The final dust is Quartz dust.
+    E11205:
+      title: Ametrine
+      quest_subtitle: Quartz and its relatives · Variety of Quartz
+      quest_desc:
+        - Pluto · Violet Quartz Chambers · Y 20–52 · bands
+        - Pluto · Opal Bands · Y 6–42 · traces
+        - Record the named variety before refining. The final dust is Quartz dust.
+    E11206:
+      title: Tiger’s Eye
+      quest_subtitle: Quartz and its relatives · Variety of Quartz
+      quest_desc:
+        - Ancient World · Certus Quartz deposits · fringe
+        - The Ancient World’s Certus deposits have a silica fringe. Look around the edge before moving the drill to the next deposit.
+        - Record the named variety before refining. The final dust is Quartz dust.
+    E11207:
+      title: Chalcedony
+      quest_subtitle: Quartz and its relatives · Variety of Quartz
+      quest_desc:
+        - Overworld · Coal Measures · Y 14–104 · bands
+        - Nether · Barite Roof · Y 80–114 · bands
+        - Record the named variety before refining. The final dust is Quartz dust.
+    E11208:
+      title: Carnelian
+      quest_subtitle: Quartz and its relatives · Variety of Chalcedony
+      quest_desc:
+        - Overworld · Coal Measures · Y 14–104 · traces
+        - While exploring Coal Measures, look for Agate and Chert in the same deposit.
+        - Related forms · Carnelian → Chalcedony → Quartz
+        - Record the named variety before refining. The final dust is Quartz dust.
+    E11209:
+      title: Chrysoprase
+      quest_subtitle: Quartz and its relatives · Variety of Chalcedony
+      quest_desc:
+        - Alfheim (Dreamwood Forest) · Dreamwood Agates · Y 12–45 · bands
+        - Barnarda C · Heavy Black Sands · Y 12–44 · bands
+        - Related forms · Chrysoprase → Chalcedony → Quartz
+        - Record the named variety before refining. The final dust is Quartz dust.
+    E1120A:
+      title: Agate
+      quest_subtitle: Quartz and its relatives · Variety of Chalcedony
+      quest_desc:
+        - Overworld · Coal Measures · Y 14–104 · traces
+        - Overworld (River) · Buried Placer · Y 26–55 · traces
+        - Related forms · Agate → Chalcedony → Quartz
+        - Record the named variety before refining. The final dust is Quartz dust.
+    E1120B:
+      title: Moss Agate
+      quest_subtitle: Quartz and its relatives · Variety of Agate
+      quest_desc:
+        - Alfheim (Dreamwood Forest) · Dreamwood Agates · Y 12–45 · main body
+        - In the Dreamwood Forest, follow the green pods to their tips. Amazonite can occur there as a trace.
+        - Related forms · Moss Agate → Agate → Chalcedony → Quartz
+        - Record the named variety before refining. The final dust is Quartz dust.
+    E1120C:
+      title: Onyx
+      quest_subtitle: Quartz and its relatives · Variety of Chalcedony
+      quest_desc:
+        - Otherside · Resonant Fault · Y -64–0 · bands
+        - Ancient World · Certus Quartz deposits · fringe
+        - Related forms · Onyx → Chalcedony → Quartz
+        - Record the named variety before refining. The final dust is Quartz dust.
+    E1120D:
+      title: Sardonyx
+      quest_subtitle: Quartz and its relatives · Variety of Onyx
+      quest_desc:
+        - Ancient World · Certus Quartz deposits · fringe
+        - Look around the Certus deposit for bands of Onyx and keep the red variety separate. They share a parent after processing.
+        - Related forms · Sardonyx → Onyx → Chalcedony → Quartz
+        - Record the named variety before refining. The final dust is Quartz dust.
+    E1120E:
+      title: Coesite
+      quest_subtitle: Quartz and its relatives · Mineral species
+      quest_desc:
+        - The End (End Highlands) · Shattered Island Ring · Y 32–54 · bands
+        - Moon (Moon Craters) · Shocked Crater Ring · Y 14–48 · main body
+        - Compare the two impact sites. Coesite occurs in bands in the End and in the main body of the lunar ring.
+    E1120F:
+      title: Stishovite
+      quest_subtitle: Quartz and its relatives · Mineral species
+      quest_desc:
+        - The End (End Highlands) · Shattered Island Ring · Y 32–54 · main body
+        - Moon (Moon Craters) · Shocked Crater Ring · Y 14–48 · bands
+        - Reverse the search for Coesite. Check the main body in the End and the bands on the Moon.
+    E11210:
+      title: Cristobalite
+      quest_subtitle: Quartz and its relatives · Mineral species
+      quest_desc:
+        - Venus (Infernal Venus Barrens) · Obsidian Cavities · Y 18–42 · bands
+        - Venus · Sulfur Domes · Y 10–38 · bands
+        - While exploring Obsidian Cavities, look for Tridymite and Sanidine in the same deposit.
+    E11211:
+      title: Tridymite
+      quest_subtitle: Quartz and its relatives · Mineral species
+      quest_desc:
+        - Venus (Infernal Venus Barrens) · Obsidian Cavities · Y 18–42 · bands
+        - Venus · Sulfur Domes · Y 10–38 · traces
+        - While exploring Obsidian Cavities, look for Cristobalite and Sanidine in the same deposit.
+
+    # Sulfides and sulfosalts
+    E11300:
+      title: Sulfides and sulfosalts
+      quest_subtitle: Collection 3 · 22 specimens
+      quest_desc:
+        - A silver deposit can hold both Proustite and Pyrargyrite. Check the bands as well as the main body, and keep a sample of each before processing the lot.
+        - Record all 22 specimens in this case, then tick the bundle to seal your collection.
+    E11301:
+      title: Acanthite
+      quest_subtitle: Sulfides and sulfosalts · Mineral species
+      quest_desc:
+        - Overworld · Ruby Silver · Y -40–-12 · main body
+        - Ceres · Ostrum Feeder · Y -42–-12 · traces
+        - While exploring Ruby Silver, look for Proustite and Sylvanite in the same deposit.
+    E11302:
+      title: Argentite
+      quest_subtitle: Sulfides and sulfosalts · Mineral species
+      quest_desc:
+        - Io · Sulfur Vent Field · Y 10–38 · traces
+        - While exploring Sulfur Vent Field, look for Hokutolite and Sal Ammoniac in the same deposit.
+    E11303:
+      title: Proustite
+      quest_subtitle: Sulfides and sulfosalts · Mineral species
+      quest_desc:
+        - Overworld · Ruby Silver · Y -40–-12 · bands
+        - While exploring Ruby Silver, look for Sylvanite and Pyrargyrite in the same deposit.
+    E11304:
+      title: Pyrargyrite
+      quest_subtitle: Sulfides and sulfosalts · Mineral species
+      quest_desc:
+        - Overworld · Ruby Silver · Y -40–-12 · bands
+        - Barnarda C · Silver and Antimony · Y -12–34 · traces
+        - While exploring Ruby Silver, look for Proustite and Sylvanite in the same deposit.
+    E11305:
+      title: Calaverite
+      quest_subtitle: Sulfides and sulfosalts · Mineral species
+      quest_desc:
+        - Venus · Molybdenum Pipes · Y 12–45 · traces
+        - Venus · Lead and Silver Furnace · Y -26–10 · traces
+        - A gold-bearing find on Venus. Keep one piece before processing the rest for its silver and gold byproducts.
+    E11306:
+      title: Sylvanite
+      quest_subtitle: Sulfides and sulfosalts · Mineral species
+      quest_desc:
+        - Overworld · Ruby Silver · Y -40–-12 · traces
+        - Check the traces before leaving the silver vein. This material can also yield silver and gold during ore processing.
+    E11307:
+      title: Covellite
+      quest_subtitle: Sulfides and sulfosalts · Mineral species
+      quest_desc:
+        - Overworld · Deep Copper Roots · Y -46–-10 · bands
+        - Mars · Copper Fractures · Y -30–6 · traces
+        - While exploring Deep Copper Roots, look for Digenite and Cubanite in the same deposit.
+    E11308:
+      title: Digenite
+      quest_subtitle: Sulfides and sulfosalts · Mineral species
+      quest_desc:
+        - Overworld · Deep Copper Roots · Y -46–-10 · bands
+        - While exploring Deep Copper Roots, look for Cubanite and Bournonite in the same deposit.
+    E11309:
+      title: Cubanite
+      quest_subtitle: Sulfides and sulfosalts · Mineral species
+      quest_desc:
+        - Overworld · Deep Copper Roots · Y -46–-10 · traces
+        - While exploring Deep Copper Roots, look for Digenite and Bournonite in the same deposit.
+    E1130A:
+      title: Enargite
+      quest_subtitle: Sulfides and sulfosalts · Mineral species
+      quest_desc:
+        - Nether · Antimony Chimney · Y 76–114 · bands
+        - Venus · Lead and Silver Furnace · Y -26–10 · bands
+        - While exploring Antimony Chimney, look for Tenorite in the same deposit.
+    E1130B:
+      title: Bournonite
+      quest_subtitle: Sulfides and sulfosalts · Mineral species
+      quest_desc:
+        - Overworld · Deep Copper Roots · Y -46–-10 · traces
+        - While exploring Deep Copper Roots, look for Digenite and Cubanite in the same deposit.
+    E1130C:
+      title: Stannite
+      quest_subtitle: Sulfides and sulfosalts · Mineral species
+      quest_desc:
+        - Overworld · Tin Greisen · Y -44–-12 · main body
+        - Moon · Tin-Rich Ejecta · Y 12–60 · bands
+        - While exploring Tin Greisen, look for Arsenopyrite and Bismuthinite in the same deposit.
+    E1130D:
+      title: Pyrrhotite
+      quest_subtitle: Sulfides and sulfosalts · Mineral species
+      quest_desc:
+        - Io · Sulfidised Iron · Y 4–40 · main body
+        - Overworld · Nickel Sulfide Keel · Y -38–-10 · bands
+        - Work from the thicker centre toward the thinning margins.
+    E1130E:
+      title: Marcasite
+      quest_subtitle: Sulfides and sulfosalts · Mineral species
+      quest_desc:
+        - Titan · Tar Seams · Y 20–54 · bands
+        - Titan · Ironstone Nodules · Y 8–46 · bands
+        - While exploring Tar Seams, look for Amber in the same deposit.
+    E1130F:
+      title: Arsenopyrite
+      quest_subtitle: Sulfides and sulfosalts · Mineral species
+      quest_desc:
+        - Overworld · Tin Greisen · Y -44–-12 · bands
+        - Ganymede · Nickel Nodules · Y -20–28 · bands
+        - While exploring Tin Greisen, look for Stannite and Bismuthinite in the same deposit.
+    E11310:
+      title: Orpiment
+      quest_subtitle: Sulfides and sulfosalts · Mineral species
+      quest_desc:
+        - Nether · Sulfur Fumarole · Y 12–34 · bands
+        - Io · Sulfur Vent Field · Y 10–38 · bands
+        - While exploring Sulfur Fumarole, look for Greenockite and Enargite in the same deposit.
+    E11311:
+      title: Nickeline
+      quest_subtitle: Sulfides and sulfosalts · Mineral species
+      quest_desc:
+        - Overworld · Nickel Sulfide Keel · Y -38–-10 · traces
+        - Mercury · Manganese Root · Y -46–-12 · bands
+        - While exploring Nickel Sulfide Keel, look for Erythrite and Millerite in the same deposit.
+    E11312:
+      title: Millerite
+      quest_subtitle: Sulfides and sulfosalts · Mineral species
+      quest_desc:
+        - Overworld · Nickel Sulfide Keel · Y -38–-10 · bands
+        - Ceres · Altered Ultramafics · Y 0–36 · traces
+        - While exploring Nickel Sulfide Keel, look for Erythrite and Nickeline in the same deposit.
+    E11313:
+      title: Alabandite
+      quest_subtitle: Sulfides and sulfosalts · Mineral species
+      quest_desc:
+        - Mercury · Manganese Root · Y -46–-12 · bands
+        - While exploring Manganese Root, look for Hausmannite and Nickeline in the same deposit.
+    E11314:
+      title: Bismuthinite
+      quest_subtitle: Sulfides and sulfosalts · Mineral species
+      quest_desc:
+        - Overworld · Tin Greisen · Y -44–-12 · bands
+        - Venus · Molybdenum Pipes · Y 12–45 · bands
+        - While exploring Tin Greisen, look for Stannite and Arsenopyrite in the same deposit.
+    E11315:
+      title: Greenockite
+      quest_subtitle: Sulfides and sulfosalts · Mineral species
+      quest_desc:
+        - Nether · Sulfur Fumarole · Y 12–34 · traces
+        - While exploring Sulfur Fumarole, look for Enargite and Sal Ammoniac in the same deposit.
+    E11316:
+      title: Wurtzite
+      quest_subtitle: Sulfides and sulfosalts · Mineral species
+      quest_desc:
+        - Nether · Molybdenum Stockwork · Y 20–48 · traces
+        - Venus · Lead and Silver Furnace · Y -26–10 · traces
+        - While exploring Molybdenum Stockwork, look for Quartz in the same deposit.
+
+    # Oxides and hydroxides
+    E11400:
+      title: Oxides and hydroxides
+      quest_subtitle: Collection 4 · 24 specimens
+      quest_desc:
+        - Look for the two colours of Spinel and for the named varieties of Chrysoberyl. The extremely rare Taaffeite has a separate entry by the field notebook.
+        - Record all 24 specimens in this case, then tick the bundle to seal your collection.
+    E11401:
+      title: Corundum
+      quest_subtitle: Oxides and hydroxides · Mineral species
+      quest_desc:
+        - Overworld · Corundum Belt · Y -42–-10 · bands
+        - Solar Surface · Tartarite deposits · fringe
+        - Searching this belt also gives you a chance at Taaffeite. Each separate vein gets one pocket roll.
+    E11402:
+      title: Chrysoberyl
+      quest_subtitle: Oxides and hydroxides · Mineral species
+      quest_desc:
+        - Titan · Cat’s-Eye Belt · Y -42–-10 · main body
+        - While exploring Cat’s-Eye Belt, look for Cat’s Eye and Painite in the same deposit.
+    E11403:
+      title: Alexandrite
+      quest_subtitle: Oxides and hydroxides · Variety of Chrysoberyl
+      quest_desc:
+        - Alfheim · Dragonstone Garden · Y 24–74 · traces
+        - While exploring Dragonstone Garden, look for Morganite and Aquamarine in the same deposit.
+        - Record the named variety before refining. The final dust is Chrysoberyl dust.
+    E11404:
+      title: Cat’s Eye
+      quest_subtitle: Oxides and hydroxides · Variety of Chrysoberyl
+      quest_desc:
+        - Titan · Cat’s-Eye Belt · Y -42–-10 · bands
+        - While exploring Cat’s-Eye Belt, look for Chrysoberyl and Painite in the same deposit.
+        - Record the named variety before refining. The final dust is Chrysoberyl dust.
+    E11405:
+      title: Spinel
+      quest_subtitle: Oxides and hydroxides · Mineral species
+      quest_desc:
+        - The End · Chromite Keel · Y 24–58 · bands
+        - Nether (Basalt Deltas) · Blackstone Contact · Y 22–54 · traces
+        - While exploring Chromite Keel, look for Peridot in the same deposit.
+    E11406:
+      title: Cobalt-bearing Spinel
+      quest_subtitle: Oxides and hydroxides · Variety of Spinel
+      quest_desc:
+        - Otherside · Blue Crystal Chamber · Y 0–45 · traces
+        - While exploring Blue Crystal Chamber, look for Benitoite and Cavansite in the same deposit.
+        - Record the named variety before refining. The final dust is Spinel dust.
+    E11407:
+      title: Franklinite
+      quest_subtitle: Oxides and hydroxides · Mineral species
+      quest_desc:
+        - Overworld (Dripstone Caves) · Fluorescent Zinc Lens · Y 12–42 · main body
+        - Look for Zincite on the surface. The fluorescent lens also occurs in White Cliffs and White Mesa. Its green fluorescence comes from nearby Willemite.
+    E11408:
+      title: Hausmannite
+      quest_subtitle: Oxides and hydroxides · Mineral species
+      quest_desc:
+        - Mercury · Manganese Root · Y -46–-12 · bands
+        - While exploring Manganese Root, look for Alabandite and Nickeline in the same deposit.
+    E11409:
+      title: Cuprite
+      quest_subtitle: Oxides and hydroxides · Mineral species
+      quest_desc:
+        - Overworld (Badlands) · Oxidised Copper Cap · Y 20–54 · main body
+        - While exploring Oxidised Copper Cap, look for Tenorite and Dioptase in the same deposit.
+    E1140A:
+      title: Tenorite
+      quest_subtitle: Oxides and hydroxides · Mineral species
+      quest_desc:
+        - Overworld (Badlands) · Oxidised Copper Cap · Y 20–54 · bands
+        - Nether · Antimony Chimney · Y 76–114 · traces
+        - While exploring Oxidised Copper Cap, look for Cuprite and Dioptase in the same deposit.
+    E1140B:
+      title: Litharge
+      quest_subtitle: Oxides and hydroxides · Mineral species
+      quest_desc:
+        - Venus · Lead and Silver Furnace · Y -26–10 · bands
+        - While exploring Lead and Silver Furnace, look for Calaverite and Wurtzite in the same deposit.
+    E1140C:
+      title: Lepidocrocite
+      quest_subtitle: Oxides and hydroxides · Mineral species
+      quest_desc:
+        - Overworld (Swamp) · Bog Iron · Y 32–58 · bands
+        - Mars · Rust Beds · Y 14–50 · bands
+        - While exploring Bog Iron, look for Ankerite and Vivianite in the same deposit.
+    E1140D:
+      title: Anatase
+      quest_subtitle: Oxides and hydroxides · Mineral species
+      quest_desc:
+        - Barnarda C · Red Laterite · Y 18–48 · traces
+        - While exploring Red Laterite, look for Diaspore and Boehmite in the same deposit.
+    E1140E:
+      title: Brookite
+      quest_subtitle: Oxides and hydroxides · Mineral species
+      quest_desc:
+        - Barnarda C · Heavy Black Sands · Y 12–44 · traces
+        - While exploring Heavy Black Sands, look for Pyrophyllite and Sunstone in the same deposit.
+    E1140F:
+      title: Perovskite
+      quest_subtitle: Oxides and hydroxides · Mineral species
+      quest_desc:
+        - Venus · Desh Feeder · Y -42–-10 · traces
+        - Io · Olivine Bombs · Y -18–12 · bands
+        - While exploring Desh Feeder, look for Periclase in the same deposit.
+    E11410:
+      title: Baddeleyite
+      quest_subtitle: Oxides and hydroxides · Mineral species
+      quest_desc:
+        - The End · Titanium Laterite · Y 24–60 · bands
+        - Moon · Uranium Fractures · Y 8–34 · traces
+        - While exploring Titanium Laterite, look for Columbite-(Fe) and Titanite in the same deposit.
+    E11411:
+      title: Columbite-(Fe)
+      quest_subtitle: Oxides and hydroxides · Mineral species
+      quest_desc:
+        - The End · Titanium Laterite · Y 24–60 · bands
+        - While exploring Titanium Laterite, look for Titanite and Monazite-(Ce) in the same deposit.
+    E11412:
+      title: Painite
+      quest_subtitle: Oxides and hydroxides · Mineral species
+      quest_desc:
+        - Titan · Cat’s-Eye Belt · Y -42–-10 · traces
+        - While exploring Cat’s-Eye Belt, look for Chrysoberyl and Cat’s Eye in the same deposit.
+    E11413:
+      title: Diaspore
+      quest_subtitle: Oxides and hydroxides · Mineral species
+      quest_desc:
+        - Overworld (Jungle) · Tropical Bauxite Cap · Y 26–58 · bands
+        - Barnarda C · Red Laterite · Y 18–48 · bands
+        - While exploring Tropical Bauxite Cap, look for Boehmite and Gibbsite in the same deposit.
+    E11414:
+      title: Boehmite
+      quest_subtitle: Oxides and hydroxides · Mineral species
+      quest_desc:
+        - Overworld (Jungle) · Tropical Bauxite Cap · Y 26–58 · bands
+        - Barnarda C · Red Laterite · Y 18–48 · main body
+        - While exploring Tropical Bauxite Cap, look for Diaspore and Gibbsite in the same deposit.
+    E11415:
+      title: Gibbsite
+      quest_subtitle: Oxides and hydroxides · Mineral species
+      quest_desc:
+        - Overworld (Jungle) · Tropical Bauxite Cap · Y 26–58 · main body
+        - Barnarda C · Red Laterite · Y 18–48 · main body
+        - While exploring Tropical Bauxite Cap, look for Diaspore and Boehmite in the same deposit.
+    E11416:
+      title: Brucite
+      quest_subtitle: Oxides and hydroxides · Mineral species
+      quest_desc:
+        - Overworld · Serpentinised Mantle · Y -34–-10 · bands
+        - Ceres · Hydrated Clay Beds · Y -30–8 · bands
+        - While exploring Serpentinised Mantle, look for Lizardite and Antigorite in the same deposit.
+    E11417:
+      title: Periclase
+      quest_subtitle: Oxides and hydroxides · Mineral species
+      quest_desc:
+        - Nether (Basalt Deltas) · Blackstone Contact · Y 22–54 · main body
+        - Venus · Desh Feeder · Y -42–-10 · main body
+        - While exploring Blackstone Contact, look for Hedenbergite and Phlogopite in the same deposit.
+    E11418:
+      title: Bunsenite
+      quest_subtitle: Oxides and hydroxides · Mineral species
+      quest_desc:
+        - Mercury · Calorite Core · Y -46–-14 · traces
+        - Barnarda C · Weathered Calorite · Y -40–-12 · bands
+        - While exploring Calorite Core, look for Pyrrhotite in the same deposit.
+
+    # Carbonates
+    E11500:
+      title: Carbonates
+      quest_subtitle: Collection 5 · 11 specimens
+      quest_desc:
+        - Start with the carbonate and iron deposits. One route follows manganese, another follows zinc. Read the individual entries for the best layer to expose.
+        - Record all 11 specimens in this case, then tick the bundle to seal your collection.
+    E11501:
+      title: Aragonite
+      quest_subtitle: Carbonates · Mineral species
+      quest_desc:
+        - Overworld (Dripstone Caves) · Cave Carbonates · Y 12–46 · bands
+        - Overworld (Desert) · Desert Rose Pan · Y 28–58 · traces
+        - While exploring Cave Carbonates, look for Strontianite and Witherite in the same deposit.
+    E11502:
+      title: Strontianite
+      quest_subtitle: Carbonates · Mineral species
+      quest_desc:
+        - Overworld (Dripstone Caves) · Cave Carbonates · Y 12–46 · bands
+        - While exploring Cave Carbonates, look for Witherite and Aragonite in the same deposit.
+    E11503:
+      title: Witherite
+      quest_subtitle: Carbonates · Mineral species
+      quest_desc:
+        - Overworld (Dripstone Caves) · Cave Carbonates · Y 12–46 · bands
+        - While exploring Cave Carbonates, look for Strontianite and Aragonite in the same deposit.
+    E11504:
+      title: Cerussite
+      quest_subtitle: Carbonates · Mineral species
+      quest_desc:
+        - Overworld · Oxidised Lead Contact · Y 8–38 · bands
+        - While exploring Oxidised Lead Contact, look for Anglesite and Crocoite in the same deposit.
+    E11505:
+      title: Smithsonite
+      quest_subtitle: Carbonates · Mineral species
+      quest_desc:
+        - Overworld · Zinc Replacement Front · Y 12–42 · main body
+        - While exploring Zinc Replacement Front, look for Hydrozincite and Adamite in the same deposit.
+    E11506:
+      title: Hydrozincite
+      quest_subtitle: Carbonates · Mineral species
+      quest_desc:
+        - Overworld · Zinc Replacement Front · Y 12–42 · bands
+        - While exploring Zinc Replacement Front, look for Smithsonite and Adamite in the same deposit.
+    E11507:
+      title: Siderite
+      quest_subtitle: Carbonates · Mineral species
+      quest_desc:
+        - Overworld (Swamp) · Bog Iron · Y 32–58 · main body
+        - Titan · Ironstone Nodules · Y 8–46 · main body
+        - While exploring Bog Iron, look for Ankerite and Lepidocrocite in the same deposit.
+    E11508:
+      title: Rhodochrosite
+      quest_subtitle: Carbonates · Mineral species
+      quest_desc:
+        - Titan · Ironstone Nodules · Y 8–46 · bands
+        - While exploring Ironstone Nodules, look for Marcasite and Chert in the same deposit.
+    E11509:
+      title: Dolomite
+      quest_subtitle: Carbonates · Mineral species
+      quest_desc:
+        - Overworld (Dripstone Caves) · Cave Carbonates · Y 12–46 · main body
+        - Ceres · Borate Brines · Y 16–44 · bands
+        - While exploring Cave Carbonates, look for Strontianite and Witherite in the same deposit.
+    E1150A:
+      title: Ankerite
+      quest_subtitle: Carbonates · Mineral species
+      quest_desc:
+        - Overworld (Swamp) · Bog Iron · Y 32–58 · bands
+        - While exploring Bog Iron, look for Lepidocrocite and Vivianite in the same deposit.
+    E1150B:
+      title: Azurite
+      quest_subtitle: Carbonates · Mineral species
+      quest_desc:
+        - Overworld (Badlands) · Oxidised Copper Cap · Y 20–54 · bands
+        - Mars · Copper Fractures · Y -30–6 · bands
+        - While exploring Oxidised Copper Cap, look for Cuprite and Tenorite in the same deposit.
+
+    # Salts and borates
+    E11600:
+      title: Salts and borates
+      quest_subtitle: Collection 6 · 8 specimens
+      quest_desc:
+        - Explore dry basins. A single cut across a salt bed can reveal several minerals in thin, closely spaced layers.
+        - Record all 8 specimens in this case, then tick the bundle to seal your collection.
+    E11601:
+      title: Carnallite
+      quest_subtitle: Salts and borates · Mineral species
+      quest_desc:
+        - Glacio · Frozen Salt Flats · Y 14–44 · main body
+        - While exploring Frozen Salt Flats, look for Epsomite and Polyhalite in the same deposit.
+    E11602:
+      title: Sal Ammoniac
+      quest_subtitle: Salts and borates · Mineral species
+      quest_desc:
+        - Nether · Sulfur Fumarole · Y 12–34 · bands
+        - Io · Sulfur Vent Field · Y 10–38 · bands
+        - While exploring Sulfur Fumarole, look for Greenockite and Enargite in the same deposit.
+    E11603:
+      title: Chlorargyrite
+      quest_subtitle: Salts and borates · Mineral species
+      quest_desc:
+        - Mars · Vanished Lakes · Y 12–48 · traces
+        - While exploring Vanished Lakes, look for Nitratine and Desert Rose in the same deposit.
+    E11604:
+      title: Atacamite
+      quest_subtitle: Salts and borates · Mineral species
+      quest_desc:
+        - Mars · Nitrate Channels · Y 14–50 · bands
+        - While exploring Nitrate Channels, look for Vanadinite and Nitratine in the same deposit.
+    E11605:
+      title: Nitratine
+      quest_subtitle: Salts and borates · Mineral species
+      quest_desc:
+        - Mars · Nitrate Channels · Y 14–50 · bands
+        - Mars · Vanished Lakes · Y 12–48 · bands
+        - While exploring Nitrate Channels, look for Atacamite and Vanadinite in the same deposit.
+    E11606:
+      title: Colemanite
+      quest_subtitle: Salts and borates · Mineral species
+      quest_desc:
+        - Overworld (Desert) · Desert Rose Pan · Y 28–58 · bands
+        - While exploring Desert Rose Pan, look for Aragonite and Ulexite in the same deposit.
+    E11607:
+      title: Kernite
+      quest_subtitle: Salts and borates · Mineral species
+      quest_desc:
+        - Ceres · Borate Brines · Y 16–44 · traces
+        - While exploring Borate Brines, look for Ulexite and Polyhalite in the same deposit.
+    E11608:
+      title: Ulexite
+      quest_subtitle: Salts and borates · Mineral species
+      quest_desc:
+        - Overworld (Desert) · Desert Rose Pan · Y 28–58 · bands
+        - Ceres · Borate Brines · Y 16–44 · bands
+        - While exploring Desert Rose Pan, look for Colemanite and Aragonite in the same deposit.
+
+    # Sulfates and chromates
+    E11700:
+      title: Sulfates and chromates
+      quest_subtitle: Collection 7 · 14 specimens
+      quest_desc:
+        - Compare Selenite with Desert Rose. Each keeps its own name until both refine to Gypsum dust. Crocoite represents the chromates here.
+        - Record all 14 specimens in this case, then tick the bundle to seal your collection.
+    E11701:
+      title: Selenite
+      quest_subtitle: Sulfates and chromates · Variety of Gypsum
+      quest_desc:
+        - Overworld (Desert) · Desert Rose Pan · Y 28–58 · bands
+        - Enceladus · Zeolite Brine Cracks · Y 12–40 · bands
+        - Record the named variety before refining. The final dust is Gypsum dust.
+    E11702:
+      title: Desert Rose
+      quest_subtitle: Sulfates and chromates · Variety of Gypsum
+      quest_desc:
+        - Overworld (Desert) · Desert Rose Pan · Y 28–58 · bands
+        - Mars · Vanished Lakes · Y 12–48 · bands
+        - Record the named variety before refining. The final dust is Gypsum dust.
+    E11703:
+      title: Anhydrite
+      quest_subtitle: Sulfates and chromates · Mineral species
+      quest_desc:
+        - Overworld · Buried Salt Basin · Y 20–58 · bands
+        - Nether · Sulfur Fumarole · Y 12–34 · bands
+        - Expose a vertical section, then follow the mineral-bearing bed sideways.
+    E11704:
+      title: Hokutolite
+      quest_subtitle: Sulfates and chromates · Variety of Barite
+      quest_desc:
+        - Io · Celestine Shelf · Y 4–36 · traces
+        - Io · Sulfur Vent Field · Y 10–38 · traces
+        - Record the named variety before refining. The final dust is Barite dust.
+    E11705:
+      title: Anglesite
+      quest_subtitle: Sulfates and chromates · Mineral species
+      quest_desc:
+        - Overworld · Oxidised Lead Contact · Y 8–38 · bands
+        - While exploring Oxidised Lead Contact, look for Cerussite and Crocoite in the same deposit.
+    E11706:
+      title: Crocoite
+      quest_subtitle: Sulfates and chromates · Mineral species
+      quest_desc:
+        - Overworld · Oxidised Lead Contact · Y 8–38 · traces
+        - While exploring Oxidised Lead Contact, look for Cerussite and Anglesite in the same deposit.
+    E11707:
+      title: Kieserite
+      quest_subtitle: Sulfates and chromates · Mineral species
+      quest_desc:
+        - Mars · Rust Beds · Y 14–50 · bands
+        - While exploring Rust Beds, look for Melanterite and Scorodite in the same deposit.
+    E11708:
+      title: Epsomite
+      quest_subtitle: Sulfates and chromates · Mineral species
+      quest_desc:
+        - Enceladus · Zeolite Brine Cracks · Y 12–40 · main body
+        - Glacio · Frozen Salt Flats · Y 14–44 · traces
+        - While exploring Zeolite Brine Cracks, look for Analcime and Mordenite in the same deposit.
+    E11709:
+      title: Thenardite
+      quest_subtitle: Sulfates and chromates · Mineral species
+      quest_desc:
+        - Ceres · Borate Brines · Y 16–44 · bands
+        - Io · Celestine Shelf · Y 4–36 · bands
+        - While exploring Borate Brines, look for Kernite and Ulexite in the same deposit.
+    E1170A:
+      title: Polyhalite
+      quest_subtitle: Sulfates and chromates · Mineral species
+      quest_desc:
+        - Ceres · Borate Brines · Y 16–44 · bands
+        - Glacio · Frozen Salt Flats · Y 14–44 · bands
+        - While exploring Borate Brines, look for Kernite and Ulexite in the same deposit.
+    E1170B:
+      title: Brochantite
+      quest_subtitle: Sulfates and chromates · Mineral species
+      quest_desc:
+        - Mars · Copper Fractures · Y -30–6 · bands
+        - While exploring Copper Fractures, look for Chalcanthite and Chrysocolla in the same deposit.
+    E1170C:
+      title: Chalcanthite
+      quest_subtitle: Sulfates and chromates · Mineral species
+      quest_desc:
+        - Mars · Copper Fractures · Y -30–6 · bands
+        - While exploring Copper Fractures, look for Brochantite and Chrysocolla in the same deposit.
+    E1170D:
+      title: Melanterite
+      quest_subtitle: Sulfates and chromates · Mineral species
+      quest_desc:
+        - Mars · Rust Beds · Y 14–50 · bands
+        - While exploring Rust Beds, look for Kieserite and Scorodite in the same deposit.
+    E1170E:
+      title: Jarosite
+      quest_subtitle: Sulfates and chromates · Mineral species
+      quest_desc:
+        - Venus · Oxidised Iron Crust · Y 18–46 · bands
+        - Mars · Rust Beds · Y 14–50 · bands
+        - Expose a vertical section, then follow the mineral-bearing bed sideways.
+
+    # Phosphates and heavy minerals
+    E11800:
+      title: Phosphates and heavy minerals
+      quest_subtitle: Collection 8 · 20 specimens
+      quest_desc:
+        - Look for Apatite relatives in phosphate beds. Later, compare Ferberite and Hübnerite in tungsten deposits.
+        - Record all 20 specimens in this case, then tick the bundle to seal your collection.
+    E11801:
+      title: Chlorapatite
+      quest_subtitle: Phosphates and heavy minerals · Mineral species
+      quest_desc:
+        - Pluto · Uranium Phosphate Rind · Y -16–26 · bands
+        - Barnarda C · Phosphate and Potash · Y 18–50 · bands
+        - While exploring Uranium Phosphate Rind, look for Carnotite and Autunite in the same deposit.
+    E11802:
+      title: Fluorapatite
+      quest_subtitle: Phosphates and heavy minerals · Mineral species
+      quest_desc:
+        - Overworld · Phosphate Nodules · Y 18–58 · bands
+        - Moon · Rare-Earth Breccia · Y 18–42 · bands
+        - While exploring Phosphate Nodules, look for Variscite and Wavellite in the same deposit.
+    E11803:
+      title: Pyromorphite
+      quest_subtitle: Phosphates and heavy minerals · Mineral species
+      quest_desc:
+        - Overworld · Oxidised Lead Contact · Y 8–38 · bands
+        - While exploring Oxidised Lead Contact, look for Cerussite and Anglesite in the same deposit.
+    E11804:
+      title: Mimetite
+      quest_subtitle: Phosphates and heavy minerals · Mineral species
+      quest_desc:
+        - Overworld · Oxidised Lead Contact · Y 8–38 · bands
+        - While exploring Oxidised Lead Contact, look for Cerussite and Anglesite in the same deposit.
+    E11805:
+      title: Vanadinite
+      quest_subtitle: Phosphates and heavy minerals · Mineral species
+      quest_desc:
+        - Mars · Nitrate Channels · Y 14–50 · bands
+        - While exploring Nitrate Channels, look for Atacamite and Nitratine in the same deposit.
+    E11806:
+      title: Adamite
+      quest_subtitle: Phosphates and heavy minerals · Mineral species
+      quest_desc:
+        - Overworld · Zinc Replacement Front · Y 12–42 · traces
+        - While exploring Zinc Replacement Front, look for Smithsonite and Hydrozincite in the same deposit.
+    E11807:
+      title: Erythrite
+      quest_subtitle: Phosphates and heavy minerals · Mineral species
+      quest_desc:
+        - Overworld · Nickel Sulfide Keel · Y -38–-10 · traces
+        - Barnarda C · Weathered Calorite · Y -40–-12 · traces
+        - While exploring Nickel Sulfide Keel, look for Nickeline and Millerite in the same deposit.
+    E11808:
+      title: Scorodite
+      quest_subtitle: Phosphates and heavy minerals · Mineral species
+      quest_desc:
+        - Mars · Rust Beds · Y 14–50 · traces
+        - While exploring Rust Beds, look for Kieserite and Melanterite in the same deposit.
+    E11809:
+      title: Turquoise
+      quest_subtitle: Phosphates and heavy minerals · Mineral species
+      quest_desc:
+        - Overworld · Phosphate Nodules · Y 18–58 · traces
+        - Mars · Phosphate Shelf · Y 20–56 · traces
+        - While exploring Phosphate Nodules, look for Variscite and Wavellite in the same deposit.
+    E1180A:
+      title: Variscite
+      quest_subtitle: Phosphates and heavy minerals · Mineral species
+      quest_desc:
+        - Overworld · Phosphate Nodules · Y 18–58 · bands
+        - While exploring Phosphate Nodules, look for Wavellite and Turquoise in the same deposit.
+    E1180B:
+      title: Vivianite
+      quest_subtitle: Phosphates and heavy minerals · Mineral species
+      quest_desc:
+        - Overworld (Swamp) · Bog Iron · Y 32–58 · bands
+        - Titan · Phosphate Concretions · Y 12–48 · bands
+        - While exploring Bog Iron, look for Ankerite and Lepidocrocite in the same deposit.
+    E1180C:
+      title: Wavellite
+      quest_subtitle: Phosphates and heavy minerals · Mineral species
+      quest_desc:
+        - Overworld · Phosphate Nodules · Y 18–58 · bands
+        - While exploring Phosphate Nodules, look for Variscite and Turquoise in the same deposit.
+    E1180D:
+      title: Amblygonite
+      quest_subtitle: Phosphates and heavy minerals · Mineral species
+      quest_desc:
+        - Ceres · Tungsten Breccia · Y 8–42 · traces
+        - Ganymede · Lithium Pegmatite · Y -44–-12 · bands
+        - While exploring Tungsten Breccia, look for Petalite and Hübnerite in the same deposit.
+    E1180E:
+      title: Autunite
+      quest_subtitle: Phosphates and heavy minerals · Mineral species
+      quest_desc:
+        - Pluto · Uranium Phosphate Rind · Y -16–26 · bands
+        - Titan · Uranium Seam · Y -26–26 · traces
+        - While exploring Uranium Phosphate Rind, look for Carnotite and Chlorapatite in the same deposit.
+    E1180F:
+      title: Carnotite
+      quest_subtitle: Phosphates and heavy minerals · Mineral species
+      quest_desc:
+        - Pluto · Uranium Phosphate Rind · Y -16–26 · traces
+        - While exploring Uranium Phosphate Rind, look for Chlorapatite and Autunite in the same deposit.
+    E11810:
+      title: Monazite-(Ce)
+      quest_subtitle: Phosphates and heavy minerals · Mineral species
+      quest_desc:
+        - Nether · Monazite Seam · Y 18–44 · traces
+        - The End · Titanium Laterite · Y 24–60 · traces
+        - Work from the thicker centre toward the thinning margins.
+    E11811:
+      title: Xenotime-(Y)
+      quest_subtitle: Phosphates and heavy minerals · Mineral species
+      quest_desc:
+        - The End · Titanium Laterite · Y 24–60 · traces
+        - Moon · Rare-Earth Breccia · Y 18–42 · bands
+        - While exploring Titanium Laterite, look for Columbite-(Fe) and Titanite in the same deposit.
+    E11812:
+      title: Ferberite
+      quest_subtitle: Phosphates and heavy minerals · Mineral species
+      quest_desc:
+        - The End · Tungsten Contact · Y 22–54 · bands
+        - Overworld · Tin Greisen · Y -44–-12 · traces
+        - While exploring Tungsten Contact, look for Stolzite and Hübnerite in the same deposit.
+    E11813:
+      title: Hübnerite
+      quest_subtitle: Phosphates and heavy minerals · Mineral species
+      quest_desc:
+        - The End · Tungsten Contact · Y 22–54 · bands
+        - Ceres · Tungsten Breccia · Y 8–42 · bands
+        - While exploring Tungsten Contact, look for Stolzite and Ferberite in the same deposit.
+    E11814:
+      title: Stolzite
+      quest_subtitle: Phosphates and heavy minerals · Mineral species
+      quest_desc:
+        - The End · Tungsten Contact · Y 22–54 · bands
+        - While exploring Tungsten Contact, look for Hübnerite and Ferberite in the same deposit.
+
+    # Island silicates
+    E11900:
+      title: Island silicates
+      quest_subtitle: Collection 9 · 11 specimens
+      quest_desc:
+        - Peridot, Demantoid and Tsavorite are varieties. Check which parent each refines into before putting it through a grinder.
+        - Record all 11 specimens in this case, then tick the bundle to seal your collection.
+    E11901:
+      title: Forsterite
+      quest_subtitle: Island silicates · Mineral species
+      quest_desc:
+        - Nether (Basalt Deltas) · Basalt Flow Front · Y 36–78 · bands
+        - Io · Olivine Bombs · Y -18–12 · main body
+        - While exploring Basalt Flow Front, look for Leucite and Nepheline in the same deposit.
+    E11902:
+      title: Fayalite
+      quest_subtitle: Island silicates · Mineral species
+      quest_desc:
+        - Moon · Dark Mare Flows · Y 8–36 · bands
+        - Mercury · Chromite Cumulates · Y 10–46 · bands
+        - While exploring Dark Mare Flows, look for Pigeonite and Enstatite in the same deposit.
+    E11903:
+      title: Peridot
+      quest_subtitle: Island silicates · Variety of Olivine
+      quest_desc:
+        - The End · Chromite Keel · Y 24–58 · traces
+        - Io · Olivine Bombs · Y -18–12 · traces
+        - Record the named variety before refining. The final dust is Olivine dust.
+    E11904:
+      title: Demantoid
+      quest_subtitle: Island silicates · Variety of Andradite
+      quest_desc:
+        - Alfheim · Gaia Heart · Y -18–56 · traces
+        - While exploring Gaia Heart, look for Tsavorite and Zoisite in the same deposit.
+        - Record the named variety before refining. The final dust is Andradite dust.
+    E11905:
+      title: Tsavorite
+      quest_subtitle: Island silicates · Variety of Grossular
+      quest_desc:
+        - Alfheim · Gaia Heart · Y -18–56 · bands
+        - While exploring Gaia Heart, look for Demantoid and Zoisite in the same deposit.
+        - Record the named variety before refining. The final dust is Grossular dust.
+    E11906:
+      title: Titanite
+      quest_subtitle: Island silicates · Mineral species
+      quest_desc:
+        - The End · Titanium Laterite · Y 24–60 · bands
+        - Overworld · Manganese Skarn · Y -34–-10 · traces
+        - While exploring Titanium Laterite, look for Columbite-(Fe) and Monazite-(Ce) in the same deposit.
+    E11907:
+      title: Andalusite
+      quest_subtitle: Island silicates · Mineral species
+      quest_desc:
+        - Overworld · Mica Schist · Y -44–-10 · bands
+        - While exploring Mica Schist, look for Sillimanite and Cordierite in the same deposit.
+    E11908:
+      title: Sillimanite
+      quest_subtitle: Island silicates · Mineral species
+      quest_desc:
+        - Overworld · Mica Schist · Y -44–-10 · bands
+        - While exploring Mica Schist, look for Andalusite and Cordierite in the same deposit.
+    E11909:
+      title: Staurolite
+      quest_subtitle: Island silicates · Mineral species
+      quest_desc:
+        - Overworld · Mica Schist · Y -44–-10 · bands
+        - Ancient World · Sky Stone deposits · fringe
+        - While exploring Mica Schist, look for Andalusite and Sillimanite in the same deposit.
+    E1190A:
+      title: Dumortierite
+      quest_subtitle: Island silicates · Mineral species
+      quest_desc:
+        - Otherside · Resonant Fault · Y -64–0 · traces
+        - While exploring Resonant Fault, look for Aegirine and Onyx in the same deposit.
+    E1190B:
+      title: Willemite
+      quest_subtitle: Island silicates · Mineral species
+      quest_desc:
+        - Overworld (Dripstone Caves) · Fluorescent Zinc Lens · Y 12–42 · main body
+        - Overworld · Zinc Replacement Front · Y 12–42 · bands
+        - Use a Blacklight on the exposed ore. A green flash identifies Willemite, while Calcite in the same lens flashes orange-red.
+
+    # Paired silicates
+    E11A00:
+      title: Paired silicates
+      quest_subtitle: Collection 10 · 7 specimens
+      quest_desc:
+        - Compare Zoisite and Tanzanite as separate specimens. The processing line eventually merges them into one material.
+        - Record all 7 specimens in this case, then tick the bundle to seal your collection.
+    E11A01:
+      title: Zoisite
+      quest_subtitle: Paired silicates · Mineral species
+      quest_desc:
+        - Alfheim · Gaia Heart · Y -18–56 · bands
+        - While exploring Gaia Heart, look for Demantoid and Tsavorite in the same deposit.
+    E11A02:
+      title: Tanzanite
+      quest_subtitle: Paired silicates · Variety of Zoisite
+      quest_desc:
+        - Alfheim · Gaia Heart · Y -18–56 · traces
+        - While exploring Gaia Heart, look for Demantoid and Tsavorite in the same deposit.
+        - Record the named variety before refining. The final dust is Zoisite dust.
+    E11A03:
+      title: Epidote
+      quest_subtitle: Paired silicates · Mineral species
+      quest_desc:
+        - Overworld · Garnet Contact · Y 8–46 · bands
+        - Alfheim · Gaia Heart · Y -18–56 · bands
+        - While exploring Garnet Contact, look for Magnesio-hornblende and Diopside in the same deposit.
+    E11A04:
+      title: Allanite-(Ce)
+      quest_subtitle: Paired silicates · Mineral species
+      quest_desc:
+        - Ganymede · Rare-Earth Granite · Y 14–42 · bands
+        - Glacio · Monazite Gravel · Y 16–40 · traces
+        - While exploring Rare-Earth Granite, look for Monazite-(Ce) and Xenotime-(Y) in the same deposit.
+    E11A05:
+      title: Danburite
+      quest_subtitle: Paired silicates · Mineral species
+      quest_desc:
+        - Glacio (Glacio Ice Peaks) · Alpine Crystal Cleft · Y -38–-10 · bands
+        - While exploring Alpine Crystal Cleft, look for Rhodonite and Adularia in the same deposit.
+    E11A06:
+      title: Vesuvianite
+      quest_subtitle: Paired silicates · Mineral species
+      quest_desc:
+        - Overworld · Manganese Skarn · Y -34–-10 · traces
+        - While exploring Manganese Skarn, look for Titanite and Wollastonite in the same deposit.
+    E11A07:
+      title: Hemimorphite
+      quest_subtitle: Paired silicates · Mineral species
+      quest_desc:
+        - Overworld · Zinc Replacement Front · Y 12–42 · main body
+        - While exploring Zinc Replacement Front, look for Smithsonite and Hydrozincite in the same deposit.
+
+    # Ring silicates
+    E11B00:
+      title: Ring silicates
+      quest_subtitle: Collection 11 · 13 specimens
+      quest_desc:
+        - Compare the Beryl and Tourmaline families. Cordierite has another name on its gem item, Iolite. Red Beryl has a separate diamond frame.
+        - Record all 13 specimens in this case, then tick the bundle to seal your collection.
+    E11B01:
+      title: Beryl
+      quest_subtitle: Ring silicates · Mineral species
+      quest_desc:
+        - Overworld · Tin Pegmatite · Y 14–62 · bands
+        - Nether · Beryllium Root · Y 8–30 · bands
+        - Ordinary Beryl has its own entry. A named variety can satisfy a family recipe without adding ordinary Beryl to the collection.
+    E11B02:
+      title: Aquamarine
+      quest_subtitle: Ring silicates · Variety of Beryl
+      quest_desc:
+        - Alfheim · Dragonstone Garden · Y 24–74 · bands
+        - Ganymede · Beryllium Books · Y 6–38 · bands
+        - Compare Aquamarine with Morganite in the Dragonstone Garden. Keep one of each before the final grind.
+        - Record the named variety before refining. The final dust is Beryl dust.
+    E11B03:
+      title: Heliodor
+      quest_subtitle: Ring silicates · Variety of Beryl
+      quest_desc:
+        - Alfheim · Dragonstone Garden · Y 24–74 · bands
+        - Nether · Beryllium Root · Y 8–30 · traces
+        - Record the named variety before refining. The final dust is Beryl dust.
+    E11B04:
+      title: Morganite
+      quest_subtitle: Ring silicates · Variety of Beryl
+      quest_desc:
+        - Alfheim · Dragonstone Garden · Y 24–74 · bands
+        - The Dragonstone Garden is a good place to compare the pink variety with Aquamarine and Heliodor.
+        - Record the named variety before refining. The final dust is Beryl dust.
+    E11B05:
+      title: Benitoite
+      quest_subtitle: Ring silicates · Mineral species
+      quest_desc:
+        - Otherside · Blue Crystal Chamber · Y 0–45 · traces
+        - While exploring Blue Crystal Chamber, look for Cobalt-bearing Spinel and Cavansite in the same deposit.
+    E11B06:
+      title: Cordierite
+      quest_subtitle: Ring silicates · Mineral species
+      quest_desc:
+        - Overworld · Mica Schist · Y -44–-10 · bands
+        - The gem is called Iolite. Cordierite ore and any Iolite gem grade record the same specimen.
+    E11B07:
+      title: Elbaite
+      quest_subtitle: Ring silicates · Mineral species
+      quest_desc:
+        - Alfheim · Mana Tourmalines · Y 22–72 · bands
+        - While exploring Mana Tourmalines, look for Rubellite and Watermelon Tourmaline in the same deposit.
+    E11B08:
+      title: Rubellite
+      quest_subtitle: Ring silicates · Variety of Elbaite
+      quest_desc:
+        - Alfheim · Mana Tourmalines · Y 22–72 · bands
+        - While exploring Mana Tourmalines, look for Elbaite and Watermelon Tourmaline in the same deposit.
+        - Record the named variety before refining. The final dust is Elbaite dust.
+    E11B09:
+      title: Watermelon Tourmaline
+      quest_subtitle: Ring silicates · Variety of Elbaite
+      quest_desc:
+        - Alfheim · Mana Tourmalines · Y 22–72 · bands
+        - Keep the multicoloured sample separate from Rubellite. Both can share the Mana Tourmalines vein with a rare Grandidierite pocket.
+        - Record the named variety before refining. The final dust is Elbaite dust.
+    E11B0A:
+      title: Dravite
+      quest_subtitle: Ring silicates · Mineral species
+      quest_desc:
+        - Ancient World · Sky Stone deposits · fringe
+        - Search the stone surrounding the deposit. Actinolite and Anthophyllite can occur along this same fringe.
+    E11B0B:
+      title: Schorl
+      quest_subtitle: Ring silicates · Mineral species
+      quest_desc:
+        - Ganymede · Lithium Pegmatite · Y -44–-12 · bands
+        - While exploring Lithium Pegmatite, look for Albite and Amblygonite in the same deposit.
+    E11B0C:
+      title: Dioptase
+      quest_subtitle: Ring silicates · Mineral species
+      quest_desc:
+        - Overworld (Badlands) · Oxidised Copper Cap · Y 20–54 · traces
+        - Nether · Topaz Cavities · Y 78–114 · traces
+        - While exploring Oxidised Copper Cap, look for Cuprite and Tenorite in the same deposit.
+    E11B0D:
+      title: Sugilite
+      quest_subtitle: Ring silicates · Mineral species
+      quest_desc:
+        - Otherside · Resonant Fault · Y -64–0 · bands
+        - Pluto · Violet Quartz Chambers · Y 20–52 · traces
+        - While exploring Resonant Fault, look for Dumortierite and Aegirine in the same deposit.
+
+    # Chain silicates
+    E11C00:
+      title: Chain silicates
+      quest_subtitle: Collection 12 · 21 specimens
+      quest_desc:
+        - Compare the minerals of lunar flows with the fringe around Ancient World Sky Stone. The two environments offer very different samples.
+        - Record all 21 specimens in this case, then tick the bundle to seal your collection.
+    E11C01:
+      title: Augite
+      quest_subtitle: Chain silicates · Mineral species
+      quest_desc:
+        - Nether (Basalt Deltas) · Basalt Flow Front · Y 36–78 · main body
+        - Moon · Dark Mare Flows · Y 8–36 · bands
+        - While exploring Basalt Flow Front, look for Leucite and Nepheline in the same deposit.
+    E11C02:
+      title: Pigeonite
+      quest_subtitle: Chain silicates · Mineral species
+      quest_desc:
+        - Moon · Dark Mare Flows · Y 8–36 · bands
+        - While exploring Dark Mare Flows, look for Fayalite and Enstatite in the same deposit.
+    E11C03:
+      title: Diopside
+      quest_subtitle: Chain silicates · Mineral species
+      quest_desc:
+        - Overworld · Garnet Contact · Y 8–46 · bands
+        - Nether (Basalt Deltas) · Blackstone Contact · Y 22–54 · bands
+        - While exploring Garnet Contact, look for Magnesio-hornblende and Epidote in the same deposit.
+    E11C04:
+      title: Hedenbergite
+      quest_subtitle: Chain silicates · Mineral species
+      quest_desc:
+        - Nether (Basalt Deltas) · Blackstone Contact · Y 22–54 · bands
+        - While exploring Blackstone Contact, look for Phlogopite and Periclase in the same deposit.
+    E11C05:
+      title: Enstatite
+      quest_subtitle: Chain silicates · Mineral species
+      quest_desc:
+        - Moon · Dark Mare Flows · Y 8–36 · bands
+        - Mercury · Iron and Nickel Blebs · Y 4–36 · bands
+        - While exploring Dark Mare Flows, look for Pigeonite and Fayalite in the same deposit.
+    E11C06:
+      title: Bronzite
+      quest_subtitle: Chain silicates · Variety of Enstatite
+      quest_desc:
+        - Titan · Chromite Floor · Y 14–48 · bands
+        - Titan · Cat’s-Eye Belt · Y -42–-10 · traces
+        - Record the named variety before refining. The final dust is Enstatite dust.
+    E11C07:
+      title: Jadeite
+      quest_subtitle: Chain silicates · Mineral species
+      quest_desc:
+        - Ancient World · Buried Anima Leyline · Y -60–-11 · fringe
+        - While exploring Buried Anima Leyline, look for Tremolite and Glaucophane in the same deposit.
+    E11C08:
+      title: Aegirine
+      quest_subtitle: Chain silicates · Mineral species
+      quest_desc:
+        - Otherside · Resonant Fault · Y -64–0 · traces
+        - While exploring Resonant Fault, look for Dumortierite and Onyx in the same deposit.
+    E11C09:
+      title: Hiddenite
+      quest_subtitle: Chain silicates · Variety of Spodumene
+      quest_desc:
+        - Alfheim · Mana Tourmalines · Y 22–72 · traces
+        - While exploring Mana Tourmalines, look for Elbaite and Rubellite in the same deposit.
+        - Record the named variety before refining. The final dust is Spodumene dust.
+    E11C0A:
+      title: Kunzite
+      quest_subtitle: Chain silicates · Variety of Spodumene
+      quest_desc:
+        - Alfheim · Mana Tourmalines · Y 22–72 · traces
+        - Ganymede · Lithium Pegmatite · Y -44–-12 · traces
+        - Record the named variety before refining. The final dust is Spodumene dust.
+    E11C0B:
+      title: Pectolite
+      quest_subtitle: Chain silicates · Mineral species
+      quest_desc:
+        - Ancient World · Buried Anima Leyline · Y -60–-11 · fringe
+        - Enceladus · Titanium Vent Roots · Y -40–-18 · bands
+        - While exploring Buried Anima Leyline, look for Jadeite and Tremolite in the same deposit.
+    E11C0C:
+      title: Larimar
+      quest_subtitle: Chain silicates · Variety of Pectolite
+      quest_desc:
+        - Enceladus · Platinum Chimneys · Y 2–36 · traces
+        - Enceladus · Titanium Vent Roots · Y -40–-18 · traces
+        - Record the named variety before refining. The final dust is Pectolite dust.
+    E11C0D:
+      title: Tremolite
+      quest_subtitle: Chain silicates · Mineral species
+      quest_desc:
+        - Ancient World · Buried Anima Leyline · Y -60–-11 · fringe
+        - While exploring Buried Anima Leyline, look for Jadeite and Glaucophane in the same deposit.
+    E11C0E:
+      title: Nephrite
+      quest_subtitle: Chain silicates · Variety of Tremolite
+      quest_desc:
+        - Overworld · Serpentinised Mantle · Y -34–-10 · traces
+        - Ancient World · Buried Anima Leyline · Y -60–-11 · fringe
+        - Record the named variety before refining. The final dust is Tremolite dust.
+    E11C0F:
+      title: Actinolite
+      quest_subtitle: Chain silicates · Mineral species
+      quest_desc:
+        - Ancient World · Sky Stone deposits · fringe
+        - Search the stone surrounding the deposit. Dravite and Anthophyllite can occur along this same fringe.
+    E11C10:
+      title: Magnesio-hornblende
+      quest_subtitle: Chain silicates · Mineral species
+      quest_desc:
+        - Overworld · Garnet Contact · Y 8–46 · bands
+        - The Garnet Contact holds more than its namesake. Look at the contact zone while working through the garnets.
+    E11C11:
+      title: Anthophyllite
+      quest_subtitle: Chain silicates · Mineral species
+      quest_desc:
+        - Ancient World · Sky Stone deposits · fringe
+        - Search the stone surrounding the deposit. Dravite and Actinolite can occur along this same fringe.
+    E11C12:
+      title: Glaucophane
+      quest_subtitle: Chain silicates · Mineral species
+      quest_desc:
+        - Ancient World · Buried Anima Leyline · Y -60–-11 · fringe
+        - While exploring Buried Anima Leyline, look for Jadeite and Tremolite in the same deposit.
+    E11C13:
+      title: Riebeckite
+      quest_subtitle: Chain silicates · Mineral species
+      quest_desc:
+        - Otherside · Resonant Fault · Y -64–0 · bands
+        - Otherside · Violet Carbonate · Y -64–0 · bands
+        - While exploring Resonant Fault, look for Dumortierite and Aegirine in the same deposit.
+    E11C14:
+      title: Rhodonite
+      quest_subtitle: Chain silicates · Mineral species
+      quest_desc:
+        - Glacio (Glacio Ice Peaks) · Alpine Crystal Cleft · Y -38–-10 · bands
+        - While exploring Alpine Crystal Cleft, look for Danburite and Adularia in the same deposit.
+    E11C15:
+      title: Wollastonite
+      quest_subtitle: Chain silicates · Mineral species
+      quest_desc:
+        - Overworld · Manganese Skarn · Y -34–-10 · bands
+        - Overworld · Lapis Contact · Y -48–-10 · traces
+        - While exploring Manganese Skarn, look for Vesuvianite and Titanite in the same deposit.
+
+    # Sheet silicates
+    E11D00:
+      title: Sheet silicates
+      quest_subtitle: Collection 13 · 19 specimens
+      quest_desc:
+        - Search the mica deposits first. For the clays, look closely at weathered ground and the edges of shallow deposits.
+        - Record all 19 specimens in this case, then tick the bundle to seal your collection.
+    E11D01:
+      title: Muscovite
+      quest_subtitle: Sheet silicates · Mineral species
+      quest_desc:
+        - Overworld · Tin Pegmatite · Y 14–62 · bands
+        - Alfheim · Mana Tourmalines · Y 22–72 · bands
+        - While exploring Tin Pegmatite, look for Orthoclase and Microcline in the same deposit.
+    E11D02:
+      title: Annite
+      quest_subtitle: Sheet silicates · Mineral species
+      quest_desc:
+        - Ganymede · Beryllium Books · Y 6–38 · bands
+        - While exploring Beryllium Books, look for Vermiculite and Aquamarine in the same deposit.
+    E11D03:
+      title: Phlogopite
+      quest_subtitle: Sheet silicates · Mineral species
+      quest_desc:
+        - Nether (Basalt Deltas) · Blackstone Contact · Y 22–54 · main body
+        - While exploring Blackstone Contact, look for Hedenbergite and Periclase in the same deposit.
+    E11D04:
+      title: Clinochlore
+      quest_subtitle: Sheet silicates · Mineral species
+      quest_desc:
+        - Ancient World · Sky Stone deposits · fringe
+        - Search the stone surrounding the deposit. Dravite and Actinolite can occur along this same fringe.
+    E11D05:
+      title: Vermiculite
+      quest_subtitle: Sheet silicates · Mineral species
+      quest_desc:
+        - Ganymede · Beryllium Books · Y 6–38 · bands
+        - While exploring Beryllium Books, look for Annite and Aquamarine in the same deposit.
+    E11D06:
+      title: Glauconite
+      quest_subtitle: Sheet silicates · Mineral species
+      quest_desc:
+        - Overworld · Oil-Bearing Shale · Y 26–62 · bands
+        - While exploring Oil-Bearing Shale, look for Halloysite and Montmorillonite in the same deposit.
+    E11D07:
+      title: Lizardite
+      quest_subtitle: Sheet silicates · Mineral species
+      quest_desc:
+        - Overworld · Serpentinised Mantle · Y -34–-10 · bands
+        - Overworld · Soapstone Shear · Y 8–45 · bands
+        - While exploring Serpentinised Mantle, look for Antigorite and Chrysotile in the same deposit.
+    E11D08:
+      title: Antigorite
+      quest_subtitle: Sheet silicates · Mineral species
+      quest_desc:
+        - Overworld · Serpentinised Mantle · Y -34–-10 · bands
+        - Ceres · Altered Ultramafics · Y 0–36 · bands
+        - While exploring Serpentinised Mantle, look for Lizardite and Chrysotile in the same deposit.
+    E11D09:
+      title: Chrysotile
+      quest_subtitle: Sheet silicates · Mineral species
+      quest_desc:
+        - Overworld · Serpentinised Mantle · Y -34–-10 · bands
+        - Ceres · Altered Ultramafics · Y 0–36 · bands
+        - While exploring Serpentinised Mantle, look for Lizardite and Antigorite in the same deposit.
+    E11D0A:
+      title: Kaolinite
+      quest_subtitle: Sheet silicates · Mineral species
+      quest_desc:
+        - Overworld · Oil-Bearing Shale · Y 26–62 · main body
+        - Barnarda C · Red Laterite · Y 18–48 · bands
+        - While exploring Oil-Bearing Shale, look for Glauconite and Halloysite in the same deposit.
+    E11D0B:
+      title: Halloysite
+      quest_subtitle: Sheet silicates · Mineral species
+      quest_desc:
+        - Overworld · Oil-Bearing Shale · Y 26–62 · bands
+        - While exploring Oil-Bearing Shale, look for Glauconite and Montmorillonite in the same deposit.
+    E11D0C:
+      title: Montmorillonite
+      quest_subtitle: Sheet silicates · Mineral species
+      quest_desc:
+        - Overworld · Oil-Bearing Shale · Y 26–62 · bands
+        - Ceres · Hydrated Clay Beds · Y -30–8 · bands
+        - While exploring Oil-Bearing Shale, look for Glauconite and Halloysite in the same deposit.
+    E11D0D:
+      title: Palygorskite
+      quest_subtitle: Sheet silicates · Mineral species
+      quest_desc:
+        - Ceres · Hydrated Clay Beds · Y -30–8 · traces
+        - While exploring Hydrated Clay Beds, look for Sepiolite and Montmorillonite in the same deposit.
+    E11D0E:
+      title: Sepiolite
+      quest_subtitle: Sheet silicates · Mineral species
+      quest_desc:
+        - Ceres · Hydrated Clay Beds · Y -30–8 · bands
+        - While exploring Hydrated Clay Beds, look for Palygorskite and Montmorillonite in the same deposit.
+    E11D0F:
+      title: Pyrophyllite
+      quest_subtitle: Sheet silicates · Mineral species
+      quest_desc:
+        - Barnarda C · Heavy Black Sands · Y 12–44 · bands
+        - While exploring Heavy Black Sands, look for Brookite and Sunstone in the same deposit.
+    E11D10:
+      title: Prehnite
+      quest_subtitle: Sheet silicates · Mineral species
+      quest_desc:
+        - Enceladus · Blue Topaz Bubbles · Y 18–48 · bands
+        - Enceladus · Titanium Vent Roots · Y -40–-18 · traces
+        - While exploring Blue Topaz Bubbles, look for Natrolite and Larimar in the same deposit.
+    E11D11:
+      title: Petalite
+      quest_subtitle: Sheet silicates · Mineral species
+      quest_desc:
+        - Ceres · Tungsten Breccia · Y 8–42 · bands
+        - Ganymede · Lithium Pegmatite · Y -44–-12 · main body
+        - While exploring Tungsten Breccia, look for Amblygonite and Hübnerite in the same deposit.
+    E11D12:
+      title: Cavansite
+      quest_subtitle: Sheet silicates · Mineral species
+      quest_desc:
+        - Otherside · Blue Crystal Chamber · Y 0–45 · bands
+        - While exploring Blue Crystal Chamber, look for Cobalt-bearing Spinel and Benitoite in the same deposit.
+    E11D13:
+      title: Chrysocolla
+      quest_subtitle: Sheet silicates · Mineral species
+      quest_desc:
+        - Overworld (Badlands) · Oxidised Copper Cap · Y 20–54 · bands
+        - Mars · Copper Fractures · Y -30–6 · bands
+        - While exploring Oxidised Copper Cap, look for Cuprite and Tenorite in the same deposit.
+
+    # Framework silicates
+    E11E00:
+      title: Framework silicates
+      quest_subtitle: Collection 14 · 15 specimens
+      quest_desc:
+        - Pair each named variety with its parent. Amazonite belongs with Microcline, Moonstone with Orthoclase, and Sunstone with Labradorite.
+        - Record all 15 specimens in this case, then tick the bundle to seal your collection.
+    E11E01:
+      title: Albite
+      quest_subtitle: Framework silicates · Mineral species
+      quest_desc:
+        - Ganymede · Lithium Pegmatite · Y -44–-12 · bands
+        - While exploring Lithium Pegmatite, look for Schorl and Amblygonite in the same deposit.
+    E11E02:
+      title: Anorthite
+      quest_subtitle: Framework silicates · Mineral species
+      quest_desc:
+        - Moon · Highland Anorthosite · Y 14–66 · main body
+        - Ganymede · Bauxite Sheets · Y 18–55 · bands
+        - While exploring Highland Anorthosite, look for Moonstone and Labradorite in the same deposit.
+    E11E03:
+      title: Labradorite
+      quest_subtitle: Framework silicates · Mineral species
+      quest_desc:
+        - Moon · Highland Anorthosite · Y 14–66 · bands
+        - Ganymede · Bauxite Sheets · Y 18–55 · bands
+        - While exploring Highland Anorthosite, look for Moonstone and Anorthite in the same deposit.
+    E11E04:
+      title: Sunstone
+      quest_subtitle: Framework silicates · Variety of Labradorite
+      quest_desc:
+        - Barnarda C · Heavy Black Sands · Y 12–44 · traces
+        - While exploring Heavy Black Sands, look for Brookite and Pyrophyllite in the same deposit.
+        - Record the named variety before refining. The final dust is Labradorite dust.
+    E11E05:
+      title: Orthoclase
+      quest_subtitle: Framework silicates · Mineral species
+      quest_desc:
+        - Overworld · Tin Pegmatite · Y 14–62 · bands
+        - While exploring Tin Pegmatite, look for Microcline and Rose Quartz in the same deposit.
+    E11E06:
+      title: Moonstone
+      quest_subtitle: Framework silicates · Variety of Orthoclase
+      quest_desc:
+        - Moon · Highland Anorthosite · Y 14–66 · traces
+        - While exploring Highland Anorthosite, look for Anorthite and Labradorite in the same deposit.
+        - Record the named variety before refining. The final dust is Orthoclase dust.
+    E11E07:
+      title: Adularia
+      quest_subtitle: Framework silicates · Variety of Orthoclase
+      quest_desc:
+        - Glacio (Glacio Ice Peaks) · Alpine Crystal Cleft · Y -38–-10 · main body
+        - Glacio · Ostrum Shear · Y -42–-10 · traces
+        - Record the named variety before refining. The final dust is Orthoclase dust.
+    E11E08:
+      title: Microcline
+      quest_subtitle: Framework silicates · Mineral species
+      quest_desc:
+        - Overworld · Tin Pegmatite · Y 14–62 · traces
+        - While exploring Tin Pegmatite, look for Orthoclase and Rose Quartz in the same deposit.
+    E11E09:
+      title: Amazonite
+      quest_subtitle: Framework silicates · Variety of Microcline
+      quest_desc:
+        - Alfheim (Dreamwood Forest) · Dreamwood Agates · Y 12–45 · traces
+        - Follow the green agate pods in the Dreamwood Forest to their tips. Look for isolated flecks even if the survey omits them.
+        - Record the named variety before refining. The final dust is Microcline dust.
+    E11E0A:
+      title: Sanidine
+      quest_subtitle: Framework silicates · Mineral species
+      quest_desc:
+        - Nether (Basalt Deltas) · Basalt Flow Front · Y 36–78 · traces
+        - Venus · Sulfur Domes · Y 10–38 · bands
+        - While exploring Basalt Flow Front, look for Leucite and Nepheline in the same deposit.
+    E11E0B:
+      title: Leucite
+      quest_subtitle: Framework silicates · Mineral species
+      quest_desc:
+        - Nether (Basalt Deltas) · Basalt Flow Front · Y 36–78 · bands
+        - While exploring Basalt Flow Front, look for Nepheline and Forsterite in the same deposit.
+    E11E0C:
+      title: Nepheline
+      quest_subtitle: Framework silicates · Mineral species
+      quest_desc:
+        - Nether (Basalt Deltas) · Basalt Flow Front · Y 36–78 · bands
+        - While exploring Basalt Flow Front, look for Leucite and Forsterite in the same deposit.
+    E11E0D:
+      title: Analcime
+      quest_subtitle: Framework silicates · Mineral species
+      quest_desc:
+        - Enceladus · Zeolite Brine Cracks · Y 12–40 · bands
+        - While exploring Zeolite Brine Cracks, look for Mordenite and Epsomite in the same deposit.
+    E11E0E:
+      title: Natrolite
+      quest_subtitle: Framework silicates · Mineral species
+      quest_desc:
+        - Enceladus · Titanium Vent Roots · Y -40–-18 · bands
+        - Enceladus · Blue Topaz Bubbles · Y 18–48 · bands
+        - While exploring Titanium Vent Roots, look for Pectolite and Prehnite in the same deposit.
+    E11E0F:
+      title: Mordenite
+      quest_subtitle: Framework silicates · Mineral species
+      quest_desc:
+        - Enceladus · Zeolite Brine Cracks · Y 12–40 · traces
+        - While exploring Zeolite Brine Cracks, look for Analcime and Epsomite in the same deposit.
+
+    # Extraordinary finds
+    E11F01:
+      title: Red Beryl
+      quest_subtitle: Extraordinary finds · Variety of Beryl
+      quest_desc:
+        - Nether · Beryllium Root · Y 8–30 · rare pocket
+        - Each eligible vein has a 1 in 64 chance to form a pocket. Each success targets two to four touching blocks. Terrain may leave fewer.
+        - Check a new vein after searching this one. Crossing a chunk boundary does not reroll the pocket. This find is optional.
+        - Record the named variety before refining. The final dust is Beryl dust.
+    E11F02:
+      title: Taaffeite
+      quest_subtitle: Extraordinary finds · Mineral species
+      quest_desc:
+        - Overworld · Corundum Belt · Y -42–-10 · rare pocket
+        - Each eligible vein has a 1 in 128 chance to form a pocket. Each success targets two to four touching blocks. Terrain may leave fewer.
+        - Check a new vein after searching this one. Crossing a chunk boundary does not reroll the pocket. This find is optional.
+    E11F03:
+      title: Grandidierite
+      quest_subtitle: Extraordinary finds · Mineral species
+      quest_desc:
+        - Alfheim · Mana Tourmalines · Y 22–72 · rare pocket
+        - Each eligible vein has a 1 in 256 chance to form a pocket. Each success targets two to four touching blocks. Terrain may leave fewer.
+        - Check a new vein after searching this one. Crossing a chunk boundary does not reroll the pocket. This find is optional.

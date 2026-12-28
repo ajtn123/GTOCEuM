@@ -1,0 +1,72 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_proustite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_proustite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_proustite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_proustite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_proustite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_proustite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_proustite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:proustite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:proustite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_proustite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_proustite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:proustite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_proustite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_proustite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_proustite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_proustite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:deepslate_proustite_ore",
+      "required": false
+    }
+  ]
+}

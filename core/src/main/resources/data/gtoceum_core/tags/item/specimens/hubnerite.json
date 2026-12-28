@@ -1,0 +1,64 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_hubnerite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_hubnerite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_hubnerite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_hubnerite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_hubnerite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_hubnerite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_hubnerite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:hubnerite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:hubnerite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_hubnerite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_hubnerite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:ceres_stone_hubnerite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:deepslate_hubnerite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:endstone_hubnerite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:mars_stone_hubnerite_ore",
+      "required": false
+    }
+  ]
+}

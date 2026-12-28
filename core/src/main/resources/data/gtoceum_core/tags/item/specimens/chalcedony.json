@@ -1,0 +1,76 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_chalcedony",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_chalcedony_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_chalcedony_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_chalcedony_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_chalcedony_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_chalcedony_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_chalcedony_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chalcedony_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chalcedony_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_chalcedony_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_chalcedony_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_chalcedony_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_chalcedony_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chalcedony_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:living_rock_chalcedony_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:netherrack_chalcedony_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pluto_stone_chalcedony_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:sculkstone_chalcedony_ore",
+      "required": false
+    }
+  ]
+}

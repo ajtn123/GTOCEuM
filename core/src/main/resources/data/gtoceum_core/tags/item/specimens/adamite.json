@@ -1,0 +1,72 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_adamite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_adamite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_adamite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_adamite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_adamite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_adamite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_adamite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:adamite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:adamite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_adamite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_adamite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:adamite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_adamite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_adamite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_adamite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_adamite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:adamite_ore",
+      "required": false
+    }
+  ]
+}

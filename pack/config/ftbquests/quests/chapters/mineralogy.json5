@@ -1,0 +1,6824 @@
+{
+  "id": "0000000000E10000",
+  "group": "0000000000E00000",
+  "filename": "mineralogy",
+  "order_index": 0,
+  "icon": {
+    "id": "minecraft:amethyst_shard",
+    "count": 1
+  },
+  "autofocus_id": "0000000000E11001",
+  "consume_items": false,
+  "hide_quest_until_deps_visible": false,
+  "hide_quest_until_deps_complete": false,
+  "hide_quest_details_until_startable": false,
+  "quests": [
+    {
+      "id": "0000000000E11001",
+      "x": 0,
+      "y": -2,
+      "icon": {
+        "id": "minecraft:book",
+        "count": 1
+      },
+      "shape": "hexagon",
+      "size": 1.5,
+      "tags": [
+        "field_guide"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000E12001",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11002",
+      "x": -5.0,
+      "y": 0.0,
+      "icon": {
+        "id": "minecraft:spyglass",
+        "count": 1
+      },
+      "shape": "rsquare",
+      "tags": [
+        "field_method"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000E12002",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11003",
+      "x": -2.5,
+      "y": 0.0,
+      "icon": {
+        "id": "minecraft:stone_pickaxe",
+        "count": 1
+      },
+      "shape": "rsquare",
+      "tags": [
+        "field_method"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000E12003",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11004",
+      "x": 0.0,
+      "y": 0.0,
+      "icon": {
+        "id": "gtceu:prospector.lv",
+        "count": 1
+      },
+      "shape": "gear",
+      "tags": [
+        "field_method"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000E12004",
+          "type": "item",
+          "item": {
+            "id": "gtceu:prospector.lv",
+            "count": 1
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11005",
+      "x": 2.5,
+      "y": 0.0,
+      "icon": {
+        "id": "gtceu:blacklight",
+        "count": 1
+      },
+      "shape": "gear",
+      "tags": [
+        "field_method"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000E12005",
+          "type": "item",
+          "item": {
+            "id": "gtceu:blacklight",
+            "count": 1
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11006",
+      "x": 5.0,
+      "y": 0.0,
+      "icon": {
+        "id": "gtceu:lv_ore_washer",
+        "count": 1
+      },
+      "shape": "gear",
+      "tags": [
+        "field_method"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000E12006",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lv_ore_washer",
+            "count": 1
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11007",
+      "x": -5.0,
+      "y": 1.75,
+      "icon": {
+        "id": "gtceu:lp_steam_miner",
+        "count": 1
+      },
+      "shape": "gear",
+      "tags": [
+        "field_method"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000E12007",
+          "type": "item",
+          "item": {
+            "id": "gtceu:lp_steam_miner",
+            "count": 1
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11008",
+      "x": -2.5,
+      "y": 1.75,
+      "icon": {
+        "id": "minecraft:compass",
+        "count": 1
+      },
+      "shape": "gear",
+      "tags": [
+        "field_method"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000E12008",
+          "type": "item",
+          "item": {
+            "id": "minecraft:compass",
+            "count": 1
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11009",
+      "x": 0.0,
+      "y": 1.75,
+      "icon": {
+        "id": "gtoceum_core:mv_digital_miner",
+        "count": 1
+      },
+      "shape": "gear",
+      "tags": [
+        "field_method"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000E12009",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mv_digital_miner",
+            "count": 1
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1100A",
+      "x": 2.5,
+      "y": 1.75,
+      "icon": {
+        "id": "gtceu:hv_miner",
+        "count": 1
+      },
+      "shape": "gear",
+      "tags": [
+        "field_method"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000E1200A",
+          "type": "item",
+          "item": {
+            "id": "gtceu:hv_miner",
+            "count": 1
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1100B",
+      "x": 5.0,
+      "y": 1.75,
+      "icon": {
+        "id": "gtoceum_core:satellite_control_center",
+        "count": 1
+      },
+      "shape": "gear",
+      "tags": [
+        "field_method"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000E1200B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:satellite_control_center",
+            "count": 1
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11100",
+      "x": -15.75,
+      "y": -2.0,
+      "icon": {
+        "id": "minecraft:gray_bundle",
+        "count": 1
+      },
+      "shape": "hexagon",
+      "size": 1.35,
+      "tags": [
+        "collection"
+      ],
+      "dependencies": [
+        "0000000000E11101",
+        "0000000000E11102",
+        "0000000000E11103",
+        "0000000000E11104",
+        "0000000000E11105",
+        "0000000000E11106",
+        "0000000000E11107",
+        "0000000000E11108"
+      ],
+      "hide_dependency_lines": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000E12100",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11101",
+      "x": -19.5,
+      "y": 0.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_kamacite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_kamacite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12101",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/kamacite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11102",
+      "x": -18.0,
+      "y": 0.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_taenite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_taenite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12102",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/taenite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11103",
+      "x": -16.5,
+      "y": 0.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_schreibersite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_schreibersite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12103",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/schreibersite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11104",
+      "x": -15.0,
+      "y": 0.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_troilite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_troilite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12104",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/troilite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11105",
+      "x": -13.5,
+      "y": 0.0,
+      "icon": {
+        "id": "gregtech_mineralogy:moissanite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_moissanite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12105",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/moissanite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11106",
+      "x": -12.0,
+      "y": 0.0,
+      "icon": {
+        "id": "gregtech_mineralogy:carbonado_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_carbonado"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12106",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/carbonado)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11107",
+      "x": -16.5,
+      "y": 1.5,
+      "icon": {
+        "id": "gregtech_mineralogy:amber_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_amber"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12107",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/amber)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11108",
+      "x": -15.0,
+      "y": 1.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_chert",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_chert"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12108",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/chert)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11200",
+      "x": 15.75,
+      "y": -2.0,
+      "icon": {
+        "id": "minecraft:pink_bundle",
+        "count": 1
+      },
+      "shape": "hexagon",
+      "size": 1.35,
+      "tags": [
+        "collection"
+      ],
+      "dependencies": [
+        "0000000000E11201",
+        "0000000000E11202",
+        "0000000000E11203",
+        "0000000000E11204",
+        "0000000000E11205",
+        "0000000000E11206",
+        "0000000000E11207",
+        "0000000000E11208",
+        "0000000000E11209",
+        "0000000000E1120A",
+        "0000000000E1120B",
+        "0000000000E1120C",
+        "0000000000E1120D",
+        "0000000000E1120E",
+        "0000000000E1120F",
+        "0000000000E11210",
+        "0000000000E11211"
+      ],
+      "hide_dependency_lines": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000E12200",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11201",
+      "x": 12.0,
+      "y": 0.0,
+      "icon": {
+        "id": "gregtech_mineralogy:quartz_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_quartz"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12201",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/quartz)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11202",
+      "x": 13.5,
+      "y": 0.0,
+      "icon": {
+        "id": "gregtech_mineralogy:milky_quartz_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_milky_quartz"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12202",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/milky_quartz)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11203",
+      "x": 15.0,
+      "y": 0.0,
+      "icon": {
+        "id": "gregtech_mineralogy:rose_quartz_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_rose_quartz"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12203",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/rose_quartz)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11204",
+      "x": 16.5,
+      "y": 0.0,
+      "icon": {
+        "id": "gregtech_mineralogy:citrine_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_citrine"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12204",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/citrine)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11205",
+      "x": 18.0,
+      "y": 0.0,
+      "icon": {
+        "id": "gregtech_mineralogy:ametrine_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_ametrine"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12205",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/ametrine)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11206",
+      "x": 19.5,
+      "y": 0.0,
+      "icon": {
+        "id": "gregtech_mineralogy:tigers_eye_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_tigers_eye"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12206",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/tigers_eye)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11207",
+      "x": 12.0,
+      "y": 1.5,
+      "icon": {
+        "id": "gregtech_mineralogy:chalcedony_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_chalcedony"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12207",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/chalcedony)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11208",
+      "x": 13.5,
+      "y": 1.5,
+      "icon": {
+        "id": "gregtech_mineralogy:carnelian_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_carnelian"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12208",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/carnelian)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11209",
+      "x": 15.0,
+      "y": 1.5,
+      "icon": {
+        "id": "gregtech_mineralogy:chrysoprase_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_chrysoprase"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12209",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/chrysoprase)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1120A",
+      "x": 16.5,
+      "y": 1.5,
+      "icon": {
+        "id": "gregtech_mineralogy:agate_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_agate"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1220A",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/agate)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1120B",
+      "x": 18.0,
+      "y": 1.5,
+      "icon": {
+        "id": "gregtech_mineralogy:moss_agate_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_moss_agate"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1220B",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/moss_agate)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1120C",
+      "x": 19.5,
+      "y": 1.5,
+      "icon": {
+        "id": "gregtech_mineralogy:onyx_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_onyx"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1220C",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/onyx)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1120D",
+      "x": 12.75,
+      "y": 3.0,
+      "icon": {
+        "id": "gregtech_mineralogy:sardonyx_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_sardonyx"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1220D",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/sardonyx)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1120E",
+      "x": 14.25,
+      "y": 3.0,
+      "icon": {
+        "id": "gregtech_mineralogy:coesite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_coesite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1220E",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/coesite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1120F",
+      "x": 15.75,
+      "y": 3.0,
+      "icon": {
+        "id": "gregtech_mineralogy:stishovite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_stishovite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1220F",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/stishovite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11210",
+      "x": 17.25,
+      "y": 3.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_cristobalite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_cristobalite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12210",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/cristobalite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11211",
+      "x": 18.75,
+      "y": 3.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_tridymite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_tridymite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12211",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/tridymite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11300",
+      "x": -15.75,
+      "y": 6.5,
+      "icon": {
+        "id": "minecraft:yellow_bundle",
+        "count": 1
+      },
+      "shape": "hexagon",
+      "size": 1.35,
+      "tags": [
+        "collection"
+      ],
+      "dependencies": [
+        "0000000000E11301",
+        "0000000000E11302",
+        "0000000000E11303",
+        "0000000000E11304",
+        "0000000000E11305",
+        "0000000000E11306",
+        "0000000000E11307",
+        "0000000000E11308",
+        "0000000000E11309",
+        "0000000000E1130A",
+        "0000000000E1130B",
+        "0000000000E1130C",
+        "0000000000E1130D",
+        "0000000000E1130E",
+        "0000000000E1130F",
+        "0000000000E11310",
+        "0000000000E11311",
+        "0000000000E11312",
+        "0000000000E11313",
+        "0000000000E11314",
+        "0000000000E11315",
+        "0000000000E11316"
+      ],
+      "hide_dependency_lines": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000E12300",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11301",
+      "x": -19.5,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_acanthite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_acanthite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12301",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/acanthite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11302",
+      "x": -18.0,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_argentite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_argentite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12302",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/argentite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11303",
+      "x": -16.5,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:proustite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_proustite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12303",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/proustite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11304",
+      "x": -15.0,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:pyrargyrite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_pyrargyrite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12304",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/pyrargyrite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11305",
+      "x": -13.5,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_calaverite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_calaverite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12305",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/calaverite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11306",
+      "x": -12.0,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_sylvanite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_sylvanite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12306",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/sylvanite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11307",
+      "x": -19.5,
+      "y": 10.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_covellite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_covellite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12307",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/covellite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11308",
+      "x": -18.0,
+      "y": 10.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_digenite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_digenite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12308",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/digenite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11309",
+      "x": -16.5,
+      "y": 10.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_cubanite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_cubanite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12309",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/cubanite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1130A",
+      "x": -15.0,
+      "y": 10.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_enargite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_enargite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1230A",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/enargite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1130B",
+      "x": -13.5,
+      "y": 10.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_bournonite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_bournonite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1230B",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/bournonite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1130C",
+      "x": -12.0,
+      "y": 10.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_stannite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_stannite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1230C",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/stannite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1130D",
+      "x": -19.5,
+      "y": 11.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_pyrrhotite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_pyrrhotite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1230D",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/pyrrhotite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1130E",
+      "x": -18.0,
+      "y": 11.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_marcasite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_marcasite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1230E",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/marcasite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1130F",
+      "x": -16.5,
+      "y": 11.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_arsenopyrite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_arsenopyrite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1230F",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/arsenopyrite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11310",
+      "x": -15.0,
+      "y": 11.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_orpiment",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_orpiment"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12310",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/orpiment)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11311",
+      "x": -13.5,
+      "y": 11.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_nickeline",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_nickeline"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12311",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/nickeline)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11312",
+      "x": -12.0,
+      "y": 11.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_millerite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_millerite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12312",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/millerite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11313",
+      "x": -18.0,
+      "y": 13.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_alabandite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_alabandite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12313",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/alabandite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11314",
+      "x": -16.5,
+      "y": 13.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_bismuthinite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_bismuthinite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12314",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/bismuthinite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11315",
+      "x": -15.0,
+      "y": 13.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_greenockite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_greenockite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12315",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/greenockite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11316",
+      "x": -13.5,
+      "y": 13.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_wurtzite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_wurtzite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12316",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/wurtzite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11400",
+      "x": -5.25,
+      "y": 6.5,
+      "icon": {
+        "id": "minecraft:red_bundle",
+        "count": 1
+      },
+      "shape": "hexagon",
+      "size": 1.35,
+      "tags": [
+        "collection"
+      ],
+      "dependencies": [
+        "0000000000E11401",
+        "0000000000E11402",
+        "0000000000E11403",
+        "0000000000E11404",
+        "0000000000E11405",
+        "0000000000E11406",
+        "0000000000E11407",
+        "0000000000E11408",
+        "0000000000E11409",
+        "0000000000E1140A",
+        "0000000000E1140B",
+        "0000000000E1140C",
+        "0000000000E1140D",
+        "0000000000E1140E",
+        "0000000000E1140F",
+        "0000000000E11410",
+        "0000000000E11411",
+        "0000000000E11412",
+        "0000000000E11413",
+        "0000000000E11414",
+        "0000000000E11415",
+        "0000000000E11416",
+        "0000000000E11417",
+        "0000000000E11418"
+      ],
+      "hide_dependency_lines": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000E12400",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11401",
+      "x": -9.0,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:corundum_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_corundum"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12401",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/corundum)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11402",
+      "x": -7.5,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:chrysoberyl_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_chrysoberyl"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12402",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/chrysoberyl)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11403",
+      "x": -6.0,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:alexandrite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_alexandrite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12403",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/alexandrite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11404",
+      "x": -4.5,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:cats_eye_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_cats_eye"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12404",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/cats_eye)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11405",
+      "x": -3.0,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:spinel_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_spinel"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12405",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/spinel)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11406",
+      "x": -1.5,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:cobalt_bearing_spinel_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_cobalt_bearing_spinel"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12406",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/cobalt_bearing_spinel)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11407",
+      "x": -9.0,
+      "y": 10.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_franklinite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_franklinite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12407",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/franklinite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11408",
+      "x": -7.5,
+      "y": 10.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_hausmannite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_hausmannite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12408",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/hausmannite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11409",
+      "x": -6.0,
+      "y": 10.0,
+      "icon": {
+        "id": "gregtech_mineralogy:cuprite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_cuprite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12409",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/cuprite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1140A",
+      "x": -4.5,
+      "y": 10.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_tenorite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_tenorite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1240A",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/tenorite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1140B",
+      "x": -3.0,
+      "y": 10.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_litharge",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_litharge"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1240B",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/litharge)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1140C",
+      "x": -1.5,
+      "y": 10.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_lepidocrocite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_lepidocrocite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1240C",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/lepidocrocite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1140D",
+      "x": -9.0,
+      "y": 11.5,
+      "icon": {
+        "id": "gregtech_mineralogy:anatase_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_anatase"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1240D",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/anatase)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1140E",
+      "x": -7.5,
+      "y": 11.5,
+      "icon": {
+        "id": "gregtech_mineralogy:brookite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_brookite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1240E",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/brookite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1140F",
+      "x": -6.0,
+      "y": 11.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_perovskite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_perovskite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1240F",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/perovskite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11410",
+      "x": -4.5,
+      "y": 11.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_baddeleyite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_baddeleyite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12410",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/baddeleyite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11411",
+      "x": -3.0,
+      "y": 11.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_columbite_fe",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_columbite_fe"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12411",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/columbite_fe)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11412",
+      "x": -1.5,
+      "y": 11.5,
+      "icon": {
+        "id": "gregtech_mineralogy:painite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_painite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12412",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/painite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11413",
+      "x": -9.0,
+      "y": 13.0,
+      "icon": {
+        "id": "gregtech_mineralogy:diaspore_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_diaspore"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12413",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/diaspore)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11414",
+      "x": -7.5,
+      "y": 13.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_boehmite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_boehmite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12414",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/boehmite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11415",
+      "x": -6.0,
+      "y": 13.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_gibbsite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_gibbsite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12415",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/gibbsite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11416",
+      "x": -4.5,
+      "y": 13.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_brucite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_brucite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12416",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/brucite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11417",
+      "x": -3.0,
+      "y": 13.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_periclase",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_periclase"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12417",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/periclase)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11418",
+      "x": -1.5,
+      "y": 13.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_bunsenite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_bunsenite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12418",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/bunsenite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11500",
+      "x": 5.25,
+      "y": 6.5,
+      "icon": {
+        "id": "minecraft:brown_bundle",
+        "count": 1
+      },
+      "shape": "hexagon",
+      "size": 1.35,
+      "tags": [
+        "collection"
+      ],
+      "dependencies": [
+        "0000000000E11501",
+        "0000000000E11502",
+        "0000000000E11503",
+        "0000000000E11504",
+        "0000000000E11505",
+        "0000000000E11506",
+        "0000000000E11507",
+        "0000000000E11508",
+        "0000000000E11509",
+        "0000000000E1150A",
+        "0000000000E1150B"
+      ],
+      "hide_dependency_lines": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000E12500",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11501",
+      "x": 1.5,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:aragonite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_aragonite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12501",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/aragonite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11502",
+      "x": 3.0,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_strontianite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_strontianite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12502",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/strontianite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11503",
+      "x": 4.5,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_witherite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_witherite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12503",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/witherite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11504",
+      "x": 6.0,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:cerussite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_cerussite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12504",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/cerussite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11505",
+      "x": 7.5,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:smithsonite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_smithsonite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12505",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/smithsonite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11506",
+      "x": 9.0,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_hydrozincite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_hydrozincite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12506",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/hydrozincite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11507",
+      "x": 2.25,
+      "y": 10.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_siderite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_siderite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12507",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/siderite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11508",
+      "x": 3.75,
+      "y": 10.0,
+      "icon": {
+        "id": "gregtech_mineralogy:rhodochrosite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_rhodochrosite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12508",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/rhodochrosite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11509",
+      "x": 5.25,
+      "y": 10.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_dolomite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_dolomite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12509",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/dolomite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1150A",
+      "x": 6.75,
+      "y": 10.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_ankerite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_ankerite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1250A",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/ankerite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1150B",
+      "x": 8.25,
+      "y": 10.0,
+      "icon": {
+        "id": "gregtech_mineralogy:azurite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_azurite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1250B",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/azurite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11600",
+      "x": 15.75,
+      "y": 6.5,
+      "icon": {
+        "id": "minecraft:white_bundle",
+        "count": 1
+      },
+      "shape": "hexagon",
+      "size": 1.35,
+      "tags": [
+        "collection"
+      ],
+      "dependencies": [
+        "0000000000E11601",
+        "0000000000E11602",
+        "0000000000E11603",
+        "0000000000E11604",
+        "0000000000E11605",
+        "0000000000E11606",
+        "0000000000E11607",
+        "0000000000E11608"
+      ],
+      "hide_dependency_lines": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000E12600",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11601",
+      "x": 12.0,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_carnallite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_carnallite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12601",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/carnallite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11602",
+      "x": 13.5,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_sal_ammoniac",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_sal_ammoniac"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12602",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/sal_ammoniac)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11603",
+      "x": 15.0,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_chlorargyrite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_chlorargyrite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12603",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/chlorargyrite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11604",
+      "x": 16.5,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_atacamite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_atacamite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12604",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/atacamite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11605",
+      "x": 18.0,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_nitratine",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_nitratine"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12605",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/nitratine)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11606",
+      "x": 19.5,
+      "y": 8.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_colemanite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_colemanite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12606",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/colemanite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11607",
+      "x": 15.0,
+      "y": 10.0,
+      "icon": {
+        "id": "gregtech_mineralogy:kernite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_kernite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12607",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/kernite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11608",
+      "x": 16.5,
+      "y": 10.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_ulexite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_ulexite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12608",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/ulexite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11700",
+      "x": -15.75,
+      "y": 15.0,
+      "icon": {
+        "id": "minecraft:light_blue_bundle",
+        "count": 1
+      },
+      "shape": "hexagon",
+      "size": 1.35,
+      "tags": [
+        "collection"
+      ],
+      "dependencies": [
+        "0000000000E11701",
+        "0000000000E11702",
+        "0000000000E11703",
+        "0000000000E11704",
+        "0000000000E11705",
+        "0000000000E11706",
+        "0000000000E11707",
+        "0000000000E11708",
+        "0000000000E11709",
+        "0000000000E1170A",
+        "0000000000E1170B",
+        "0000000000E1170C",
+        "0000000000E1170D",
+        "0000000000E1170E"
+      ],
+      "hide_dependency_lines": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000E12700",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11701",
+      "x": -19.5,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:selenite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_selenite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12701",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/selenite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11702",
+      "x": -18.0,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:desert_rose_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_desert_rose"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12702",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/desert_rose)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11703",
+      "x": -16.5,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_anhydrite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_anhydrite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12703",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/anhydrite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11704",
+      "x": -15.0,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:hokutolite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_hokutolite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12704",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/hokutolite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11705",
+      "x": -13.5,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:anglesite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_anglesite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12705",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/anglesite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11706",
+      "x": -12.0,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:crocoite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_crocoite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12706",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/crocoite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11707",
+      "x": -19.5,
+      "y": 18.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_kieserite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_kieserite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12707",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/kieserite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11708",
+      "x": -18.0,
+      "y": 18.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_epsomite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_epsomite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12708",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/epsomite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11709",
+      "x": -16.5,
+      "y": 18.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_thenardite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_thenardite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12709",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/thenardite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1170A",
+      "x": -15.0,
+      "y": 18.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_polyhalite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_polyhalite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1270A",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/polyhalite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1170B",
+      "x": -13.5,
+      "y": 18.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_brochantite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_brochantite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1270B",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/brochantite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1170C",
+      "x": -12.0,
+      "y": 18.5,
+      "icon": {
+        "id": "gregtech_mineralogy:chalcanthite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_chalcanthite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1270C",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/chalcanthite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1170D",
+      "x": -16.5,
+      "y": 20.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_melanterite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_melanterite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1270D",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/melanterite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1170E",
+      "x": -15.0,
+      "y": 20.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_jarosite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_jarosite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1270E",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/jarosite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11800",
+      "x": -5.25,
+      "y": 15.0,
+      "icon": {
+        "id": "minecraft:cyan_bundle",
+        "count": 1
+      },
+      "shape": "hexagon",
+      "size": 1.35,
+      "tags": [
+        "collection"
+      ],
+      "dependencies": [
+        "0000000000E11801",
+        "0000000000E11802",
+        "0000000000E11803",
+        "0000000000E11804",
+        "0000000000E11805",
+        "0000000000E11806",
+        "0000000000E11807",
+        "0000000000E11808",
+        "0000000000E11809",
+        "0000000000E1180A",
+        "0000000000E1180B",
+        "0000000000E1180C",
+        "0000000000E1180D",
+        "0000000000E1180E",
+        "0000000000E1180F",
+        "0000000000E11810",
+        "0000000000E11811",
+        "0000000000E11812",
+        "0000000000E11813",
+        "0000000000E11814"
+      ],
+      "hide_dependency_lines": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000E12800",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11801",
+      "x": -9.0,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:chlorapatite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_chlorapatite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12801",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/chlorapatite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11802",
+      "x": -7.5,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:fluorapatite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_fluorapatite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12802",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/fluorapatite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11803",
+      "x": -6.0,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:pyromorphite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_pyromorphite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12803",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/pyromorphite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11804",
+      "x": -4.5,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:mimetite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_mimetite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12804",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/mimetite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11805",
+      "x": -3.0,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:vanadinite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_vanadinite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12805",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/vanadinite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11806",
+      "x": -1.5,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:adamite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_adamite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12806",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/adamite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11807",
+      "x": -9.0,
+      "y": 18.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_erythrite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_erythrite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12807",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/erythrite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11808",
+      "x": -7.5,
+      "y": 18.5,
+      "icon": {
+        "id": "gregtech_mineralogy:scorodite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_scorodite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12808",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/scorodite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11809",
+      "x": -6.0,
+      "y": 18.5,
+      "icon": {
+        "id": "gregtech_mineralogy:turquoise_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_turquoise"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12809",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/turquoise)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1180A",
+      "x": -4.5,
+      "y": 18.5,
+      "icon": {
+        "id": "gregtech_mineralogy:variscite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_variscite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1280A",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/variscite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1180B",
+      "x": -3.0,
+      "y": 18.5,
+      "icon": {
+        "id": "gregtech_mineralogy:vivianite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_vivianite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1280B",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/vivianite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1180C",
+      "x": -1.5,
+      "y": 18.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_wavellite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_wavellite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1280C",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/wavellite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1180D",
+      "x": -9.0,
+      "y": 20.0,
+      "icon": {
+        "id": "gregtech_mineralogy:amblygonite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_amblygonite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1280D",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/amblygonite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1180E",
+      "x": -7.5,
+      "y": 20.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_autunite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_autunite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1280E",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/autunite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1180F",
+      "x": -6.0,
+      "y": 20.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_carnotite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_carnotite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1280F",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/carnotite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11810",
+      "x": -4.5,
+      "y": 20.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_monazite_ce",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_monazite_ce"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12810",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/monazite_ce)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11811",
+      "x": -3.0,
+      "y": 20.0,
+      "icon": {
+        "id": "gregtech_mineralogy:xenotime_y_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_xenotime_y"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12811",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/xenotime_y)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11812",
+      "x": -1.5,
+      "y": 20.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_ferberite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_ferberite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12812",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/ferberite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11813",
+      "x": -6.0,
+      "y": 21.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_hubnerite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_hubnerite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12813",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/hubnerite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11814",
+      "x": -4.5,
+      "y": 21.5,
+      "icon": {
+        "id": "gregtech_mineralogy:stolzite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_stolzite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12814",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/stolzite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11900",
+      "x": 5.25,
+      "y": 15.0,
+      "icon": {
+        "id": "minecraft:lime_bundle",
+        "count": 1
+      },
+      "shape": "hexagon",
+      "size": 1.35,
+      "tags": [
+        "collection"
+      ],
+      "dependencies": [
+        "0000000000E11901",
+        "0000000000E11902",
+        "0000000000E11903",
+        "0000000000E11904",
+        "0000000000E11905",
+        "0000000000E11906",
+        "0000000000E11907",
+        "0000000000E11908",
+        "0000000000E11909",
+        "0000000000E1190A",
+        "0000000000E1190B"
+      ],
+      "hide_dependency_lines": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000E12900",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11901",
+      "x": 1.5,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:forsterite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_forsterite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12901",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/forsterite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11902",
+      "x": 3.0,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_fayalite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_fayalite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12902",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/fayalite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11903",
+      "x": 4.5,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:peridot_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_peridot"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12903",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/peridot)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11904",
+      "x": 6.0,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:demantoid_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_demantoid"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12904",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/demantoid)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11905",
+      "x": 7.5,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:tsavorite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_tsavorite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12905",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/tsavorite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11906",
+      "x": 9.0,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:titanite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_titanite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12906",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/titanite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11907",
+      "x": 2.25,
+      "y": 18.5,
+      "icon": {
+        "id": "gregtech_mineralogy:andalusite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_andalusite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12907",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/andalusite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11908",
+      "x": 3.75,
+      "y": 18.5,
+      "icon": {
+        "id": "gregtech_mineralogy:sillimanite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_sillimanite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12908",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/sillimanite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11909",
+      "x": 5.25,
+      "y": 18.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_staurolite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_staurolite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12909",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/staurolite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1190A",
+      "x": 6.75,
+      "y": 18.5,
+      "icon": {
+        "id": "gregtech_mineralogy:dumortierite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_dumortierite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1290A",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/dumortierite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1190B",
+      "x": 8.25,
+      "y": 18.5,
+      "icon": {
+        "id": "gregtech_mineralogy:willemite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_willemite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E1290B",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/willemite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11A00",
+      "x": 15.75,
+      "y": 15.0,
+      "icon": {
+        "id": "minecraft:purple_bundle",
+        "count": 1
+      },
+      "shape": "hexagon",
+      "size": 1.35,
+      "tags": [
+        "collection"
+      ],
+      "dependencies": [
+        "0000000000E11A01",
+        "0000000000E11A02",
+        "0000000000E11A03",
+        "0000000000E11A04",
+        "0000000000E11A05",
+        "0000000000E11A06",
+        "0000000000E11A07"
+      ],
+      "hide_dependency_lines": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000E12A00",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11A01",
+      "x": 12.0,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_zoisite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_zoisite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12A01",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/zoisite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11A02",
+      "x": 13.5,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:tanzanite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_tanzanite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12A02",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/tanzanite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11A03",
+      "x": 15.0,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:epidote_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_epidote"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12A03",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/epidote)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11A04",
+      "x": 16.5,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_allanite_ce",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_allanite_ce"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12A04",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/allanite_ce)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11A05",
+      "x": 18.0,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:danburite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_danburite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12A05",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/danburite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11A06",
+      "x": 19.5,
+      "y": 17.0,
+      "icon": {
+        "id": "gregtech_mineralogy:vesuvianite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_vesuvianite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12A06",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/vesuvianite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11A07",
+      "x": 15.75,
+      "y": 18.5,
+      "icon": {
+        "id": "gregtech_mineralogy:hemimorphite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_hemimorphite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12A07",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/hemimorphite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11B00",
+      "x": -15.75,
+      "y": 23.5,
+      "icon": {
+        "id": "minecraft:magenta_bundle",
+        "count": 1
+      },
+      "shape": "hexagon",
+      "size": 1.35,
+      "tags": [
+        "collection"
+      ],
+      "dependencies": [
+        "0000000000E11B01",
+        "0000000000E11B02",
+        "0000000000E11B03",
+        "0000000000E11B04",
+        "0000000000E11B05",
+        "0000000000E11B06",
+        "0000000000E11B07",
+        "0000000000E11B08",
+        "0000000000E11B09",
+        "0000000000E11B0A",
+        "0000000000E11B0B",
+        "0000000000E11B0C",
+        "0000000000E11B0D"
+      ],
+      "hide_dependency_lines": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000E12B00",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11B01",
+      "x": -19.5,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:beryl_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_beryl"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12B01",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/beryl)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11B02",
+      "x": -18.0,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:aquamarine_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_aquamarine"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12B02",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/aquamarine)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11B03",
+      "x": -16.5,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:heliodor_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_heliodor"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12B03",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/heliodor)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11B04",
+      "x": -15.0,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:morganite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_morganite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12B04",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/morganite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11B05",
+      "x": -13.5,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:benitoite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_benitoite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12B05",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/benitoite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11B06",
+      "x": -12.0,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:cordierite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_cordierite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12B06",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/cordierite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11B07",
+      "x": -19.5,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:elbaite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_elbaite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12B07",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/elbaite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11B08",
+      "x": -18.0,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:rubellite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_rubellite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12B08",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/rubellite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11B09",
+      "x": -16.5,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:watermelon_tourmaline_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_watermelon_tourmaline"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12B09",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/watermelon_tourmaline)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11B0A",
+      "x": -15.0,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:dravite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_dravite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12B0A",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/dravite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11B0B",
+      "x": -13.5,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:schorl_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_schorl"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12B0B",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/schorl)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11B0C",
+      "x": -12.0,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:dioptase_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_dioptase"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12B0C",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/dioptase)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11B0D",
+      "x": -15.75,
+      "y": 28.5,
+      "icon": {
+        "id": "gregtech_mineralogy:sugilite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_sugilite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12B0D",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/sugilite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11C00",
+      "x": -5.25,
+      "y": 23.5,
+      "icon": {
+        "id": "minecraft:blue_bundle",
+        "count": 1
+      },
+      "shape": "hexagon",
+      "size": 1.35,
+      "tags": [
+        "collection"
+      ],
+      "dependencies": [
+        "0000000000E11C01",
+        "0000000000E11C02",
+        "0000000000E11C03",
+        "0000000000E11C04",
+        "0000000000E11C05",
+        "0000000000E11C06",
+        "0000000000E11C07",
+        "0000000000E11C08",
+        "0000000000E11C09",
+        "0000000000E11C0A",
+        "0000000000E11C0B",
+        "0000000000E11C0C",
+        "0000000000E11C0D",
+        "0000000000E11C0E",
+        "0000000000E11C0F",
+        "0000000000E11C10",
+        "0000000000E11C11",
+        "0000000000E11C12",
+        "0000000000E11C13",
+        "0000000000E11C14",
+        "0000000000E11C15"
+      ],
+      "hide_dependency_lines": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000E12C00",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11C01",
+      "x": -9.0,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_augite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_augite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12C01",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/augite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11C02",
+      "x": -7.5,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_pigeonite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_pigeonite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12C02",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/pigeonite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11C03",
+      "x": -6.0,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:diopside_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_diopside"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12C03",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/diopside)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11C04",
+      "x": -4.5,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_hedenbergite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_hedenbergite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12C04",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/hedenbergite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11C05",
+      "x": -3.0,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:enstatite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_enstatite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12C05",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/enstatite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11C06",
+      "x": -1.5,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:bronzite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_bronzite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12C06",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/bronzite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11C07",
+      "x": -9.0,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:jadeite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_jadeite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12C07",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/jadeite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11C08",
+      "x": -7.5,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:aegirine_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_aegirine"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12C08",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/aegirine)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11C09",
+      "x": -6.0,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:hiddenite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_hiddenite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12C09",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/hiddenite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11C0A",
+      "x": -4.5,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:kunzite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_kunzite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12C0A",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/kunzite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11C0B",
+      "x": -3.0,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_pectolite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_pectolite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12C0B",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/pectolite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11C0C",
+      "x": -1.5,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:larimar_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_larimar"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12C0C",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/larimar)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11C0D",
+      "x": -9.0,
+      "y": 28.5,
+      "icon": {
+        "id": "gregtech_mineralogy:tremolite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_tremolite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12C0D",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/tremolite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11C0E",
+      "x": -7.5,
+      "y": 28.5,
+      "icon": {
+        "id": "gregtech_mineralogy:nephrite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_nephrite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12C0E",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/nephrite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11C0F",
+      "x": -6.0,
+      "y": 28.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_actinolite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_actinolite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12C0F",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/actinolite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11C10",
+      "x": -4.5,
+      "y": 28.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_magnesio_hornblende",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_magnesio_hornblende"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12C10",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/magnesio_hornblende)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11C11",
+      "x": -3.0,
+      "y": 28.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_anthophyllite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_anthophyllite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12C11",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/anthophyllite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11C12",
+      "x": -1.5,
+      "y": 28.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_glaucophane",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_glaucophane"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12C12",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/glaucophane)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11C13",
+      "x": -6.75,
+      "y": 30.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_riebeckite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_riebeckite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12C13",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/riebeckite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11C14",
+      "x": -5.25,
+      "y": 30.0,
+      "icon": {
+        "id": "gregtech_mineralogy:rhodonite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_rhodonite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12C14",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/rhodonite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11C15",
+      "x": -3.75,
+      "y": 30.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_wollastonite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_wollastonite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12C15",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/wollastonite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11D00",
+      "x": 5.25,
+      "y": 23.5,
+      "icon": {
+        "id": "minecraft:green_bundle",
+        "count": 1
+      },
+      "shape": "hexagon",
+      "size": 1.35,
+      "tags": [
+        "collection"
+      ],
+      "dependencies": [
+        "0000000000E11D01",
+        "0000000000E11D02",
+        "0000000000E11D03",
+        "0000000000E11D04",
+        "0000000000E11D05",
+        "0000000000E11D06",
+        "0000000000E11D07",
+        "0000000000E11D08",
+        "0000000000E11D09",
+        "0000000000E11D0A",
+        "0000000000E11D0B",
+        "0000000000E11D0C",
+        "0000000000E11D0D",
+        "0000000000E11D0E",
+        "0000000000E11D0F",
+        "0000000000E11D10",
+        "0000000000E11D11",
+        "0000000000E11D12",
+        "0000000000E11D13"
+      ],
+      "hide_dependency_lines": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000E12D00",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11D01",
+      "x": 1.5,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_muscovite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_muscovite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12D01",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/muscovite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11D02",
+      "x": 3.0,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_annite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_annite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12D02",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/annite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11D03",
+      "x": 4.5,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_phlogopite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_phlogopite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12D03",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/phlogopite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11D04",
+      "x": 6.0,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_clinochlore",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_clinochlore"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12D04",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/clinochlore)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11D05",
+      "x": 7.5,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_vermiculite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_vermiculite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12D05",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/vermiculite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11D06",
+      "x": 9.0,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_glauconite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_glauconite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12D06",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/glauconite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11D07",
+      "x": 1.5,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_lizardite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_lizardite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12D07",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/lizardite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11D08",
+      "x": 3.0,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_antigorite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_antigorite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12D08",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/antigorite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11D09",
+      "x": 4.5,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_chrysotile",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_chrysotile"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12D09",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/chrysotile)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11D0A",
+      "x": 6.0,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_kaolinite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_kaolinite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12D0A",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/kaolinite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11D0B",
+      "x": 7.5,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_halloysite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_halloysite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12D0B",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/halloysite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11D0C",
+      "x": 9.0,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_montmorillonite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_montmorillonite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12D0C",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/montmorillonite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11D0D",
+      "x": 1.5,
+      "y": 28.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_palygorskite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_palygorskite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12D0D",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/palygorskite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11D0E",
+      "x": 3.0,
+      "y": 28.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_sepiolite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_sepiolite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12D0E",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/sepiolite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11D0F",
+      "x": 4.5,
+      "y": 28.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_pyrophyllite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_pyrophyllite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12D0F",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/pyrophyllite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11D10",
+      "x": 6.0,
+      "y": 28.5,
+      "icon": {
+        "id": "gregtech_mineralogy:prehnite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_prehnite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12D10",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/prehnite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11D11",
+      "x": 7.5,
+      "y": 28.5,
+      "icon": {
+        "id": "gregtech_mineralogy:petalite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_petalite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12D11",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/petalite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11D12",
+      "x": 9.0,
+      "y": 28.5,
+      "icon": {
+        "id": "gregtech_mineralogy:cavansite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_cavansite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12D12",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/cavansite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11D13",
+      "x": 5.25,
+      "y": 30.0,
+      "icon": {
+        "id": "gregtech_mineralogy:chrysocolla_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_chrysocolla"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12D13",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/chrysocolla)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11E00",
+      "x": 15.75,
+      "y": 23.5,
+      "icon": {
+        "id": "minecraft:orange_bundle",
+        "count": 1
+      },
+      "shape": "hexagon",
+      "size": 1.35,
+      "tags": [
+        "collection"
+      ],
+      "dependencies": [
+        "0000000000E11E01",
+        "0000000000E11E02",
+        "0000000000E11E03",
+        "0000000000E11E04",
+        "0000000000E11E05",
+        "0000000000E11E06",
+        "0000000000E11E07",
+        "0000000000E11E08",
+        "0000000000E11E09",
+        "0000000000E11E0A",
+        "0000000000E11E0B",
+        "0000000000E11E0C",
+        "0000000000E11E0D",
+        "0000000000E11E0E",
+        "0000000000E11E0F"
+      ],
+      "hide_dependency_lines": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000E12E00",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11E01",
+      "x": 12.0,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_albite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_albite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12E01",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/albite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11E02",
+      "x": 13.5,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_anorthite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_anorthite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12E02",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/anorthite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11E03",
+      "x": 15.0,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:labradorite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_labradorite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12E03",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/labradorite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11E04",
+      "x": 16.5,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:sunstone_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_sunstone"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12E04",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/sunstone)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11E05",
+      "x": 18.0,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_orthoclase",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_orthoclase"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12E05",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/orthoclase)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11E06",
+      "x": 19.5,
+      "y": 25.5,
+      "icon": {
+        "id": "gregtech_mineralogy:moonstone_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_moonstone"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12E06",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/moonstone)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11E07",
+      "x": 12.0,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:adularia_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_adularia"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12E07",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/adularia)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11E08",
+      "x": 13.5,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_microcline",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_microcline"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12E08",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/microcline)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11E09",
+      "x": 15.0,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:amazonite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_amazonite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12E09",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/amazonite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11E0A",
+      "x": 16.5,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:sanidine_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_sanidine"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12E0A",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/sanidine)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11E0B",
+      "x": 18.0,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_leucite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_leucite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12E0B",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/leucite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11E0C",
+      "x": 19.5,
+      "y": 27.0,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_nepheline",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_nepheline"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12E0C",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/nepheline)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11E0D",
+      "x": 14.25,
+      "y": 28.5,
+      "icon": {
+        "id": "gregtech_mineralogy:analcime_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_analcime"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12E0D",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/analcime)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11E0E",
+      "x": 15.75,
+      "y": 28.5,
+      "icon": {
+        "id": "gregtech_mineralogy:natrolite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_natrolite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12E0E",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/natrolite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11E0F",
+      "x": 17.25,
+      "y": 28.5,
+      "icon": {
+        "id": "gregtech_mineralogy:raw_mordenite",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_mordenite"
+      ],
+      "disable_recipe_mod": true,
+      "tasks": [
+        {
+          "id": "0000000000E12E0F",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/mordenite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11F01",
+      "x": -2.5,
+      "y": 4,
+      "icon": {
+        "id": "gregtech_mineralogy:red_beryl_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_red_beryl"
+      ],
+      "disable_recipe_mod": true,
+      "shape": "diamond",
+      "size": 1.3,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000E12F01",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/red_beryl)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11F02",
+      "x": 0.0,
+      "y": 4,
+      "icon": {
+        "id": "gregtech_mineralogy:taaffeite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_taaffeite"
+      ],
+      "disable_recipe_mod": true,
+      "shape": "diamond",
+      "size": 1.3,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000E12F02",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/taaffeite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E11F03",
+      "x": 2.5,
+      "y": 4,
+      "icon": {
+        "id": "gregtech_mineralogy:grandidierite_gem",
+        "count": 1
+      },
+      "tags": [
+        "specimen",
+        "specimen_grandidierite"
+      ],
+      "disable_recipe_mod": true,
+      "shape": "diamond",
+      "size": 1.3,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000E12F03",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:specimens/grandidierite)"
+            }
+          },
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000E1100C",
+      "x": 6,
+      "y": -2,
+      "icon": {
+        "id": "minecraft:golden_helmet",
+        "count": 1
+      },
+      "shape": "octagon",
+      "size": 1.4,
+      "tags": [
+        "curator"
+      ],
+      "dependencies": [
+        "0000000000E11100",
+        "0000000000E11200",
+        "0000000000E11300",
+        "0000000000E11400",
+        "0000000000E11500",
+        "0000000000E11600",
+        "0000000000E11700",
+        "0000000000E11800",
+        "0000000000E11900",
+        "0000000000E11A00",
+        "0000000000E11B00",
+        "0000000000E11C00",
+        "0000000000E11D00",
+        "0000000000E11E00"
+      ],
+      "hide_dependency_lines": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000E1200C",
+          "type": "checkmark"
+        }
+      ]
+    }
+  ]
+}

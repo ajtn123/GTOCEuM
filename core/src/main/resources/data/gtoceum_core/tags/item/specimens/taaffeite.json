@@ -1,0 +1,72 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_taaffeite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_taaffeite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_taaffeite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_taaffeite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_taaffeite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_taaffeite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_taaffeite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:taaffeite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:taaffeite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_taaffeite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_taaffeite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:taaffeite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_taaffeite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_taaffeite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_taaffeite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_taaffeite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:deepslate_taaffeite_ore",
+      "required": false
+    }
+  ]
+}

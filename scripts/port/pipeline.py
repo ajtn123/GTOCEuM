@@ -24,7 +24,12 @@ def port(steps=()):
     """Runs the steps and then the language files, and shows what changed in the ported content."""
     if not GTO_JAVA.is_dir():
         raise ValueError(f'No GTOCore checkout in {GTOCORE}. `.\\dev.ps1 refs` shows where it belongs.')
-    translations.port()  # First, because it finds mistakes in the YAML texts.
+    if not steps:  # port-lang also refreshes the Mineralogy chapter from the installed catalog.
+        from port import mineralogy
+        if (mineralogy.CATALOG / 'minerals.json').exists():
+            from port import mineralogy_quests
+            mineralogy_quests.port()
+    translations.port()
     for step in steps:
         import_module(f'port.{step}').port()
         if step == 'machines':

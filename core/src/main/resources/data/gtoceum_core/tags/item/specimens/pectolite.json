@@ -1,0 +1,56 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_pectolite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_pectolite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_pectolite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_pectolite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_pectolite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_pectolite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_pectolite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pectolite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pectolite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_pectolite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_pectolite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:deepslate_pectolite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:enceladus_stone_pectolite_ore",
+      "required": false
+    }
+  ]
+}

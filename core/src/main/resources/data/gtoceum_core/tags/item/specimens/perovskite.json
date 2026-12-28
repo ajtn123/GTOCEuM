@@ -1,0 +1,56 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_perovskite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_perovskite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_perovskite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_perovskite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_perovskite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_perovskite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_perovskite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:perovskite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:perovskite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_perovskite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_perovskite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:io_stone_perovskite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:venus_stone_perovskite_ore",
+      "required": false
+    }
+  ]
+}

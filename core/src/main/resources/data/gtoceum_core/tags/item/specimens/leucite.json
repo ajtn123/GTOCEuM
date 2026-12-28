@@ -1,0 +1,56 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_leucite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_leucite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_leucite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_leucite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_leucite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_leucite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_leucite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:leucite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:leucite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_leucite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_leucite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:basalt_leucite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:blackstone_leucite_ore",
+      "required": false
+    }
+  ]
+}

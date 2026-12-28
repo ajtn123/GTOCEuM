@@ -1,0 +1,52 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_brochantite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_brochantite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_brochantite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_brochantite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_brochantite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_brochantite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_brochantite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:brochantite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:brochantite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_brochantite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_brochantite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:mars_stone_brochantite_ore",
+      "required": false
+    }
+  ]
+}

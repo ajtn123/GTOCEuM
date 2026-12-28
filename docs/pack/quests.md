@@ -1,6 +1,12 @@
 # Quests
 
+[Natural History and Miscellaneous](../../pack/config/ftbquests/quests/chapter_groups.json5) are named groups. Tech and Magic stay in the default group.
+
+## Miscellaneous
+
 The [GregTech chapter](../../pack/config/ftbquests/quests/chapters/gregtech.json5) links five personal equipment advancements to the first team research unlock. The advancements grant the equipment. Repeating a quest or joining a party cannot claim a second copy through the chapter.
+
+## Technology and magic
 
 Fifteen tech chapters with 442 quests follow this pack's own recipes from flint tools to MAX voltage. There is one chapter for steam and one for each voltage from LV up. Tech II to Tech XIII each lead to the machine hull of the next voltage. Together they ask for all 15 destinations and 102 of the 153 research nodes.
 
@@ -26,7 +32,21 @@ Two magic chapters follow [magic progression](../core/magic.md). [Magic I](../..
 
 The layout and the English and Chinese texts of the tech and magic chapters are original, because GTO reserves all rights to its quest texts. Tasks only look at items and never take them. Item rewards are small supplies, paid once per team. Experience goes to each player. No reward skips a step of the chapter.
 
-The prerequisites follow the recipes. If a quest cannot be done without the items, research or landing of another quest, that quest is among its prerequisites, directly or through others. Keep it that way when a recipe or a quest changes.
+Tech and magic prerequisites follow the recipes. If a quest cannot be done without the items, research or landing of another quest, that quest is among its prerequisites, directly or through others. Keep it that way when a recipe or a quest changes.
+
+## Natural History
+
+[Mineralogy](../../pack/config/ftbquests/quests/chapters/mineralogy.json5) is a field guide and a collection for the team. It never gates technology or magic. The book opens at the field notebook. The ten method entries below it cover indicators, ore bodies, prospecting, Blacklight, washing, sampling, surveying, open pits, density maps and satellite leads. The first two use reading checkmarks. The others check equipment, so handling a tool is enough to complete its entry.
+
+The 213 specimen quests are independent. Follow the round icons in any order. A named sample in a player's inventory records a find without consuming it. The three diamond frames for Red Beryl, Taaffeite and Grandidierite are optional. Each collection has a different coloured bundle. Tick it after finding its contents. The fourteen bundles account for all 210 ordinary specimens and unlock the curator entry. The bundles and curator are optional too. All progress uses FTB Quests and its team data.
+
+Each specimen has a [Smart Filter](../../scripts/port/mineralogy_quests.py) for its own item tag. A sample can be an ore in any registered host, raw ore, a storage block, crushed or washed ore, named dust or an available gem grade. Aquamarine and Morganite both refine to Beryl dust. The clean dust records Beryl alone. Deposits in the guide are leads. An item check cannot tell how a team obtained its sample.
+
+### Maintaining the collection
+
+1. Put new specimens at the end of the appropriate case in [the layout](../../scripts/port/mineralogy_quests.py). Each case holds 24 slots. Keep existing slots in order so quest IDs stay stable. Reserve case F for collectible pockets.
+2. Add the matching short IDs, names, subtitles and field notes to [English](../../localization/mit/en_us/quests/mineralogy.yaml) and [Chinese](../../localization/mit/zh_cn/quests/mineralogy.yaml). Check the deposit names, centre heights, regional restrictions and processing parents against [Mineralogy](../core/ores.md).
+3. With Mineralogy checked out, run `.\dev.ps1 port-lang` to regenerate the chapter, [item tags](../../core/src/main/resources/data/gtoceum_core/tags/item/specimens) and languages. Run `packwiz refresh` in `pack/`, then `.\dev.ps1 check-tools`. The [chapter checks](../../scripts/tests/test_mineralogy_quests.py) compare the roster with the addon and check layout, membership, translations and eligibility.
 
 ## Editing texts
 
@@ -47,14 +67,14 @@ For example, a daily check-in can use interval_seconds = 86400 with fixed_bounda
 
 ## IDs
 
-Every chapter, quest, task and reward has its own ID of ten zeros and six hexadecimal digits, such as `0000000000A11001`. The YAML texts use only the six digits:
+Every chapter group, chapter, quest, task and reward has its own ID of ten zeros and six hexadecimal digits, such as `0000000000A11001`. The YAML texts use only the six digits:
 
 | Digit | Meaning | Values |
 | --- | --- | --- |
-| 1 | Line | `A` Tech, `B` Magic, `C` GregTech |
-| 2 | Chapter in the line | `1` to `F`, so Tech I is `A1` and Tech XV is `AF` |
-| 3 | Type | `0` chapter, `1` quest, `2` task, `3` reward |
-| 4 to 6 | Number | Hexadecimal, from `001`. The chapter itself has `000`. |
+| 1 | Line | `A` Tech, `B` Magic, `E` Natural History, `F` Miscellaneous |
+| 2 | Chapter in the line | `0` for a group, `1` to `F` for chapters. Mineralogy uses `E1`, GregTech uses `F1` |
+| 3 | Type | `0` group or chapter, `1` quest, `2` task, `3` reward |
+| 4 to 6 | Number | Hexadecimal, from `001`. Groups and chapters use `000`. In Mineralogy the first of the three digits selects the case and the last two select a slot. Case 0 is the field guide. Slot 00 in cases 1 to E is the collection badge. |
 
 Use a letter from `A` to `F` for a new line too. YAML tools take an ID like `1E1001` for a number.
 
@@ -74,6 +94,6 @@ When a player claims an item reward during death, FTB still checks eligibility, 
 
 ## Checks
 
-- Run `.\dev.ps1 verify-pack --reuse gto_recipes` to check the GregTech links, the items and both translations of the tech and magic chapters, task registration, JSON5 and network serialization, timers, missing mods and research ownership.
+- Run `.\dev.ps1 verify-pack --reuse gto_recipes` to check the GregTech links, the Mineralogy filters and groups, the items and both translations of the tech and magic chapters, task registration, JSON5 and network serialization, timers, missing mods and research ownership.
 - Run `.\dev.ps1 verify-logins --1080p` to exercise two independent teams, a gated exchange, JEI lookup, changes in membership and one-time reward delivery through both respawn modes.
 - Run `.\dev.ps1 verify-space --reuse --restore-backup` to reopen the saved timers and pending items on disk and in a scheduled FTB archive.

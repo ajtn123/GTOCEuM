@@ -1,0 +1,72 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_pyrrhotite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_pyrrhotite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_pyrrhotite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_pyrrhotite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_pyrrhotite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_pyrrhotite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_pyrrhotite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pyrrhotite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pyrrhotite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_pyrrhotite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_pyrrhotite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:deepslate_pyrrhotite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:enceladus_stone_pyrrhotite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:ganymede_stone_pyrrhotite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:io_stone_pyrrhotite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:mars_stone_pyrrhotite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:mercury_stone_pyrrhotite_ore",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_orpiment",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_orpiment_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_orpiment_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_orpiment_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_orpiment_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_orpiment_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_orpiment_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:orpiment_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:orpiment_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_orpiment_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_orpiment_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:io_stone_orpiment_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:netherrack_orpiment_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:orpiment_ore",
+      "required": false
+    }
+  ]
+}

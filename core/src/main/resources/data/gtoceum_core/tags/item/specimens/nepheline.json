@@ -1,0 +1,56 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_nepheline",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_nepheline_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_nepheline_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_nepheline_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_nepheline_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_nepheline_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_nepheline_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:nepheline_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:nepheline_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_nepheline_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_nepheline_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:basalt_nepheline_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:blackstone_nepheline_ore",
+      "required": false
+    }
+  ]
+}

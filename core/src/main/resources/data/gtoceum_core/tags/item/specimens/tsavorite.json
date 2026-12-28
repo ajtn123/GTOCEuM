@@ -1,0 +1,60 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_tsavorite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_tsavorite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_tsavorite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_tsavorite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_tsavorite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_tsavorite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_tsavorite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tsavorite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tsavorite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_tsavorite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_tsavorite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_tsavorite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_tsavorite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:living_rock_tsavorite_ore",
+      "required": false
+    }
+  ]
+}

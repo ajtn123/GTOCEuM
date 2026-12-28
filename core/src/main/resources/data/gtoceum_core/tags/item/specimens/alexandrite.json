@@ -1,0 +1,60 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_alexandrite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_alexandrite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_alexandrite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_alexandrite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_alexandrite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_alexandrite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_alexandrite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:alexandrite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:alexandrite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_alexandrite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_alexandrite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_alexandrite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_alexandrite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:living_rock_alexandrite_ore",
+      "required": false
+    }
+  ]
+}

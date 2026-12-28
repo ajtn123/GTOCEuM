@@ -1,0 +1,64 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_chrysoprase",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_chrysoprase_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_chrysoprase_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_chrysoprase_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_chrysoprase_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_chrysoprase_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_chrysoprase_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chrysoprase_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chrysoprase_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_chrysoprase_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_chrysoprase_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_chrysoprase_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_chrysoprase_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chrysoprase_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:living_rock_chrysoprase_ore",
+      "required": false
+    }
+  ]
+}

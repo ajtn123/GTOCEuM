@@ -1,0 +1,76 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_chlorapatite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_chlorapatite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_chlorapatite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_chlorapatite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_chlorapatite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_chlorapatite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_chlorapatite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chlorapatite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chlorapatite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_chlorapatite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_chlorapatite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chlorapatite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_chlorapatite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_chlorapatite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_chlorapatite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_chlorapatite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chlorapatite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pluto_stone_chlorapatite_ore",
+      "required": false
+    }
+  ]
+}

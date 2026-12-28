@@ -1,0 +1,56 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_antigorite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_antigorite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_antigorite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_antigorite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_antigorite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_antigorite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_antigorite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:antigorite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:antigorite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_antigorite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_antigorite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:ceres_stone_antigorite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:deepslate_antigorite_ore",
+      "required": false
+    }
+  ]
+}

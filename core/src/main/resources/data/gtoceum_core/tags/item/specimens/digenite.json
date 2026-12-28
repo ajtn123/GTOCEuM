@@ -1,0 +1,52 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_digenite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_digenite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_digenite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_digenite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_digenite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_digenite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_digenite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:digenite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:digenite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_digenite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_digenite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:deepslate_digenite_ore",
+      "required": false
+    }
+  ]
+}

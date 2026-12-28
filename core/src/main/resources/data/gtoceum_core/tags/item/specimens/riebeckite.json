@@ -1,0 +1,52 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_riebeckite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_riebeckite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_riebeckite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_riebeckite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_riebeckite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_riebeckite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_riebeckite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:riebeckite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:riebeckite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_riebeckite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_riebeckite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:echo_slade_riebeckite_ore",
+      "required": false
+    }
+  ]
+}

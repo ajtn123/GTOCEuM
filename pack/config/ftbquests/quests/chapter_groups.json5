@@ -1,0 +1,12 @@
+{
+  "chapter_groups": [
+    {
+      "id": "0000000000E00000",
+      "icon": { "id": "minecraft:amethyst_cluster", "count": 1 }
+    },
+    {
+      "id": "0000000000F00000",
+      "icon": { "id": "minecraft:chest", "count": 1 }
+    }
+  ]
+}

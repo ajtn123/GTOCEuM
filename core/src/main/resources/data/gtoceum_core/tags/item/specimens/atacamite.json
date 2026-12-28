@@ -1,0 +1,52 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_atacamite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_atacamite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_atacamite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_atacamite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_atacamite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_atacamite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_atacamite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:atacamite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:atacamite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_atacamite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_atacamite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:mars_stone_atacamite_ore",
+      "required": false
+    }
+  ]
+}

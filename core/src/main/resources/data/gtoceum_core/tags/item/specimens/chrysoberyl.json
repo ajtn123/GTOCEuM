@@ -1,0 +1,72 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_chrysoberyl",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_chrysoberyl_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_chrysoberyl_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_chrysoberyl_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_chrysoberyl_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_chrysoberyl_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_chrysoberyl_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chrysoberyl_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chrysoberyl_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_chrysoberyl_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_chrysoberyl_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chrysoberyl_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_chrysoberyl_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_chrysoberyl_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_chrysoberyl_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_chrysoberyl_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:titan_stone_chrysoberyl_ore",
+      "required": false
+    }
+  ]
+}

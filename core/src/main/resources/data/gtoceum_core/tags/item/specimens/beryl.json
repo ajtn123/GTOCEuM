@@ -1,0 +1,84 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_beryl",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_beryl_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_beryl_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_beryl_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_beryl_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_beryl_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_beryl_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:beryl_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:beryl_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_beryl_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_beryl_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:beryl_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_beryl_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_beryl_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_beryl_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_beryl_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:beryl_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:ganymede_stone_beryl_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:living_rock_beryl_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:netherrack_beryl_ore",
+      "required": false
+    }
+  ]
+}

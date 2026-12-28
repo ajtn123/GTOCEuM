@@ -3,21 +3,21 @@
 quests:
   gregtech:
     title: GregTech™ field equipment
-    C11001:
+    F11001:
       quest_desc:
         - Your first crafting table grants a crafting terminal and an item cell. Open the terminal and place up to five portable item or fluid cells in the slots on the right.
-    C11002:
+    F11002:
       quest_desc:
         - Each player receives this cell through the personal advancement. Open the advancement screen to check your own progress.
-    C11003:
+    F11003:
       quest_desc:
         - Each player receives this cell through the personal advancement. Open the advancement screen to check your own progress.
-    C11004:
+    F11004:
       quest_desc:
         - Each player receives this cell through the personal advancement. Open the advancement screen to check your own progress.
-    C11005:
+    F11005:
       quest_desc:
         - Each player receives this cell through the personal advancement. Open the advancement screen to check your own progress.
-    C11006:
+    F11006:
       quest_desc:
         - Scan a Data Access Hatch to unlock the Data Bank. Click the research task to view your team's progress.

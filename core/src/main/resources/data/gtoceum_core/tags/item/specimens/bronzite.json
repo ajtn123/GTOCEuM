@@ -1,0 +1,60 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_bronzite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_bronzite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_bronzite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_bronzite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_bronzite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_bronzite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_bronzite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:bronzite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:bronzite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_bronzite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_bronzite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_bronzite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_bronzite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:titan_stone_bronzite_ore",
+      "required": false
+    }
+  ]
+}

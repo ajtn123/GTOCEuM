@@ -1,0 +1,52 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_anthophyllite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_anthophyllite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_anthophyllite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_anthophyllite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_anthophyllite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_anthophyllite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_anthophyllite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:anthophyllite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:anthophyllite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_anthophyllite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_anthophyllite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:anthophyllite_ore",
+      "required": false
+    }
+  ]
+}

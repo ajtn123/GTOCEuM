@@ -1,0 +1,60 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_tigers_eye",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_tigers_eye_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_tigers_eye_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_tigers_eye_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_tigers_eye_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_tigers_eye_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_tigers_eye_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tigers_eye_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tigers_eye_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_tigers_eye_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_tigers_eye_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_tigers_eye_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_tigers_eye_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tigers_eye_ore",
+      "required": false
+    }
+  ]
+}

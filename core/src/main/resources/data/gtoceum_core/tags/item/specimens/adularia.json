@@ -1,0 +1,60 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_adularia",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_adularia_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_adularia_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_adularia_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_adularia_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_adularia_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_adularia_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:adularia_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:adularia_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_adularia_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_adularia_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_adularia_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_adularia_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:deepslate_adularia_ore",
+      "required": false
+    }
+  ]
+}

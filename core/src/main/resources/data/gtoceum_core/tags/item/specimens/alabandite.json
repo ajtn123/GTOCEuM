@@ -1,0 +1,52 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_alabandite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_alabandite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_alabandite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_alabandite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_alabandite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_alabandite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_alabandite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:alabandite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:alabandite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_alabandite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_alabandite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:mercury_stone_alabandite_ore",
+      "required": false
+    }
+  ]
+}

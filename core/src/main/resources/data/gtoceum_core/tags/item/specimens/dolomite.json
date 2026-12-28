@@ -1,0 +1,60 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_dolomite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_dolomite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_dolomite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_dolomite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_dolomite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_dolomite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_dolomite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:dolomite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:dolomite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_dolomite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_dolomite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:ceres_stone_dolomite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:dolomite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:titan_stone_dolomite_ore",
+      "required": false
+    }
+  ]
+}

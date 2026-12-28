@@ -44,6 +44,8 @@ Write texts without quotes. Numbers, IDs and words such as `No` need none either
 - starts or ends with a space, or
 - contains `: ` or ` #`, or ends with a colon.
 
+Group titles live under `quests.chapter_groups.<short group ID>.title` in each language's `quests/chapter_groups.yaml`. They become FTB's `chapter_group.<full ID>.title` keys. See [Natural History](../docs/pack/quests.md#natural-history) for the Mineralogy chapter generator.
+
 Quests are grouped by chapter file. A quest's key is the last six digits of its [ID](../docs/pack/quests.md#ids). Each list entry is one paragraph:
 
 ```yaml

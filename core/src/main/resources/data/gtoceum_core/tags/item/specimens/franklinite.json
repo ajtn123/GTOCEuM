@@ -1,0 +1,52 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_franklinite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_franklinite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_franklinite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_franklinite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_franklinite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_franklinite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_franklinite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:franklinite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:franklinite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_franklinite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_franklinite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:franklinite_ore",
+      "required": false
+    }
+  ]
+}

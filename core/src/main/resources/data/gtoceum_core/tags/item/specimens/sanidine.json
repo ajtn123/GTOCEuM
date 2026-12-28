@@ -1,0 +1,80 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_sanidine",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_sanidine_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_sanidine_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_sanidine_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_sanidine_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_sanidine_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_sanidine_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:sanidine_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:sanidine_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_sanidine_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_sanidine_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:sanidine_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_sanidine_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_sanidine_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_sanidine_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_sanidine_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:basalt_sanidine_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:blackstone_sanidine_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:venus_stone_sanidine_ore",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_carnotite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_carnotite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_carnotite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_carnotite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_carnotite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_carnotite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_carnotite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:carnotite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:carnotite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_carnotite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_carnotite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pluto_stone_carnotite_ore",
+      "required": false
+    }
+  ]
+}

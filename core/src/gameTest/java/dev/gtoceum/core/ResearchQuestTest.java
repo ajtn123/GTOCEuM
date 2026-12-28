@@ -19,6 +19,7 @@ import io.netty.buffer.Unpooled;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
@@ -31,7 +32,7 @@ final class ResearchQuestTest {
         if (!net.neoforged.fml.ModList.get().isLoaded("masterfulbotany")) return;
         var translations = file.getTranslationManager();
         // Tech I to XV, then Magic I and II
-        int[] sizes = {27, 20, 29, 28, 31, 29, 24, 29, 30, 34, 24, 33, 34, 33, 36, 19, 19};
+        int[] sizes = {27, 20, 29, 28, 32, 29, 24, 29, 30, 34, 24, 33, 34, 33, 36, 19, 19};
         for (int i = 0; i < sizes.length; i++) {
             long id = i < 15 ? 0xA10000L + i * 0x10000L : 0xB10000L + (i - 15) * 0x10000L;
             var chapter = file.getChapter(id);
@@ -66,6 +67,58 @@ final class ResearchQuestTest {
                 "The quests ask for every relic, not only " + relics);
     }
 
+    private static ItemStack specimen(String name) {
+        return BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("gregtech_mineralogy", name))
+                .getDefaultInstance();
+    }
+
+    /** Check FTB's filter parser against live item tags. */
+    private static void naturalHistory(GameTestHelper h, ServerQuestFile file) {
+        var natural = file.getChapterGroup(0xE00000L);
+        var miscellaneous = file.getChapterGroup(0xF00000L);
+        var chapter = file.getChapter(0xE10000L);
+        h.assertTrue(!natural.isDefaultGroup() && !miscellaneous.isDefaultGroup() && chapter != null &&
+                chapter.getGroup() == natural && file.getChapter(0xF10000L).getGroup() == miscellaneous,
+                "Natural History and Miscellaneous own the intended chapters");
+        var translations = file.getTranslationManager();
+        for (var lang : List.of("en_us", "zh_cn")) {
+            for (var page : List.of(natural, miscellaneous, chapter))
+                h.assertTrue(translations.getStringTranslation(page, lang, TranslationKey.TITLE).isPresent(),
+                        "Translated title of " + page.getCodeString() + " in " + lang);
+            for (var quest : chapter.getQuests()) {
+                h.assertTrue(translations.getStringTranslation(quest, lang, TranslationKey.TITLE).isPresent() &&
+                        translations.getStringTranslation(quest, lang, TranslationKey.QUEST_SUBTITLE).isPresent() &&
+                        translations.getStringListTranslation(quest, lang, TranslationKey.QUEST_DESC).isPresent(),
+                        "Mineralogy entry " + quest.getCodeString() + " in " + lang);
+            }
+        }
+        if (!net.neoforged.fml.ModList.get().isLoaded("gregtech_mineralogy")) return;
+        int count = 0;
+        for (var quest : chapter.getQuests()) {
+            var task = quest.getTasksAsList().getFirst();
+            if (task instanceof ItemTask item) {
+                h.assertTrue(!item.getItemStack().isEmpty() && !item.consumesResources() &&
+                        !missing(item.getItemStack()),
+                        "Non-consuming field task " + quest.getCodeString());
+            }
+            if (!quest.hasTag("specimen")) continue;
+            var name = quest.getTags().stream().filter(t -> t.startsWith("specimen_"))
+                    .findFirst().orElseThrow().substring("specimen_".length());
+            var sample = specimen("raw_" + name);
+            h.assertTrue(!sample.isEmpty() && task instanceof ItemTask item && item.test(sample) &&
+                    !item.test(net.minecraft.world.item.Items.STONE.getDefaultInstance()), "Smart Filter for " + name);
+            if (name.equals("aquamarine")) {
+                var filter = (ItemTask) task;
+                h.assertTrue(filter.test(specimen("aquamarine_gem")) &&
+                        filter.test(specimen("crushed_aquamarine_ore")) &&
+                        !filter.test(specimen("morganite_gem")) && !filter.test(specimen("beryl_dust")),
+                        "The variety keeps its identity until the last grind");
+            }
+            count++;
+        }
+        h.assertTrue(count == 213, "Every Mineralogy specimen has its own quest");
+    }
+
     /** FTB Quests puts its own placeholder where an item does not exist. */
     private static boolean missing(ItemStack stack) {
         return BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals("ftbquests");
@@ -78,16 +131,16 @@ final class ResearchQuestTest {
         dev.gtoceum.core.integration.ftb.QuestTasksTest.check(h);
         var translations = file.getTranslationManager();
         for (var language : List.of("en_us", "zh_cn")) {
-            h.assertTrue(translations.getStringTranslation(file.getChapter(0xC10000L),
+            h.assertTrue(translations.getStringTranslation(file.getChapter(0xF10000L),
                     language, TranslationKey.TITLE).isPresent(), "Chapter title in " + language);
             for (int i = 1; i <= 6; i++) {
-                var milestone = file.getQuest(0xC11000L + i);
+                var milestone = file.getQuest(0xF11000L + i);
                 h.assertTrue(milestone.getRewards().isEmpty() && translations.getStringListTranslation(
                         milestone, language, TranslationKey.QUEST_DESC).isPresent(), "Quest link " + i + " in " + language);
             }
         }
         for (int i = 1; i <= 5; i++) {
-            var link = file.getTask(0xC12000L + i);
+            var link = file.getTask(0xF12000L + i);
             h.assertTrue(link instanceof dev.ftb.mods.ftbquests.quest.task.AdvancementTask, "Advancement link " + i);
             var spec = new Json5Object();
             link.writeData(spec, level.registryAccess());
@@ -95,8 +148,9 @@ final class ResearchQuestTest {
             h.assertTrue(("gtoceum_core:issue/" + milestone).equals(spec.get("advancement").getAsString()),
                     "Wrong reward link " + milestone);
         }
-        h.assertTrue(file.getTask(0xC12006L) instanceof ResearchTask, "Research link");
+        h.assertTrue(file.getTask(0xF12006L) instanceof ResearchTask, "Research link");
         chapters(h, file);
+        naturalHistory(h, file);
         var chapter = new Chapter(101, file, file.getDefaultChapterGroup());
         var quest = new Quest(102, chapter);
         var task = new ResearchTask(103, quest);

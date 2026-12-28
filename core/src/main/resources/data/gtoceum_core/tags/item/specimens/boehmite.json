@@ -1,0 +1,52 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_boehmite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_boehmite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_boehmite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_boehmite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_boehmite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_boehmite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_boehmite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:boehmite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:boehmite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_boehmite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_boehmite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:boehmite_ore",
+      "required": false
+    }
+  ]
+}

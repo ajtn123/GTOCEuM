@@ -1,0 +1,72 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_chalcanthite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_chalcanthite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_chalcanthite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_chalcanthite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_chalcanthite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_chalcanthite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_chalcanthite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chalcanthite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chalcanthite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_chalcanthite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_chalcanthite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chalcanthite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_chalcanthite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_chalcanthite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_chalcanthite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_chalcanthite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:mars_stone_chalcanthite_ore",
+      "required": false
+    }
+  ]
+}

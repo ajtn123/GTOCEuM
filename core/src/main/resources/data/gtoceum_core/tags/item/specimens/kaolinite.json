@@ -1,0 +1,52 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_kaolinite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_kaolinite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_kaolinite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_kaolinite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_kaolinite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_kaolinite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_kaolinite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:kaolinite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:kaolinite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_kaolinite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_kaolinite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:kaolinite_ore",
+      "required": false
+    }
+  ]
+}

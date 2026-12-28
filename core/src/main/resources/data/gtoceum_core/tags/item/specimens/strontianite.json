@@ -1,0 +1,52 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_strontianite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_strontianite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_strontianite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_strontianite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_strontianite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_strontianite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_strontianite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:strontianite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:strontianite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_strontianite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_strontianite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:strontianite_ore",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_amblygonite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_amblygonite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_amblygonite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_amblygonite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_amblygonite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_amblygonite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_amblygonite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:amblygonite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:amblygonite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_amblygonite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_amblygonite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:amblygonite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_amblygonite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_amblygonite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_amblygonite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_amblygonite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:ceres_stone_amblygonite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:ganymede_stone_amblygonite_ore",
+      "required": false
+    }
+  ]
+}

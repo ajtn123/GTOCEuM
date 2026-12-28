@@ -1,0 +1,72 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_analcime",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_analcime_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_analcime_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_analcime_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_analcime_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_analcime_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_analcime_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:analcime_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:analcime_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_analcime_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_analcime_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:analcime_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_analcime_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_analcime_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_analcime_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_analcime_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:enceladus_stone_analcime_ore",
+      "required": false
+    }
+  ]
+}

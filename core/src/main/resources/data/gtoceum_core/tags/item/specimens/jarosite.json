@@ -1,0 +1,56 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_jarosite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_jarosite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_jarosite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_jarosite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_jarosite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_jarosite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_jarosite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:jarosite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:jarosite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_jarosite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_jarosite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:mars_stone_jarosite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:venus_stone_jarosite_ore",
+      "required": false
+    }
+  ]
+}

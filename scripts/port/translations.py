@@ -109,15 +109,24 @@ def tooltip_changes(texts):
             for key, text in english.items() if key.startswith(TOOLTIPS + '.')}
 
 
-def check_ids(chapters):
+def check_ids(chapters, groups=()):
     """An ID is ten zeros and six hex digits: line, chapter, type and a number of three digits.
 
     The line is a letter, because YAML tools take a key such as 1E1001 for a number. FTB Quests replaces an ID in use
     twice with a random one and says nothing. The quest then has no text.
     """
     used = set()
+    for group in groups:
+        if not re.fullmatch('0{10}[A-F]00000', group):
+            raise ValueError(f'Invalid chapter group ID {group}, expected e.g. 0000000000E00000')
+        if group in used:
+            raise ValueError(f'Chapter group ID {group} is in use twice')
+        used.add(group)
     for name, chapter in chapters.items():
         own = chapter['id'][:12]
+        if group := chapter.get('group'):
+            if group not in groups or group[:11] != own[:11]:
+                raise ValueError(f'Chapter {name} has an unknown or mismatched group {group}')
         ids = [(chapter['id'], '0{10}[A-F][0-9A-F]0000', '0000000000A10000')]
         for quest in chapter['quests']:
             for type, parts in enumerate(([quest], quest.get('tasks', []), quest.get('rewards', [])), 1):
@@ -134,9 +143,22 @@ def quest_files(texts):
     """{path: content} of the quest language files, in the order of the chapter files."""
     chapters = {path.stem: json.loads(path.read_text())
                 for path in (QUESTS / 'chapters').glob('*.json5')}
-    check_ids(chapters)
+    group_file = QUESTS / 'chapter_groups.json5'
+    groups = [group['id'] for group in json.loads(group_file.read_text())['chapter_groups']] if group_file.exists() else []
+    check_ids(chapters, groups)
     files = {}
     for language, entries in texts.items():
+        titles = {key: value for key, value in entries.items() if key.startswith('quests.chapter_groups.')}
+        if groups:
+            data = {}
+            for group in groups:
+                key = f'quests.chapter_groups.{group[-6:]}.title'
+                if key not in titles:
+                    raise ValueError(f'Missing chapter group title {key} in {language}')
+                data[f'chapter_group.{group}.title'] = titles.pop(key)
+            files[QUESTS / 'lang' / language / 'chapter_group.json5'] = json.dumps(data, ensure_ascii=False, indent=2) + '\n'
+        if titles:
+            raise ValueError(f'Unknown chapter group texts: {sorted(titles)}')
         for name, chapter in sorted(chapters.items()):
             prefix = f'quests.{name}.'
             left = {key.removeprefix(prefix): text for key, text in entries.items() if key.startswith(prefix)}
@@ -151,7 +173,7 @@ def quest_files(texts):
                 raise ValueError(f'Chapter {name} has no such quests or texts: {sorted(left)}. '
                                  "A quest's key is the last six digits of its ID.")
             files[QUESTS / 'lang' / language / f'{name}.json5'] = json.dumps(data, ensure_ascii=False, indent=2) + '\n'
-        if unknown := {key.split('.')[1] for key in entries if key.startswith('quests.')} - chapters.keys():
+        if unknown := {key.split('.')[1] for key in entries if key.startswith('quests.')} - chapters.keys() - {'chapter_groups'}:
             raise ValueError(f'No chapter file for {sorted(unknown)}')
     if unknown := set((QUESTS / 'lang').rglob('*.json5')) - files.keys():
         raise ValueError(f'No chapter owns {sorted(map(str, unknown))}')

@@ -1,0 +1,72 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_cerussite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_cerussite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_cerussite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_cerussite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_cerussite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_cerussite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_cerussite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:cerussite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:cerussite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_cerussite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_cerussite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:cerussite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_cerussite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_cerussite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_cerussite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_cerussite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:cerussite_ore",
+      "required": false
+    }
+  ]
+}

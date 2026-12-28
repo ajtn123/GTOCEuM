@@ -1,0 +1,72 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_elbaite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_elbaite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_elbaite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_elbaite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_elbaite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_elbaite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_elbaite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:elbaite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:elbaite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_elbaite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_elbaite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:elbaite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_elbaite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_elbaite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_elbaite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_elbaite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:living_rock_elbaite_ore",
+      "required": false
+    }
+  ]
+}

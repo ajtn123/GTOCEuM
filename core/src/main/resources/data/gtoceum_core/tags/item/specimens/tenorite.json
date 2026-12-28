@@ -1,0 +1,56 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_tenorite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_tenorite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_tenorite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_tenorite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_tenorite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_tenorite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_tenorite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tenorite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tenorite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_tenorite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_tenorite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:netherrack_tenorite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tenorite_ore",
+      "required": false
+    }
+  ]
+}

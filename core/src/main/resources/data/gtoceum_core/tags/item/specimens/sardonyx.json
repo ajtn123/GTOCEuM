@@ -1,0 +1,60 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_sardonyx",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_sardonyx_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_sardonyx_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_sardonyx_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_sardonyx_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_sardonyx_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_sardonyx_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:sardonyx_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:sardonyx_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_sardonyx_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_sardonyx_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_sardonyx_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_sardonyx_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:sardonyx_ore",
+      "required": false
+    }
+  ]
+}

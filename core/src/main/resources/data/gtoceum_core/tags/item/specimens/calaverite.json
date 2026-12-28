@@ -1,0 +1,52 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_calaverite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_calaverite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_calaverite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_calaverite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_calaverite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_calaverite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_calaverite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:calaverite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:calaverite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_calaverite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_calaverite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:venus_stone_calaverite_ore",
+      "required": false
+    }
+  ]
+}

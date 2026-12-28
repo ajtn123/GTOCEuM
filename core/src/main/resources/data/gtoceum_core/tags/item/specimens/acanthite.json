@@ -1,0 +1,60 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_acanthite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_acanthite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_acanthite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_acanthite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_acanthite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_acanthite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_acanthite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:acanthite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:acanthite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_acanthite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_acanthite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:acanthite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:ceres_stone_acanthite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:deepslate_acanthite_ore",
+      "required": false
+    }
+  ]
+}

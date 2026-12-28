@@ -1,0 +1,56 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_fayalite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_fayalite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_fayalite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_fayalite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_fayalite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_fayalite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_fayalite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:fayalite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:fayalite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:small_fayalite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:tiny_fayalite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:mercury_stone_fayalite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:moon_stone_fayalite_ore",
+      "required": false
+    }
+  ]
+}

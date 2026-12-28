@@ -1,0 +1,60 @@
+{
+  "values": [
+    {
+      "id": "gregtech_mineralogy:raw_morganite",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:raw_morganite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:crushed_morganite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:purified_morganite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:refined_morganite_ore",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:impure_morganite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:pure_morganite_dust",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:morganite_block",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:morganite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:chipped_morganite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawed_morganite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:flawless_morganite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:exquisite_morganite_gem",
+      "required": false
+    },
+    {
+      "id": "gregtech_mineralogy:living_rock_morganite_ore",
+      "required": false
+    }
+  ]
+}
