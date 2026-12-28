@@ -23,7 +23,7 @@ public final class $ClassifiedRecipe {
         ReactionFurnace.init();
         LiquefactionFurnace.init();
         cc.aoii.chemistry.recipe.Desulfurization.register(CoreChemistry.book());
-        cc.aoii.chemistry.recipe.Digestion.register(CoreChemistry.book(), CoreReagents.INSTANCE);
+        cc.aoii.chemistry.recipe.Digestion.register(CoreChemistry.book());
         DigestionTeatment.init();
         cc.aoii.chemistry.recipe.Dissolution.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         DissolutionTreatment.init();

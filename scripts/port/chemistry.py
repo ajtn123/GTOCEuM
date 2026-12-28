@@ -310,6 +310,7 @@ CATALOG_REPLACEMENTS = {
         ('CHEMICAL_RECIPES', 'polydimethylsiloxane_from_silicon'),
     },
     'classified/ReactionFurnace.java': {
+        ('REACTION_FURNACE_RECIPES', 'zirconia_ceramic_dust'),
         *(('REACTION_FURNACE_RECIPES', path) for path in (
             'hafnium_dust', 'boron_carbide_dust', 'rhenium_chloride_dust', 'hassium_chloride_dust',
             'cadmium_sulfide_dust', 'sodium_thiosulfate_dust', 'silver_iodide_dust', 'germanium_dust',
@@ -329,6 +330,27 @@ CATALOG_REPLACEMENTS = {
         )),
     },
     'processing/StoneDustProcess.java': {
+        *(('MIXER_RECIPES', path) for path in (
+            'neutralised_red_mud_output', 'ultraacidic_residue_solution_output', 'exotic_heavy_residues_input',
+        )),
+        *(('CENTRIFUGE_RECIPES', path) for path in (
+            'red_slurry_output', 'ferric_ree_chloride', 'metallic_residues_input',
+            'heavy_metallic_residues_input', 'diamagnetic_residues_input', 'paramagnetic_residues_input',
+            'ferromagnetic_residues_input', 'heavy_diamagnetic_residues_input',
+            'heavy_paramagnetic_residues_input', 'heavy_ferromagnetic_residues_input',
+        )),
+        ('DISTILLATION_RECIPES', 'helium_iii_hydride_output'),
+        *(('CHEMICAL_RECIPES', path) for path in (
+            'tritium_hydride_output', 'uncommon_residues_output', 'partially_oxidized_residues_output',
+            'dioxygen_difluoride_output',
+        )),
+        ('LARGE_CHEMICAL_RECIPES', 'xenic_acid_output'),
+        *(('REACTION_FURNACE_RECIPES', path) for path in (
+            'tritium_hydride_output_inverted', 'metallic_residues_output', 'heavy_metallic_residues_output',
+        )),
+        ('ARC_GENERATOR_RECIPES', 'nitrogen_pentoxide'),
+        ('CHEMICAL_BATH_RECIPES', 'asteroid_fragment_dust'),
+        ('DEHYDRATOR_RECIPES', 'oxidized_residues_output'),
         ('CHEMICAL_RECIPES', 'titanyl_sulfate_output'),
         ('CHEMICAL_RECIPES', 'titanyl_sulfate'),
         ('ELECTROLYZER_RECIPES', 'ozone_output_1'),
@@ -389,7 +411,17 @@ CATALOG_REPLACEMENTS = {
             'lanthanum_fullerene_mix_dust', 'rhodium_rhenium_naquadah_dust', 'potin', 'tin_alloy',
         )),
     },
-    'classified/Centrifuge.java': {('CENTRIFUGE_RECIPES', 'iodine_dust')},
+    'classified/DigestionTeatment.java': {
+        *(('DIGESTION_TREATMENT_RECIPES', path) for path in (
+            'rare_earth_oxide_dust', 'naquadah_contain_rare_earth_dust', 'rare_earth_metal_dust',
+        )),
+    },
+    'classified/Centrifuge.java': {
+        ('CENTRIFUGE_RECIPES', 'heavily_fluorinated_trinium_solution'),
+        ('CENTRIFUGE_RECIPES', 'iodine_dust'),
+        ('CENTRIFUGE_RECIPES', 'rare_earth_chlorides'),
+        ('CENTRIFUGE_RECIPES', 'inert_residues_dust'),
+    },
     'classified/Distillery.java': {
         ('DISTILLERY_RECIPES', path) for path in (
             'enriched_potassium_iodide_slurry', 'kerosene', 'cyclopentadiene', 'rp_1', 'fluoro_benzene',
@@ -402,9 +434,13 @@ CATALOG_REPLACEMENTS = {
         )
     },
     'classified/ChemicalBath.java': {
+        ('CHEMICAL_BATH_RECIPES', 'metal_residue_dust'),
         ('CHEMICAL_BATH_RECIPES', 'naquadria_sulfate_dust'),
     },
     'classified/ChemicaRreactor.java': {
+        ('CHEMICAL_RECIPES', 'fluorite_dust'),
+        ('CHEMICAL_RECIPES', 'zirconium_hafnium_chloride'),
+        ('LARGE_CHEMICAL_RECIPES', 'saturated_fullerene_sieving_matrix'),
         *(('CHEMICAL_RECIPES', path) for path in (
             'sodium_fluoride_dust', 'iron_sulfate', 'copper_nitrate', 'barium_nitrate', 'yttrium_nitrate',
             'yttrium_oxide', 'aluminium_trifluoride', 'thallium_chloride_dust', 'silver_oxide_dust',

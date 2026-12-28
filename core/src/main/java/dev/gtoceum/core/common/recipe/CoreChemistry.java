@@ -12,6 +12,7 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import dev.gtoceum.core.GtoceumCore;
+import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
@@ -28,8 +29,37 @@ public final class CoreChemistry {
 
     // First used after registration. Only registry keys survive a reload, never the writer or live stacks.
     private static final class Programs {
-        static final ReactionCatalog CATALOG = Reactions.withPackMaterials(
-                GTOMaterials.TriniumCompound.getId().toString(), GTOItems.RAW_ALUMINUM.getId().toString());
+        static final ReactionCatalog CATALOG = Reactions.withPackMaterials(key -> (switch (key) {
+            case TRINIUM_COMPOUND -> GTOMaterials.TriniumCompound.getId();
+            case RAW_ALUMINUM -> GTOItems.RAW_ALUMINUM.getId();
+            case RARE_EARTH_METAL -> GTOMaterials.RareEarthMetal.getId();
+            case ZIRCON -> GTOMaterials.Zircon.getId();
+            case ZIRCONIA_CERAMIC -> GTOMaterials.ZirconiaCeramic.getId();
+            case FLUORITE -> GTOMaterials.Fluorite.getId();
+            case ADAMANTINE_COMPOUNDS -> GTOMaterials.AdamantineCompounds.getId();
+            case BEDROCK_GAS -> GTOMaterials.BedrockGas.getId();
+            case UNCOMMON_RESIDUES -> GTOMaterials.UncommonResidues.getId();
+            case PARTIALLY_OXIDIZED_RESIDUES -> GTOMaterials.PartiallyOxidizedResidues.getId();
+            case INERT_RESIDUES -> GTOMaterials.InertResidues.getId();
+            case CLEAN_INERT_RESIDUES -> GTOMaterials.CleanInertResidues.getId();
+            case OXIDIZED_RESIDUES -> GTOMaterials.OxidizedResidues.getId();
+            case HEAVY_OXIDIZED_RESIDUES -> GTOMaterials.HeavyOxidizedResidues.getId();
+            case METALLIC_RESIDUES -> GTOMaterials.MetallicResidues.getId();
+            case HEAVY_METALLIC_RESIDUES -> GTOMaterials.HeavyMetallicResidues.getId();
+            case DIAMAGNETIC_RESIDUES -> GTOMaterials.DiamagneticResidues.getId();
+            case PARAMAGNETIC_RESIDUES -> GTOMaterials.ParamagneticResidues.getId();
+            case FERROMAGNETIC_RESIDUES -> GTOMaterials.FerromagneticResidues.getId();
+            case HEAVY_DIAMAGNETIC_RESIDUES -> GTOMaterials.HeavyDiamagneticResidues.getId();
+            case HEAVY_PARAMAGNETIC_RESIDUES -> GTOMaterials.HeavyParamagneticResidues.getId();
+            case HEAVY_FERROMAGNETIC_RESIDUES -> GTOMaterials.HeavyFerromagneticResidues.getId();
+            case EXOTIC_HEAVY_RESIDUES -> GTOMaterials.ExoticHeavyResidues.getId();
+            case ASTEROID_FRAGMENT -> GTOMaterials.AsteroidFragment.getId();
+            case SATURN_RING_GRUNT -> GTOBlocks.SATURN_RING_GRUNT.getId();
+            case MICROFOCUS_X_RAY_TUBE -> GTOItems.MICROFOCUS_X_RAY_TUBE.getId();
+            case SEPARATION_ELECTROMAGNET -> GTOItems.SEPARATION_ELECTROMAGNET.getId();
+            case PROTONATED_FULLERENE_SIEVING_MATRIX -> GTOItems.PROTONATED_FULLERENE_SIEVING_MATRIX.getId();
+            case SATURATED_FULLERENE_SIEVING_MATRIX -> GTOItems.SATURATED_FULLERENE_SIEVING_MATRIX.getId();
+        }).toString());
     }
 
     public static ReactionCatalog catalog() {

@@ -60,7 +60,7 @@ public final class CoreRecipeLoader {
         cc.aoii.chemistry.recipe.PlatinumGroup.register(CoreChemistry.book());
         CompositeMaterialsProcessing.init();
         ElementCopying.init();
-        cc.aoii.chemistry.recipe.MineralSeparation.register(CoreChemistry.book(), CoreReagents.INSTANCE);
+        cc.aoii.chemistry.recipe.MineralSeparation.register(CoreChemistry.book());
         StoneDustProcess.init();
         cc.aoii.chemistry.recipe.RareEarthProcessing.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         NewResearchSystem.init();
