@@ -290,6 +290,7 @@ CATALOG_REPLACEMENTS = {
         ('CHEMICAL_RECIPES', 'calcium_hydroxide'),
         ('CHEMICAL_RECIPES', 'calcite_from_quicklime'),
         ('CHEMICAL_RECIPES', 'soda_ash_from_carbon_dioxide'),
+        ('CHEMICAL_RECIPES', 'formic_acid'),
     },
     'classified/ReactionFurnace.java': {('REACTION_FURNACE_RECIPES', 'carbon_dioxide')},
     'processing/StoneDustProcess.java': {

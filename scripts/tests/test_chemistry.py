@@ -143,6 +143,18 @@ class ChemistryIntegrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Duplicate catalog replacement'):
             chemistry.pack_recipes(source, original + builder(*ids[0]))
 
+    def test_formic_acid_uses_the_catalog_in_both_installations(self):
+        key = ('CHEMICAL_RECIPES', 'formic_acid')
+        self.assertIn(key, chemistry.CATALOG_REPLACEMENTS['MiscRecipe.java'])
+        self.assertNotIn(key, chemistry.PACK_RECIPE.findall((RECIPES / 'MiscRecipe.java').read_text()))
+        base = ADDON / 'base/AntidoteRecipes.java'
+        self.assertNotIn('recipeBuilder("formic_acid")', base.read_text())
+        self.assertNotIn(('CHEMICAL_RECIPES', 'sodium_formate'),
+                         chemistry.PROCESS_CALL.findall((ADDON / 'PlatinumGroup.java').read_text()))
+        native = GREGTECH / 'src/main/java/com/gregtechceu/gtceu/data/recipe/serialized/chemistry/AntidoteRecipes.java'
+        if native.is_file():
+            self.assertIn('recipeBuilder("formic_acid")', native.read_text())
+
     def test_cooling_uses_the_pack_pass_once_and_leaves_metal_casts_in_core(self):
         source = 'classified/Vacuum.java'
         loader = '        Vacuum.init();'

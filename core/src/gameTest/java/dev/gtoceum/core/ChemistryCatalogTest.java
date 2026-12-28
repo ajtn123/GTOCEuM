@@ -46,6 +46,11 @@ final class ChemistryCatalogTest {
 
     static void check(GameTestHelper h) {
         ChemistryCraftTest.check(h);
+        for (var type : List.of(GTRecipeTypes.CHEMICAL_RECIPES, GTRecipeTypes.LARGE_CHEMICAL_RECIPES)) {
+            var shortcut = type.get().id.withSuffix("/formic_acid");
+            h.assertTrue(h.getLevel().recipeAccess().recipeMap().byKey(ResourceKey.create(Registries.RECIPE, shortcut)) == null,
+                    "Unexpected CO2 and water shortcut in a Solvay reactor " + shortcut);
+        }
         checkSpecials(h);
         checkElectrodes(h);
         for (var plan : Reactions.CATALOG.plans()) {
