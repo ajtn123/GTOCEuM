@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "arsmeteorites"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GCG",
+    "ASA",
+    "GQG"
+  ],
+  "key": {
+    "G": "ars_nouveau:source_gem",
+    "C": "minecraft:netherite_upgrade_smithing_template",
+    "A": "minecraft:gold_ingot",
+    "S": "minecraft:nether_star",
+    "Q": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "arsmeteorites:meteorite_attunement",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "meteorite": "minecraft:nether_star"
+      }
+    }
+  }
+}

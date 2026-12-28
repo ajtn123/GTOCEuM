@@ -9,9 +9,11 @@ from math import ceil
 from audit.vein_origins import ore_id, specimens
 from port import mineralogy
 from port.common import GTO_JAVA, NAMESPACE, RESOURCES
-from workspace import write_changed
+from workspace import ROOT, write_changed
 
 PALETTES = RESOURCES / 'data' / NAMESPACE / 'meteorite_recipes'
+ATTUNEMENTS = PALETTES.parent / 'recipe/meteorite_attunement'
+OBSIDIAN = ROOT / 'mods/ars-meteorites/src/main/resources/data/arsmeteorites/meteorite_recipes/example.json'
 ORIGINAL = GTO_JAVA / 'data/recipe/mod/MeteoriteRecipe.java'
 VEINS = mineralogy.RESOURCES / 'veins'
 FAR = 'stellaris_far_orbits:'
@@ -202,8 +204,39 @@ def convert(source):
     return result
 
 
+def attunement(palette):
+    """The old selector and radius ingredient are paid once when making a reusable focus."""
+    if palette['input'] == 'minecraft:air':
+        raise ValueError('The default mix needs no attunement')
+    return {
+        'neoforge:conditions': [{'type': 'neoforge:mod_loaded', 'modid': 'arsmeteorites'}],
+        'type': 'minecraft:crafting_shaped',
+        'category': 'misc',
+        'pattern': ['GCG', 'ASA', 'GQG'],
+        'key': {'G': 'ars_nouveau:source_gem', 'C': palette['catalysts'], 'A': 'minecraft:gold_ingot',
+                'S': palette['input'], 'Q': 'minecraft:amethyst_shard'},
+        'result': {'id': 'arsmeteorites:meteorite_attunement', 'count': 1,
+                   'components': {'minecraft:custom_data': {'meteorite': palette['input']}}},
+    }
+
+
+def attunements(palettes):
+    result = {}
+    for palette in palettes:
+        item = palette['input']
+        if item == 'minecraft:air':
+            continue
+        name = item.split(':')[1]
+        if name in result:
+            raise ValueError(f'Duplicate attunement name {name}')
+        result[name] = attunement(palette)
+    return result
+
+
 def port():
     palettes = convert(ORIGINAL.read_text(encoding='utf-8'))
+    obsidian = json.loads(OBSIDIAN.read_text(encoding='utf-8'))
+    recipes = attunements([*palettes.values(), obsidian])
     for key, data in palettes.items():
         filename = 'stone' if key == 'minecraft:air' else key.split(':')[1]
         encoded = json.dumps(data, indent=2)
@@ -211,4 +244,6 @@ def port():
             if array in data:
                 encoded = re.sub(rf'"{array}": \[[^]]*\]', f'"{array}": {data[array]}', encoded)
         write_changed(PALETTES / f'{filename}.json', encoded + '\n')
-    print(len(palettes), 'meteorites')
+    for name, recipe in recipes.items():
+        write_changed(ATTUNEMENTS / f'{name}.json', json.dumps(recipe, indent=2) + '\n')
+    print(len(palettes), 'meteorites,', len(recipes), 'reusable attunements')

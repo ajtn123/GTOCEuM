@@ -38,7 +38,7 @@ The Matter Condenser takes 256,000 units. At EV, the Molecular Transformer makes
 
 The [ritual](../forks/ars-meteorites.md) provides a repeatable source of industrial ores. Its 34 industrial recipes reuse 332 ordinary ore blocks from Mineralogy's deposits. Specimens, trace minerals and rare pockets stay in the field. Source cost scales with the size of the meteorite, expected ore yield and the value assigned to the deposit.
 
-The 21 space recipes require Dimension Data recorded locally with a World Data Scanner. For example, the EV Robot Arm can select a lunar mix only with a Moon record on an adjacent Arcane Pedestal. The arm is consumed and the record is reusable. The default stone mix and Nether recipes need no survey.
+The 21 space recipes require Dimension Data recorded locally with a World Data Scanner. The EV Robot Arm goes into crafting a lunar attunement. Both the attunement and Moon record stay on their pedestals. Each new cast consumes one tablet and pays Source for its actual shape. A higher [pylon tier](../forks/ars-meteorites.md#size-and-throughput) unlocks larger sizes and faster casting. The default stone mix and Nether recipes need no survey.
 
 `.\dev.ps1 audit-meteorites` removes flights from the progression graph and grants every possible block from each reachable Core recipe. The audit fails if a surveyed recipe runs, a planetary ore becomes available, or a drop unlocks a new world, research, voltage or elevator tier.
 

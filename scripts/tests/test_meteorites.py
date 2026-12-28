@@ -42,7 +42,8 @@ class MeteoriteTests(unittest.TestCase):
             self.assertIn(['gtoceum_core:dimension_data'], needs)
             self.assertIn(['ars_nouveau:arcane_pedestal'], needs)
             self.assertIn([recipe['input']], needs)
-            self.assertNotIn([recipe['catalysts']], needs)
+            self.assertIn([recipe['catalysts']], needs)
+            self.assertIn(['arsmeteorites:meteorite_attunement'], needs)
             count += 1
         self.assertEqual(count, 21)
 
@@ -53,19 +54,44 @@ class MeteoriteTests(unittest.TestCase):
                  'environment': [key for key, in requirements(moon) if key != destination],
                  'sources': {'fly/' + moon['survey']: {'inputs': [], 'outputs': [destination]}}}
         with redirect_stdout(StringIO()):
-            changes = grounded_changes(graph)
+            changes = grounded_changes(graph, recipes())
         self.assertIn('minecraft:stone', changes)
         self.assertTrue(set(moon['meteorites']).isdisjoint(changes))
         graph['environment'].append(destination)
         with self.assertRaisesRegex(ValueError, 'Surveyed meteorites available without a flight'):
-            grounded_changes(graph)
+            grounded_changes(graph, recipes())
 
     def test_pack_radius_stays_inside_work_budget(self):
         import tomllib
         config = ROOT / 'pack/config/arsmeteorites-ritual.toml'
         settings = tomllib.loads(config.read_text(encoding='utf-8'))['Meteorite Ritual Settings']
         self.assertFalse(settings['enableRecipe'])
-        self.assertEqual((settings['baseRadius'], settings['maxRadius']), (5, 10))
+        self.assertEqual((settings['baseRadius'], settings['maxRadius']), (4, 32))
+
+    def test_reusable_attunements_cover_each_non_default_selector_once(self):
+        # The tools suite also runs in a checkout without submodules.
+        obsidian = {'input': 'minecraft:obsidian', 'catalysts': 'ars_nouveau:source_gem'}
+        if meteorites.OBSIDIAN.is_file():
+            palette = json.loads(meteorites.OBSIDIAN.read_text(encoding='utf-8'))
+            self.assertEqual(obsidian, {key: palette[key] for key in obsidian})
+        expected = meteorites.attunements([*recipes().values(), obsidian])
+        actual = {p.stem: json.loads(p.read_text(encoding='utf-8')) for p in meteorites.ATTUNEMENTS.glob('*.json')}
+        self.assertEqual(set(expected), set(actual))
+        self.assertEqual(len(actual), 48)
+        self.assertNotIn('stone', actual)
+        self.assertIn('obsidian', actual)
+        signatures = set()
+        for name, recipe in actual.items():
+            self.assertEqual(recipe, expected[name], name)
+            self.assertEqual(recipe['result']['id'], 'arsmeteorites:meteorite_attunement')
+            identity = recipe['result']['components']['minecraft:custom_data']['meteorite']
+            self.assertEqual(identity, recipe['key']['S'])
+            self.assertNotIn(identity, signatures)
+            signatures.add(identity)
+            needs = requirements({'input': identity, 'catalysts': recipe['key']['C']})
+            for material in recipe['key'].values():
+                self.assertIn([material], needs, name)
+        self.assertEqual(len(signatures), 48)
 
     @unittest.skipUnless(meteorites.VEINS.is_dir(), 'Mineralogy submodule required')
     def test_only_local_ordinary_industrial_pairs(self):

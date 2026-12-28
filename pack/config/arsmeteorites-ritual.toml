@@ -1,4 +1,4 @@
 ["Meteorite Ritual Settings"]
-baseRadius = 5
-maxRadius = 10
+baseRadius = 4
+maxRadius = 32
 enableRecipe = false

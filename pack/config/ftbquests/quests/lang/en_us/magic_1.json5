@@ -55,7 +55,7 @@
   ],
   "quest.0000000000B1100E.title": "Source",
   "quest.0000000000B1100E.quest_desc": [
-    "Imbue amethyst or lapis to make Source Gems. Sourcelinks fill nearby Source Jars. For the Meteorites ritual, offer a selector to the Ritual Brazier and supply Source. The 21 planetary recipes also need matching Dimension Data on an Arcane Pedestal touching the brazier. Reuse the record and mine the meteorite after it forms."
+    "Imbue amethyst or lapis to make Source Gems. Sourcelinks fill nearby Source Jars. For meteorites, put a reusable attunement on an Arcane Pedestal touching the Ritual Brazier. Leave it out for stone. The 21 space recipes also need matching Dimension Data on a second pedestal. Use a compass on the brazier to choose a size and position. Insert a Meteorites tablet, supply Source and mine the result. Four pedestals with GT field generators, three blocks north, east, south and west of the brazier, unlock larger sizes."
   ],
   "quest.0000000000B1100F.quest_desc": [
     "Feed this machine mana and face its output towards a Source Jar. It converts up to 32 mana each tick at 1:1 and cannot run backwards."

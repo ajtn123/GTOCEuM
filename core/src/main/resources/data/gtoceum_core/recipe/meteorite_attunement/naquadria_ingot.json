@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "arsmeteorites"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GCG",
+    "ASA",
+    "GQG"
+  ],
+  "key": {
+    "G": "ars_nouveau:source_gem",
+    "C": "gtoceum_core:silicon_nitride_ceramic_flake",
+    "A": "minecraft:gold_ingot",
+    "S": "gtceu:naquadria_ingot",
+    "Q": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "arsmeteorites:meteorite_attunement",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "meteorite": "gtceu:naquadria_ingot"
+      }
+    }
+  }
+}

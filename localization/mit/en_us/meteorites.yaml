@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: MIT
+arsmeteorites:
+  array:
+    title: Meteorite array
+    header: "Meteorite array · %s"
+    basic: Basic
+    help: Setup
+    x: X
+    z: Z
+    focus: "Attunement · %s"
+    unknown: Check the pedestals
+    stone: Default stone
+    local: No survey required
+    survey: "Dimension Data · %s"
+    very_small: Very small
+    small: Small
+    medium: Medium
+    large: Large
+    very_large: Very large
+    colossal: Colossal
+    unlock: "%s or higher · random radius %s–%s"
+    round: Round
+    rough: Irregular
+    elongated: Elongated
+    flat: Flattened
+    fragments: Fragment cluster
+    offset: Offset from brazier (±32)
+    target: "X %s   Z %s   ·   Allow space to Y %s"
+    capacity: "Up to %s Source/t · %s positions/t"
+    cost: "%s–%s Source per cast"
+    save: Save setup
+    start: Save and start
+    outcome: "%s · radius %s"
+    center: "Centre · %s"
+    payment: "Source paid · %s / %s"
+    progress: "Positions checked · %s / %s"
+    placed: "%s placed · %s skipped"
+    casting: Forming the meteorite
+    ready: Ready. Each cast uses one tablet.
+    reusable: Place this reusable attunement on an Arcane Pedestal touching the brazier. Supply a second pedestal for Dimension Data if needed.
+    controls: Use a compass on a Ritual Brazier to plan a meteorite. Each cast uses one tablet.
+    setup: Place one attunement on an Arcane Pedestal touching the brazier. Omit it for stone. Put the matching Dimension Data on another adjacent pedestal for space recipes.
+    pylons: Place four Arcane Pedestals three blocks north, east, south and west of the brazier at its height. Put a GT field generator on each. The weakest sets the size limit and speed.
+    automation: Save the setup. Pulse a dispenser facing the brazier to load one tablet and start a cast. Clear the target area between casts. Blocked positions still cost Source.
+    wait:
+      tablet: Insert a Meteorites tablet or save for a dispenser.
+      busy: The brazier is already in use.
+      tier: Install all four pylons at the required tier.
+      focus: Check the attunement and its recipe.
+      duplicate: Keep only one attunement next to the brazier.
+      changed: Attunement changed. Check the new mix and save again.
+      survey: Place matching Dimension Data on an adjacent Arcane Pedestal.
+      height: Leave space for the largest radius in this size.
+      protected: The array or target is protected.
+      source: Waiting for Source.
+      chunk: Waiting for a chunk to load.
+      recipe: Paused until the original recipe is restored.
+      off: Remove the redstone signal to run the brazier.

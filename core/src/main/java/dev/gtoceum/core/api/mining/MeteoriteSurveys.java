@@ -22,6 +22,14 @@ public final class MeteoriteSurveys {
 
     private static final class Ars {
         static void install() {
+            // Each of the four pylons is an Arcane Pedestal displaying a GregTech field generator.
+            var generators = new java.util.IdentityHashMap<net.minecraft.world.item.Item, Integer>();
+            var tiers = com.gregtechceu.gtceu.common.data.GTItems.FIELD_GENERATORS;
+            for (int tier = 1; tier < tiers.length; tier++) {
+                if (tiers[tier] != null) generators.put(tiers[tier].asItem(), tier);
+            }
+            com.arsmeteorites.arsmeteorites.common.RecipeRegistry.setFieldGenerators(
+                    item -> generators.getOrDefault(item, 0));
             com.arsmeteorites.arsmeteorites.common.RecipeRegistry.setPlacementPolicy(MineAccess::meteorite);
             com.arsmeteorites.arsmeteorites.common.RecipeRegistry.setSurveyProvider(
                     id -> DimensionRecords.stack(ResourceKey.create(Registries.DIMENSION, id)));

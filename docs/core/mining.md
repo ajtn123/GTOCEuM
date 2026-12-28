@@ -107,7 +107,8 @@ Additional natural ground can be included in the [overburden tag](../../core/src
 ## Other ore sources
 
 - [Ars Meteorites](../forks/ars-meteorites.md) builds a physical meteorite paid for with Source.
-  Planetary mixes require the matching record on a neighbouring Arcane Pedestal.
+  A compass opens the size and target controls. Planetary mixes require the reusable attunement
+  and matching Dimension Data on two separate Arcane Pedestals touching the brazier.
 - The [Space Elevator](space.md#space-elevator) can return five specific ores. All lifts together
   deliver at most one shipment per team per 6,000 ticks.
 - The [Eye of Harmony](space.md) retains its late-game dimension simulation and resource rewards.

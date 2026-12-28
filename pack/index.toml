@@ -14,7 +14,7 @@ hash = "9ef7d289668431ea922f68435db005e214be6d58993a4fc6e4a90aa91dc76735"
 
 [[files]]
 file = "config/arsmeteorites-ritual.toml"
-hash = "6565fd594345f3d2df6ad8a861dd89ae1f757f9a536070f7d129c0c74587081c"
+hash = "9ee56c7686532afb4293c4e4edbb3ca9b163ab10a4451d272cc85b2ebd499e5e"
 
 [[files]]
 file = "config/extendedae-common.toml"
@@ -118,7 +118,7 @@ hash = "eb89b378a989d0439fbe9f02f5724995d7c4f9b2a09a82007e9bddabb26dfa70"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/magic_1.json5"
-hash = "b4f829872630cbcdad2d8bd312eb3ba889e7733d05d0b2c9e5b1510b2d8126b8"
+hash = "48efe9b557acb27a54c039fe3cc5e23b5a1d2efd63e155d1420c597972ad6b20"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/magic_2.json5"
@@ -190,7 +190,7 @@ hash = "c9af8948b173ec33517bf30c4a419efa6d24085dd4c106c605f8d69c6f982464"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/magic_1.json5"
-hash = "cb06a3728fb70d49950888103e10c58f92bd45c31a7023c82de0c2d80a2d3d9d"
+hash = "756b09de7e80483f9742609684fa5086bd44c91ef287d5fd6dd6d6c9e7d6ab30"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/magic_2.json5"

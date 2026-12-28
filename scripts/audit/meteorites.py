@@ -5,23 +5,26 @@ import json
 from audit.activities import build
 from audit.graph import without_sources
 from audit.survival import solve
-from workspace import CORE
+from workspace import CORE, ROOT
 
 PALETTES = CORE / 'src/main/resources/data/gtoceum_core/meteorite_recipes'
 RITUAL = 'arsmeteorites:ritual_conjure_meteorites'
+OBSIDIAN = ROOT / 'mods/ars-meteorites/src/main/resources/data/arsmeteorites/meteorite_recipes/example.json'
 
 
 def requirements(recipe):
-    """The record is reusable. The survival graph omits item components, so include its specific world."""
+    """Both the attunement and the survey depend on components lost in the survival graph."""
     needs = [RITUAL, 'ars_nouveau:ritual_brazier', 'ars_nouveau:source_jar']
     if recipe['input'] != 'minecraft:air':
-        needs.append(recipe['input'])
+        needs.extend(['ars_nouveau:arcane_pedestal', 'arsmeteorites:meteorite_attunement',
+                      recipe['input'], recipe['catalysts'], 'ars_nouveau:source_gem',
+                      'minecraft:gold_ingot', 'minecraft:amethyst_shard'])
     if survey := recipe.get('survey'):
-        needs.extend(['ars_nouveau:arcane_pedestal', 'gtoceum_core:dimension_data', 'visit/' + survey])
-    return [[key] for key in needs]
+        needs.extend(['gtoceum_core:dimension_data', 'visit/' + survey])
+    return [[key] for key in dict.fromkeys(needs)]
 
 
-def grounded_changes(graph):
+def grounded_changes(graph, palettes=None):
     """What the rituals make reachable without a flight."""
     grounded = without_sources(graph, 'fly/')
     baseline, _ = solve(grounded)
@@ -30,14 +33,16 @@ def grounded_changes(graph):
     sources = grounded['sources'].copy()
     surveyed = set()
     planetary_ores = set()
-    for path in sorted(PALETTES.glob('*.json')):
-        recipe = json.loads(path.read_text())
+    if palettes is None:
+        palettes = {p.stem: json.loads(p.read_text()) for p in sorted(PALETTES.glob('*.json'))}
+        palettes['obsidian'] = json.loads(OBSIDIAN.read_text())
+    for name, recipe in palettes.items():
         if recipe.get('survey'):
-            surveyed.add('source/meteorite/' + path.stem)
+            surveyed.add('source/meteorite/' + name)
             planetary_ores.update(block for block in recipe['meteorites'] if block.endswith('_ore'))
         # Grant the block itself, even for rare or silk-only results. This screens
         # for bypasses without adding these optimistic drops to the survival ledger.
-        sources['meteorite/' + path.stem] = dict(inputs=requirements(recipe),
+        sources['meteorite/' + name] = dict(inputs=requirements(recipe),
                                                  outputs=sorted(set(recipe['meteorites'])))
     after, completed = solve(dict(grounded, sources=sources))
     if issued := surveyed.intersection(completed):

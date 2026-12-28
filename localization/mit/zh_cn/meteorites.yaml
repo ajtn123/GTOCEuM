@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: MIT
+arsmeteorites:
+  array:
+    title: 陨石召唤阵
+    header: "陨石召唤阵 · %s"
+    basic: 基础
+    help: 布置说明
+    x: X
+    z: Z
+    focus: "调谐 · %s"
+    unknown: 请检查基座
+    stone: 普通石质陨石
+    local: 无需维度数据
+    survey: "维度数据 · %s"
+    very_small: 微型
+    small: 小型
+    medium: 中型
+    large: 大型
+    very_large: 巨型
+    colossal: 超巨型
+    unlock: "%s 或更高 · 随机半径 %s–%s"
+    round: 球形
+    rough: 不规则形
+    elongated: 长椭球形
+    flat: 扁球形
+    fragments: 陨石群
+    offset: 相对火盆的偏移（±32）
+    target: "X %s   Z %s   ·   请留空至 Y %s"
+    capacity: "上限为 %s 魔源/t · 每刻 %s 个位置"
+    cost: "每次消耗 %s–%s 魔源"
+    save: 保存设置
+    start: 保存并启动
+    outcome: "%s · 半径 %s"
+    center: "中心 · %s"
+    payment: "已支付魔源 · %s / %s"
+    progress: "已检查位置 · %s / %s"
+    placed: "已放置 %s 格 · 已跳过 %s 格"
+    casting: 陨石正在成形
+    ready: 准备就绪，每次消耗一块仪式石板。
+    reusable: 把可重复使用的调谐器放在紧邻火盆的奥术基座上。如需维度数据，另放一座基座。
+    controls: 用指南针对仪式火盆右击即可设置陨石。每次召唤消耗一块仪式石板。
+    setup: 在紧邻火盆的奥术基座上放一个调谐器，不放则召唤普通石质陨石。太空配方还需在另一座紧邻火盆的基座上放好对应的维度数据。
+    pylons: 在火盆东、南、西、北各三格处等高放置奥术基座，每座摆上一个 GT 力场发生器。最低等级决定大小上限和速度。
+    automation: 保存设置后，向正对火盆的发射器发送脉冲，装入一块石板并启动仪式。每次召唤前请清空目标区域，受阻的位置仍然消耗魔源。
+    wait:
+      tablet: 请放入陨星仪式石板，或保存设置以供发射器使用。
+      busy: 火盆正在使用中。
+      tier: 请按所需等级配齐四个力场发生器。
+      focus: 请检查调谐器及其配方。
+      duplicate: 火盆旁只应放一个调谐器。
+      changed: 调谐器已变更，请确认配方并重新保存。
+      survey: 请在紧邻火盆的奥术基座上放置对应的维度数据。
+      height: 请为本档最大半径的陨石留出足够高度。
+      protected: 召唤阵或目标区域受到保护。
+      source: 正在等待魔源。
+      chunk: 正在等待区块加载。
+      recipe: 已暂停，等待原配方恢复。
+      off: 请移除红石信号以运行火盆。

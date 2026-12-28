@@ -93,7 +93,7 @@ dependencies {
         localRuntime ae2
     }
 
-    compileOnly builtMod('ars-meteorites', 'arsmeteorites') // Only the optional Saturn Ring feature calls its registry.
+    compileOnly builtMod('ars-meteorites', 'arsmeteorites') // Optional survey, pylon and Saturn Ring integration.
     gameTestCompileOnly builtMod('betterp2p', 'betterp2p') // Only BetterP2pClient uses its screen and packets.
 
     [
@@ -126,6 +126,7 @@ dependencies {
             'extra-botany-revived',
             'farmers-delight-neoforged',
             'ftb-filter-system', 'ftb-xmod-compat',
+            'geckolib', // RitualBrazierTile implements GeoBlockEntity.
             'glodium',
             'mouse-tweaks',
             'patchouli',
