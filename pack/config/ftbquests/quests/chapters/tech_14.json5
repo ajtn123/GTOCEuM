@@ -31,7 +31,7 @@
           "id": "0000000000AE3001",
           "type": "item",
           "item": {
-            "id": "gtoceum_core:lanthanoids_mix_1_dust",
+            "id": "gregtech_chemistry:lanthanoids_mix_1_dust",
             "count": 1
           },
           "count": 16,
@@ -353,7 +353,7 @@
           "id": "0000000000AE2013",
           "type": "item",
           "item": {
-            "id": "gtoceum_core:radox_ingot",
+            "id": "gregtech_chemistry:radox_ingot",
             "count": 1
           },
           "count": 16
@@ -990,7 +990,7 @@
           "id": "0000000000AE302D",
           "type": "item",
           "item": {
-            "id": "gtoceum_core:radox_ingot",
+            "id": "gregtech_chemistry:radox_ingot",
             "count": 1
           },
           "count": 8,

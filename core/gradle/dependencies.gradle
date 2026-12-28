@@ -78,9 +78,11 @@ dependencies {
         }
     }
     def gregtech = "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
+    def chemistry = builtMod('gregtech-chemistry', 'gregtech-chemistry')
     def mineralogy = builtMod('gregtech-mineralogy', 'gregtech-mineralogy')
     def ae2 = "org.appliedenergistics:appliedenergistics2:${ae2_version}"
     compileOnly gregtech
+    compileOnly chemistry
     compileOnly mineralogy
     // GregTech Modern only needs ModularUI at runtime, so its metadata leaves it out of compiling.
     compileOnly "brachy.modularui:modularui-mc${minecraft_version}:${modularui_version}"
@@ -89,6 +91,7 @@ dependencies {
     // A staged pack brings its own copies.
     if (!providers.gradleProperty('game_run_root').isPresent()) {
         localRuntime gregtech
+        localRuntime chemistry
         localRuntime mineralogy
         localRuntime ae2
     }

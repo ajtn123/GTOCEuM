@@ -147,7 +147,7 @@ final class ResearchBranches {
         var PlanetCoreExtraction = ResearchNode.register("planet_core_extraction", 4, 1024 * 20 * 7200L, 0.8f,
                 () -> itemKey(MultiBlockA.LARGE_VOID_MINER.asItem()), ResearchPoints.of(ResearchTag.MATERIAL, 2560L), VoidMiner);
         var CryotheumSupercoductingTech = ResearchNode.register("cryotheum_superconducting_tech", 4, 1024 * 20 * 3600L, 0.92f,
-                () -> "fluid/gtoceum_core:gelid_cryotheum", ResearchPoints.of(ResearchTag.MATERIAL, 2800L), SuperConductingMaterialResearch, SPSTech);
+                () -> "fluid/gregtech_chemistry:gelid_cryotheum", ResearchPoints.of(ResearchTag.MATERIAL, 2800L), SuperConductingMaterialResearch, SPSTech);
         var GWCAComputingTech = ResearchNode.register("gwca_computing_tech", 4, 1024 * 20 * 4800L, 0.92f,
                 () -> itemKey(GTOBlocks.GRAVITON_COMPUTER_CASING.asItem()), ResearchPoints.of(ResearchTag.MATERIAL, 3300L), SupercomputingTech);
         var MassEnergyConversionTech = ResearchNode.register("mass_energy_conversion_tech", 4, 1024 * 20 * 4800L, 0.92f,

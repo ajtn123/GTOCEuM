@@ -13,6 +13,7 @@
 package dev.gtoceum.core.data.recipe.classified;
 
 import appeng.core.definitions.AEBlocks;
+import cc.aoii.chemistry.material.ChemicalMaterials;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
@@ -1355,7 +1356,7 @@ final class AssemblyLine {
                 .inputItems(GTOItems.UXV_VOLTAGE_COIL, 4)
                 .inputItems(TagPrefix.plateDouble, GTOMaterials.Vibranium, 16)
                 .inputFluids(GTOMaterials.MutatedLivingSolder, 12000)
-                .inputFluids(new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), 12800))
+                .inputFluids(new FluidStack(ChemicalMaterials.GELID_CRYOTHEUM.getFluid(), 12800))
                 .inputFluids(GTMaterials.Scandium, 576000)
                 .inputFluids(GTMaterials.MercuryBariumCalciumCuprate, 576000)
                 .outputItems(DysonMachines.RECEIVER.asItem())
@@ -2309,7 +2310,7 @@ final class AssemblyLine {
                 .inputItems(GTItems.CONVEYOR_MODULE_UIV)
                 .inputItems(TagPrefix.plateDouble, GTMaterials.Darmstadtium, 4)
                 .inputFluids(GTOMaterials.MutatedLivingSolder, 1000)
-                .inputFluids(new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), 1000))
+                .inputFluids(new FluidStack(ChemicalMaterials.GELID_CRYOTHEUM.getFluid(), 1000))
                 .inputFluids(GTMaterials.Lubricant, 2000)
                 .inputFluids(GTMaterials.Copernicium, 1296)
                 .outputItems(GTOBlocks.DYSON_DEPLOYMENT_CASING.asItem())
@@ -2788,7 +2789,7 @@ final class AssemblyLine {
                 .inputItems(TagPrefix.bolt, GTOMaterials.Infuscolium, 8)
                 .inputItems(TagPrefix.foil, GTMaterials.Neutronium, 24)
                 .inputFluids(GTOMaterials.MutatedLivingSolder, 2000)
-                .inputFluids(new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), 1000))
+                .inputFluids(new FluidStack(ChemicalMaterials.GELID_CRYOTHEUM.getFluid(), 1000))
                 .inputFluids(GTOMaterials.Zylon, 1296)
                 .inputFluids(GTOMaterials.Kevlar, 1296)
                 .outputItems(GTOBlocks.DYSON_CONTROL_TOROID.asItem())
@@ -2885,7 +2886,7 @@ final class AssemblyLine {
                 .inputItems(Blocks.DISPENSER.asItem(), 64)
                 .inputFluids(GTMaterials.Lubricant, 48000)
                 .inputFluids(GTOMaterials.MutatedLivingSolder, 12800)
-                .inputFluids(new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), 128000))
+                .inputFluids(new FluidStack(ChemicalMaterials.GELID_CRYOTHEUM.getFluid(), 128000))
                 .inputFluids(GTMaterials.Copernicium, 256000)
                 .outputItems(GTOBlocks.DYSON_DEPLOYMENT_CORE.asItem())
                 .EUt(31457280)
@@ -3845,7 +3846,7 @@ final class AssemblyLine {
                 .inputItems(TagPrefix.pipeSmallFluid, GTOMaterials.Enderium)
                 .outputItems(TagPrefix.wireGtSingle, GTOMaterials.Enderite, 16)
                 .inputFluids(GTMaterials.Lubricant, 1000)
-                .inputFluids(new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), 1000))
+                .inputFluids(new FluidStack(ChemicalMaterials.GELID_CRYOTHEUM.getFluid(), 1000))
                 .inputFluids(GTOMaterials.MutatedLivingSolder, 1152)
                 .inputFluids(GTOMaterials.Polyimide, 1152)
                 .EUt(7864320)
@@ -3859,7 +3860,7 @@ final class AssemblyLine {
                 .inputItems(TagPrefix.pipeSmallFluid, GTOMaterials.Enderium, 4)
                 .outputItems(TagPrefix.wireGtSingle, GTOMaterials.Echoite, 16)
                 .inputFluids(GTMaterials.Lubricant, 1000)
-                .inputFluids(new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), 1000))
+                .inputFluids(new FluidStack(ChemicalMaterials.GELID_CRYOTHEUM.getFluid(), 1000))
                 .inputFluids(GTOMaterials.MutatedLivingSolder, 1152)
                 .inputFluids(GTOMaterials.Polyimide, 1152)
                 .EUt(31457280)
@@ -3873,7 +3874,7 @@ final class AssemblyLine {
                 .inputItems(TagPrefix.pipeSmallFluid, GTOMaterials.HeavyQuarkDegenerateMatter)
                 .outputItems(TagPrefix.wireGtSingle, GTOMaterials.Legendarium, 16)
                 .inputFluids(GTMaterials.Lubricant, 1000)
-                .inputFluids(new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), 1000))
+                .inputFluids(new FluidStack(ChemicalMaterials.GELID_CRYOTHEUM.getFluid(), 1000))
                 .inputFluids(GTOMaterials.MutatedLivingSolder, 1152)
                 .inputFluids(GTOMaterials.Kevlar, 1152)
                 .EUt(125829120)
@@ -3887,7 +3888,7 @@ final class AssemblyLine {
                 .inputItems(TagPrefix.pipeSmallFluid, GTOMaterials.HeavyQuarkDegenerateMatter, 4)
                 .outputItems(TagPrefix.wireGtSingle, GTOMaterials.AwakenedDraconium, 16)
                 .inputFluids(GTMaterials.Lubricant, 1000)
-                .inputFluids(new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), (int) (1000)))
+                .inputFluids(new FluidStack(ChemicalMaterials.GELID_CRYOTHEUM.getFluid(), (int) (1000)))
                 .inputFluids(GTOMaterials.MutatedLivingSolder, 1152)
                 .inputFluids(GTOMaterials.Kevlar, 1152)
                 .EUt(503316480)

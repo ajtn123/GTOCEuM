@@ -9,7 +9,8 @@ GTOCEuM is in development. The last full progression audit predates the mining r
 | Area | State |
 | --- | --- |
 | [Materials, items and blocks](core/materials.md) | Ported |
-| [Mineralogy](core/ores.md) | 157 grid veins and four special deposits across 20 worlds. All 213 specimens have [Pastoral ore textures](pack/rendering.md#mineral-textures). |
+| [Chemistry](ARCHITECTURE.md#chemistry-and-natural-fluids) | 815 transferred materials, 740 fixed recipes, steam cracking, flow cells and shared equipment. Stellaris and Extra Botany use GT fluid integrations. |
+| [Mineralogy](core/ores.md) | 157 grid veins and four special deposits across 20 worlds, plus 28 reservoirs, lake placements and atmospheric collection. All 213 specimens have [Pastoral ore textures](pack/rendering.md#mineral-textures). |
 | [Mining](core/mining.md) | Finite shafts, terraced pits, player-supplied backfill and remote work orders. The integration tests still need an in-game run. |
 | [Recipes](core/recipes.md) | Ported, except for mods and systems that the pack lacks |
 | [Machines](core/machines.md) | Ported. Every machine left out has a [reason](core/machine-coverage.md). |
@@ -30,6 +31,7 @@ GTOCEuM is in development. The last full progression audit predates the mining r
 | Servers | Longer runs with several teams, chunk unloading and many players. Test ME power, optical computation and extraction together. |
 | Factories | Build the [supply of the Eye of Harmony](progression/factory.md#sustained-load) for real, and measure late factories before changing their costs. |
 | Space | Try more seeds than the two tested ones. |
+| Chemistry | Run the pack and standalone registration checks. Test fluid tags, buckets, tanks, lunar loot, atmospheric collectors, the first oxygen fill and Extra Botany mana exchange. Check generated recipes, damage, water stages, catalyst hatches, membranes and reservoir depletion in game. Refresh the login and supply exports. |
 | Mineralogy | Test fresh chunks, yields, gem pockets, Blacklight reactions, prospecting and variety processing in game. Check [mineral textures](pack/rendering.md#mineral-textures) and inventory icons before and after reloading a resource pack. Test regional deposits, satellite leads, actual cuts, backfill, protection, restarts and the elevator shipment limit. |
 | [Ars Meteorites](forks/ars-meteorites.md) | Design an optional, single-use summoning array. An advanced spell consumes the multiblock and calls down a meteorite with dramatic visual effects. Keep this ritual separate from routine ore production. |
 | Settings | Review permissions and claims on servers, performance, and defaults of client mods. |

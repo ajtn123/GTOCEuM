@@ -18,16 +18,15 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.recipe.content.ContentModifier;
 import com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic;
-import dev.gtoceum.core.api.electrochemistry.*;
+import cc.aoii.chemistry.electrochemistry.*;
 import dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
 import dev.gtoceum.core.common.machine.multiblock.generator.FlowFuelCellGenerator;
-import dev.gtoceum.core.common.machine.multiblock.part.SemipermeableMembraneHatch;
+import cc.aoii.chemistry.machine.SemipermeableMembraneHatch;
 import net.minecraft.server.level.ServerLevel;
 
-import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -110,8 +109,6 @@ public class ElectrochemicalMachine extends ElectricMultiblockMachine {
         }
     }
 
-    private record Half(GTRecipe recipe, HalfReaction reaction) {}
-
     static class ReactionLogic extends dev.gtoceum.core.api.machine.multiblock.ThreadedRecipeLogic {
         @Override public boolean threaded() { return false; }
         private GTRecipe first;
@@ -121,10 +118,6 @@ public class ElectrochemicalMachine extends ElectricMultiblockMachine {
         long parallelLimit(SemipermeableMembraneHatch hatch, long coilLimit) {
             if (membrane == null || hatch == null) return coilLimit;
             return Math.min(coilLimit, hatch.parallelLimit(hatch.remaining(membrane)));
-        }
-
-        private static boolean matches(IRecipeCapabilityHolder inputs, GTRecipe recipe) {
-            return RecipeHelper.handleRecipe(inputs, recipe, IO.IN, recipe.inputs, Map.of(), false, true).isSuccess();
         }
 
         @Override
@@ -158,85 +151,28 @@ public class ElectrochemicalMachine extends ElectricMultiblockMachine {
             searchPairs();
         }
 
-        // The material pairs alone account for over a thousand halves. Look up candidates from the
-        // live recipe index before matching quantities, then keep shared-bank pairs in a stable order.
-        private List<Half> candidates(IRecipeCapabilityHolder inputs) {
-            var found = new ArrayList<Half>();
-            var iterator = getRLMachine().getRecipeType().searchRecipe(inputs,
-                    recipe -> recipe.data.contains(HalfReaction.KEY) && matches(inputs, recipe));
-            while (iterator.hasNext()) {
-                var recipe = iterator.next();
-                if (recipe != null) recipe.data.getCompound(HalfReaction.KEY)
-                        .ifPresent(tag -> found.add(new Half(recipe, HalfReaction.decode(tag))));
-            }
-            found.sort(java.util.Comparator.comparing(half -> half.recipe.id));
-            return found;
-        }
-
         protected boolean searchPairs() {
             var bath = getMachine() instanceof ElectrochemicalMachine machine ? machine : null;
             var hatch = bath == null ? ((ElectrochemicalWorkstation) getMachine()).hatch() : bath.hatch;
             if (hatch == null || !(getMachine().getLevel() instanceof ServerLevel)) return false;
-            var seconds = candidates(bath == null ? getRLMachine() : bath.right);
-            if (seconds.isEmpty()) return false;
-            var firsts = bath == null ? seconds : candidates(bath.left);
-            for (int i = 0; i < firsts.size(); i++) {
-                var a = firsts.get(i);
-                // Shared inputs make (a,b) and (b,a) the same candidate.
-                for (int j = bath == null ? i + 1 : 0; j < seconds.size(); j++) {
-                    if (tryPair(bath, hatch, a, seconds.get(j))) return true;
-                }
-            }
-            return false;
+            boolean charging = bath instanceof FlowFuelCellGenerator;
+            var type = charging ? GTORecipeTypes.FUEL_CELL_ENERGY_ABSORPTION_RECIPES : GTORecipeTypes.ELECTROPLATING_RECIPES;
+            return ReactionSearch.find(type, GTORecipeDataKeys.CONVERTED_ENERGY, charging,
+                    bath == null ? getRLMachine() : bath.left, bath == null ? getRLMachine() : bath.right,
+                    hatch, this::tryStart);
         }
 
-        private boolean tryPair(ElectrochemicalMachine bath, SemipermeableMembraneHatch hatch, Half a, Half b) {
-            boolean charging = bath instanceof FlowFuelCellGenerator;
-            if (charging && a.reaction.fuel() == b.reaction.fuel()) return false;
-            for (var type : MembraneType.values()) {
-                if (!a.reaction.permits(b.reaction, type)) continue;
-                membrane = hatch.membrane(type);
-                if (membrane == null) continue;
-                try {
-                    ReactionBalance balance;
-                    int stored = 0;
-                    if (charging) {
-                        var fuel = a.reaction.fuel() ? a.recipe : b.recipe;
-                        var electrolyte = a.reaction.fuel() ? b.recipe : a.recipe;
-                        var charge = ReactionBalance.fuel(a.reaction.charge(), b.reaction.charge(), a.reaction.fuel(),
-                                fuel.data.getLongOr(GTORecipeDataKeys.CONVERTED_ENERGY, 0),
-                                electrolyte.data.getLongOr(GTORecipeDataKeys.CONVERTED_ENERGY, 0),
-                                (int) Math.round(membrane.efficiency() * 100));
-                        if (charge == null) return false;
-                        balance = charge.balance();
-                        stored = charge.millibuckets();
-                    } else {
-                        balance = ReactionBalance.cross(a.reaction.charge(), b.reaction.charge());
-                        if (balance == null) return false;
-                    }
-                    long x = balance.firstMultiplier();
-                    long y = balance.secondMultiplier();
-                    if (!a.reaction.canSupply(x, b.reaction, y) || !b.reaction.canSupply(y, a.reaction, x)) return false;
-                    // The electrolyte template converts one mB. Ion coefficients and fluid quantities differ.
-                    first = a.recipe.copy(ContentModifier.multiplier(charging && !a.reaction.fuel() ? stored : x), false);
-                    second = b.recipe.copy(ContentModifier.multiplier(charging && !b.reaction.fuel() ? stored : y), false);
-                    if (bath != null && (!matches(bath.left, first) || !matches(bath.right, second))) return false;
-                    var batch = PairedReaction.combine(first, second, a.reaction, b.reaction, balance, membrane);
-                    if (bath == null) {
-                        // Let Modern match, scale and drain the combined demand exactly once.
-                        for (var half : List.of(first, second)) {
-                            half.inputs.forEach((cap, contents) ->
-                                    batch.inputs.computeIfAbsent(cap, key -> new ArrayList<>()).addAll(contents));
-                        }
-                    }
-                    return checkMatchedRecipeAvailable(batch);
-                } finally {
-                    // Only setup consumes the halves. The running recipe can finish independently after a save.
-                    first = second = null;
-                    membrane = null;
-                }
+        private boolean tryStart(PairedReaction reaction, IonMembrane grade) {
+            first = reaction.left();
+            second = reaction.right();
+            membrane = grade;
+            try {
+                return checkMatchedRecipeAvailable(reaction.combined());
+            } finally {
+                // Only setup consumes the halves. The running recipe can finish independently after a save.
+                first = second = null;
+                membrane = null;
             }
-            return false;
         }
 
         @Override
@@ -269,7 +205,7 @@ public class ElectrochemicalMachine extends ElectricMultiblockMachine {
                     bath.hatch.remaining(membrane) < bath.hatch.wear(runs)) return ActionResult.FAIL_NO_REASON;
             var leftInput = runs == 1 ? first : first.copy(ContentModifier.multiplier(runs), false);
             var rightInput = runs == 1 ? second : second.copy(ContentModifier.multiplier(runs), false);
-            if (!matches(bath.left, leftInput) || !matches(bath.right, rightInput)) return ActionResult.FAIL_NO_REASON;
+            if (!ReactionSearch.matches(bath.left, leftInput) || !ReactionSearch.matches(bath.right, rightInput)) return ActionResult.FAIL_NO_REASON;
             var left = RecipeHelper.handleRecipeIO(bath.left, leftInput, IO.IN, getChanceCaches());
             if (!left.isSuccess()) return left;
             var right = RecipeHelper.handleRecipeIO(bath.right, rightInput, IO.IN, getChanceCaches());

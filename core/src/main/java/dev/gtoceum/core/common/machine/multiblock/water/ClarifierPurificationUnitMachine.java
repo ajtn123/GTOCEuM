@@ -10,6 +10,7 @@
 //   cannot start, for example because its output is full, costs nothing.
 package dev.gtoceum.core.common.machine.multiblock.water;
 
+import cc.aoii.chemistry.machine.water.Purification;
 import dev.gtoceum.core.api.machine.multiblock.SyncedText;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.api.machine.multiblock.RecordedFluid;
@@ -46,7 +47,7 @@ public final class ClarifierPurificationUnitMachine extends WaterPurificationUni
     private long inputCount;
 
     public ClarifierPurificationUnitMachine(BlockEntityCreationInfo info) {
-        super(info, 1);
+        super(info, Purification.Stage.CLARIFICATION.powerFactor());
     }
 
     private final RecordedFluid fluid = RecordedFluid.attach(this, GTOPredicates.DataKeys.A);
@@ -66,44 +67,36 @@ public final class ClarifierPurificationUnitMachine extends WaterPurificationUni
         this.count = count;
     }
 
-    /** The successes in {@code trials} trials at {@code numerator} in {@code denominator}. */
-    static int chanceOccurrences(int trials, int numerator, int denominator) {
-        int successes = 0;
-        for (int i = 0; i < trials; i++) {
-            if (GTValues.RNG.nextInt(denominator) < numerator) successes++;
-        }
-        return successes;
-    }
-
     /** The filter also shows between cycles: a clogged one stops the unit until it is washed. */
     @Override
     public List<IWidget> getWidgetsForDisplay(PanelSyncManager syncManager) {
         var widgets = super.getWidgetsForDisplay(syncManager);
         widgets.add(SyncedText.line(syncManager, "clog", () -> !isFormed() ? null :
                 Component.translatable("gtoceum_core.machine.water_purification_unit.clog", count)
-                        .withStyle(count > 100 ? ChatFormatting.RED : ChatFormatting.GRAY)));
+                        .withStyle(count > Purification.CLOG_LIMIT ? ChatFormatting.RED : ChatFormatting.GRAY)));
         return widgets;
     }
 
     @Override
     long prepareRecipe() {
         eut = 0;
-        if (count > 100) {
-            if (!canOutputItem(GTOItems.SCRAP.get(), count / 20)) return 0;
-            long wash = (200L + GTValues.RNG.nextInt(100)) * 1000;
-            if (fluidAmount(GTMaterials.Air.getFluid()) >= count * 10000L && fluidAmount(Fluids.WATER) >= wash &&
-                    inputFluid(GTMaterials.Air.getFluid(), count * 10000L) && inputFluid(Fluids.WATER, wash) &&
-                    outputItem(GTOItems.SCRAP.get(), count / 20)) {
+        if (count > Purification.CLOG_LIMIT) {
+            var wash = Purification.Backwash.forClog(count, GTValues.RNG::nextInt);
+            if (!canOutputItem(GTOItems.SCRAP.get(), wash.scrap())) return 0;
+            if (fluidAmount(GTMaterials.Air.getFluid()) >= wash.air() && fluidAmount(Fluids.WATER) >= wash.water() &&
+                    inputFluid(GTMaterials.Air.getFluid(), wash.air()) && inputFluid(Fluids.WATER, wash.water()) &&
+                    outputItem(GTOItems.SCRAP.get(), wash.scrap())) {
                 count = 0;
             } else {
                 return 0;
             }
         }
         inputCount = Math.min(parallel(), fluidAmount(Fluids.WATER));
-        long outputCount = inputCount * 9 / 10;
+        long outputCount = Purification.output(inputCount);
         if (outputCount > 0) {
             var inputs = new ArrayList<>(List.of(stack(Fluids.WATER, inputCount)));
-            chance = getChance(inputs, outputCount / 10);
+            chance = Purification.clarification(outputCount / 10,
+                    (grade, amount) -> addBoost(inputs, WaterPurificationPlantMachine.grade(grade), amount));
             var builder = cycle().inputFluids(inputs.toArray(FluidStack[]::new));
             if (GTValues.RNG.nextInt(100) < chance) {
                 builder.outputFluids(stack(WaterPurificationPlantMachine.grade(1), outputCount));
@@ -119,25 +112,12 @@ public final class ClarifierPurificationUnitMachine extends WaterPurificationUni
     @Override
     public boolean beforeWorking(@Nullable GTRecipe recipe) {
         if (!super.beforeWorking(recipe)) return false;
-        count += chanceOccurrences((int) Math.min(10000, inputCount / 1000), 3, 800);
+        count += Purification.sediment(inputCount, GTValues.RNG::nextInt);
         return true;
     }
 
     @Override
     public double getSuccessChance() {
         return chance;
-    }
-
-    private int getChance(List<FluidStack> inputs, long count) {
-        if (addBoost(inputs, WaterPurificationPlantMachine.grade(4), count / 16)) {
-            return 100;
-        } else if (addBoost(inputs, WaterPurificationPlantMachine.grade(3), count / 4)) {
-            return 95;
-        } else if (addBoost(inputs, WaterPurificationPlantMachine.grade(2), count / 2)) {
-            return 90;
-        } else if (addBoost(inputs, WaterPurificationPlantMachine.grade(1), count)) {
-            return 85;
-        }
-        return 70;
     }
 }

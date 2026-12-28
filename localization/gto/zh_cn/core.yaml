@@ -631,26 +631,6 @@ gtoceum_core:
         enabled: "高速模式: 打开"
   hatch:
     duration: 配方耗时 %s%%
-  ions:
-    ANIMIUM: 灵魂离子 (−1)
-    BERYLLIUM: Be²⁺
-    CHLORIDE: Cl⁻
-    CUPRIC: Cu²⁺
-    GOLD_CHLORIDE: 氯金酸根 (−1)
-    HYDROXIDE: OH⁻
-    IONIC_LIQUID: 离子液体
-    MOLTEN_SALT: 熔盐
-    ORGANIC: 有机系
-    PROTON: H⁺
-    RHODIUM: Rh³⁺
-    SODIUM: Na⁺
-    SUPERCRITICAL_FLUID: 超临界流体
-    SUPERCRITICAL_OXYGEN: 超临界氧 (−2)
-    TITANIUM3: Ti³⁺
-    WATER: 水系
-    electrolyte: 电解质 %s
-    produced: 生成 %s × %s
-    required: 消耗 %s × %s
   issue:
     module_required:
       desc: 本配方需要搭建%s。

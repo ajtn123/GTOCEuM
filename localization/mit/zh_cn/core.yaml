@@ -9,7 +9,6 @@ block:
   gtoceum_core:
     mana_to_source_converter: 魔力转源质转换器
     ancient_return_anchor: 返回主世界
-    cryo_fuel: 低温火箭燃料
     ev_me_eu_output: EV ME EU 输出接口
     hv_me_eu_output: HV ME EU 输出接口
     iv_me_eu_output: IV ME EU 输出接口
@@ -56,10 +55,6 @@ block:
     uiv_source_output_hatch: UIV 魔源输出仓
     uxv_source_output_hatch: UXV 魔源输出仓
     opv_source_output_hatch: OpV 魔源输出仓
-
-fluid:
-  gtoceum_core:
-    cryo_fuel: 低温火箭燃料
 
 ftbquests:
   task:
@@ -514,7 +509,6 @@ gtoceum_core:
 
 item:
   gtoceum_core:
-    cryo_fuel_bucket: 低温火箭燃料桶
     debris_deflector: 碎片偏转器
     frozen_pearl: 冰冻珍珠
     gregtech_terminal: 格雷科技™ 标准配发合成终端

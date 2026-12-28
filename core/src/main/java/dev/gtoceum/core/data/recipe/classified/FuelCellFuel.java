@@ -45,11 +45,11 @@ record FuelCellFuel(String fluidId, long amount, long carbon, long hydrogen, lon
             new FuelCellFuel("gtceu:lpg", 1000, 33, 87, 0, 0, 0, 0, 0),
             new FuelCellFuel("gtceu:nitrobenzene", 1000, 60, 50, 20, 10, 0, 0, 0),
             new FuelCellFuel("gtceu:rocket_fuel", 2000, 4, 35, 15, 13, 0, 1, 0),
-            new FuelCellFuel("gtoceum_core:rocket_fuel_rp_1", 1000, 240, 480, 20, 0, 0, 0, 0),
-            new FuelCellFuel("gtoceum_core:dense_hydrazine_fuel_mixture", 1000, 10, 80, 10, 20, 0, 0, 0),
-            new FuelCellFuel("gtoceum_core:rocket_fuel_cn3h7o3", 1000, 10, 70, 30, 30, 0, 0, 0),
-            new FuelCellFuel("gtoceum_core:rocket_fuel_h8n4c2o4", 1000, 20, 80, 40, 40, 0, 0, 0),
-            new FuelCellFuel("gtoceum_core:explosivehydrazine", 1000, 56, 104, 30, 22, 4, 0, 0),
+            new FuelCellFuel("gregtech_chemistry:rocket_fuel_rp_1", 1000, 240, 480, 20, 0, 0, 0, 0),
+            new FuelCellFuel("gregtech_chemistry:dense_hydrazine_fuel_mixture", 1000, 10, 80, 10, 20, 0, 0, 0),
+            new FuelCellFuel("gregtech_chemistry:rocket_fuel_cn3h7o3", 1000, 10, 70, 30, 30, 0, 0, 0),
+            new FuelCellFuel("gregtech_chemistry:rocket_fuel_h8n4c2o4", 1000, 20, 80, 40, 40, 0, 0, 0),
+            new FuelCellFuel("gregtech_chemistry:explosivehydrazine", 1000, 56, 104, 30, 22, 4, 0, 0),
             new FuelCellFuel("gtoceum_core:stellar_energy_rocket_fuel", 1000, 229, 362, 110, 65, 2, 0, 0),
             new FuelCellFuel("gtceu:dimethylhydrazine", 1000, 20, 80, 0, 20, 0, 0, 0)
     };

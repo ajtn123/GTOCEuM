@@ -9,6 +9,7 @@
 //   become grade 5 water.
 package dev.gtoceum.core.common.machine.multiblock.water;
 
+import cc.aoii.chemistry.machine.water.Purification;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.machine.multiblock.part.SensorPartMachine;
 
@@ -30,7 +31,7 @@ import java.util.List;
 public final class ExtremeTemperatureFluctuationPurificationUnitMachine extends WaterPurificationUnitMachine {
 
     @SaveField
-    private int heat = 298;
+    private int heat = Purification.ThermalCycle.AMBIENT;
     @SaveField
     private int chance = 1;
     @SaveField
@@ -39,7 +40,7 @@ public final class ExtremeTemperatureFluctuationPurificationUnitMachine extends 
     private boolean cycle;
 
     public ExtremeTemperatureFluctuationPurificationUnitMachine(BlockEntityCreationInfo info) {
-        super(info, 16);
+        super(info, Purification.Stage.THERMAL_CYCLING.powerFactor());
     }
 
     public int getHeat() {
@@ -71,7 +72,7 @@ public final class ExtremeTemperatureFluctuationPurificationUnitMachine extends 
         updateSensors();
         super.afterWorking();
         if (Math.random() * 100 <= chance) {
-            outputFluid(WaterPurificationPlantMachine.grade(5), inputCount * 9 / 10);
+            outputFluid(WaterPurificationPlantMachine.grade(5), Purification.output(inputCount));
         }
     }
 
@@ -86,35 +87,32 @@ public final class ExtremeTemperatureFluctuationPurificationUnitMachine extends 
         var helium = GTMaterials.Helium.getFluid();
         var liquid = GTMaterials.Helium.getFluid(FluidStorageKeys.LIQUID);
         var plasma = GTMaterials.Helium.getFluid(FluidStorageKeys.PLASMA);
-        int heliumLiquid = (int) Math.min(100, fluidAmount(liquid));
+        var step = new Purification.ThermalCycle(heat, chance, cycle);
+        int heliumLiquid = (int) Math.min(Purification.HELIUM_LIQUID_LIMIT, fluidAmount(liquid));
         if (inputFluid(liquid, heliumLiquid)) {
-            heat = Math.max(4, heat - (int) (heliumLiquid * (4 + Math.random() * 2)));
+            step = step.cool(heliumLiquid, Math.random());
             outputFluid(helium, heliumLiquid);
         }
-        int heliumPlasma = (int) Math.min(10, fluidAmount(plasma));
+        int heliumPlasma = (int) Math.min(Purification.HELIUM_PLASMA_LIMIT, fluidAmount(plasma));
         if (inputFluid(plasma, heliumPlasma)) {
-            heat += (int) (heliumPlasma * (80 + Math.random() * 40));
+            step = step.heat(heliumPlasma, Math.random());
             outputFluid(helium, heliumPlasma);
         }
-        if (heat > 12500) {
+        if (step.overheated()) {
             outputFluid(GTOMaterials.SupercriticalSteam.getFluid(), inputCount * 9);
-            heat = 298;
             inputCount = 0;
-            chance = 0;
-        } else if (heat > 10000) {
-            cycle = true;
         }
-        if (cycle && heat < 10) {
-            cycle = false;
-            chance += 33;
-        }
+        step = step.finishTick();
+        heat = step.kelvin();
+        cycle = step.heated();
+        chance = step.chance();
         updateSensors();
     }
 
     @Override
     long prepareRecipe() {
         eut = 0;
-        heat = 298;
+        heat = Purification.ThermalCycle.AMBIENT;
         chance = 1;
         cycle = false;
         inputCount = Math.min(parallel(), fluidAmount(WaterPurificationPlantMachine.grade(4)));

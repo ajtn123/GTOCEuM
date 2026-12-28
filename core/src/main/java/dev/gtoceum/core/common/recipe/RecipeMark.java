@@ -15,9 +15,9 @@ import com.gregtechceu.gtceu.api.recipe.content.Content;
 import com.gregtechceu.gtceu.api.recipe.gui.GTRecipeTypeUILayout;
 import com.gregtechceu.gtceu.api.recipe.ingredient.IntCircuitIngredient;
 import dev.gtoceum.core.GtoceumCore;
-import dev.gtoceum.core.api.electrochemistry.HalfReaction;
+import cc.aoii.chemistry.electrochemistry.HalfReaction;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
-import dev.gtoceum.core.common.machine.multiblock.part.CatalystHatchPartMachine;
+import cc.aoii.chemistry.machine.CatalystHatchPartMachine;
 import net.minecraft.resources.Identifier;
 
 import java.util.Locale;

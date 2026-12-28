@@ -9,7 +9,6 @@ block:
   gtoceum_core:
     mana_to_source_converter: Mana-to-Source Converter
     ancient_return_anchor: Return to the Overworld
-    cryo_fuel: Cryogenic Rocket Fuel
     ev_me_eu_output: EV ME EU Output Interface
     hv_me_eu_output: HV ME EU Output Interface
     iv_me_eu_output: IV ME EU Output Interface
@@ -56,10 +55,6 @@ block:
     uiv_source_output_hatch: UIV Source Output Hatch
     uxv_source_output_hatch: UXV Source Output Hatch
     opv_source_output_hatch: OpV Source Output Hatch
-
-fluid:
-  gtoceum_core:
-    cryo_fuel: Cryogenic Rocket Fuel
 
 ftbquests:
   task:
@@ -514,7 +509,6 @@ gtoceum_core:
 
 item:
   gtoceum_core:
-    cryo_fuel_bucket: Cryogenic Rocket Fuel Bucket
     debris_deflector: Debris Deflector
     frozen_pearl: Frozen Pearl
     gregtech_terminal: GregTech™ Standard Issue Crafting Terminal

@@ -6,6 +6,7 @@ research slots. The header of the result lists GTOLib's other options and GTOCor
 """
 import re
 
+from port.chemistry import process_types
 from port.common import CORE_JAVA, GREGTECH_JAVA, GTO_JAVA, header
 from port.java import argument, call, chained_calls, split_args, statements, string
 from workspace import write_changed
@@ -90,6 +91,7 @@ BODY = '''\
 package dev.gtoceum.core.common.data;
 
 import brachy.modularui.drawable.progress.CircularProgressDrawable;
+import cc.aoii.chemistry.recipe.ChemicalProcess;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.registry.registrate.builder.GTRecipeTypeBuilder;
@@ -132,6 +134,10 @@ public final class GTORecipeTypes {
             .register();
 
     public static void init() {}
+
+    private static GTRecipeTypeBuilder register(String name, ChemicalProcess process) {
+        return process.builder(REGISTRATE, name);
+    }
 
     private static GTRecipeTypeBuilder register(String name, String group) {
         return REGISTRATE.recipeType(name, group);
@@ -261,8 +267,15 @@ class RecipeTypes:
         if ui or panels:
             additions = ''.join(f'\n                    {line}' for line in panels)
             builder.append(f'.UI(b -> b{ui}{additions})')
+        factory = f'register("{recipe}", {group})'
+        if spec := process_types().get(field):
+            power = dict(calls).get('setEUIO', 'IO.NONE').removeprefix('IO.')
+            if spec != (recipe, group, power, ', '.join(map(str, sizes))):
+                raise ValueError(f'Check transferred process limits for {field}')
+            factory = f'register("{recipe}", ChemicalProcess.{field.removesuffix("_RECIPES")})'
+            builder = [line for line in builder if not line.startswith(('.setEUIO(', '.setMaxIOSize('))]
         self.declarations.append(
-            f'    public static final GTRecipeTypeEntry {field} = register("{recipe}", {group})'
+            f'    public static final GTRecipeTypeEntry {field} = {factory}'
             + ''.join(f'\n            {line}' for line in [*builder, '.register();']))
 
 
@@ -276,6 +289,7 @@ def port():
             continue  # The replacement controllers mine placed blocks at linked sites.
         (types.add_alias if init.startswith('(') else types.add)(field, init)
     changes = CHANGES + [
+        'GregTech Chemistry supplies the chemical process types. Core retains sounds and recipe displays.',
         ('Original GTOCEuM progress bars:', types.custom_bars),
         ("Only the options GregTech Modern 8's builder has are ported. Left out until their features:",
          types.left_out),

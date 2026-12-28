@@ -9,7 +9,7 @@ package dev.gtoceum.core.common.machine.multiblock.electric.voidseries;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
-import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import cc.aoii.mineralogy.Reservoirs;
 import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine;
@@ -20,7 +20,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
-import java.util.Comparator;
 
 public final class VoidFluidDrillingRigMachine extends ElectricMultiblockMachine implements CustomRecipeLogic.Holder {
     public VoidFluidDrillingRigMachine(BlockEntityCreationInfo info) {
@@ -52,15 +51,11 @@ public final class VoidFluidDrillingRigMachine extends ElectricMultiblockMachine
             if (IntCircuitBehaviour.isIntegratedCircuit(stack) && circuit[0] < 0)
                 circuit[0] = IntCircuitBehaviour.getCircuitConfiguration(stack);
         });
-        if (circuit[0] < 0) return null;
-        var deposits = target.registryAccess().lookupOrThrow(GTRegistries.Keys.BEDROCK_FLUID).listElements()
-                .filter(entry -> entry.value().dimensionFilter.contains(target.dimension()) && entry.value().getWeight() > 0)
-                .sorted(Comparator.comparing(entry -> entry.key().identifier())).toList();
-        if (deposits.isEmpty()) return null;
-        var deposit = deposits.get(Math.min(circuit[0], deposits.size() - 1)).value();
-        long base = (deposit.getMinimumYield() + (long) deposit.getMaximumYield()) / 2;
+        var deposit = Reservoirs.select(target, circuit[0]).orElse(null);
+        if (deposit == null) return null;
+        long base = deposit.average();
         int amount = (int) Math.min(Integer.MAX_VALUE, base << (getTier() - 2));
         if (amount <= 0) return null;
-        return job(target).circuitMeta(circuit[0]).outputFluids(new FluidStack(deposit.getStoredFluid(), amount)).build();
+        return job(target).circuitMeta(circuit[0]).outputFluids(new FluidStack(deposit.fluid(), amount)).build();
     }
 }

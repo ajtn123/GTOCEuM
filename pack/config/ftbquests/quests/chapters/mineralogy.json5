@@ -11719,7 +11719,7 @@
       "x": 7.5,
       "y": 17.0,
       "icon": {
-        "id": "gtoceum_core:red_zircon_dust",
+        "id": "gregtech_chemistry:red_zircon_dust",
         "count": 1
       },
       "tags": [
@@ -11749,7 +11749,7 @@
       "x": 9.0,
       "y": 17.0,
       "icon": {
-        "id": "gtoceum_core:thorite_dust",
+        "id": "gregtech_chemistry:thorite_dust",
         "count": 1
       },
       "tags": [

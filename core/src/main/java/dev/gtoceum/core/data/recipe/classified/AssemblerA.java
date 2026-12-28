@@ -801,7 +801,7 @@ final class AssemblerA {
                 .inputItems(TagPrefix.plateDouble, GTOMaterials.Sanguinite, 8)
                 .inputItems(GTOItems.SOURCE_ENERGY_CATALYST_CRYSTAL, 4)
                 .outputItems(GTItems.COVER_SOLAR_PANEL_IV)
-                .inputFluids(new FluidStack(RegistriesUtils.getFluid("gtoceum_core:gelid_cryotheum"), (int) (3000)))
+                .inputFluids(new FluidStack(RegistriesUtils.getFluid("gregtech_chemistry:gelid_cryotheum"), (int) (3000)))
                 .EUt(30720)
                 .duration(200)
                 .save(CoreRecipes.output());

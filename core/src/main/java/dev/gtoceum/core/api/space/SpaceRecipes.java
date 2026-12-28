@@ -7,6 +7,8 @@
 // Changes: Use drives for launches, blue ice for ice shards and return data to a separate scanner.
 package dev.gtoceum.core.api.space;
 
+import cc.aoii.chemistry.material.ChemicalMaterials;
+
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
@@ -17,10 +19,8 @@ import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
-import dev.gtoceum.core.common.data.GTOFluids;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.minecraft.world.level.ItemLike;
 
@@ -77,23 +77,18 @@ public final class SpaceRecipes {
                 .outputFluids(GTMaterials.Tritium.getFluid(125))
                 .outputFluids(GTMaterials.Deuterium.getFluid(160))
                 .EUt(1920).duration(1190).save(CoreRecipes.output());
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("life_support_oxygen"))
-                .inputFluids(GTMaterials.Oxygen, 1000).circuitMeta(1)
-                .outputFluids(new FluidStack(net.minecraft.core.registries.BuiltInRegistries.FLUID.getValue(
-                        net.minecraft.resources.Identifier.parse("stellaris:oxygen")), 1000))
-                .duration(100).EUt(30).save(CoreRecipes.output());
         MIXER_RECIPES.recipeBuilder(CoreRecipes.id("cryo_fuel"))
                 .inputItems(Items.BLUE_ICE, 16)
                 .inputFluids(GTMaterials.CetaneBoostedDiesel, 1000)
                 .inputFluids(GTOMaterials.ExplosiveHydrazine, 1000)
-                .outputFluids(new FluidStack((Fluid) GTOFluids.CRYO_FUEL.getSource(), 1000))
+                .outputFluids(new FluidStack(ChemicalMaterials.CRYO_FUEL.getFluid(), 1000))
                 .EUt(7680).duration(320).save(CoreRecipes.output());
         FUEL_REFINING_RECIPES.recipeBuilder(CoreRecipes.id("cryo_fuel"))
                 .inputItems(Items.BLUE_ICE, 8).inputItems(TagPrefix.dust, GTMaterials.Carbon, 60)
                 .inputFluids(GTMaterials.Hydrogen, 42000).inputFluids(GTMaterials.Oxygen, 20000)
                 .inputFluids(GTMaterials.Nitrogen, 8000).inputFluids(GTMaterials.HeavyFuel, 1000)
                 .inputFluids(GTMaterials.LightFuel, 4000)
-                .outputFluids(new FluidStack((Fluid) GTOFluids.CRYO_FUEL.getSource(), 8000))
+                .outputFluids(new FluidStack(ChemicalMaterials.CRYO_FUEL.getFluid(), 8000))
                 .EUt(30720).duration(6400).blastFurnaceTemp(11800).save(CoreRecipes.output());
         CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("planet_data_chip"))
                 .inputItems(GTItems.TOOL_DATA_STICK, 2)

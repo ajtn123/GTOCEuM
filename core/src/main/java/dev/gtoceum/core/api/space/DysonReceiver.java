@@ -5,12 +5,13 @@
 // Changes: Modern energy and CWU hatches, shared galaxy access and stellar distance scaling.
 package dev.gtoceum.core.api.space;
 
+import cc.aoii.chemistry.material.ChemicalMaterials;
+
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine;
 import dev.gtoceum.core.api.machine.trait.CustomRecipeLogic;
-import dev.gtoceum.core.common.data.GTOFluids;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -31,7 +32,7 @@ public final class DysonReceiver extends ElectricMultiblockMachine implements Cu
         if (sphere.launches() == 0 || !data.available(level, this)) return null;
         return SpaceWorkspaceCondition.require(GTRecipeBuilder.ofRaw().duration(20)
                 .CWUt(body.receiverCWU(sphere.launches())).EUt(-sphere.power())
-                .inputFluids(new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(),
+                .inputFluids(new FluidStack(ChemicalMaterials.GELID_CRYOTHEUM.getFluid(),
                         (int) Math.sqrt(sphere.launches()))).build(), -2);
     }
 

@@ -7,6 +7,7 @@ GTOCore gets one of core's panel textures. The names come with `dev.ps1 port-lan
 import json
 import re
 
+from port.chemistry import bind_equipment
 from port.common import (
     ASSETS, CORE_JAVA, GTO_GENERATED, GTO_JAVA, NAMESPACE, RESOURCES, Outputs, gto_json, header)
 from port.java import call, chained_calls, statements, string
@@ -49,6 +50,7 @@ CHANGES = [
 BODY = '''\
 package dev.gtoceum.core.common.data;
 
+import cc.aoii.chemistry.machine.ChemicalEquipment;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.block.ActiveBlock;
 import com.gregtechceu.gtceu.common.block.CoilBlock;
@@ -93,6 +95,7 @@ def read():
     declarations, blocks, left_out = [], {}, {}
 
     def declare(typ, field, block_id, expression, kind='generated'):
+        expression = bind_equipment(field, block_id, expression)
         blocks[block_id] = 'active' if typ == 'ActiveBlock' else kind
         declarations.append(f'    public static final BlockEntry<{typ}> {field} = {expression};')
 

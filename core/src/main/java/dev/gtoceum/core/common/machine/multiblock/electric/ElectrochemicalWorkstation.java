@@ -8,7 +8,7 @@ package dev.gtoceum.core.common.machine.multiblock.electric;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import dev.gtoceum.core.api.machine.multiblock.CoilCrossRecipeMultiblockMachine;
 import dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine;
-import dev.gtoceum.core.common.machine.multiblock.part.SemipermeableMembraneHatch;
+import cc.aoii.chemistry.machine.SemipermeableMembraneHatch;
 import org.jetbrains.annotations.Nullable;
 
 public final class ElectrochemicalWorkstation extends CoilCrossRecipeMultiblockMachine {

@@ -34,18 +34,22 @@ def packaged_path(path):
     if len(packs) > 1:
         raise ValueError(f'Conflicting packs for {key}: {packs}')
     prefix = f'gtoceum/{packs[0]}/' if packs else ''
-    for pattern, target in routes['paths'].items():
-        if match := re.fullmatch(pattern, key):
-            # The build uses Java's $1, $2 syntax for captured path components.
-            return prefix + 'data/' + match.expand(target.replace('$', '\\')) + '.json'
-    raise ValueError(f'No Mineralogy resource path for {key}')
+    matches = [(match, target) for pattern, target in routes['paths'].items()
+               if (match := re.fullmatch(pattern, key))]
+    if not matches:
+        raise ValueError(f'No Mineralogy resource path for {key}')
+    if len(matches) > 1:
+        raise ValueError(f'Conflicting Mineralogy resource paths for {key}: {[route for _, route in matches]}')
+    match, target = matches[0]
+    # The build uses Java's $1, $2 syntax for captured path components.
+    return prefix + 'data/' + match.expand(target.replace('$', '\\')) + '.json'
 
 
 def server_data():
     """Index Mineralogy's authored server files by the paths Gradle gives them in the JAR."""
     files = {}
     for source in RESOURCES.rglob('*.json'):
-        if source.is_relative_to(RESOURCES / 'assets'):
+        if source.is_relative_to(RESOURCES / 'assets') or source.name.endswith('.mixins.json'):
             continue
         target = packaged_path(source)
         if target in files:

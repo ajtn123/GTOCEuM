@@ -8,6 +8,7 @@ import re
 from functools import cache
 
 from port import tooltips
+from port.chemistry import bind_fluids
 from port.common import GREGTECH_JAVA, GTO_JAVA, Rewrites
 from port.java import Source, add_import, argument, replace, sub
 from port.javac import class_names
@@ -622,6 +623,8 @@ def single_machines(text):
         'PartAbility.IMPORT_ITEMS, PartAbility.DUAL_INPUT': 'PartAbility.IMPORT_ITEMS, PartAbility.IMPORT_FLUIDS',
         '    public static final MachineDefinition SPOOL_HATCH =':
             f'{CREATIVE_HEAT_SOURCE}    public static final MachineDefinition SPOOL_HATCH ='})
+    for part in ('AdvancedSemipermeableMembraneHatch', 'CatalystHatchPartMachine', 'SemipermeableMembraneHatch'):
+        text = add_import(text, f'cc.aoii.chemistry.machine.{part}')
     text = add_import(text, 'dev.gtoceum.core.ae.MeWirelessConnectMachine')
     return add_import(text, 'dev.gtoceum.core.common.machine.noenergy.PlatformDeploymentMachine')
 
@@ -716,4 +719,4 @@ def convert(source, classes, wording):
     if 'MachineEntry<' in text:
         for name in ('MultiblockMachineDefinition', 'MachineDefinition'):
             text = add_import(text, f'com.gregtechceu.gtceu.api.machine.{name}')
-    return text
+    return bind_fluids(text)

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.api.space;
 
+import cc.aoii.chemistry.material.ChemicalMaterials;
+
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
@@ -19,7 +21,6 @@ import com.gregtechceu.gtceu.common.machine.multiblock.electric.research.Network
 import com.gregtechceu.gtceu.common.machine.multiblock.part.EnergyHatchPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import dev.gtoceum.core.MachinePortTest;
-import dev.gtoceum.core.common.data.GTOFluids;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -115,7 +116,7 @@ public final class OpticalGridTest {
                     if (index == 130) {
                         spheres.update(helper.getLevel(), new DysonSphere.State(LAUNCHES, 0));
                         int fuel = 6 * (LOAD_TICKS / 20 + 20);
-                        SatelliteCenterTest.fill(station, new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), fuel));
+                        SatelliteCenterTest.fill(station, new FluidStack(ChemicalMaterials.GELID_CRYOTHEUM.getFluid(), fuel));
                     }
                     work();
                     index++;

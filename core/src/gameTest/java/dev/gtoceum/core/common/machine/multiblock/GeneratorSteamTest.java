@@ -112,7 +112,7 @@ public final class GeneratorSteamTest {
                     holder(turbine).getRotorStack() + " " + holder(turbine).getRotorEfficiency() + "% " +
                     holder(turbine).getTotalPower() + "% " + turbine.getOverclockVoltage() + " EU/t");
             // The fuel is paid for, so the only hatch can hold experience for the rest of this recipe
-            hatch[0].tank.setFluidInTank(0, new FluidStack(GTOFluids.XP_JUICE.get().getSource(), 5000));
+            hatch[0].tank.setFluidInTank(0, new FluidStack(GTOFluids.XP_JUICE.getFluid(), 5000));
             start[0] = wear(turbine);
             helper.assertTrue(start[0] > 50, "The rotor is worn");
             helper.assertTrue(turbine.getRecipeLogic().getMaxProgress() > 20, "The turbine runs past the next repair");

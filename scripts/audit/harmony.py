@@ -9,9 +9,9 @@ from workspace import LOGS
 
 HYDROGEN, HELIUM = 'fluid/gtceu:hydrogen', 'fluid/gtceu:helium'
 COSMIC = 'fluid/gtoceum_core:cosmic_element'
-FUEL = 'fluid/gtoceum_core:rocket_fuel_rp_1'
-RP1, LOX = 'fluid/gtoceum_core:rp_1', 'fluid/gtceu:liquid_oxygen'
-KEROSENE, COMPRESSED = 'fluid/gtoceum_core:kerosene', 'fluid/gtoceum_core:high_pressure_oxygen'
+FUEL = 'fluid/gregtech_chemistry:rocket_fuel_rp_1'
+RP1, LOX = 'fluid/gregtech_chemistry:rp_1', 'fluid/gtceu:liquid_oxygen'
+KEROSENE, COMPRESSED = 'fluid/gregtech_chemistry:kerosene', 'fluid/gregtech_chemistry:high_pressure_oxygen'
 LINES = {HYDROGEN: 'drilling_module/space_fluid_1_5_1', HELIUM: 'drilling_module/space_fluid_2_5_1',
          COSMIC: 'space_probe_surface_reception/cosmic_element3', FUEL: 'mixer/rocket_fuel_rp_1',
          RP1: 'distillery/rp_1', LOX: 'vacuum_freezer/liquid_oxygen',

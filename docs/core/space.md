@@ -29,7 +29,7 @@ The drive selects the fuel. A tank holds 3,000 mB and 1,000 mB more per drive ti
 
 ### Life support
 
-- **Oxygen:** a Stellaris helmet with a filled oxygen module works with NanoMuscle and QuarkTech armor. A mixer with circuit 1 turns GregTech's oxygen into as much of Stellaris'.
+- **Oxygen** from a GregTech electrolyzer goes directly into the helmet module or a room distributor. A filled Stellaris helmet works with NanoMuscle and QuarkTech armor.
 - **Temperature:** above 60 °C or below −50 °C, an open suit takes 2 damage a second. A sealed suit or a pressurized room protects.
 - **Saturn Ring:** NanoMuscle or QuarkTech with a charged battery in the chestplate, at 512 EU/s. Without it, radiation does 2 damage a second.
 - **Solar Surface and orbit:** QuarkTech at 2,048 EU/s, else 4 damage a second.
@@ -112,7 +112,7 @@ The silo's recipe takes GregTech's energy clusters for the Extremely MAX Battery
 
 ## Gas, ore and probes
 
-- **Gases:** the pack has four surface recipes for gas collectors and 13 for the Planetary Gas Collector, whose circuit selects the gas.
+- [Mineralogy’s collection table](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/Atmospheres.java) covers three GT8 atmospheres, four planetary surface recipes, two special dimensions, six remote recipes and 13 circuit choices for the Planetary Gas Collector.
 - **Debris:** the Space Drone Dock has recipes for six drone tiers in each of three galaxies.
 - **Space Probe Receiver:** in orbit with 9×9 free blocks above. Circuit 1 gives Heavy Lepton Mixture, 2 Starlight and 3 Cosmic Element, for better probes each. A free sphere of at least 200 launches multiplies the result by its full hundreds.
 - The **Planetary Mining Network** manages 24 [physical sites](mining.md) and runs up to four heads. It checks Dimension Data for remote destinations and pauses excavation while an ME Output Bus still has items to transfer.
@@ -123,7 +123,7 @@ Mineralogy's [Stellaris pack](ores.md#planetary-pack) adds 79 veins across 12 ot
 one titanium vein in the Overworld. Eleven planetary stones have their own ore prefixes. Barnarda C
 uses normal stone. Glacio also accepts deepslate and has no bedrock fluid deposit. The
 [Pluto vug](../../mods/gregtech-mineralogy/src/main/resources/veins/pluto/violet.json)
-contains Certus Quartz. Core's `port-space` writes the 20 bedrock fluid deposits.
+contains Certus Quartz. Mineralogy supplies [20 planetary reservoirs](../../mods/gregtech-mineralogy/src/main/resources/reservoirs) alongside eight GT8 base reservoirs. GT8 tracks their depletion.
 
 Overworld titanium gets its own draw. Lunar desh, iron and titanium share a separate lunar draw.
 A [satellite survey](mining.md) forecasts large deposits. Physical excavation recovers whatever is

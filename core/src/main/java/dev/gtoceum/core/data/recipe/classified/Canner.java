@@ -50,7 +50,7 @@ final class Canner {
         CANNER_RECIPES.recipeBuilder(CoreRecipes.id("sculk"))
                 .inputItems(Blocks.DIRT.asItem())
                 .inputItems(Blocks.SCULK_VEIN.asItem())
-                .inputFluids(new FluidStack(GTOFluids.XP_JUICE.get().getSource(), 10))
+                .inputFluids(new FluidStack(GTOFluids.XP_JUICE.getFluid(), 10))
                 .outputItems(TagPrefix.block, GTMaterials.Sculk)
                 .EUt(480)
                 .duration(600)

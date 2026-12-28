@@ -631,26 +631,6 @@ gtoceum_core:
         enabled: "High Speed Mode: On"
   hatch:
     duration: Recipe duration %s%%
-  ions:
-    ANIMIUM: Animium (−1)
-    BERYLLIUM: Be²⁺
-    CHLORIDE: Cl⁻
-    CUPRIC: Cu²⁺
-    GOLD_CHLORIDE: Gold chloride (−1)
-    HYDROXIDE: OH⁻
-    IONIC_LIQUID: Ionic liquid
-    MOLTEN_SALT: Molten salt
-    ORGANIC: Organic
-    PROTON: H⁺
-    RHODIUM: Rh³⁺
-    SODIUM: Na⁺
-    SUPERCRITICAL_FLUID: Supercritical fluid
-    SUPERCRITICAL_OXYGEN: Supercritical oxygen (−2)
-    TITANIUM3: Ti³⁺
-    WATER: Water
-    electrolyte: Electrolyte %s
-    produced: Produces %s × %s
-    required: Requires %s × %s
   issue:
     module_required:
       desc: This recipe needs the %s built.

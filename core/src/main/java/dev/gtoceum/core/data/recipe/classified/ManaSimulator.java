@@ -38,7 +38,7 @@ public final class ManaSimulator {
 
         MANA_GARDEN_RECIPES.recipeBuilder(CoreRecipes.id("rosa_arcana"))
                 .notConsumable(CoreRecipes.modItem("botania:rosa_arcana"))
-                .inputFluids(new FluidStack(GTOFluids.XP_JUICE.get().getSource(), 1000))
+                .inputFluids(new FluidStack(GTOFluids.XP_JUICE.getFluid(), 1000))
                 .EUt(VA[MV])
                 .duration(1000)
                 .MANAt(-50 * BUFF_FACTOR)

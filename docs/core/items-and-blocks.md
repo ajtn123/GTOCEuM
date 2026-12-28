@@ -1,6 +1,6 @@
 # Items, blocks and fluids
 
-Everything here registers under `gtoceum_core`. The converters are `port-items`, `port-blocks` and `port-fluids`. Tests: `gto_items`, `gto_blocks`, `gto_fluids`, `gto_utility_covers`, `gto_equipment_storage`.
+Core registers the pack's items and blocks under `gtoceum_core`. It uses [Chemistry](../../mods/gregtech-chemistry/README.md) definitions for 37 casings and glass blocks and 14 components, retaining the pack's models and progression. The converters are `port-items`, `port-blocks` and `port-fluids`. The relevant tests are `gto_items`, `gto_blocks`, `gto_fluids`, `gto_utility_covers` and `gto_equipment_storage`.
 
 ## Converted content
 
@@ -8,7 +8,9 @@ Everything here registers under `gtoceum_core`. The converters are `port-items`,
 
 **Blocks.** `CoreBlocks` registers about 430 blocks: casings, glass, heating coils, ULV and UEV to OpV hermetic casings, stones, wood, the twelve grades of Star Stone, tower units for ME energy storage and the law filter casing for the [third cleanroom level](machines.md#cleanrooms). `BlockMap` keeps GTOCore's tier maps for multiblock structures. Every block drops itself. Casings use GregTech's `gtceu:mineable/pickaxe_or_wrench` tag. Blocks for which GTOCore has a hand-made model get one of core's panel textures or a vanilla parent.
 
-**Fluids.** `GTOFluids` has GTOCore's 11 fluids with the same IDs. Gelid Cryotheum slows and freezes mobs. Blazing Pyrotheum slows and burns them. Buckets are NeoForge fluid containers, and the bucket of Vapor of Levity is upside down as in GTOCore. XP juice has the `c:experience` tag. The fluids also get `c:<name>` tags, because GregTech Modern 8 matches fluid ingredients by them.
+**Fluids** use GT material registrations. Core's `GTOFluids` covers XP Juice, Dew of the Void, Vapor of Levity and Liquid Sunshine. XP Juice keeps the `c:experience` tag. [Chemistry](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/material/ChemicalMaterials.java) supplies the eight industrial liquids, including Cryo Fuel, Gelid Cryotheum and Blazing Pyrotheum. The two thermal liquids still slow mobs and deal freezing or heat damage. GT8 builds their buckets and fluid tags.
+
+Stellaris uses GregTech oxygen, hydrogen, oil, diesel and rocket fuel plus Chemistry's Blue Liquid and Astrum Liquidus. Extra Botany's liquefier uses `gregtech_chemistry:fluided_mana` at 1,000 mana per mB. It cannot exchange this directly for the pack's industrial liquid mana. Water, lava and milk retain their native implementations.
 
 **Effects and damage types.** `GTOEffects` has the two Machine God effects and `GTODamageTypes` GTOCore's damage sources with their death messages.
 

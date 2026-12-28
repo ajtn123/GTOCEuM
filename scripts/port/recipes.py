@@ -10,6 +10,7 @@ import re
 from functools import cache
 
 from port import magic, magic_recipes, research
+from port.chemistry import RETIRED_LOADERS, bind_fluids, bind_processes
 from port.common import CORE_JAVA, GREGTECH_JAVA, GTO_JAVA, header
 from port.java import Source, mask, tidy_imports
 from port.javac import Classes, Omission, Ported, by_reason, compile_and_leave_out
@@ -23,12 +24,14 @@ REPORT = ROOT / 'docs/generated/left-out-recipes.md'
 # GTOCore's own recipe loaders. Not ported: its copies of GregTech's loaders (gtm/, the other generated/ handlers, the
 # ComponentRecipes of the low tiers and RecipeFilter), whose changes need a comparison with GregTech Modern 8 one by
 # one, and the loaders in mod/, ae2/ and builder/.
+EXTERNAL_LOADERS = RETIRED_LOADERS.union(magic.SOURCES)
 SOURCES = sorted([
     *(path.relative_to(LOADERS).as_posix() for folder in ('classified', 'processing', 'research')
       for path in (LOADERS / folder).glob('*.java')
-      if f'{folder}/{path.name}' not in magic.SOURCES and path.name != 'LargeVoidMiner.java'),
+      if f'{folder}/{path.name}' not in EXTERNAL_LOADERS and path.name not in {
+          'LargeVoidMiner.java', 'GasCollector.java', 'LargeGasCollector.java', 'PlanetaryGasCollector.java'}),
     'generated/DyeRecipes.java', 'generated/ElementCopying.java', 'generated/GlassRecipe.java',
-    'generated/PetrochemRecipes.java', 'generated/RadiationHatchRecipes.java', 'generated/WoodRecipes.java',
+    'generated/RadiationHatchRecipes.java', 'generated/WoodRecipes.java',
     'misc/SpaceStationRecipes.java', 'misc/ComponentRecipes.java', 'FuelRecipe.java', 'GCYRecipes.java',
     'GTMTRecipe.java', 'HatchRecipe.java', 'MEHatchRecipes.java', 'MachineRecipe.java', 'MiscRecipe.java',
     'OpticalRecipe.java', 'OrganRecipes.java', 'Temporary.java'])
@@ -165,7 +168,7 @@ public final class GTORecipeDataKeys {{
 
 def loader():
     names = [class_name(entry.replace('.', '/')) for entry in ENTRY_POINTS]
-    return header('data/Data.java', 'port-recipes', [
+    text = header('data/Data.java', 'port-recipes', [
         "Only commonInit's calls of the recipe loaders that core has ported, in GTOCore's order, and of the magic "
         "recipes. GregTech's own loaders run in GregTech Modern 8, before addons add theirs."]) + f'''\
 package dev.gtoceum.core.data.recipe;
@@ -181,6 +184,7 @@ public final class CoreRecipeLoader {{
     }}
 }}
 '''
+    return bind_processes(text, classified=False)
 
 
 def finish(file):
@@ -220,7 +224,7 @@ def converted(nodes):
     def port_loader(source):
         return Ported(source, OUT / source, convert(source, classes, nodes))
 
-    own = [Ported(source, OUT / source, write()) for source, write in magic_recipes.LOADERS.items()]
+    own = [Ported(source, OUT / source, bind_fluids(write())) for source, write in magic_recipes.LOADERS.items()]
     ported = [port_loader(source) for source in SOURCES]
     for file in ported:
         leave_out_hand_ported(file)

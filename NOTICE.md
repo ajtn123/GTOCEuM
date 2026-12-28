@@ -22,6 +22,8 @@ The header of the file says it. A file without one follows this table. All other
 
 In core's JAR, the files of `core/src/main/resources/` are at the root and the language files under `assets/<name>/lang/`. The textures there are drawn by `core/src/artwork/` and are MIT.
 
+The separate [GregTech Chemistry](mods/gregtech-chemistry/NOTICE.md) and [GregTech Mineralogy](mods/gregtech-mineralogy/NOTICE.md) addons distribute their own LGPL code, data and notices. Their adaptations of GTOCore use the older public LGPL revision listed in those notices.
+
 ## GregTech Odyssey
 
 Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
@@ -44,7 +46,6 @@ GregTech Odyssey does not endorse GTOCEuM. Its work comes without warranties. Co
 | `gtoceum_core/pattern/` | `src/main/resources/pattern/` and `platforms/gtocore/`, unchanged |
 | `gtoceum_core/platforms.json` | `PlatformTemplateStorage.java` and `src/main/resources/platforms/gtocore/`, with the designers' names |
 | `assets/`, tags, loot tables and damage types in `data/` | `src/generated/resources/`. GregTech Modern's model builders made the machine models from the ported definitions. |
-| Bedrock fluids in `space/` | `common/data/GTOBedrockFluids.java` |
 | Dimensions and world generation in `data/` and `ae_progression/` | `src/main/resources/data/gtocore/` |
 | `data/gtoceum_core/recipe/`, `magic/source/` | `data/recipe/magic/{MagicRecipesA,BotaniaRecipes}.java`, `data/recipe/classified/Vanilla.java` |
 | `data/gtoceum_core/meteorite_recipes/` | `data/recipe/mod/MeteoriteRecipe.java`, `data/recipe/builder/ars/MeteoriteRegistryHelper.java` |

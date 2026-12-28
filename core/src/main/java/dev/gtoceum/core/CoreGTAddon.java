@@ -33,6 +33,7 @@ public final class CoreGTAddon implements IGTAddon {
     public void addRecipes(RecipeOutput provider, net.minecraft.core.RegistryAccess.Frozen registries) {
         CoreRecipes.add(provider, () -> {
             CoreRecipeLoader.init();
+            dev.gtoceum.core.api.space.AtmosphericRecipes.register();
             if (net.neoforged.fml.ModList.get().isLoaded("apotheosis"))
                 dev.gtoceum.core.integration.apotheosis.GemFilter.recipes();
             dev.gtoceum.core.common.recipe.GregTechOverrides.register();

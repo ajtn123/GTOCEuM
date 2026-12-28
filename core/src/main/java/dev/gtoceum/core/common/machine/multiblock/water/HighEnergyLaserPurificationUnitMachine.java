@@ -8,16 +8,16 @@
 // - The signal goes off when a cycle ends, and the timers start again with the next one.
 package dev.gtoceum.core.common.machine.multiblock.water;
 
+import cc.aoii.chemistry.machine.water.Purification;
+import cc.aoii.chemistry.machine.water.TreatmentSupplies;
 import dev.gtoceum.core.api.machine.part.ItemPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.IndicatorHatchPartMachine;
 
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
-import com.gregtechceu.gtceu.common.data.GTItems;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 
 import org.jetbrains.annotations.Nullable;
@@ -30,9 +30,6 @@ import java.util.List;
  * keeping it there for 4 seconds, adds 10% to the success chance.
  */
 public final class HighEnergyLaserPurificationUnitMachine extends WaterPurificationUnitMachine {
-
-    private static final DyeColor[] COLOURS = { DyeColor.RED, DyeColor.ORANGE, DyeColor.BROWN, DyeColor.YELLOW,
-            DyeColor.GREEN, DyeColor.CYAN, DyeColor.BLUE, DyeColor.PURPLE, DyeColor.MAGENTA, DyeColor.PINK };
 
     @SaveField
     private int index;
@@ -48,12 +45,12 @@ public final class HighEnergyLaserPurificationUnitMachine extends WaterPurificat
     private long inputCount;
 
     public HighEnergyLaserPurificationUnitMachine(BlockEntityCreationInfo info) {
-        super(info, 32);
+        super(info, Purification.Stage.LASER.powerFactor());
     }
 
     /** The glass lens the laser wants. */
     public static Item lens(int index) {
-        return GTItems.GLASS_LENSES.get(COLOURS[index]).get();
+        return TreatmentSupplies.lens(index);
     }
 
     public int getLensIndex() {
@@ -91,27 +88,18 @@ public final class HighEnergyLaserPurificationUnitMachine extends WaterPurificat
     @Override
     void onCycleTick() {
         int progress = getRecipeLogic().getProgress();
-        if (progress > time) {
-            time = GTValues.RNG.nextInt(120) + 120 + progress;
-            index = index < COLOURS.length - 1 ? index + 1 : 0;
-            await = 80;
+        boolean advance = progress > time;
+        if (advance) {
+            time = progress + Purification.Laser.interval(GTValues.RNG::nextInt);
+            index = TreatmentSupplies.nextLens(index);
         }
-        if (working > 0 && match()) working++;
-        if (working > 80) {
-            working = -1;
-            chance += 10;
-        }
-        if (await > 0) {
-            if (match()) {
-                await = 0;
-                working = 1;
-            } else {
-                signal(15);
-            }
-            await--;
-        } else {
-            signal(0);
-        }
+        boolean needsLens = advance || await > 0;
+        boolean matches = (needsLens || working > 0) && match();
+        var next = new Purification.Laser(await, working, chance).tick(advance, matches);
+        await = next.window();
+        working = next.exposure();
+        chance = next.chance();
+        if (!needsLens || !matches) signal(needsLens ? 15 : 0);
     }
 
     @Override
@@ -124,7 +112,7 @@ public final class HighEnergyLaserPurificationUnitMachine extends WaterPurificat
         super.afterWorking();
         signal(0);
         if (GTValues.RNG.nextInt(100) < chance) {
-            outputFluid(WaterPurificationPlantMachine.grade(6), inputCount * 9 / 10);
+            outputFluid(WaterPurificationPlantMachine.grade(6), Purification.output(inputCount));
         }
     }
 
@@ -134,7 +122,7 @@ public final class HighEnergyLaserPurificationUnitMachine extends WaterPurificat
         chance = 0;
         await = 0;
         working = 0;
-        time = GTValues.RNG.nextInt(120) + 120;
+        time = Purification.Laser.interval(GTValues.RNG::nextInt);
         inputCount = Math.min(parallel(), fluidAmount(WaterPurificationPlantMachine.grade(5)));
         if (inputCount > 0) {
             recipe = cycle().inputFluids(stack(WaterPurificationPlantMachine.grade(5), inputCount)).build();

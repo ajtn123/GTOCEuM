@@ -14,8 +14,8 @@ import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.gui.GTRecipeViewerWidget;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
-import dev.gtoceum.core.api.electrochemistry.HalfReaction;
-import dev.gtoceum.core.api.electrochemistry.Ions;
+import cc.aoii.chemistry.electrochemistry.HalfReaction;
+import cc.aoii.chemistry.electrochemistry.Ions;
 import dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
@@ -122,8 +122,8 @@ public final class RecipeDetails {
     static Flow halfReaction(GTRecipe recipe, Flow ingredients) {
         if (!(recipe.data.get(HalfReaction.KEY) instanceof CompoundTag tag)) return ingredients.horizontalCenter();
         var half = HalfReaction.decode(tag);
-        var electrolyte = Component.translatable("gtoceum_core.ions.electrolyte",
-                Component.translatable("gtoceum_core.ions." + half.electrolyte().name()));
+        var electrolyte = Component.translatable("gregtech_chemistry.ions.electrolyte",
+                Component.translatable("gregtech_chemistry.ions." + half.electrolyte().name()));
         String charge = (half.charge() > 0 ? "+" : "") + half.charge();
         var summary = Flow.row().coverChildren().childPadding(7)
                 .child(line(RecipeMark.BATH, electrolyte, 119))
@@ -149,7 +149,7 @@ public final class RecipeDetails {
         // Enum order is stable even when a recipe's NBT keys arrive in a different order.
         for (var ion : Ions.values()) {
             if (!amounts.containsKey(ion)) continue;
-            var name = Component.translatable("gtoceum_core.ions." + ion.name());
+            var name = Component.translatable("gregtech_chemistry.ions." + ion.name());
             var caption = label("ion_amount", FormattingUtil.formatNumbers(amounts.get(ion)), name);
             column.child(new TextWidget<>(caption).scale(.9f).maxWidth(104));
         }

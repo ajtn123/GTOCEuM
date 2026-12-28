@@ -8,15 +8,15 @@
 //   when it is broken off.
 package dev.gtoceum.core.common.machine.multiblock.water;
 
+import cc.aoii.chemistry.machine.water.Purification;
+import cc.aoii.chemistry.machine.water.TreatmentSupplies;
 import dev.gtoceum.core.common.machine.multiblock.part.IndicatorHatchPartMachine;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
-import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
-import com.gregtechceu.gtceu.common.data.GTMaterials;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.material.Fluid;
@@ -45,26 +45,12 @@ public final class ResidualDecontaminantDegasserPurificationUnitMachine extends 
     private FluidStack fluidStack = FluidStack.EMPTY;
 
     public ResidualDecontaminantDegasserPurificationUnitMachine(BlockEntityCreationInfo info) {
-        super(info, 64);
+        super(info, Purification.Stage.DEGASSING.powerFactor());
     }
 
     /** The fluid a signal names; empty for 12 and 14. */
     public static FluidStack requested(int signal) {
-        return switch (signal) {
-            case 0 -> GTMaterials.Helium.getFluid(FluidStorageKeys.LIQUID, 10000);
-            case 1 -> GTMaterials.Helium.getFluid(10000);
-            case 2 -> GTMaterials.SamariumIronArsenicOxide.getFluid(1000);
-            case 3 -> GTMaterials.Neon.getFluid(8000);
-            case 4 -> GTMaterials.IndiumTinBariumTitaniumCuprate.getFluid(1000);
-            case 5 -> GTMaterials.Argon.getFluid(6000);
-            case 6 -> GTMaterials.UraniumRhodiumDinaquadide.getFluid(1000);
-            case 7 -> GTMaterials.Krypton.getFluid(4000);
-            case 8 -> GTMaterials.EnrichedNaquadahTriniumEuropiumDuranide.getFluid(1000);
-            case 9 -> GTMaterials.Xenon.getFluid(2000);
-            case 10 -> GTMaterials.RutheniumTriniumAmericiumNeutronate.getFluid(1000);
-            case 12, 14 -> FluidStack.EMPTY;
-            default -> GTMaterials.Neutronium.getFluid(2000);
-        };
+        return TreatmentSupplies.degassingFluid(signal);
     }
 
     public FluidStack getRequested() {
@@ -127,15 +113,11 @@ public final class ResidualDecontaminantDegasserPurificationUnitMachine extends 
                 }
             }
         }
-        held.forEach((fluid, amount) -> {
-            if (!fluidStack.isEmpty() && fluidStack.getFluid() == fluid && fluidStack.getAmount() <= amount) {
-                successful = true;
-            } else {
-                failed = true;
-            }
-            inputFluid(fluid, amount);
-        });
-        if (fluidStack.isEmpty() && held.isEmpty()) successful = true;
+        long supplied = fluidStack.isEmpty() ? 0 : held.getOrDefault(fluidStack.getFluid(), 0L);
+        var check = Purification.degas(fluidStack.getAmount(), supplied, held.size());
+        if (check == Purification.GasCheck.CLEAN) successful = true;
+        if (check == Purification.GasCheck.CONTAMINATED) failed = true;
+        held.forEach(this::inputFluid);
     }
 
     @Override
@@ -143,7 +125,7 @@ public final class ResidualDecontaminantDegasserPurificationUnitMachine extends 
         super.afterWorking();
         signal(0);
         if (successful && !failed) {
-            outputFluid(WaterPurificationPlantMachine.grade(7), inputCount * 9 / 10);
+            outputFluid(WaterPurificationPlantMachine.grade(7), Purification.output(inputCount));
         }
     }
 

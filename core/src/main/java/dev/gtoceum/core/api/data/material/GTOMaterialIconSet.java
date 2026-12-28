@@ -32,7 +32,7 @@ public final class GTOMaterialIconSet {
     public static final Holder<MaterialIconSet> BLACK_DWARF_MATTER = REGISTRATE.materialIconSet("black_dwarf_mtter", METALLIC);
     public static final Holder<MaterialIconSet> WROUGHT_IRON = REGISTRATE.materialIconSet("wrought_iron", METALLIC);
     public static final Holder<MaterialIconSet> PARTICLE_EMITTER = REGISTRATE.materialIconSet("particle_emitter", METALLIC);
-    public static final Holder<MaterialIconSet> LIMPID = REGISTRATE.materialIconSet("limpid", DULL);
+    public static final Holder<MaterialIconSet> LIMPID = cc.aoii.chemistry.material.ChemicalFlags.LIMPID;
     public static final Holder<MaterialIconSet> INFINITY_CHAOS = REGISTRATE.materialIconSet("chaos_infinity", METALLIC);
     public static final Holder<MaterialIconSet> TRANSLUCENT = REGISTRATE.materialIconSet("translucent", SHINY);
     public static final Holder<MaterialIconSet> ASTRAL = REGISTRATE.materialIconSet("cosmic_translucent", BRIGHT);

@@ -12,11 +12,11 @@
 package dev.gtoceum.core.data.recipe.classified;
 
 import appeng.core.definitions.AEItems;
+import cc.aoii.chemistry.material.ChemicalMaterials;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
-import dev.gtoceum.core.common.data.GTOFluids;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.recipe.condition.GravityCondition;
@@ -25,7 +25,6 @@ import dev.gtoceum.core.utils.RegistriesUtils;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import static com.gregtechceu.gtceu.api.GTValues.*;
@@ -275,7 +274,7 @@ final class ArcGenerator {
                 .inputItems(TagPrefix.dust, GTOMaterials.FrozenVolatileIce, 256)
                 .outputItems(GTOItems.DUST_BLIZZ)
                 .inputFluids(GTOMaterials.TranscendingMatter, 2000)
-                .inputFluids(new FluidStack((Fluid) GTOFluids.CLOUD_SEED_CONCENTRATED.getSource(), (int) (2000)))
+                .inputFluids(new FluidStack(ChemicalMaterials.CLOUD_SEED_CONCENTRATED.getFluid(), (int) (2000)))
                 .inputFluids(GTMaterials.Ice, 10000)
                 .EUt(1920)
                 .duration(1600)

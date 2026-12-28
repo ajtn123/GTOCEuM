@@ -5,7 +5,7 @@ GTOCEuM Core (`gtoceum_core`) rebuilds GTOCore's gameplay on GregTech Modern 8. 
 ## Decisions
 
 - **Licenses:** ported files keep GTOCore's license, and everything else is MIT. [Licensing](LICENSING.md#adding-a-file)
-- **Namespace:** content is in `gtoceum_core`, not `gtocore`. Forms that GregTech makes for materials stay in `gtceu`. Old worlds are not migrated.
+- **Namespaces** follow the registration owner. Core uses `gtoceum_core`. Materials and their generated forms can also belong to `gtceu`, `gregtech_chemistry` or `gregtech_mineralogy`. Old worlds are not migrated.
 - **GTOLib** is private. Use GregTech Modern 8's equivalent, or write a small type from how GTOCore uses it.
 - **GregTech** changes only through hooks in [the fork](forks/gregtech-modern.md#rules).
 - **Preset:** only GTO's normal difficulty.
@@ -59,10 +59,18 @@ Use `--check` to compare those declarations in memory. Edit the [distribution](c
 Gradle assembles the four built-in packs and derives the ore block inventory.
 This command runs separately from `port-all` so a Core sync leaves the public addon untouched.
 
+Edit chemical materials, equipment and recipe groups in [GregTech Chemistry](../mods/gregtech-chemistry).
+[The Chemistry bindings](../scripts/port/chemistry.py) read the addon's declarations, preserve
+Core's field names and place the calls in the original progression loader order. The converters
+reject renamed or unbound fields and unmatched recipes in mixed loaders. Core keeps the recipes
+that need pack-only ingredients. In Mineralogy, edit [reservoirs](../mods/gregtech-mineralogy/src/main/resources/reservoirs)
+and [lakes](../mods/gregtech-mineralogy/src/main/resources/lakes) directly. A normal port leaves
+both addons' catalogs alone.
+
 | Command | Converts |
 | --- | --- |
 | `port-materials`, `port-items`, `port-blocks`, `port-fluids`, `port-recipe-types` | The definitions of that name |
-| `port-space` | 20 planetary bedrock fluid deposits |
+| `port-space` | Metadata for the Core pack containing the Stellaris planet record |
 | `port-machines` | Machine definitions, tooltips, structures and models. It runs core's data generation, so it needs Java. |
 | `port-recipes` | Recipes and research |
 | `port-ae` | AE2 recipes and research |

@@ -13,7 +13,7 @@ import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
 import dev.gtoceum.core.api.research.ResearchTag;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
-import dev.gtoceum.core.common.machine.multiblock.part.CatalystHatchPartMachine;
+import cc.aoii.chemistry.machine.CatalystHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.research.SimpleResearchTagPartMachine;
 
 public final class ProductionSamples {

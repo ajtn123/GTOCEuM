@@ -75,6 +75,8 @@ Left out: the KubeJS events and bindings, the EMI fix, Russian texts, the new la
 - **Recipe time:** the options `recipeDurationMultiplier` and `generatorDurationMultiplier`, both 1.
 - **Capabilities:** a cover, shutter, turned machine or changed output side now invalidates them, so other mods notice. GregTech caches its own neighbors with this.
 - **Speed:** item and energy nets keep their routes when only contents change, and a running recipe does not copy its contents every tick. The manual `Benchmark` GameTests measure 300 machines.
+- [ChemistryProvider](../../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/api/addon/ChemistryProvider.java) allows a GT addon to select the chemical recipe groups. GT8 uses its original groups when the provider is absent. Material fluids can supply custom blocks, sprites and flow properties. Potion contents stay on the individual stack.
+- The default deposit pack includes the eight base fluid reservoirs. The ore provider replaces the defaults and base air collection recipes together when Mineralogy is installed.
 - **Ore veins** are searched by their real size. The widest cluster no longer widens the search everywhere.
 - **Material tags** keep a fixed order. [Wildcard patterns](../core/ae2.md#terminals-and-patterns) take the first item.
 - **Lenses** need no gem. The recipes for them skip materials without one.

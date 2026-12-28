@@ -6,6 +6,7 @@
 // - Moved from com.gtocore to dev.gtoceum.core and built on the core's purification unit.
 package dev.gtoceum.core.common.machine.multiblock.water;
 
+import cc.aoii.chemistry.machine.water.Purification;
 import dev.gtoceum.core.common.data.GTOMaterials;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
@@ -18,7 +19,7 @@ import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
  */
 public final class FlocculationPurificationUnitMachine extends WaterPurificationUnitMachine {
 
-    public static final long CHEMICAL_PER_LEVEL = 100000;
+    public static final long CHEMICAL_PER_LEVEL = Purification.CHLORIDE_DOSE;
 
     @SaveField
     private long inputCount;
@@ -27,7 +28,7 @@ public final class FlocculationPurificationUnitMachine extends WaterPurification
     private long outputCount;
 
     public FlocculationPurificationUnitMachine(BlockEntityCreationInfo info) {
-        super(info, 4);
+        super(info, Purification.Stage.FLOCCULATION.powerFactor());
     }
 
     @Override
@@ -50,17 +51,14 @@ public final class FlocculationPurificationUnitMachine extends WaterPurification
 
     @Override
     public double getSuccessChance() {
-        double chance = Math.min(100, outputCount / CHEMICAL_PER_LEVEL * 10);
-        long overflow = outputCount % CHEMICAL_PER_LEVEL;
-        if (overflow > 0) chance *= Math.pow(2, -10.0 * overflow / CHEMICAL_PER_LEVEL);
-        return chance;
+        return Purification.flocculation(outputCount);
     }
 
     @Override
     public void afterWorking() {
         super.afterWorking();
         outputFluid(GTOMaterials.FlocculationWasteSolution.getFluid(), outputCount);
-        long output = inputCount * 9 / 10;
+        long output = Purification.output(inputCount);
         if (Math.random() * 100 < getSuccessChance()) {
             outputFluid(WaterPurificationPlantMachine.grade(3), output);
         } else {

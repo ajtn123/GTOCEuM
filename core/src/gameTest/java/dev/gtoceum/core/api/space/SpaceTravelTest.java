@@ -5,7 +5,6 @@ import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.api.machine.WorkableTieredMachine;
-import com.gregtechceu.gtceu.common.machine.trait.ProgrammableCircuitSlotTrait;
 import net.minecraft.world.level.block.BucketPickup;
 import net.minecraft.world.item.Items;
 import static net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE;
@@ -111,7 +110,7 @@ final class SpaceTravelTest {
         var distributor = (org.exodusstudio.stellaris.common.blocks.entities.machines.OxygenDistributorBlockEntity)
                 level.getBlockEntity(supply);
         distributor.getEnergy(null).setEnergyStored(10000);
-        var oxygen = BuiltInRegistries.FLUID.getValue(Identifier.parse("stellaris:oxygen"));
+        var oxygen = GTMaterials.Oxygen.getFluid();
         distributor.getOxygenTank().fillWithoutLimits(FluidStack.create(oxygen, 1000), false);
         for (int i = 0; i < 100 && !distributor.isOxygenated(pos); i++) distributor.tick(level, state);
         if (SpaceHazards.exposure(level, pos) != SpaceHazards.Exposure.NONE ||
@@ -150,11 +149,10 @@ final class SpaceTravelTest {
 
     static void placeWorkshop(ServerLevel level) {
         level.setBlockAndUpdate(WORKSHOP, GTMachines.ELECTROLYZER[GTValues.MV].get().getBlock().defaultBlockState());
-        level.setBlockAndUpdate(WORKSHOP.east(2), GTMachines.MIXER[GTValues.MV].get().getBlock().defaultBlockState());
     }
 
     // Use natural water in this disposable Overworld. The workshop, power and empty buckets are fixtures.
-    private static FluidStack produceOxygen(ServerLevel level, ServerPlayer player, net.minecraft.world.level.material.Fluid oxygen) {
+    private static FluidStack produceOxygen(ServerLevel level, ServerPlayer player) {
         var spawn = level.getRespawnData().pos();
         int buckets = 0;
         search:
@@ -176,16 +174,10 @@ final class SpaceTravelTest {
         }
         if (buckets != 2) throw new IllegalStateException("No two natural water sources near spawn");
         var splitter = (WorkableTieredMachine) MetaMachine.getMachine(level, WORKSHOP);
-        var mixer = (WorkableTieredMachine) MetaMachine.getMachine(level, WORKSHOP.east(2));
-        mixer.getTrait(ProgrammableCircuitSlotTrait.class).setCurrentCircuit(1);
         if (splitter.importFluids.fill(GTMaterials.Water.getFluid(1000 * buckets), EXECUTE) != 2000)
             throw new IllegalStateException("Water import failed");
         runBatches(splitter, GTMaterials.Oxygen.getFluid(2000));
-        var gas = splitter.exportFluids.drain(GTMaterials.Oxygen.getFluid(2000), EXECUTE);
-        if (mixer.importFluids.fill(gas, EXECUTE) != 2000) throw new IllegalStateException("Oxygen transfer failed");
-        var breathable = new net.neoforged.neoforge.fluids.FluidStack(oxygen, 2000);
-        runBatches(mixer, breathable);
-        var output = mixer.exportFluids.drain(breathable, EXECUTE);
+        var output = splitter.exportFluids.drain(GTMaterials.Oxygen.getFluid(2000), EXECUTE);
         if (output.getAmount() != 2000) throw new IllegalStateException("Life support output missing");
         GtoceumCore.LOGGER.info("Two natural water buckets yielded 2000 mB of life support oxygen");
         return FluidStack.create(output.getFluid(), output.getAmount());
@@ -260,11 +252,10 @@ final class SpaceTravelTest {
         player.setItemSlot(EquipmentSlot.HEAD, GTItems.QUANTUM_HELMET.asStack());
         if (Utils.isLivingInSpaceSuit(player)) throw new IllegalStateException("Missing oxygen helmet");
         player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
-        var oxygen = level.recipeAccess().recipeMap().byType(GTORecipeTypes.MIXER_RECIPES.get()).stream()
-                .map(h -> h.value()).filter(r -> r.id.getPath().endsWith("life_support_oxygen")).findFirst().orElseThrow();
-        var fluid = RecipeHelper.getOutputFluids(oxygen).getFirst();
-        if (fluid.isEmpty() || fluid.getAmount() != 1000 || !BuiltInRegistries.FLUID.getKey(fluid.getFluid())
-                .equals(Identifier.parse("stellaris:oxygen"))) throw new IllegalStateException("Life support oxygen");
+        if (level.recipeAccess().recipeMap().byType(GTORecipeTypes.MIXER_RECIPES.get()).stream()
+                .anyMatch(holder -> holder.value().id.getPath().endsWith("life_support_oxygen"))) {
+            throw new IllegalStateException("Obsolete oxygen-to-oxygen mixer recipe");
+        }
 
         // Verify the first available module can be fitted, charged with the produced fluid, used, and topped up.
         var helmet = BuiltInRegistries.ITEM.getValue(Identifier.parse("stellaris:space_suit_helmet")).getDefaultInstance();
@@ -273,7 +264,7 @@ final class SpaceTravelTest {
         player.setItemSlot(EquipmentSlot.HEAD, helmet);
         if (!Utils.isLivingInSpaceSuit(player)) throw new IllegalStateException("Tier 1 oxygen module did not seal helmet");
         var tank = FluidUtil.getItemFluidStorage(helmet);
-        var supply = produceOxygen(level, player, fluid.getFluid());
+        var supply = produceOxygen(level, player);
         if (tank == null || tank.getTanks() < 1 || tank.getTankCapacity(0) != 1200 ||
                 tank.fill(supply, true) != 1200 || !tank.getFluidInTank(0).isEmpty())
             throw new IllegalStateException("Tier 1 oxygen capacity or simulated fill changed");

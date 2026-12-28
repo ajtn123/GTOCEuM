@@ -44,7 +44,7 @@ With no grants the audit reaches all assembly recipes, research nodes, scan targ
 
 Earth orbit is open before any survey. Its zero gravity makes the Quantum Eye for the Satellite Control Center. The survey uses up the satellite and 16,000 mB of fuel.
 
-Take two full fuel cells of 2,000 mB, so the return fuel comes along, and a full first oxygen module of 1,200 mB. On Earth, electrolyzed water and a mixer on circuit 1 give the oxygen.
+Take two full fuel cells of 2,000 mB, so the return fuel comes along, and a full first oxygen module of 1,200 mB. Fill the helmet directly with oxygen from a water electrolyzer.
 
 `.\dev.ps1 verify-flight` flies the round trip in a client, and `verify-space` checks the oxygen and mines lunar ore on a server. The [test descriptions](../DEVELOPMENT.md#tests) say what each supplies for free.
 

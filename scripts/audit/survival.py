@@ -200,7 +200,7 @@ def milestones(graph):
                                            'space_suit_helmet space_suit_chestplate space_suit_leggings '
                                            'space_suit_boots space_suit_oxygen_module_tier_1')),
                                 'stellaris:fluid_cell': 2, tier1['fuel']: 2 * tier1['launchCost'],
-                                'fluid/stellaris:oxygen': 1200}),
+                                'fluid/gtceu:oxygen': 1200}),
         ('IV', 'IV', False, one(GT + 'iv_electric_motor', GT + 'iv_scanner', CORE + 'data_export_machine',
                                 CORE + 'data_crystal_mk1', CORE + 'rocket_assembler')),
         ('LuV', 'LuV', False, one(GT + 'luv_electric_motor', CORE + 'chemical_plant')),

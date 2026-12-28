@@ -44,6 +44,8 @@ The machines must be loaded and of one team. The module takes the outside inputs
 
 ## Electrochemistry
 
+[Chemistry](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/electrochemistry) supplies reaction matching, ion balances, 20 membrane grades and hatch wear. Core handles the pack's controller layouts, energy and research. [Water treatment](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/machine/water) follows the same division for its eight stages.
+
 **Electroplating bath.** It runs one balanced pair of half reactions per batch. Seen from the front, put input hatches on opposite sides of the top layer, and outputs and one membrane hatch in the center strip. The basic hatch holds one membrane. The advanced one holds nine and picks the right one.
 
 For a first run, put 2,000 mB of hydrogen on one side and 1,000 mB of oxygen on the other, with a proton exchange membrane and room for 2,000 mB of water. A cation membrane does not replace a proton membrane.

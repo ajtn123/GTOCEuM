@@ -21,7 +21,7 @@ Logs are in `local/dev/`. `.\dev.ps1 diagnose <log>` sums one up with line numbe
 | `.\dev.ps1` | Builds only core |
 | `.\dev.ps1 runClient` | Any other word is a Gradle task of core. This one starts core with its libraries only. |
 
-ModularUI, GregTech, AE2 and Ars Nouveau are published to `local/maven`, where the others find them through [`workspace-maven.init.gradle`](../scripts/workspace-maven.init.gradle). Core also compiles against the JARs of GregTech Mineralogy, Ars Meteorites and Better P2P. Every project has its own Gradle wrapper. Core's versions are in `core/gradle.properties`.
+ModularUI, GregTech, AE2 and Ars Nouveau are published to `local/maven`, where the others find them through [`workspace-maven.init.gradle`](../scripts/workspace-maven.init.gradle). Core also compiles against the JARs of GregTech Chemistry, GregTech Mineralogy, Ars Meteorites and Better P2P. Every project has its own Gradle wrapper. Core's versions are in `core/gradle.properties`.
 
 ## Play and package
 
@@ -67,6 +67,17 @@ $env:GTO_NETWORK_SOAK = 'true'
 try { .\dev.ps1 verify-pack --reuse gto_optical_grid }
 finally { Remove-Item Env:GTO_NETWORK_SOAK }
 ```
+
+### Chemistry and Mineralogy
+
+Each addon has a headless Gradle `test` task. The Chemistry checks inspect the compiled mixins
+against the cached Stellaris and Extra Botany Revived JARs. When a pinned download is missing,
+those checks skip. Supply the file paths as described in the [addon guide](../mods/gregtech-chemistry/README.md).
+Mineralogy checks the built-in data pack paths and reservoir parameters. The pack's `check-tools`
+also compares material ownership, both languages, recipe groups, equipment and the GT8 fallback.
+
+The `gto_fluids` GameTest checks material identity, aliases, thermal effects and water tags.
+The flight test fills a helmet and a room distributor with oxygen from GT8.
 
 ### Space
 

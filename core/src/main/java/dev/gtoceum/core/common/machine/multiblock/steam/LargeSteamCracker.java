@@ -5,16 +5,15 @@
 // Changes: Apply SteamCrackingPerformance normal settings to fresh Modern fluid outputs before parallel checks.
 package dev.gtoceum.core.common.machine.multiblock.steam;
 
+import cc.aoii.chemistry.machine.CrackingCurve;
+import cc.aoii.chemistry.machine.Refinery;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
-import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
-import com.gregtechceu.gtceu.api.recipe.content.Content;
-import com.gregtechceu.gtceu.api.recipe.content.ContentModifier;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 import dev.gtoceum.core.common.machine.multiblock.part.HeatHatchPartMachine;
-import java.util.ArrayList;
 
 public final class LargeSteamCracker extends BaseSteamMultiblockMachine {
+    private static final CrackingCurve CURVE = new CrackingCurve(450, 1200, 450, 40, 95);
     private int completed;
     public LargeSteamCracker(BlockEntityCreationInfo info) { super(info, 16, 32, 1); }
 
@@ -26,28 +25,13 @@ public final class LargeSteamCracker extends BaseSteamMultiblockMachine {
     }
 
     public static int limit(int kelvin) {
-        return (int) Math.pow(4, (Math.clamp(kelvin, 450, 1200) - 450) / 450.0);
+        return CURVE.parallelLimit(kelvin);
     }
 
     @Override public int getMaxParallels() { return limit(temperature()); }
 
     public static GTRecipe split(GTRecipe source, int kelvin, int batches) {
-        var cap = FluidRecipeCapability.CAP;
-        var inputs = source.getOutputContents(cap);
-        if (kelvin < 450 || inputs.size() != 2) return null;
-        int total = inputs.stream().mapToInt(c -> cap.of(c.content()).amount()).sum()
-                * (40 + 55 * Math.clamp(batches, 0, 40) / 40) / 40;
-        int severe = total * (Math.min(1200, kelvin) - 450) / 750;
-        var outputs = new ArrayList<Content>();
-        for (int i = 0; i < 2; ++i) {
-            int amount = i == 0 ? severe : total - severe;
-            var original = inputs.get(i);
-            if (amount > 0) outputs.add(original.copy(cap, ContentModifier.multiplier(
-                    (double) amount / cap.of(original.content()).amount())));
-        }
-        var job = source.copy();
-        job.outputs.put(cap, outputs);
-        return job;
+        return Refinery.crack(CURVE, source, kelvin, batches);
     }
 
     @Override public ModifierFunction getOwnModifier(GTRecipe recipe) {
@@ -60,7 +44,7 @@ public final class LargeSteamCracker extends BaseSteamMultiblockMachine {
 
     @Override public void afterWorking() {
         super.afterWorking();
-        completed = Math.min(40, completed + 1);
+        completed = Math.min(CURVE.warmupBatches(), completed + 1);
         getRecipeLogic().markLastRecipeDirty();
     }
 

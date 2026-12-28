@@ -11,9 +11,7 @@
 package dev.gtoceum.core.data.recipe.processing;
 
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
-import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
-import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOItems;
@@ -26,60 +24,7 @@ import static dev.gtoceum.core.common.data.GTOMaterials.*;
 import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
 
 public final class StoneDustProcess {
-
     public static void init() {
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("dirty_hexafluorosilicic_acid_output"))
-                .inputItems(dust, Stone, 24)
-                .inputFluids(HydrofluoricAcid, 6000)
-                .outputFluids(DirtyHexafluorosilicicAcid.getFluid(3000))
-                .duration(40).EUt(VA[LV])
-                .save(CoreRecipes.output());
-
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("stone_dust_residue_output"))
-                .inputFluids(DirtyHexafluorosilicicAcid, 3000)
-                .outputFluids(DiluteHexafluorosilicicAcid.getFluid(3000))
-                .outputItems(dust, StoneDustResidue, 12)
-                .duration(40).EUt(VA[LV])
-                .save(CoreRecipes.output());
-
-        DISTILLATION_RECIPES.recipeBuilder(CoreRecipes.id("dilute_hexafluorosilicic_acid"))
-                .inputFluids(DiluteHexafluorosilicicAcid, 3000)
-                .outputFluids(Water.getFluid(2000))
-                .outputFluids(FluorosilicicAcid.getFluid(1000))
-                .duration(160).EUt(VA[MV])
-                .save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("ammonium_fluoride_output"))
-                .inputFluids(Water, 2000)
-                .inputFluids(Ammonia, 6000)
-                .inputFluids(FluorosilicicAcid, 1000)
-                .outputItems(dust, SiliconDioxide, 3)
-                .outputFluids(AmmoniumFluoride.getFluid(6000))
-                .duration(320).EUt(VA[HV])
-                .save(CoreRecipes.output());
-
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("ammonium_bifluoride_output"))
-                .inputFluids(AmmoniumFluoride, 2000)
-                .outputItems(dust, AmmoniumBifluoride, 8)
-                .outputFluids(Ammonia.getFluid(1000))
-                .duration(340).EUt(VA[MV])
-                .save(CoreRecipes.output());
-
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("ammonium_bifluoride_soluition_output"))
-                .inputFluids(Water, 1000)
-                .inputItems(dust, AmmoniumBifluoride, 8)
-                .outputFluids(AmmoniumBifluorideSolution.getFluid(2000))
-                .duration(140).EUt(VA[LV])
-                .save(CoreRecipes.output());
-
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("ammonium_bifluoride_solution"))
-                .inputFluids(AmmoniumBifluorideSolution, 2000)
-                .outputFluids(Ammonia.getFluid(1000))
-                .outputFluids(HydrofluoricAcid.getFluid(2000))
-                .outputFluids(Water.getFluid(1000))
-                .duration(260).EUt(VA[MV])
-                .save(CoreRecipes.output());
-
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("uncommon_residues_output"))
                 .inputFluids(SodiumHydroxideSolution, 1000)
                 .inputItems(dust, StoneDustResidue, 24)
@@ -90,58 +35,11 @@ public final class StoneDustProcess {
                 .duration(40).EUt(VA[MV])
                 .save(CoreRecipes.output());
 
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("sodium_hydroxide_solution_output"))
-                .circuitMeta(2)
-                .inputItems(dust, SodiumHydroxide, 3)
-                .inputFluids(Water, 1000)
-                .outputFluids(SodiumHydroxideSolution.getFluid(1000))
-                .duration(60).EUt(VA[LV])
-                .save(CoreRecipes.output());
-
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("partially_oxidized_residues_output"))
                 .inputItems(dust, UncommonResidues, 1)
                 .inputFluids(DioxygenDifluoride, 1000)
                 .outputItems(dust, PartiallyOxidizedResidues, 1)
                 .duration(80).EUt(VA[MV])
-                .save(CoreRecipes.output());
-
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("neutralised_red_mud_output"))
-                .inputFluids(RedMud, 1000)
-                .inputFluids(HydrochloricAcid, 4000)
-                .outputFluids(NeutralisedRedMud.getFluid(2000))
-                .duration(100).EUt(VA[MV])
-                .save(CoreRecipes.output());
-
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("red_slurry_output"))
-                .inputFluids(NeutralisedRedMud, 2000)
-                .outputFluids(RedSlurry.getFluid(500))
-                .outputFluids(FerricReeChloride.getFluid(500))
-                .outputFluids(Hydrogen.getFluid(4000))
-                .duration(100).EUt(VA[MV])
-                .save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("titanyl_sulfate_output"))
-                .inputFluids(SulfuricAcid, 1000)
-                .inputFluids(RedSlurry, 2000)
-                .outputFluids(TitanylSulfate.getFluid(1000))
-                .outputFluids(Water.getFluid(2000))
-                .duration(160).EUt(VA[MV])
-                .save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("titanyl_sulfate"))
-                .inputFluids(HydrochloricAcid, 4000)
-                .inputFluids(TitanylSulfate, 1000)
-                .outputFluids(TitaniumTetrachloride.getFluid(1000))
-                .outputFluids(SulfuricAcid.getFluid(1000))
-                .duration(160).EUt(960)
-                .save(CoreRecipes.output());
-
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("ferric_ree_chloride"))
-                .inputFluids(FerricReeChloride, 2000)
-                .outputFluids(RareEarthChlorides.getFluid(1000))
-                .outputFluids(Iron3Chloride.getFluid(1000))
-                .outputFluids(Water.getFluid(3000))
-                .duration(320).EUt(VA[HV])
                 .save(CoreRecipes.output());
 
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("dioxygen_difluoride_output"))
@@ -182,55 +80,6 @@ public final class StoneDustProcess {
                 .inputItems(dust, CleanInertResidues, 1)
                 .outputFluids(UltraacidicResidueSolution.getFluid(1000))
                 .duration(160).EUt(VA[EV])
-                .save(CoreRecipes.output());
-
-        DISTILLATION_RECIPES.recipeBuilder(CoreRecipes.id("helium_iii_hydride_output"))
-                .inputFluids(TritiumHydride, 10000)
-                .outputFluids(HeliumIIIHydride.getFluid(100))
-                .outputFluids(TritiumHydride.getFluid(9900))
-                .duration(800).EUt(200)
-                .save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("tritium_hydride_output"))
-                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.PlatinumSDBResin)
-                .inputFluids(Hydrogen, 1000)
-                .inputFluids(Tritium, 1000)
-                .outputFluids(TritiumHydride.getFluid(1000))
-                .duration(160).EUt(VA[EV])
-                .save(CoreRecipes.output());
-        REACTION_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("tritium_hydride_output_inverted"))
-                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.PlatinumSDBResin)
-                .inputFluids(GTOMaterials.TritiumHydride, 1000)
-                .outputFluids(com.gregtechceu.gtceu.common.data.GTMaterials.Hydrogen.getFluid(1000))
-                .outputFluids(GTMaterials.Tritium.getFluid(1000))
-                .blastFurnaceTemp(2100)
-                .duration(160).EUt(VA[EV])
-                .save(CoreRecipes.output());
-
-        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("xenic_acid_output"))
-                .inputFluids(Xenon, 1000)
-                .inputFluids(Oxygen.getFluid(FluidStorageKeys.LIQUID, 4000))
-                .inputFluids(UltraacidicResidueSolution, 2000)
-                .outputFluids(XenicAcid.getFluid(1000))
-                .outputFluids(DustyLiquidHeliumIII.getFluid(2000))
-                .duration(120).EUt(VA[EV])
-                .save(CoreRecipes.output());
-
-        ELECTROLYZER_RECIPES.recipeBuilder(CoreRecipes.id("ozone_output_1"))
-                .inputFluids(XenicAcid, 2000)
-                .outputFluids(Xenon.getFluid(2000))
-                .outputFluids(Water.getFluid(1000))
-                .outputFluids(Ozone.getFluid(1000))
-                .outputFluids(HydrogenPeroxide.getFluid(1000))
-                .outputFluids(Oxygen.getFluid(2000))
-                .duration(120).EUt(VA[HV])
-                .save(CoreRecipes.output());
-
-        DISTILLATION_RECIPES.recipeBuilder(CoreRecipes.id("hydrofluoric_acid_output"))
-                .inputFluids(DiluteHydrofluoricAcid, 2000)
-                .outputFluids(Water.getFluid(1000))
-                .outputFluids(HydrofluoricAcid.getFluid(1000))
-                .duration(80).EUt(200)
                 .save(CoreRecipes.output());
 
         CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("metallic_residues_input"))
@@ -319,13 +168,6 @@ public final class StoneDustProcess {
                 .outputItems(GTOItems.SATURATED_FULLERENE_SIEVING_MATRIX)
                 .outputFluids(SodiumHydroxideSolution.getFluid(1000))
                 .duration(40).EUt(VA[UHV])
-                .save(CoreRecipes.output());
-
-        ARC_GENERATOR_RECIPES.recipeBuilder(CoreRecipes.id("nitrogen_pentoxide"))
-                .circuitMeta(6)
-                .inputFluids(Oxygen, 6000)
-                .outputFluids(Ozone.getFluid(2000))
-                .duration(120).EUt(VA[HV])
                 .save(CoreRecipes.output());
 
         MACERATOR_RECIPES.recipeBuilder(CoreRecipes.id("saturn_ring_grunt"))

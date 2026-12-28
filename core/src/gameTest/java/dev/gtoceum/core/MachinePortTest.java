@@ -28,13 +28,13 @@ import dev.gtoceum.core.common.block.BlockMap;
 import dev.gtoceum.core.common.machine.multiblock.part.research.computer.ComputationalDataHolderMachine;
 import dev.gtoceum.core.api.research.DataCrystal;
 import dev.gtoceum.core.api.research.ResearchNode;
-import dev.gtoceum.core.api.electrochemistry.*;
+import cc.aoii.chemistry.electrochemistry.*;
 import dev.gtoceum.core.common.machine.multiblock.electric.ElectrochemicalMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.ElectrochemicalWorkstation;
 import dev.gtoceum.core.common.machine.multiblock.generator.FlowFuelCellGenerator;
 import dev.gtoceum.core.common.machine.multiblock.generator.ChemicalEnergyDevourerMachine;
-import dev.gtoceum.core.common.data.GTOFluidStorageKey;
-import dev.gtoceum.core.common.machine.multiblock.part.SemipermeableMembraneHatch;
+import cc.aoii.chemistry.fluid.ChemicalPhases;
+import cc.aoii.chemistry.machine.SemipermeableMembraneHatch;
 import dev.gtoceum.core.common.machine.multiblock.part.ProgrammableHatchPartMachine;
 import dev.gtoceum.core.api.research.ResearchTemplate;
 import dev.gtoceum.core.common.machine.electric.DataExportMachine;
@@ -119,7 +119,7 @@ import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.ACMHatchPartMachine;
-import dev.gtoceum.core.common.machine.multiblock.part.CatalystHatchPartMachine;
+import cc.aoii.chemistry.machine.CatalystHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.IndicatorHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.NeutronAcceleratorPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.SensorPartMachine;
@@ -1119,9 +1119,9 @@ public final class MachinePortTest {
                 new BlockPos(27, 2, 17));
         helper.assertTrue(extractor.isFormed(), "Extraction controller " + extractor.getDefaultPatternState().getErrors());
         helper.assertTrue(BiologicalExtractionMachine.stage(99) == null &&
-                BiologicalExtractionMachine.stage(100) == dev.gtoceum.core.common.data.GTOFluids.CLOUD_SEED_CONCENTRATED.getSource() &&
-                BiologicalExtractionMachine.stage(300) == dev.gtoceum.core.common.data.GTOFluids.FIRE_WATER.getSource() &&
-                BiologicalExtractionMachine.stage(400) == dev.gtoceum.core.common.data.GTOFluids.VAPOR_OF_LEVITY.getSource() &&
+                BiologicalExtractionMachine.stage(100) == cc.aoii.chemistry.material.ChemicalMaterials.CLOUD_SEED_CONCENTRATED.getFluid() &&
+                BiologicalExtractionMachine.stage(300) == cc.aoii.chemistry.material.ChemicalMaterials.FIRE_WATER.getFluid() &&
+                BiologicalExtractionMachine.stage(400) == dev.gtoceum.core.common.data.GTOFluids.VAPOR_OF_LEVITY.getFluid() &&
                 BiologicalExtractionMachine.stage(401) == null, "Extraction startup stages");
         helper.runAfterDelay(3, () -> {
             helper.assertTrue(dev.gtoceum.core.api.pattern.StructureModules.has(extended,
@@ -1163,7 +1163,7 @@ public final class MachinePortTest {
         input.setStackInSlot(0, new ItemStack(Items.PHANTOM_SPAWN_EGG));
         var logic = extractor.getRecipeLogic();
         var action = IFluidHandler.FluidAction.EXECUTE;
-        var nutrient = dev.gtoceum.core.common.data.GTOFluids.NUTRIENT_DISTILLATION.getSource();
+        var nutrient = cc.aoii.chemistry.material.ChemicalMaterials.NUTRIENT_DISTILLATION.getFluid();
         extractor.getEnergyContainer().changeEnergy(10_000_000);
         helper.assertTrue(logic.checkMatchedRecipeAvailable(job), "Start extraction with a reusable sample");
         logic.serverTick();
@@ -2188,8 +2188,8 @@ public final class MachinePortTest {
             var output = tanks.get(2).tank;
             var medium = tanks.get(3).tank;
             var material = GTOMaterials.IronChromiumRedoxFlowBatteryElectrolyte;
-            var depleted = GTOFluidStorageKey.ENERGY_RELEASE;
-            var charged = GTOFluidStorageKey.ENERGY_STORAGE;
+            var depleted = ChemicalPhases.ENERGY_RELEASE;
+            var charged = ChemicalPhases.ENERGY_STORAGE;
             var membrane = ChemicalHelper.get(GTOTagPrefix.ION_MEMBRANE.get(),
                     GTOMaterials.PolysulfonePolyvinylpyrrolidoneBlend.get());
             hatch.getInventory().setStackInSlot(0, membrane);

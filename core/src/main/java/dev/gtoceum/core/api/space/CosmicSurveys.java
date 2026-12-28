@@ -10,7 +10,7 @@ import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
-import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import cc.aoii.mineralogy.Reservoirs;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.api.recipe.DimensionRecords;
@@ -77,12 +77,8 @@ public final class CosmicSurveys {
         });
         if (dusts.isEmpty()) return;
         var fluids = new TreeMap<Fluid, Integer>(Comparator.comparing(BuiltInRegistries.FLUID::getKey));
-        registries.lookupOrThrow(GTRegistries.Keys.BEDROCK_FLUID).listElements().forEach(holder -> {
-            var deposit = holder.value();
-            if (deposit.dimensionFilter.contains(world) && deposit.getWeight() > 0 && deposit.getMaximumYield() > 0)
-                fluids.merge(deposit.getStoredFluid(), yieldFor((long) deposit.getMaximumYield() * deposit.getWeight(), 16),
-                        Math::addExact);
-        });
+        Reservoirs.survey(registries, world).forEach(deposit ->
+                fluids.merge(deposit.fluid(), yieldFor(deposit.abundance(), 16), Math::addExact));
         var builder = GTORecipeTypes.COSMOS_SIMULATION_RECIPES.recipeBuilder(CoreRecipes.id(world.identifier().getPath()))
                 .addData(GTORecipeDataKeys.TIER, tier)
                 .notConsumable(DataComponentIngredient.of(true, DimensionRecords.stack(world)))

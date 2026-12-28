@@ -2,6 +2,8 @@
 
 Core has GTOCore's recipes at its normal difficulty. `.\dev.ps1 port-recipe-types` and `port-recipes` convert them, `port-ae` the [AE2 progression](ae2.md) and `port-meteorites` the meteorites. [What `port-recipes` leaves out](../generated/left-out-recipes.md) is listed by what it is missing. Tests: `gto_recipe_types`, `gto_recipes`, `gto_circuits_and_chances`, `gto_digital_batch`.
 
+[GregTech Chemistry](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/recipe) supplies 740 fixed machine recipes plus steam cracking and the flow-cell charge and discharge pairs. The pack calls the groups in their original order through [CoreChemistry](../../core/src/main/java/dev/gtoceum/core/common/recipe/CoreChemistry.java), which supplies the pack namespace and the current reload's recipe output. Chemistry defines 22 process types used by the pack's controllers.
+
 ## Recipe types
 
 GTOCore's 149 own recipe types register under `gtoceum_core`, in GTOCore's groups. They keep slots, EU direction, sounds, defaults, recipe viewer visibility and research slots. 104 recipe types use 101 original progress bars. The other visible types keep GregTech Modern 8's specialised bars, including its circular mixer and bath.
@@ -48,7 +50,7 @@ GTOCore has changed copies of GregTech's recipe loaders. The pack keeps those of
 
 | Recipes | In this pack |
 | --- | --- |
-| Chemistry | GregTech Modern 8 has the fuel chains, polymers, most chemistry and the tungsten carbide, tungsten steel and vanadium steel mixes. Core adds special alloy mixes, Io ash and celestine. |
+| Chemistry | GregTech Chemistry selects the native GT8 chains, adds industrial processes and shares catalyst and membrane rules. Core handles the recipes that require pack progression or other addons. |
 | Water and dyes | A brewery in a cleanroom turns 1,000 mB of purified water of grade 2 to 8 into any lower grade in 20 ticks. A circuit selects the grade. An ULV chemical bath makes a glow ink sac from an ink sac and 144 mB of glowstone. |
 | Circuits and batteries | Core adds silicon carbide and germanium boule cuts, IGBT and FPGA cuts, crystal components and the scanner station. The research station and object holder keep GregTech's data carriers. |
 | Crystal, wetware and energy | The UV crystal mainframe, both wetware computers, the active transformer and the UHV energy hatches need GTO's research. GregTech's ways around it are removed once the replacements have loaded. [First production](../progression/research.md#first-production) |

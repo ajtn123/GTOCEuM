@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.api.space;
 
+import cc.aoii.chemistry.material.ChemicalMaterials;
+
 import dev.gtoceum.core.GtoceumCore;
-import dev.gtoceum.core.common.data.GTOFluids;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -88,7 +89,7 @@ public final class SpaceTravel {
             case 3 -> GTOMaterials.DenseHydrazineFuelMixture.getFluid();
             case 4 -> GTOMaterials.RocketFuelCn3h7o3.getFluid();
             case 5 -> GTOMaterials.RocketFuelH8n4c2o4.getFluid();
-            case 6 -> GTOFluids.CRYO_FUEL.getSource();
+            case 6 -> ChemicalMaterials.CRYO_FUEL.getFluid();
             case 7, 8 -> GTOMaterials.StellarEnergyRocketFuel.getFluid();
             default -> throw new IllegalArgumentException("Rocket drive tier must be in [1, 8], got " + tier);
         };

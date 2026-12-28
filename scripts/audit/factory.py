@@ -131,7 +131,7 @@ class Factory:
                 level = path.removeprefix('source/fly/') if path.startswith('source/fly/') else 'stellaris:earth_orbit'
                 drive = graph['drives'][str(max(1, graph['destinations'][level]))]
                 used[drive['fuel']] += 2 * drive['launchCost']
-                used['fluid/stellaris:oxygen'] += 1200
+                used['fluid/gtceu:oxygen'] += 1200
                 held['stellaris:fluid_cell'] = 2
                 for key in used:
                     held.pop(key, None)

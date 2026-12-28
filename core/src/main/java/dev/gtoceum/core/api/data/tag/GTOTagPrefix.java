@@ -32,7 +32,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.tags.BlockTags;
 
 import dev.gtoceum.core.api.data.material.GTOMaterialFlags;
-import dev.gtoceum.core.api.electrochemistry.IonMembrane;
+import cc.aoii.chemistry.item.ChemicalForms;
 import dev.gtoceum.core.common.machine.multiblock.part.ConnectingRodHatch;
 import dev.gtoceum.core.api.space.PlanetaryOres;
 
@@ -47,7 +47,6 @@ public final class GTOTagPrefix {
     private static final MaterialIconType STAINLESS_STEEL_TARGET_ICON = new MaterialIconType("stainless_steel_target");
     private static final MaterialIconType ZIRCONIUM_CARBIDE_TARGET_ICON = new MaterialIconType("zirconium_carbide_target");
     private static final MaterialIconType BREEDER_ROD_ICON = new MaterialIconType("breeder_rod");
-    private static final MaterialIconType ION_MEMBRANE_ICON = new MaterialIconType("membrane_electrode");
 
     public static final TagPrefixEntry CONNECTING_ROD = REGISTRATE.tagPrefix("connecting_rod")
             .idPattern("%s_connecting_rod").defaultTagPath("connecting_rods/%s").unformattedTagPath("connecting_rods")
@@ -58,39 +57,8 @@ public final class GTOTagPrefix {
                     properties.durability(ConnectingRodHatch.durability(material)), prefix, material))
             .register();
 
-    public static final TagPrefixEntry ION_MEMBRANE = REGISTRATE.tagPrefix("ion_membrane")
-            .idPattern("%s_ion_membrane").defaultTagPath("ion_membranes/%s").unformattedTagPath("ion_membranes")
-            .materialAmount(GTValues.M).materialIconType(ION_MEMBRANE_ICON).unificationEnabled(true).generateItem(true)
-            .itemConstructor((properties, prefix, material) -> new TagPrefixItem(properties.durability(
-                    IonMembrane.maxDamage(material)), prefix, material) {
-                @Override
-                public Component getDescription() {
-                    String key = switch (IonMembrane.of(material).type()) {
-                        case PROTON -> "tag_prefix.gtoceum_core.proton_membrane";
-                        case CATION -> "tag_prefix.gtoceum_core.cation_membrane";
-                        case ANION -> "tag_prefix.gtoceum_core.anion_membrane";
-                    };
-                    return Component.translatable(key, material.getLocalizedName());
-                }
-            })
-            .tooltip((mat, list) -> {
-                var membrane = IonMembrane.of(mat);
-                list.add(Component.translatable("gtoceum_core.membrane.recipe.duration_multiplier", membrane.durationMultiplier()));
-                list.add(Component.translatable("gtoceum_core.membrane.recipe.energy_multiplier", membrane.euMultiplier()));
-            })
-            .generationCondition(mat -> mat.hasFlag(GTOMaterialFlags.GENERATE_ION_MEMBRANE))
-            .register();
-
-    public static final TagPrefixEntry CATALYST = REGISTRATE.tagPrefix("catalyst")
-            .tooltip((mat, list) -> {
-                list.add(Component.translatable("gtoceum_core.tooltip.item.catalyst.1"));
-                list.add(Component.translatable("gtoceum_core.tooltip.item.catalyst.2"));
-                list.add(Component.translatable("gtoceum_core.tooltip.item.catalyst.3"));
-            })
-            .idPattern("%s_catalyst").defaultTagPath("catalyst/%s").unformattedTagPath("catalyst")
-            .materialAmount(GTValues.M).materialIconType(new MaterialIconType("catalyst")).unificationEnabled(true)
-            .generateItem(true).itemConstructor(durability(10000))
-            .generationCondition(mat -> mat.hasFlag(GTOMaterialFlags.GENERATE_CATALYST)).register();
+    public static final TagPrefixEntry ION_MEMBRANE = ChemicalForms.ION_MEMBRANE;
+    public static final TagPrefixEntry CATALYST = ChemicalForms.CATALYST;
 
     public static final TagPrefixEntry NANITES = REGISTRATE.tagPrefix("nanites")
             .idPattern("%s_nanites").defaultTagPath("nanites/%s").unformattedTagPath("nanites")
@@ -295,10 +263,6 @@ public final class GTOTagPrefix {
                 .idPattern("%s_" + name).defaultTagPath(name + "/%s").unformattedTagPath(name)
                 .materialAmount(GTValues.M * 2).materialIconType(icon).unificationEnabled(true).generateItem(true)
                 .generationCondition(mat -> mat.hasFlag(flag)).register();
-    }
-
-    private static TagPrefix.ItemConstructor durability(int maxDamage) {
-        return (properties, prefix, material) -> new TagPrefixItem(properties.durability(maxDamage), prefix, material);
     }
 
     private static boolean isBorene(Material material) {

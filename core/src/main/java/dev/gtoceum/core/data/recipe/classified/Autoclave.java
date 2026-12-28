@@ -26,7 +26,6 @@ import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
 import static dev.gtoceum.core.common.data.GTORecipeTypes.AUTOCLAVE_RECIPES;
 
 final class Autoclave {
-
     public static void init() {
         AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("sterilized_petri_dish"))
                 .inputItems(GTItems.PETRI_DISH)
@@ -41,14 +40,6 @@ final class Autoclave {
                 .outputItems(GTOItems.SPACETIME_CATALYST)
                 .EUt(8053063680L)
                 .duration(1200)
-                .save(CoreRecipes.output());
-
-        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("dry_graphene_gel_dust"))
-                .inputItems(TagPrefix.dust, GTOMaterials.GrapheneGelSuspension)
-                .inputFluids(GTMaterials.Acetone, 1000)
-                .outputItems(TagPrefix.dust, GTOMaterials.DryGrapheneGel)
-                .EUt(480)
-                .duration(260)
                 .save(CoreRecipes.output());
 
         AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("ender_crystal"))

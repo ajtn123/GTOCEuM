@@ -62,7 +62,7 @@ def discovery(target):
     if target in optional:
         return f'"item/{optional[target]}"'
     if target == 'GTOFluids.GELID_CRYOTHEUM.get()':
-        return '"fluid/gtoceum_core:gelid_cryotheum"'
+        return '"fluid/gregtech_chemistry:gelid_cryotheum"'
     if target == 'GTMaterialItems.MATERIAL_ITEMS.get(GTOTagPrefix.COIN, GTMaterials.Gold)':
         return 'itemKey(ChemicalHelper.get(GTOTagPrefix.COIN, GTMaterials.Gold).getItem())'
     if target == 'GTOMachines.ELECTRIC_HEATER' or target.endswith('_MAX_BATTERY'):

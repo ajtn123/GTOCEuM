@@ -12,6 +12,7 @@ import json
 import re
 
 from port import translations
+from port.chemistry import MAGICAL, equipment
 from port.common import CORE_JAVA, GTO_GENERATED, GTO_JAVA, HERE, NAMESPACE
 from port.java import string
 from workspace import ROOT, write_changed
@@ -85,12 +86,6 @@ def tag_prefixes(texts):
         yield f'tag_prefix.{NAMESPACE}.{name}', texts[f'tagprefix.{name}']
 
 
-def fluid_keys():
-    call = re.compile(rf'key\(\(?"([a-z_]+)"\)?,\s*{TEXT},\s*{TEXT}\)')
-    for name, chinese, english in call.findall((GTO_JAVA / 'common/data/GTOFluidStorageKey.java').read_text()):
-        yield f'{NAMESPACE}.fluid.{name}', (string(english), string(chinese))
-
-
 def keys_in_code(texts):
     """GTOCore's keys that core's code uses with its own namespace, such as tooltips, and the death messages, which
     keep GTOCore's names because the message IDs of the damage types name them."""
@@ -109,6 +104,7 @@ def items(generated):
     # CoreItems.circuits registers <name>_<tier> for each tier between two of GregTech's.
     for name, low, high in re.findall(r'\bcircuits\("([a-z0-9_]+)", GTValues\.(\w+), GTValues\.(\w+)', source):
         names += [f'{name}_{tier.lower()}' for tier in TIERS[TIERS.index(low):TIERS.index(high) + 1]]
+    names.extend(name.lower() for name, kind in equipment().items() if kind == 'Component')
     yield from with_tooltips('item', names, generated)
 
 
@@ -118,6 +114,7 @@ def blocks(generated):
                        source)
     names += [f'{tier.lower()}_hermetic_casing' for tier in re.findall(r'\bhermetic\(GTValues\.(\w+)', source)]
     names += [f'{coil.lower()}_coil_block' for coil in re.findall(r'\bcoil\(CoilType\.(\w+)', source)]
+    names.extend(name.lower() for name, kind in equipment().items() if kind != 'Component')
     yield from with_tooltips('block', names, generated)
 
 
@@ -142,17 +139,18 @@ def machines(generated):
 
 
 def fluids(generated):
-    """The fluids with their blocks and buckets, and the effects."""
-    for name in re.findall(r'\bfluid\("([a-z0-9_]+)"', core('common/data/GTOFluids.java')):
-        for kind, name in (('block', name), ('fluid', name), ('item', f'{name}_bucket')):
-            yield f'{kind}.{NAMESPACE}.{name}', generated.get(f'{kind}.gtocore.{name}')
+    """Core supplies a material name and a block name. The GT bucket reads its fluid name."""
+    for name in MAGICAL:
+        yield f'material.{NAMESPACE}.{name}', generated.get(f'fluid.gtocore.{name}')
+        yield f'block.{NAMESPACE}.{name}', generated.get(f'block.gtocore.{name}')
     for name in re.findall(r'\.register\("([a-z0-9_]+)"', core('common/data/GTOEffects.java')):
         yield f'effect.{NAMESPACE}.{name}', generated[f'effect.gtocore.{name}']
 
 
 def recipe_types(generated):
     """The recipe types, which also name their default recipe categories. GTOCore's keys are gtceu.<name>."""
-    for name in re.findall(r'\bregister\("([a-z0-9_]+)"', core('common/data/GTORecipeTypes.java')):
+    names = re.findall(r'\bregister\("([a-z0-9_]+)"', core('common/data/GTORecipeTypes.java'))
+    for name in names:
         yield f'recipe_type.{NAMESPACE}.{name}', generated.get(f'gtceu.{name}')
 
 
@@ -165,7 +163,7 @@ def port():
     generated = generated_texts()
     texts = generated | written_texts()
     names = {}
-    for entries in (research(generated, templates), materials(), tag_prefixes(texts), fluid_keys(),
+    for entries in (research(generated, templates), materials(), tag_prefixes(texts),
                     keys_in_code(texts), items(generated), blocks(generated), machines(generated), fluids(generated),
                     recipe_types(generated)):
         for key, pair in entries:

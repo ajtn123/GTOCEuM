@@ -177,7 +177,7 @@ class MineralogyQuestTests(unittest.TestCase):
         ids = guide.catalog()
         self.assertEqual(self.specimens.keys(), ids.keys())
         self.assertEqual(Counter(m.split(':')[0] for m in ids.values()),
-                         {'gtceu': 148, 'gtoceum_core': 42, guide.MOD: 217})
+                         {'gtceu': 148, 'gtoceum_core': 40, 'gregtech_chemistry': 2, guide.MOD: 217})
         original = [name for case in guide.CASES for name in case.split()] + list(guide.POCKETS)
         self.assertEqual({ids[name] for name in original}, specimens())
         for language in LANGUAGES:

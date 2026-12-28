@@ -5,6 +5,8 @@
 // Changes: Use one recoverable job, check the ME startup delay and preflight upkeep through native recipe IO.
 package dev.gtoceum.core.common.machine.multiblock.electric.bioengineering;
 
+import cc.aoii.chemistry.material.ChemicalMaterials;
+
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
@@ -47,9 +49,9 @@ public final class BiologicalExtractionMachine extends ElectricMultiblockMachine
     }
 
     public static Fluid stage(long tick) {
-        if (tick == 100) return GTOFluids.CLOUD_SEED_CONCENTRATED.getSource();
-        if (tick == 300) return GTOFluids.FIRE_WATER.getSource();
-        if (tick == 400) return GTOFluids.VAPOR_OF_LEVITY.getSource();
+        if (tick == 100) return ChemicalMaterials.CLOUD_SEED_CONCENTRATED.getFluid();
+        if (tick == 300) return ChemicalMaterials.FIRE_WATER.getFluid();
+        if (tick == 400) return GTOFluids.VAPOR_OF_LEVITY.getFluid();
         return null;
     }
 
@@ -93,7 +95,7 @@ public final class BiologicalExtractionMachine extends ElectricMultiblockMachine
             GTRecipe upkeep = null;
             if (pulse || extra != null) {
                 var builder = GTRecipeBuilder.ofRaw();
-                if (pulse) builder.inputFluids(new FluidStack((Fluid) GTOFluids.NUTRIENT_DISTILLATION.getSource(), 1000));
+                if (pulse) builder.inputFluids(new FluidStack(ChemicalMaterials.NUTRIENT_DISTILLATION.getFluid(), 1000));
                 if (extra != null) {
                     if (machine.mixed(extra)) return ActionResult.FAIL_NO_REASON;
                     builder.inputFluids(new FluidStack(extra, 1000));

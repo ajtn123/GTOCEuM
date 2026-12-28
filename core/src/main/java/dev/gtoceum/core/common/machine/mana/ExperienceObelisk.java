@@ -44,7 +44,7 @@ public final class ExperienceObelisk extends MetaMachine implements IMuiMachine 
     private static final int UNIT = 20;
     private static final String KEY = "gtoceum_core.obelisk.";
     @SaveField public final NotifiableFluidTank tank = attachTrait(new NotifiableFluidTank(1, Integer.MAX_VALUE, IO.NONE, IO.BOTH)
-            .setFilter(s -> s.getFluid() == GTOFluids.XP_JUICE.get().getSource()));
+            .setFilter(s -> s.getFluid() == GTOFluids.XP_JUICE.getFluid()));
     @SaveField private boolean vacuum;
 
     public ExperienceObelisk(BlockEntityCreationInfo info) { super(info); }
@@ -61,7 +61,7 @@ public final class ExperienceObelisk extends MetaMachine implements IMuiMachine 
     private int stored() { return tank.getFluidInTank(0).getAmount(); }
     private int room() { return (Integer.MAX_VALUE - stored()) / UNIT; }
     private void fill(int amount) {
-        tank.fillInternal(new FluidStack(GTOFluids.XP_JUICE.get().getSource(), amount), EXECUTE);
+        tank.fillInternal(new FluidStack(GTOFluids.XP_JUICE.getFluid(), amount), EXECUTE);
     }
 
     public void absorb(ExperienceOrb orb) {

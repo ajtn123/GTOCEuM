@@ -20,7 +20,6 @@ import net.minecraft.world.item.Items;
 import static dev.gtoceum.core.common.data.GTORecipeTypes.FUEL_REFINING_RECIPES;
 
 final class FuelRefining {
-
     public static void init() {
         FUEL_REFINING_RECIPES.recipeBuilder(CoreRecipes.id("stellar_energy_rocket_fuel"))
                 .inputItems(Items.FIRE_CHARGE.asItem(), 64)
@@ -36,98 +35,6 @@ final class FuelRefining {
                 .EUt(7680)
                 .duration(7200)
                 .blastFurnaceTemp(14400)
-                .save(CoreRecipes.output());
-
-
-        FUEL_REFINING_RECIPES.recipeBuilder(CoreRecipes.id("dense_hydrazine_fuel_mixture"))
-                .circuitMeta(3)
-                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 32)
-                .inputFluids(GTMaterials.Hydrogen, 12000)
-                .inputFluids(GTMaterials.Oxygen, 8000)
-                .inputFluids(GTMaterials.Nitrogen, 10000)
-                .inputFluids(GTMaterials.HydrogenPeroxide, 4000)
-                .outputFluids(GTOMaterials.DenseHydrazineFuelMixture.getFluid(8000))
-                .EUt(1920)
-                .duration(800)
-                .blastFurnaceTemp(7400)
-                .save(CoreRecipes.output());
-
-        FUEL_REFINING_RECIPES.recipeBuilder(CoreRecipes.id("high_octane_gasoline"))
-                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 44)
-                .inputFluids(GTMaterials.Oxygen, 12000)
-                .inputFluids(GTMaterials.Nitrogen, 8000)
-                .inputFluids(GTMaterials.Naphtha, 16000)
-                .inputFluids(GTMaterials.RefineryGas, 2000)
-                .inputFluids(GTMaterials.Toluene, 4000)
-                .inputFluids(GTMaterials.Octane, 3000)
-                .outputFluids(GTMaterials.HighOctaneGasoline.getFluid(50000))
-                .EUt(7680)
-                .duration(1200)
-                .blastFurnaceTemp(6800)
-                .save(CoreRecipes.output());
-
-        FUEL_REFINING_RECIPES.recipeBuilder(CoreRecipes.id("rocket_fuel"))
-                .circuitMeta(1)
-                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 8)
-                .inputFluids(GTMaterials.Hydrogen, 32000)
-                .inputFluids(GTMaterials.Oxygen, 14000)
-                .inputFluids(GTMaterials.Nitrogen, 12000)
-                .inputFluids(GTMaterials.Chlorine, 10000)
-                .outputFluids(GTMaterials.RocketFuel.getFluid(36000))
-                .EUt(1920)
-                .duration(1600)
-                .blastFurnaceTemp(5200)
-                .save(CoreRecipes.output());
-
-        FUEL_REFINING_RECIPES.recipeBuilder(CoreRecipes.id("cetane_boosted_diesel_b"))
-                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 12)
-                .inputFluids(GTMaterials.Hydrogen, 10000)
-                .inputFluids(GTMaterials.Oxygen, 5000)
-                .inputFluids(GTMaterials.BioDiesel, 16000)
-                .inputFluids(GTMaterials.NitrationMixture, 4000)
-                .inputFluids(GTOMaterials.Cetane, 400)
-                .outputFluids(GTMaterials.CetaneBoostedDiesel.getFluid(14000))
-                .EUt(1920)
-                .duration(600)
-                .blastFurnaceTemp(3600)
-                .save(CoreRecipes.output());
-
-        FUEL_REFINING_RECIPES.recipeBuilder(CoreRecipes.id("rocket_fuel_h8n4c2o4"))
-                .circuitMeta(2)
-                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 18)
-                .inputFluids(GTMaterials.Hydrogen, 30000)
-                .inputFluids(GTMaterials.Nitrogen, 18000)
-                .inputFluids(GTMaterials.Oxygen, 24000)
-                .inputFluids(GTMaterials.Chlorine, 10000)
-                .outputFluids(GTOMaterials.RocketFuelH8n4c2o4.getFluid(12000))
-                .EUt(7680)
-                .duration(2000)
-                .blastFurnaceTemp(9000)
-                .save(CoreRecipes.output());
-
-        FUEL_REFINING_RECIPES.recipeBuilder(CoreRecipes.id("rocket_fuel_rp_1"))
-                .circuitMeta(2)
-                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 64)
-                .inputFluids(GTMaterials.CoalGas, 80000)
-                .inputFluids(GTMaterials.Oxygen, 10000)
-                .outputFluids(GTOMaterials.RocketFuelRp1.getFluid(4000))
-                .EUt(1920)
-                .duration(1200)
-                .blastFurnaceTemp(6300)
-                .save(CoreRecipes.output());
-
-        FUEL_REFINING_RECIPES.recipeBuilder(CoreRecipes.id("cetane_boosted_diesel"))
-                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 16)
-                .inputFluids(GTMaterials.Hydrogen, 10000)
-                .inputFluids(GTMaterials.Oxygen, 5000)
-                .inputFluids(GTMaterials.LightFuel, 10000)
-                .inputFluids(GTMaterials.HeavyFuel, 2000)
-                .inputFluids(GTMaterials.NitrationMixture, 4000)
-                .inputFluids(GTOMaterials.Cetane, 400)
-                .outputFluids(GTMaterials.CetaneBoostedDiesel.getFluid(18000))
-                .EUt(1920)
-                .duration(400)
-                .blastFurnaceTemp(4800)
                 .save(CoreRecipes.output());
 
         FUEL_REFINING_RECIPES.recipeBuilder(CoreRecipes.id("concentration_mixing_hyper_fuel_2"))
@@ -150,19 +57,6 @@ final class FuelRefining {
                 .EUt(491520)
                 .duration(400)
                 .blastFurnaceTemp(12400)
-                .save(CoreRecipes.output());
-
-        FUEL_REFINING_RECIPES.recipeBuilder(CoreRecipes.id("rocket_fuel_cn3h7o3"))
-                .circuitMeta(4)
-                .inputItems(TagPrefix.dust, GTMaterials.Carbon, 12)
-                .inputFluids(GTMaterials.Hydrogen, 14000)
-                .inputFluids(GTMaterials.Nitrogen, 6000)
-                .inputFluids(GTMaterials.NitricAcid, 3000)
-                .inputFluids(GTMaterials.HydrogenPeroxide, 2000)
-                .outputFluids(GTOMaterials.RocketFuelCn3h7o3.getFluid(4000))
-                .EUt(7680)
-                .duration(1200)
-                .blastFurnaceTemp(8200)
                 .save(CoreRecipes.output());
     }
 }

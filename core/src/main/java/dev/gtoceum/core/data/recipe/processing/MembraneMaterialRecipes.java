@@ -13,9 +13,7 @@ package dev.gtoceum.core.data.recipe.processing;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
-import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
-import com.gregtechceu.gtceu.common.recipe.condition.CleanroomCondition;
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.common.data.GTOItems;
@@ -31,7 +29,6 @@ import static dev.gtoceum.core.common.data.GTOMaterials.*;
 import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
 
 public final class MembraneMaterialRecipes {
-
     public static void init() {
         solventsAndAdditives();
         polymers();
@@ -42,54 +39,12 @@ public final class MembraneMaterialRecipes {
 
     // 游戏性简化配方：1 粉 = 有粉材料的 144 mB = 无粉材料的 1000 mB，消耗与产出总当量相等。
     private static void solventsAndAdditives() {
-        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("dimethylformamide"))
-                .inputFluids(Methanol, 2000)
-                .inputFluids(Ammonia, 1000)
-                .inputFluids(CarbonMonoxide, 1000)
-                .outputFluids(Dimethylformamide.getFluid(3000))
-                .outputFluids(Water.getFluid(1000))
-                .duration(240).EUt(VA[HV]).save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("dioxane_14"))
-                .inputFluids(EthyleneGlycol, 2000)
-                .inputItems(GTOTagPrefix.CATALYST, GTMaterials.Magnesium)
-                .outputFluids(Dioxane14.getFluid(1000))
-                .outputFluids(Water.getFluid(1000))
-                .duration(200).EUt(VA[HV]).save(CoreRecipes.output());
-
-        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("tetraethylammonium_hexafluorophosphate"))
-                .inputItems(dust, Phosphorus)
-                .inputFluids(Methanol, 4000)
-                .inputFluids(Ammonia, 1000)
-                .inputFluids(Fluorine, 6000)
-                .outputItems(dust, TetraethylammoniumHexafluorophosphate, 10)
-                .outputFluids(Hydrogen.getFluid(2000))
-                .duration(400).EUt(VA[EV]).save(CoreRecipes.output());
-
         LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("cryolite"))
                 .inputItems(dust, Sodium, 3)
                 .inputItems(dust, Aluminium)
                 .inputFluids(Fluorine, 6000)
                 .outputItems(dust, Cryolite, 10)
                 .duration(240).EUt(VA[HV]).save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("acrylamide"))
-                .inputFluids(Acrylonitrile, 1000)
-                .inputFluids(Water, 1000)
-                .outputItems(dust, Acrylamide, 2)
-                .duration(200).EUt(VA[HV]).save(CoreRecipes.output());
-
-        FLUID_HEATER_RECIPES.recipeBuilder(CoreRecipes.id("acrylamide_monomer"))
-                .inputItems(dust, Acrylamide)
-                .outputFluids(AcrylamideMonomer.getFluid(1000))
-                .duration(100).EUt(VA[MV]).save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("sodium_citrate"))
-                .inputItems(dust, Sodium, 3)
-                .inputFluids(CitricAcid, 1000)
-                .outputItems(dust, SodiumCitrate, 3)
-                .outputFluids(Hydrogen.getFluid(1000))
-                .duration(160).EUt(VA[HV]).save(CoreRecipes.output());
 
         BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("malic_acid"))
                 .notConsumable(dust, EschericiaColi)
@@ -98,14 +53,6 @@ public final class MembraneMaterialRecipes {
                 .outputItems(dust, MalicAcid)
                 .outputFluids(Hydrogen.getFluid(1000))
                 .duration(400).EUt(VA[EV]).save(CoreRecipes.output());
-
-        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("hexadecyl_phosphate"))
-                .inputItems(dust, HexadecylBromide)
-                .inputFluids(PhosphoricAcid, 1000)
-                .inputFluids(Water, 1000)
-                .outputItems(dust, HexadecylPhosphate, 2)
-                .outputFluids(HydrobromicAcid.getFluid(1000))
-                .duration(240).EUt(VA[EV]).save(CoreRecipes.output());
 
         BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("adenosine_triphosphate_disodium_salt"))
                 .inputItems(dust, Sugar, 2)
@@ -117,49 +64,6 @@ public final class MembraneMaterialRecipes {
                 .outputFluids(Water.getFluid(1000))
                 .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .duration(600).EUt(VA[IV]).save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("sulfonated_hydroquinone"))
-                .inputItems(TagPrefix.dust, GTOMaterials.HydroquinoneDiacetate, 2)
-                .inputFluids(GTMaterials.SulfuricAcid, 1000)
-                .outputFluids(GTOMaterials.SulfonatedHydroquinone.getFluid(1000))
-                .outputFluids(GTMaterials.AceticAcid.getFluid(2000))
-                .EUt(1920L)
-                .duration(200)
-                .save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("hydroquinone_diacetate"))
-                .inputFluids(Hydroquinone, 1000)
-                .inputFluids(AceticAcid, 2000)
-                .outputItems(dust, HydroquinoneDiacetate, 2)
-                .outputFluids(Water.getFluid(1000))
-                .duration(240).EUt(VA[EV]).save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("z_difluoroethylene"))
-                .inputFluids(Ethylene, 1000)
-                .inputFluids(Fluorine, 2000)
-                .outputFluids(ZDifluoroethylene.getFluid(1000))
-                .outputFluids(HydrofluoricAcid.getFluid(2000))
-                .circuitMeta(5)
-                .duration(200).EUt(VA[HV]).save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("ethyl_acrylate2"))
-                .inputFluids(GTOMaterials.AcrylicAcid, 1000)
-                .inputFluids(GTMaterials.Methanol, 1000)
-                .inputFluids(GTMaterials.SulfuricAcid, 1000)
-                .outputFluids(GTOMaterials.MethylAcrylate.getFluid(1000))
-                .outputFluids(GTMaterials.DilutedSulfuricAcid.getFluid(1000))
-                .EUt(120L)
-                .duration(600)
-                .save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("peroxyacetic_acid"))
-                .inputFluids(GTMaterials.AceticAnhydride, 1000)
-                .inputFluids(GTMaterials.HydrogenPeroxide, 1000)
-                .outputFluids(GTOMaterials.PeroxyaceticAcid.getFluid(1000))
-                .outputFluids(GTMaterials.AceticAcid.getFluid(1000))
-                .EUt(120L)
-                .duration(600)
-                .save(CoreRecipes.output());
     }
 
     private static void polymers() {
@@ -172,103 +76,9 @@ public final class MembraneMaterialRecipes {
                 .duration(200)
                 .blastFurnaceTemp(2000)
                 .save(CoreRecipes.output());
-
-        POLYMERIZATION_REACTOR_RECIPES.recipeBuilder(CoreRecipes.id("polyacrylamide"))
-                .notConsumable(GTItems.BLACKLIGHT.asItem())
-                .outputItems(TagPrefix.dust, GTOMaterials.Polyacrylamide)
-                .inputFluids(GTOMaterials.AcrylamideMonomer, 1000)
-                .EUt(1920L)
-                .duration(300)
-                .save(CoreRecipes.output());
-
-        POLYMERIZATION_REACTOR_RECIPES.recipeBuilder(CoreRecipes.id("polypyrrole"))
-                .inputItems(dust, Pyrrole, 2)
-                .inputFluids(PeroxyaceticAcid, 1000)
-                .outputItems(dust, Polypyrrole, 2)
-                .outputFluids(Water.getFluid(1000))
-                .outputFluids(AceticAcid.getFluid(1000))
-                .duration(400).EUt(VA[IV]).save(CoreRecipes.output());
-
-        POLYMERIZATION_REACTOR_RECIPES.recipeBuilder(CoreRecipes.id("sodium_fluoride_dust"))
-                .inputItems(TagPrefix.dust, GTOMaterials.Difluorobenzophenone, 24)
-                .inputItems(TagPrefix.dust, GTMaterials.SodaAsh, 6)
-                .outputItems(TagPrefix.dust, GTOMaterials.SodiumFluoride)
-                .inputFluids(GTOMaterials.SulfonatedHydroquinone, 1000)
-                .outputFluids(SulfonatedPolyetherEtherKetone.getFluid(2592))
-                .outputFluids(GTMaterials.CarbonDioxide.getFluid(1000))
-                .EUt(122880L)
-                .duration(250)
-                .addCondition(new CleanroomCondition(false, CleanroomType.CLEANROOM))
-                .save(CoreRecipes.output());
-
-        POLYMERIZATION_REACTOR_RECIPES.recipeBuilder(CoreRecipes.id("polysulfone_dust"))
-                .outputItems(TagPrefix.dust, GTOMaterials.Polysulfone, 4)
-                .inputFluids(GTOMaterials.Hydroquinone, 1000)
-                .inputFluids(GTOMaterials.ChlorosulfonicAcid, 1000)
-                .outputFluids(GTMaterials.HydrochloricAcid.getFluid(1000))
-                .EUt(7680L)
-                .duration(400)
-                .save(CoreRecipes.output());
-
-        POLYMERIZATION_REACTOR_RECIPES.recipeBuilder(CoreRecipes.id("polyvinylidene_fluoride_dust"))
-                .outputItems(TagPrefix.dust, GTOMaterials.PolyvinylideneFluoride, 2)
-                .inputFluids(Oxygen, 1000)
-                .inputFluids(GTOMaterials.ZDifluoroethylene, 192)
-                .circuitMeta(1)
-                .EUt(30L)
-                .duration(160)
-                .save(CoreRecipes.output());
-
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("polysulfone_polyvinylpyrrolidone_blend"))
-                .inputItems(dust, Polysulfone, 2)
-                .inputFluids(Polyvinylpyrrolidone, 144)
-                .outputItems(dust, PolysulfonePolyvinylpyrrolidoneBlend, 3)
-                .duration(240).EUt(VA[UV]).save(CoreRecipes.output());
-
-        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("bpdc_ni_ppy_hydrogel"))
-                .inputItems(dust, DicarboxyBiphenyl)
-                .inputItems(dust, Nickel)
-                .inputItems(dust, Polypyrrole)
-                .inputFluids(Water, 1000)
-                .inputFluids(Dioxane14, 1000)
-                .outputItems(dust, BPDCNiPPYHydrogel, 4)
-                .outputFluids(Dioxane14.getFluid(1000))
-                .duration(600).EUt(VA[IV]).save(CoreRecipes.output());
-
-        POLYMERIZATION_REACTOR_RECIPES.recipeBuilder(CoreRecipes.id("polyacrylic_acid_dust"))
-                .outputItems(TagPrefix.dust, GTOMaterials.PolyacrylicAcid, 16)
-                .inputFluids(GTOMaterials.MethylAcrylate, 4000)
-                .inputFluids(GTMaterials.AceticAcid, 4000)
-                .inputFluids(GTMaterials.TitaniumTetrachloride, 100)
-                .outputFluids(GTMaterials.MethylAcetate.getFluid(4000))
-                .EUt(300L)
-                .duration(200)
-                .save(CoreRecipes.output());
     }
 
     private static void nafion() {
-        REACTION_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("hydrofluoric_acidperfluorooctanesulfonic_acid"))
-                .inputFluids(Octane, 1000)
-                .inputFluids(Fluorine, 36000)
-                .inputFluids(ChlorosulfonicAcid, 1000)
-                .outputFluids(HydrofluoricAcid.getFluid(72000))
-                .outputFluids(PerfluorooctanesulfonicAcid.getFluid(1000))
-                .outputFluids(HydrochloricAcid.getFluid(1000))
-                .EUt(3600)
-                .blastFurnaceTemp(6000)
-                .duration(1200)
-                .save(CoreRecipes.output());
-
-        POLYMERIZATION_REACTOR_RECIPES.recipeBuilder(CoreRecipes.id("perfluorosulfonic_acid_polytetrafluoroethylene_copolymer_dust"))
-                .inputItems(dust, BenzoylPeroxide)
-                .inputItems(dust, BromoSuccinamide)
-                .inputFluids(Tetrafluoroethylene, 6000)
-                .inputFluids(PerfluorooctanesulfonicAcid, 4000)
-                .outputItems(dust, PerfluorosulfonicAcidPolytetrafluoroethyleneCopolymer, 10)
-                .EUt(72000)
-                .duration(1200)
-                .save(CoreRecipes.output());
-
         CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("nafion"))
                 .inputItems(GTOTagPrefix.ION_MEMBRANE, PerfluorosulfonicAcidPolytetrafluoroethyleneCopolymer)
                 .inputItems(dustSmall, Amprosium)
@@ -286,14 +96,6 @@ public final class MembraneMaterialRecipes {
                 .chancedInput(Dimethylformamide.getFluid(1000), 1000)
                 .outputItems(dust, AmberGoldNanoFusilli, 2)
                 .duration(600).EUt(VA[IV]).save(CoreRecipes.output());
-
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("tetrachloroauric_acid_silver_nitrate_premix_solution"))
-                .inputFluids(GTOMaterials.SilverNitrateSolution, 1000)
-                .inputFluids(GTOMaterials.ChloroauricAcid, 1000)
-                .outputFluids(GTOMaterials.TetrachloroauricAcidSilverNitratePremixSolution.getFluid(2000))
-                .EUt(30L)
-                .duration(200)
-                .save(CoreRecipes.output());
 
         BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("metallochaperone_protein"))
                 .inputItems(dust, Glutamine)
@@ -336,70 +138,6 @@ public final class MembraneMaterialRecipes {
     }
 
     private static void membrane() {
-        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("sdbhic_resin_ion_membrane"))
-                .inputItems(TagPrefix.foil, GTOMaterials.SDBHICResin, 16)
-                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.RhodiumRheniumNaquadahCatalyst)
-                .inputItems(Items.SPONGE)
-                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.SDBHICResin)
-                .inputFluids(GTMaterials.Polycaprolactam, 144)
-                .EUt(8168L)
-                .duration(600)
-                .save(CoreRecipes.output());
-        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("polypyrrole_ion_membrane"))
-                .inputItems(TagPrefix.foil, GTOMaterials.Polypyrrole, 16)
-                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.RhodiumRheniumNaquadahCatalyst)
-                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.Polypyrrole)
-                .inputItems(Items.SPONGE)
-                .inputFluids(GTMaterials.Polycaprolactam, 144)
-                .EUt(8168L)
-                .duration(600)
-                .save(CoreRecipes.output());
-        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("polyvinylidene_fluoride_ion_membrane"))
-                .inputItems(TagPrefix.foil, GTOMaterials.PolyvinylideneFluoride, 16)
-                .inputItems(GTOTagPrefix.CATALYST, Silver)
-                .inputItems(Items.SPONGE)
-                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.PolyvinylideneFluoride)
-                .inputFluids(GTMaterials.Polycaprolactam, 144)
-                .EUt(8168L)
-                .duration(600)
-                .save(CoreRecipes.output());
-
-        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("polytetrafluoroethylene_ion_membrane"))
-                .inputItems(TagPrefix.foil, GTMaterials.Polytetrafluoroethylene, 16)
-                .inputItems(GTOTagPrefix.CATALYST, Nickel)
-                .inputItems(Items.SPONGE.asItem())
-                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTMaterials.Polytetrafluoroethylene)
-                .inputFluids(GTMaterials.Polycaprolactam, 144)
-                .EUt(8168)
-                .duration(600)
-                .save(CoreRecipes.output());
-        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("graphene_ion_membrane"))
-                .inputItems(TagPrefix.foil, GTMaterials.Graphene, 16)
-                .inputItems(GTOTagPrefix.CATALYST, Platinum)
-                .inputItems(Items.SPONGE.asItem())
-                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTMaterials.Graphene)
-                .inputFluids(GTMaterials.Polycaprolactam, 144)
-                .EUt(8168)
-                .duration(600)
-                .save(CoreRecipes.output());
-        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("polous_polyolefin_sulfonate_ion_membrane"))
-                .inputItems(TagPrefix.foil, GTOMaterials.PolousPolyolefinSulfonate, 16)
-                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.TitaniumDioxideNanotubes)
-                .inputItems(Items.SPONGE.asItem())
-                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.PolousPolyolefinSulfonate)
-                .inputFluids(GTMaterials.Polycaprolactam, 144)
-                .EUt(8168)
-                .duration(600)
-                .save(CoreRecipes.output());
-        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("perfluorosulfonic_acid_polytetrafluoroethylene_copolymer_ion_membrane"))
-                .inputItems(TagPrefix.foil, GTOMaterials.PerfluorosulfonicAcidPolytetrafluoroethyleneCopolymer, 16)
-                .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.RhodiumRheniumNaquadahCatalyst)
-                .inputItems(Items.SPONGE.asItem())
-                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.PerfluorosulfonicAcidPolytetrafluoroethyleneCopolymer)
-                .inputFluids(GTMaterials.Polycaprolactam, 144)
-                .EUt(8168)
-                .duration(600)
-                .save(CoreRecipes.output());
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("polyvinyl_alcohol_ion_membrane"))
                 .inputItems(TagPrefix.foil, GTOMaterials.PolyvinylAlcohol, 16)
                 .inputItems(GTOTagPrefix.CATALYST, GTOMaterials.NanoScaleTungsten)
@@ -505,16 +243,6 @@ public final class MembraneMaterialRecipes {
                 .inputItems(GTOItems.NAFION)
                 .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.MetallochaperoneBiomaterial)
                 .inputFluids(GTOMaterials.Polyimide, 144)
-                .EUt(8168L)
-                .duration(600)
-                .save(CoreRecipes.output());
-
-        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("polyacrylic_acid_ion_membrane"))
-                .inputItems(TagPrefix.foil, GTOMaterials.PolyacrylicAcid, 16)
-                .inputItems(GTOTagPrefix.CATALYST, Palladium)
-                .inputItems(Items.SPONGE)
-                .outputItems(GTOTagPrefix.ION_MEMBRANE, GTOMaterials.PolyacrylicAcid)
-                .inputFluids(GTMaterials.Polycaprolactam, 144)
                 .EUt(8168L)
                 .duration(600)
                 .save(CoreRecipes.output());

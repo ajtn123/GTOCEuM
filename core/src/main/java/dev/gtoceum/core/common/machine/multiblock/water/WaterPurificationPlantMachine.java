@@ -9,11 +9,12 @@
 // - The link range shows as a sphere around the plant until it is switched off.
 package dev.gtoceum.core.common.machine.multiblock.water;
 
+import cc.aoii.chemistry.machine.water.Purification;
+import cc.aoii.chemistry.machine.water.TreatmentSupplies;
 import dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine;
 import dev.gtoceum.core.api.machine.multiblock.IOwnRecipeModifier;
 import dev.gtoceum.core.api.machine.multiblock.SyncedText;
 import dev.gtoceum.core.api.machine.trait.CustomRecipeLogic;
-import dev.gtoceum.core.common.data.GTOMaterials;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
@@ -59,23 +60,13 @@ public final class WaterPurificationPlantMachine extends ElectricMultiblockMachi
                                                  implements CustomRecipeLogic.Holder, IOwnRecipeModifier,
                                                  IDataInfoProvider {
 
-    public static final int DURATION = 2400;
-    public static final double LINK_RANGE = 32;
+    public static final int DURATION = Purification.CYCLE_TICKS;
+    public static final double LINK_RANGE = Purification.LINK_RANGE;
     public static final String INSUFFICIENT_ENERGY_BUFFER = "gtoceum_core.idle_reason.insufficient_energy_buffer";
 
     /** The purified water grades, 1 to 8, as index 0 to 7. */
     public static Fluid grade(int grade) {
-        return switch (grade) {
-            case 1 -> GTOMaterials.FilteredSater.getFluid();
-            case 2 -> GTOMaterials.OzoneWater.getFluid();
-            case 3 -> GTOMaterials.FlocculentWater.getFluid();
-            case 4 -> GTOMaterials.PHNeutralWater.getFluid();
-            case 5 -> GTOMaterials.ExtremeTemperatureWater.getFluid();
-            case 6 -> GTOMaterials.ElectricEquilibriumWater.getFluid();
-            case 7 -> GTOMaterials.DegassedWater.getFluid();
-            case 8 -> GTOMaterials.BaryonicPerfectionWater.getFluid();
-            default -> throw new IllegalArgumentException("No purified water grade " + grade);
-        };
+        return TreatmentSupplies.grade(grade);
     }
 
     private static final String KEY = "gtoceum_core.machine.water_purification_plant.";

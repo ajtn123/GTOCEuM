@@ -14,6 +14,7 @@ package dev.gtoceum.core.data.recipe.classified;
 
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
+import cc.aoii.chemistry.material.ChemicalMaterials;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
@@ -30,7 +31,6 @@ import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.data.machines.*;
 import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
 import dev.gtoceum.core.utils.RegistriesUtils;
-import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import static dev.gtoceum.core.common.data.GTORecipeTypes.ASSEMBLY_LINE_RECIPES;
@@ -201,7 +201,7 @@ final class AssemblyLineA {
                 .outputItems(MultiBlockH.TRANSLIMINAL_OASIS.asItem())
                 .inputFluids(GTOMaterials.MutatedLivingSolder, 10000)
                 .inputFluids(GTMaterials.Naquadria, 11000)
-                .inputFluids(new FluidStack((Fluid) GTOFluids.LIQUID_SUNSHINE.getSource(), 20000))
+                .inputFluids(new FluidStack(GTOFluids.LIQUID_SUNSHINE.getFluid(), 20000))
                 .EUt(16777215)
                 .duration(720)
                 .addCondition(new ResearchCondition(ResearchNode.require("high_energy_bio_engineering")))
@@ -363,7 +363,7 @@ final class AssemblyLineA {
                 .inputItems(TagPrefix.rodLong, GTOMaterials.HexaphaseCopper, 16)
                 .inputItems(GTItems.EMITTER_UIV, 64)
                 .outputItems(DysonMachines.SILO.asItem())
-                .inputFluids(new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), 12800))
+                .inputFluids(new FluidStack(ChemicalMaterials.GELID_CRYOTHEUM.getFluid(), 12800))
                 .inputFluids(GTOMaterials.Enderium, 2304)
                 .inputFluids(GTMaterials.RutheniumTriniumAmericiumNeutronate, 30576)
                 .inputFluids(GTOMaterials.MutatedLivingSolder, 8000)
@@ -560,7 +560,7 @@ final class AssemblyLineA {
                 .inputItems(TagPrefix.pipeLargeFluid, GTOMaterials.Enderium, 2)
                 .inputItems(RegistriesUtils.getItem("gtceu:network_switch"), 4)
                 .outputItems(ExResearchMachines.GWCA_EMPTY_COMPONENT)
-                .inputFluids(new FluidStack(RegistriesUtils.getFluid("gtoceum_core:gelid_cryotheum"), (int) (2000)))
+                .inputFluids(new FluidStack(RegistriesUtils.getFluid("gregtech_chemistry:gelid_cryotheum"), (int) (2000)))
                 .EUt(GTValues.VA[GTValues.UIV])
                 .duration(323)
                 .addCondition(new ResearchCondition(ResearchNode.require("gwca_computing_tech")))

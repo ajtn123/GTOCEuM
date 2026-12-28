@@ -369,7 +369,7 @@ public final class AlchemyRecipes {
         if (spiritFragment != null) {
             ALCHEMY_CAULDRON_RECIPES.recipeBuilder(CoreRecipes.id("spirit_fragment"))
                     .inputItems(spiritFragment)
-                    .inputFluids(new FluidStack(GTOFluids.XP_JUICE.get().getSource(), 100))
+                    .inputFluids(new FluidStack(GTOFluids.XP_JUICE.getFluid(), 100))
                     .inputFluids(TheWaterFromTheWellOfWisdom, 50)
                     .outputFluids(Animium.getFluid(100))
                     .duration(20)

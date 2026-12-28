@@ -3,6 +3,7 @@ package dev.gtoceum.core.api.space;
 
 import appeng.core.definitions.AEBlocks;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
 import dev.architectury.fluid.FluidStack;
 import dev.architectury.networking.NetworkManager;
 import dev.gtoceum.core.GtoceumCore;
@@ -378,7 +379,7 @@ public final class SurvivalFlight {
     private static void equip(Player player) {
         var helmet = BuiltInRegistries.ITEM.getValue(Identifier.parse("stellaris:space_suit_helmet")).getDefaultInstance();
         helmet.set(DataComponentsRegistry.SPACE_SUIT_MODULES.get(), new SpaceSuitModules(List.of(ModulesRegistry.OXYGEN_MODULE_T1.get())));
-        var oxygen = BuiltInRegistries.FLUID.getValue(Identifier.parse("stellaris:oxygen"));
+        var oxygen = GTMaterials.Oxygen.getFluid();
         var tank = FluidUtil.getItemFluidStorage(helmet);
         oxygenCapacity = tank.getTankCapacity(0);
         if (oxygenCapacity <= 0 || tank.fill(FluidStack.create(oxygen, oxygenCapacity), false) != oxygenCapacity)

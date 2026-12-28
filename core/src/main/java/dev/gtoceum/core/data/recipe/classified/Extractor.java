@@ -27,7 +27,6 @@ import dev.gtoceum.core.utils.RegistriesUtils;
 import dev.gtoceum.core.utils.TagUtils;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import static dev.gtoceum.core.common.data.GTOMaterials.TheWaterFromTheWellOfWisdom;
@@ -45,14 +44,14 @@ final class Extractor {
 
         EXTRACTOR_RECIPES.recipeBuilder(CoreRecipes.id("xpjuice"))
                 .inputItems(TagPrefix.block, GTMaterials.Sculk)
-                .outputFluids(new FluidStack(GTOFluids.XP_JUICE.get().getSource(), 100))
+                .outputFluids(new FluidStack(GTOFluids.XP_JUICE.getFluid(), 100))
                 .EUt(120)
                 .duration(20)
                 .save(CoreRecipes.output());
 
         EXTRACTOR_RECIPES.recipeBuilder(CoreRecipes.id("life_essence"))
                 .inputItems(Items.EXPERIENCE_BOTTLE)
-                .outputFluids(new FluidStack(GTOFluids.XP_JUICE.get().getSource(), 250))
+                .outputFluids(new FluidStack(GTOFluids.XP_JUICE.getFluid(), 250))
                 .EUt(8)
                 .duration(20)
                 .save(CoreRecipes.output());
@@ -106,7 +105,7 @@ final class Extractor {
 
         EXTRACTOR_RECIPES.recipeBuilder(CoreRecipes.id("liquid_sunshine")).circuitMeta(1)
                 .inputItems(TagPrefix.dust, GTMaterials.Glowstone)
-                .outputFluids(new FluidStack((Fluid) GTOFluids.LIQUID_SUNSHINE.getSource(), 100))
+                .outputFluids(new FluidStack(GTOFluids.LIQUID_SUNSHINE.getFluid(), 100))
                 .EUt(120)
                 .duration(400)
                 .daytime()

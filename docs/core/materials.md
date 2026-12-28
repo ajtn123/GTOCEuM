@@ -2,13 +2,17 @@
 
 `.\dev.ps1 port-materials` converts GTOCore's elements, flags, icon sets, tag prefixes and materials. The header of each converted file lists what was changed. Tests: `gto_materials`, `gto_material_edits`, `gto_tag_prefixes`, `high_tier_parts`.
 
-Core registers 74 elements and 1,435 materials under `gtoceum_core`. [Mineralogy](ores.md) defines the 36 ore
+Core registers 74 elements. Of its original 1,435 material declarations, 815 now point to
+[GregTech Chemistry](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/material) and 620 remain
+under `gtoceum_core`. Existing Core fields reference the same GT material holders used by Chemistry.
+The [industrial and magical liquids](items-and-blocks.md) are additional material registrations.
+[Mineralogy](ores.md) defines the 36 ore
 materials in [OreMaterial](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/gto/OreMaterial.java).
 Core binds 18 in `MagicMaterial` and 18 in `MaterialA`, preserving their order, IDs and Chinese names.
 Mineralogy registers [213 specimens](ores.md#mineral-catalog), Wolframite, Phosphorite, Fluorite and
 manganese(II) chloride under `gregtech_mineralogy`. Core binds `MaterialB.Fluorite` to that same Fluorite
 entry for its calcium fluoride recipes. The planetary pack also registers `gregtech_mineralogy:cheese`.
-The pack adds the `LEGEND` and `COSMIC` rarities and three fluid storage keys.
+Core supplies the `LEGEND` and `COSMIC` rarities. [Chemistry](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/fluid/ChemicalPhases.java) supplies the high-pressure gas, energy storage and energy release keys.
 [Materials with moving cosmic textures and halos](../pack/rendering.md) have art of their own.
 
 `CoreMaterialBuilder` stands in for GTOLib's material builder. GregTech runs a material's builder chain when the material registers, because tool types cannot load earlier. What GregTech's builder has no place for is in `MaterialExtras`: Chinese names, temperatures, rarities and glow.
@@ -20,7 +24,7 @@ Differences from GTOCore:
 
 ## Edits to GregTech's materials
 
-GTOCore changes the flags, properties, ore byproducts, plasmas, high-pressure gases and hazards of GregTech's own materials. Core does the same in `PostMaterialEvent`, at `HIGH` priority. That is after GregTech's own setup and before its alloy blast pass, which reads GTOCore's `DISABLE_ALLOY_PROPERTY` flag.
+In `PostMaterialEvent`, Core extends GT8's flags, properties, plasmas and hazards at `HIGH` priority, after GregTech's own setup and before the alloy blast pass. Mineralogy supplies ore byproducts. Chemistry adds the catalyst and membrane flags and connects shared liquid and high-pressure phases.
 
 **Neutronium and Amprosium** are swapped, as in GTO. Core assigns Amprosium to `GTMaterials.Neutronium` before GregTech reads the field. GregTech's Neutronium recipes, tools, coated rotors and tool tier therefore use Amprosium. `GTOMaterials.Neutron` keeps `gtceu:neutronium`, with GTOCore's blast temperature of 17,690 K, tools, rotor and coin.
 

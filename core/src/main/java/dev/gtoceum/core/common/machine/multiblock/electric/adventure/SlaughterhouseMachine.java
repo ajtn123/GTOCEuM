@@ -150,7 +150,7 @@ public final class SlaughterhouseMachine extends ElectricMultiblockMachine imple
         var recipe = GTRecipeBuilder.ofRaw().duration(Math.max(60, 600 - (int) Math.min(540, speed[0])))
                 .EUt(getOverclockVoltage()).circuitMeta(circuit[0]);
         output.forEach(recipe::outputItems);
-        if (xp > 0) recipe.outputFluids(new FluidStack(GTOFluids.XP_JUICE.get().getSource(), xp));
+        if (xp > 0) recipe.outputFluids(new FluidStack(GTOFluids.XP_JUICE.getFluid(), xp));
         return recipe.build();
     }
 }

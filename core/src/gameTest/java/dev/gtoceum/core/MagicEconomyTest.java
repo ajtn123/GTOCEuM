@@ -89,7 +89,7 @@ final class MagicEconomyTest {
         var access = (dev.gtoceum.core.mixin.ExperienceOrbAccessor) orb;
         access.gtoceum$count(3);
         obelisk.tank.fillInternal(new net.neoforged.neoforge.fluids.FluidStack(
-                dev.gtoceum.core.common.data.GTOFluids.XP_JUICE.get().getSource(), Integer.MAX_VALUE - 121),
+                dev.gtoceum.core.common.data.GTOFluids.XP_JUICE.getFluid(), Integer.MAX_VALUE - 121),
                 net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
         obelisk.absorb(orb);
         h.assertTrue(access.gtoceum$count() == 1 && !orb.isRemoved() &&

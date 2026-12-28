@@ -78,6 +78,8 @@ class Classes:
             return self.stand_ins[name]
         if name.startswith(('java.', 'javax.')):
             return name
+        if name.startswith('com.gtocore.api.electrochemistry.'):
+            return 'cc.aoii.chemistry.electrochemistry.' + name.rsplit('.', 1)[1]
         if name.startswith('com.gtocore.'):
             name = name.replace('com.gtocore.', 'dev.gtoceum.core.', 1)
             return name if name in self.known else None

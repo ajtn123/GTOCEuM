@@ -7,6 +7,7 @@ adapt single files in between, while they still have GTOCore's calls, and those 
 import re
 
 from port import magic
+from port.chemistry import bind_fluids, bind_processes, pack_recipes
 from port.common import CORE_JAVA, GTO_JAVA, Rewrites
 from port.java import Source, add_import, argument, replace, replace_calls, snake, split_args, sub
 from port.javac import class_names
@@ -208,7 +209,10 @@ def assembly_line_a_presses(text):
 
 @before('classified/$ClassifiedRecipe.java')
 def classified_loaders(text):
-    return replace(text, {'        LargeVoidMiner.init();\n': ''})
+    # Core binds the atmospheric tables from Mineralogy after the ordinary loaders run.
+    text = replace(text, {f'        {loader}.init();\n': '' for loader in
+                          ('LargeVoidMiner', 'GasCollector', 'LargeGasCollector', 'PlanetaryGasCollector')})
+    return bind_processes(text, classified=True)
 
 
 @after('classified/Macerator.java')
@@ -308,23 +312,6 @@ def space_debris_collection(text):
             'output.chancePer100Milli)'})
 
 
-@before('classified/GasCollector.java', 'classified/PlanetaryGasCollector.java')
-def gas_collector(text):
-    """Binds each gas output to its real dimension."""
-    text = add_import(text, 'dev.gtoceum.core.api.space.SpaceBody')
-    text = re.sub(r'(?s)    private static void index\(.*?\n    }\n', '', text)
-    text = re.sub(r'(?m)^        index\(.*\n', '', text)
-    text = text.replace('Dimension.OVERWORLD.getOrbit()', 'SpaceBody.EARTH.orbit()')
-    text = re.sub(r'Dimension\.(\w+)\.getOrbit\(\)', r'SpaceBody.\1.orbit()', text)
-    text = re.sub(r'GTODimensions\.(BARNARDA_C|IO|GANYMEDE|GLACIO)\b', r'SpaceBody.\1.surface()', text)
-
-    def bind(recipe):
-        body = re.search(r'\.dimension\(SpaceBody\.(\w+)\.', recipe[0])
-        return f'        if (SpaceBody.{body[1]}.installed()) {recipe[0].lstrip()}' if body else recipe[0]
-
-    return sub(r'(?s)        (?:SPACE_)?GAS_COLLECTOR_RECIPES\..*?\.save\(\);', bind, text)
-
-
 @before('classified/ExpertFluidProcessing.java')
 def expert_fluid_processing(text):
     # The compiler can infer the two fixed Material arguments, but the tail holds registry entries.
@@ -340,11 +327,6 @@ def expert_fluid_processing(text):
 def optical_recipe(text):
     return replace(text, {'GTORecipeDataKeys.RAY_POLARIZATION, PI / 4':
                           'GTORecipeDataKeys.RAY_POLARIZATION, (float) (PI / 4)'})
-
-
-@before('generated/PetrochemRecipes.java')
-def petrochem_recipes(text):
-    return sub(r'\n[ \t]*\.HU\(2\)', '', text)  # The steam cracker reads its thermal bath directly.
 
 
 @before('classified/CosmosSimulation.java')
@@ -541,17 +523,14 @@ def fuel_cell(text):
     """Uses this reload's generator EU values. Modern's jetpack table only records durations."""
     text = replace(text, {
         '        IonCombinations.init();\n': '',
-        'FlowFuelCellGenerator.Wrapper.ELECTROLYTES_PER_MATERIAL_PER_MILLIBUCKET.reference2LongEntrySet()'
-        '.fastForEach(entry -> {': 'FlowFuelCellGenerator.electrolytes().forEach((material, density) -> {',
-        '            var material = entry.getKey();\n            long density = entry.getLongValue();\n': '',
-        'material.getName()': 'material.getId().getPath()',
         # Both source limits on the canner check the same thermal contact in Modern.
         '                .addCondition(HeatCondition.maximumMachineTemperature(10))\n': ''})
-    # The amount of electrolyte is calculated from the selected fuel and membrane at run time.
-    text = sub(r'material\.getFluid\(GTOFluidStorageKey\.(ENERGY_(?:STORAGE|RELEASE))\), 1000',
-               r'material.getFluid(GTOFluidStorageKey.\1, 1)', text)
-    text = sub(r'material\.getFluid\(GTOFluidStorageKey\.(ENERGY_(?:STORAGE|RELEASE))\), (190|200)',
-               r'material.getFluid(GTOFluidStorageKey.\1, \2)', text)
+    start = text.index('        FlowFuelCellGenerator.Wrapper.ELECTROLYTES_PER_MATERIAL_PER_MILLIBUCKET')
+    end = text.index('        });', start) + len('        });')
+    text = text[:start] + '''        FlowCells.register(CoreChemistry.book(), GTORecipeDataKeys.CONVERTED_ENERGY,
+                FlowFuelCellGenerator.electrolytes());''' + text[end:]
+    text = add_import(text, 'cc.aoii.chemistry.recipe.FlowCells')
+    text = add_import(text, 'dev.gtoceum.core.common.recipe.CoreChemistry')
     start = text.index('        PowerlessJetpack.FUELS.forEach')
     end = text.index('            long scaledFuelEnergy =', start)
     text = text[:start] + '''        var seen = new java.util.HashSet<Fluid>();
@@ -661,7 +640,7 @@ def conditions(text):
             text = add_import(text, f'dev.gtoceum.core.common.recipe.condition.{name}')
     if '.halfReaction(' in text:
         # Preserve the entire ion declaration, including chained builders and repeated ion entries.
-        text = add_import(text, 'dev.gtoceum.core.api.electrochemistry.HalfReaction')
+        text = add_import(text, 'cc.aoii.chemistry.electrochemistry.HalfReaction')
         text = replace_calls(text, '.halfReaction(', lambda arguments, _, end:
                              (f'.addData(HalfReaction.KEY, HalfReaction.encode({arguments}))', end))
     # MachinesNode awards one extra circuit per craft before parallel scaling.
@@ -744,12 +723,6 @@ def dimensions(source, text):
 
 def stacks(text):
     """Items and fluids in the forms that GregTech Modern 8's builders take."""
-    # A fluid entry's source is generic, which matches both of FluidStack's fluid and holder constructors
-    text, count = re.subn(r'new FluidStack\((GTOFluids\.\w+\.getSource\(\)),', r'new FluidStack((Fluid) \1,', text)
-    if count:
-        text = add_import(text, 'net.minecraft.world.level.material.Fluid')
-    # Registrate's fluid entries hold the flowing fluid; GTOCore's recipes mean the source
-    text = re.sub(r'\b(GTOFluids\.[A-Z_0-9]+)\.get\(\)(?!\.getSource)', r'\1.get().getSource()', text)
     # The builders take items, not blocks
     text = re.sub(r'\.(inputItems|outputItems|notConsumable|chancedOutput|chancedInput)\((GTO?Blocks\.[A-Z_0-9]+)'
                   r'(?:\.get\(\))?([,)])', r'.\1(\2.asItem()\3', text)
@@ -1052,4 +1025,5 @@ def convert(source, classes, nodes):
     # GregTech's lens tag by colour: GregTech Modern 8 has a field for each colour's tag
     text = re.sub(r'\bCustomTags\.lens\(DyeColor\.([A-Z_]+)\)', r'CustomTags.\1_LENS', text)
     text = farmers_delight(cleanrooms(tag_prefixes(text)))
-    return add_import(text, 'dev.gtoceum.core.api.recipe.CoreRecipes')
+    text = pack_recipes(source, text)
+    return bind_fluids(add_import(text, 'dev.gtoceum.core.api.recipe.CoreRecipes'))

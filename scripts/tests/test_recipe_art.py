@@ -5,6 +5,7 @@ import json
 import re
 import unittest
 
+from port.chemistry import JAVA as CHEMISTRY_JAVA
 from port.common import CORE, CORE_JAVA, ROOT
 from port.recipe_types import INPUT_MARKS
 
@@ -96,15 +97,23 @@ class RecipeArtTest(unittest.TestCase):
                     indices = [int(n) if n else next(implicit) for n in re.findall(r'%(?:(\d+)\$)?s', value)]
                     self.assertCountEqual(indices, range(1, count + 1), (lang, key))
 
-    def test_half_reaction_names_and_units(self):
+    @unittest.skipUnless(CHEMISTRY_JAVA.is_dir(), 'Chemistry submodule required')
+    def test_half_reaction_names(self):
         ions = set()
         for enum in ['Ions', 'ElectrolyteType']:
-            java = (CORE_JAVA / f'api/electrochemistry/{enum}.java').read_text()
+            java = (CHEMISTRY_JAVA / f'electrochemistry/{enum}.java').read_text()
             ions.update(re.findall(r'\b[A-Z][A-Z_0-9]+\b', java.split(f'enum {enum} {{')[1].split(';')[0]))
         self.assertIn('TITANIUM3', ions)
         for lang in ['en_us', 'zh_cn']:
             texts = json.loads((ROOT / f'localization/gtoceum_core/{lang}.json').read_text())
+            labels = ROOT / f'mods/gregtech-chemistry/src/main/resources/assets/gregtech_chemistry/lang/{lang}.json'
+            names = json.loads(labels.read_text())
             for ion in ions:
-                self.assertTrue(texts['gtoceum_core.ions.' + ion])
+                self.assertTrue(names['gregtech_chemistry.ions.' + ion])
+                self.assertNotIn('gtoceum_core.ions.' + ion, texts)
+
+    def test_half_reaction_units(self):
+        for lang in ['en_us', 'zh_cn']:
+            texts = json.loads((ROOT / f'localization/gtoceum_core/{lang}.json').read_text())
             self.assertIn('EU/mB', texts['gtoceum_core.jei.charge_density'])
             self.assertNotIn('/mB', texts['gtoceum_core.jei.fuel_energy'])

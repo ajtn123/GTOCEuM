@@ -5,6 +5,7 @@
 // Changes: Use Modern's fluid recipe handlers, mode-specific energy hatches and exact parallel batches.
 package dev.gtoceum.core.common.machine.multiblock.generator;
 
+import cc.aoii.chemistry.recipe.FlowCells;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.IEnergyContainer;
 import com.gregtechceu.gtceu.api.capability.recipe.EURecipeCapability;
@@ -14,7 +15,7 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
 import com.gregtechceu.gtceu.utils.GTUtil;
-import dev.gtoceum.core.api.electrochemistry.IonMembrane;
+import cc.aoii.chemistry.electrochemistry.IonMembrane;
 import dev.gtoceum.core.api.machine.multiblock.IOwnRecipeModifier;
 import dev.gtoceum.core.api.machine.multiblock.IParallelMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.ElectrochemicalMachine;
@@ -81,7 +82,7 @@ public final class FlowFuelCellGenerator extends ElectrochemicalMachine implemen
                         .append(" — ").append(Component.translatable("block.gtoceum_core.semipermeable_membrane_hatch")));
             }
             if (rate <= 0) return ModifierFunction.cancel(Component.translatable("gtceu.recipe_logic.insufficient_fuel"));
-            cap = Math.min(Math.min(membrane.fuelcellParallel(), hatch.remaining(membrane)), getMaxVoltage() / rate);
+            cap = FlowCells.dischargeLimit(getMaxVoltage(), rate, membrane.fuelcellParallel(), hatch.remaining(membrane));
         } else {
             cap = getParallelLimit();
         }

@@ -2,6 +2,7 @@
 """Ports GTOCore's elements, material flags and materials, and core's delegates for GregTech's MaterialBuilder."""
 import re
 
+from port.chemistry import bind_flags, bind_fluids, bind_materials, catalog, industrial_sprites
 from port.common import CORE_JAVA, GREGTECH_JAVA, GTO_JAVA, header
 from port.java import add_import, tidy_imports
 from workspace import CORE, write_changed
@@ -166,9 +167,19 @@ def port_builder():
 
 
 def port():
-    fluids = set()
+    fluids = set(industrial_sprites())
+    bound = set()
     for path, (convert, changes) in FILES.items():
         text = convert(port_common((GTO_JAVA / path).read_text()))
+        if convert is port_flags:
+            text = bind_flags(text)
+            changes = [*changes, "Use Chemistry's flags for its materials and generated forms."]
+        if convert is port_materials:
+            count = len(bound)
+            text = bind_materials(text, bound)
+            if len(bound) > count:
+                changes = [*changes, 'Reference chemical declarations registered by GregTech Chemistry.']
+                text = tidy_imports(text)
         if path.endswith('/MaterialA.java'):
             # Leave the holder assignment in registry order. AEMaterials owns the definition and AE2 forms.
             text, count = re.subn(r'(?m)^        Fluix = material\("fluix", [^;]+;',
@@ -188,9 +199,14 @@ def port():
         if convert is port_materials and '.ore(' in text:
             text = bind_ores(text)
             changes = [*changes, "Bind ore declarations to Mineralogy in their original order."]
+        if 'GTOFluidStorageKey' in text:
+            text = tidy_imports(bind_fluids(text))
+            changes = [*changes, 'Bind secondary phases to GregTech Chemistry.']
         write_changed(CORE_JAVA / path, header(path, 'port-materials', changes) + text)
         for name, body in re.findall(r'\bmaterial\("([^"]+)"([^;]*?\.customStill\(\))', text):
             fluids.add(f'block/fluids/fluid.{name}' + ('_plasma' if '.plasma(' in body else ''))
+    if missing := catalog().keys() - bound:
+        raise ValueError(f'Missing Core bindings for {sorted(missing)}')
     # Core's artwork draws a still texture for each of these fluids.
     write_changed(CORE / 'src/artwork/fluids.txt', ''.join(f'{name}\n' for name in sorted(fluids)))
     print(f'{len(FILES)} material files, {len(fluids)} fluid textures, {port_builder()} builder methods')

@@ -7,7 +7,7 @@ package dev.gtoceum.core.common.machine.multiblock.electric.voidseries;
 
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
-import com.gregtechceu.gtceu.api.data.worldgen.bedrockfluid.BedrockFluidVeinSavedData;
+import cc.aoii.mineralogy.Reservoirs;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine;
@@ -28,18 +28,13 @@ public class INFFluidDrillMachine extends ElectricMultiblockMachine implements C
 
     @Override public GTRecipe createCustomRecipe() {
         if (!(getLevel() instanceof ServerLevel level) || getTier() < minimumTier) return null;
-        var data = BedrockFluidVeinSavedData.getOrCreate(level);
-        int x = getBlockPos().getX() >> 4;
-        int z = getBlockPos().getZ() >> 4;
-        var entry = data.getFluidVeinWorldEntry(x, z);
-        if (entry == null || entry.getDefinition() == null) return null;
+        var field = Reservoirs.sample(level, getBlockPos()).orElse(null);
+        if (field == null) return null;
         int tier = Math.min(minimumTier + 1, getTier());
-        long yield = Math.max(data.getDepletedFluidYield(x, z), (long) entry.getFluidYield()
-                * data.getOperationsRemaining(x, z) / BedrockFluidVeinSavedData.MAXIMUM_VEIN_OPERATIONS);
-        long amount = yield * multiplier * (tier > minimumTier ? 3 : 2) / 2;
+        long amount = field.yieldPerOperation() * multiplier * (tier > minimumTier ? 3 : 2) / 2;
         amount = (long) (amount * dev.gtoceum.core.api.machine.multiblock.DrillingControlCenterMachine.multiplier(this));
         if (amount <= 0 || amount > Integer.MAX_VALUE) return null;
         return GTRecipeBuilder.ofRaw().duration(20).EUt(GTValues.VA[tier])
-                .outputFluids(new FluidStack(entry.getDefinition().value().getStoredFluid(), (int) amount)).build();
+                .outputFluids(new FluidStack(field.fluid(), (int) amount)).build();
     }
 }

@@ -7,6 +7,7 @@
 //   out; the sensor hatches show it.
 package dev.gtoceum.core.common.machine.multiblock.water;
 
+import cc.aoii.chemistry.machine.water.Purification;
 import dev.gtoceum.core.common.machine.multiblock.part.SensorPartMachine;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
@@ -33,7 +34,7 @@ public final class PHNeutralizationPurificationUnitMachine extends WaterPurifica
     private long inputCount;
 
     public PHNeutralizationPurificationUnitMachine(BlockEntityCreationInfo info) {
-        super(info, 8);
+        super(info, Purification.Stage.NEUTRALIZATION.powerFactor());
     }
 
     private static Item sodiumHydroxide() {
@@ -49,7 +50,7 @@ public final class PHNeutralizationPurificationUnitMachine extends WaterPurifica
     }
 
     private boolean isNeutral() {
-        return ph >= 6.95 && ph <= 7.05;
+        return Purification.neutral(ph);
     }
 
     @Override
@@ -67,10 +68,11 @@ public final class PHNeutralizationPurificationUnitMachine extends WaterPurifica
     void onCycleTick() {
         if (getOffsetTimer() % 20 == 0) {
             int sh = (int) Math.min(Integer.MAX_VALUE, itemAmount(sodiumHydroxide()));
-            if (inputItem(sodiumHydroxide(), sh)) ph = Math.min(14, ph + sh * 0.01F);
+            if (!inputItem(sodiumHydroxide(), sh)) sh = 0;
             var acid = GTMaterials.HydrochloricAcid.getFluid();
             int hc = (int) Math.min(Integer.MAX_VALUE, fluidAmount(acid));
-            if (inputFluid(acid, hc)) ph = Math.max(0.01F, ph - hc * 0.001F);
+            if (!inputFluid(acid, hc)) hc = 0;
+            ph = Purification.addReagents(ph, sh, hc);
             updateSensors();
         }
     }
@@ -84,13 +86,13 @@ public final class PHNeutralizationPurificationUnitMachine extends WaterPurifica
     @Override
     public void afterWorking() {
         super.afterWorking();
-        if (isNeutral()) outputFluid(WaterPurificationPlantMachine.grade(4), inputCount * 9 / 10);
+        if (isNeutral()) outputFluid(WaterPurificationPlantMachine.grade(4), Purification.output(inputCount));
     }
 
     @Override
     long prepareRecipe() {
         eut = 0;
-        ph = ((float) Math.random() * 5) + 4.5F;
+        ph = Purification.initialPH(Math.random());
         inputCount = Math.min(parallel(), fluidAmount(WaterPurificationPlantMachine.grade(3)));
         if (inputCount > 0) {
             recipe = cycle().inputFluids(stack(WaterPurificationPlantMachine.grade(3), inputCount)).build();

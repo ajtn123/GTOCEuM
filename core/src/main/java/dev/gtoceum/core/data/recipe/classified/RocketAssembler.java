@@ -301,7 +301,7 @@ final class RocketAssembler {
                 .inputItems(MultiBlockA.LARGE_GAS_COLLECTOR.asItem(), 4)
                 .outputItems(SpaceInfrastructure.COLLECTOR.asItem())
                 .inputFluids(GTOMaterials.StellarEnergyRocketFuel, 16000)
-                .inputFluids(new FluidStack(RegistriesUtils.getFluid("gtoceum_core:gelid_cryotheum"), (int) (1296)))
+                .inputFluids(new FluidStack(RegistriesUtils.getFluid("gregtech_chemistry:gelid_cryotheum"), (int) (1296)))
                 .inputFluids(GTMaterials.Naquadria, 576)
                 .EUt(4190000)
                 .duration(1800)

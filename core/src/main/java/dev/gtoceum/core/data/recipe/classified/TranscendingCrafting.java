@@ -23,7 +23,6 @@ import dev.gtoceum.core.common.data.GTOMaterials;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import static dev.gtoceum.core.common.data.GTORecipeTypes.TRANSCENDING_CRAFTING_RECIPES;
@@ -296,7 +295,7 @@ final class TranscendingCrafting {
                 .inputItems(TagPrefix.gemExquisite, GTOMaterials.MagnetoResonatic)
                 .outputItems(TagPrefix.gem, GTOMaterials.Resonarium, 8)
                 .inputFluids(GTOMaterials.TranscendingMatter, 1000)
-                .inputFluids(new FluidStack((Fluid) GTOFluids.DEW_OF_THE_VOID.getSource(), (int) (1000)))
+                .inputFluids(new FluidStack(GTOFluids.DEW_OF_THE_VOID.getFluid(), (int) (1000)))
                 .EUt(1048576)
                 .duration(200)
                 .save(CoreRecipes.output());

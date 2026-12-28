@@ -14,6 +14,7 @@
 //   resonance. RecipeMark supplies fixed and content-dependent slot backgrounds.
 // - Three Core machine loops and process-specific GregTech sounds replace the explosion, the two upstream recordings
 //   and uses of ARC outside electrical processes.
+// - GregTech Chemistry supplies the chemical process types. Core retains sounds and recipe displays.
 // - Original GTOCEuM progress bars:
 //   ARC_FURNACE: STELLAR_FORGE_RECIPES, DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE_RECIPES, LAVA_FURNACE_RECIPES.
 //   DRILLING_MODULE: DRILLING_MODULE_RECIPES.
@@ -51,6 +52,7 @@
 package dev.gtoceum.core.common.data;
 
 import brachy.modularui.drawable.progress.CircularProgressDrawable;
+import cc.aoii.chemistry.recipe.ChemicalProcess;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.registry.registrate.builder.GTRecipeTypeBuilder;
@@ -143,16 +145,12 @@ public final class GTORecipeTypes {
                     .setItemSlotOverlay(IO.IN, 0, RecipeMark.RADIATION.overlay))
             .register();
 
-    public static final GTRecipeTypeEntry ARC_GENERATOR_RECIPES = register("arc_generator", ELECTRIC)
-            .setMaxIOSize(6, 1, 6, 1)
-            .setEUIO(IO.IN)
+    public static final GTRecipeTypeEntry ARC_GENERATOR_RECIPES = register("arc_generator", ChemicalProcess.ARC_GENERATOR)
             .setSound(GTSoundEntries.ARC)
             .UI(b -> b.setItemSlotsOverlay(IO.IN, 0, 4, GTGuiTextures.LIGHTNING_OVERLAY_2).setProgressBar(ProgressBarTextures.bar("arc_generator")))
             .register();
 
-    public static final GTRecipeTypeEntry DEHYDRATOR_RECIPES = register("dehydrator", ELECTRIC)
-            .setMaxIOSize(2, 6, 2, 2)
-            .setEUIO(IO.IN)
+    public static final GTRecipeTypeEntry DEHYDRATOR_RECIPES = register("dehydrator", ChemicalProcess.DEHYDRATOR)
             .setSound(GTSoundEntries.BOILER)
             .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_EXTRACT))
             .register();
@@ -263,9 +261,7 @@ public final class GTORecipeTypes {
             .UI(b -> b.setProgressBar(ProgressBarTextures.bar("naquadah_reactor")))
             .register();
 
-    public static final GTRecipeTypeEntry EVAPORATION_RECIPES = register("evaporation", ELECTRIC)
-            .setMaxIOSize(0, 0, 1, 1)
-            .setEUIO(IO.IN)
+    public static final GTRecipeTypeEntry EVAPORATION_RECIPES = register("evaporation", ChemicalProcess.EVAPORATION)
             .setSound(GTSoundEntries.MOTOR)
             .UI(b -> b.setProgressBar(ProgressBarTextures.bar("evaporation")))
             .register();
@@ -291,8 +287,7 @@ public final class GTORecipeTypes {
             .UI(b -> b.setProgressBar(ProgressBarTextures.bar("neutron_activator")))
             .register();
 
-    public static final GTRecipeTypeEntry HEAT_EXCHANGER_RECIPES = register("heat_exchanger", MULTIBLOCK)
-            .setMaxIOSize(0, 0, 2, 3)
+    public static final GTRecipeTypeEntry HEAT_EXCHANGER_RECIPES = register("heat_exchanger", ChemicalProcess.HEAT_EXCHANGER)
             .setSound(GTSoundEntries.COOLING)
             .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_MIXER[0]).filledTexture(GTGuiTextures.PROGRESS_MIXER[1]).clockwise().asWidget().value(v))
                     .customRecipeTypeUI(RecipeLayouts.HEAT_EXCHANGER))
@@ -357,9 +352,7 @@ public final class GTORecipeTypes {
             .UI(b -> b.setProgressBar(ProgressBarTextures.bar("plasma_condenser")))
             .register();
 
-    public static final GTRecipeTypeEntry RARE_EARTH_CENTRIFUGAL_RECIPES = register("rare_earth_centrifugal", MULTIBLOCK)
-            .setEUIO(IO.IN)
-            .setMaxIOSize(1, 17, 1, 1)
+    public static final GTRecipeTypeEntry RARE_EARTH_CENTRIFUGAL_RECIPES = register("rare_earth_centrifugal", ChemicalProcess.RARE_EARTH_CENTRIFUGAL)
             .setSound(GTSoundEntries.CENTRIFUGE)
             .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_EXTRACT))
             .register();
@@ -618,9 +611,7 @@ public final class GTORecipeTypes {
             .UI(b -> b.setProgressBar(ProgressBarTextures.bar("dyson_sphere")))
             .register();
 
-    public static final GTRecipeTypeEntry PETROCHEMICAL_PLANT_RECIPES = register("petrochemical_plant", MULTIBLOCK)
-            .setEUIO(IO.IN)
-            .setMaxIOSize(0, 0, 2, 12)
+    public static final GTRecipeTypeEntry PETROCHEMICAL_PLANT_RECIPES = register("petrochemical_plant", ChemicalProcess.PETROCHEMICAL_PLANT)
             .setSound(GTSoundEntries.COOLING)
             .UI(b -> b.setProgressBar(ProgressBarTextures.bar("petrochemical_plant")))
             .register();
@@ -640,9 +631,7 @@ public final class GTORecipeTypes {
             .UI(b -> b.setProgressBar(ProgressBarTextures.bar("nano_forge")))
             .register();
 
-    public static final GTRecipeTypeEntry FUEL_REFINING_RECIPES = register("fuel_refining", MULTIBLOCK)
-            .setMaxIOSize(3, 0, 6, 1)
-            .setEUIO(IO.IN)
+    public static final GTRecipeTypeEntry FUEL_REFINING_RECIPES = register("fuel_refining", ChemicalProcess.FUEL_REFINING)
             .setSound(GTSoundEntries.CHEMICAL)
             .UI(b -> b.setProgressBar(ProgressBarTextures.bar("fuel_refining"))
                     .addRecipeUIModifier(RecipeDetails::coil))
@@ -685,54 +674,40 @@ public final class GTORecipeTypes {
             .UI(b -> b.setProgressBar(ProgressBarTextures.bar("ultra_fine_grinding")))
             .register();
 
-    public static final GTRecipeTypeEntry DISSOLUTION_TREATMENT_RECIPES = register("dissolution_treatment", MULTIBLOCK)
-            .setMaxIOSize(2, 2, 2, 1)
-            .setEUIO(IO.IN)
+    public static final GTRecipeTypeEntry DISSOLUTION_TREATMENT_RECIPES = register("dissolution_treatment", ChemicalProcess.DISSOLUTION_TREATMENT)
             .setSound(GTSoundEntries.CHEMICAL)
             .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_EXTRACT))
             .register();
 
-    public static final GTRecipeTypeEntry DIGESTION_TREATMENT_RECIPES = register("digestion_treatment", MULTIBLOCK)
-            .setMaxIOSize(1, 1, 1, 1)
-            .setEUIO(IO.IN)
+    public static final GTRecipeTypeEntry DIGESTION_TREATMENT_RECIPES = register("digestion_treatment", ChemicalProcess.DIGESTION_TREATMENT)
             .setSound(GTSoundEntries.COOLING)
             .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_EXTRACT)
                     .addRecipeUIModifier(RecipeDetails::coil))
             .register();
 
-    public static final GTRecipeTypeEntry WOOD_DISTILLATION_RECIPES = register("wood_distillation", MULTIBLOCK)
-            .setEUIO(IO.IN)
-            .setMaxIOSize(2, 1, 1, 20)
+    public static final GTRecipeTypeEntry WOOD_DISTILLATION_RECIPES = register("wood_distillation", ChemicalProcess.WOOD_DISTILLATION)
             .setSound(GTSoundEntries.BATH)
             .UI(b -> b.setProgressBar(ProgressBarTextures.bar("wood_distillation")))
             .register();
 
-    public static final GTRecipeTypeEntry DESULFURIZER_RECIPES = register("desulfurizer", MULTIBLOCK)
-            .setEUIO(IO.IN)
-            .setMaxIOSize(0, 1, 1, 1)
+    public static final GTRecipeTypeEntry DESULFURIZER_RECIPES = register("desulfurizer", ChemicalProcess.DESULFURIZER)
             .setSound(GTSoundEntries.MIXER)
             .UI(b -> b.setProgressBar(ProgressBarTextures.bar("desulfurizer")))
             .register();
 
-    public static final GTRecipeTypeEntry LIQUEFACTION_FURNACE_RECIPES = register("liquefaction_furnace", MULTIBLOCK)
-            .setMaxIOSize(1, 0, 0, 1)
-            .setEUIO(IO.IN)
+    public static final GTRecipeTypeEntry LIQUEFACTION_FURNACE_RECIPES = register("liquefaction_furnace", ChemicalProcess.LIQUEFACTION_FURNACE)
             .setSound(GTSoundEntries.FURNACE)
             .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_EXTRACT)
                     .addRecipeUIModifier(RecipeDetails::coil))
             .register();
 
-    public static final GTRecipeTypeEntry REACTION_FURNACE_RECIPES = register("reaction_furnace", MULTIBLOCK)
-            .setMaxIOSize(3, 3, 3, 3)
-            .setEUIO(IO.IN)
+    public static final GTRecipeTypeEntry REACTION_FURNACE_RECIPES = register("reaction_furnace", ChemicalProcess.REACTION_FURNACE)
             .setSound(GTSoundEntries.FURNACE)
             .UI(b -> b.setProgressBar(ProgressBarTextures.bar("reaction_furnace"))
                     .addRecipeUIModifier(RecipeDetails::coil))
             .register();
 
-    public static final GTRecipeTypeEntry STEAM_CRACKING_RECIPES = register("steam_cracker", MULTIBLOCK)
-            .setMaxIOSize(0, 0, 1, 2)
-            .setEUIO(IO.IN)
+    public static final GTRecipeTypeEntry STEAM_CRACKING_RECIPES = register("steam_cracker", ChemicalProcess.STEAM_CRACKING)
             .setSound(GTSoundEntries.FIRE)
             .UI(b -> b.setFluidSlotOverlay(IO.IN, 0, GTGuiTextures.CRACKING_OVERLAY_1).setFluidSlotsOverlay(IO.OUT, 0, 1, GTGuiTextures.CRACKING_OVERLAY_2).setProgressBar(GTGuiTextures.PROGRESS_CRACKING))
             .register();
@@ -773,9 +748,7 @@ public final class GTORecipeTypes {
             .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_COMPRESS))
             .register();
 
-    public static final GTRecipeTypeEntry CHEMICAL_VAPOR_DEPOSITION_RECIPES = register("chemical_vapor_deposition", MULTIBLOCK)
-            .setEUIO(IO.IN)
-            .setMaxIOSize(3, 1, 3, 1)
+    public static final GTRecipeTypeEntry CHEMICAL_VAPOR_DEPOSITION_RECIPES = register("chemical_vapor_deposition", ChemicalProcess.CHEMICAL_VAPOR_DEPOSITION)
             .setSound(GTSoundEntries.CHEMICAL)
             .UI(b -> b.setProgressBar(ProgressBarTextures.bar("chemical_vapor_deposition")))
             .register();
@@ -794,9 +767,7 @@ public final class GTORecipeTypes {
             .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))
             .register();
 
-    public static final GTRecipeTypeEntry ELECTROPLATING_RECIPES = register("electrochemical_deposition", MULTIBLOCK)
-            .setEUIO(IO.IN)
-            .setMaxIOSize(4, 2, 3, 2)
+    public static final GTRecipeTypeEntry ELECTROPLATING_RECIPES = register("electrochemical_deposition", ChemicalProcess.ELECTROPLATING)
             .setSound(GTSoundEntries.CHEMICAL)
             .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v))
                     .customRecipeTypeUI(RecipeLayouts.HALF_REACTION))
@@ -861,15 +832,12 @@ public final class GTORecipeTypes {
             .UI(b -> b.setProgressBar(ProgressBarTextures.bar("rocket_assembler")))
             .register();
 
-    public static final GTRecipeTypeEntry POLYMERIZATION_REACTOR_RECIPES = register("polymerization_reactor", MULTIBLOCK)
-            .setEUIO(IO.IN)
-            .setMaxIOSize(2, 1, 3, 2)
+    public static final GTRecipeTypeEntry POLYMERIZATION_REACTOR_RECIPES = register("polymerization_reactor", ChemicalProcess.POLYMERIZATION_REACTOR)
             .setSound(GTSoundEntries.CHEMICAL)
             .UI(b -> b.setProgressBarSupplier((l, v, m) -> new CircularProgressDrawable().emptyTexture(GTGuiTextures.PROGRESS_BATH[0]).filledTexture(GTGuiTextures.PROGRESS_BATH[1]).clockwise().asWidget().value(v)))
             .register();
 
-    public static final GTRecipeTypeEntry WATER_PURIFICATION_PLANT_RECIPES = register("water_purification_plant", MULTIBLOCK)
-            .setMaxIOSize(0, 0, 1, 1)
+    public static final GTRecipeTypeEntry WATER_PURIFICATION_PLANT_RECIPES = register("water_purification_plant", ChemicalProcess.WATER_PURIFICATION_PLANT)
             .setSound(GTSoundEntries.BATH)
             .UI(b -> b.setProgressBar(ProgressBarTextures.bar("water_purification_plant"))
                     .addRecipeUIModifier(RecipeDetails::purification))
@@ -882,9 +850,7 @@ public final class GTORecipeTypes {
             .UI(b -> b.setProgressBar(ProgressBarTextures.bar("physical_vapor_deposition")))
             .register();
 
-    public static final GTRecipeTypeEntry CRYSTALLIZATION_RECIPES = register("crystallization", MULTIBLOCK)
-            .setMaxIOSize(3, 1, 2, 0)
-            .setEUIO(IO.IN)
+    public static final GTRecipeTypeEntry CRYSTALLIZATION_RECIPES = register("crystallization", ChemicalProcess.CRYSTALLIZATION)
             .setSound(GTSoundEntries.FURNACE)
             .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_CRYSTALLIZATION)
                     .addRecipeUIModifier(RecipeDetails::coil))
@@ -904,17 +870,13 @@ public final class GTORecipeTypes {
             .UI(b -> b.setProgressBar(ProgressBarTextures.bar("biochemical_reaction")))
             .register();
 
-    public static final GTRecipeTypeEntry FUEL_CELL_ENERGY_ABSORPTION_RECIPES = register("fuel_cell_energy_absorption", MULTIBLOCK)
-            .setEUIO(IO.IN)
-            .setMaxIOSize(6, 6, 6, 6)
+    public static final GTRecipeTypeEntry FUEL_CELL_ENERGY_ABSORPTION_RECIPES = register("fuel_cell_energy_absorption", ChemicalProcess.FUEL_CELL_ENERGY_ABSORPTION)
             .setSound(GTSoundEntries.CHEMICAL)
             .UI(b -> b.setProgressBar(ProgressBarTextures.bar("fuel_cell_energy_absorption"))
                     .customRecipeTypeUI(RecipeLayouts.HALF_REACTION))
             .register();
 
-    public static final GTRecipeTypeEntry FUEL_CELL_ENERGY_RELEASE_RECIPES = register("fuel_cell_energy_release", MULTIBLOCK)
-            .setEUIO(IO.OUT)
-            .setMaxIOSize(1, 1, 2, 2)
+    public static final GTRecipeTypeEntry FUEL_CELL_ENERGY_RELEASE_RECIPES = register("fuel_cell_energy_release", ChemicalProcess.FUEL_CELL_ENERGY_RELEASE)
             .setSound(GTSoundEntries.ELECTROLYZER)
             .UI(b -> b.setProgressBar(ProgressBarTextures.bar("fuel_cell_energy_release")))
             .register();
@@ -926,9 +888,7 @@ public final class GTORecipeTypes {
             .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_EXTRACT))
             .register();
 
-    public static final GTRecipeTypeEntry GAS_COMPRESSOR_RECIPES = register("gas_compressor", MULTIBLOCK)
-            .setEUIO(IO.IN)
-            .setMaxIOSize(0, 0, 1, 1)
+    public static final GTRecipeTypeEntry GAS_COMPRESSOR_RECIPES = register("gas_compressor", ChemicalProcess.GAS_COMPRESSOR)
             .setSound(GTSoundEntries.COMPRESSOR)
             .UI(b -> b.setProgressBar(GTGuiTextures.PROGRESS_COMPRESS))
             .register();
@@ -1190,6 +1150,10 @@ public final class GTORecipeTypes {
             .register();
 
     public static void init() {}
+
+    private static GTRecipeTypeBuilder register(String name, ChemicalProcess process) {
+        return process.builder(REGISTRATE, name);
+    }
 
     private static GTRecipeTypeBuilder register(String name, String group) {
         return REGISTRATE.recipeType(name, group);

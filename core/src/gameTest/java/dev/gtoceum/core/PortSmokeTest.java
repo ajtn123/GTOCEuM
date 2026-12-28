@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core;
 
+import cc.aoii.chemistry.Chemistry;
+import cc.aoii.chemistry.material.ChemicalMaterials;
+import cc.aoii.chemistry.integration.stellaris.StellarisFluids;
+
 import dev.gtoceum.core.common.machine.multiblock.GeneratorSteamTest;
 
 import java.io.IOException;
@@ -80,7 +84,7 @@ import dev.gtoceum.core.common.data.GTOElements;
 import dev.gtoceum.core.common.data.GTOFluids;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.data.GTOItems;
-import dev.gtoceum.core.common.data.GTOFluidStorageKey;
+import cc.aoii.chemistry.fluid.ChemicalPhases;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.machine.mana.MagicMachinesTest;
 import dev.gtoceum.core.common.machine.mana.ResonanceTest;
@@ -224,9 +228,13 @@ public final class PortSmokeTest {
             .filter(material -> material.getResourceLocation().getNamespace().equals(GtoceumCore.ID))
             .count();
         int declared = MaterialExtras.names().size();
-        helper.assertTrue(declared > 1400, "Expected GTOCore's materials to be declared, found " + declared);
-        helper.assertTrue(registered == declared,
-            "Declared " + declared + " GTOCore materials but registered " + registered);
+        long chemical = GTRegistries.MATERIALS.stream()
+            .filter(material -> material.getResourceLocation().getNamespace().equals(Chemistry.ID))
+            .count();
+        helper.assertTrue(chemical >= 823 && declared + chemical > 1400,
+            "Incomplete material catalog with " + declared + " Core and " + chemical + " Chemistry entries");
+        helper.assertTrue(registered == declared + 4,
+            "Expected Core materials and four magical liquids, got " + registered);
 
         var desh = GTOMaterials.Desh.get();
         helper.assertTrue(desh.getResourceLocation().equals(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "desh")),
@@ -242,7 +250,7 @@ public final class PortSmokeTest {
 
     // GTOCore's item forms, on GTOCore's and GregTech's materials.
     private static void checkTagPrefixes(GameTestHelper helper) {
-        var catalyst = BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "co_ac_ab_catalyst"));
+        var catalyst = BuiltInRegistries.ITEM.getValue(Chemistry.id("co_ac_ab_catalyst"));
         helper.assertTrue(catalyst != Items.AIR, "Co/AC-AB must have a catalyst item");
         helper.assertTrue(new ItemStack(catalyst).getMaxDamage() == 10000, "Catalysts must last 10000 uses");
         helper.assertTrue(BuiltInRegistries.ITEM.containsKey(Identifier.fromNamespaceAndPath(GtoceumCore.ID,
@@ -251,8 +259,8 @@ public final class PortSmokeTest {
         helper.assertTrue(BuiltInRegistries.ITEM.containsKey(Identifier.fromNamespaceAndPath("gtceu", "curved_copper_plate")),
             "Copper must have a curved plate");
         for (var lang : List.of("en_us", "zh_cn")) {
-            var names = readLang(lang);
-            for (var key : List.of("tag_prefix.gtoceum_core.catalyst", "material.gtoceum_core.co_ac_ab")) {
+            var names = readLang(Chemistry.ID, lang);
+            for (var key : List.of("tag_prefix.gregtech_chemistry.catalyst", "material.gregtech_chemistry.co_ac_ab")) {
                 helper.assertTrue(names.has(key), "The " + lang + " language file must name " + key);
             }
         }
@@ -282,7 +290,7 @@ public final class PortSmokeTest {
             "Rhodium-Plated Palladium must lose its blast property");
         helper.assertTrue(GTMaterials.Seaborgium.hasProperty(PropertyKey.INGOT)
                 && GTMaterials.Seaborgium.hasProperty(PropertyKey.HAZARD), "Seaborgium must have an ingot and a hazard");
-        helper.assertTrue(GTMaterials.Oxygen.get().getFluid(GTOFluidStorageKey.HIGH_PRESSURE_GAS)
+        helper.assertTrue(GTMaterials.Oxygen.get().getFluid(ChemicalPhases.HIGH_PRESSURE_GAS)
                 == GTOMaterials.HighPressureOxygen.get().getFluid(), "Oxygen's high-pressure gas must be GTOCore's");
 
         // Dust-only materials get tiny and small dust only with GTOCore's flags
@@ -597,13 +605,50 @@ public final class PortSmokeTest {
     }
 
     private static void checkFluids(GameTestHelper helper) {
-        var xpJuice = GTOFluids.XP_JUICE.get().getSource();
+        for (var fluid : BuiltInRegistries.FLUID) {
+            if (fluid == net.minecraft.world.level.material.Fluids.EMPTY) continue;
+            var key = BuiltInRegistries.FLUID.getKey(fluid);
+            var source = fluid instanceof net.minecraft.world.level.material.FlowingFluid flowing
+                    ? flowing.getSource() : fluid;
+            boolean external = source == net.minecraft.world.level.material.Fluids.WATER ||
+                    source == net.minecraft.world.level.material.Fluids.LAVA ||
+                    source == net.neoforged.neoforge.common.NeoForgeMod.MILK.get();
+            helper.assertTrue(external || fluid instanceof com.gregtechceu.gtceu.api.fluids.GTFluid,
+                    "Unexpected independent fluid " + key);
+            var material = ChemicalHelper.getMaterial(fluid);
+            helper.assertTrue(material != null && material == ChemicalHelper.getMaterial(source),
+                    "Missing or inconsistent chemical identity for " + key);
+        }
+        if (ModList.get().isLoaded("stellaris")) {
+            for (String name : StellarisFluids.SOURCES.keySet()) {
+                for (String variant : List.of(name, "flowing_" + name)) {
+                    var target = StellarisFluids.fluid(variant);
+                    var fluid = BuiltInRegistries.FLUID.getOptional(target).orElseThrow();
+                    helper.assertTrue(BuiltInRegistries.FLUID.getValue(Identifier.fromNamespaceAndPath("stellaris",
+                            variant)) == fluid && BuiltInRegistries.FLUID.getKey(fluid).equals(target),
+                            "Stellaris must resolve to " + target);
+                    helper.assertFalse(fluid.defaultFluidState().is(net.minecraft.tags.FluidTags.WATER),
+                            "Industrial fluid in the water tag " + target);
+                }
+                if (!name.equals("oxygen")) {
+                    var bucket = BuiltInRegistries.ITEM.getOptional(StellarisFluids.bucket(name + "_bucket")).orElseThrow();
+                    helper.assertTrue(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(
+                            "stellaris", name + "_bucket")) == bucket, "Missing native loot alias for " + name);
+                }
+            }
+        }
+        if (ModList.get().isLoaded("extrabotany")) {
+            var mana = ChemicalMaterials.Mana.FLUIDED_MANA.getFluid();
+            helper.assertTrue(BuiltInRegistries.FLUID.getKey(mana).equals(Chemistry.id("fluided_mana"))
+                    && mana != GTOMaterials.Mana.getFluid(com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys.LIQUID), "Mana economies must remain separate");
+        }
+        var xpJuice = GTOFluids.XP_JUICE.getFluid();
         helper.assertTrue(xpJuice.defaultFluidState().is(Tags.Fluids.EXPERIENCE), "XP juice must be an experience fluid");
-        helper.assertTrue(xpJuice.getFluidType().getDescriptionId().equals("fluid.gtoceum_core.xp_juice"),
+        helper.assertTrue(xpJuice.getFluidType().getDescriptionId().equals("material.gtoceum_core.xp_juice"),
             "Unexpected fluid name key " + xpJuice.getFluidType().getDescriptionId());
         helper.assertTrue(BuiltInRegistries.ITEM.getKey(xpJuice.getBucket()).equals(core("xp_juice_bucket")),
             "XP juice must have its bucket");
-        helper.assertTrue(BuiltInRegistries.ITEM.getKey(GTOFluids.GELID_CRYOTHEUM.get().getBucket()).equals(core("gelid_cryotheum_bucket")),
+        helper.assertTrue(BuiltInRegistries.ITEM.getKey(ChemicalMaterials.GELID_CRYOTHEUM.getFluid().getBucket()).equals(Chemistry.id("gelid_cryotheum_bucket")),
             "Gelid Cryotheum must have its bucket");
         helper.assertTrue(GTOEffects.MYSTERIOUS_BOOST.isBound() && GTOEffects.LARGE_MYSTERIOUS_BOOST.isBound(),
             "GTOCore's effects must be registered");
@@ -614,8 +659,8 @@ public final class PortSmokeTest {
         }
         for (var lang : List.of("en_us", "zh_cn")) {
             var names = readLang(lang);
-            for (var key : List.of("fluid.gtoceum_core.xp_juice", "block.gtoceum_core.xp_juice",
-                    "item.gtoceum_core.gelid_cryotheum_bucket", "effect.gtoceum_core.mysterious_boost",
+            for (var key : List.of("material.gtoceum_core.xp_juice", "block.gtoceum_core.xp_juice",
+                    "effect.gtoceum_core.mysterious_boost",
                     "death.attack.blazing_plasma", "gtoceum_core.death.attack.machine_heat_wave")) {
                 helper.assertTrue(names.has(key), "The " + lang + " language file must name " + key);
             }
@@ -624,11 +669,11 @@ public final class PortSmokeTest {
         // Inside the fluid_pool structure, on its stone floor, so neighbouring tests and falls cannot move the mobs
         var cold = new BlockPos(1, 1, 1);
         var hot = new BlockPos(1, 1, 4);
-        helper.setBlock(cold, BuiltInRegistries.BLOCK.getValue(core("gelid_cryotheum")));
-        helper.setBlock(hot, BuiltInRegistries.BLOCK.getValue(core("blazing_pyrotheum")));
+        helper.setBlock(cold, BuiltInRegistries.BLOCK.getValue(Chemistry.id("gelid_cryotheum")));
+        helper.setBlock(hot, BuiltInRegistries.BLOCK.getValue(Chemistry.id("blazing_pyrotheum")));
         var frozen = helper.spawn(EntityType.IRON_GOLEM, cold);
         var burnt = helper.spawn(EntityType.IRON_GOLEM, hot);
-        var plasma = ResourceKey.create(Registries.DAMAGE_TYPE, core("blazing_plasma"));
+        var plasma = ResourceKey.create(Registries.DAMAGE_TYPE, Chemistry.id("blazing_pyrotheum"));
         // A mob in Blazing Pyrotheum also catches fire, so its last damage may be plain burning: check every damage
         var frozenBy = trackDamage(frozen);
         var burntBy = trackDamage(burnt);
@@ -662,7 +707,11 @@ public final class PortSmokeTest {
     }
 
     private static JsonObject readLang(String lang) {
-        var path = "/assets/" + GtoceumCore.ID + "/lang/" + lang + ".json";
+        return readLang(GtoceumCore.ID, lang);
+    }
+
+    private static JsonObject readLang(String modId, String lang) {
+        var path = "/assets/" + modId + "/lang/" + lang + ".json";
         try (var stream = PortSmokeTest.class.getResourceAsStream(path)) {
             if (stream == null) {
                 throw new IllegalStateException("Missing " + path);

@@ -19,12 +19,10 @@ import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
-import net.minecraft.world.level.block.Blocks;
 
 import static dev.gtoceum.core.common.data.GTORecipeTypes.CHEMICAL_BATH_RECIPES;
 
 final class ChemicalBath {
-
     public static void init() {
         CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("petri_dish"))
                 .inputItems(GTOItems.CONTAMINATED_PETRI_DISH)
@@ -32,34 +30,6 @@ final class ChemicalBath {
                 .inputFluids(GTOMaterials.PiranhaSolution, 100)
                 .cleanroom(CleanroomType.CLEANROOM)
                 .duration(25).EUt(30).save(CoreRecipes.output());
-
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("naquadria_sulfate_dust"))
-                .inputItems(TagPrefix.dust, GTMaterials.Sodium, 6)
-                .inputFluids(GTOMaterials.AcidicNaquadriaCaesiumfluoride, 3000)
-                .outputItems(TagPrefix.dust, GTMaterials.NaquadriaSulfate, 6)
-                .outputItems(TagPrefix.dust, GTMaterials.TriniumSulfide, 2)
-                .outputItems(TagPrefix.dust, GTOMaterials.SodiumFluoride, 8)
-                .outputItems(TagPrefix.dust, GTOMaterials.SodiumSulfate, 7)
-                .chancedOutput(TagPrefix.dust, GTMaterials.Caesium, 8000)
-                .EUt(120)
-                .duration(200)
-                .save(CoreRecipes.output());
-
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("caesium_hydroxide_dust"))
-                .inputItems(TagPrefix.dust, GTMaterials.Caesium, 2)
-                .inputFluids(GTMaterials.HydrogenPeroxide, 1000)
-                .outputItems(TagPrefix.dust, GTOMaterials.CaesiumHydroxide, 6)
-                .EUt(120)
-                .duration(180)
-                .save(CoreRecipes.output());
-
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("glucose"))
-                .inputItems(TagPrefix.gem, GTMaterials.Sugar, 2)
-                .inputFluids(GTMaterials.Water, 1000)
-                .outputItems(TagPrefix.dust, GTOMaterials.Glucose, 24)
-                .EUt(480)
-                .duration(300)
-                .save(CoreRecipes.output());
 
         CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("kevlar_plate"))
                 .inputItems(GTOItems.WOVEN_KEVLAR)
@@ -96,14 +66,6 @@ final class ChemicalBath {
                 .dimension(dev.gtoceum.core.ae.AncientWorld.DIMENSION)
                 .save(CoreRecipes.output());
 
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("end_stone"))
-                .inputItems(Blocks.ANDESITE.asItem())
-                .inputFluids(GTMaterials.LiquidEnderAir, 1000)
-                .outputItems(TagPrefix.rock, GTMaterials.Endstone)
-                .EUt(480)
-                .duration(800)
-                .save(CoreRecipes.output());
-
         CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("resonating_gem"))
                 .inputItems(TagPrefix.gemExquisite, GTOMaterials.Resonarium)
                 .inputFluids(GTOMaterials.LiquidStarlight, 1000)
@@ -111,22 +73,6 @@ final class ChemicalBath {
                 .EUt(31457280)
                 .duration(400)
                 .cleanroom(CleanroomType.CLEANROOM)
-                .save(CoreRecipes.output());
-
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("leached_turpentine"))
-                .inputItems(Blocks.DARK_OAK_LOG.asItem(), 16)
-                .inputFluids(GTMaterials.Naphtha, 1000)
-                .outputFluids(GTOMaterials.LeachedTurpentine.getFluid(1000))
-                .EUt(480)
-                .duration(80)
-                .save(CoreRecipes.output());
-
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("sculk_vein"))
-                .inputItems(Blocks.VINE.asItem())
-                .inputFluids(GTMaterials.EchoShard, 10)
-                .outputItems(Blocks.SCULK_VEIN.asItem())
-                .EUt(120)
-                .duration(200)
                 .save(CoreRecipes.output());
 
         CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("x_ray_waveguide"))
@@ -138,45 +84,12 @@ final class ChemicalBath {
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("netherrack"))
-                .inputItems(Blocks.GRANITE.asItem())
-                .inputFluids(GTMaterials.LiquidNetherAir, 1000)
-                .outputItems(TagPrefix.rock, GTMaterials.Netherrack)
-                .EUt(120)
-                .duration(800)
-                .save(CoreRecipes.output());
-
         CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("x_ray_mirror_plate"))
                 .inputItems(TagPrefix.plate, GTMaterials.Graphene)
                 .inputFluids(GTOMaterials.IridiumTrichlorideSolution, 100)
                 .outputItems(GTOItems.X_RAY_MIRROR_PLATE)
                 .EUt(2000000)
                 .duration(240)
-                .cleanroom(CleanroomType.CLEANROOM)
-                .save(CoreRecipes.output());
-
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("black_candle"))
-                .inputItems(Blocks.TRIPWIRE.asItem())
-                .inputFluids(GTMaterials.Oil, 100)
-                .outputItems(Blocks.BLACK_CANDLE.asItem())
-                .EUt(120)
-                .duration(200)
-                .save(CoreRecipes.output());
-
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("ash_leaching_solution"))
-                .inputItems(TagPrefix.dust, GTMaterials.Ash, 12)
-                .inputFluids(GTMaterials.SulfuricAcid, 1000)
-                .outputFluids(GTOMaterials.AshLeachingSolution.getFluid(1000))
-                .EUt(120)
-                .duration(400)
-                .save(CoreRecipes.output());
-
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("fullerene_polymer_matrix_pulp_dust"))
-                .inputItems(TagPrefix.dust, GTOMaterials.PalladiumFullereneMatrix)
-                .inputFluids(GTOMaterials.PCBs, 1000)
-                .outputItems(TagPrefix.dust, GTOMaterials.FullerenePolymerMatrixPulp, 2)
-                .EUt(8000000)
-                .duration(40)
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
@@ -279,15 +192,6 @@ final class ChemicalBath {
                 .inputFluids(GTOMaterials.PhototuningAgent, 12000)
                 .EUt(520000)
                 .duration(520)
-                .save(CoreRecipes.output());
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("platinum_sdb_resin_dust"))
-                .inputItems(TagPrefix.dust, GTOMaterials.SDBHICResin)
-                .outputItems(TagPrefix.dust, GTOMaterials.PlatinumSDBResin)
-                .inputFluids(GTOMaterials.ChloroplatinicAcid, 1000)
-                .inputFluids(com.gregtechceu.gtceu.common.data.GTMaterials.Hydrogen.getFluid(2000))
-                .outputFluids(GTMaterials.HydrochloricAcid.getFluid(6000))
-                .EUt(488)
-                .duration(1024)
                 .save(CoreRecipes.output());
     }
 }

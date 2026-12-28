@@ -286,8 +286,8 @@ final class SupplyAudit {
                 var feed = new ArrayList<>(edge.inputs);
                 feed.add(Set.of("gtoceum_core:water_purification_plant"));
                 feed.add(Set.of("gtoceum_core:flocculation_purification_unit"));
-                feed.add(Set.of("fluid/gtoceum_core:poly_aluminium_chloride"));
-                cycles.add(new Edge("controller/flocculation", feed, Set.of("fluid/gtoceum_core:flocculation_waste_solution")));
+                feed.add(Set.of("fluid/gregtech_chemistry:poly_aluminium_chloride"));
+                cycles.add(new Edge("controller/flocculation", feed, Set.of("fluid/gregtech_chemistry:flocculation_waste_solution")));
             } else if (edge.path.equals("fission_reactor/reactor_uranium_dual")) {
                 var feed = new ArrayList<>(edge.inputs);
                 feed.add(Set.of("gtoceum_core:fission_reactor"));
@@ -296,7 +296,7 @@ final class SupplyAudit {
                 feed.add(Set.of("fluid/gtceu:sodium_potassium"));
                 for (String state : List.of("hot", "supercritical"))
                     cycles.add(new Edge("controller/fission_" + state, feed,
-                            Set.of("fluid/gtoceum_core:" + state + "_sodium_potassium")));
+                            Set.of("fluid/gregtech_chemistry:" + state + "_sodium_potassium")));
             }
         }
         // The bank issues membership cards when it is used.
@@ -338,9 +338,9 @@ final class SupplyAudit {
             }
         }
         if (Boolean.getBoolean("gtoceum.smoke.reload")) {
-            for (String key : List.of("fluid/gtoceum_core:isobutylene", "gtoceum_core:dicarboxy_biphenyl_dust",
-                    "gtoceum_core:saturn_ring_grunt", "fluid/gtoceum_core:flocculation_waste_solution",
-                    "fluid/gtoceum_core:hot_sodium_potassium", "fluid/gtoceum_core:supercritical_sodium_potassium"))
+            for (String key : List.of("fluid/gtoceum_core:isobutylene", "gregtech_chemistry:dicarboxy_biphenyl_dust",
+                    "gtoceum_core:saturn_ring_grunt", "fluid/gregtech_chemistry:flocculation_waste_solution",
+                    "fluid/gregtech_chemistry:hot_sodium_potassium", "fluid/gregtech_chemistry:supercritical_sodium_potassium"))
                 helper.assertTrue(supplied.contains(key), "Missing baseline industrial route for " + key);
         }
         var gaps = new TreeSet<String>();
@@ -410,10 +410,13 @@ final class SupplyAudit {
                             "Unresolved assembly cycle in " + edge.path + " through " + choices);
                 }
             }
+            String catalyst = "gregtech_chemistry:dmap_catalyst";
+            helper.assertTrue(produced.contains(catalyst) && !roots.contains(catalyst) && supplied.contains(catalyst),
+                    "Missing chemical catalyst route for " + catalyst);
             for (String key : List.of("fluid/aether", "fluid/salamander", "fluid/infinity", "fluid/spacetime",
                     "exotic_mainframe", "resonating_gem", "soul_crystal_gem", "abyssalalloy_plate",
                     "cosmic_mainframe", "timepiece", "hyperdimensional_drone", "magnesium_oxide_ceramic_flake",
-                    "legendarium_superconductor_base", "dmap_catalyst", "eschericia_petri_dish",
+                    "legendarium_superconductor_base", "eschericia_petri_dish",
                     "hyperthermophilic_archaeon_dish", "woven_kevlar", "bedrock_drill", "superheavy_mix_dust",
                     "fluid/blazecube_plasma", "fluid/dragon_breath")) {
                 String id = key.startsWith("fluid/") ? "fluid/gtoceum_core:" + key.substring(6) : "gtoceum_core:" + key;

@@ -47,7 +47,6 @@ import com.gregtechceu.gtceu.common.data.GTMedicalConditions;
 
 import dev.gtoceum.core.api.data.material.GTOMaterialFlags;
 import dev.gtoceum.core.api.data.material.GTOMaterialIconSet;
-import dev.gtoceum.core.common.data.GTOFluidStorageKey;
 import dev.gtoceum.core.common.data.GTOMaterials;
 
 import static com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags.*;
@@ -140,7 +139,6 @@ public final class GTMaterialExtend {
         flags(Ruby, GENERATE_ARTIFICIAL_GEM);
         flags(Emerald, GENERATE_ARTIFICIAL_GEM);
         flags(YttriumBariumCuprate, DISABLE_ALLOY_PROPERTY);
-        flags(Polybenzimidazole, GENERATE_ION_MEMBRANE);
         flags(IncoloyMA956, GENERATE_GEAR);
         // Steam bath, ore washer and separator recipes use these rubber forms.
         flags(Rubber, GENERATE_BOLT_SCREW, GENERATE_GEAR);
@@ -158,7 +156,6 @@ public final class GTMaterialExtend {
                 GTToolType.WIRE_CUTTER_HV, GTToolType.WIRE_CUTTER_IV).enchantability(14)
                 .addTypes(GTToolType.MORTAR).build());
         replace(Platinum, BLAST, new BlastProperty(1810, BlastProperty.GasTier.MID, 480, 820, 120, 110));
-        flags(Graphene, GENERATE_ION_MEMBRANE);
         flags(RedAlloy, GENERATE_SPRING_SMALL);
         flags(Lead, GENERATE_ZIRCONIUM_CARBIDE_TARGET);
         flags(Bismuth, GENERATE_ZIRCONIUM_CARBIDE_TARGET);
@@ -171,12 +168,7 @@ public final class GTMaterialExtend {
         }
         flags(Californium, GENERATE_BERYLLIUM_TARGET);
         flags(Einsteinium, GENERATE_BERYLLIUM_TARGET);
-        for (var catalyst : List.of(PhosphorusPentoxide, Iodine, Magnesium, Hafnium, Bismuth, Tin, Rhenium, Zinc,
-                Nickel, Copper, OsmiumTetroxide, Ferrosilite, Silver, Platinum, Palladium)) {
-            flags(catalyst, GENERATE_CATALYST);
-        }
         RhodiumPlatedPalladium.removeProperty(BLAST);
-        flags(Brass, GENERATE_CATALYST);
         flags(HastelloyC276, GENERATE_ROTOR);
         flags(Steel, GENERATE_COMPONENT);
         flags(Aluminium, GENERATE_COMPONENT);
@@ -216,7 +208,6 @@ public final class GTMaterialExtend {
         }
         flags(RadAway, DISABLE_DECOMPOSITION);
         flags(Platinum, GENERATE_SPRING);
-        flags(Polytetrafluoroethylene, GENERATE_ION_MEMBRANE);
         flags(Chromium, GENERATE_GEAR);
         flags(Naquadah, GENERATE_NANITES, GENERATE_FRAME);
         flags(NaquadahAlloy, GENERATE_FINE_WIRE);
@@ -344,15 +335,6 @@ public final class GTMaterialExtend {
             plasma(plasma);
         }
 
-        highPressureGas(Oxygen, HighPressureOxygen);
-        highPressureGas(Hydrogen, HighPressureHydrogen);
-        highPressureGas(Nitrogen, HighPressureNitrogen);
-        highPressureGas(Steam, HighPressureSteam);
-        highPressureGas(Helium, HighPressureHelium);
-        highPressureGas(Neon, HighPressureNeon);
-        highPressureGas(Argon, HighPressureArgon);
-        highPressureGas(Krypton, HighPressureKrypton);
-
         for (var carcinogen : List.of(Americium, Naquadah, Dubnium, Praseodymium, Promethium, Protactinium,
                 Neptunium, Curium, Berkelium, Einsteinium, Californium, Fermium, Mendelevium, Rubidium)) {
             carcinogen(carcinogen, HazardProperty.HazardTrigger.ANY, 1);
@@ -402,10 +384,6 @@ public final class GTMaterialExtend {
         if (fluid.getQueuedBuilder(key) == null) {
             fluid.enqueueRegistration(key, builder);
         }
-    }
-
-    private static void highPressureGas(MaterialRegistryEntry material, MaterialRegistryEntry highPressure) {
-        material.getPropertyOrThrow(FLUID).store(GTOFluidStorageKey.HIGH_PRESSURE_GAS, highPressure::getFluid, null);
     }
 
     /** Sets a property, replacing the material's own. */

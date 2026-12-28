@@ -11,6 +11,7 @@
 //   out.
 package dev.gtoceum.core.common.machine.multiblock.water;
 
+import cc.aoii.chemistry.machine.water.Purification;
 import dev.gtoceum.core.api.machine.multiblock.IDisplayWindow;
 import dev.gtoceum.core.api.machine.multiblock.IOwnRecipeModifier;
 import dev.gtoceum.core.api.machine.multiblock.SyncedText;
@@ -69,7 +70,7 @@ public abstract class WaterPurificationUnitMachine extends WorkableMultiblockMac
     public static final String PARALLEL = "gtoceum_core.machine.water_purification_unit.parallel";
     public static final String PARALLEL_TIP = "gtoceum_core.machine.water_purification_unit.parallel_tip";
     /** One parallel is this much water a cycle. */
-    public static final int MB_PER_PARALLEL = 1000;
+    public static final int MB_PER_PARALLEL = Purification.BATCH_MB;
     public static final int MAX_UNIT_PARALLEL = Integer.MAX_VALUE / MB_PER_PARALLEL;
     private static final int MAX_READOUTS = 4;
 
@@ -125,7 +126,7 @@ public abstract class WaterPurificationUnitMachine extends WorkableMultiblockMac
 
     /** The water a cycle may take, in mB: what the plant's remaining energy pays for, up to the unit's parallel. */
     protected long parallel() {
-        return Math.clamp((budget << 1) / multiple, 0L, (long) unitParallel * MB_PER_PARALLEL);
+        return Purification.throughput(budget, multiple, unitParallel);
     }
 
     /** The most water a cycle takes, in buckets. */
@@ -184,7 +185,7 @@ public abstract class WaterPurificationUnitMachine extends WorkableMultiblockMac
     }
 
     protected void calculateVoltage(long input) {
-        eut = input * multiple / 2;
+        eut = Purification.power(input, multiple);
     }
 
     /** Whether the hatches can run the recipe. */

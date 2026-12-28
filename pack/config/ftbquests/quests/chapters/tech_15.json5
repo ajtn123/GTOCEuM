@@ -607,7 +607,7 @@
           "id": "0000000000AF301D",
           "type": "item",
           "item": {
-            "id": "gtoceum_core:radox_ingot",
+            "id": "gregtech_chemistry:radox_ingot",
             "count": 1
           },
           "count": 8,

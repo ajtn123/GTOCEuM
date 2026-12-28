@@ -3,6 +3,7 @@ import json
 import re
 import unittest
 from io import BytesIO
+from unittest.mock import patch
 from zipfile import ZipFile
 from collections import Counter
 
@@ -168,6 +169,11 @@ class MineralogyResourceTests(unittest.TestCase):
                                   'gtoceum/alfheim': 7, 'gtoceum/stellaris': 80})
         with self.assertRaisesRegex(ValueError, 'No Mineralogy resource path'):
             mineralogy.packaged_path(self.resources / 'unknown/iron.json')
+
+    def test_rejects_overlapping_resource_paths(self):
+        with patch.dict(mineralogy.resource_paths()['paths'], {'reservoirs/.*': 'conflicting_namespace'}):
+            with self.assertRaisesRegex(ValueError, 'Conflicting Mineralogy resource paths'):
+                mineralogy.packaged_path(self.resources / 'reservoirs/overworld/oil.json')
 
     def test_vein_labels_use_the_registry_id(self):
         root = self.resources / 'veins'

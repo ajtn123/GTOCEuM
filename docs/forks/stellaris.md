@@ -8,8 +8,9 @@
 | --- | --- |
 | Stellaris | The rocket and its modules, Earth, Earth orbit, the Moon, Mars, planet records, oxygen, gravity |
 | Far Orbits | Twelve worlds with orbits, terrain, blocks, skies and planet records. It only needs Stellaris and may be released on its own. |
-| GregTech Mineralogy | GT8 ore blocks, veins, Moon Cheese, Solar Surface Tartarite and Saturn Ring deposits. |
-| Core | Drives, fuels and their tiers, surveys, travel rules, bedrock fluids, suits, space machines, recipes and research. Core activates the pack's ore profiles. |
+| GregTech Mineralogy | GT8 ore blocks, veins, Moon Cheese, special deposits, lakes, reservoirs and atmospheric collection. |
+| GregTech Chemistry | GT material fluids, buckets, display names and industrial processing. |
+| Core | Drives, fuels and their tiers, surveys, travel rules, suits, space machines, recipes and research. Core activates the pack's ore profiles. |
 
 ## Decisions
 
@@ -24,7 +25,8 @@
 - The server accepts any world and charges the same fuel for each. Core adds the checks and the fuels.
 - **Shield Module:** Stellaris wants one for Mars, and it only comes from chests of rare moon spheres. Core's [Mars record](../../core/src/main/resources/space/stellaris/data/stellaris/planets/mars.json) leaves it out.
 - **Blender renderer:** the release forgets its model layer on NeoForge, so every resource reload fails and Minecraft drops the resource packs. `CoreClientEvents` registers it. Remove that when a release has the fix.
-- **Oil lakes** appear in the Overworld, about one in 300 chunks. The pack does not need them.
+- **Oil lakes** keep their original placement rules and use GT8 oil. Mineralogy replaces the lake features and disables the pumpjack's separate roll in the pack. GT8 rigs extract from Mineralogy's bedrock reservoirs.
+- **Oxygen** goes directly from a GT electrolyzer into life support. Chemistry also redirects hydrogen, oil, diesel, fuel and both lunar fluids, including native loot and tags. It removes duplicate processing and pumpjack recipes. The eight drive fuel requirements still belong to Core.
 - Its development branch prepares 2.1 with server checks and fuel by distance. Compare them with core's rules when it is out.
 
 ## Far Orbits

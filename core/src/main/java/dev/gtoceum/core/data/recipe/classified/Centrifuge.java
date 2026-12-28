@@ -13,7 +13,6 @@ package dev.gtoceum.core.data.recipe.classified;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
-import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -27,7 +26,6 @@ import static com.gregtechceu.gtceu.api.data.tag.TagPrefix.dust;
 import static dev.gtoceum.core.common.data.GTORecipeTypes.CENTRIFUGE_RECIPES;
 
 final class Centrifuge {
-
     public static void init() {
         CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("depleted_reactor_thorium_simple"))
                 .inputItems(GTOItems.DEPLETED_REACTOR_THORIUM_SIMPLE)
@@ -104,13 +102,6 @@ final class Centrifuge {
                 .duration(80)
                 .save(CoreRecipes.output());
 
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("superheavyradox"))
-                .inputFluids(GTOMaterials.SuperHeavyRadox, 1000)
-                .outputFluids(GTOMaterials.HeavyRadox.getFluid(2000))
-                .EUt(1966080)
-                .duration(200)
-                .save(CoreRecipes.output());
-
         CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("depleted_reactor_uranium_simple"))
                 .inputItems(GTOItems.DEPLETED_REACTOR_URANIUM_SIMPLE)
                 .outputItems(GTOItems.REACTOR_FUEL_ROD)
@@ -159,39 +150,6 @@ final class Centrifuge {
                 .duration(200)
                 .save(CoreRecipes.output());
 
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("iodine_dust"))
-                .inputFluids(GTOMaterials.IodineContainingSlurry, 1000)
-                .outputItems(dust, GTMaterials.Iodine)
-                .outputItems(dust, GTMaterials.RockSalt, 2)
-                .EUt(120)
-                .duration(200)
-                .save(CoreRecipes.output());
-
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("actinium_radium_nitrate_solution"))
-                .notConsumable(dust, GTOMaterials.TrifluoroaceticPhosphateEster)
-                .inputFluids(GTOMaterials.ActiniumRadiumNitrateSolution, 13000)
-                .outputItems(dust, GTOMaterials.ActiniumNitrate, 26)
-                .outputItems(dust, GTOMaterials.RadiumNitrate, 27)
-                .chancedOutput(dust, GTMaterials.Francium, 4, 2500)
-                .chancedOutput(dust, GTMaterials.Thorium, 2500)
-                .chancedOutput(dust, GTMaterials.Protactinium, 2, 2500)
-                .chancedOutput(dust, GTMaterials.Radium, 2500)
-                .outputFluids(GTMaterials.Water.getFluid(13000))
-                .EUt(480)
-                .duration(160)
-                .save(CoreRecipes.output());
-
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("uranium_sulfate_waste_solution"))
-                .inputFluids(GTOMaterials.UraniumSulfateWasteSolution, 1000)
-                .outputItems(TagPrefix.dustTiny, GTMaterials.Lead)
-                .outputItems(TagPrefix.dustTiny, GTMaterials.Barium)
-                .outputItems(TagPrefix.dustTiny, GTMaterials.Strontium)
-                .outputItems(TagPrefix.dustTiny, GTMaterials.Radium)
-                .outputFluids(GTMaterials.DilutedSulfuricAcid.getFluid(1000))
-                .EUt(480)
-                .duration(500)
-                .save(CoreRecipes.output());
-
         CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("depleted_reactor_mox_dual"))
                 .inputItems(GTOItems.DEPLETED_REACTOR_MOX_DUAL)
                 .outputItems(GTOItems.REACTOR_FUEL_ROD, 2)
@@ -208,18 +166,6 @@ final class Centrifuge {
                 .outputFluids(GTOMaterials.Ytterbium178.getFluid(288))
                 .EUt(1920)
                 .duration(290)
-                .save(CoreRecipes.output());
-
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("rare_earth_chlorides"))
-                .notConsumable(GTItems.ITEM_MAGNET_HV.asItem())
-                .inputFluids(GTOMaterials.RareEarthChlorides, 2000)
-                .outputFluids(GTOMaterials.LaNdOxidesSolution.getFluid(250))
-                .outputFluids(GTOMaterials.SmGdOxidesSolution.getFluid(250))
-                .outputFluids(GTOMaterials.TbHoOxidesSolution.getFluid(250))
-                .outputFluids(GTOMaterials.ErLuOxidesSolution.getFluid(250))
-                .outputFluids(GTMaterials.HydrochloricAcid.getFluid(1000))
-                .EUt(480)
-                .duration(200)
                 .save(CoreRecipes.output());
 
         CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("quark_gluon"))
@@ -296,24 +242,6 @@ final class Centrifuge {
                 .chancedOutput(new ItemStack(GTOItems.NUCLEAR_WASTE.asItem(), 4), 3600)
                 .EUt(480)
                 .duration(80)
-                .save(CoreRecipes.output());
-
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("heavily_fluorinated_trinium_solution"))
-                .inputFluids(GTOMaterials.HeavilyFluorinatedTriniumSolution, 8000)
-                .outputItems(dust, GTOMaterials.TriniumTetrafluoride, 60)
-                .outputFluids(GTMaterials.Fluorine.getFluid(16000))
-                .outputFluids(GTOMaterials.Perfluorobenzene.getFluid(2000))
-                .EUt(30720)
-                .duration(350)
-                .save(CoreRecipes.output());
-
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("water_gas"))
-                .inputFluids(GTOMaterials.WaterGas, 1000)
-                .outputFluids(GTMaterials.Hydrogen.getFluid(900))
-                .outputFluids(GTMaterials.CarbonMonoxide.getFluid(800))
-                .outputFluids(GTMaterials.CoalGas.getFluid(10))
-                .EUt(7)
-                .duration(380)
                 .save(CoreRecipes.output());
 
         CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("blood"))

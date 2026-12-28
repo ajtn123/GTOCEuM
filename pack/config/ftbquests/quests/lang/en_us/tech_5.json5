@@ -36,7 +36,7 @@
   ],
   "quest.0000000000A5100A.title": "Dressed for vacuum",
   "quest.0000000000A5100A.quest_desc": [
-    "Put the oxygen module into the helmet and fill it. On circuit 1, a mixer turns 1,000 mB of oxygen into 1,000 mB of breathable oxygen.",
+    "Install the oxygen module in your helmet. Electrolyze water and fill the module directly with the oxygen.",
     "The first module holds 1,200 mB. Watch it, and stay near the rocket on the first trip."
   ],
   "quest.0000000000A5100B.title": "Earth orbit",

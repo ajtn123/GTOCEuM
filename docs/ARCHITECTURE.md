@@ -15,9 +15,29 @@
 
 - **Core** has the gameplay that public interfaces allow. [`GtoceumCore`](../core/src/main/java/dev/gtoceum/core/GtoceumCore.java) registers its content, [`CoreGTAddon`](../core/src/main/java/dev/gtoceum/core/CoreGTAddon.java) connects it to GregTech.
 - **A fork's `-gto` branch** has what must change inside that mod: a small hook, or behavior that GTO changed in it. Do not use mixins in core for our own forks.
-- **Ars Meteorites, Far Orbits and GregTech Mineralogy** use their regular branches.
+- **Ars Meteorites, Far Orbits, GregTech Chemistry and GregTech Mineralogy** use their regular branches.
 - **An add-on** is right for content that works without core, such as Far Orbits' worlds.
 - **Data packs and settings** in `pack/` are enough for many changes.
+
+### Chemistry and natural fluids
+
+[GregTech Chemistry](../mods/gregtech-chemistry/README.md) and [GregTech Mineralogy](../mods/gregtech-mineralogy/README.md)
+both depend on GT8. Core loads after both and supplies research, equipment layouts, progression and
+cross-mod recipes.
+
+| Change | Where to edit |
+| --- | --- |
+| Chemical definitions, secondary phases and reactions | [Chemistry](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry) |
+| Casings, parts, membrane wear, catalyst hatches and water stages | [Chemistry machines](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/machine) |
+| Reservoir yields, lake placement and air collection | [Mineralogy resources](../mods/gregtech-mineralogy/src/main/resources) and [Atmospheres](../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/Atmospheres.java) |
+| Material registration, fluid transport, saved fields and depletion | [GT8](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/api) |
+| Progression and recipe output | [CoreChemistry](../core/src/main/java/dev/gtoceum/core/common/recipe/CoreChemistry.java) and [AtmosphericRecipes](../core/src/main/java/dev/gtoceum/core/api/space/AtmosphericRecipes.java) |
+
+GT8 retains its native chemistry and default deposit pack if their respective providers are absent.
+Chemistry's optional [mixins](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/integration)
+bind Stellaris and Extra Botany to GT fluids. Mineralogy suppresses the separate Stellaris oil roll.
+Water, lava and NeoForge milk retain their native implementations. GT8 associates them with materials
+and supplies the potion fluid, whose contents travel on individual fluid stacks.
 
 ### Ore generation
 

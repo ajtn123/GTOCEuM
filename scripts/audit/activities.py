@@ -298,7 +298,7 @@ def mines(data, source):
 def flights(graph, data, source):
     launch = group('stellaris:', 'rocket rocket_launch_pad space_suit_helmet space_suit_chestplate '
                    'space_suit_leggings space_suit_boots space_suit_oxygen_module_tier_1 fluid_cell')
-    launch += ['fluid/stellaris:oxygen', GT + 'mv_scanner']
+    launch += ['fluid/gtceu:oxygen', GT + 'mv_scanner']
     specials = {'saturn_ring': 'debris_deflector', 'solar_surface': 'thermal_radiation_shield'}
     source('earth_orbit', ['visit/stellaris:earth_orbit'], *launch, CORE + 'rocket_drive_1',
            graph['drives']['1']['fuel'])

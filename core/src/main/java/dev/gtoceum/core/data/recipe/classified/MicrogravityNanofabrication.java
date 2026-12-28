@@ -21,7 +21,6 @@ import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.machines.MultiBlockD;
 import dev.gtoceum.core.common.data.machines.MultiBlockG;
 import dev.gtoceum.core.common.data.machines.MultiBlockI;
-import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import static com.gregtechceu.gtceu.api.GTValues.UHV;
@@ -95,7 +94,7 @@ public class MicrogravityNanofabrication {
                 .inputItems(TagPrefix.wireFine, GTOMaterials.AbyssalAlloy, 16)
                 .outputItems(MultiBlockI.LARGE_ALGAE_FARM)
                 .inputFluids(GTOMaterials.MutatedLivingSolder, 6000)
-                .inputFluids(new FluidStack((Fluid) GTOFluids.DEW_OF_THE_VOID.getSource(), (int) (10000)))
+                .inputFluids(new FluidStack(GTOFluids.DEW_OF_THE_VOID.getFluid(), (int) (10000)))
                 .EUt(VA[UHV])
                 .duration(200)
                 .save(CoreRecipes.output());

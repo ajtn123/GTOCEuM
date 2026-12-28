@@ -22,7 +22,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Arrays;
 import java.util.List;
 
-/** Bind Mineralogy's ore catalog to the pack's destinations. Core's planetary packs carry bedrock fluids. */
+/** Bind Mineralogy's ore catalog to the pack's destinations. Mineralogy also supplies planetary reservoirs. */
 public final class PlanetaryOres {
     private static final OreLayers LAYERS = new OreLayers();
 
@@ -32,13 +32,10 @@ public final class PlanetaryOres {
         VeinPack.OVERWORLD.add(event);
         VeinPack.STELLARIS.add(event);
         VeinPack.ALFHEIM.add(event);
-        if (SpaceBody.MOON.installed()) deposits(event, "stellaris");
-        if (SpaceBody.IO.installed()) deposits(event, "stellaris_far_orbits");
-    }
-
-    private static void deposits(AddPackFindersEvent event, String name) {
-        event.addPackFinders(GtoceumCore.id("space/" + name), PackType.SERVER_DATA,
-                Component.literal("GTOCEuM planetary deposits (" + name + ")"), PackSource.BUILT_IN, true, Pack.Position.TOP);
+        if (SpaceBody.MOON.installed()) {
+            event.addPackFinders(GtoceumCore.id("space/stellaris"), PackType.SERVER_DATA,
+                    Component.literal("GTOCEuM planet records"), PackSource.BUILT_IN, true, Pack.Position.TOP);
+        }
     }
 
     public static void init() {

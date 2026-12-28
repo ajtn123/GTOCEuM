@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.api.space;
 
+import cc.aoii.chemistry.material.ChemicalMaterials;
+
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableLaserContainer;
@@ -14,7 +16,6 @@ import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.machines.GTResearchMachines;
 import com.gregtechceu.gtceu.common.machine.multiblock.electric.research.HPCAMachine;
 import dev.gtoceum.core.MachinePortTest;
-import dev.gtoceum.core.common.data.GTOFluids;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -37,7 +38,7 @@ public final class DysonTest {
                 var logic = station.getRecipeLogic();
                 logic.findAndHandleRecipe();
                 helper.assertFalse(logic.isWorking(), "Dry receiver started");
-                SatelliteCenterTest.fill(station, new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), 1));
+                SatelliteCenterTest.fill(station, new FluidStack(ChemicalMaterials.GELID_CRYOTHEUM.getFluid(), 1));
                 var energy = station.getEnergyContainer();
                 energy.changeEnergy(-energy.getEnergyStored());
                 logic.findAndHandleRecipe();
@@ -139,7 +140,7 @@ public final class DysonTest {
         long stored = array.getEnergyContainer().getEnergyStored();
         int initialCoolant = coolant(array).tank.getFluidInTank(0).getAmount();
         array.tick();
-        SatelliteCenterTest.fill(station, new FluidStack(GTOFluids.GELID_CRYOTHEUM.get().getSource(), 316));
+        SatelliteCenterTest.fill(station, new FluidStack(ChemicalMaterials.GELID_CRYOTHEUM.getFluid(), 316));
         emitter.changeEnergy(-emitter.getEnergyStored());
         helper.assertTrue(array.requestCWUt(9153, false) == 9153, "Reserve competing optical load");
         logic.findAndHandleRecipe();

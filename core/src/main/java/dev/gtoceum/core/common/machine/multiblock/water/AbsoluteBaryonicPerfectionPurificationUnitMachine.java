@@ -8,6 +8,7 @@
 //   left out; the controller's redstone signal names the pair.
 package dev.gtoceum.core.common.machine.multiblock.water;
 
+import cc.aoii.chemistry.machine.water.Purification;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 
@@ -57,7 +58,7 @@ public final class AbsoluteBaryonicPerfectionPurificationUnitMachine extends Wat
     private List<ItemStack> outputs = new ArrayList<>();
 
     public AbsoluteBaryonicPerfectionPurificationUnitMachine(BlockEntityCreationInfo info) {
-        super(info, 128);
+        super(info, Purification.Stage.BARYONIC.powerFactor());
     }
 
     /** The six quark releasing catalysts. */
@@ -96,8 +97,7 @@ public final class AbsoluteBaryonicPerfectionPurificationUnitMachine extends Wat
     /** The signal that names the pair: one of 15 values from 1, or 0 when there is none to find. */
     public int signal() {
         if (successful || catalyst1 == NONE || catalyst2 == NONE || getRecipeLogic().getLastRecipe() == null) return 0;
-        int low = Math.min(catalyst1, catalyst2);
-        return low * 5 - low * (low - 1) / 2 + Math.abs(catalyst1 - catalyst2);
+        return Purification.pairSignal(catalyst1, catalyst2);
     }
 
     @Override
@@ -162,12 +162,12 @@ public final class AbsoluteBaryonicPerfectionPurificationUnitMachine extends Wat
                 if (stack.isEmpty() || index < 0) continue;
                 int count = stack.getCount();
                 boolean pair = isPair(index);
-                if (!inputFluid(plasma, pair ? 144L : count * 144L)) return changed;
+                if (!inputFluid(plasma, (pair ? 1 : count) * Purification.PLASMA_PER_CATALYST)) return changed;
                 if (pair) {
                     inv.setStackInSlot(i, stack.copyWithCount(count - 1));
                     takeLast();
                     outputs.add(new ItemStack(GTOItems.UNALIGNED_QUARK_RELEASING_CATALYST.get(), 2));
-                    pendingMatter += 1000;
+                    pendingMatter += Purification.MATTER_PER_PAIR;
                     lastCatalyst = NONE;
                     successful = true;
                     flushMatter();
@@ -184,8 +184,7 @@ public final class AbsoluteBaryonicPerfectionPurificationUnitMachine extends Wat
     }
 
     private boolean isPair(int index) {
-        return lastCatalyst != NONE &&
-                (lastCatalyst == catalyst1 && index == catalyst2 || lastCatalyst == catalyst2 && index == catalyst1);
+        return Purification.paired(catalyst1, catalyst2, lastCatalyst, index);
     }
 
     private void takeLast() {
@@ -214,7 +213,7 @@ public final class AbsoluteBaryonicPerfectionPurificationUnitMachine extends Wat
     @Override
     public void afterWorking() {
         super.afterWorking();
-        if (successful) pendingWater += inputCount * 9 / 10;
+        if (successful) pendingWater += Purification.output(inputCount);
         successful = false;
         catalyst1 = NONE;
         catalyst2 = NONE;
