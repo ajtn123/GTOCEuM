@@ -79,6 +79,7 @@ public final class $ClassifiedRecipe {
         ImplosionCompressor.init();
         cc.aoii.chemistry.recipe.Dehydration.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         ArcGenerator.init();
+        cc.aoii.chemistry.recipe.Cooling.register(CoreChemistry.book());
         Vacuum.init();
         cc.aoii.chemistry.recipe.Cracking.register(CoreChemistry.book());
         FluidSolidfication.init();

@@ -23,11 +23,9 @@ import dev.gtoceum.core.common.data.GTOMaterials;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import static com.gregtechceu.gtceu.api.GTValues.*;
-import static com.gregtechceu.gtceu.common.data.GTMaterials.Oxygen;
 import static dev.gtoceum.core.common.data.GTORecipeTypes.VACUUM_RECIPES;
 
 final class Vacuum {
-
     public static void init() {
         VACUUM_RECIPES.recipeBuilder(CoreRecipes.id("frozen_pearl"))
                 .inputItems(TagPrefix.gem, GTMaterials.EnderPearl)
@@ -68,13 +66,6 @@ final class Vacuum {
                 .duration(180)
                 .save(CoreRecipes.output());
 
-        VACUUM_RECIPES.recipeBuilder(CoreRecipes.id("liquid_hydrogen"))
-                .inputFluids(GTOMaterials.HighPressureHydrogen, 1000)
-                .outputFluids(GTOMaterials.LiquidHydrogen.getFluid(1000))
-                .EUt(7680)
-                .duration(240)
-                .save(CoreRecipes.output());
-
         VACUUM_RECIPES.recipeBuilder(CoreRecipes.id("draconium_ingot"))
                 .inputItems(TagPrefix.ingotHot, GTOMaterials.Draconium)
                 .inputFluids(GTMaterials.Helium.getFluid(FluidStorageKeys.LIQUID, 1000))
@@ -84,31 +75,16 @@ final class Vacuum {
                 .duration(100)
                 .save(CoreRecipes.output());
 
-        VACUUM_RECIPES.recipeBuilder(CoreRecipes.id("liquid_oxygen"))
-                .inputFluids(GTOMaterials.HighPressureOxygen, 1000)
-                .outputFluids(Oxygen.getFluid(FluidStorageKeys.LIQUID, 1000))
-                .duration(240).EUt(VA[EV]).save(CoreRecipes.output());
-
-        VACUUM_RECIPES.recipeBuilder(CoreRecipes.id("liquid_nitrogen"))
-                .inputFluids(GTOMaterials.HighPressureNitrogen, 1000)
-                .outputFluids(GTOMaterials.LiquidNitrogen.getFluid(1000))
-                .duration(320).EUt(VA[EV]).save(CoreRecipes.output());
-
-        VACUUM_RECIPES.recipeBuilder(CoreRecipes.id("liquid_ammonia"))
-                .inputFluids(GTMaterials.Ammonia, 8000)
-                .outputFluids(GTOMaterials.LiquidAmmonia.getFluid(1000))
-                .duration(200).EUt(VA[HV]).save(CoreRecipes.output());
-
         VACUUM_RECIPES.recipeBuilder(CoreRecipes.id("stainless_steel_ingot"))
                 .outputItems(TagPrefix.ingot, GTMaterials.StainlessSteel)
-                .inputFluids(GTMaterials.StainlessSteel.getFluid(FluidStorageKeys.MOLTEN, 144))
+                .inputFluids(GTMaterials.StainlessSteel.getFluid(FluidStorageKeys.LIQUID, 144))
                 .EUt(120)
                 .duration(120)
                 .save(CoreRecipes.output());
 
         VACUUM_RECIPES.recipeBuilder(CoreRecipes.id("manganese_phosphide_ingot"))
                 .outputItems(TagPrefix.ingot, GTMaterials.ManganesePhosphide)
-                .inputFluids(GTMaterials.ManganesePhosphide.getFluid(FluidStorageKeys.MOLTEN, 144))
+                .inputFluids(GTMaterials.ManganesePhosphide.getFluid(FluidStorageKeys.LIQUID, 144))
                 .EUt(120)
                 .duration(80)
                 .save(CoreRecipes.output());
@@ -119,20 +95,6 @@ final class Vacuum {
                 .inputFluids(GTOMaterials.CoolantLiquid, 1000)
                 .EUt(7680)
                 .duration(400)
-                .save(CoreRecipes.output());
-
-        VACUUM_RECIPES.recipeBuilder(CoreRecipes.id("liquid_glacial_air"))
-                .inputFluids(GTOMaterials.GlacioAir.getFluid(FluidStorageKeys.GAS, 4000))
-                .outputFluids(GTOMaterials.GlacioAir.getFluid(FluidStorageKeys.LIQUID, 4000))
-                .EUt(1920)
-                .duration(160)
-                .save(CoreRecipes.output());
-
-        VACUUM_RECIPES.recipeBuilder(CoreRecipes.id("liquid_jupiter_air"))
-                .inputFluids(GTOMaterials.JupiterAir.getFluid(FluidStorageKeys.GAS, 4000))
-                .outputFluids(GTOMaterials.JupiterAir.getFluid(FluidStorageKeys.LIQUID, 4000))
-                .EUt(120)
-                .duration(160)
                 .save(CoreRecipes.output());
     }
 }

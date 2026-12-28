@@ -12,6 +12,11 @@ DATA = CORE_JAVA / 'common/data'
 RECIPES = CORE_JAVA / 'data/recipe'
 ADDON = chemistry.JAVA / 'recipe'
 ASSETS = chemistry.JAVA.parents[3] / 'resources'
+COMPACT_MACHINES = {
+    'retort': ('lv', 'mv'),
+    'evaporator': ('lv', 'mv', 'hv'),
+    'filter_press': ('lv', 'mv'),
+}
 
 
 def read_json(path):
@@ -57,6 +62,9 @@ class ChemistryIntegrationTests(unittest.TestCase):
         fields = chemistry.catalog()
         keys = [key for _, key in fields.values()]
         self.assertEqual(len(keys), len(set(keys)))
+        self.assertEqual(len(chemistry.slurries()), 4)
+        self.assertFalse(chemistry.slurries().intersection(keys))
+        keys.extend(chemistry.slurries())
         source = '\n'.join(path.read_text() for path in (DATA / 'material').glob('*.java'))
         refs = re.findall(r'(?m)^        (\w+) = (\w+)\.(\w+);', source)
         self.assertCountEqual([(field, group, field) for field, (group, _) in fields.items()],
@@ -117,6 +125,34 @@ class ChemistryIntegrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Duplicate catalog replacement'):
             chemistry.pack_recipes(source, original + builder(*ids[0]))
 
+    def test_cooling_uses_the_pack_pass_once_and_leaves_metal_casts_in_core(self):
+        source = 'classified/Vacuum.java'
+        loader = '        Vacuum.init();'
+        bound = chemistry.bind_process(loader, source)
+        self.assertEqual(bound, '        cc.aoii.chemistry.recipe.Cooling.register(CoreChemistry.book());\n' + loader)
+        with self.assertRaisesRegex(ValueError, 'one unbound Vacuum'):
+            chemistry.bind_process(bound, source)
+        self.assertIn(bound, (RECIPES / 'classified/$ClassifiedRecipe.java').read_text())
+
+        gas = ''.join(f'        {kind}.recipeBuilder(CoreRecipes.id("{path}"))\n'
+                      '                .duration(20).EUt(7).save(CoreRecipes.output());\n'
+                      for kind, path in sorted(chemistry.CATALOG_REPLACEMENTS[source]))
+        cast = ('        VACUUM_RECIPES.recipeBuilder(CoreRecipes.id("steel"))\n'
+                '                .inputFluids(GTMaterials.StainlessSteel.getFluid(FluidStorageKeys.MOLTEN, 144))\n'
+                '                .save(CoreRecipes.output());\n')
+        self.assertEqual(chemistry.pack_recipes(source, gas + cast), cast.replace('MOLTEN', 'LIQUID'))
+        self.assertNotIn('FluidStorageKeys.MOLTEN', (RECIPES / source).read_text())
+
+    def test_each_industrial_catalog_group_has_one_recipe_pass(self):
+        catalog = (chemistry.JAVA / 'reaction/ReactionCatalog.java').read_text()
+        groups = catalog.split('public enum Group {', 1)[1].split(';', 1)[0]
+        expected = Counter(group.strip() for group in groups.split(',') if group.strip() != 'BASE')
+        calls = Counter()
+        for module in chemistry.PROCESSES.values():
+            text = (ADDON / f'{module}.java').read_text()
+            calls.update(re.findall(r'ReactionRecipes\.industrial\(book, Group\.([A-Z_]+)\);', text))
+        self.assertEqual(calls, expected)
+
     def test_hatches_are_shared_and_core_registers_no_second_set(self):
         core = (DATA / 'GTOMachines.java').read_text()
         shared = (chemistry.JAVA / 'machine/ChemicalHatches.java').read_text()
@@ -156,7 +192,8 @@ class ChemistryIntegrationTests(unittest.TestCase):
         standalone = (ADDON / 'StandaloneProcessing.java').read_text()
         controllers = set(re.findall(r'\.multiblock\("(\w+)"', standalone))
         self.assertIn('electrochemical_cell', controllers)
-        blocks = set(chemistry.HATCHES) | controllers | {'lv_retort', 'mv_retort'}
+        blocks = set(chemistry.HATCHES) | controllers
+        blocks.update(f'{tier}_{machine}' for machine, tiers in COMPACT_MACHINES.items() for tier in tiers)
         items = set()
         for field, kind in chemistry.equipment().items():
             name = field.lower()
@@ -191,11 +228,14 @@ class ChemistryIntegrationTests(unittest.TestCase):
                 self.assertTrue(sprite.is_file(), sprite)
                 self.assertIn('animation', read_json(sprite.with_suffix('.png.mcmeta')))
 
-    def test_retort_models_and_controls(self):
+    def test_compact_equipment_models_and_controls(self):
         root = ASSETS / 'assets/gregtech_chemistry'
         states = ('idle', 'working', 'waiting', 'suspend')
-        for tier in ('lv', 'mv'):
-            name = f'{tier}_retort'
+        pickaxe = read_json(ASSETS / 'data/minecraft/tags/block/mineable/pickaxe.json')['values']
+        machines = [(tier, machine) for machine, tiers in COMPACT_MACHINES.items() for tier in tiers]
+        for tier, machine in machines:
+            name = f'{tier}_{machine}'
+            self.assertIn(f'gregtech_chemistry:{name}', pickaxe)
             model = read_json(root / f'models/block/machine/{name}.json')
             self.assertEqual(model['machine'], f'gregtech_chemistry:{name}')
             for state in states:
@@ -204,13 +244,16 @@ class ChemistryIntegrationTests(unittest.TestCase):
                 if (GREGTECH / 'src').is_dir():
                     part = GREGTECH / f'src/generated/resources/assets/gtceu/models/{ref.split(":")[1]}.json'
                     self.assertTrue(part.is_file(), part)
-        keys = ('hint', 'preview', 'temperature', 'pressure', 'rating', 'window',
-                'cold', 'hot', 'low_pressure', 'high_pressure', 'vessel')
+        keys = ('hint', 'liquid_hint', 'preview', 'temperature', 'pressure', 'vacuum', 'rating', 'window',
+                'cold', 'hot', 'low_pressure', 'high_pressure', 'incompatible')
         for locale in ('en_us', 'zh_cn'):
             lang = read_json(root / f'lang/{locale}.json')
-            self.assertTrue(lang['recipe_type.gregtech_chemistry.retort'])
+            for machine in COMPACT_MACHINES:
+                self.assertTrue(lang[f'recipe_type.gregtech_chemistry.{machine}'])
+                self.assertTrue(lang[f'gregtech_chemistry.machine.{machine}'])
             for key in keys:
-                self.assertTrue(lang[f'gregtech_chemistry.retort.{key}'], (key, locale))
+                self.assertTrue(lang[f'gregtech_chemistry.vessel.{key}'], (key, locale))
+            self.assertEqual(lang['gregtech_chemistry.vessel.rating'].count('%s'), 3)
 
     def test_chemical_block_material_maps(self):
         root = ASSETS / 'assets/gregtech_chemistry/textures/block'

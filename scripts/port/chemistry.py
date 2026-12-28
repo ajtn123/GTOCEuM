@@ -163,8 +163,16 @@ def bind_flags(text):
 
 
 @cache
+def slurries():
+    """Local process fluids have no corresponding GTOCore material field."""
+    text = (JAVA / 'material/ProcessSlurries.java').read_text()
+    return set(re.findall(r'^\s+slurry\("([a-z0-9_]+)"', text, re.M))
+
+
+@cache
 def chemical_ids():
-    return {path for _, path in catalog().values()} | {name.lower() for name in equipment()} | set(INDUSTRIAL) | HATCHES
+    return ({path for _, path in catalog().values()} | {name.lower() for name in equipment()}
+            | set(INDUSTRIAL) | HATCHES | slurries())
 
 
 def bind_casing(path):
@@ -246,6 +254,7 @@ PROCESSES = {
     'classified/Autoclave.java': 'Autoclaving',
     'classified/Fermenting.java': 'Fermentation',
     'classified/FluidHeater.java': 'Heating',
+    'classified/Vacuum.java': 'Cooling',
     'classified/Mixer.java': 'Mixing',
     'processing/NaquadahProcess.java': 'NaquadahProcessing',
     'processing/StoneDustProcess.java': 'MineralSeparation',
@@ -283,6 +292,32 @@ CATALOG_REPLACEMENTS = {
         ('CHEMICAL_RECIPES', 'soda_ash_from_carbon_dioxide'),
     },
     'classified/ReactionFurnace.java': {('REACTION_FURNACE_RECIPES', 'carbon_dioxide')},
+    'processing/StoneDustProcess.java': {
+        ('MIXER_RECIPES', 'dirty_hexafluorosilicic_acid_output'),
+        ('CENTRIFUGE_RECIPES', 'stone_dust_residue_output'),
+        ('DISTILLATION_RECIPES', 'dilute_hexafluorosilicic_acid'),
+        ('CHEMICAL_RECIPES', 'ammonium_fluoride_output'),
+        ('CENTRIFUGE_RECIPES', 'ammonium_bifluoride_output'),
+        ('MIXER_RECIPES', 'ammonium_bifluoride_soluition_output'),
+        ('CENTRIFUGE_RECIPES', 'ammonium_bifluoride_solution'),
+        ('MIXER_RECIPES', 'sodium_hydroxide_solution_output'),
+        ('DISTILLATION_RECIPES', 'hydrofluoric_acid_output'),
+    },
+    'classified/Vacuum.java': {
+        ('VACUUM_RECIPES', 'liquid_hydrogen'),
+        ('VACUUM_RECIPES', 'liquid_oxygen'),
+        ('VACUUM_RECIPES', 'liquid_nitrogen'),
+        ('VACUUM_RECIPES', 'liquid_ammonia'),
+        ('VACUUM_RECIPES', 'liquid_glacial_air'),
+        ('VACUUM_RECIPES', 'liquid_jupiter_air'),
+    },
+    'classified/Mixer.java': {
+        ('MIXER_RECIPES', 'sodium_nitrate_solution'),
+        ('MIXER_RECIPES', 'aluminium_hydroxide_dust'),
+    },
+    'classified/Centrifuge.java': {('CENTRIFUGE_RECIPES', 'iodine_dust')},
+    'classified/Distillery.java': {('DISTILLERY_RECIPES', 'enriched_potassium_iodide_slurry')},
+    'classified/ChemicaRreactor.java': {('CHEMICAL_RECIPES', 'iodine_containing_slurry')},
 }
 
 
@@ -291,22 +326,26 @@ def needs_inputs(group):
     return 'public interface Inputs {' in (JAVA / 'recipe' / f'{group}.java').read_text()
 
 
+def bind_process(text, source):
+    group = PROCESSES[source]
+    name = source.rsplit('/', 1)[1].removesuffix('.java')
+    call = f'        {name}.init();'
+    inputs = ', CoreReagents.INSTANCE' if needs_inputs(group) else ''
+    target = f'        cc.aoii.chemistry.recipe.{group}.register(CoreChemistry.book(){inputs});'
+    if text.count(call) != 1 or target in text:
+        raise ValueError(f'Expected one unbound {name} call in the progression loader')
+    if source in RETIRED_LOADERS:
+        package = source.removesuffix('.java').replace('/', '.')
+        text = text.replace(f'import dev.gtoceum.core.data.recipe.{package};\n', '')
+    else:
+        target += '\n' + call
+    return text.replace(call, target)
+
+
 def bind_processes(text, classified):
-    for source, group in PROCESSES.items():
-        if classified != source.startswith('classified/'):
-            continue
-        name = source.rsplit('/', 1)[1].removesuffix('.java')
-        call = f'        {name}.init();'
-        if text.count(call) != 1:
-            raise ValueError(f'Expected one {name} call in the progression loader')
-        inputs = ', CoreReagents.INSTANCE' if needs_inputs(group) else ''
-        target = f'        cc.aoii.chemistry.recipe.{group}.register(CoreChemistry.book(){inputs});'
-        if source in RETIRED_LOADERS:
-            package = source.removesuffix('.java').replace('/', '.')
-            text = text.replace(f'import dev.gtoceum.core.data.recipe.{package};\n', '')
-        else:
-            target += '\n' + call
-        text = text.replace(call, target)
+    for source in PROCESSES:
+        if classified == source.startswith('classified/'):
+            text = bind_process(text, source)
     if 'CoreReagents.INSTANCE' in text:
         text = add_import(text, 'dev.gtoceum.core.common.recipe.CoreReagents')
     return add_import(text, 'dev.gtoceum.core.common.recipe.CoreChemistry')
@@ -337,6 +376,9 @@ def pack_recipes(source, text):
     # Native overrides do not replace the surrounding loader or its helper methods.
     pattern = PACK_RECIPE if source in PROCESSES else re.compile(PACK_RECIPE.pattern + r'\n?')
     text = pattern.sub(keep, text)
+    if source == 'classified/Vacuum.java':
+        # GT8 declares the two remaining metal feeds as liquids.
+        text = text.replace('FluidStorageKeys.MOLTEN', 'FluidStorageKeys.LIQUID')
     if source == 'classified/ReactionFurnace.java':
         # These five are built from a material name or a computed identifier, outside PACK_RECIPE.
         text, loops = re.subn(r'    private static void registerBlastFurnaceMetallurgyRecipes\(\).*?'

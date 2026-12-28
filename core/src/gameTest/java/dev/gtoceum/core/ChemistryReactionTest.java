@@ -1,74 +1,47 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core;
 
-import cc.aoii.chemistry.machine.Retort;
-import cc.aoii.chemistry.machine.RetortMachine;
-import cc.aoii.chemistry.reaction.InorganicReactions;
-import cc.aoii.chemistry.reaction.ReactionCatalog.Equipment;
-import cc.aoii.chemistry.reaction.ReactionCatalog.Plan;
+import cc.aoii.chemistry.Chemistry;
+import cc.aoii.chemistry.machine.ProcessMachines;
+import cc.aoii.chemistry.machine.VesselMachine;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
-import com.gregtechceu.gtceu.api.recipe.GTRecipe;
-import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
+import com.gregtechceu.gtceu.api.machine.SimpleTieredMachine;
+import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
-import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
-import dev.gtoceum.core.common.data.GTORecipeTypes;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 
-import java.util.Locale;
-
-/** Check the final reload output, including the pack replacement pass, then run both directions in one vessel. */
+/** Check the final pack recipe map and run a reversible reaction and a two-machine recovery loop. */
 final class ChemistryReactionTest {
     private ChemistryReactionTest() {}
 
     static void check(GameTestHelper h) {
-        for (var plan : InorganicReactions.CATALOG.plans()) {
-            checkRoute(h, plan, plan.route().equipment());
-            if (plan.route().equipment() == Equipment.REACTOR) checkRoute(h, plan, Equipment.LARGE_REACTOR);
-        }
+        ChemistryCatalogTest.check(h);
         var low = new BlockPos(2, 2, 2);
         var medium = new BlockPos(5, 2, 2);
-        h.setBlock(low, Retort.MACHINES[GTValues.LV].get().getBlock());
-        h.setBlock(medium, Retort.MACHINES[GTValues.MV].get().getBlock());
+        h.setBlock(low, ProcessMachines.RETORTS[GTValues.LV].get().getBlock());
+        h.setBlock(medium, ProcessMachines.RETORTS[GTValues.MV].get().getBlock());
+        var boiler = new BlockPos(2, 2, 5);
+        var filter = new BlockPos(5, 2, 5);
+        h.setBlock(boiler, ProcessMachines.EVAPORATORS[GTValues.LV].get().getBlock());
+        h.setBlock(filter, ProcessMachines.FILTER_PRESSES[GTValues.LV].get().getBlock());
         h.runAfterDelay(2, () -> {
-            var lv = (RetortMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(low));
-            var mv = (RetortMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(medium));
+            var lv = (VesselMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(low));
+            var mv = (VesselMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(medium));
             roundTrip(h, lv);
             bicarbonate(h, lv, mv);
+            crystals(h, (VesselMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(boiler)),
+                    (SimpleTieredMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(filter)));
             h.succeed();
         });
     }
 
-    private static void checkRoute(GameTestHelper h, Plan plan, Equipment vessel) {
-        GTRecipeTypeEntry type = switch (vessel) {
-            case REACTOR -> GTRecipeTypes.CHEMICAL_RECIPES;
-            case LARGE_REACTOR -> GTRecipeTypes.LARGE_CHEMICAL_RECIPES;
-            case MIXER -> GTRecipeTypes.MIXER_RECIPES;
-            case CENTRIFUGE -> GTRecipeTypes.CENTRIFUGE_RECIPES;
-            case ELECTROLYZER -> GTRecipeTypes.ELECTROLYZER_RECIPES;
-            case DISTILLATION -> GTRecipeTypes.DISTILLATION_RECIPES;
-            case BLAST_FURNACE -> GTRecipeTypes.BLAST_RECIPES;
-            case REACTION_FURNACE -> GTORecipeTypes.REACTION_FURNACE_RECIPES;
-            case GAS_COMPRESSOR -> GTORecipeTypes.GAS_COMPRESSOR_RECIPES;
-            case RETORT -> Retort.RECIPES;
-        };
-        var key = type.get().id.withSuffix("/" + plan.route().path());
-        var entry = h.getLevel().recipeAccess().recipeMap().byKey(ResourceKey.create(Registries.RECIPE, key));
-        h.assertTrue(entry != null && entry.value() instanceof GTRecipe recipe && recipe.getType() == type.get()
-                        && plan.reaction().equals(recipe.data.getStringOr("chemistry_reaction", ""))
-                        && plan.route().direction().name().toLowerCase(Locale.ROOT)
-                        .equals(recipe.data.getStringOr("chemistry_direction", "")),
-                "Missing or replaced Chemistry program " + key);
-    }
-
-    private static void roundTrip(GameTestHelper h, RetortMachine machine) {
+    private static void roundTrip(GameTestHelper h, VesselMachine machine) {
         var logic = machine.getRecipeLogic();
         machine.setKelvin(500);
         machine.importItems.setStackInSlot(0, ChemicalHelper.get(TagPrefix.dust, GTMaterials.Calcite, 10));
@@ -82,7 +55,7 @@ final class ChemistryReactionTest {
         machine.setKelvin(1300);
         logic.findAndHandleRecipe();
         h.assertTrue(logic.isWorking() && logic.getLockedRecipe() != null, "Start and lock calcination");
-        h.assertTrue(!logic.getLockedRecipe().data.contains("retort_kelvin"), "Keep the shared template clean");
+        h.assertTrue(!logic.getLockedRecipe().data.contains("vessel_kelvin"), "Keep the shared template clean");
         machine.setKelvin(500);
         machine.setKpa(250);
         pauseAndRestore(h, machine);
@@ -113,7 +86,7 @@ final class ChemistryReactionTest {
         machine.exportItems.setStackInSlot(0, ItemStack.EMPTY);
     }
 
-    private static void pauseAndRestore(GameTestHelper h, RetortMachine machine) {
+    private static void pauseAndRestore(GameTestHelper h, VesselMachine machine) {
         var logic = machine.getRecipeLogic();
         for (int i = 0; i < 4; i++) logic.serverTick();
         int paidTicks = logic.getProgress();
@@ -126,14 +99,14 @@ final class ChemistryReactionTest {
         logic.resetRecipeLogic();
         logic.getSyncDataHolder().deserializeNBT(lookup, saved);
         h.assertTrue(logic.isWaiting() && logic.getProgress() == paidTicks && logic.getLastRecipe() != null
-                        && logic.getLastRecipe().data.getIntOr("retort_kelvin", 0) == 1300
-                        && logic.getLastRecipe().data.getIntOr("retort_kpa", 0) == 100
+                        && logic.getLastRecipe().data.getIntOr("vessel_kelvin", 0) == 1300
+                        && logic.getLastRecipe().data.getIntOr("vessel_kpa", 0) == 100
                         && machine.kelvin() == 500 && machine.kpa() == 250,
                 "Restore the admitted conditions separately from the next batch");
     }
 
-    private static void bicarbonate(GameTestHelper h, RetortMachine lv, RetortMachine mv) {
-        for (var machine : new RetortMachine[] { lv, mv }) {
+    private static void bicarbonate(GameTestHelper h, VesselMachine lv, VesselMachine mv) {
+        for (var machine : new VesselMachine[] { lv, mv }) {
             machine.setKelvin(400);
             machine.setKpa(200);
             machine.importItems.setStackInSlot(0, ChemicalHelper.get(TagPrefix.dust, GTMaterials.SodiumBicarbonate, 12));
@@ -156,16 +129,62 @@ final class ChemistryReactionTest {
                 "Collect the soda ash, CO2 and water in separate outputs");
     }
 
-    private static void charge(RetortMachine machine) {
+    private static void crystals(GameTestHelper h, VesselMachine evaporator, SimpleTieredMachine press) {
+        var logic = evaporator.getRecipeLogic();
+        var inlet = evaporator.importFluids;
+        var outlet = evaporator.exportFluids;
+        var brine = GTMaterials.SaltWater.getFluid(2000);
+        var water = GTMaterials.DistilledWater.getFluid(1000);
+        var slurry = GTRegistries.MATERIALS.getValue(Chemistry.id("salt_crystal_slurry")).getFluid(1000);
+        inlet.setFluidInTank(0, brine.copy());
+        evaporator.setKelvin(350);
+        evaporator.setKpa(1);
+        charge(evaporator);
+        logic.findAndHandleRecipe();
+        h.assertTrue(logic.isIdle() && logic.lastFailedMatches == null && evaporator.kpa() == 60
+                        && inlet.getFluidInTank(0).getAmount() == 2000,
+                "A cold evaporator must wait and clamp pressure to its LV rating");
+        evaporator.setKelvin(390);
+        outlet.setFluidInTank(1, GTMaterials.Water.getFluid(1000));
+        logic.findAndHandleRecipe();
+        h.assertTrue(logic.isIdle() && inlet.getFluidInTank(0).getAmount() == 2000,
+                "Evaporation needs room for both the slurry and the condensate");
+        outlet.setFluidInTank(1, FluidStack.EMPTY);
+        logic.findAndHandleRecipe();
+        h.assertTrue(logic.isWorking(), "Start evaporation at reduced pressure");
+        evaporator.setKelvin(350);
+        finish(h, evaporator);
+        int tank = outlet.getFluidInTank(0).getFluid() == slurry.getFluid() ? 0 : 1;
+        var suspended = outlet.getFluidInTank(tank).copy();
+        var condensate = outlet.getFluidInTank(1 - tank);
+        h.assertTrue(suspended.getFluid() == slurry.getFluid() && suspended.getAmount() == 1000
+                        && condensate.getFluid() == water.getFluid() && condensate.getAmount() == 1000
+                        && inlet.getFluidInTank(0).isEmpty(),
+                "Keep one bucket of crystals in suspension and collect one bucket of clean water");
+        outlet.setFluidInTank(tank, FluidStack.EMPTY);
+        press.importFluids.setFluidInTank(0, suspended);
+        charge(press);
+        press.getRecipeLogic().findAndHandleRecipe();
+        h.assertTrue(press.getRecipeLogic().isWorking(), "Press the actual evaporator output");
+        finish(h, press);
+        var salt = press.exportItems.getStackInSlot(0);
+        var returned = press.exportFluids.getFluidInTank(0);
+        h.assertTrue(salt.is(ChemicalHelper.get(TagPrefix.dust, GTMaterials.Salt).getItem()) && salt.getCount() == 2
+                        && returned.getFluid() == brine.getFluid() && returned.getAmount() == 1000
+                        && press.importFluids.getFluidInTank(0).isEmpty(),
+                "Recover two salt dust and exactly one reusable bucket of salt water");
+    }
+
+    private static void charge(SimpleTieredMachine machine) {
         machine.energyContainer.changeEnergy(machine.energyContainer.getEnergyCapacity());
     }
 
-    private static void finish(GameTestHelper h, RetortMachine machine) {
+    private static void finish(GameTestHelper h, SimpleTieredMachine machine) {
         var logic = machine.getRecipeLogic();
         for (int tick = 0; tick < 500 && !logic.isIdle(); tick++) {
             charge(machine);
             logic.serverTick();
         }
-        h.assertTrue(logic.isIdle(), "Retort must complete once and stop. " + logic.getBestFailureReason());
+        h.assertTrue(logic.isIdle(), "Machine must complete once and stop. " + logic.getBestFailureReason());
     }
 }

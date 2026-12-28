@@ -4,19 +4,23 @@ Core has GTOCore's recipes at its normal difficulty. `.\dev.ps1 port-recipe-type
 
 ## Chemical reactions
 
-[GregTech Chemistry](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/recipe) supplies 27 process types to the pack's controllers. The 33 industrial groups contain 933 fixed recipe builders and nine routes from the reaction catalog. Steam cracking, flow-cell pairs and other computed recipes are counted separately. [CoreChemistry](../../core/src/main/java/dev/gtoceum/core/common/recipe/CoreChemistry.java) supplies the pack namespace, gates and current reload's recipe output.
+[GregTech Chemistry](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/recipe) supplies 27 process types to the pack's controllers. Its 34 industrial groups contain 900 fixed recipe builders and 48 routes from the reaction catalog. Steam cracking, flow-cell pairs and other computed recipes are counted separately. [CoreChemistry](../../core/src/main/java/dev/gtoceum/core/common/recipe/CoreChemistry.java) supplies the pack namespace, gates and current reload's recipe output.
 
-The [first catalog](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/reaction/InorganicReactions.java) uses 53 material bindings in 45 transformations. One transformation can run on several machines or in two directions. These 57 routes overlap the industrial and base groups. The counts exclude GT8's automatic large reactor copies and distillery cuts.
+The [reaction catalog](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/reaction/Reactions.java) has 110 transformations and 124 equipment routes. Its 119 material and form combinations refer to 114 material IDs. A transformation can run in either approved direction or on several machines. The base recipe pass writes 76 routes, including the 24 additions. The industrial groups write the other 48.
 
-| Source | Routes | Coverage |
+| Origin | Routes | Coverage |
 | --- | ---: | --- |
-| GT8 base groups | 39 | Carbonates, Solvay, salt, alkalis, water, acids and nitrogen chemistry |
-| Pack industrial groups | 9 | Eight compressor programs and magnesite in the reaction furnace |
-| New | 9 | Five [Retort programs](../../mods/gregtech-chemistry/README.md#using-a-retort), two neutralizations and two acid dilutions |
+| GT8 base groups | 52 | Carbonates, Solvay, salt, alkalis, water, acids, nitrogen chemistry, cooling, acetates and distillation |
+| Pack industrial groups | 48 | Gas compression, roasting, cooling, heating, brine, iodide, mineral separation, drying and solutions |
+| New | 24 | Six Retort programs, six Evaporator programs, five Filter Press programs, two precipitation mixes, three dilutions and two neutralizations |
 
-The [converter](../../scripts/port/chemistry.py) removes the three former Core reactor overrides for calcium hydroxide, calcite from quicklime and soda ash from carbon dioxide. The native plans carry circuits 1, 1 and 2 respectively. The furnace's `carbon_dioxide` program keeps its Core ID and 1,255 K coil requirement. The converter checks the old source IDs explicitly because family expansion hides the individual recipe builders.
+[Equations](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/reaction/Equation.java) check atoms and charge using exact fractions for mB and whole formula units for dust. Seven routes explicitly account for unrecovered products. Another 20 use declared, one-way splits for feeds such as regional air or raw brine with unspecified composition. The 50,000 mB water collection recipe for 1,000 mB salt water stays in the industrial [Evaporation loader](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/recipe/Evaporation.java). The catalog cannot infer a salt source from pure water.
 
-The [chemistry_reactions GameTest](../../core/src/gameTest/java/dev/gtoceum/core/ChemistryReactionTest.java) checks the final recipe map including large reactors, runs calcination and carbonation in one Retort, then tests LV and MV access to bicarbonate decomposition.
+[Crystal recovery](../../mods/gregtech-chemistry/README.md#recovering-water-and-crystals) uses transportable GT8 slurries. The Evaporator collects distilled water and the Filter Press returns mother liquor at its original grade. Mixer circuit 8 and the press also recover ordinary calcium carbonate and a sodium solution. Existing centrifuge and Dehydrator alternatives remain available.
+
+The [converter](../../scripts/port/chemistry.py) checks 24 source IDs across eight retained loaders. The three former Core reactor overrides for calcium hydroxide, calcite from quicklime and soda ash from carbon dioxide use native circuits 1, 1 and 2 respectively. Six gas and atmospheric cooling recipes run through Chemistry before Core's remaining freezer recipes. With Chemistry installed, hydrogen, nitrogen and oxygen require their high-pressure grades. GT8 alone retains its own cooling rules.
+
+GT8 automatically derives 41 large reactor copies and 16 distillery cuts. A cut retains the selected fluid and any solid at the native scale. The catalog accounts for the remaining fractions at the tower's feed volume. The [catalog check](../../core/src/gameTest/java/dev/gtoceum/core/ChemistryCatalogTest.java) expects 181 resulting recipes in the pack after replacement. The [chemistry_reactions GameTest](../../core/src/gameTest/java/dev/gtoceum/core/ChemistryReactionTest.java) also runs both carbonate directions, checks the MV gate and transfers an actual batch from the Evaporator to the press.
 
 ## Recipe types
 

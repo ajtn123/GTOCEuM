@@ -43,11 +43,17 @@ Without Core, Chemistry provides a process plant, heated reactor and electrochem
 With Core, specialized controllers use Chemistry's plant definitions and shared equipment.
 GT8 chooses default deposits and atmospheric collection separately when Mineralogy is absent.
 
-Chemistry builds the [inorganic reactions](core/recipes.md#chemical-reactions) once from material IDs
-and formula units. Each recipe reload resolves the current GT8 materials and writes the eligible routes
-through the base pass or Core's recipe book. Both installations have [LV and MV Retorts](../mods/gregtech-chemistry/README.md#using-a-retort).
-Each Retort stores the operator's setpoints separately from its running recipe. A change wakes an idle
-machine and invalidates cached admission for the next batch. GT8 owns inventories, power and the recipe lock.
+Chemistry builds the [reaction catalog](core/recipes.md#chemical-reactions) once from material IDs,
+phases and formula units. Each reload resolves the GT8 materials. The registration group selects the
+base pass or the industrial recipe book independently of the equipment. The latter uses Core's
+namespace and requirements in the pack. Standalone Chemistry supplies its own industrial book.
+
+Both installations have [Retorts](../mods/gregtech-chemistry/README.md#using-a-retort),
+[Compact Evaporators and Filter Presses](../mods/gregtech-chemistry/README.md#recovering-water-and-crystals).
+The two adjustable machines store the operator's temperature and absolute pressure separately from
+the running recipe. Editing a control wakes an idle machine and invalidates the next batch's cached
+settings. GT8 owns inventories, power and the recipe lock. Named slurries use normal fluid storage
+and travel through pipes between machines. Only explicit recovery routes can separate them.
 
 Chemistry's optional [mixins](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/integration)
 bind Stellaris and Extra Botany to GT fluids. Mineralogy suppresses the separate Stellaris oil roll.
