@@ -59,7 +59,10 @@ before it spends either side or wears the membrane. Core adds pack workpieces, i
 coatings and carbon fiber treatments. Flow-cell charging retains its own energy and volume rules.
 
 Both installations have [Retorts](../mods/gregtech-chemistry/README.md#using-a-retort),
-[Compact Evaporators and Filter Presses](../mods/gregtech-chemistry/README.md#recovering-water-and-crystals).
+[Compact Evaporators and Filter Presses](../mods/gregtech-chemistry/README.md#recovering-water-and-crystals)
+and [Compact Gas Compressors](../mods/gregtech-chemistry/README.md#compressing-gases).
+Compact compression divides each non-steam batch by four while keeping the plant's voltage and gas grade.
+The equation must divide exactly for every input, output and loss.
 The two adjustable machines store the operator's temperature and absolute pressure separately from
 the running recipe. Editing a control wakes an idle machine and invalidates the next batch's cached
 settings. GT8 owns inventories, power and the recipe lock. Named slurries use normal fluid storage

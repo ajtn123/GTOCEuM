@@ -16,6 +16,7 @@ COMPACT_MACHINES = {
     'retort': ('lv', 'mv'),
     'evaporator': ('lv', 'mv', 'hv'),
     'filter_press': ('lv', 'mv'),
+    'compact_gas_compressor': ('lv', 'mv', 'hv'),
 }
 
 

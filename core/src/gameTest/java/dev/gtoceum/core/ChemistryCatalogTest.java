@@ -178,6 +178,7 @@ final class ChemistryCatalogTest {
             case BLAST_FURNACE -> GTRecipeTypes.BLAST_RECIPES;
             case REACTION_FURNACE -> GTORecipeTypes.REACTION_FURNACE_RECIPES;
             case GAS_COMPRESSOR -> GTORecipeTypes.GAS_COMPRESSOR_RECIPES;
+            case COMPACT_GAS_COMPRESSOR -> ProcessMachines.COMPACT_GAS_COMPRESSOR;
             case RETORT -> ProcessMachines.RETORT;
             case EVAPORATOR -> ProcessMachines.EVAPORATOR;
             case FILTER_PRESS -> ProcessMachines.FILTER_PRESS;

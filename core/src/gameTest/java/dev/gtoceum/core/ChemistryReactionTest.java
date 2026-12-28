@@ -4,6 +4,7 @@ package dev.gtoceum.core;
 import cc.aoii.chemistry.Chemistry;
 import cc.aoii.chemistry.machine.ProcessMachines;
 import cc.aoii.chemistry.machine.VesselMachine;
+import cc.aoii.chemistry.material.IndustrialGases;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
@@ -16,7 +17,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 
-/** Check the final pack recipe map and run a reversible reaction and a two-machine recovery loop. */
+/** Check the final recipe map, reversible reaction, recovery loop and single-block compression. */
 final class ChemistryReactionTest {
     private ChemistryReactionTest() {}
 
@@ -30,6 +31,12 @@ final class ChemistryReactionTest {
         var filter = new BlockPos(5, 2, 5);
         h.setBlock(boiler, ProcessMachines.EVAPORATORS[GTValues.LV].get().getBlock());
         h.setBlock(filter, ProcessMachines.FILTER_PRESSES[GTValues.LV].get().getBlock());
+        var nitrogen = new BlockPos(2, 4, 2);
+        var oxygen = new BlockPos(5, 4, 2);
+        var hydrogen = new BlockPos(2, 4, 5);
+        h.setBlock(nitrogen, ProcessMachines.COMPACT_GAS_COMPRESSORS[GTValues.LV].get().getBlock());
+        h.setBlock(oxygen, ProcessMachines.COMPACT_GAS_COMPRESSORS[GTValues.MV].get().getBlock());
+        h.setBlock(hydrogen, ProcessMachines.COMPACT_GAS_COMPRESSORS[GTValues.HV].get().getBlock());
         h.runAfterDelay(2, () -> {
             var lv = (VesselMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(low));
             var mv = (VesselMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(medium));
@@ -37,6 +44,12 @@ final class ChemistryReactionTest {
             bicarbonate(h, lv, mv);
             crystals(h, (VesselMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(boiler)),
                     (SimpleTieredMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(filter)));
+            compress(h, nitrogen, GTMaterials.Nitrogen.getFluid(250), IndustrialGases.HighPressureNitrogen.getFluid(250),
+                    GTMaterials.Oxygen.getFluid(250));
+            compress(h, oxygen, GTMaterials.Oxygen.getFluid(250), IndustrialGases.HighPressureOxygen.getFluid(250),
+                    GTMaterials.Hydrogen.getFluid(250));
+            compress(h, hydrogen, GTMaterials.Hydrogen.getFluid(250), IndustrialGases.HighPressureHydrogen.getFluid(250),
+                    GTMaterials.Steam.getFluid(1000));
             h.succeed();
         });
     }
@@ -173,6 +186,29 @@ final class ChemistryReactionTest {
                         && returned.getFluid() == brine.getFluid() && returned.getAmount() == 1000
                         && press.importFluids.getFluidInTank(0).isEmpty(),
                 "Recover two salt dust and exactly one reusable bucket of salt water");
+    }
+
+    private static void compress(GameTestHelper h, BlockPos pos, FluidStack feed, FluidStack product,
+                                 FluidStack unavailable) {
+        var machine = (SimpleTieredMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(pos));
+        var logic = machine.getRecipeLogic();
+        charge(machine);
+        machine.importFluids.setFluidInTank(0, unavailable.copy());
+        logic.findAndHandleRecipe();
+        h.assertTrue(logic.isIdle() && machine.importFluids.getFluidInTank(0).getAmount() == unavailable.getAmount(),
+                "Reject an unavailable gas program without spending the feed");
+        machine.importFluids.setFluidInTank(0, feed.copy());
+        machine.exportFluids.setFluidInTank(0, GTMaterials.Water.getFluid(1000));
+        logic.findAndHandleRecipe();
+        h.assertTrue(logic.isIdle() && machine.importFluids.getFluidInTank(0).getAmount() == feed.getAmount(),
+                "Wait for room for the compressed gas");
+        machine.exportFluids.setFluidInTank(0, FluidStack.EMPTY);
+        logic.findAndHandleRecipe();
+        h.assertTrue(logic.isWorking() && machine.importFluids.getFluidInTank(0).isEmpty(), "Start a small gas batch");
+        finish(h, machine);
+        var delivered = machine.exportFluids.getFluidInTank(0);
+        h.assertTrue(delivered.is(product.getFluid()) && delivered.getAmount() == product.getAmount(),
+                "Keep the gas grade and amount through compression");
     }
 
     private static void charge(SimpleTieredMachine machine) {

@@ -6,15 +6,15 @@ Core has GTOCore's recipes at its normal difficulty. `.\dev.ps1 port-recipe-type
 
 [GregTech Chemistry](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/recipe) supplies 27 process types to the pack's controllers. Its 34 industrial groups contain 865 fixed recipe builders, 63 complete catalog routes and 21 electrode templates. Steam cracking, storage cells and other computed recipes are counted separately. [CoreChemistry](../../core/src/main/java/dev/gtoceum/core/common/recipe/CoreChemistry.java) supplies the pack namespace, gates and current reload's recipe output.
 
-The [reaction catalog](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/reaction/Reactions.java) covers **146 transformations on 160 equipment routes**. Each direction or equipment choice has its own route. The base pass writes 97 of them. The industrial groups write the other 63.
+The [reaction catalog](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/reaction/Reactions.java) covers **146 transformations on 167 equipment routes**. Each direction or equipment choice has its own route. The base pass writes 104 of them. The industrial groups write the other 63.
 
 | Origin | Routes | Coverage |
 | --- | ---: | --- |
 | GT8 base groups | 73 | Carbonates, Solvay, salt, alkalis, water, acids, nitrogen chemistry, cooling, acetates, distillation and electrolysis |
 | Pack industrial groups | 63 | Gas compression, roasting, cooling, heating, brine, iodide, mineral separation, drying, solutions and electrolysis |
-| New in the base pass | 24 | Six Retort programs, six Evaporator programs, five Filter Press programs, two precipitation mixes, three dilutions and two neutralizations |
+| New in the base pass | 31 | Six Retort programs, six Evaporator programs, five Filter Press programs, seven [compact gas programs](../../mods/gregtech-chemistry/README.md#compressing-gases), two precipitation mixes, three dilutions and two neutralizations |
 
-The 155 [equation](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/reaction/Equation.java) routes use 178 material and form combinations across 173 material IDs. Assayed feeds use exact fractions to check atoms and charge, including isotope labels. Dust inputs and total dust formed use whole formula units. Twelve routes specify losses such as water or unrecovered ore. Another 23 declare one-way splits for streams of unknown composition.
+The 162 [equation](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/reaction/Equation.java) routes use 178 material and form combinations across 173 material IDs. Assayed feeds use exact fractions to check atoms and charge, including isotope labels. Dust inputs and total dust formed use whole formula units. Twelve routes specify losses such as water or unrecovered ore. Another 23 declare one-way splits for streams of unknown composition.
 
 Of the 42 [electrolyzer routes](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/reaction/ElectrolysisReactions.java), five use [special programs](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/reaction/SpecialProgram.java). Sand and bone meal need vanilla items. Sphalerite keeps a 7.5% gallium roll. Core supplies the trinium compound feed and raw aluminum output. Their handlers use the same equipment and batch cost rules as the other routes. The separate 50,000 mB water collection recipe for 1,000 mB salt water stays in the industrial [Evaporation loader](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/recipe/Evaporation.java). The catalog cannot infer a salt source from pure water.
 
@@ -24,7 +24,7 @@ Of the 42 [electrolyzer routes](../../mods/gregtech-chemistry/src/main/java/cc/a
 
 The [converter](../../scripts/port/chemistry.py) checks 47 source IDs across ten retained loaders. The three former Core reactor overrides for calcium hydroxide, calcite from quicklime and soda ash from carbon dioxide use native circuits 1, 1 and 2 respectively. Six gas and atmospheric cooling recipes run through Chemistry before Core's remaining freezer recipes. With Chemistry installed, hydrogen, nitrogen and oxygen require their high-pressure grades. GT8 alone retains its own cooling rules.
 
-GT8 derives 41 large reactor copies and 16 distillery cuts. A cut retains the selected fluid and any solid at the native scale. The [catalog check](../../core/src/gameTest/java/dev/gtoceum/core/ChemistryCatalogTest.java) expects 217 complete recipes and 21 electrode templates in the pack after replacement. It checks each entry by ID, by its input stacks in GT8's machine index and by its viewer category. The [chemistry_reactions GameTest](../../core/src/gameTest/java/dev/gtoceum/core/ChemistryReactionTest.java) also runs both carbonate directions, checks the MV gate and transfers an actual batch from the Evaporator to the press.
+GT8 derives 41 large reactor copies and 16 distillery cuts. A cut retains the selected fluid and any solid at the native scale. The [catalog check](../../core/src/gameTest/java/dev/gtoceum/core/ChemistryCatalogTest.java) expects 224 complete recipes and 21 electrode templates in the pack after replacement. It checks each entry by ID, by its input stacks in GT8's machine index and by its viewer category. The [chemistry_reactions GameTest](../../core/src/gameTest/java/dev/gtoceum/core/ChemistryReactionTest.java) also runs both carbonate directions, checks each compact compressor tier and transfers an actual batch from the Evaporator to the press.
 
 ## Recipe types
 
