@@ -2,9 +2,10 @@
 // Source: src/main/java/com/gtocore/common/machine/multiblock/noenergy/HeatExchangerMachine.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Select one steam output per cycle. Native parallel matching checks water and free output space together.
+// Changes: Select one steam output per cycle, recheck warm-up on restart and match water and output space together.
 package dev.gtoceum.core.common.machine.multiblock.noenergy;
 
+import cc.aoii.chemistry.machine.HeatExchangeLogic;
 import cc.aoii.chemistry.machine.ProcessLimits;
 import cc.aoii.chemistry.machine.Refinery;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
@@ -13,7 +14,7 @@ import dev.gtoceum.core.api.machine.multiblock.IParallelMachine;
 import dev.gtoceum.core.api.machine.multiblock.NoEnergyMultiblockMachine;
 
 public final class HeatExchangerMachine extends NoEnergyMultiblockMachine {
-    public HeatExchangerMachine(BlockEntityCreationInfo info) { super(info); }
+    public HeatExchangerMachine(BlockEntityCreationInfo info) { super(info, new HeatExchangeLogic()); }
 
     public static GTRecipe cycle(GTRecipe source, long continuousTicks) {
         return Refinery.exchange(source, continuousTicks);

@@ -59,6 +59,10 @@ gtoceum_tooltips:
     17: 中子通量为E(keV)时，在输入总线内放入N个铱中子反射板后，中子通量每秒增加 (EN)^0.5 keV
   fission_reactor:
     4: 温度：初始 298K，停机每秒降 1K；超 1500K 持续损坏，完全损坏时停机
+  heat_exchanger:
+    1: 每 10 秒返还冷却后的钠钾合金，并产出一种蒸汽
+    2: 每 1 mB 热合金需配方指定的水 160 mB，请为两种产物留出空间
+    3: 连续运行 40 秒后开始产出更高品级的蒸汽。停机后需重新预热
   high_energy_laser_purification_unit:
     6:
   industrial_flotation_cell:

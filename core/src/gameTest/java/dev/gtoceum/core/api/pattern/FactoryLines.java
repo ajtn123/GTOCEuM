@@ -14,7 +14,9 @@ import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
+import com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.common.data.*;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
@@ -52,8 +54,13 @@ public final class FactoryLines {
 
     private WorkableElectricMultiblockMachine form(MultiblockMachineDefinition def, BlockPos pos,
             String file, char origin, char socket, Block... ports) {
+        return (WorkableElectricMultiblockMachine) assemble(def, pos, file, origin, socket, ports);
+    }
+
+    private WorkableMultiblockMachine assemble(MultiblockMachineDefinition def, BlockPos pos,
+            String file, char origin, char socket, Block... ports) {
         level.setBlockAndUpdate(pos, def.getBlock().defaultBlockState());
-        var host = (WorkableElectricMultiblockMachine) MachinePortTest.formPlaced(level, def, pos, false);
+        var host = (WorkableMultiblockMachine) MachinePortTest.formPlaced(level, def, pos, false);
         host.setOwnerUUID(owner);
         if (host.isFormed()) host.invalidateStructure();
         Piece piece = MultiBlockFileReader.piece(file).build();
@@ -110,7 +117,7 @@ public final class FactoryLines {
         host.getEnergyContainer().changeEnergy(host.getEnergyContainer().getEnergyCapacity());
     }
 
-    private static int stored(WorkableElectricMultiblockMachine plant, FluidStack fluid) {
+    private static int stored(WorkableMultiblockMachine plant, FluidStack fluid) {
         int amount = 0;
         for (var part : plant.getParts()) {
             if (part instanceof FluidHatchPartMachine hatch && hatch.tank.getHandlerIO() == IO.OUT) {
@@ -215,7 +222,7 @@ public final class FactoryLines {
     }
 
     /** Transfer the actual product from an export hatch without creating new fluid. */
-    private static FluidStack take(WorkableElectricMultiblockMachine plant, FluidStack expected) {
+    private static FluidStack take(WorkableMultiblockMachine plant, FluidStack expected) {
         for (var part : plant.getParts()) {
             if (!(part instanceof FluidHatchPartMachine hatch) || hatch.tank.getHandlerIO() != IO.OUT) continue;
             for (int tank = 0; tank < hatch.tank.getTanks(); tank++) {
@@ -788,6 +795,47 @@ public final class FactoryLines {
                 GTMaterials.Ruby, 2)) || logic.isActive()) throw new IllegalStateException("Ruby growth " + gems);
     }
 
+    private void heatRecovery() {
+        var exchanger = assemble(MultiBlockD.HEAT_EXCHANGER.get(), new BlockPos(780, 232, 676),
+                "heat_exchanger", 'S', 'A', GTMachines.FLUID_IMPORT_HATCH_4X[GTValues.IV].get().getBlock(),
+                GTMachines.FLUID_EXPORT_HATCH_4X[GTValues.IV].get().getBlock(),
+                GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock(), GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get());
+        var feed = exchanger.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(h -> h.tank.getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow().tank;
+        var logic = exchanger.getRecipeLogic();
+        for (var path : new String[] {"hot_sodium_potassium", "supercritical_sodium_potassium"}) {
+            var cycle = recipe("heat_exchanger/" + path);
+            var inputs = RecipeHelper.getInputFluids(cycle);
+            var outputs = RecipeHelper.getOutputFluids(cycle);
+            Runnable charge = () -> {
+                feed.setFluidInTank(0, inputs.getFirst().copy());
+                feed.setFluidInTank(1, inputs.getLast().copy());
+            };
+            charge.run();
+            logic.findAndHandleRecipe();
+            // Feed the next charge only after the current one is paid. Never run them in parallel.
+            for (int i = 1; i <= 6; i++) {
+                if (!logic.isWorking() || logic.getDuration() != 200 || !feed.getFluidInTank(0).isEmpty() ||
+                        !feed.getFluidInTank(1).isEmpty()) throw new IllegalStateException("Heat recovery charge " + i);
+                if (i < 5) charge.run();
+                for (int tick = 0; tick < 200; tick++) logic.serverTick();
+                take(exchanger, outputs.getFirst());
+                take(exchanger, outputs.get(i == 5 ? 2 : 1));
+                if (stored(exchanger, outputs.get(i == 5 ? 1 : 2)) != 0) {
+                    throw new IllegalStateException("Exchanger delivered both steam grades for " + path);
+                }
+                if (i >= 5 && (!logic.isIdle() || logic.getTotalContinuousRunningTime() != 0)) {
+                    throw new IllegalStateException("Starved exchanger kept its warm-up");
+                }
+                if (i == 5) {
+                    charge.run();
+                    logic.findAndHandleRecipe();
+                }
+            }
+        }
+    }
+
     public void check() {
         var bus = GTMachines.ITEM_IMPORT_BUS[GTValues.IV].get().getBlock();
         var output = GTMachines.ITEM_EXPORT_BUS[GTValues.IV].get().getBlock();
@@ -831,6 +879,7 @@ public final class FactoryLines {
         drying(flotation());
         rareEarths();
         crystals();
+        heatRecovery();
         GtoceumCore.LOGGER.info("Powered encapsulation, Chemical Plant and linked Chemical Complex chambers passed");
         var star = form(GeneratorMultiblock.ANNIHILATE_GENERATOR.get(), new BlockPos(1024, 196, 1024),
                 "annihilate_generator", 'N', 'K', bus, output, GTOMachines.WIRELESS_ENERGY_INTERFACE_HATCH.get().getBlock(),

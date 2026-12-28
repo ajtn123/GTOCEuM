@@ -59,6 +59,10 @@ gtoceum_tooltips:
     17: When neutron flux is E (keV), with N Iridium Neutron Reflectors in the input buses, neutron flux increases by (EN)^0.5 keV per second
   fission_reactor:
     4: "Temperature: starts at 298K, drops 1K per second while idle; above 1500K the reactor takes continuous damage and stops when fully damaged"
+  heat_exchanger:
+    1: Returns the cooled alloy and one steam grade every 10 seconds
+    2: Supply 160 mB of the listed water per 1 mB of hot alloy and leave room for both outputs
+    3: Higher-grade steam starts after 40 seconds of continuous operation. Stopping resets warm-up
   high_energy_laser_purification_unit:
     6:
   industrial_flotation_cell:

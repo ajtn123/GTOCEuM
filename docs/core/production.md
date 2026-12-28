@@ -238,13 +238,20 @@ The focused GameTests are `gto_void_extraction`, `gto_infinite_drilling` and `gt
 
 ## Energy and heat exchange
 
-- **Heat exchanger:** returns cooled alloy and steam. After 800 ticks without a break, the steam is one grade better. Missing water stops it.
+The [Heat Exchanger](../../mods/gregtech-chemistry/README.md#recovering-heat) cools sodium-potassium
+in ten-second cycles. Every 1 mB of alloy needs 160 mB of water, distilled for the supercritical feed.
+It returns the alloy and **one steam grade**. Supply separate output space for the coolant and the
+two grades so the machine can switch after four uninterrupted cycles. Parallel charges warm up at the
+same rate. If the machine runs out of feed or outlet space, the next charge starts cold.
+
 - **Magnetic fluid generator:** laser and glass tier limit its parallels. The accelerator adds parallels and fuel time.
 - **Artificial Star:** gives power through a laser or an ME interface.
 - **Reactors:** a blocked cooling output keeps the input. Too much damage shuts the reactor down but does not blow it up.
 - **Compound extreme cooling unit:** needs its wings to condense plasma.
 
-Tests: `gto_heat_exchange`, `gto_reactors`.
+`gto_heat_exchange` checks both steam choices and `gto_reactors` checks reactor behavior.
+[FactoryLines](../../core/src/gameTest/java/dev/gtoceum/core/api/pattern/FactoryLines.java)
+checks the fifth cycle and the first charge after an idle stop for both coolants.
 
 ## Maintenance drones
 

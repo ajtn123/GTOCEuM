@@ -5,14 +5,17 @@ import cc.aoii.chemistry.Chemistry;
 import cc.aoii.chemistry.electrochemistry.HalfReaction;
 import cc.aoii.chemistry.item.ChemicalForms;
 import cc.aoii.chemistry.machine.ProcessMachines;
+import cc.aoii.chemistry.machine.Refinery;
 import cc.aoii.chemistry.machine.VesselCondition;
 import cc.aoii.chemistry.reaction.Batch;
+import cc.aoii.chemistry.reaction.HeatRecovery;
 import cc.aoii.chemistry.reaction.Recovery;
 import cc.aoii.chemistry.reaction.ResinColumn;
 import cc.aoii.chemistry.reaction.ReactionCatalog.Equipment;
 import cc.aoii.chemistry.reaction.ReactionCatalog.Group;
 import cc.aoii.chemistry.reaction.ReactionCatalog.Plan;
 import cc.aoii.chemistry.reaction.Species;
+import cc.aoii.chemistry.recipe.HeatExchange;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
@@ -69,6 +72,7 @@ final class ChemistryCatalogTest {
         }
         checkWorkpieces(h);
         checkElectrodes(h);
+        checkExchange(h);
         checkEngraving(h);
         for (var plan : CoreChemistry.catalog().plans()) {
             checkRoute(h, plan, plan.route().equipment());
@@ -95,6 +99,27 @@ final class ChemistryCatalogTest {
                 // GT chooses a different scale for each cut. Compare like volumes, including solid recovery.
                 checkBatch(h, job, cut.batch(), cut.circuit(), List.of(), full / inlet.getFirst().getAmount());
             }
+        }
+    }
+
+    private static void checkExchange(GameTestHelper h) {
+        var type = GTORecipeTypes.HEAT_EXCHANGER_RECIPES;
+        var programs = CoreChemistry.catalog().exchanges();
+        h.assertTrue(programs.size() == 2, "Expected both heat recovery circuits");
+        for (var cycle : programs) {
+            var key = GtoceumCore.id(type.get().id.getPath() + "/" + cycle.path());
+            var job = recipe(h, type, key);
+            h.assertTrue(cycle.path().equals(job.data.getStringOr(HeatExchange.PROGRAM, ""))
+                            && job.data.getLongOr("eu", 0) == HeatRecovery.HEAT
+                            && !job.hasTick() && job.duration == HeatRecovery.CYCLE_TICKS,
+                    "Heat exchange must be unpowered and take one full cycle " + key);
+            checkFluids(h, key, cycle.inputs(), RecipeHelper.getInputFluids(job), 1);
+            for (long ticks : new long[] {799, 800, 0}) {
+                var run = Refinery.exchange(job, ticks);
+                h.assertTrue(run != null && run.duration == 200 && !run.hasTick(), "Invalid cycle " + key);
+                checkFluids(h, key, cycle.outputs(ticks), RecipeHelper.getOutputFluids(run), 1);
+            }
+            checkFluids(h, key, cycle.preview(), RecipeHelper.getOutputFluids(job), 1);
         }
     }
 
