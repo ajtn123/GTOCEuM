@@ -25,8 +25,7 @@ public final class $ClassifiedRecipe {
         cc.aoii.chemistry.recipe.Desulfurization.register(CoreChemistry.book());
         cc.aoii.chemistry.recipe.Digestion.register(CoreChemistry.book());
         DigestionTeatment.init();
-        cc.aoii.chemistry.recipe.Dissolution.register(CoreChemistry.book(), CoreReagents.INSTANCE);
-        DissolutionTreatment.init();
+        cc.aoii.chemistry.recipe.Dissolution.register(CoreChemistry.book());
         VacuumDrying.init();
         FlotatingBeneficiation.init();
         SpaceDebrisCollection.init();

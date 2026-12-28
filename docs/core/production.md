@@ -107,13 +107,23 @@ The charges set the smallest whole batches. Each side supplies the ions the othe
 
 **Chemical Energy Devourer.** It takes air through an open intake and 10 mB of lubricant every 72 ticks. From UV, 320 mB of liquid oxygen doubles the power, and 480 mB of dinitrogen tetroxide on top quadruples it. Test: `gto_chemical_energy_devourer`.
 
+## Leaching Tank
+
+Assemble the EV tank with two EV circuits and two EV pumps. It accepts surplus stock in both fluid inputs.
+The rhenium route draws 30,000 mB of flue gas and 2,500 mB of water per batch. The optional rear extension
+doubles parallel capacity. The base machine already meters the fluids.
+
+To digest solids, fit the IV lid, four robust tungstensteel corner casings and eight matching floor coils.
+Select digestion mode. The block above the roof vent deals heat damage. A Leaching Manifold unlocks the
+advanced ports, independent feeds and coil scaling after laser reaction adjuster research. Its Assembly Line
+craft uses pumps, motors, regulators, robot arms and a field generator directly. It retains the two plasmas,
+the solder and the high durability compound steel. See the [placement guide](../../mods/gregtech-chemistry/README.md#fitting-the-leaching-tank).
+
 ## Processing tanks
 
 **Samples from Glacio.** Far Orbits has no Glacian Rams. A World Data Scanner on Glacio turns 20 Glacio stone and a reusable Glacio record into a spirit. A spirit and 16 gold ingots, gilded blackstone, raw porkchops or gunpowder give the Pygro, Pygro Brute, Mogler or Sulfur Creeper sample.
 
 - **Extraction tank:** the first 400 ticks give nothing. Supply concentrated cloud seed at tick 100, fire water at 300 and vapor of levity at 400, and only that one. Nutrient distillation is due every 20 ticks. The tank waits up to 100 ticks for ME parts.
-- **Digestion tank:** checks its coil heat. The pool burns whoever touches it.
-- **Dissolving tank:** a wrong ratio uses up the batch for nothing. With the extension, the surplus stays in the hatch.
 - **Pigment mixer:** perfect overclocking.
 
 Tests: `gto_processing_tanks`, `gto_pigment_mixer`.

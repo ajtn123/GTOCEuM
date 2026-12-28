@@ -15,6 +15,7 @@ import cc.aoii.chemistry.machine.structure.IndustrialPlant;
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.recipe.modifier.RecipeModifier;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
@@ -34,6 +35,7 @@ import dev.gtoceum.core.api.tooltip.GTOTips;
 import dev.gtoceum.core.api.tooltip.StatKind;
 import dev.gtoceum.core.api.tooltip.Tips;
 import dev.gtoceum.core.common.chemistry.CorePlants;
+import dev.gtoceum.core.common.chemistry.LeachingPart;
 import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.data.translation.GTOMachineStories;
 import dev.gtoceum.core.common.data.translation.GTOMachineTooltips;
@@ -283,14 +285,8 @@ public final class MultiBlockH {
             .workableCasingRenderer(GtoceumCore.id("block/casings/hyper_mechanical_casing"), GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
             .register();
 
-    public static final MachineEntry<MultiblockMachineDefinition> DISSOLUTION_CORE = CorePlants.create(IndustrialPlant.DISSOLUTION_CORE, CoilCrossRecipeMultiblockMachine.createCheckedTemperatureParallel(true))
-            .nonYAxisRotation()
+    public static final MachineEntry<MachineDefinition> DISSOLUTION_CORE = LeachingPart.manifold()
             .tips(GTOMachineStories.DissolutionCoreTooltips)
-            .tips(Tips.bonus(Component.translatable("gtceu.machine.electric_blast_furnace.tooltip.2")))
-            .coilParallelTooltips()
-            .laserTooltips()
-            .multipleRecipesTooltips()
-            .block(GTOBlocks.HYPER_MECHANICAL_CASING)
             .workableCasingRenderer(GtoceumCore.id("block/casings/hyper_mechanical_casing"), GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
             .register();
 

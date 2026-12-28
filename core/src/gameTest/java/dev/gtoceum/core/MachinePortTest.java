@@ -1063,16 +1063,57 @@ public final class MachinePortTest {
         helper.succeed();
     }
 
+    private static BlockPos tankCell(DissolvingTankMachine tank, int up, int left, int back) {
+        return com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection.offsetPos(tank.getBlockPos(),
+                tank.getFrontFacing(), tank.getUpwardsFacing(), tank.isFlipped(), up, left, -back);
+    }
+
+    static void fitDigester(net.minecraft.server.level.ServerLevel level, DissolvingTankMachine tank) {
+        tank.invalidateStructure();
+        for (int corner : new int[] {-2, 2}) {
+            for (int end : new int[] {0, 4}) {
+                level.setBlockAndUpdate(tankCell(tank, 1, corner, end),
+                        GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get().defaultBlockState());
+            }
+        }
+        for (int left = -1; left <= 1; left++) {
+            for (int back = 1; back <= 3; back++) {
+                if (left == 0 && back == 2) continue;
+                level.setBlockAndUpdate(tankCell(tank, 0, left, back), GTBlocks.COIL_HSSG.get().defaultBlockState());
+            }
+        }
+        level.setBlockAndUpdate(tankCell(tank, 3, 0, 2),
+                MultiBlockB.DIGESTION_TANK.get().getBlock().defaultBlockState());
+        tank.checkAndFormStructure();
+    }
+
+    private static void installManifold(DissolvingTankMachine tank, boolean install) {
+        tank.invalidateStructure();
+        var block = install ? MultiBlockH.DISSOLUTION_CORE.get().getBlock() : GTBlocks.CASING_TEMPERED_GLASS.get();
+        tank.getLevel().setBlockAndUpdate(tankCell(tank, 2, 0, 0), block.defaultBlockState());
+        tank.checkAndFormStructure();
+    }
+
     private static void checkProcessingTanks(GameTestHelper helper) {
-        var digester = (dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine)
-                form(helper, MultiBlockB.DIGESTION_TANK.get(), new BlockPos(5, 2, 2));
-        helper.assertTrue(digester.isFormed(), "Digestion tank " + digester.getDefaultPatternState().getErrors());
+        var digester = (DissolvingTankMachine) form(helper, MultiBlockD.DISSOLVING_TANK.get(), new BlockPos(5, 2, 2));
+        var digest = helper.getLevel().getServer().getRecipeManager().recipeMap()
+                .byType(GTORecipeTypes.DIGESTION_TREATMENT_RECIPES.get()).stream().map(holder -> holder.value())
+                .filter(r -> r.id.getPath().endsWith("/rare_earth_oxide_dust")).findFirst().orElseThrow();
+        helper.assertTrue(digester.rejectRecipe(digest) != null, "The bare tank must not digest");
+        fitDigester(helper.getLevel(), digester);
+        helper.assertTrue(digester.isFormed() && digester.equipment().lid() && digester.rejectRecipe(digest) == null,
+                "The fitted tank must accept digestion " + digester.getDefaultPatternState().getErrors());
         int heat = digester.getTemperature();
         for (int delta = 0; delta <= 1; delta++) {
-            var recipe = com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder.ofRaw()
-                    .blastFurnaceTemp(heat + delta).duration(20).build();
+            var recipe = digest.copy();
+            recipe.data = digest.data.copy();
+            recipe.data.putInt("ebf_temp", heat + delta);
             helper.assertTrue((digester.rejectRecipe(recipe) == null) == (delta == 0), "Digestion coil limit");
         }
+        installManifold(digester, true);
+        helper.assertTrue(digester.isFormed() && digester.equipment().distributedHeat() &&
+                digester.getTemperature() > heat && digester.getParallelLimit() >= digester.getCoilParallel(),
+                "The manifold must unlock coil scaling and the voltage heat bonus");
         var tank = (DissolvingTankMachine) form(helper, MultiBlockD.DISSOLVING_TANK.get(), new BlockPos(15, 2, 3));
         helper.assertTrue(tank.isFormed(), "Dissolving tank " + tank.getDefaultPatternState().getErrors());
         var back = tank.getFrontFacing().getOpposite().getUnitVec3i();
@@ -1081,11 +1122,6 @@ public final class MachinePortTest {
                 !digester.getTrait(dev.gtoceum.core.api.machine.multiblock.RecordedFluid.class).getFluidOffsets().isEmpty(),
                 "The tanks know the cells that show their fluid " + pool);
         helper.assertTrue(tank.getPersistentTrait("recorded_fluid") != null, "Clients only learn of named traits");
-        helper.assertTrue(DissolvingTankMachine.balanced(60000, 5000, 30000, 2500) &&
-                !DissolvingTankMachine.balanced(60000, 5001, 30000, 2500) &&
-                !DissolvingTankMachine.balanced(0, 0, 30000, 2500) &&
-                DissolvingTankMachine.balanced(Long.MAX_VALUE, Long.MAX_VALUE, 120000, 120000),
-                "Dissolving tank must compare the full batch without overflow or rounding");
         var feed = tank.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
                 .map(FluidHatchPartMachine.class::cast).filter(part -> part.tank.getHandlerIO() == IO.IN)
                 .findFirst().orElseThrow().tank;
@@ -1093,28 +1129,33 @@ public final class MachinePortTest {
                 .byType(GTORecipeTypes.DISSOLUTION_TREATMENT_RECIPES.get()).stream().map(holder -> holder.value())
                 .filter(r -> r.id.getPath().endsWith("/rhenium_sulfuric_solution")).findFirst().orElseThrow();
         feed.fill(GTOMaterials.MolybdenumFlue.getFluid(30000), IFluidHandler.FluidAction.EXECUTE);
-        helper.assertTrue(tank.doModifyRecipe(batch) == null, "Missing solvent must prevent startup");
+        helper.assertTrue(!com.gregtechceu.gtceu.api.recipe.RecipeHelper.matchRecipe(tank, batch).isSuccess(),
+                "Missing solvent must prevent startup");
         feed.fill(GTMaterials.Water.getFluid(2500), IFluidHandler.FluidAction.EXECUTE);
         var balanced = tank.doModifyRecipe(batch);
         helper.assertTrue(balanced != null && !balanced.outputs.isEmpty(), "Balanced fluid hatch");
         feed.fill(GTMaterials.Water.getFluid(1), IFluidHandler.FluidAction.EXECUTE);
-        var spoiled = tank.doModifyRecipe(batch);
-        helper.assertTrue(spoiled != null && spoiled.outputs.isEmpty() && !spoiled.inputs.isEmpty() &&
-                !batch.outputs.isEmpty(), "An extra mB spoils only the current batch and retains its cost");
+        var excess = tank.doModifyRecipe(batch);
+        helper.assertTrue(excess != null && !excess.outputs.isEmpty() && excess.duration == balanced.duration
+                && excess.getInputEUt().equals(balanced.getInputEUt()), "Excess solvent must leave the batch unchanged");
         var extended = (DissolvingTankMachine) formExtended(helper, MultiBlockD.DISSOLVING_TANK.get(),
                 new BlockPos(45, 2, 3));
         helper.assertTrue(extended.isFormed() &&
                 dev.gtoceum.core.api.pattern.StructureModules.has(extended,
                         dev.gtoceum.core.api.pattern.StructureModuleKeys.DISSOLVING_TANK_EXTENSION.nameKey()),
                 "The optional tank extension must be present in the formed pattern");
+        helper.assertTrue(extended.getParallelLimit() == 2 * extended.getHatchParallel(),
+                "The tank extension must double the available parallel limit");
+        installManifold(extended, true);
         var extendedFeed = extended.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
                 .map(FluidHatchPartMachine.class::cast).filter(part -> part.tank.getHandlerIO() == IO.IN)
                 .findFirst().orElseThrow().tank;
         extendedFeed.fill(GTOMaterials.MolybdenumFlue.getFluid(30000), IFluidHandler.FluidAction.EXECUTE);
         extendedFeed.fill(GTMaterials.Water.getFluid(2501), IFluidHandler.FluidAction.EXECUTE);
         var extendedBatch = extended.doModifyRecipe(batch);
-        helper.assertTrue(extendedBatch != null && !extendedBatch.outputs.isEmpty(),
-                "The formed extension must run a ratio-mismatched batch with its normal outputs");
+        helper.assertTrue(extendedBatch != null && !extendedBatch.outputs.isEmpty()
+                && tank.rejectRecipe(extendedBatch) != null && tank.rejectRecipe(batch) == null,
+                "Paid equipment gates must be private to the modified job");
         var extractor = (BiologicalExtractionMachine) form(helper, MultiBlockC.BIOCHEMICAL_EXTRACTION.get(),
                 new BlockPos(27, 2, 17));
         helper.assertTrue(extractor.isFormed(), "Extraction controller " + extractor.getDefaultPatternState().getErrors());
@@ -1127,26 +1168,44 @@ public final class MachinePortTest {
             helper.assertTrue(dev.gtoceum.core.api.pattern.StructureModules.has(extended,
                     dev.gtoceum.core.api.pattern.StructureModuleKeys.DISSOLVING_TANK_EXTENSION.nameKey()),
                     "The extension must remain attached after the other controllers form");
-            var logic = extended.getRecipeLogic();
-            var power = extended.getEnergyContainer();
-            power.changeEnergy(power.getEnergyCapacity());
-            helper.assertTrue(logic.isWorking() || logic.checkMatchedRecipeAvailable(batch),
-                    "Start extended dissolution " + logic.getBestFailureReason());
-            for (int tick = 0; tick < batch.duration && logic.isWorking(); tick++) {
-                power.changeEnergy(power.getEnergyCapacity());
-                logic.serverTick();
-            }
-            var simulate = IFluidHandler.FluidAction.SIMULATE;
-            int produced = extended.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
-                    .map(FluidHatchPartMachine.class::cast).filter(h -> h.tank.getHandlerIO() == IO.OUT)
-                    .mapToInt(h -> h.tank.drain(GTOMaterials.RheniumSulfuricSolution.getFluid(60000), simulate).getAmount())
-                    .sum();
-            helper.assertTrue(produced == 30000 &&
-                    extendedFeed.drainInternal(GTMaterials.Water.getFluid(2501), simulate).getAmount() == 1,
-                    "Expected 30000 mB and one excess mB, got " + produced + " feed " + extendedFeed.getContents() +
-                            " status " + logic.getStatus() + " " + logic.getBestFailureReason());
+            runLeachingBatch(helper, tank, batch, false);
+            runLeachingBatch(helper, extended, batch, true);
             checkExtractionRestart(helper, extractor);
         });
+    }
+
+    private static void runLeachingBatch(GameTestHelper helper, DissolvingTankMachine tank, GTRecipe batch,
+                                           boolean removeManifold) {
+        var feed = tank.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(part -> part.tank.getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow().tank;
+        var logic = tank.getRecipeLogic();
+        tank.getEnergyContainer().changeEnergy(tank.getEnergyContainer().getEnergyCapacity());
+        helper.assertTrue(logic.isWorking() || logic.checkMatchedRecipeAvailable(batch),
+                "Start leaching " + logic.getBestFailureReason());
+        if (removeManifold) {
+            logic.serverTick();
+            var progress = logic.getProgress();
+            installManifold(tank, false);
+            tank.getEnergyContainer().changeEnergy(tank.getEnergyContainer().getEnergyCapacity());
+            logic.serverTick();
+            helper.assertTrue(tank.isFormed() && logic.isWaiting() && logic.getProgress() == progress,
+                    "Removing the manifold must hold the paid job");
+            installManifold(tank, true);
+        }
+        for (int tick = 0; tick < batch.duration && logic.isActive(); tick++) {
+            tank.getEnergyContainer().changeEnergy(tank.getEnergyContainer().getEnergyCapacity());
+            logic.serverTick();
+        }
+        var simulate = IFluidHandler.FluidAction.SIMULATE;
+        int produced = tank.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(h -> h.tank.getHandlerIO() == IO.OUT)
+                .mapToInt(h -> h.tank.drain(GTOMaterials.RheniumSulfuricSolution.getFluid(60000), simulate).getAmount())
+                .sum();
+        helper.assertTrue(produced == 30000 &&
+                feed.drainInternal(GTMaterials.Water.getFluid(2501), simulate).getAmount() == 1,
+                "Expected 30000 mB and one excess mB, got " + produced + " feed " + feed.getContents() +
+                        " status " + logic.getStatus() + " " + logic.getBestFailureReason());
     }
 
     private static void checkExtractionRestart(GameTestHelper helper, BiologicalExtractionMachine extractor) {

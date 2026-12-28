@@ -268,6 +268,56 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertFalse(list(ASSETS.rglob('worldgen')))
         self.assertFalse(list(ASSETS.rglob('bedrock_fluid')))
 
+    def test_leaching_fittings_replace_only_the_two_obsolete_controllers(self):
+        definitions = ''.join(p.read_text() for p in (DATA / 'machines').glob('MultiBlock*.java'))
+        self.assertEqual(chemistry.plants()['DISSOLVING_TANK'][1],
+                         ['DISSOLUTION_TREATMENT_RECIPES', 'DIGESTION_TREATMENT_RECIPES'])
+        for field, (method, old_modes) in chemistry.TANK_FITTINGS.items():
+            self.assertNotIn(field, chemistry.plants())
+            machine = f'MachineEntry<MachineDefinition> {field} = LeachingPart.{method}()'
+            self.assertEqual(definitions.count(machine), 1)
+            self.assertNotIn(f'MachineEntry<MultiblockMachineDefinition> {field} =', definitions)
+            body = (f'    public static final MachineEntry<MultiblockMachineDefinition> {field} = '
+                    f'multiblock("{field.lower()}", "tank", factory)\n'
+                    f'            .recipeTypes({", ".join(old_modes)})\n'
+                    '            .tips(GTOMachineStories.Test)\n'
+                    '            .workableCasingRenderer(shell, front).recipeFluid()\n'
+                    '            .register();')
+            changed = chemistry.leaching_fitting(field, body, old_modes)
+            self.assertIn(machine, changed)
+            self.assertNotIn('recipeFluid', changed)
+            self.assertNotIn('recipeTypes', changed)
+            with self.assertRaises(ValueError):
+                chemistry.leaching_fitting(field, body, [])
+        lid = RESOURCES / 'assets/gtoceum_core/models/block/machine/digestion_tank.json'
+        self.assertNotIn('gtceu:fluid_area', lid.read_text())
+        self.assertFalse((RECIPES / 'classified/DissolutionTreatment.java').exists())
+        self.assertFalse(chemistry.needs_inputs('Dissolution'))
+        self.assertNotIn('ProcessTanks.dissolve', (ADDON / 'StandaloneProcessing.java').read_text())
+
+    def test_leaching_assembly_preserves_research_without_consuming_controllers(self):
+        for file, rewrite, paths in [
+                ('Assembler.java', recipe_rewrites.leaching_tank, ('digestion_tank', 'dissolving_tank')),
+                ('AssemblyLineA.java', recipe_rewrites.leaching_manifold, ('dissolution_core',))]:
+            source = (RECIPES / 'classified' / file).read_text()
+            self.assertEqual(rewrite(source), source)
+            for path in paths:
+                head = f'.recipeBuilder(CoreRecipes.id("{path}"))'
+                body = source.split(head)[1].split('.save(')[0]
+                self.assertNotIn('.inputItems(MultiBlock', body)
+                if path == 'dissolution_core':
+                    self.assertIn('ResearchNode.require("laser_reaction_adjuster")', body)
+                    self.assertIn('CustomTags.UIV_CIRCUITS, 4', body)
+                    self.assertEqual(body.count('FluidStorageKeys.PLASMA'), 2)
+                    self.assertEqual(body.count('.inputFluids('), 4)
+                    self.assertNotIn('GTMachines.', body)
+                elif path == 'digestion_tank':
+                    self.assertIn('CustomTags.IV_CIRCUITS, 2', body)
+                else:
+                    self.assertIn('CustomTags.EV_CIRCUITS, 2', body)
+                with self.assertRaises(ValueError):
+                    rewrite(source.replace(head, ''))
+
     def test_only_the_chemical_plant_gets_independent_chambers(self):
         factory = 'CoilMultiblockMachine.createCoilMachine(false, false)'
         field = f' CHEMICAL_PLANT = multiblock("chemical_plant", "plant", {factory}).parallelizableTooltips().register();'

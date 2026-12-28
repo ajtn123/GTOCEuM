@@ -21,7 +21,6 @@ public enum CoreReagents implements
         ChemicalReactions.Inputs,
         CrystalGrowth.Inputs,
         Dehydration.Inputs,
-        Dissolution.Inputs,
         Electroplating.Inputs,
         Fermentation.Inputs,
         Heating.Inputs,
@@ -58,8 +57,6 @@ public enum CoreReagents implements
     }
     @Override public MaterialRegistryEntry basicMFPC() { return GTOMaterials.BasicMFPC; }
     @Override public MaterialRegistryEntry bedrockGas() { return GTOMaterials.BedrockGas; }
-    @Override public MaterialRegistryEntry bedrockSmoke() { return GTOMaterials.BedrockSmoke; }
-    @Override public MaterialRegistryEntry bedrockSootSolution() { return GTOMaterials.BedrockSootSolution; }
     @Override public MaterialRegistryEntry bifidobacteriumBreve() { return GTOMaterials.BifidobacteriumBreve; }
     @Override public MaterialRegistryEntry blood() { return GTOMaterials.Blood; }
     @Override public MaterialRegistryEntry bloodCells() { return GTOMaterials.BloodCells; }

@@ -103,7 +103,7 @@ The **Anima Tree Leyline** in the [Ancient World](ae2.md#ancient-world) and in A
 
 **Runerock Nanites** need that crystal, a Mana Glass Lens, the electrolyte buffer and three catalysts:
 
-- Star Vein Catalyst: Reaction Furnace (3,800 and 4,200 K), Digestion Tank, IV Chemical Reactor, Mixer
+- Star Vein Catalyst: Reaction Furnace (3,800 and 4,200 K), Leaching Tank with a Digestion Lid, IV Chemical Reactor, Mixer
 - Soul Thought Catalyst Core: Arc Generator, Autoclave, alloying, Arc Furnace, Isostatic Press
 - Remnant Erosion Catalyst Embryo: Incubator, Mixer, EV Chemical Reactor
 

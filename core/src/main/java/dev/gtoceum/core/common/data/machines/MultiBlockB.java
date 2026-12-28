@@ -15,6 +15,7 @@ import cc.aoii.chemistry.machine.structure.IndustrialPlant;
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
@@ -37,11 +38,11 @@ import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 import dev.gtoceum.core.api.pattern.Symbols;
 import dev.gtoceum.core.api.tooltip.Tips;
 import dev.gtoceum.core.common.chemistry.CorePlants;
+import dev.gtoceum.core.common.chemistry.LeachingPart;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.translation.GTOMachineStories;
 import dev.gtoceum.core.common.data.translation.GTOMachineTooltips;
-import dev.gtoceum.core.common.machine.multiblock.electric.DigestionTankMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.nano.NanoPhagocytosisPlantMachine;
 import dev.gtoceum.core.common.machine.multiblock.water.*;
 import net.minecraft.network.chat.Component;
@@ -56,13 +57,9 @@ public final class MultiBlockB {
 
     public static void init() {}
 
-    public static final MachineEntry<MultiblockMachineDefinition> DIGESTION_TANK = CorePlants.create(IndustrialPlant.DIGESTION_TANK, DigestionTankMachine::new)
-            .nonYAxisRotation()
+    public static final MachineEntry<MachineDefinition> DIGESTION_TANK = LeachingPart.lid()
             .tips(GTOMachineStories.DigestionTankTooltips)
-            .parallelizableTooltips()
-            .parallelizableOverclock()
-            .block(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST)
-            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"), GTCEu.id("block/multiblock/gcym/large_maceration_tower")).recipeFluid()
+            .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"), GTCEu.id("block/multiblock/gcym/large_maceration_tower"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> WOOD_DISTILLATION = CorePlants.create(IndustrialPlant.WOOD_DISTILLATION, CoilCrossRecipeMultiblockMachine::createCoilParallel)

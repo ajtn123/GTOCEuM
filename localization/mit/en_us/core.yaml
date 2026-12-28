@@ -7,6 +7,9 @@ _templates:
 
 block:
   gtoceum_core:
+    digestion_tank: Digestion Lid
+    dissolution_core: Leaching Manifold
+    dissolving_tank: Leaching Tank
     mana_to_source_converter: Mana-to-Source Converter
     ancient_return_anchor: Return to the Overworld
     ev_me_eu_output: EV ME EU Output Interface
@@ -196,6 +199,22 @@ gtoceum_core:
     heat_detector_cover: Outputs a redstone signal from stored heat. Use a screwdriver to invert it.
     steam_pump: Transfers up to 1,000,000 mB/t of steam. Other fluids stay in the tank.
     grass_harvester: Use on grass, ferns or seagrass to harvest seeds and occasional vegetables.
+  leaching:
+    vessel: Coils %s/8   Lining %s/4
+    open: No digestion lid
+    incomplete: Lid fitted, digestion unavailable
+    heat: Digestion up to %s K
+    distributed: Manifold · %s parallel · %s jobs
+    single: Single feed · %s parallel
+    lid: Fit at the center of the tank roof. Keep clear of the hot vent above the lid.
+    manifold: Replace the upper window above the controller. Supports programmable inputs, coil parallels, laser power and a thread hatch.
+    install: For digestion, install a lid, four robust tungstensteel corner casings on the lower window row and eight matching floor coils around the center.
+    need:
+      lid: Install the Digestion Lid in the center of the roof.
+      lining: Fit robust tungstensteel casings at the four lower window corners.
+      coils: Fit eight matching heating coils around the central Invar block in the floor.
+      manifold: Install the Leaching Manifold two blocks above the controller for advanced ports and distribution.
+      extension: Restore the tank extension to finish the paid batch.
   chamber:
     install: Replace up to two inner PTFE pipe casings with High Pressure Pipe Casings to unlock chambers C and D.
     capacity: "%s chambers · ×%s · %s K"

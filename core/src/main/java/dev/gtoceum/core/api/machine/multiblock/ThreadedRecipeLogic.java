@@ -11,6 +11,7 @@ import com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine;
 import com.google.common.math.LongMath;
 import dev.gtoceum.core.common.machine.multiblock.part.ThreadPartMachine;
 import net.minecraft.network.chat.Component;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -121,6 +122,14 @@ public class ThreadedRecipeLogic extends RecoverableRecipeLogic {
         super.interruptRecipe();
     }
 
+    /** Recheck removable equipment for paid jobs after repairs, without repeating input lookup. */
+    protected @Nullable Component missingEquipment(GTRecipe job) {
+        return null;
+    }
+
+    /** The primary job already runs the controller's onWorking callback. */
+    protected void onAdditionalTick(GTRecipe job) {}
+
     @Override
     public void serverTick() {
         if (!threaded()) {
@@ -133,7 +142,7 @@ public class ThreadedRecipeLogic extends RecoverableRecipeLogic {
         int active = 1;
         for (var jobs = additional.iterator(); jobs.hasNext() && active++ < limit;) {
             var job = jobs.next();
-            if (!RecipeHelper.checkConditions(job, this).isSuccess()) continue;
+            if (missingEquipment(job) != null || !RecipeHelper.checkConditions(job, this).isSuccess()) continue;
             if (job.duration == 1 && !fits(job)) continue;
             if (!RecipeHelper.matchTickRecipe(getRLMachine(), job).isSuccess()) continue;
             // Most recipes have fixed EU costs. Avoid copying their full inputs every tick.
@@ -141,11 +150,19 @@ public class ThreadedRecipeLogic extends RecoverableRecipeLogic {
                     && job.tickOutputs.isEmpty();
             var tick = onlyEnergy ? job : RecipeHelper.doTickPrerolls(job, chanceCaches, job);
             if (!handleTickRecipeIO(tick, IO.IN).isSuccess() || !handleTickRecipeIO(tick, IO.OUT).isSuccess()) continue;
+            onAdditionalTick(job);
             if (--job.duration == 0) {
                 handleRecipeIO(job, IO.OUT);
                 getRLMachine().afterWorking();
                 jobs.remove();
                 searchPending = true;
+            }
+        }
+        if (isActive() && lastRecipe != null) {
+            var missing = missingEquipment(lastRecipe);
+            if (missing != null) {
+                if (!isWaiting()) setWaiting(missing);
+                return;
             }
         }
         super.serverTick();

@@ -7,6 +7,9 @@ _templates:
 
 block:
   gtoceum_core:
+    digestion_tank: 消解釜盖
+    dissolution_core: 浸出分配器
+    dissolving_tank: 浸出罐
     mana_to_source_converter: 魔力转源质转换器
     ancient_return_anchor: 返回主世界
     ev_me_eu_output: EV ME EU 输出接口
@@ -196,6 +199,22 @@ gtoceum_core:
     heat_detector_cover: 根据储热量输出红石信号。用螺丝刀反转信号。
     steam_pump: 每刻最多输送 1,000,000 mB 蒸汽，不抽取其他流体。
     grass_harvester: 右键草、蕨或海草收获种子，偶尔也能获得蔬菜。
+  leaching:
+    vessel: 线圈 %s/8   内衬 %s/4
+    open: 未安装消解釜盖
+    incomplete: 已安装釜盖，尚不能消解
+    heat: 消解温度上限 %s K
+    distributed: 分配器 · %s 并行 · %s 项任务
+    single: 单路输入 · %s 并行
+    lid: 安装在浸出罐顶面中央。消解时请远离釜盖上方的高温排气口。
+    manifold: 替换控制器上方第二格的玻璃，启用可编程输入、线圈并行、激光供电和线程仓。
+    install: 消解需要釜盖、下层玻璃四角的坚固钨钢机械方块，以及围绕底面中心的八个同种加热线圈。
+    need:
+      lid: 在罐顶中央安装消解釜盖。
+      lining: 把下层玻璃四角的外壳换成坚固钨钢机械方块。
+      coils: 在底面中央的殷钢方块周围安装八个同种加热线圈。
+      manifold: 在控制器上方第二格安装浸出分配器，以启用高级接口和分配功能。
+      extension: 恢复浸出罐扩展模块，继续处理已投入的原料。
   chamber:
     install: 将内部最多两个聚四氟乙烯管道方块换成高压管道方块，依次解锁反应室 C 和 D。
     capacity: "%s 个反应室 · ×%s · %s K"

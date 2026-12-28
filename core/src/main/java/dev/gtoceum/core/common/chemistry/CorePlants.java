@@ -21,6 +21,8 @@ import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.machines.ExResearchMachines;
+import dev.gtoceum.core.common.data.machines.MultiBlockB;
+import dev.gtoceum.core.common.data.machines.MultiBlockH;
 import dev.gtoceum.core.common.machine.multiblock.electric.processing.IndustrialFlotationCellMachine;
 import dev.gtoceum.core.common.recipe.CoreChemistry;
 import net.minecraft.world.level.block.Block;
@@ -221,6 +223,8 @@ public enum CorePlants implements IndustrialPlant.Platform {
         return switch (key) {
             case CATALYSIS_DATA_HOLDER -> ExResearchMachines.CATALYSIS_DATA_HOLDER.get();
             case DEGASSING_CONTROL_HATCH -> GTOMachines.DEGASSING_CONTROL_HATCH.get();
+            case DIGESTION_LID -> MultiBlockB.DIGESTION_TANK.get();
+            case LEACHING_MANIFOLD -> MultiBlockH.DISSOLUTION_CORE.get();
             case ENERGY_DATA_HOLDER -> ExResearchMachines.ENERGY_DATA_HOLDER.get();
             case HEAT_HATCH -> GTOMachines.HEAT_HATCH.get();
             case HEAT_SENSOR -> GTOMachines.HEAT_SENSOR.get();

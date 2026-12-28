@@ -139,7 +139,7 @@ public final class EffectGallery {
             shot("fusion_ring", () -> MultiBlockD.FUSION_REACTOR[GTValues.UHV].get(), -3, 9, 10, 7, 0, 0),
             shot("assembly_beams", MultiBlockD.ADVANCED_ASSEMBLY_LINE, -4, 0, 3, 1, 0, 0),
             shot("pigments", MultiBlockI.PIGMENT_MIXER, -8, 10, 12, 5, 0, 2),
-            shot("digestion_tank", MultiBlockB.DIGESTION_TANK, -2, 4, 8, 3, 0, 1),
+            shot("digestion_tank", MultiBlockD.DISSOLVING_TANK, -2, 4, 8, 3, 0, 1),
             shot("dissolving_tank", MultiBlockD.DISSOLVING_TANK, -4, 5, 4, 2, 0, 1),
             shot("clarifier", MultiBlockB.CLARIFIER_PURIFICATION_UNIT, -4, 6, 12, 6, 0, 1),
             shot("mining_area", MultiBlockA.DIGITAL_MINER, -24, 20, 24, 1, 0, -10),
@@ -370,6 +370,8 @@ public final class EffectGallery {
             var machine = definition instanceof MultiblockMachineDefinition multiblock ?
                     MachinePortTest.formPlaced(level, multiblock, origin, false) :
                     MetaMachine.getMachine(level, origin);
+            if (shot.name.equals("digestion_tank")) MachinePortTest.fitDigester(level,
+                    (dev.gtoceum.core.common.machine.multiblock.electric.DissolvingTankMachine) machine);
             if (machine instanceof MultiblockControllerMachine controller && !controller.isFormed())
                 throw new IllegalStateException(shot.name + " does not form: " +
                         controller.getDefaultPatternState().getErrors());

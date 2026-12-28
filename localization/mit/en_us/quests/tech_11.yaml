@@ -18,7 +18,8 @@ quests:
     AB1004:
       title: Splitting rare earths
       quest_desc:
-        - A digestion tank turns rare earth chlorides and sodium oxide into rare earth oxide. Reduce that with hydrogen to get the metal dust, then spin it. Each dust falls apart into a small pile of every rare earth metal at 491,520 EU/t.
+        - Fit a Leaching Tank with a Digestion Lid, four robust tungstensteel corner casings and a ring of eight matching coils. Select digestion mode. Reach 2,580 K to convert rare earth chlorides and sodium oxide into rare earth oxide.
+        - Reduce the oxide with hydrogen at 1,760 K. Centrifuge one rare earth metal dust into 17 small dusts at 491,520 EU/t.
         - Promethium is the one you came for. Keep the others for superconductors.
     AB1005:
       quest_desc:

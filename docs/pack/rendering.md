@@ -124,7 +124,7 @@ Machines that GTOCore animates have a dynamic render on their model, through Gre
 | [`gtoceum_core:effect`](../../core/src/main/java/dev/gtoceum/core/client/effect/MachineEffect.java) | Cosmic Celestial Spire, God Forge, Eye of Harmony, Advanced Hyper Reactor, Artificial Star, both space elevators, Dimensional Focus Engraving Array, Hyperdimensional Plasma Fusion Core, Stellar Forge, Solar Storm Aggregation Reactor, Kerr-Newman Homogenizer, Kuangbiao fusion reactor, Pigment Mixer, Digital Miner, wind mills, Grind Ball Hatch |
 | GregTech's fusion ring | UHV and UEV fusion reactors |
 | GregTech's assembly line beams | Advanced Assembly Line |
-| GregTech's recipe fluid | Digestion Tank, Dissolving Tank, Clarifier |
+| GregTech's recipe fluid | Leaching Tank, Clarifier |
 
 The effects use the original machine positions, sizes and timing. Core supplies its own geometry and colors.
 

@@ -75,6 +75,26 @@ def plants():
     return modes
 
 
+# These two machine shells now fit into the leaching tank. Retain their item IDs, lore and casing art.
+TANK_FITTINGS = {
+    'DIGESTION_TANK': ('lid', ['DIGESTION_TREATMENT_RECIPES']),
+    'DISSOLUTION_CORE': ('manifold', ['DISSOLUTION_TREATMENT_RECIPES', 'DIGESTION_TREATMENT_RECIPES']),
+}
+
+
+def leaching_fitting(field, body, modes):
+    method, expected = TANK_FITTINGS[field]
+    story = re.search(r'\.tips\(GTOMachineStories\.\w+\)', body)
+    casing = re.search(r'\.workableCasingRenderer\([^\n]+\)', body)
+    if modes != expected or not story or not casing or f'multiblock("{field.lower()}",' not in body:
+        raise ValueError(f'Review the old machine shell for {field}')
+    renderer = casing[0].removesuffix('.recipeFluid()')
+    return (f'    public static final MachineEntry<MachineDefinition> {field} = LeachingPart.{method}()\n'
+            f'            {story[0]}\n'
+            f'            {renderer}\n'
+            '            .register();')
+
+
 def bind_plants(text):
     """Preserve the pack's controller adapters, progression modifiers and display calls."""
     from port.java import argument
@@ -83,11 +103,18 @@ def bind_plants(text):
 
     def bind(match):
         body, field = match[0], match[1]
-        if field not in plants():
+        if field not in plants() and field not in TANK_FITTINGS:
             return body
-        path, expected = plants()[field]
         types = re.findall(r'\.recipeTypes\(([^)]+)\)', body)
         actual = re.findall(r'\b([A-Z_0-9]+_RECIPES)\b', ','.join(types))
+        if field in TANK_FITTINGS:
+            return leaching_fitting(field, body, actual)
+        path, expected = plants()[field]
+        if field == 'DISSOLVING_TANK':
+            actual.append('DIGESTION_TREATMENT_RECIPES')
+            body = body.replace('.parallelizableTooltips()', '.parallelizableTooltips()\n'
+                                '            .multipleRecipesTooltips()\n'
+                                '            .tips(Component.translatable("gtoceum_core.leaching.install"))')
         if expected != actual:
             raise ValueError(f'Check process modes of {field}: {actual} / {expected}')
         header = re.search(r'multiblock\(\s*"(\w+)",\s*"[^"]+",\s*', body)
@@ -101,6 +128,9 @@ def bind_plants(text):
 
     text = re.sub(r'(?ms)^    public static final MachineEntry<MultiblockMachineDefinition> (\w+) = '
                   r'multiblock\(.*?\.register\(\);', bind, text)
+    if ' = LeachingPart.' in text:
+        text = add_import(text, 'dev.gtoceum.core.common.chemistry.LeachingPart')
+        text = add_import(text, 'com.gregtechceu.gtceu.api.machine.MachineDefinition')
     if 'CorePlants.create(' in text:
         text = add_import(text, 'cc.aoii.chemistry.machine.structure.IndustrialPlant')
         text = add_import(text, 'dev.gtoceum.core.common.chemistry.CorePlants')
@@ -183,6 +213,13 @@ def bind_casing(path):
 
 
 def bind_model(model):
+    if model.get('machine') == 'gtoceum_core:digestion_tank':
+        # Only the tank controller has a recorded liquid volume.
+        renderers = [r for r in model.get('dynamic_renders', []) if r.get('type') != 'gtceu:fluid_area']
+        if renderers:
+            model['dynamic_renders'] = renderers
+        else:
+            model.pop('dynamic_renders', None)
     for field in ('textures', 'texture_overrides'):
         for slot, path in model.get(field, {}).items():
             model[field][slot] = bind_casing(path)
@@ -270,6 +307,7 @@ RETIRED_LOADERS = {
     'classified/FluidHeater.java',
     'classified/Desulfurizer.java',
     'classified/HeatExchanger.java',
+    'classified/DissolutionTreatment.java',
     'processing/BrineRecipes.java',
     'classified/Cracking.java',
     'classified/WaterPurificationPlant.java',

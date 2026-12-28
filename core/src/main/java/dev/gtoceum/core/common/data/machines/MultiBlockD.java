@@ -963,6 +963,8 @@ public final class MultiBlockD {
             .tips(GTOMachineStories.DissolvingTankTooltips)
             .tips(GTOMachineTooltipsA.DissolvingTankTooltips)
             .parallelizableTooltips()
+            .multipleRecipesTooltips()
+            .tips(Component.translatable("gtoceum_core.leaching.install"))
             .moduleTooltips(ACCELERATE_HATCH, EXTRA_ENERGY_HATCH)
             .block(GTBlocks.CASING_STAINLESS_CLEAN)
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), GTCEu.id("block/multiblock/generator/large_gas_turbine")).recipeFluid()

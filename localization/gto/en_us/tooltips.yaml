@@ -36,6 +36,9 @@ gtoceum_tooltips:
     6: Excavation speed increases up to the server limit
     7: Power use rises with voltage
     8:
+  dissolving_tank:
+    1: Each batch draws the amounts in the recipe. Extra fluid stays in the hatches.
+    2: The extension doubles the parallel limit.
   drawer_storage:
     2: Put empty super or quantum chests and tanks into the input buses to raise capacity and type limit
     3: Each container provides 1 type
