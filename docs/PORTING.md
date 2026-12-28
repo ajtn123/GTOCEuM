@@ -66,7 +66,11 @@ reject renamed or unbound fields, changed machine modes and unmatched recipes in
 Supply pack-only ingredients through [CoreReagents](../core/src/main/java/dev/gtoceum/core/common/recipe/CoreReagents.java)
 and progression conditions through [CoreChemistry](../core/src/main/java/dev/gtoceum/core/common/recipe/CoreChemistry.java).
 Edit plant layouts and port rules in Chemistry. [CorePlants](../core/src/main/java/dev/gtoceum/core/common/chemistry/CorePlants.java)
-connects the pack's controller factories, hardware and licensed structure files. The standalone GT8
+connects the pack's controller factories, hardware and licensed structure files. Edit the pack's
+[controller costs](../scripts/port/chemical_equipment.py) in the recipe converter. Its ordered item
+lists include any reusable controller in the final slot. Keep the process fluids and research in the
+source loader. Check the [craft fixture](../core/src/gameTest/java/dev/gtoceum/core/ChemistryCraftTest.java)
+when adding a craft. The standalone GT8
 recipe fallback stays in the GregTech fork.
 
 In Mineralogy, edit [reservoirs](../mods/gregtech-mineralogy/src/main/resources/reservoirs)

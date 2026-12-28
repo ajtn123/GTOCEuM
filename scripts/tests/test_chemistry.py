@@ -5,7 +5,7 @@ import re
 import unittest
 from collections import Counter
 
-from port import chemistry, machine_rewrites, materials, mbs, mineralogy, recipe_rewrites
+from port import chemical_equipment, chemistry, machine_rewrites, materials, mbs, mineralogy, recipe_rewrites
 from port.common import CORE_JAVA, GREGTECH, RESOURCES
 from workspace import ROOT
 
@@ -324,11 +324,9 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertNotIn('ProcessTanks.dissolve', (ADDON / 'StandaloneProcessing.java').read_text())
 
     def test_leaching_assembly_preserves_research_without_consuming_controllers(self):
-        for file, rewrite, paths in [
-                ('Assembler.java', recipe_rewrites.leaching_tank, ('digestion_tank', 'dissolving_tank')),
-                ('AssemblyLineA.java', recipe_rewrites.leaching_manifold, ('dissolution_core',))]:
-            source = (RECIPES / 'classified' / file).read_text()
-            self.assertEqual(rewrite(source), source)
+        for file, paths in [('classified/Assembler.java', ('digestion_tank', 'dissolving_tank')),
+                            ('classified/AssemblyLineA.java', ('dissolution_core',))]:
+            source = (RECIPES / file).read_text()
             for path in paths:
                 head = f'.recipeBuilder(CoreRecipes.id("{path}"))'
                 body = source.split(head)[1].split('.save(')[0]
@@ -344,7 +342,68 @@ class ChemistryIntegrationTests(unittest.TestCase):
                 else:
                     self.assertIn('CustomTags.EV_CIRCUITS, 2', body)
                 with self.assertRaises(ValueError):
-                    rewrite(source.replace(head, ''))
+                    chemical_equipment.apply(file, source.replace(head, ''))
+
+    def test_plant_controllers_have_payable_component_lists(self):
+        seen = set()
+        for loader, crafts in chemical_equipment.COMPONENTS.items():
+            source = (RECIPES / loader).read_text()
+            self.assertEqual(chemical_equipment.apply(loader, source), source)
+            line = 'AssemblyLine' in loader
+            for name, parts in crafts.items():
+                with self.subTest(name=name):
+                    self.assertNotIn(name, seen)
+                    seen.add(name)
+                    body = source.split(f'.recipeBuilder(CoreRecipes.id("{name}"))')[1].split('.save(')[0]
+                    self.assertEqual(tuple(re.findall(r'\.inputItems\((.*)\)', body)), parts)
+                    self.assertLessEqual(len(parts) + body.count('.notConsumable('), 16 if line else 9)
+                    self.assertLessEqual(body.count('.inputFluids('), 4 if line else 1)
+                    self.assertEqual(body.count('ResearchNode.require('), int(line))
+                    self.assertNotRegex(body, r'\.inputItems\((?:MultiBlock\w|GTMultiMachines|GCYMMachines)\.')
+                    for part in parts:
+                        if 'GTMachines.' in part:
+                            self.assertRegex(part, r'^GTMachines\.(HULL|ROTOR_HOLDER|(?:HI_AMP_)?TRANSFORMER)')
+                        count = re.search(r', (\d+)$', part)
+                        self.assertTrue(count is None or 0 < int(count[1]) <= 64)
+                    tool = chemical_equipment.TOOLS.get(name)
+                    self.assertEqual(re.findall(r'\.notConsumable\((.*)\)', body), [tool] if tool else [])
+        self.assertEqual(len(seen), 23)
+        self.assertEqual(chemical_equipment.TOOLS, {
+            'petrochemical_plant': 'MultiBlockA.CHEMICAL_PLANT.asItem()',
+            'flotation_cell_regulator_mega': 'MultiBlockA.INDUSTRIAL_FLOTATION_CELL.asItem()'})
+
+    def test_controller_rewrite_keeps_the_whole_process_and_rejects_bad_inputs(self):
+        head = 'ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("petrochemical_plant"))'
+        tail = '.inputFluids(a, 5).outputItems(b).EUt(8).duration(10).addCondition(gate).save(output);'
+        parts = chemical_equipment.COMPONENTS['classified/Assembler.java']['petrochemical_plant']
+        original = head + '.inputItems(old, 4)' + tail
+        change = chemical_equipment.controller_components
+        result = change(original, 'petrochemical_plant', parts)
+        self.assertTrue(result.endswith(tail))
+        self.assertEqual(result.count('.notConsumable('), 1)
+        with self.assertRaises(ValueError):
+            change(original, 'petrochemical_plant', parts + ('oneTooMany',))
+        for unexpected in ('.inputItems(old).addCondition(gate)', '.inputFluids(a).inputItems(old)', ''):
+            with self.assertRaises(ValueError):
+                change(head + unexpected + tail, 'petrochemical_plant', parts)
+
+    def test_shaped_controller_hardware_and_outputs(self):
+        file = 'classified/Vanilla.java'
+        source = (RECIPES / file).read_text()
+        self.assertEqual(chemical_equipment.apply(file, source), source)
+        tiers = {'liquefaction_furnace': 'LV', 'reaction_furnace': 'MV', 'gas_compressor': 'LV',
+                 'crystallization_chamber': 'MV', 'chemical_vapor_deposition': 'HV'}
+        self.assertEqual(set(tiers), set(chemical_equipment.HAND))
+        for name, (*grid, parts) in chemical_equipment.HAND.items():
+            self.assertEqual(len(grid), 3)
+            self.assertEqual(set(''.join(grid)), set(parts))
+            self.assertEqual(Counter(''.join(grid))['F'], 1)
+            self.assertEqual(parts['F'], f'CustomTags.{tiers[name]}_CIRCUITS')
+            self.assertIn('GTMachines.HULL', parts['D'])
+            self.assertNotRegex(' '.join(parts.values()),
+                                r'GTMachines\.(?:CHEMICAL_REACTOR|ELECTRIC_FURNACE|COMPRESSOR|AUTOCLAVE|EXTRACTOR)\[')
+            with self.assertRaises(ValueError):
+                chemical_equipment.apply(file, source.replace(f'GtoceumCore.id("{name}")', 'other'))
 
     def test_chemical_plant_and_complex_have_distinct_chamber_layouts(self):
         factory = 'CoilMultiblockMachine.createCoilMachine(false, false)'
@@ -386,7 +445,11 @@ class ChemistryIntegrationTests(unittest.TestCase):
 
     def test_complex_components_keep_process_gates(self):
         source = (RECIPES / 'classified/AssemblyLine.java').read_text()
-        rewrite = recipe_rewrites.chemical_complex
+        parts = chemical_equipment.COMPONENTS['classified/AssemblyLine.java']['large_chemical_plant']
+
+        def rewrite(text):
+            return chemical_equipment.controller_components(text, 'large_chemical_plant', parts)
+
         self.assertEqual(rewrite(source), source)
         head = '.recipeBuilder(CoreRecipes.id("large_chemical_plant"))'
         body = source.split(head)[1].split('.save(')[0]

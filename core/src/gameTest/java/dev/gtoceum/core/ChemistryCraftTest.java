@@ -7,6 +7,8 @@ import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.chemical.material.ItemMaterialData;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
+import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
+import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
@@ -17,6 +19,10 @@ import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
+import dev.gtoceum.core.common.data.machines.MultiBlockA;
+import dev.gtoceum.core.common.data.machines.MultiBlockB;
+import dev.gtoceum.core.common.data.machines.MultiBlockC;
+import dev.gtoceum.core.common.data.machines.MultiBlockG;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -27,6 +33,7 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import static com.gregtechceu.gtceu.api.GTValues.ULV;
@@ -39,11 +46,66 @@ final class ChemistryCraftTest {
 
     static void check(GameTestHelper h) {
         large(h);
+        hand(h, "gas_compressor", MultiBlockG.GAS_COMPRESSOR.asStack());
+        hand(h, "reaction_furnace", MultiBlockB.REACTION_FURNACE.asStack());
+        hand(h, "liquefaction_furnace", MultiBlockB.LIQUEFACTION_FURNACE.asStack());
+        hand(h, "crystallization_chamber", MultiBlockG.CRYSTALLIZATION_CHAMBER.asStack());
+        hand(h, "chemical_vapor_deposition", MultiBlockC.CHEMICAL_VAPOR_DEPOSITION.asStack());
+        controllers(h, GTRecipeTypes.ASSEMBLER_RECIPES, "wood_distillation", "dissolving_tank",
+                "digestion_tank", "vacuum_drying_furnace", "petrochemical_plant", "rare_earth_centrifugal");
+        controllers(h, GTRecipeTypes.ASSEMBLY_LINE_RECIPES, "chemical_plant", "large_chemical_plant",
+                "integrated_vapor_deposition_system", "flotation_cell_regulator",
+                "comprehensive_tombarthite_processing_facility", "mega_bath_tank", "mega_vacuum_drying_furnace",
+                "cracker_hub", "high_temperature_reaction_hub", "fuel_refining_complex",
+                "compound_distillation_fractionator", "mega_brewer", "dissolution_core", "flotation_cell_regulator_mega",
+                "molecular_oscillation_dehydrator", "magnetic_energy_reaction_furnace", "giant_electrochemical_workstation");
         check(h, ULV, GTOMachines.ULV_CHEMICAL_REACTOR[0].asStack(), GTOItems.ULV_ELECTRIC_MOTOR.asStack(), Items.GLASS);
         for (var entry : GTMachines.CHEMICAL_REACTOR) {
             if (entry == null) continue;
             int tier = entry.get().getTier();
             check(h, tier, entry.asStack(), (ItemStack) MOTOR.get(tier), PIPE_REACTOR.get(tier));
+        }
+    }
+
+    private static void hand(GameTestHelper h, String name, ItemStack expected) {
+        var holder = h.getLevel().recipeAccess().recipeMap()
+                .byKey(ResourceKey.create(Registries.RECIPE, GtoceumCore.id("shaped/" + name)));
+        h.assertTrue(holder != null && holder.value() instanceof ShapedRecipe, "Missing hand craft " + name);
+        var recipe = (ShapedRecipe) holder.value();
+        var grid = recipe.getIngredients().stream().map(slot -> slot.map(ingredient ->
+                Arrays.stream(SizedIngredientExtensions.getItems(ingredient)).filter(ingredient::test)
+                        .findFirst().orElseThrow(() -> new AssertionError("Empty ingredient for " + name)))
+                .orElse(ItemStack.EMPTY)).toList();
+        var input = CraftingInput.of(recipe.getWidth(), recipe.getHeight(), grid);
+        h.assertTrue(recipe.matches(input, h.getLevel()) && ItemStack.matches(recipe.assemble(input), expected),
+                "Uncraftable chemical controller " + name);
+    }
+
+    private static void controllers(GameTestHelper h, GTRecipeTypeEntry type, String... names) {
+        for (String name : names) {
+            var id = GtoceumCore.id(type.get().id.getPath() + "/" + name);
+            var recipe = ChemistryCatalogTest.recipe(h, type, id);
+            var items = RecipeHelper.getInputItems(recipe);
+            var products = RecipeHelper.getOutputItems(recipe);
+            h.assertTrue(items.stream().noneMatch(s -> s.isEmpty() || s.is(Items.BARRIER)) &&
+                    products.size() == 1 && products.getFirst().getCount() == 1, "Invalid components for " + id);
+            var tool = switch (name) {
+                case "petrochemical_plant" -> MultiBlockA.CHEMICAL_PLANT.asStack();
+                case "flotation_cell_regulator_mega" -> MultiBlockA.INDUSTRIAL_FLOTATION_CELL.asStack();
+                default -> ItemStack.EMPTY;
+            };
+            var inputs = recipe.getInputContents(ItemRecipeCapability.CAP);
+            long retained = inputs.stream().filter(entry -> entry.chance() == 0).count();
+            h.assertTrue(retained == (tool.isEmpty() ? 0 : 1), "Unexpected retained input for " + id);
+            if (tool.isEmpty()) continue;
+            h.assertTrue(inputs.getLast().chance() == 0 && ItemStack.matches(items.getLast(), tool),
+                    "The earlier controller must stay in the final input slot for " + id);
+            var reverse = GTORecipeTypes.DISASSEMBLY_RECIPES;
+            var result = BuiltInRegistries.ITEM.getKey(products.getFirst().getItem());
+            var salvage = ChemistryCatalogTest.recipe(h, reverse, GtoceumCore.id(
+                    reverse.get().id.getPath() + "/" + result.getNamespace() + "/" + result.getPath()));
+            h.assertTrue(RecipeHelper.getOutputItems(salvage).stream().noneMatch(s -> s.is(tool.getItem())),
+                    "Dismantling duplicated a reusable controller for " + id);
         }
     }
 

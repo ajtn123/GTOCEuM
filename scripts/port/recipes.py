@@ -9,7 +9,7 @@ back what compiles by then.
 import re
 from functools import cache
 
-from port import magic, magic_recipes, research
+from port import chemical_equipment, magic, magic_recipes, research
 from port.chemistry import RETIRED_LOADERS, bind_fluids, bind_processes
 from port.common import CORE_JAVA, GREGTECH_JAVA, GTO_JAVA, header
 from port.java import Source, mask, tidy_imports
@@ -192,6 +192,8 @@ def finish(file):
     changes = list(CHANGES)
     if file.source == 'MachineRecipe.java':
         changes.append('Delegate the ULV Chemical Reactor crafts to GregTech Chemistry.')
+    if file.source in chemical_equipment.COMPONENTS or file.source == 'classified/Vanilla.java':
+        changes.append('Build chemical controllers from components and keep the earlier research requirements.')
     if file.source == 'MiscRecipe.java':
         changes.append('GregTech Chemistry supplies the carbonate, lime and formic acid routes.')
     if what := file.left_out({'recipe': 'recipe', 'other': 'other statement'}):

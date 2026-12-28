@@ -6,7 +6,7 @@ adapt single files in between, while they still have GTOCore's calls, and those 
 """
 import re
 
-from port import magic
+from port import chemical_equipment, magic
 from port.chemistry import bind_fluids, bind_processes, pack_recipes
 from port.common import CORE_JAVA, GTO_JAVA, Rewrites
 from port.java import Source, add_import, argument, replace, replace_calls, snake, split_args, sub
@@ -194,52 +194,6 @@ def assembly_line_a(text):
                   text, count=1)
     text = add_import(text, 'com.gregtechceu.gtceu.common.data.machines.GTAEMachines')
     return add_import(text, 'dev.gtoceum.core.api.space.DysonMachines')
-
-
-def controller_components(text, path, inputs):
-    """Retain each original output, fluid, voltage, research and duration gate."""
-    head = f'.recipeBuilder(CoreRecipes.id("{path}"))'
-    if text.count(head) != 1:
-        raise ValueError(f'Check controller craft {path}')
-    start = text.index(head) + len(head)
-    end = text.index('.save(', start)
-    suffix = re.search(r'\.(?:inputFluids|outputItems)\(', text[start:end])
-    if not suffix or '.outputItems(' not in text[start:end] or '.inputItems(' in text[start + suffix.start():end]:
-        raise ValueError(f'Check craft order of {path}')
-    end = start + suffix.start()
-    if not re.fullmatch(r'(?:\s*\.inputItems\([^\n]+\))+\s*', text[start:end]):
-        raise ValueError(f'Check item charge of {path}')
-    return text[:start] + ''.join(f'\n                .inputItems({item})' for item in inputs) + '\n                ' + text[end:]
-
-
-@after('classified/Assembler.java')
-def leaching_tank(text):
-    text = controller_components(text, 'dissolving_tank', (
-        'GTMachines.HULL[GTValues.EV].asItem()', 'CustomTags.EV_CIRCUITS, 2', 'GTItems.ELECTRIC_PUMP_EV, 2',
-        'TagPrefix.pipeNormalFluid, GTMaterials.Gold, 4', 'TagPrefix.plateDouble, GTMaterials.StainlessSteel, 8'))
-    return controller_components(text, 'digestion_tank', (
-        'TagPrefix.frameGt, GTMaterials.TungstenSteel', 'CustomTags.IV_CIRCUITS, 2', 'GTItems.ELECTRIC_PUMP_EV',
-        'TagPrefix.pipeNormalFluid, GTMaterials.Chromium, 2', 'TagPrefix.plateDouble, GTMaterials.Electrum, 2',
-        'TagPrefix.plateDouble, GTMaterials.Cupronickel, 2', 'TagPrefix.plateDouble, GTMaterials.TungstenSteel, 4'))
-
-
-@after('classified/AssemblyLineA.java')
-def leaching_manifold(text):
-    return controller_components(text, 'dissolution_core', (
-        'CustomTags.UIV_CIRCUITS, 4', 'GTItems.ELECTRIC_PUMP_UHV, 4', 'GTItems.ELECTRIC_MOTOR_UHV, 4',
-        'TagPrefix.pipeQuadrupleFluid, GTMaterials.Neutronium, 8', 'GTItems.ROBOT_ARM_UHV, 2',
-        'GTItems.FLUID_REGULATOR_UEV, 4', 'GTItems.FLUID_REGULATOR_UHV, 4', 'GTItems.FIELD_GENERATOR_UHV',
-        'TagPrefix.plateDouble, GTMaterials.MaragingSteel300, 16', 'TagPrefix.plateDouble, GTOMaterials.HastelloyX78, 16'))
-
-
-@after('classified/AssemblyLine.java')
-def chemical_complex(text):
-    return controller_components(text, 'large_chemical_plant', (
-        'GTBlocks.CASING_PTFE_INERT.asItem(), 8', 'TagPrefix.spring, GTMaterials.Neutronium, 8',
-        'GTItems.FIELD_GENERATOR_UV, 4', 'CustomTags.UEV_CIRCUITS, 4',
-        'TagPrefix.pipeNonupleFluid, GTMaterials.Polytetrafluoroethylene, 8',
-        'GTItems.ELECTRIC_MOTOR_UHV, 8', 'GTItems.ELECTRIC_PUMP_UHV, 8', 'GTItems.FLUID_REGULATOR_UHV, 8',
-        'TagPrefix.plateDouble, GTMaterials.WatertightSteel, 16'))
 
 
 @after('classified/AssemblyLineA.java')
@@ -1043,6 +997,7 @@ def convert(source, classes, nodes):
         text = add_import(text, 'dev.gtoceum.core.api.data.tag.GTOTagPrefix')
     # GregTech's lens tag by colour: GregTech Modern 8 has a field for each colour's tag
     text = re.sub(r'\bCustomTags\.lens\(DyeColor\.([A-Z_]+)\)', r'CustomTags.\1_LENS', text)
+    text = chemical_equipment.apply(source, text)
     text = farmers_delight(cleanrooms(tag_prefixes(text)))
     text = pack_recipes(source, text)
     return bind_fluids(add_import(text, 'dev.gtoceum.core.api.recipe.CoreRecipes'))

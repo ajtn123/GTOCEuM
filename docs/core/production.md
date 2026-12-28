@@ -30,6 +30,32 @@ The greenhouse works by the weakest light over its nine plants. Darkness stops i
 
 **Infinite Cell Component.** It is an ingredient, not a cell: the Suprachronal Assembly Line needs 64 of them, and scanning one gives 120 Data Storage points. Each takes 64 of the 256M components and 64 Creative Energy Cells (Inert), which are crafted from a UV Field Generator and eight Dense Energy Cells. The crafted cell cannot power a network.
 
+## Chemical controller costs
+
+The five hand crafts, six Assembler jobs and seventeen Assembly Line jobs in the
+[controller table](../../scripts/port/chemical_equipment.py) use hulls, casings and working parts.
+Each hand craft needs one circuit. The larger controllers keep their process fluids, research,
+assembly voltage and build time. The structure still determines how much work they can do.
+
+| Controller | Main hardware or requirement |
+| --- | --- |
+| Liquefaction Furnace | LV hull, piston, two LV voltage coils and Invar plates |
+| Gas Compressor | LV hull, piston, regulators, large steel pipework and dense steel plates |
+| Reaction Furnace | MV hull and circuit, two Cupronickel coils, LV motor and two Gold Drums |
+| Crystallization Chamber | LV hull and pump, MV circuit and regulators, two Cupronickel coils and gold pipes |
+| Chemical Vapor Deposition | HV hull, circuit and regulators, PTFE and Tungsten Carbide pipes |
+| Chemical Plant | Two LuV circuits and motors, inert and pipe casings, environment control research |
+| High Temperature Reaction Hub | Heatproof casings, coils, UHV pumps, field generators and sensors, UIV circuits, coolant cells and ceramic flakes |
+| Giant Electrochemical Workstation | Four UEV circuits, paired voltage coils, emitters, fine wires, plates and Enderite wire |
+
+Two recipes require an earlier controller as a **reusable input**. Keep a Chemical Plant
+in the Assembler for the Petrochemical Plant. Put one Industrial Flotation Cell in the last
+ordered item bus for the Giant Flotation Tank. Both controllers stay in the machine, and
+disassembly excludes them. The Assembly Line still requires the tank's own research template.
+
+The [craft check](../../core/src/gameTest/java/dev/gtoceum/core/ChemistryCraftTest.java) tests
+the five grids, checks all 23 machine recipes in the loaded recipe map and checks both refunds.
+
 ## Chemical Reactors
 
 Build a [steel Large Chemical Reactor](../../mods/gregtech-chemistry/README.md#building-a-large-chemical-reactor)
