@@ -50,8 +50,11 @@ namespace and requirements in the pack. Standalone Chemistry supplies its own in
 
 [Electrolyzers](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/recipe/Electrolysis.java)
 run complete recipes. A [bath or cell](core/production.md#electrochemistry) instead finds two
-electrodes through GT8's inventory index. The catalog validates their charge, membrane and product
-rules at startup. During operation the machine checks the actual feeds and free output space
+electrodes through GT8's [inventory index](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/api/recipe/lookup/RecipeDB.java).
+Only the deposition type enables alternative recipes at a shared input path. This preserves
+both chlorine programs and both oxygen programs independently of registration order.
+The catalog validates their charge, membrane and product rules at startup. During operation
+the machine checks the actual feeds and free output space
 before it spends either side or wears the membrane. Core adds pack workpieces, including rotor
 coatings and carbon fiber treatments. Flow-cell charging retains its own energy and volume rules.
 

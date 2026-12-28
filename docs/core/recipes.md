@@ -24,7 +24,7 @@ Of the 42 [electrolyzer routes](../../mods/gregtech-chemistry/src/main/java/cc/a
 
 The [converter](../../scripts/port/chemistry.py) checks 47 source IDs across ten retained loaders. The three former Core reactor overrides for calcium hydroxide, calcite from quicklime and soda ash from carbon dioxide use native circuits 1, 1 and 2 respectively. Six gas and atmospheric cooling recipes run through Chemistry before Core's remaining freezer recipes. With Chemistry installed, hydrogen, nitrogen and oxygen require their high-pressure grades. GT8 alone retains its own cooling rules.
 
-GT8 derives 41 large reactor copies and 16 distillery cuts. A cut retains the selected fluid and any solid at the native scale. The [catalog check](../../core/src/gameTest/java/dev/gtoceum/core/ChemistryCatalogTest.java) expects 217 complete recipes and 21 electrode templates in the pack after replacement. The [chemistry_reactions GameTest](../../core/src/gameTest/java/dev/gtoceum/core/ChemistryReactionTest.java) also runs both carbonate directions, checks the MV gate and transfers an actual batch from the Evaporator to the press.
+GT8 derives 41 large reactor copies and 16 distillery cuts. A cut retains the selected fluid and any solid at the native scale. The [catalog check](../../core/src/gameTest/java/dev/gtoceum/core/ChemistryCatalogTest.java) expects 217 complete recipes and 21 electrode templates in the pack after replacement. It checks each entry by ID, by its input stacks in GT8's machine index and by its viewer category. The [chemistry_reactions GameTest](../../core/src/gameTest/java/dev/gtoceum/core/ChemistryReactionTest.java) also runs both carbonate directions, checks the MV gate and transfers an actual batch from the Evaporator to the press.
 
 ## Recipe types
 

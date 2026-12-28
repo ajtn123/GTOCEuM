@@ -11,6 +11,7 @@ import cc.aoii.chemistry.reaction.ReactionCatalog.Group;
 import cc.aoii.chemistry.reaction.ReactionCatalog.Plan;
 import cc.aoii.chemistry.reaction.Reactions;
 import cc.aoii.chemistry.reaction.Species;
+import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
@@ -155,7 +156,15 @@ final class ChemistryCatalogTest {
         var entry = h.getLevel().recipeAccess().recipeMap().byKey(ResourceKey.create(Registries.RECIPE, key));
         h.assertTrue(entry != null && entry.value() instanceof GTRecipe recipe && recipe.getType() == type.get(),
                 "Missing or replaced Chemistry program " + key);
-        return (GTRecipe) entry.value();
+        var job = (GTRecipe) entry.value();
+        // A recipe can exist by ID but still be hidden behind another recipe in the ingredient tree.
+        var found = type.get().db().find(Map.of(
+                ItemRecipeCapability.CAP, List.copyOf(RecipeHelper.getInputItems(job)),
+                FluidRecipeCapability.CAP, List.copyOf(RecipeHelper.getInputFluids(job))),
+                candidate -> key.equals(candidate.id));
+        h.assertTrue(found != null && type.get().getRecipesInCategory(job.recipeCategory).contains(job),
+                "Unreachable through machine lookup or missing from the viewer category " + key);
+        return job;
     }
 
     private static void checkRoute(GameTestHelper h, Plan plan, Equipment vessel) {
