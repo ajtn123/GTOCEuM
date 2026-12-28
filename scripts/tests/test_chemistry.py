@@ -357,6 +357,25 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertFalse(chemistry.needs_inputs('Dissolution'))
         self.assertNotIn('ProcessTanks.dissolve', (ADDON / 'StandaloneProcessing.java').read_text())
 
+    def test_flotation_roof_and_aerator_replace_the_giant_tank(self):
+        self.assertEqual(chemistry.plants()['INDUSTRIAL_FLOTATION_CELL'][1],
+                         ['FLOTATING_BENEFICIATION_RECIPES'])
+        patterns = RESOURCES / 'gtoceum_core/pattern'
+        tower = mbs.read(patterns / 'industrial_flotation_cell.mbs')
+        self.assertEqual((tower.char_dir, tower.string_dir, tower.aisle_dir), ('RIGHT', 'BACK', 'UP'))
+        sockets = [(x, y, z) for y, layer in enumerate(tower.aisles)
+                   for z, row in enumerate(layer) for x, name in enumerate(row) if name == 'E']
+        self.assertEqual(tower.aisles[1][0].index('~'), 3)
+        self.assertCountEqual(sockets, [(3, 8, 2), (2, 8, 3), (3, 8, 3), (4, 8, 3), (3, 8, 4)])
+        self.assertFalse((patterns / 'giant_flotation_tank.mbs').exists())
+        self.assertFalse((RECIPES / 'classified/FlotatingBeneficiation.java').exists())
+        self.assertIn('gtoceum_core.flotation.install', (DATA / 'machines/MultiBlockA.java').read_text())
+        assembly = (RECIPES / 'classified/AssemblyLineA.java').read_text()
+        job = assembly.split('.recipeBuilder(CoreRecipes.id("flotation_cell_regulator_mega"))')[1].split('.save(')[0]
+        self.assertIn('ResearchNode.require("laser_reaction_adjuster")', job)
+        self.assertIn('.notConsumable(MultiBlockA.INDUSTRIAL_FLOTATION_CELL.asItem())', job)
+        self.assertIn('.outputItems(MultiBlockH.GIANT_FLOTATION_TANK.asItem())', job)
+
     def test_one_dryer_keeps_both_modes_and_researched_fittings(self):
         self.assertEqual(chemistry.plants()['VACUUM_DRYING_FURNACE'][1],
                          ['VACUUM_DRYING_RECIPES', 'DEHYDRATOR_RECIPES'])

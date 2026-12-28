@@ -162,13 +162,8 @@ public final class MultiBlockH {
             .workableCasingRenderer(GTCEu.id("block/casings/gcym/atomic_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
 
-    public static final MachineEntry<MultiblockMachineDefinition> GIANT_FLOTATION_TANK = CorePlants.create(IndustrialPlant.GIANT_FLOTATION_TANK, CrossRecipeMultiblockMachine::createHatchParallel)
-            .nonYAxisRotation()
+    public static final MachineEntry<MachineDefinition> GIANT_FLOTATION_TANK = ProcessFitting.aerator()
             .tips(GTOMachineStories.GiantFlotationTankTooltips)
-            .parallelizableTooltips()
-            .laserTooltips()
-            .multipleRecipesTooltips()
-            .block(GTOBlocks.HASTELLOY_N_75_CASING)
             .workableCasingRenderer(GtoceumCore.id("block/casings/hastelloy_n_75_casing"), GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
             .register();
 

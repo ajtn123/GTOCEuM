@@ -12,6 +12,7 @@ block:
     dissolving_tank: 浸出罐
     mega_vacuum_drying_furnace: 真空干燥盘组
     molecular_oscillation_dehydrator: 分子振动单元
+    giant_flotation_tank: 大流量曝气器
     mana_to_source_converter: 魔力转源质转换器
     ancient_return_anchor: 返回主世界
     ev_me_eu_output: EV ME EU 输出接口
@@ -201,6 +202,20 @@ gtoceum_core:
     heat_detector_cover: 根据储热量输出红石信号。用螺丝刀反转信号。
     steam_pump: 每刻最多输送 1,000,000 mB 蒸汽，不抽取其他流体。
     grass_harvester: 右键草、蕨或海草收获种子，偶尔也能获得蔬菜。
+  multiblock:
+    industrial_flotation_cell:
+      extension:
+        desc: 基础任务数由一项提升至八项，顶部扩展另计。可安装激光仓、加速仓和输入输出仓。
+  flotation:
+    install: 顶部五个外壳中最多四个可替换为浮选矿池单元，每个单元增加一项任务。剩余位置可安装曝气器。用螺丝刀切换是否允许重复配方。
+    aerator: 安装在工业浮选机顶部，使每项任务的并行数翻倍，每个额外浮选矿池单元可增加两项任务。侧面扩展模块可将基础任务数从一项提升至八项。
+    roof: 顶部单元 %s/%s · 未安装曝气器
+    aerated: 顶部单元 %s/%s · 已安装曝气器
+    capacity: 最多 %s 项任务 · 每项 %s 并行 · 重复配方 %s
+    need:
+      cells: 需要 %s 个顶部浮选矿池单元。
+      aerator: 请在顶部重新安装大流量曝气器。
+      extension: 请恢复侧面扩展模块以继续处理已投入的原料。
   dryer:
     trays: 最多替换三个高气密红钢机器外壳。每组提供一份线圈并行数，所需真空等级提高一级。安装第一组即可干燥凯金化合物。
     unit: 替换一个高气密红钢机器外壳，使脱水并行数翻倍。需要 2 级真空。
@@ -661,6 +676,7 @@ recipe_type:
   gtoceum_core:
     encapsulated_job: 封装产线
     extraction_job: 资源采集作业
+    flotating_beneficiation: 泡沫浮选
 
 advancement:
   gtoceum_core:

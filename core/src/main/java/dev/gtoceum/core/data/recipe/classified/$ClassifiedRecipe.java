@@ -26,7 +26,7 @@ public final class $ClassifiedRecipe {
         cc.aoii.chemistry.recipe.Digestion.register(CoreChemistry.book());
         cc.aoii.chemistry.recipe.Dissolution.register(CoreChemistry.book());
         cc.aoii.chemistry.recipe.VacuumDrying.register(CoreChemistry.book());
-        FlotatingBeneficiation.init();
+        cc.aoii.chemistry.recipe.Flotation.register(CoreChemistry.book());
         SpaceDebrisCollection.init();
         AlloySmelter.init();
         AtomicEnergyExcitation.init();

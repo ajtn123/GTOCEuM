@@ -3,7 +3,6 @@ package dev.gtoceum.core.common.recipe;
 
 import cc.aoii.chemistry.reaction.ReactionCatalog;
 import cc.aoii.chemistry.reaction.Reactions;
-import cc.aoii.chemistry.reaction.Species;
 import cc.aoii.chemistry.recipe.ChemicalProcess;
 import cc.aoii.chemistry.recipe.FuelCellFuel;
 import cc.aoii.chemistry.recipe.FuelOxidation;
@@ -36,6 +35,7 @@ public final class CoreChemistry {
         static final ReactionCatalog CATALOG = Reactions.withPackMaterials(key -> (switch (key) {
             case TRINIUM_COMPOUND -> GTOMaterials.TriniumCompound.getId();
             case RAW_ALUMINUM -> GTOItems.RAW_ALUMINUM.getId();
+            case METAL_COMPOUND_PARTICLES -> GTOMaterials.MetalCompoundParticles.getId();
             case RARE_EARTH_METAL -> GTOMaterials.RareEarthMetal.getId();
             case ZIRCON -> GTOMaterials.Zircon.getId();
             case ZIRCONIA_CERAMIC -> GTOMaterials.ZirconiaCeramic.getId();
@@ -94,7 +94,7 @@ public final class CoreChemistry {
             case SEPARATION_ELECTROMAGNET -> GTOItems.SEPARATION_ELECTROMAGNET.getId();
             case PROTONATED_FULLERENE_SIEVING_MATRIX -> GTOItems.PROTONATED_FULLERENE_SIEVING_MATRIX.getId();
             case SATURATED_FULLERENE_SIEVING_MATRIX -> GTOItems.SATURATED_FULLERENE_SIEVING_MATRIX.getId();
-        }).toString());
+        }).toString(), FlotationReagents::register);
     }
 
     public static ReactionCatalog catalog() {
@@ -103,7 +103,11 @@ public final class CoreChemistry {
 
     public static RecipeBook book() {
         return new RecipeBook(CoreRecipes.output(), GtoceumCore.ID, CoreChemistry::machine, CoreChemistry::requirements,
-                catalog(), form -> form == Species.Form.FLAKE ? GTOTagPrefix.FLAKES : ReactionRecipes.itemPrefix(form));
+                catalog(), form -> switch (form) {
+                    case FLAKE -> GTOTagPrefix.FLAKES;
+                    case MILLED -> GTOTagPrefix.MILLED;
+                    default -> ReactionRecipes.itemPrefix(form);
+                });
     }
 
     public static void fuelOxidation(int multiplier) {

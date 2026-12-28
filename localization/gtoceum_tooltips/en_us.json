@@ -368,7 +368,7 @@
   "gtoceum_tooltips.high_energy_laser_purification_unit.5": "The lens order is Red/Orange/Brown/Yellow/Green/Cyan/Blue/Purple/Magenta/Pink.",
   "gtoceum_tooltips.high_energy_laser_purification_unit.7": "Each successful replacement followed by 4 seconds of operation increases the success rate by 10%.",
   "gtoceum_tooltips.industrial_flotation_cell.1": "Industrial Flotation Mining Pool",
-  "gtoceum_tooltips.industrial_flotation_cell.2": "Flotation Extension: raises threads to 8 and enables the parallel repeated recipes toggle. The extension can also host up to 2 Laser Hatches, 1 Accelerate Hatch, and additional input/output hatches.",
+  "gtoceum_tooltips.industrial_flotation_cell.2": "The side extension adds seven jobs. It supports up to two Laser Hatches, one Accelerate Hatch and extra input and output hatches.",
   "gtoceum_tooltips.industrial_platform_deployment_tools.1": "Miraculous Tools: ",
   "gtoceum_tooltips.industrial_platform_deployment_tools.2": "Industrial Platform Deployment Tools",
   "gtoceum_tooltips.industrial_platform_deployment_tools.3": "Rapidly deploy industrial bases via preset blueprints",

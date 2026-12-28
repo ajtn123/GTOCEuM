@@ -247,6 +247,7 @@ final class ChemistryCatalogTest {
             case DISTILLERY -> GTRecipeTypes.DISTILLERY_RECIPES;
             case DEHYDRATOR -> GTORecipeTypes.DEHYDRATOR_RECIPES;
             case VACUUM_DRYER -> GTORecipeTypes.VACUUM_DRYING_RECIPES;
+            case FLOTATION_CELL -> GTORecipeTypes.FLOTATING_BENEFICIATION_RECIPES;
             case EVAPORATION_PLANT -> GTORecipeTypes.EVAPORATION_RECIPES;
         };
         var typeId = type.get().id;
@@ -401,6 +402,7 @@ final class ChemistryCatalogTest {
             case PLATE -> TagPrefix.plate;
             case FOIL -> TagPrefix.foil;
             case FLAKE -> GTOTagPrefix.FLAKES;
+            case MILLED -> GTOTagPrefix.MILLED;
             default -> throw new AssertionError("Unexpected solid form " + substance.form());
         };
         return ChemicalHelper.get(prefix, GTRegistries.MATERIALS.getValue(Identifier.parse(substance.id())), count);

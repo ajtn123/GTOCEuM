@@ -61,6 +61,8 @@ gtoceum_tooltips:
     4: 温度：初始 298K，停机每秒降 1K；超 1500K 持续损坏，完全损坏时停机
   high_energy_laser_purification_unit:
     6:
+  industrial_flotation_cell:
+    2: 侧面扩展模块增加七项任务，最多可安装两个激光仓、一个加速仓和额外的输入输出仓。
   industrial_platform_deployment_tools:
     8:
     9:

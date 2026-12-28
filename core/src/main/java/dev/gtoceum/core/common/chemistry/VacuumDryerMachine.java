@@ -11,8 +11,8 @@ import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import dev.gtoceum.core.api.machine.multiblock.CoilCrossRecipeMultiblockMachine;
+import dev.gtoceum.core.api.machine.multiblock.FittedRecipeLogic;
 import dev.gtoceum.core.api.machine.multiblock.SyncedText;
-import dev.gtoceum.core.api.machine.multiblock.ThreadedRecipeLogic;
 import dev.gtoceum.core.api.machine.part.GTOPartAbility;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.machine.multiblock.part.ThreadPartMachine;
@@ -122,9 +122,7 @@ public final class VacuumDryerMachine extends CoilCrossRecipeMultiblockMachine {
         var job = super.doModifyRecipe(source);
         if (job == null) return null;
         var charge = chamber.charge(mode(job), getTemperature());
-        // GTRecipe.copy() normally shares the reload entry's tag. These values belong to this job.
-        if (job == source) job = job.copy();
-        job.data = job.data.copy();
+        job = FittedRecipeLogic.privateData(source, job);
         job.data.putInt(HEAT, charge.kelvin());
         job.data.putInt(TRAYS, charge.trays());
         job.data.putBoolean(VIBRATION, charge.vibrationUnit());
@@ -149,16 +147,11 @@ public final class VacuumDryerMachine extends CoilCrossRecipeMultiblockMachine {
         return lines;
     }
 
-    private static final class DryerLogic extends ThreadedRecipeLogic {
+    private static final class DryerLogic extends FittedRecipeLogic {
         @Override
         public int threadLimit() {
             if (!(getMachine() instanceof VacuumDryerMachine dryer) || dryer.chamber == null || !dryer.isFormed()) return 1;
             return dryer.chamber.threads(dryer.selected(), super.threadLimit());
-        }
-
-        @Override
-        protected @Nullable Component missingEquipment(GTRecipe job) {
-            return ((VacuumDryerMachine) getMachine()).rejectRecipe(job);
         }
 
         @Override

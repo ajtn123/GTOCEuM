@@ -42,6 +42,11 @@ public final class ProcessFitting extends MultiblockPartMachine {
                 .tooltipsKey("gtoceum_core.dryer.unit");
     }
 
+    public static GTOMachineBuilder aerator() {
+        return fitting("giant_flotation_tank", GTValues.UIV, Hatch.FLOTATION_AERATOR)
+                .tooltipsKey("gtoceum_core.flotation.aerator");
+    }
+
     private static GTOMachineBuilder fitting(String id, int tier, Hatch type) {
         return new GTOMachineBuilder(CoreRegistration.REGISTRATE.machine(id, info -> new ProcessFitting(info, type))
                 .rotationState(RotationState.NON_Y_AXIS).allowExtendedFacing(true)

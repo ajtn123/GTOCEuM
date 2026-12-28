@@ -21,7 +21,7 @@ import com.gregtechceu.gtceu.common.data.GTBlocks;
 import dev.gtoceum.core.api.machine.multiblock.CoilCrossRecipeMultiblockMachine;
 import dev.gtoceum.core.api.machine.multiblock.RecordedFluid;
 import dev.gtoceum.core.api.machine.multiblock.SyncedText;
-import dev.gtoceum.core.api.machine.multiblock.ThreadedRecipeLogic;
+import dev.gtoceum.core.api.machine.multiblock.FittedRecipeLogic;
 import dev.gtoceum.core.api.machine.part.GTOPartAbility;
 import dev.gtoceum.core.api.pattern.GTOPredicates;
 import dev.gtoceum.core.api.pattern.StructureModuleKeys;
@@ -153,9 +153,7 @@ public final class DissolvingTankMachine extends CoilCrossRecipeMultiblockMachin
     public @Nullable GTRecipe doModifyRecipe(GTRecipe source) {
         var job = super.doModifyRecipe(source);
         if (job == null || !tank.manifold() && !tank.extension()) return job;
-        // GTRecipe.copy() shares data with the reload entry. Keep these flags local to this paid job.
-        if (job == source) job = job.copy();
-        job.data = job.data.copy();
+        job = FittedRecipeLogic.privateData(source, job);
         if (tank.manifold()) job.data.putBoolean(MANIFOLD, true);
         if (tank.extension()) job.data.putBoolean(EXTENSION, true);
         if (tank.distributedHeat()) job.data.putInt(HEAT, getTemperature());
@@ -177,15 +175,11 @@ public final class DissolvingTankMachine extends CoilCrossRecipeMultiblockMachin
         return true;
     }
 
-    private static final class TankLogic extends ThreadedRecipeLogic {
+    private static final class TankLogic extends FittedRecipeLogic {
         @Override
         public int threadLimit() {
             if (!(getMachine() instanceof DissolvingTankMachine machine) || machine.tank == null) return 1;
             return machine.tank.manifold() ? machine.tank.threads(super.threadLimit()) : 1;
-        }
-
-        @Override protected @Nullable Component missingEquipment(GTRecipe job) {
-            return ((DissolvingTankMachine) getMachine()).rejectRecipe(job);
         }
 
         @Override protected void onAdditionalTick(GTRecipe job) {

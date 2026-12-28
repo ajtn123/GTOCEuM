@@ -12,6 +12,7 @@ block:
     dissolving_tank: Leaching Tank
     mega_vacuum_drying_furnace: Drying Tray Bank
     molecular_oscillation_dehydrator: Molecular Vibration Unit
+    giant_flotation_tank: High-Capacity Aerator
     mana_to_source_converter: Mana-to-Source Converter
     ancient_return_anchor: Return to the Overworld
     ev_me_eu_output: EV ME EU Output Interface
@@ -201,6 +202,20 @@ gtoceum_core:
     heat_detector_cover: Outputs a redstone signal from stored heat. Use a screwdriver to invert it.
     steam_pump: Transfers up to 1,000,000 mB/t of steam. Other fluids stay in the tank.
     grass_harvester: Use on grass, ferns or seagrass to harvest seeds and occasional vegetables.
+  multiblock:
+    industrial_flotation_cell:
+      extension:
+        desc: Raises base capacity from one to eight jobs before roof upgrades. Supports laser, acceleration and input/output hatches.
+  flotation:
+    install: Replace up to four of the five roof casings with Flotation Cells. Each adds a job. Fit an aerator in the fifth position. Use a screwdriver to allow or prevent duplicate jobs.
+    aerator: Install in the Industrial Flotation Cell roof to double parallels per job. Each extra roof cell now adds two jobs. The side extension raises base capacity from one to eight jobs.
+    roof: Roof cells %s/%s · No aerator
+    aerated: Roof cells %s/%s · Aerator installed
+    capacity: Up to %s jobs · %s parallel each · Repeat %s
+    need:
+      cells: Roof cells required · %s
+      aerator: Reinstall the High-Capacity Aerator in the roof.
+      extension: Restore the side extension to finish this batch.
   dryer:
     trays: Replace up to three red steel casings. Each bank adds one set of coil parallels and raises the vacuum requirement by one tier. The first unlocks trinium drying.
     unit: Replace one red steel casing to double dehydration parallels. Requires vacuum tier 2.
@@ -661,6 +676,7 @@ recipe_type:
   gtoceum_core:
     encapsulated_job: Packaged production line
     extraction_job: Resource extraction
+    flotating_beneficiation: Froth Flotation
 
 advancement:
   gtoceum_core:

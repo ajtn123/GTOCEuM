@@ -81,6 +81,7 @@ PROCESS_FITTINGS = {
     'DISSOLUTION_CORE': ('manifold', ['DISSOLUTION_TREATMENT_RECIPES', 'DIGESTION_TREATMENT_RECIPES']),
     'MEGA_VACUUM_DRYING_FURNACE': ('trays', ['VACUUM_DRYING_RECIPES']),
     'MOLECULAR_OSCILLATION_DEHYDRATOR': ('vibrationUnit', ['DEHYDRATOR_RECIPES']),
+    'GIANT_FLOTATION_TANK': ('aerator', ['FLOTATING_BENEFICIATION_RECIPES']),
 }
 
 
@@ -112,6 +113,11 @@ def bind_plants(text):
         if field in PROCESS_FITTINGS:
             return process_fitting(field, body, actual)
         path, expected = plants()[field]
+        if field == 'INDUSTRIAL_FLOTATION_CELL':
+            marker = '.tips(GTOMachineTooltips.IndustrialFlotationCellTooltips)'
+            if body.count(marker) != 1:
+                raise ValueError('Review flotation housing tooltips')
+            body = body.replace(marker, marker + '\n            .tips(Component.translatable("gtoceum_core.flotation.install"))')
         if field == 'DISSOLVING_TANK':
             actual.append('DIGESTION_TREATMENT_RECIPES')
             body = body.replace('.parallelizableTooltips()', '.parallelizableTooltips()\n'
@@ -287,6 +293,7 @@ PROCESSES = {
     'classified/DissolutionTreatment.java': 'Dissolution',
     'classified/Dehydrator.java': 'Dehydration',
     'classified/VacuumDrying.java': 'VacuumDrying',
+    'classified/FlotatingBeneficiation.java': 'Flotation',
     'classified/Evaporation.java': 'Evaporation',
     'classified/GasCompressor.java': 'GasCompression',
     'classified/ElectroPlating.java': 'Electroplating',
@@ -309,6 +316,7 @@ RETIRED_LOADERS = {
     'classified/Electrolyzer.java',
     'classified/Dehydrator.java',
     'classified/VacuumDrying.java',
+    'classified/FlotatingBeneficiation.java',
     'classified/FluidHeater.java',
     'classified/Desulfurizer.java',
     'classified/HeatExchanger.java',

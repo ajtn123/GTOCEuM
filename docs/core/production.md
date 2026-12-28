@@ -50,8 +50,8 @@ assembly voltage and build time. The structure still determines how much work th
 
 Two recipes require an earlier controller as a **reusable input**. Keep a Chemical Plant
 in the Assembler for the Petrochemical Plant. Put one Industrial Flotation Cell in the last
-ordered item bus for the Giant Flotation Tank. Both controllers stay in the machine, and
-disassembly excludes them. The Assembly Line still requires the tank's own research template.
+ordered item bus for the High-Capacity Aerator. Both controllers stay in the machine, and
+disassembly excludes them. The Assembly Line still requires the aerator's own research template.
 
 The [craft check](../../core/src/gameTest/java/dev/gtoceum/core/ChemistryCraftTest.java) tests
 the five grids, checks all 23 machine recipes in the loaded recipe map and checks both refunds.
@@ -161,6 +161,18 @@ advanced ports, independent feeds and coil scaling after laser reaction adjuster
 craft uses pumps, motors, regulators, robot arms and a field generator directly. It retains the two plasmas,
 the solder and the high durability compound steel. See the [placement guide](../../mods/gregtech-chemistry/README.md#fitting-the-leaching-tank).
 
+## Industrial Flotation Cell
+
+Supply 64 milled ore or mixed-metal dust and the matching collector. Thirteen feeds each
+offer three recipes. A solid xanthate with turpentine or glycol yields 1,000 mB of froth.
+Liquid dithiophosphinate with glycol yields 1,750 mB. Every 4,000 mB feeds one dryer batch.
+Use a tank between machines to keep the remainder.
+
+Install up to four extra cells and one [High-Capacity Aerator](../../mods/gregtech-chemistry/README.md#floating-milled-ores)
+in the roof. The aerator requires Laser Reaction Condition Control research and the original
+Industrial Flotation Cell as a reusable Assembly Line input. The side extension works with or
+without roof upgrades.
+
 ## Vacuum Drying Furnace
 
 Use one furnace for both vacuum drying and dehydration. Place a pump beside the controller
@@ -170,7 +182,7 @@ dehydration runs without vacuum. Keep the two fluid outlets free for residue and
 | Research | Upgrade | Effect |
 | --- | --- | --- |
 | Laser high-temperature thermal processing | Drying Tray Bank | Up to three banks. Each adds a set of coil parallels and one required vacuum tier. The first bank unlocks trinium drying. |
-| Laser crushing and rotation | Molecular Vibration Unit | Doubles dehydration parallels and needs vacuum tier 2. |
+| Laser Crushing and Rotating Processing | Molecular Vibration Unit | Doubles dehydration parallels and needs vacuum tier 2. |
 
 See the [placement and yield guide](../../mods/gregtech-chemistry/README.md#drying-froths-and-solutions)
 for examples. The FactoryLines test removes both a tray bank and the vacuum supply during

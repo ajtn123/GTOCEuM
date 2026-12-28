@@ -61,6 +61,8 @@ gtoceum_tooltips:
     4: "Temperature: starts at 298K, drops 1K per second while idle; above 1500K the reactor takes continuous damage and stops when fully damaged"
   high_energy_laser_purification_unit:
     6:
+  industrial_flotation_cell:
+    2: The side extension adds seven jobs. It supports up to two Laser Hatches, one Accelerate Hatch and extra input and output hatches.
   industrial_platform_deployment_tools:
     8:
     9:

@@ -1540,6 +1540,7 @@ public final class MultiBlockA {
             .nonYAxisRotation()
             .tips(GTOMachineStories.IndustrialFlotationCellTooltips)
             .tips(GTOMachineTooltips.IndustrialFlotationCellTooltips)
+            .tips(Component.translatable("gtoceum_core.flotation.install"))
             .parallelizableTooltips()
             .perfectOCTooltips()
             .moduleTooltips(INPUT_LASER, ACCELERATE_HATCH)

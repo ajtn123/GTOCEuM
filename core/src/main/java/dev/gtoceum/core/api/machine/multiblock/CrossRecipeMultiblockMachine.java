@@ -18,7 +18,12 @@ public class CrossRecipeMultiblockMachine extends ElectricMultiblockMachine {
 
     public CrossRecipeMultiblockMachine(BlockEntityCreationInfo info,
                                         ToLongFunction<? super ElectricMultiblockMachine> parallelLimit) {
-        super(info, new ThreadedRecipeLogic(), parallelLimit);
+        this(info, new ThreadedRecipeLogic(), parallelLimit);
+    }
+
+    protected CrossRecipeMultiblockMachine(BlockEntityCreationInfo info, ThreadedRecipeLogic logic,
+                                            ToLongFunction<? super ElectricMultiblockMachine> parallelLimit) {
+        super(info, logic, parallelLimit);
     }
 
     public int threadLimit() {

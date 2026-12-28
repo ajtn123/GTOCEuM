@@ -133,7 +133,6 @@ public enum CorePlants implements IndustrialPlant.Platform {
     public Block casing(Casing key) {
         return switch (key) {
             case ADVANCED_ASSEMBLY_LINE_UNIT -> GTOBlocks.ADVANCED_ASSEMBLY_LINE_UNIT.get();
-            case ALUMINIUM_BRONZE_CASING -> GTOBlocks.ALUMINIUM_BRONZE_CASING.get();
             case AMPROSIUM_ACTIVE_CASING -> GTOBlocks.AMPROSIUM_ACTIVE_CASING.get();
             case AMPROSIUM_GEARBOX -> GTOBlocks.AMPROSIUM_GEARBOX.get();
             case AMPROSIUM_PIPE_CASING -> GTOBlocks.AMPROSIUM_PIPE_CASING.get();
@@ -159,7 +158,6 @@ public enum CorePlants implements IndustrialPlant.Platform {
             case HYPER_CORE -> GTOBlocks.HYPER_CORE.get();
             case HYPER_MECHANICAL_CASING -> GTOBlocks.HYPER_MECHANICAL_CASING.get();
             case IMPROVED_SUPERCONDUCTOR_COIL -> GTOBlocks.IMPROVED_SUPERCONDUCTOR_COIL.get();
-            case INCONEL_625_PIPE -> GTOBlocks.INCONEL_625_PIPE.get();
             case INDUSTRIAL_FRAMELESS_GLASS -> GTOBlocks.INDUSTRIAL_FRAMELESS_GLASS.get();
             case INSULATION_TILE_MECHANICAL_BLOCK -> GTOBlocks.INSULATION_TILE_MECHANICAL_BLOCK.get();
             case IRIDIUM_CASING -> GTOBlocks.IRIDIUM_CASING.get();
@@ -227,6 +225,7 @@ public enum CorePlants implements IndustrialPlant.Platform {
             case LEACHING_MANIFOLD -> MultiBlockH.DISSOLUTION_CORE.get();
             case DRYING_TRAYS -> MultiBlockB.MEGA_VACUUM_DRYING_FURNACE.get();
             case VIBRATION_UNIT -> MultiBlockB.MOLECULAR_OSCILLATION_DEHYDRATOR.get();
+            case FLOTATION_AERATOR -> MultiBlockH.GIANT_FLOTATION_TANK.get();
             case VACUUM_INTERFACE -> GTOMachines.VACUUM_INTERFACE.get();
             case ENERGY_DATA_HOLDER -> ExResearchMachines.ENERGY_DATA_HOLDER.get();
             case HEAT_HATCH -> GTOMachines.HEAT_HATCH.get();

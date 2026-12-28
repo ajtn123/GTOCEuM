@@ -20,12 +20,14 @@ import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachin
 import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.MachinePortTest;
+import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.api.machine.multiblock.*;
 import dev.gtoceum.core.common.chemistry.ChemicalPlantMachine;
 import dev.gtoceum.core.common.chemistry.ProcessFitting;
 import dev.gtoceum.core.common.chemistry.VacuumDryerMachine;
 import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.data.machines.*;
+import dev.gtoceum.core.common.machine.multiblock.electric.processing.IndustrialFlotationCellMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.ThreadPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.VacuumHatchPartMachine;
 import dev.gtoceum.core.common.machine.steam.SteamVacuumPumpMachine;
@@ -210,8 +212,8 @@ public final class FactoryLines {
             throw new IllegalStateException("A completed chamber leaked state into its controller or template");
     }
 
-    /** Take the actual first product from the export hatch before feeding it to the reverse program. */
-    private static FluidStack take(ChemicalPlantMachine plant, FluidStack expected) {
+    /** Transfer the actual product from an export hatch without creating new fluid. */
+    private static FluidStack take(WorkableElectricMultiblockMachine plant, FluidStack expected) {
         for (var part : plant.getParts()) {
             if (!(part instanceof FluidHatchPartMachine hatch) || hatch.tank.getHandlerIO() != IO.OUT) continue;
             for (int tank = 0; tank < hatch.tank.getTanks(); tank++) {
@@ -222,7 +224,7 @@ public final class FactoryLines {
                 return result;
             }
         }
-        throw new IllegalStateException("Missing exact chamber output " + expected);
+        throw new IllegalStateException("Missing exact process output " + expected);
     }
 
     private void directions(ChemicalPlantMachine plant) {
@@ -537,16 +539,64 @@ public final class FactoryLines {
         if (stored(plant, polyethylene) != 432) throw new IllegalStateException("Shared polymer balance");
     }
 
-    private void replaceDryerPart(VacuumDryerMachine dryer, BlockPos pos, Block block) {
-        dryer.invalidateStructure();
+    private void replacePart(WorkableElectricMultiblockMachine host, BlockPos pos, Block block) {
+        host.invalidateStructure();
         level.setBlockAndUpdate(pos, block.defaultBlockState());
-        dryer.checkAndFormStructure();
-        if (!dryer.isFormed()) throw new IllegalStateException("Dryer repair " + dryer.getDefaultPatternState().getErrors());
-        dryer.getEnergyContainer().changeEnergy(dryer.getEnergyContainer().getEnergyCapacity());
+        host.checkAndFormStructure();
+        if (!host.isFormed()) throw new IllegalStateException("Repair " + host.getDefaultPatternState().getErrors());
+        host.getEnergyContainer().changeEnergy(host.getEnergyContainer().getEnergyCapacity());
+    }
+
+    /** Four pyrope charges across two jobs must supply exactly one dryer batch after an aerator repair. */
+    private FluidStack flotation() {
+        var casing = GTOBlocks.HASTELLOY_N_75_CASING.get();
+        var pos = new BlockPos(730, 232, 676);
+        var line = (IndustrialFlotationCellMachine) form(MultiBlockA.INDUSTRIAL_FLOTATION_CELL.get(), pos,
+                "industrial_flotation_cell", '~', 'A', GTMachines.ITEM_IMPORT_BUS[GTValues.IV].get().getBlock(),
+                GTMachines.FLUID_IMPORT_HATCH[GTValues.IV].get().getBlock(),
+                GTMachines.FLUID_EXPORT_HATCH[GTValues.IV].get().getBlock(),
+                GTMachines.ENERGY_INPUT_HATCH[GTValues.UV].get().getBlock(),
+                GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock(), casing);
+        if (line.threadLimit() != 1 || line.getParallelLimit() != 1)
+            throw new IllegalStateException("Fixed flotation cells should not contribute extra jobs");
+        var roof = pos.above(7).relative(line.getFrontFacing().getOpposite(), 3);
+        var aerator = MultiBlockH.GIANT_FLOTATION_TANK.get().getBlock();
+        replacePart(line, roof.east(), GTOBlocks.FLOTATION_CELL.get());
+        replacePart(line, roof, aerator);
+        if (line.threadLimit() != 3 || line.getParallelLimit() != 2)
+            throw new IllegalStateException("Aerated flotation needs three jobs and two parallels per job");
+        var solids = input(line).getInventory().storage;
+        for (int i = 0; i < 4; i++)
+            solids.setStackInSlot(i, ChemicalHelper.get(GTOTagPrefix.MILLED, GTMaterials.Pyrope, 64));
+        for (int i = 4; i < 6; i++)
+            solids.setStackInSlot(i, ChemicalHelper.get(TagPrefix.dust, GTOMaterials.SodiumEthylxanthate, 64));
+        var liquid = line.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(h -> h.tank.getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow().tank;
+        liquid.setFluidInTank(0, GTOMaterials.Turpentine.getFluid(32000));
+        var logic = line.getRecipeLogic();
+        logic.findAndHandleRecipe();
+        logic.serverTick();
+        if (line.runningRecipes() != 2 || !liquid.getFluidInTank(0).isEmpty())
+            throw new IllegalStateException("Flotation did not charge two pairs of jobs " + logic.getBestFailureReason());
+        var progress = logic.getProgress();
+        replacePart(line, roof, casing);
+        logic.serverTick();
+        if (!logic.isWaiting() || logic.getProgress() != progress || line.runningRecipes() != 2)
+            throw new IllegalStateException("Flotation jobs lost during an aerator repair");
+        replacePart(line, roof, aerator);
+        for (int tick = 0; tick < 4802 && logic.isActive(); tick++) {
+            line.getEnergyContainer().changeEnergy(line.getEnergyContainer().getEnergyCapacity());
+            logic.serverTick();
+        }
+        var froth = GTOMaterials.PyropeFront.getFluid(4000);
+        if (stored(line, froth) != 4000 || line.runningRecipes() != 0)
+            throw new IllegalStateException("Expected four buckets of pyrope froth");
+        return take(line, froth);
     }
 
     /** Pay for one real froth charge, then remove each of the utilities which admitted it. */
-    private void drying() {
+    private void drying(FluidStack froth) {
         var pos = new BlockPos(716, 232, 676);
         var tray = MultiBlockB.MEGA_VACUUM_DRYING_FURNACE.get().getBlock();
         var pump = GTOMachines.VACUUM_HATCH.get().getBlock();
@@ -575,26 +625,26 @@ public final class FactoryLines {
         var feed = dryer.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
                 .map(FluidHatchPartMachine.class::cast).filter(h -> h.tank.getHandlerIO() == IO.IN)
                 .findFirst().orElseThrow().tank;
-        feed.setFluidInTank(0, GTOMaterials.PyropeFront.getFluid(4000));
-        replaceDryerPart(dryer, pumpPos, GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock());
+        feed.setFluidInTank(0, froth);
+        replacePart(dryer, pumpPos, GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock());
         if (logic.checkMatchedRecipeAvailable(batch) || feed.getFluidInTank(0).getAmount() != 4000)
             throw new IllegalStateException("No vacuum must leave the entire froth charge in the inlet");
-        replaceDryerPart(dryer, pumpPos, pump);
+        replacePart(dryer, pumpPos, pump);
         if (!trinium.check(compound, logic) || !logic.checkMatchedRecipeAvailable(batch) || !feed.getFluidInTank(0).isEmpty())
             throw new IllegalStateException("Drying start " + logic.getBestFailureReason());
         logic.serverTick();
         int elapsed = logic.getProgress();
-        replaceDryerPart(dryer, trayPos, shell);
+        replacePart(dryer, trayPos, shell);
         logic.serverTick();
         if (elapsed <= 0 || !logic.isWaiting() || logic.getProgress() != elapsed || dryer.getParallelLimit() != 1 ||
                 dryer.rejectRecipe(batch) != null || trinium.check(compound, logic))
             throw new IllegalStateException("Tray removal must hold paid work without changing the base froth recipe");
-        replaceDryerPart(dryer, trayPos, tray);
-        replaceDryerPart(dryer, pumpPos, GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock());
+        replacePart(dryer, trayPos, tray);
+        replacePart(dryer, pumpPos, GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock());
         logic.serverTick();
         if (!logic.isWaiting() || logic.getProgress() != elapsed)
             throw new IllegalStateException("Pump loss must preserve the paid charge");
-        replaceDryerPart(dryer, pumpPos, pump);
+        replacePart(dryer, pumpPos, pump);
         for (int tick = 0; tick <= batch.duration && logic.isActive(); tick++) {
             dryer.getEnergyContainer().changeEnergy(dryer.getEnergyContainer().getEnergyCapacity());
             logic.serverTick();
@@ -647,7 +697,7 @@ public final class FactoryLines {
         directions((ChemicalPlantMachine) source);
         pressure((ChemicalPlantMachine) source);
         complex();
-        drying();
+        drying(flotation());
         GtoceumCore.LOGGER.info("Powered encapsulation, Chemical Plant and linked Chemical Complex chambers passed");
         var star = form(GeneratorMultiblock.ANNIHILATE_GENERATOR.get(), new BlockPos(1024, 196, 1024),
                 "annihilate_generator", 'N', 'K', bus, output, GTOMachines.WIRELESS_ENERGY_INTERFACE_HATCH.get().getBlock(),
