@@ -293,6 +293,8 @@ CATALOG_REPLACEMENTS = {
     },
     'classified/ReactionFurnace.java': {('REACTION_FURNACE_RECIPES', 'carbon_dioxide')},
     'processing/StoneDustProcess.java': {
+        ('CHEMICAL_RECIPES', 'titanyl_sulfate_output'),
+        ('CHEMICAL_RECIPES', 'titanyl_sulfate'),
         ('ELECTROLYZER_RECIPES', 'ozone_output_1'),
         ('MIXER_RECIPES', 'dirty_hexafluorosilicic_acid_output'),
         ('CENTRIFUGE_RECIPES', 'stone_dust_residue_output'),
@@ -322,7 +324,11 @@ CATALOG_REPLACEMENTS = {
     },
     'classified/Centrifuge.java': {('CENTRIFUGE_RECIPES', 'iodine_dust')},
     'classified/Distillery.java': {('DISTILLERY_RECIPES', 'enriched_potassium_iodide_slurry')},
-    'classified/ChemicaRreactor.java': {('CHEMICAL_RECIPES', 'iodine_containing_slurry')},
+    'classified/ChemicaRreactor.java': {
+        ('CHEMICAL_RECIPES', 'iodine_containing_slurry'),
+        ('CHEMICAL_RECIPES', 'titanium_tetrachloride_1'),
+        ('CHEMICAL_RECIPES', 'titanium_tetrafluoride'),
+    },
     'classified/ElectroPlating.java': {
         ('ELECTROPLATING_RECIPES', 'hydrogen_oxidation'),
         ('ELECTROPLATING_RECIPES', 'oxygen_reduction'),

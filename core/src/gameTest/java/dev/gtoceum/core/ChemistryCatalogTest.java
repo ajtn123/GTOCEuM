@@ -194,11 +194,12 @@ final class ChemistryCatalogTest {
                 : GtoceumCore.id(typeId.getPath() + "/" + plan.route().path());
         var job = recipe(h, type, key);
         var route = plan.route();
+        int heat = route.coil().resolve(s -> GTRegistries.MATERIALS.getValue(Identifier.parse(s.id())).getBlastTemperature());
         h.assertTrue(plan.reaction().equals(job.data.getStringOr("chemistry_reaction", ""))
                         && route.direction().name().toLowerCase(Locale.ROOT)
                         .equals(job.data.getStringOr("chemistry_direction", ""))
                         && route.cost().ticks() == job.duration && route.cost().euPerTick() == job.getInputEUt().voltage()
-                        && route.coilKelvin() == job.data.getIntOr("ebf_temp", 0)
+                        && heat == job.data.getIntOr("ebf_temp", 0)
                         && route.equipment().controlled() == job.conditions.stream().anyMatch(VesselCondition.class::isInstance),
                 "Wrong direction, cost or conditions for " + key);
         checkBatch(h, job, plan.equation(), route.circuit(), 1);
@@ -223,23 +224,21 @@ final class ChemistryCatalogTest {
         var items = job.getInputContents(ItemRecipeCapability.CAP);
         for (var entry : inputs.entrySet()) {
             var substance = entry.getKey();
-            if (substance.form() != Species.Form.DUST) continue;
-            var dust = GTRegistries.MATERIALS.getValue(Identifier.parse(substance.id()));
-            var stack = ChemicalHelper.get(TagPrefix.dust, dust, entry.getValue());
+            if (!substance.form().solid()) continue;
+            var stack = solid(substance, entry.getValue());
             var feed = ItemRecipeCapability.CAP.of(items.get(in++).content());
             h.assertTrue(!stack.isEmpty() && feed.test(stack) && feed.count() * factor == entry.getValue(),
-                    "Wrong dust input " + substance.id() + " in " + job.id);
+                    "Wrong solid input " + substance.id() + " in " + job.id);
         }
         var solids = RecipeHelper.getOutputItems(job);
         int out = 0;
         for (var entry : outputs.entrySet()) {
             var substance = entry.getKey();
-            if (substance.form() != Species.Form.DUST) continue;
-            var dust = GTRegistries.MATERIALS.getValue(Identifier.parse(substance.id()));
+            if (!substance.form().solid()) continue;
             var product = solids.get(out++);
-            h.assertTrue(product.is(ChemicalHelper.get(TagPrefix.dust, dust).getItem())
-                            && product.getCount() * factor == entry.getValue(),
-                    "Wrong dust output " + substance.id() + " in " + job.id);
+            var expected = solid(substance, entry.getValue());
+            h.assertTrue(!expected.isEmpty() && product.is(expected.getItem()) && product.getCount() * factor == entry.getValue(),
+                    "Wrong solid output " + substance.id() + " in " + job.id);
         }
         h.assertTrue(in == items.size() && out == solids.size(), "Unexpected item slots in " + job.id);
     }
@@ -249,12 +248,22 @@ final class ChemistryCatalogTest {
         int tank = 0;
         for (var entry : expected.entrySet()) {
             var substance = entry.getKey();
-            if (substance.form() == Species.Form.DUST) continue;
+            if (substance.form().solid()) continue;
             var stack = actual.get(tank++);
             h.assertTrue(stack.getFluid() == fluid(substance).getFluid() && stack.getAmount() * factor == entry.getValue(),
                     "Wrong fluid, phase, slot or amount for " + substance.id() + " in " + key);
         }
         h.assertTrue(tank == actual.size(), "Unexpected fluids in " + key);
+    }
+
+    private static ItemStack solid(Species substance, int count) {
+        var prefix = switch (substance.form()) {
+            case DUST -> TagPrefix.dust;
+            case INGOT -> TagPrefix.ingot;
+            case HOT_INGOT -> TagPrefix.ingotHot;
+            default -> throw new AssertionError("Unexpected solid form " + substance.form());
+        };
+        return ChemicalHelper.get(prefix, GTRegistries.MATERIALS.getValue(Identifier.parse(substance.id())), count);
     }
 
     private static FluidStack fluid(Species substance) {
