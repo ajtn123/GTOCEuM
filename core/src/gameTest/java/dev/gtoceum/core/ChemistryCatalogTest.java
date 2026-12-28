@@ -58,6 +58,7 @@ final class ChemistryCatalogTest {
             h.assertTrue(h.getLevel().recipeAccess().recipeMap().byKey(ResourceKey.create(Registries.RECIPE, shortcut)) == null,
                     "Unexpected CO2 and water shortcut in a Solvay reactor " + shortcut);
         }
+        checkNaquadah(h);
         checkWorkpieces(h);
         checkElectrodes(h);
         checkEngraving(h);
@@ -116,6 +117,28 @@ final class ChemistryCatalogTest {
             for (var fallback : List.of(Chemistry.id(path), GtoceumCore.id(path))) {
                 h.assertTrue(h.getLevel().recipeAccess().recipeMap().byKey(ResourceKey.create(Registries.RECIPE, fallback)) == null,
                         "Standalone resin craft leaked into Core " + fallback);
+            }
+        }
+    }
+
+    private static void checkNaquadah(GameTestHelper h) {
+        var activator = GTORecipeTypes.NEUTRON_ACTIVATOR_RECIPES;
+        for (var path : List.of("naquadah_separation", "enriched_naquadah_separation")) {
+            var job = recipe(h, activator, GtoceumCore.id(activator.get().id.getPath() + "/" + path));
+            var expected = path.equals("naquadah_separation") ? GTMaterials.ImpureEnrichedNaquadahSolution
+                    : GTMaterials.ImpureNaquadriaSolution;
+            var outputs = RecipeHelper.getOutputFluids(job);
+            h.assertTrue(outputs.size() == 1 && outputs.getFirst().getAmount() == 4000 &&
+                    outputs.getFirst().getFluid() == expected.get().getFluid(4000).getFluid(),
+                    "Missing activated liquor " + path);
+        }
+        for (var path : List.of("large_chemical_reactor/naquadah_separation",
+                "centrifuge/impure_enriched_naquadah_solution_separation",
+                "centrifuge/impure_naquadria_solution_separation",
+                "distillery/naquadria_waste_separation_to_sulfuric_acid")) {
+            for (var id : List.of(Identifier.fromNamespaceAndPath("gtceu", path), Chemistry.id(path), GtoceumCore.id(path))) {
+                h.assertTrue(h.getLevel().recipeAccess().recipeMap().byKey(ResourceKey.create(Registries.RECIPE, id)) == null,
+                        "Unexpected standalone naquadah recipe " + id);
             }
         }
     }

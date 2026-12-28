@@ -187,9 +187,6 @@ public final class CoreRecipes {
         // The UHV pair otherwise has a second path using native research instead of Energy I/O IX.
         replace(removal, "assembly_line/uhv_energy_input_hatch", "assembly_line/energy_hatch_uhv");
         replace(removal, "assembly_line/uhv_energy_output_hatch", "assembly_line/dynamo_hatch_uhv");
-        // The ported tower separates two solutions. The old third distillery cut reuses circuit one.
-        replace(removal, "distillation_tower/naquadria_waste_separation",
-                "distillery/naquadria_waste_separation_to_sulfuric_acid");
         for (String boiler : List.of("large_boiler/", "steam_boiler/")) {
             replace(removal, boiler + "lava", boiler + "minecraft_lava");
             replace(removal, boiler + "oil_heavy", boiler + "gtceu_heavy_oil");

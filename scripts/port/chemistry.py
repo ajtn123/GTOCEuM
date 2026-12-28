@@ -333,6 +333,27 @@ CATALOG_REPLACEMENTS = {
         ('DISTILLATION_RECIPES', 'hydrofluoric_acid_output'),
     },
     'processing/NaquadahProcess.java': {
+        *(('CHEMICAL_RECIPES', path) for path in (
+            'antimony_trioxide', 'antimony_trifluoride', 'fluoroantimonic_acid',
+            'hexafluoride_enriched_naquadah_solution', 'xenon_hexafluoro_enriched_naquadate',
+            'bromine_trifluoride', 'gold_chloride', 'hexafluoride_naquadria_solution',
+            'radon_naquadria', 'radon_naquadria_octafluoride', 'xenon_trioxide', 'caesium_fluoride',
+            'caesium_xenontrioxide_fluoride', 'naquadria_caesium_xenonnonfluoride', 'nitryl_fluoride',
+            'nitrosonium_octafluoroxenate', 'indium_phosphide_separation',
+        )),
+        ('LARGE_CHEMICAL_RECIPES', 'enriched_naquadah_residue_solution'),
+        *(('MIXER_RECIPES', path) for path in (
+            'low_purity_naquadah_solution', 'enriched_naquadah_solution_separation',
+            'naquadria_solution_separation', 'acidic_naquadria_caesiumfluoride',
+        )),
+        ('CENTRIFUGE_RECIPES', 'acidic_enriched_naquadah_separation'),
+        ('CENTRIFUGE_RECIPES', 'acidic_naquadria_solution_separation'),
+        ('DISTILLATION_RECIPES', 'enriched_naquadah_waste_separation'),
+        ('DISTILLATION_RECIPES', 'naquadria_waste_separation'),
+        *(('REACTION_FURNACE_RECIPES', path) for path in (
+            'enriched_naquadah_sulfate_separation', 'naquadria_sulfate_separation',
+            'trinium_sulfide_separation', 'titanium_trifluoride_separation', 'low_purity_naquadah_emulsion',
+        )),
         ('ELECTROLYZER_RECIPES', 'xenoauric_fluoroantimonic_acid'),
         ('ELECTROLYZER_RECIPES', 'gold_chloride'),
     },
@@ -366,6 +387,9 @@ CATALOG_REPLACEMENTS = {
             'poisonous_potato', 'rotten_flesh', 'nutrient_distillation', 'fermented_biomass',
         )
     },
+    'classified/ChemicalBath.java': {
+        ('CHEMICAL_BATH_RECIPES', 'naquadria_sulfate_dust'),
+    },
     'classified/ChemicaRreactor.java': {
         ('CHEMICAL_RECIPES', 'iodine_containing_slurry'),
         ('CHEMICAL_RECIPES', 'titanium_tetrachloride_1'),
@@ -374,10 +398,10 @@ CATALOG_REPLACEMENTS = {
             'dimethylether', 'formaldehyde', 'formaldehyde_a', 'acetaldehyde', 'terephthalicacid',
             'ethylanthraquinone', 'ethylanthrahydroquinone', 'hydrogen_peroxide',
             'methylamine', 'sodium_hypochlorite_dust', 'dichloromethane',
-            'trimethylchlorosilane', 'para_benzoquinone',
+            'trimethylchlorosilane', 'para_benzoquinone', 'antimony_trifluoride_dust_a', 'antimony_pentafluoride',
         )),
         *(('LARGE_CHEMICAL_RECIPES', path) for path in (
-            'glycerol_a', 'siliconoil', 'hydroquinone',
+            'glycerol_a', 'siliconoil', 'hydroquinone', 'hexafluorophosphoric_acid', 'titanium_trifluoride_dust',
         )),
         *(('CHEMICAL_RECIPES', f'desulfurize_{feed}') for feed in (
             'heavy_fuel', 'light_fuel', 'naphtha', 'refinery_gas',
