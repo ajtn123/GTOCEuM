@@ -81,10 +81,7 @@ public final class CoreChemistry {
 
     private static void requirements(GTRecipeTypeEntry type, String id, GTRecipeBuilder recipe, int contactKelvin) {
         if (contactKelvin > 0) recipe.addCondition(new HeatCondition(false, contactKelvin));
-        if (type == CHEMICAL_RECIPES &&
-                (id.equals("sapphire_sodium_aluminate_dust") || id.equals("greensapphire_sodium_aluminate_dust"))) {
-            recipe.addCondition(new HeatCondition(false, 650));
-        } else if (type == AUTOCLAVE_RECIPES && (id.equals("impregnated_alkane_filled_mfpc_dust")
+        if (type == AUTOCLAVE_RECIPES && (id.equals("impregnated_alkane_filled_mfpc_dust")
                 || id.equals("impregnated_alkane_filled_recycled_mfpc_dust"))) {
             recipe.addCondition(new VacuumCondition(4));
         } else if (type == LARGE_CHEMICAL_RECIPES && id.equals("cosmic_superconductor")) {

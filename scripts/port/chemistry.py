@@ -310,6 +310,16 @@ CATALOG_REPLACEMENTS = {
         ('CHEMICAL_RECIPES', 'polydimethylsiloxane_from_silicon'),
     },
     'classified/ReactionFurnace.java': {
+        *(('REACTION_FURNACE_RECIPES', path) for path in (
+            'hafnium_dust', 'boron_carbide_dust', 'rhenium_chloride_dust', 'hassium_chloride_dust',
+            'cadmium_sulfide_dust', 'sodium_thiosulfate_dust', 'silver_iodide_dust', 'germanium_dust',
+            'calcium_carbide_dust', 'phosphorus_pentasulfide_dust', 'cadmium_tungstate_dust',
+            'tellurium_oxide_dust', 'alumina_ceramic_dust', 'poly_aluminium_chloride',
+            'tetrahedrite_metallurgy', 'cobaltite_metallurgy', 'galena_metallurgy', 'chalcopyrite_metallurgy',
+            'blast_silicon_dioxide', 'aluminium_from_ruby_dust', 'aluminium_from_ruby_gem',
+            'aluminium_from_green_sapphire_dust', 'aluminium_from_green_sapphire_gem',
+            'aluminium_from_sapphire_dust', 'aluminium_from_sapphire_gem', 'sodium_aluminate',
+        )),
         ('REACTION_FURNACE_RECIPES', 'carbon_dioxide'),
         ('REACTION_FURNACE_RECIPES', 'iridium_dioxide_dust'),
         *(('REACTION_FURNACE_RECIPES', f'{metal}_dust') for metal in (
@@ -395,7 +405,27 @@ CATALOG_REPLACEMENTS = {
         ('CHEMICAL_BATH_RECIPES', 'naquadria_sulfate_dust'),
     },
     'classified/ChemicaRreactor.java': {
+        *(('CHEMICAL_RECIPES', path) for path in (
+            'sodium_fluoride_dust', 'iron_sulfate', 'copper_nitrate', 'barium_nitrate', 'yttrium_nitrate',
+            'yttrium_oxide', 'aluminium_trifluoride', 'thallium_chloride_dust', 'silver_oxide_dust',
+            'potassium_bromide_dust', 'potassium_bisulfite_dust', 'potassium_fluoride_dust', 'nitrous_acid',
+            'ammonium_nitrate_solution', 'ammonium_chloride_dust', 'germanium_dioxide_dust',
+            'fluoroboric_acide', 'potash_dust', 'hafnium_chloride_dust', 'tungsten_trioxide_dust',
+            'boron_fluoride', 'sodium_hydroxide_dust', 'hydrobromic_acid', 'caesium_iodide_dust',
+            'thionyl_chloride', 'sodium_nitrite_dust', 'rhenium_dust', 'iodine_monochloride',
+            'potassium_hydroxide_dust', 'sodium_oxide_dust', 'silver_nitrate_dust_chemical_compound',
+            'lithium_chloride_dust', 'aluminium_trifluoride_dust_a', 'tungsten_dust', 'barium_chloride_dust',
+            'boric_acide', 'silver_chloride_dust', 'phosphorus_trichloride', 'selenium_oxide_dust',
+            'ammonium_bromide_dust', 'sodium_sulfate_dust', 'aluminium_chloride', 'barium_hydroxide_dust',
+            'magnesium_chloride_dust', 'strontium_sulfate_dust', 'ammonium_perrhenate',
+            'zirconiu_hafnium_oxychloride', 'sapphire_sodium_aluminate_dust',
+            'greensapphire_sodium_aluminate_dust',
+        )),
         ('CHEMICAL_RECIPES', 'iodine_containing_slurry'),
+        *(('LARGE_CHEMICAL_RECIPES', path) for path in (
+            'phosphorus_pentachloride', 'aluminium_sulfite_dust', 'barium_sulfide_dust',
+            'osmium_tetroxide_dust', 'zirconium_oxide_dust', 'benzylamine', 'citric_acid',
+        )),
         ('CHEMICAL_RECIPES', 'titanium_tetrachloride_1'),
         ('CHEMICAL_RECIPES', 'titanium_tetrafluoride'),
         *(('CHEMICAL_RECIPES', path) for path in (

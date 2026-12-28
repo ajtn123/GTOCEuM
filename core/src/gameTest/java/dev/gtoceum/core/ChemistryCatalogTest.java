@@ -375,6 +375,7 @@ final class ChemistryCatalogTest {
             case ROD -> TagPrefix.rod;
             case GEM -> TagPrefix.gem;
             case INGOT -> TagPrefix.ingot;
+            case NUGGET -> TagPrefix.nugget;
             case HOT_INGOT -> TagPrefix.ingotHot;
             default -> throw new AssertionError("Unexpected solid form " + substance.form());
         };
