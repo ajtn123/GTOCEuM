@@ -48,9 +48,17 @@ The machines must be loaded and of one team. The module takes the outside inputs
 
 **Electroplating bath.** It runs one balanced pair of half reactions per batch. Seen from the front, put input hatches on opposite sides of the top layer, and outputs and one membrane hatch in the center strip. The basic hatch holds one membrane. The advanced one holds nine and picks the right one.
 
-For a first run, put 2,000 mB of hydrogen on one side and 1,000 mB of oxygen on the other, with a proton exchange membrane and room for 2,000 mB of water. A cation membrane does not replace a proton membrane.
+For a first run, split 1,000 mB of water in an Electrolyzer. Put the resulting 2,000 mB of hydrogen on one side of the bath and 1,000 mB of oxygen on the other. Install a proton exchange membrane. The bath returns **1,000 mB of water**. Keep the oxygen side free of liquid water to select the acidic route.
 
-The charges set the smallest whole batches, and each side supplies the ions that the other asks for. Leftover ions make water, hydrochloric acid, salt or sodium hydroxide, in that order. A Parallel Hatch allows more batches. The membrane's material changes time and EU/t. Test: `gto_electrochemistry`.
+| One side | Other side | Membrane | Output per pair |
+| --- | --- | --- | --- |
+| 1,000 mB hydrogen | 1,000 mB chlorine | Proton or anion | 1,000 mB hydrochloric acid |
+| 1 sodium dust | 1,000 mB chlorine | Cation | 2 salt dust |
+| 2,000 mB hydrogen | 1,000 mB oxygen and 1,000 mB water | Anion | 2,000 mB water, including the water supplied |
+
+The two chlorine programs take the same gas. Sodium selects the molten-salt program and needs a cation membrane. Hydrogen selects the aqueous program. For metal plating, supply the matching workpiece on the opposite side. Two rhodium plates supply one batch of palladium plating. If hydrogen drives a turbine rotor coating, supply 2,000 mB per rotor.
+
+The charges set the smallest whole batches. Each side supplies the ions the other requests. Surplus ions combine into water, hydrochloric acid, salt or sodium hydroxide, in that order. A Parallel Hatch allows more batches. The membrane's material changes time and EU/t. The [electrode guide](../../mods/gregtech-chemistry/README.md#pairing-electrodes) covers organic feeds and salt recovery. The `gto_electrochemistry` test exercises the bath.
 
 **Giant electrochemical workstation.** It needs the research Laser Reaction Condition Control. In plating mode it pools all input hatches. Parallels double per 900 K of coil temperature, from four with Cupronickel. In electrolyzer mode it runs GregTech's recipes without a membrane. A Thread Hatch runs several recipes at once: 4 at UV, twice as many per tier, up to 256 at MAX. It needs a Parallel Hatch of its own tier. Changing the mode only affects new recipes. Test: `gto_electrochemical_workstation`.
 

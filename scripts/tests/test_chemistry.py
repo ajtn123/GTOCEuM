@@ -324,6 +324,12 @@ class ChemistryIntegrationTests(unittest.TestCase):
                 self.assertIn('LARGE_CHEMICAL_RECIPES, path).inputItems(dust, Carbon)', text)
                 self.assertIn('LASER_ENGRAVER_RECIPES, path).inputItems(inputs.nanites(), Carbon)', text)
                 self.assertEqual(text.count('new Resin('), 17)
+            elif name == 'Electroplating':
+                # Both installations use one catalog loop. Only pack workpieces need the extra bindings.
+                self.assertEqual(text.count('register(book, null);'), 1)
+                self.assertEqual(text.count('for (var program : CATALOG.electrodes())'), 1)
+                self.assertIn('if (program.requiresPack() && inputs == null) continue;', text)
+                self.assertEqual(text.count('HalfReaction.encode(program.transfer())'), 1)
             elif 'void register(RecipeBook book)' in text:
                 self.assertEqual(text.count('register(book);'), 1, name)
 

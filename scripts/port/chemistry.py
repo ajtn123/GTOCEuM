@@ -293,6 +293,7 @@ CATALOG_REPLACEMENTS = {
     },
     'classified/ReactionFurnace.java': {('REACTION_FURNACE_RECIPES', 'carbon_dioxide')},
     'processing/StoneDustProcess.java': {
+        ('ELECTROLYZER_RECIPES', 'ozone_output_1'),
         ('MIXER_RECIPES', 'dirty_hexafluorosilicic_acid_output'),
         ('CENTRIFUGE_RECIPES', 'stone_dust_residue_output'),
         ('DISTILLATION_RECIPES', 'dilute_hexafluorosilicic_acid'),
@@ -302,6 +303,10 @@ CATALOG_REPLACEMENTS = {
         ('CENTRIFUGE_RECIPES', 'ammonium_bifluoride_solution'),
         ('MIXER_RECIPES', 'sodium_hydroxide_solution_output'),
         ('DISTILLATION_RECIPES', 'hydrofluoric_acid_output'),
+    },
+    'processing/NaquadahProcess.java': {
+        ('ELECTROLYZER_RECIPES', 'xenoauric_fluoroantimonic_acid'),
+        ('ELECTROLYZER_RECIPES', 'gold_chloride'),
     },
     'classified/Vacuum.java': {
         ('VACUUM_RECIPES', 'liquid_hydrogen'),
@@ -318,6 +323,28 @@ CATALOG_REPLACEMENTS = {
     'classified/Centrifuge.java': {('CENTRIFUGE_RECIPES', 'iodine_dust')},
     'classified/Distillery.java': {('DISTILLERY_RECIPES', 'enriched_potassium_iodide_slurry')},
     'classified/ChemicaRreactor.java': {('CHEMICAL_RECIPES', 'iodine_containing_slurry')},
+    'classified/ElectroPlating.java': {
+        ('ELECTROPLATING_RECIPES', 'hydrogen_oxidation'),
+        ('ELECTROPLATING_RECIPES', 'oxygen_reduction'),
+        ('ELECTROPLATING_RECIPES', 'oxygen_reduction_acidic'),
+        ('ELECTROPLATING_RECIPES', 'sodium_oxidation'),
+        ('ELECTROPLATING_RECIPES', 'chlorine_reduction'),
+        ('ELECTROPLATING_RECIPES', 'supercritical_carbon_dioxide'),
+        ('ELECTROPLATING_RECIPES', 'aniline'),
+        ('ELECTROPLATING_RECIPES', 'acetaldehyde'),
+        ('ELECTROPLATING_RECIPES', 'titanium_nanotube_precursor'),
+        ('ELECTROPLATING_RECIPES', 'eutron_reflector'),
+        ('ELECTROPLATING_RECIPES', 'beryllium_plating'),
+        ('ELECTROPLATING_RECIPES', 'bipyridine'),
+        ('ELECTROPLATING_RECIPES', 'hydroquinone'),
+        ('ELECTROPLATING_RECIPES', 'tetrahydrofuran'),
+        ('ELECTROPLATING_RECIPES', 'prussian_blue_copper_i_nanotubes_dust'),
+        ('ELECTROPLATING_RECIPES', 'chlorine'),
+        ('ELECTROPLATING_RECIPES', 'rhodium_plated_palladium_ingot'),
+        ('ELECTROPLATING_RECIPES', 'rhodium_plating'),
+        ('ELECTROPLATING_RECIPES', 'emerald_plating'),
+        ('ELECTROPLATING_RECIPES', 'nano_gold_deposited_carbon_nanotube_dust'),
+    },
 }
 
 

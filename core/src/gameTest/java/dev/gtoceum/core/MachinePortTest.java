@@ -2360,8 +2360,8 @@ public final class MachinePortTest {
             }
             helper.assertTrue(logic.isIdle() && spent >= 120L * duration, "Parallel reactions must draw power for every batch");
             var outputs = tanks.subList(0, 2);
-            helper.assertTrue(outputs.stream().mapToInt(part -> part.tank.getFluidInTank(0).getAmount()).sum() == 8000,
-                    "Four balanced batches produce eight buckets");
+            helper.assertTrue(outputs.stream().mapToInt(part -> part.tank.getFluidInTank(0).getAmount()).sum() == 4000,
+                    "Four balanced batches recover four buckets of water");
             outputs.forEach(part -> part.tank.setFluidInTank(0, FluidStack.EMPTY));
             proton.setDamageValue(proton.getMaxDamage() - 1);
             inventory.setStackInSlot(0, proton);
@@ -2425,7 +2425,7 @@ public final class MachinePortTest {
             }
             int firstOutput = outputs.stream().mapToInt(part -> part.tank.getFluidInTank(0).getAmount()).sum();
             helper.assertTrue(logic.isWaiting() && station.runningRecipes() == 1 &&
-                    (firstOutput == 3000 || firstOutput == 8000),
+                    (firstOutput == 3000 || firstOutput == 4000),
                     "The second job must wait for room without overwriting the first job's products, got " +
                             firstOutput + " mB and " + station.runningRecipes() + " jobs");
             long blockedPower = power.getEnergyStored();
@@ -2434,7 +2434,7 @@ public final class MachinePortTest {
             outputs.forEach(part -> part.tank.setFluidInTank(0, FluidStack.EMPTY));
             logic.serverTick();
             helper.assertTrue(logic.isIdle() && inventory.getStackInSlot(0).getDamageValue() == 2 &&
-                    firstOutput + outputs.stream().mapToInt(part -> part.tank.getFluidInTank(0).getAmount()).sum() == 11000,
+                    firstOutput + outputs.stream().mapToInt(part -> part.tank.getFluidInTank(0).getAmount()).sum() == 7000,
                     "The waiting thread must deliver its products once without consuming inputs again");
             helper.succeed();
         });
@@ -2444,8 +2444,9 @@ public final class MachinePortTest {
         var halves = helper.getLevel().recipeAccess().recipeMap().byType(GTORecipeTypes.ELECTROPLATING_RECIPES.get());
         var coatings = halves.stream().map(holder -> holder.value())
                 .filter(recipe -> recipe.id.getPath().endsWith("_turbine_rotor")).toList();
-        // Animium starts from Extra Botany's Spirit Fragment.
-        int standard = CoreRecipes.optionalItem("extrabotany:spirit_fragment") != null ? 26 : 25;
+        // Core adds four carbon fiber treatments, a flower solvent and an optional Animium electrode.
+        int standard = cc.aoii.chemistry.reaction.Reactions.CATALOG.electrodes().size() + 5;
+        if (CoreRecipes.optionalItem("extrabotany:spirit_fragment") != null) standard++;
         helper.assertTrue(!coatings.isEmpty() && halves.stream().filter(holder ->
                         holder.value().data.contains(HalfReaction.KEY)).count() == standard + coatings.size(),
                 "Load " + standard + " standard electroplating halves and every generated rotor coating");
@@ -2468,9 +2469,13 @@ public final class MachinePortTest {
                         com.gregtechceu.gtceu.api.recipe.RecipeHelper.getOutputFluids(plating).stream().anyMatch(stack ->
                                 stack.getFluid() == GTOMaterials.ChromicAcidWaste.getFluid() && stack.getAmount() == 1000),
                 "Plating must preserve the base, add the selected coating and return chromic acid waste");
+        // All rotor coatings share a transfer. Check each distinct transfer against actual membrane grades once.
+        var transfers = new HashMap<IonTransfer, String>();
         for (var holder : halves) {
             if (holder.value().data.get(HalfReaction.KEY) instanceof net.minecraft.nbt.CompoundTag tag) {
-                var lines = HalfReaction.decode(tag).displayLines();
+                var half = HalfReaction.decode(tag);
+                transfers.putIfAbsent(half.transfer(), holder.value().id.toString());
+                var lines = half.displayLines();
                 helper.assertTrue(lines.size() == tag.keySet().stream().filter(key ->
                         key.startsWith("in_") || key.startsWith("out_")).count() + 1, "Show each ion and electrolyte");
             }
@@ -2478,6 +2483,10 @@ public final class MachinePortTest {
         var materials = com.gregtechceu.gtceu.api.registry.GTRegistries.MATERIALS.stream()
                 .filter(material -> IonMembrane.of(material) != null).toList();
         helper.assertTrue(materials.size() == 20, "Expected 20 membrane materials");
+        var membranes = materials.stream().map(material -> IonMembrane.of(material).type()).distinct().toList();
+        transfers.forEach((half, id) -> helper.assertTrue(transfers.keySet().stream().anyMatch(other ->
+                        membranes.stream().anyMatch(membrane -> half.pair(other, membrane) != null)),
+                "No compatible counterelectrode and membrane for " + id));
         for (var material : materials) {
             var stack = ChemicalHelper.get(GTOTagPrefix.ION_MEMBRANE.get(), material);
             helper.assertTrue(IonMembrane.of(stack) == IonMembrane.of(material) &&
@@ -2565,7 +2574,7 @@ public final class MachinePortTest {
                 energy.changeEnergy(energy.getEnergyCapacity());
             }
             helper.assertTrue(spent >= 30L * duration && duration > 0 && output.getFluidInTank(0).is(GTMaterials.Water.getFluid()) &&
-                    output.getFluidInTank(0).getAmount() == 2000 && logic.isIdle(), "Acidic oxygen reduction yields 2 B water");
+                    output.getFluidInTank(0).getAmount() == 1000 && logic.isIdle(), "Recombine one bucket of water");
             output.setFluidInTank(0, FluidStack.EMPTY);
             left.setFluidInTank(0, GTMaterials.Oxygen.getFluid(4000));
             right.setFluidInTank(0, GTMaterials.Hydrogen.getFluid(6000));
@@ -2575,7 +2584,7 @@ public final class MachinePortTest {
                     inventory.getStackInSlot(0).getDamageValue() == 3,
                     "The limiting side allows three pairs and two additional points of wear");
             logic.onRecipeFinish();
-            helper.assertTrue(output.getFluidInTank(0).getAmount() == 6000, "Three pairs must scale the output once");
+            helper.assertTrue(output.getFluidInTank(0).getAmount() == 3000, "Three pairs must scale the output once");
             output.setFluidInTank(0, FluidStack.EMPTY);
             left.setFluidInTank(0, GTMaterials.Hydrogen.getFluid(1000));
             right.setFluidInTank(0, GTMaterials.Chlorine.getFluid(1000));
@@ -2585,16 +2594,34 @@ public final class MachinePortTest {
             helper.assertTrue(logic.isWorking() && inventory.getStackInSlot(0).isEmpty(), "The last use breaks the membrane");
             logic.onRecipeFinish();
             helper.assertTrue(output.getFluidInTank(0).is(GTMaterials.HydrochloricAcid.getFluid()) &&
-                    output.getFluidInTank(0).getAmount() == 2000, "Excess protons and chloride form hydrochloric acid");
+                    output.getFluidInTank(0).getAmount() == 1000, "Use one atom of each gas per hydrochloric acid unit");
 
-            // Run one of the generated half reactions against hydrogen in the other bank. Check
-            // component identity after lookup, balancing and transfer through actual item buses.
             var buses = bath.getParts().stream().filter(ItemBusPartMachine.class::isInstance)
                     .map(ItemBusPartMachine.class::cast).map(ItemBusPartMachine::getInventory).toList();
             var input = buses.stream().filter(bus -> bus.getHandlerIO() == IO.IN).findFirst().orElseThrow();
             var result = buses.stream().filter(bus -> bus.getHandlerIO() == IO.OUT).findFirst().orElseThrow();
             output.setFluidInTank(0, FluidStack.EMPTY);
-            left.setFluidInTank(0, GTMaterials.Hydrogen.getFluid(1000));
+            // Both chlorine reductions have the same feed. Only the molten one can receive sodium.
+            left.setFluidInTank(0, GTMaterials.Chlorine.getFluid(1000));
+            input.setStackInSlot(0, ChemicalHelper.get(TagPrefix.dust, GTMaterials.Sodium));
+            inventory.setStackInSlot(0, anion.copy());
+            logic.findAndHandleRecipe();
+            helper.assertTrue(logic.isIdle() && !input.getStackInSlot(0).isEmpty()
+                            && left.getFluidInTank(0).getAmount() == 1000 && inventory.getStackInSlot(0).getDamageValue() == 0,
+                    "The aqueous chloride program must not pair with molten sodium");
+            inventory.setStackInSlot(0, ChemicalHelper.get(GTOTagPrefix.ION_MEMBRANE.get(),
+                    GTMaterials.Polytetrafluoroethylene.get()));
+            logic.findAndHandleRecipe();
+            helper.assertTrue(logic.isWorking() && input.getStackInSlot(0).isEmpty() && left.getFluidInTank(0).isEmpty()
+                            && inventory.getStackInSlot(0).getDamageValue() == 1, "Expected one molten salt batch");
+            logic.onRecipeFinish();
+            helper.assertTrue(result.getStackInSlot(0).is(ChemicalHelper.get(TagPrefix.dust, GTMaterials.Salt).getItem())
+                            && result.getStackInSlot(0).getCount() == 2 && output.getFluidInTank(0).isEmpty(),
+                    "One sodium and one chlorine unit must return two salt dusts");
+            result.setStackInSlot(0, ItemStack.EMPTY);
+
+            // Check rotor identity after lookup, balancing and transfer through actual item buses.
+            left.setFluidInTank(0, GTMaterials.Hydrogen.getFluid(2000));
             right.setFluidInTank(0, GTMaterials.DistilledWater.getFluid(1000));
             extra.setFluidInTank(0, GTOMaterials.ChromicAcid.getFluid(250));
             plain.setDamageValue(0);

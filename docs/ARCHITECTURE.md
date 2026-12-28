@@ -48,6 +48,13 @@ phases and formula units. Each reload resolves the GT8 materials. The registrati
 base pass or the industrial recipe book independently of the equipment. The latter uses Core's
 namespace and requirements in the pack. Standalone Chemistry supplies its own industrial book.
 
+[Electrolyzers](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/recipe/Electrolysis.java)
+run complete recipes. A [bath or cell](core/production.md#electrochemistry) instead finds two
+electrodes through GT8's inventory index. The catalog validates their charge, membrane and product
+rules at startup. During operation the machine checks the actual feeds and free output space
+before it spends either side or wears the membrane. Core adds pack workpieces, including rotor
+coatings and carbon fiber treatments. Flow-cell charging retains its own energy and volume rules.
+
 Both installations have [Retorts](../mods/gregtech-chemistry/README.md#using-a-retort),
 [Compact Evaporators and Filter Presses](../mods/gregtech-chemistry/README.md#recovering-water-and-crystals).
 The two adjustable machines store the operator's temperature and absolute pressure separately from
