@@ -1,11 +1,15 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core;
 
+import cc.aoii.chemistry.Chemistry;
 import cc.aoii.chemistry.electrochemistry.HalfReaction;
+import cc.aoii.chemistry.item.ChemicalForms;
 import cc.aoii.chemistry.machine.ProcessMachines;
 import cc.aoii.chemistry.machine.VesselCondition;
 import cc.aoii.chemistry.material.InorganicCompounds;
-import cc.aoii.chemistry.reaction.Equation;
+import cc.aoii.chemistry.reaction.Batch;
+import cc.aoii.chemistry.reaction.Recovery;
+import cc.aoii.chemistry.reaction.ResinColumn;
 import cc.aoii.chemistry.reaction.ReactionCatalog.Equipment;
 import cc.aoii.chemistry.reaction.ReactionCatalog.Group;
 import cc.aoii.chemistry.reaction.ReactionCatalog.Plan;
@@ -27,6 +31,7 @@ import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
+import dev.gtoceum.core.common.recipe.CoreReagents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -53,6 +58,7 @@ final class ChemistryCatalogTest {
         }
         checkSpecials(h);
         checkElectrodes(h);
+        checkEngraving(h);
         for (var plan : Reactions.CATALOG.plans()) {
             checkRoute(h, plan, plan.route().equipment());
             if (plan.route().equipment() == Equipment.REACTOR) checkRoute(h, plan, Equipment.LARGE_REACTOR);
@@ -66,7 +72,38 @@ final class ChemistryCatalogTest {
                 h.assertTrue(inlet.size() == 1 && inlet.getFirst().getAmount() > 0
                                 && full % inlet.getFirst().getAmount() == 0, "Invalid distillery feed " + key);
                 // GT chooses a different scale for each cut. Compare like volumes, including solid recovery.
-                checkBatch(h, job, cut.batch(), cut.circuit(), full / inlet.getFirst().getAmount());
+                checkBatch(h, job, cut.batch(), cut.circuit(), null, full / inlet.getFirst().getAmount());
+            }
+        }
+    }
+
+    private static void checkEngraving(GameTestHelper h) {
+        var laser = GTRecipeTypes.LASER_ENGRAVER_RECIPES;
+        var nanites = ChemicalHelper.get(CoreReagents.INSTANCE.nanites(), GTMaterials.Carbon);
+        var lens = ChemicalHelper.get(TagPrefix.lens, GTMaterials.NetherStar);
+        h.assertTrue(!nanites.isEmpty() && !lens.isEmpty(), "Resin carrier and lens must exist");
+        for (var column : Reactions.CATALOG.resins()) {
+            for (var type : List.of(laser, CoreReagents.INSTANCE.engravingArray())) {
+                var key = GtoceumCore.id(type.get().id.getPath() + "/" + column.engravingPath());
+                var job = recipe(h, type, key);
+                var items = job.getInputContents(ItemRecipeCapability.CAP);
+                h.assertTrue(items.size() == 2 && items.getFirst().chance() == items.getFirst().maxChance()
+                                && items.getLast().chance() == 0 && RecipeHelper.getOutputItems(job).isEmpty()
+                                && job.data.getBooleanOr("special", false) == (type == laser)
+                                && job.duration == ResinColumn.ENGRAVING.ticks()
+                                && job.getInputEUt().voltage() == ResinColumn.ENGRAVING.euPerTick(),
+                        "Engraving carrier, tool, mode or cost changed for " + key);
+                var feed = ItemRecipeCapability.CAP.of(items.getFirst().content());
+                var tool = ItemRecipeCapability.CAP.of(items.getLast().content());
+                h.assertTrue(feed.count() == 1 && feed.test(nanites) && tool.count() == 1 && tool.test(lens),
+                        "Expected carbon nanites and a reusable Nether Star lens for " + key);
+                checkFluids(h, key, column.engravingFeeds(), RecipeHelper.getInputFluids(job), 1);
+                checkFluids(h, key, Map.of(column.fresh(), 1000), RecipeHelper.getOutputFluids(job), 1);
+            }
+            var path = GTRecipeTypes.LARGE_CHEMICAL_RECIPES.get().id.getPath() + "/" + column.engravingPath();
+            for (var fallback : List.of(Chemistry.id(path), GtoceumCore.id(path))) {
+                h.assertTrue(h.getLevel().recipeAccess().recipeMap().byKey(ResourceKey.create(Registries.RECIPE, fallback)) == null,
+                        "Standalone resin craft leaked into Core " + fallback);
             }
         }
     }
@@ -154,7 +191,7 @@ final class ChemistryCatalogTest {
                 h.assertTrue(reagent.chance() == 0 && ingredient.count() == tool.getCount() && ingredient.test(tool),
                         "Missing reusable electrode material in " + key);
             }
-            checkSolids(h, job, program.inputs(), program.outputs(), tool.isEmpty() ? 0 : 1, 1);
+            checkSolids(h, job, program.inputs(), program.outputs(), List.of(), tool.isEmpty() ? 0 : 1, 1);
         }
     }
 
@@ -163,6 +200,11 @@ final class ChemistryCatalogTest {
         h.assertTrue(entry != null && entry.value() instanceof GTRecipe recipe && recipe.getType() == type.get(),
                 "Missing or replaced Chemistry program " + key);
         var job = (GTRecipe) entry.value();
+        for (var cap : List.of(ItemRecipeCapability.CAP, FluidRecipeCapability.CAP)) {
+            h.assertTrue(job.getInputContents(cap).size() <= type.get().getMaxInputs(cap)
+                            && job.getOutputContents(cap).size() <= type.get().getMaxOutputs(cap),
+                    "Recipe exceeds the machine's input or output slots for " + cap + " in " + key);
+        }
         // A recipe can exist by ID but still be hidden behind another recipe in the ingredient tree.
         var found = type.get().db().find(Map.of(
                 ItemRecipeCapability.CAP, List.copyOf(RecipeHelper.getInputItems(job)),
@@ -179,6 +221,15 @@ final class ChemistryCatalogTest {
             case LARGE_REACTOR -> GTRecipeTypes.LARGE_CHEMICAL_RECIPES;
             case MIXER -> GTRecipeTypes.MIXER_RECIPES;
             case CENTRIFUGE -> GTRecipeTypes.CENTRIFUGE_RECIPES;
+            case SIFTER -> GTRecipeTypes.SIFTER_RECIPES;
+            case THERMAL_CENTRIFUGE -> GTRecipeTypes.THERMAL_CENTRIFUGE_RECIPES;
+            case ELECTROMAGNETIC_SEPARATOR -> GTRecipeTypes.ELECTROMAGNETIC_SEPARATOR_RECIPES;
+            case CHEMICAL_BATH -> GTRecipeTypes.CHEMICAL_BATH_RECIPES;
+            case CRACKER -> GTRecipeTypes.CRACKING_RECIPES;
+            case DIGESTION -> GTORecipeTypes.DIGESTION_TREATMENT_RECIPES;
+            case DISSOLUTION -> GTORecipeTypes.DISSOLUTION_TREATMENT_RECIPES;
+            case RARE_EARTH_CENTRIFUGE -> GTORecipeTypes.RARE_EARTH_CENTRIFUGAL_RECIPES;
+            case POLYMERIZER -> GTORecipeTypes.POLYMERIZATION_REACTOR_RECIPES;
             case ELECTROLYZER -> GTRecipeTypes.ELECTROLYZER_RECIPES;
             case DISTILLATION -> GTRecipeTypes.DISTILLATION_RECIPES;
             case BLAST_FURNACE -> GTRecipeTypes.BLAST_RECIPES;
@@ -207,12 +258,13 @@ final class ChemistryCatalogTest {
                         && heat == job.data.getIntOr("ebf_temp", 0)
                         && route.equipment().controlled() == job.conditions.stream().anyMatch(VesselCondition.class::isInstance),
                 "Wrong direction, cost or conditions for " + key);
-        checkBatch(h, job, plan.equation(), route.circuit(), 1);
+        checkBatch(h, job, plan.batch(), route.circuit(), plan.catalyst(), 1);
     }
 
-    private static void checkBatch(GameTestHelper h, GTRecipe job, Equation equation, int circuit, int factor) {
-        checkFluids(h, job.id, equation.inputs(), RecipeHelper.getInputFluids(job), factor);
-        checkFluids(h, job.id, equation.outputs(), RecipeHelper.getOutputFluids(job), factor);
+    private static void checkBatch(GameTestHelper h, GTRecipe job, Batch batch, int circuit,
+                                   Species.Portion catalyst, int factor) {
+        checkFluids(h, job.id, batch.inputs(), RecipeHelper.getInputFluids(job), factor);
+        checkFluids(h, job.id, batch.outputs(), RecipeHelper.getOutputFluids(job), factor);
         var items = job.getInputContents(ItemRecipeCapability.CAP);
         int in = 0;
         if (circuit != 0) {
@@ -221,17 +273,26 @@ final class ChemistryCatalogTest {
                     ItemRecipeCapability.CAP.of(selector.content()).test(IntCircuitBehaviour.stack(circuit)),
                     "Wrong reusable circuit for " + job.id);
         }
-        checkSolids(h, job, equation.inputs(), equation.outputs(), in, factor);
+        if (catalyst != null) {
+            var item = items.get(in++);
+            var ingredient = ItemRecipeCapability.CAP.of(item.content());
+            var expected = solid(catalyst.species(), catalyst.amount());
+            h.assertTrue(item.chance() == 0 && !expected.isEmpty() && ingredient.test(expected)
+                    && ingredient.count() == catalyst.amount(), "Wrong reusable catalyst in " + job.id);
+        }
+        checkSolids(h, job, batch.inputs(), batch.outputs(), batch.rolls(), in, factor);
     }
 
     private static void checkSolids(GameTestHelper h, GTRecipe job, Map<Species, Integer> inputs,
-                                    Map<Species, Integer> outputs, int in, int factor) {
+                                    Map<Species, Integer> outputs, List<Recovery.Roll> rolls, int in, int factor) {
         var items = job.getInputContents(ItemRecipeCapability.CAP);
         for (var entry : inputs.entrySet()) {
             var substance = entry.getKey();
             if (!substance.form().solid()) continue;
             var stack = solid(substance, entry.getValue());
-            var feed = ItemRecipeCapability.CAP.of(items.get(in++).content());
+            var item = items.get(in++);
+            h.assertTrue(item.chance() == item.maxChance(), "Unexpected reusable input in " + job.id);
+            var feed = ItemRecipeCapability.CAP.of(item.content());
             h.assertTrue(!stack.isEmpty() && feed.test(stack) && feed.count() * factor == entry.getValue(),
                     "Wrong solid input " + substance.id() + " in " + job.id);
         }
@@ -240,10 +301,20 @@ final class ChemistryCatalogTest {
         for (var entry : outputs.entrySet()) {
             var substance = entry.getKey();
             if (!substance.form().solid()) continue;
+            var guaranteed = job.getOutputContents(ItemRecipeCapability.CAP).get(out);
+            h.assertTrue(guaranteed.chance() == guaranteed.maxChance(), "Unexpected chance in " + job.id);
             var product = solids.get(out++);
             var expected = solid(substance, entry.getValue());
             h.assertTrue(!expected.isEmpty() && product.is(expected.getItem()) && product.getCount() * factor == entry.getValue(),
                     "Wrong solid output " + substance.id() + " in " + job.id);
+        }
+        for (var roll : rolls) {
+            var content = job.getOutputContents(ItemRecipeCapability.CAP).get(out);
+            var expected = solid(roll.product(), roll.count());
+            h.assertTrue(!expected.isEmpty() && ItemStack.matches(solids.get(out), expected)
+                    && content.chance() == roll.chance() && content.maxChance() == 10000,
+                    "Wrong byproduct or roll " + out + " in " + job.id);
+            out++;
         }
         h.assertTrue(in == items.size() && out == solids.size(), "Unexpected item slots in " + job.id);
     }
@@ -264,6 +335,10 @@ final class ChemistryCatalogTest {
     private static ItemStack solid(Species substance, int count) {
         var prefix = switch (substance.form()) {
             case DUST -> TagPrefix.dust;
+            case SMALL_DUST -> TagPrefix.dustSmall;
+            case TINY_DUST -> TagPrefix.dustTiny;
+            case PURIFIED_ORE -> TagPrefix.crushedPurified;
+            case CATALYST -> ChemicalForms.CATALYST;
             case INGOT -> TagPrefix.ingot;
             case HOT_INGOT -> TagPrefix.ingotHot;
             default -> throw new AssertionError("Unexpected solid form " + substance.form());

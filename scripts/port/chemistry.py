@@ -292,7 +292,14 @@ CATALOG_REPLACEMENTS = {
         ('CHEMICAL_RECIPES', 'soda_ash_from_carbon_dioxide'),
         ('CHEMICAL_RECIPES', 'formic_acid'),
     },
-    'classified/ReactionFurnace.java': {('REACTION_FURNACE_RECIPES', 'carbon_dioxide')},
+    'classified/ReactionFurnace.java': {
+        ('REACTION_FURNACE_RECIPES', 'carbon_dioxide'),
+        *(('REACTION_FURNACE_RECIPES', f'{metal}_dust') for metal in (
+            'lanthanum', 'cerium', 'praseodymium', 'neodymium', 'promethium', 'samarium',
+            'europium', 'gadolinium', 'terbium', 'dysprosium', 'holmium', 'erbium', 'thulium',
+            'ytterbium', 'lutetium', 'scandium', 'yttrium',
+        )),
+    },
     'processing/StoneDustProcess.java': {
         ('CHEMICAL_RECIPES', 'titanyl_sulfate_output'),
         ('CHEMICAL_RECIPES', 'titanyl_sulfate'),

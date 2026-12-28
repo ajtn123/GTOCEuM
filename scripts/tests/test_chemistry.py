@@ -351,6 +351,9 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertEqual(air.count('GAS_COLLECTOR_RECIPES.recipeBuilder('), 3)
         groups = re.findall(r'(\w+)\.init\(provider\);', fallback)
         self.assertTrue(groups)
+        # The addon replaces these complete GT8 loaders through ReactionRecipes.base.
+        self.assertIn('RareEarthRecipes', groups)
+        groups.remove('RareEarthRecipes')
         self.assertEqual(re.findall(r'(\w+)\.init\(provider\);', new), groups)
         self.assertEqual(new.count('commonProcesses(provider);'), 1)
         self.assertEqual(new.count('ReactionRecipes.base(provider);'), 1)
@@ -369,12 +372,15 @@ class ChemistryIntegrationTests(unittest.TestCase):
         for name in groups:
             text = (ADDON / f'{name}.java').read_text()
             if name == 'RareEarthProcessing':
-                self.assertEqual(text.count('base(book);'), 2)
-                for arguments in ('null', 'inputs'):
-                    self.assertEqual(text.count(f'extraction(book, {arguments});'), 1)
+                self.assertEqual(text.count('register(book, null);'), 1)
+                self.assertEqual(text.count('engraving(book, inputs);'), 1)
+                self.assertIn('for (var column : Reactions.CATALOG.resins())', text)
                 self.assertIn('LARGE_CHEMICAL_RECIPES, path).inputItems(dust, Carbon)', text)
                 self.assertIn('LASER_ENGRAVER_RECIPES, path).inputItems(inputs.nanites(), Carbon)', text)
-                self.assertEqual(text.count('new Resin('), 17)
+                self.assertIn('inputs.engravingArray(), path).inputItems(inputs.nanites(), Carbon)', text)
+                self.assertIn('notConsumable(lens, NetherStar, 1)', text)
+                self.assertNotIn('extraction_nano_resin_a_', text)
+                self.assertNotIn('break_down_extracted_nano_resin_', text)
             elif name == 'Electroplating':
                 # Both installations use one catalog loop. Only pack workpieces need the extra bindings.
                 self.assertEqual(text.count('register(book, null);'), 1)

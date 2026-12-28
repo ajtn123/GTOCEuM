@@ -42,6 +42,21 @@ Connect heater and consumer with copper heat pipes. A valve closes the path by r
 
 The machines must be loaded and of one team. The module takes the outside inputs and passes products from step to step. A blank AE2 pattern asks for an encoded one. Steps with chances or unusual ingredients are refused. GTOLib's rules are private, so these are the port's own. Test: `gto_encapsulation`.
 
+## Rare earth recovery
+
+In the pack, refined samarium comes from [neodymium ore processing](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/gto/OreProperties.java).
+Monazite and bastnäsite each have a wet Sifter route. The chloride line offers two ways
+to spend the same liquid. Use a resin to target one metal, or use the Rare Earth Centrifuge
+on enriched and diluted solution to collect a small dust of every oxide. Leave 17 output
+slots available for that centrifuge.
+
+The Laser Engraver and Dimensional Focus Engraving Array each accept a carbon nanite,
+a reusable Nether Star lens, 4,000 mB of the chosen liquid metal and 4,000 mB of P507.
+The 17 [resin columns](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/reaction/ResinColumn.java)
+share three extraction stages. A full run can target three different metals or select the
+same metal repeatedly. [Chemistry's guide](../../mods/gregtech-chemistry/README.md#recovering-rare-earths)
+lists the feed grades, outputs, timing and resin recovery.
+
 ## Electrochemistry
 
 [Chemistry](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/electrochemistry) supplies reaction matching, ion balances, 20 membrane grades and hatch wear. Core handles the pack's controller layouts, energy and research. [Water treatment](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/machine/water) follows the same division for its eight stages.

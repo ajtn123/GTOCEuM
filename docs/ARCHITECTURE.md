@@ -54,6 +54,13 @@ phases and formula units. Each reload resolves the GT8 materials. The registrati
 base pass or the industrial recipe book independently of the equipment. The latter uses Core's
 namespace and requirements in the pack. Standalone Chemistry supplies its own industrial book.
 
+Each [batch](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/reaction/Batch.java)
+provides ordered feeds and products. Equations check fixed compositions, while one-way recoveries
+describe variable-grade streams and independent rolls. Reusable catalysts participate in lookup
+and occupy a real input slot. Their quantity stays fixed when the route scales its feed.
+[Resin columns](core/production.md#rare-earth-recovery) generate the shared stages and define
+their engraving costs. The recipe adapter binds the carrier and the available engraving machines.
+
 [Electrolyzers](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/recipe/Electrolysis.java)
 run complete recipes. A [bath or cell](core/production.md#electrochemistry) instead finds two
 electrodes through GT8's [inventory index](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/api/recipe/lookup/RecipeDB.java).
