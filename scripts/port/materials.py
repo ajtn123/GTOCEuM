@@ -143,13 +143,16 @@ FILES = {
 }
 
 
-def port_builder():
-    """Gives CoreMaterialBuilder a method for each public one of GregTech's MaterialBuilder, which records the call."""
-    source = (GREGTECH_JAVA / 'api/data/chemical/material/MaterialBuilder.java').read_text()
+def builder_delegates(source):
+    """Expose only the supported public overloads of GregTech's MaterialBuilder."""
     methods = {}
-    for m in re.finditer(r'((?:@SafeVarargs\s+)?)public (?:final )?MaterialBuilder (\w+)\(([^)]*)\)\s*\{', source):
+    signature = (r'((?:@\w+(?:\([^)]*\))?\s+)*)public (?:final )?MaterialBuilder '
+                 r'(\w+)\(([^)]*)\)\s*\{')
+    for m in re.finditer(signature, source):
+        if re.search(r'@Deprecated\b', m[1]):
+            continue
         parameters = re.sub(r'@\w+(\([^)]*\))?\s+', '', ' '.join(m[3].split()))
-        methods.setdefault((m[2], parameters), bool(m[1]) or '...' in parameters and '<' in parameters)
+        methods.setdefault((m[2], parameters), '@SafeVarargs' in m[1] or '...' in parameters and '<' in parameters)
     lines = []
     for (name, parameters), safe in methods.items():
         plain = parameters
@@ -159,6 +162,12 @@ def port_builder():
         lines.append(('    @SafeVarargs\n    public final ' if safe else '    public ')
                      + f'CoreMaterialBuilder {name}({parameters}) {{\n'
                        f'        return step(gt -> gt.{name}({", ".join(names)}));\n    }}\n')
+    return lines
+
+
+def port_builder():
+    source = (GREGTECH_JAVA / 'api/data/chemical/material/MaterialBuilder.java').read_text()
+    lines = builder_delegates(source)
     target = CORE_JAVA / 'api/data/material/CoreMaterialBuilder.java'
     begin, end = '    // BEGIN GENERATED DELEGATES\n', '    // END GENERATED DELEGATES\n'
     head, rest = target.read_text().split(begin)

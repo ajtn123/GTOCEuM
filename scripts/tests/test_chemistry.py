@@ -5,7 +5,7 @@ import re
 import unittest
 from collections import Counter
 
-from port import chemistry, mineralogy
+from port import chemistry, materials, mineralogy
 from port.common import CORE_JAVA, GREGTECH, RESOURCES
 
 DATA = CORE_JAVA / 'common/data'
@@ -19,6 +19,20 @@ def read_json(path):
 
 
 class ChemicalConversionTests(unittest.TestCase):
+    def test_material_builder_skips_only_deprecated_overloads(self):
+        source = """class MaterialBuilder {
+            @Deprecated public MaterialBuilder legacy(int value) {}
+            @Deprecated(forRemoval = true)
+            public MaterialBuilder flags(String flag) {}
+            @SafeVarargs
+            public final MaterialBuilder flags(Holder<Flag>... flags) {}
+        }"""
+        delegates = materials.builder_delegates(source)
+        self.assertEqual(len(delegates), 1)
+        self.assertIn('@SafeVarargs', delegates[0])
+        self.assertIn('flags(Holder<Flag>... flags)', delegates[0])
+        self.assertIn('gt.flags(flags)', delegates[0])
+
     def test_machine_fluids(self):
         text = chemistry.bind_fluids(
             'package example;\n\nimport dev.gtoceum.core.common.data.GTOFluids;\n\n'

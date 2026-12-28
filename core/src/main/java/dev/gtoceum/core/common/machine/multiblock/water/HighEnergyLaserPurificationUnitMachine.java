@@ -73,7 +73,7 @@ public final class HighEnergyLaserPurificationUnitMachine extends WaterPurificat
 
     private boolean match() {
         var housing = part(ItemPartMachine.class);
-        return housing != null && housing.getInventory().storage.getStackInSlot(0).is(lens(index));
+        return housing != null && housing.getInventory().getStackInSlot(0).is(lens(index));
     }
 
     @Override

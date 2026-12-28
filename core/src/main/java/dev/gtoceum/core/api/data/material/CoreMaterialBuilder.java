@@ -22,11 +22,9 @@ import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry
 import com.google.common.collect.ImmutableList;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.enchantment.Enchantment;
 
 import dev.gtoceum.core.CoreRegistration;
 
@@ -461,10 +459,6 @@ public final class CoreMaterialBuilder {
 
     public CoreMaterialBuilder itemPipeProperties(int priority, float stacksPerSec) {
         return step(gt -> gt.itemPipeProperties(priority, stacksPerSec));
-    }
-
-    public CoreMaterialBuilder addDefaultEnchant(ResourceKey<Enchantment> enchant, int level) {
-        return step(gt -> gt.addDefaultEnchant(enchant, level));
     }
     // END GENERATED DELEGATES
 }

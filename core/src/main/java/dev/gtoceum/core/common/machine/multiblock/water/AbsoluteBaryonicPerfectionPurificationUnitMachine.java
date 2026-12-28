@@ -148,10 +148,9 @@ public final class AbsoluteBaryonicPerfectionPurificationUnitMachine extends Wat
         var plasma = GTOMaterials.QuarkGluon.getFluid(FluidStorageKeys.PLASMA);
         boolean changed = false;
         for (var part : getParts()) {
-            if (!(part instanceof ItemBusPartMachine bus) || !bus.getInventory().getHandlerIO().support(IO.IN)) {
-                continue;
-            }
-            var inv = bus.getInventory().storage;
+            if (!(part instanceof ItemBusPartMachine bus)) continue;
+            var inv = bus.getInventory();
+            if (!inv.getHandlerIO().support(IO.IN)) continue;
             for (int i = 0; i < inv.getSlots(); i++) {
                 ItemStack stack = inv.getStackInSlot(i);
                 int index = catalysts.indexOf(stack.getItem());
