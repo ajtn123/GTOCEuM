@@ -3,6 +3,7 @@ package dev.gtoceum.core.api.pattern;
 
 import cc.aoii.chemistry.machine.ChamberSchedule;
 import cc.aoii.chemistry.machine.ChemicalEquipment;
+import cc.aoii.chemistry.material.IndustrialGases;
 import cc.aoii.chemistry.reaction.OperatingWindow;
 import cc.aoii.chemistry.reaction.ReactionCatalog.Direction;
 import com.gregtechceu.gtceu.api.GTValues;
@@ -27,6 +28,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.fluids.FluidStack;
 import java.util.ArrayList;
@@ -282,6 +284,66 @@ public final class FactoryLines {
         checkProducts(plant, 3);
     }
 
+    /** Reuse the link socket after the recording test. The cyan port must never become a reactant inlet. */
+    private void pressure(ChemicalPlantMachine plant) {
+        var logic = plant.chambers();
+        logic.setEnabled(3, false);
+        logic.selectRecipe(3, true);
+        var pos = part(plant, MachineAccessPort.class).getBlockPos();
+        plant.invalidateStructure();
+        level.setBlockAndUpdate(pos, GTMachines.FLUID_IMPORT_HATCH[GTValues.MV].get().getBlock().defaultBlockState());
+        plant.checkAndFormStructure();
+        if (!plant.isFormed()) throw new IllegalStateException("Missing secondary Chemical Plant input");
+        var service = plant.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(p -> p.getBlockPos().equals(pos)).findFirst().orElseThrow();
+        var feed = plant.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(p -> p != service && p.tank.getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow();
+        service.setPaintingColor(DyeColor.CYAN.getMapColor().col);
+        input(plant).getCircuitSlot().setCurrentCircuit(2);
+        logic.setRequested(3, 4);
+        logic.setKelvin(3, 293);
+        logic.setKpa(3, 600);
+        var nitrogen = IndustrialGases.HighPressureNitrogen;
+        service.tank.setFluidInTank(0, GTMaterials.Nitrogen.getFluid(4000));
+        logic.findAndHandleRecipe();
+        if (logic.nitrogen() != 0) throw new IllegalStateException("Ordinary nitrogen counted as a pressure supply");
+        service.tank.setFluidInTank(0, GTMaterials.NitrogenDioxide.getFluid(8000));
+        logic.setEnabled(3, true);
+        logic.findAndHandleRecipe();
+        if (logic.batch(3) != null || service.tank.getFluidInTank(0).getAmount() != 8000)
+            throw new IllegalStateException("A chamber consumed a process feed from the service port");
+
+        service.tank.setFluidInTank(0, nitrogen.getFluid(1999));
+        feed.tank.setFluidInTank(0, GTMaterials.NitrogenDioxide.getFluid(8000));
+        logic.selectRecipe(3, false);
+        logic.findAndHandleRecipe();
+        var job = logic.batch(3);
+        if (job == null || job.parallels != 2 || logic.requiredNitrogen(3) != 1000 || logic.reservedNitrogen() != 1000
+                || service.tank.getFluidInTank(0).getAmount() != 1999 || feed.tank.getFluidInTank(0).getAmount() != 4000)
+            throw new IllegalStateException("Expected two paid batches and an intact nitrogen reservoir");
+        // The next request needs no gas. The stored batch must still wait for its original 600 kPa setting.
+        logic.setRequested(3, 1);
+        logic.setKpa(3, 100);
+        service.tank.setFluidInTank(0, nitrogen.getFluid(999));
+        run(plant, 3);
+        if (logic.state(3) != ChamberSchedule.State.NITROGEN || logic.usedPower() != 0 || logic.elapsed(3) != 0)
+            throw new IllegalStateException("A pressure-starved chamber ran, drew power or changed its target");
+        var snapshot = logic.getSyncDataHolder().serializeNBT(level.registryAccess());
+        plant.invalidateStructure();
+        logic.getSyncDataHolder().deserializeNBT(level.registryAccess(), snapshot);
+        plant.checkAndFormStructure();
+        run(plant, 1);
+        if (logic.state(3) != ChamberSchedule.State.NITROGEN || logic.requiredNitrogen(3) != 1000)
+            throw new IllegalStateException("Reload lost a paid pressure requirement");
+        service.tank.setFluidInTank(0, nitrogen.getFluid(1000));
+        run(plant, job.duration + 1);
+        if (logic.batch(3) != null || logic.reservedNitrogen() != 0 || service.tank.getFluidInTank(0).getAmount() != 1000
+                || feed.tank.getFluidInTank(0).getAmount() != 4000
+                || stored(plant, GTMaterials.DinitrogenTetroxide.getFluid(1)) != 2000)
+            throw new IllegalStateException("Pressure recovery repeated, dropped or consumed part of the charge");
+    }
+
     public void check() {
         var bus = GTMachines.ITEM_IMPORT_BUS[GTValues.IV].get().getBlock();
         var output = GTMachines.ITEM_EXPORT_BUS[GTValues.IV].get().getBlock();
@@ -320,6 +382,7 @@ public final class FactoryLines {
                 logic.getStatus() + " progress " + logic.getProgress() + " of " + logic.getDuration());
         chambers((ChemicalPlantMachine) source);
         directions((ChemicalPlantMachine) source);
+        pressure((ChemicalPlantMachine) source);
         GtoceumCore.LOGGER.info("Powered encapsulation and independent Chemical Plant chambers passed");
         var star = form(GeneratorMultiblock.ANNIHILATE_GENERATOR.get(), new BlockPos(1024, 196, 1024),
                 "annihilate_generator", 'N', 'K', bus, output, GTOMachines.WIRELESS_ENERGY_INTERFACE_HATCH.get().getBlock(),

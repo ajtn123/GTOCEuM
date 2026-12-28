@@ -36,9 +36,13 @@ Unlock the LuV controller through chemical plant environment control research. T
 
 For example, put salt, water, carbon dioxide and ammonia on blue inputs and run bicarbonate in A at 320 K and 400 kPa. Send ammonium chloride through a pipe to the orange input of B with quicklime. Run ammonia recovery at 420 K and 100 kPa. Keep a starting supply of ammonia. Unpainted hatches can be shared by both chambers. Disable shared inputs on each chamber for strict separation. A full outlet holds the products in that chamber and releases its power and parallel capacity.
 
+For four bicarbonate batches at 400 kPa, keep 1,800 mB of high-pressure nitrogen in a [cyan fluid input hatch](../../mods/gregtech-chemistry/README.md#supplying-pressure) on the plant. The first batch in each chamber needs no external reservoir. Each extra batch in A reserves 600 mB. B needs none at 100 kPa. The plant reads the gas without consuming it. A shared physical hatch connected to another controller cannot supply pressure. If capacity drops, the first paid job that lost the supply to another chamber gets priority on the next tick.
+
 In JEI, hover the Chemical Plant line on either reactor recipe to see a supported direction, range and suggested targets. The [chamber panel](../../core/src/main/java/dev/gtoceum/core/common/chemistry/ChamberInformation.java) shows the next batch at your coil rating. Its cost is for one batch before GT modifiers. A paid batch retains its stored operating point. Press **Auto temperature and pressure** to reset both targets while retaining the selected recipe.
 
 The access link records the first active recipe shown by GT. Pause the other chambers when choosing a step for encapsulation. The full-world [FactoryLines check](../../core/src/gameTest/java/dev/gtoceum/core/api/pattern/FactoryLines.java) uses a real plant, records silica sol, locks a paused batch, blocks a second chamber, saves and restores the controller logic, and removes and reinstalls D's pipe. It counts both exported fluids after each delivery.
+
+The pressure check replaces the recording link with a second input hatch. It asks for four batches at 600 kPa with 1,999 mB available. Two should start. It then lowers the supply to 999 mB, reloads the controller and restores 1,000 mB. The expected result is exactly 2,000 mB of dinitrogen tetroxide, with 4,000 mB of unused feed and 1,000 mB of high-pressure nitrogen still present.
 
 The same fixture sets circuit 2 on D, restores a paused lock and checks that an excessive temperature leaves the gas untouched. It changes the targets during a paid job and returns the collected dinitrogen tetroxide on circuit 22. The final output must be exactly 2,000 mB of nitrogen dioxide.
 

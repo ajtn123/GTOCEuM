@@ -37,6 +37,7 @@ final class ChamberPanel {
                 logic.installed(), logic.totalParallels(), logic.heatLimit())));
         result.add(SyncedText.line(sync, "chamber_power", () -> Component.translatable(KEY + "power",
                 logic.usedPower(), logic.ratedPower())));
+        result.add(SyncedText.line(sync, "chamber_nitrogen", () -> reservoir(logic)));
         for (int i = 0; i < ChamberSchedule.SIZE; i++) {
             int slot = i;
             var name = "chamber_" + slot;
@@ -60,6 +61,9 @@ final class ChamberPanel {
         list.child(SyncedText.line(sync, "state", () -> status(logic, slot)));
         list.child(toggle("run", new BooleanSyncValue(() -> logic.enabled(slot), v -> logic.setEnabled(slot, v))));
         list.child(SyncedText.line(sync, "batch", () -> current(logic.batch(slot))));
+        list.child(SyncedText.line(sync, "reservoir", () -> reservoir(logic)));
+        list.child(SyncedText.line(sync, "gas_needed", () -> logic.requiredNitrogen(slot) == 0 ? null
+                : Component.translatable(KEY + "gas_needed", logic.requiredNitrogen(slot))));
         list.child(SyncedText.line(sync, "outputs", () -> ChamberInformation.outputs(logic.batch(slot))));
         list.child(SyncedText.line(sync, "lock", () -> logic.lock(slot).isEmpty()
                 ? Component.translatable(KEY + "automatic")
@@ -68,7 +72,7 @@ final class ChamberPanel {
                 .child(action(sync, "select", () -> logic.selectRecipe(slot, false)))
                 .child(action(sync, "clear", () -> logic.selectRecipe(slot, true))));
         list.child(SyncedText.line(sync, "limit", () -> reason(logic, slot)));
-        for (var line : SyncedText.lines(sync, "preview", 5, () -> ChamberInformation.preview(logic, slot))) {
+        for (var line : SyncedText.lines(sync, "preview", 6, () -> ChamberInformation.preview(logic, slot))) {
             list.child(line);
         }
         list.child(number("parallels", 1, ChamberRecipeLogic.MAX_PARALLELS,
@@ -86,8 +90,13 @@ final class ChamberPanel {
         list.child(toggle("output", new BooleanSyncValue(() -> logic.sharedOutputs(slot),
                 v -> logic.setSharedOutputs(slot, v))));
         list.child(Text.lang(KEY + "settings").asWidget());
+        list.child(Text.lang(KEY + "gas_hint").asWidget());
         list.child(Text.lang(KEY + "install").asWidget());
         return PopupPanel.createPopupPanel("chemical_chamber_" + slot, 204, 209).child(list.margin(6));
+    }
+
+    private static Component reservoir(ChamberRecipeLogic logic) {
+        return Component.translatable(KEY + "reservoir", logic.reservedNitrogen(), logic.nitrogen());
     }
 
     private static String letter(int slot) {

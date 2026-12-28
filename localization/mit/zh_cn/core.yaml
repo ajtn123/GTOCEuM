@@ -200,7 +200,12 @@ gtoceum_core:
     install: 将内部最多两个聚四氟乙烯管道方块换成高压管道方块，依次解锁反应室 C 和 D。
     capacity: "%s 个反应室 · ×%s · %s K"
     power: "%s / %s EU/t"
-    ports: 点击 A–D 进行设置。用蓝色、橙色、黄绿色和紫色喷漆分别标记专用端口。未染色的端口可以共用。
+    reservoir: "高压氮气占用 · %s / %s mB"
+    gas_extra: 每多并行一批需 %s mB 高压氮气
+    gas_target: "并行 ×%s · 需 %s mB 高压氮气"
+    gas_needed: 当前任务需 %s mB 高压氮气
+    gas_hint: 将高压氮气注入青色的 GT 流体输入仓。请使用仅连接本厂的本地输入仓。氮气留在仓内，不会消耗。每个反应室单批运行时无需供气。
+    ports: 点击 A–D 进行设置。蓝色、橙色、黄绿色和紫色为专用端口，未染色的端口可以共用。青色输入仓储存高压氮气。
     open: 设置反应室。专用端口请喷涂%s。
     title: 反应室 %s · %s端口
     progress: "%s · %s%% · ×%s"
@@ -211,7 +216,7 @@ gtoceum_core:
     automatic: 自动 · 仅在唯一匹配时启动
     locked: 已锁定 %s
     plant: 化工厂 · %s
-    plant_hint: 此处的温度和压强仅适用于化工厂。输入 0 可在当前线圈允许的范围内自动选择最快的设置。
+    plant_hint: 仅适用于化工厂。输入 0 自动调节。加压并行时，请在青色流体输入仓内储备高压氮气。
     forward: 正向
     reverse: 逆向
     next: "下一批 · %s · %s K · %s kPa"
@@ -238,7 +243,7 @@ gtoceum_core:
     temperature: 温度（K）
     temperature_hint: 293–1600 K，受线圈温度限制。输入 0 自动调温。
     pressure: 压强（kPa）
-    pressure_hint: 绝对压强 100–600 kPa。输入 0 自动调压。
+    pressure_hint: 绝对压强 100–600 kPa。输入 0 自动调压。超过 100 kPa 的部分，每升高 1 kPa，每多并行一批需预留 2 mB 高压氮气。
     settings: 温度或压强设为 0 时，该项自动取最快的设置。基础耗时和功率按单批计算，未计入线圈节能、超频和并行。更改从下一批起生效。
     state:
       missing: 需要高压管道
@@ -249,6 +254,7 @@ gtoceum_core:
       conditions: 请检查反应条件
       power: 等待供电
       parallels: 并行已满
+      nitrogen: 等待高压氮气
       output: 输出受阻
       running: 运行中
   charger:

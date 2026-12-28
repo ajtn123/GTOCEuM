@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.common.chemistry;
 
+import cc.aoii.chemistry.machine.ChamberPressure;
 import cc.aoii.chemistry.machine.ChamberProgram;
 import cc.aoii.chemistry.machine.ChamberRecipeLogic;
 import cc.aoii.chemistry.machine.VesselCondition;
@@ -27,7 +28,8 @@ public final class ChamberInformation {
         var range = program.window();
         var best = range.fastest(ChamberProgram.rating(ChamberProgram.MAX_KELVIN));
         return List.of(Component.translatable(KEY + "plant", direction(program)),
-                VesselCondition.range(range, null), fastest(best), Component.translatable(KEY + "plant_hint"));
+                VesselCondition.range(range, null), fastest(best), extraNitrogen(best),
+                Component.translatable(KEY + "plant_hint"));
     }
 
     static List<Component> preview(ChamberRecipeLogic logic, int slot) {
@@ -37,12 +39,15 @@ public final class ChamberInformation {
         var range = program.window();
         var best = range.fastest(logic.rating());
         boolean supported = range.limit(logic.rating(), best) == Limit.NONE;
-        var rows = new ArrayList<Component>(5);
+        var rows = new ArrayList<Component>(6);
         rows.add(Component.translatable(KEY + "next", direction(program), next.point().kelvin(), next.point().kpa()));
         rows.add(VesselCondition.range(range, supported ? logic.rating() : null));
         if (next.limit() == Limit.NONE) {
             rows.add(Component.translatable("gregtech_chemistry.vessel.preview", next.cost().ticks(),
                     next.cost().euPerTick()));
+            int parallels = logic.requested(slot);
+            rows.add(parallels == 1 ? extraNitrogen(next.point()) : Component.translatable(KEY + "gas_target",
+                    parallels, ChamberPressure.required(next.point().kpa(), parallels)));
         } else {
             rows.add(problem(next.limit()));
         }
@@ -77,6 +82,10 @@ public final class ChamberInformation {
 
     private static Component fastest(Point point) {
         return Component.translatable(KEY + "fastest", point.kelvin(), point.kpa());
+    }
+
+    private static Component extraNitrogen(Point point) {
+        return Component.translatable(KEY + "gas_extra", ChamberPressure.perExtraBatch(point.kpa()));
     }
 
     static Component problem(Limit limit) {

@@ -239,7 +239,7 @@ final class ChemistryCatalogTest {
                 "Wrong direction, cost or conditions for " + key);
         if (vessel == Equipment.REACTOR || vessel == Equipment.LARGE_REACTOR) {
             var guide = ChamberInformation.guide(job);
-            h.assertTrue(route.conditions().chamber() == null ? guide.isEmpty() : guide.size() == 4,
+            h.assertTrue(route.conditions().chamber() == null ? guide.isEmpty() : guide.size() == 5,
                     "Plant settings on the wrong viewer recipe " + key);
         }
         checkBatch(h, job, plan.batch(), route.circuit(), plan.catalysts(), 1);
