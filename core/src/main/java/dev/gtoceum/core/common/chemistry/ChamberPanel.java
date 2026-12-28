@@ -12,6 +12,7 @@ import brachy.modularui.widgets.ListWidget;
 import brachy.modularui.widgets.ToggleButton;
 import brachy.modularui.widgets.layout.Flow;
 import brachy.modularui.widgets.textfield.TextFieldWidget;
+import cc.aoii.chemistry.machine.ChamberLayout;
 import cc.aoii.chemistry.machine.ChamberPressure;
 import cc.aoii.chemistry.machine.ChamberProgram;
 import cc.aoii.chemistry.machine.ChamberRecipeLogic;
@@ -39,7 +40,10 @@ final class ChamberPanel {
         result.add(SyncedText.line(sync, "chamber_power", () -> Component.translatable(KEY + "power",
                 logic.usedPower(), logic.ratedPower())));
         result.add(SyncedText.line(sync, "chamber_nitrogen", () -> reservoir(logic)));
-        for (int i = 0; i < ChamberSchedule.SIZE; i++) {
+        boolean complex = logic.layout() == ChamberLayout.COMPLEX;
+        for (int i = 0; i < logic.layout().size; i++) {
+            if (complex && i == 0) result.add(Text.lang(KEY + "front").asWidget());
+            if (complex && i == logic.layout().base) result.add(Text.lang(KEY + "rear").asWidget());
             int slot = i;
             var name = "chamber_" + slot;
             var popup = sync.syncedPanel(name, true, (manager, handler) -> settings(manager, logic, slot));
@@ -52,7 +56,7 @@ final class ChamberPanel {
                             }))
                     .child(SyncedText.line(sync, name + "_state", () -> status(logic, slot))));
         }
-        result.add(Text.lang(KEY + "ports").asWidget());
+        result.add(Text.lang(complex ? KEY + "complex_ports" : KEY + "ports").asWidget());
         return result;
     }
 
@@ -61,6 +65,20 @@ final class ChamberPanel {
         list.child(Text.lang(KEY + "title", letter(slot), color(logic, slot)).asWidget());
         list.child(SyncedText.line(sync, "state", () -> status(logic, slot)));
         list.child(toggle("run", new BooleanSyncValue(() -> logic.enabled(slot), v -> logic.setEnabled(slot, v))));
+        if (logic.layout() == ChamberLayout.COMPLEX) {
+            list.child(SyncedText.line(sync, "type", () -> Component.translatable(
+                    logic.mode(slot) == 0 ? KEY + "follow" : KEY + "pinned", logic.programType(slot).getName())));
+            list.child(SyncedText.line(sync, "from", () -> logic.source(slot) == 0
+                    ? Component.translatable(KEY + "unlinked")
+                    : Component.translatable(KEY + "from", letter(logic.source(slot) - 1))));
+            list.child(Flow.row().size(184, 17).childPadding(4)
+                    .child(action(sync, "mode", () -> logic.setMode(slot, (logic.mode(slot) + 1) % 3)))
+                    .child(action(sync, "source", () -> {
+                        int next = logic.source(slot) + 1;
+                        if (next == slot + 1) next++;
+                        logic.setSource(slot, next > logic.installed() ? 0 : next);
+                    })));
+        }
         list.child(SyncedText.line(sync, "batch", () -> current(logic.batch(slot))));
         list.child(SyncedText.line(sync, "reservoir", () -> reservoir(logic)));
         list.child(SyncedText.line(sync, "gas_needed", () -> logic.requiredNitrogen(slot) == 0 ? null
@@ -98,7 +116,7 @@ final class ChamberPanel {
         list.child(Text.lang(KEY + "settings").asWidget());
         list.child(Text.lang(KEY + "gas_hint").asWidget());
         list.child(Text.lang(KEY + "vacuum_hint").asWidget());
-        list.child(Text.lang(KEY + "install").asWidget());
+        list.child(Text.lang(logic.layout() == ChamberLayout.COMPLEX ? KEY + "expand" : KEY + "install").asWidget());
         return PopupPanel.createPopupPanel("chemical_chamber_" + slot, 204, 209).child(list.margin(6));
     }
 
@@ -115,6 +133,9 @@ final class ChamberPanel {
     }
 
     private static Component status(ChamberRecipeLogic logic, int slot) {
+        if (logic.layout() == ChamberLayout.COMPLEX && logic.state(slot) == ChamberSchedule.State.MISSING) {
+            return Component.translatable(KEY + "thread");
+        }
         var state = Component.translatable(KEY + "state." + logic.state(slot).name().toLowerCase(Locale.ROOT));
         var job = logic.batch(slot);
         return job == null ? state : Component.translatable(KEY + "progress", state,

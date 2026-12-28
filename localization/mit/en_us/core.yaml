@@ -217,6 +217,19 @@ gtoceum_core:
       extension: Restore the tank extension to finish the paid batch.
   chamber:
     install: Replace up to two inner PTFE pipe casings with High Pressure Pipe Casings to unlock chambers C and D.
+    expand: Eight chambers. Add a UV Thread Hatch for twelve or UHV and above for sixteen. Coils set the shared parallel limit.
+    front: A–H · Controller side, depth 0–5
+    rear: I–P · Rear side, depth 6–12
+    complex_ports: Use the color on each button for dedicated ports. Count depth from the controller. Unpainted ports are shared. Cyan supplies pressure.
+    thread: Thread Hatch required
+    mode: Cycle mode
+    mode_hint: Follow the controller, pin reactor recipes or pin polymerization. A conflicting recipe lock waits for the matching mode.
+    follow: "Following · %s"
+    pinned: "Pinned · %s"
+    source: Next source
+    source_hint: Pause to select another chamber’s colored GT output buses and tanks as inputs. Use local ports attached only to this Complex. Cycle past the last chamber to disconnect.
+    unlinked: No internal feed
+    from: "Draw from chamber %s"
     capacity: "%s chambers · ×%s · %s K"
     power: "%s / %s EU/t"
     reservoir: "HP N₂ held · %s / %s mB"
@@ -240,7 +253,7 @@ gtoceum_core:
     automatic: Auto · Wait for one match
     locked: Locked to %s
     plant: Reactor settings · %s
-    plant_hint: Use K on the reactor or a chamber button on the Chemical Plant. Enter 0 for automatic control. Only the plant uses a cyan nitrogen hatch for extra pressurized batches.
+    plant_hint: Use K on the reactor or a chamber button on the Chemical Plant or Complex. Enter 0 for automatic control. A cyan hatch supplies pressure for extra batches in either plant.
     forward: Forward
     reverse: Reverse
     next: "Next · %s · %s K · %s kPa"
@@ -259,12 +272,12 @@ gtoceum_core:
     run_hint: Pause or resume this chamber. Paid inputs, progress and products stay here.
     input_on: Allow shared inputs
     input_off: Dedicated inputs only
-    input_hint: Use this chamber’s color first. Allow unpainted ports to supply missing ingredients.
+    input_hint: Draw from a linked chamber first, then dedicated ports. Allow unpainted ports to supply missing ingredients.
     output_on: Allow shared outputs
     output_off: Dedicated outputs only
     output_hint: Prefer dedicated outputs. Keep finished products here if all allowed destinations are full.
     parallels: Parallel limit
-    parallels_hint: Maximum simultaneous batches of this recipe. A Parallel Hatch raises the plant’s total allowance.
+    parallels_hint: Maximum simultaneous batches of this recipe. A Parallel Hatch raises the plant’s budget. Better coils raise the Complex’s budget.
     temperature: Temperature (K)
     temperature_hint: 293–1600 K within the installed coil limit. Enter 0 for automatic heat.
     pressure: Pressure (kPa)
@@ -276,6 +289,7 @@ gtoceum_core:
       idle: Waiting for inputs
       ambiguous: Choose a recipe
       unavailable: Lock unavailable
+      source: Check linked output
       conditions: Check conditions
       power: Waiting for power
       parallels: Parallel limit

@@ -196,24 +196,28 @@ def assembly_line_a(text):
     return add_import(text, 'dev.gtoceum.core.api.space.DysonMachines')
 
 
-def tank_components(text, path, inputs):
+def controller_components(text, path, inputs):
     """Retain each original output, fluid, voltage, research and duration gate."""
     head = f'.recipeBuilder(CoreRecipes.id("{path}"))'
     if text.count(head) != 1:
-        raise ValueError(f'Check leaching craft {path}')
+        raise ValueError(f'Check controller craft {path}')
     start = text.index(head) + len(head)
-    end = text.index('.outputItems(', start)
-    if text.index('.save(', start) < end or not re.fullmatch(r'(?:\s*\.inputItems\([^\n]+\))+\s*', text[start:end]):
+    end = text.index('.save(', start)
+    suffix = re.search(r'\.(?:inputFluids|outputItems)\(', text[start:end])
+    if not suffix or '.outputItems(' not in text[start:end] or '.inputItems(' in text[start + suffix.start():end]:
+        raise ValueError(f'Check craft order of {path}')
+    end = start + suffix.start()
+    if not re.fullmatch(r'(?:\s*\.inputItems\([^\n]+\))+\s*', text[start:end]):
         raise ValueError(f'Check item charge of {path}')
     return text[:start] + ''.join(f'\n                .inputItems({item})' for item in inputs) + '\n                ' + text[end:]
 
 
 @after('classified/Assembler.java')
 def leaching_tank(text):
-    text = tank_components(text, 'dissolving_tank', (
+    text = controller_components(text, 'dissolving_tank', (
         'GTMachines.HULL[GTValues.EV].asItem()', 'CustomTags.EV_CIRCUITS, 2', 'GTItems.ELECTRIC_PUMP_EV, 2',
         'TagPrefix.pipeNormalFluid, GTMaterials.Gold, 4', 'TagPrefix.plateDouble, GTMaterials.StainlessSteel, 8'))
-    return tank_components(text, 'digestion_tank', (
+    return controller_components(text, 'digestion_tank', (
         'TagPrefix.frameGt, GTMaterials.TungstenSteel', 'CustomTags.IV_CIRCUITS, 2', 'GTItems.ELECTRIC_PUMP_EV',
         'TagPrefix.pipeNormalFluid, GTMaterials.Chromium, 2', 'TagPrefix.plateDouble, GTMaterials.Electrum, 2',
         'TagPrefix.plateDouble, GTMaterials.Cupronickel, 2', 'TagPrefix.plateDouble, GTMaterials.TungstenSteel, 4'))
@@ -221,11 +225,21 @@ def leaching_tank(text):
 
 @after('classified/AssemblyLineA.java')
 def leaching_manifold(text):
-    return tank_components(text, 'dissolution_core', (
+    return controller_components(text, 'dissolution_core', (
         'CustomTags.UIV_CIRCUITS, 4', 'GTItems.ELECTRIC_PUMP_UHV, 4', 'GTItems.ELECTRIC_MOTOR_UHV, 4',
         'TagPrefix.pipeQuadrupleFluid, GTMaterials.Neutronium, 8', 'GTItems.ROBOT_ARM_UHV, 2',
         'GTItems.FLUID_REGULATOR_UEV, 4', 'GTItems.FLUID_REGULATOR_UHV, 4', 'GTItems.FIELD_GENERATOR_UHV',
         'TagPrefix.plateDouble, GTMaterials.MaragingSteel300, 16', 'TagPrefix.plateDouble, GTOMaterials.HastelloyX78, 16'))
+
+
+@after('classified/AssemblyLine.java')
+def chemical_complex(text):
+    return controller_components(text, 'large_chemical_plant', (
+        'GTBlocks.CASING_PTFE_INERT.asItem(), 8', 'TagPrefix.spring, GTMaterials.Neutronium, 8',
+        'GTItems.FIELD_GENERATOR_UV, 4', 'CustomTags.UEV_CIRCUITS, 4',
+        'TagPrefix.pipeNonupleFluid, GTMaterials.Polytetrafluoroethylene, 8',
+        'GTItems.ELECTRIC_MOTOR_UHV, 8', 'GTItems.ELECTRIC_PUMP_UHV, 8', 'GTItems.FLUID_REGULATOR_UHV, 8',
+        'TagPrefix.plateDouble, GTMaterials.WatertightSteel, 16'))
 
 
 @after('classified/AssemblyLineA.java')

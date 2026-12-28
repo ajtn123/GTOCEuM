@@ -3,6 +3,7 @@ package dev.gtoceum.core.common.chemistry;
 
 import brachy.modularui.api.widget.IWidget;
 import brachy.modularui.value.sync.PanelSyncManager;
+import cc.aoii.chemistry.machine.ChamberLayout;
 import cc.aoii.chemistry.machine.ChamberPressure;
 import cc.aoii.chemistry.machine.ChamberRecipeLogic;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
@@ -10,7 +11,9 @@ import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.capability.recipe.IRecipeHandler;
 import com.gregtechceu.gtceu.api.capability.recipe.RecipeCapability;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeHandlerList;
+import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.ThreadPartMachine;
 import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
 
 import java.util.List;
@@ -22,6 +25,10 @@ public final class ChemicalPlantMachine extends CoilMultiblockMachine implements
 
     public ChemicalPlantMachine(BlockEntityCreationInfo info) {
         this(info, new ChamberRecipeLogic());
+    }
+
+    public static ChemicalPlantMachine complex(BlockEntityCreationInfo info) {
+        return new ChemicalPlantMachine(info, new ChamberRecipeLogic(ChamberLayout.COMPLEX));
     }
 
     private ChemicalPlantMachine(BlockEntityCreationInfo info, ChamberRecipeLogic chambers) {
@@ -36,7 +43,17 @@ public final class ChemicalPlantMachine extends CoilMultiblockMachine implements
 
     @Override public void formStructure(String name) {
         super.formStructure(name);
-        chambers.form(name);
+        if (isRemote() || !isFormed()) return;
+        int threads = 0;
+        for (var part : getParts()) {
+            if (part instanceof ThreadPartMachine hatch) threads = Math.max(threads, hatch.threads());
+        }
+        chambers.form(name, threads, getCoilParallel());
+    }
+
+    @Override public GTRecipeType getRecipeType() {
+        var current = chambers == null ? null : chambers.scopedType();
+        return current == null ? super.getRecipeType() : current;
     }
 
     @Override public void invalidateStructure(String name) {

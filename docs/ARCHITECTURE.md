@@ -32,7 +32,7 @@ both depend on GT8. Core loads after both and supplies research, progression and
 | Equipment registration, plant layouts, port rules, machine logic and water treatment | [Chemistry machines](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/machine) |
 | Casings, glass, parts, hatches and industrial fluid textures | [Chemistry assets](../mods/gregtech-chemistry/src/main/resources/assets/gregtech_chemistry) |
 | Pack controllers, structure files and extension slots | [CorePlants](../core/src/main/java/dev/gtoceum/core/common/chemistry/CorePlants.java) and [patterns](../core/src/main/resources/gtoceum_core/pattern) |
-| Chemical Plant scheduling, per-chamber hatches, settings and shared pressure | [ChamberRecipeLogic](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/machine/ChamberRecipeLogic.java), [pressure](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/machine/ChamberPressure.java), [controller](../core/src/main/java/dev/gtoceum/core/common/chemistry/ChemicalPlantMachine.java) and [panel](../core/src/main/java/dev/gtoceum/core/common/chemistry/ChamberPanel.java) |
+| Chemical Plant and Complex scheduling, per-chamber hatches, settings and shared pressure | [ChamberRecipeLogic](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/machine/ChamberRecipeLogic.java), [pressure](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/machine/ChamberPressure.java), [controller](../core/src/main/java/dev/gtoceum/core/common/chemistry/ChemicalPlantMachine.java) and [panel](../core/src/main/java/dev/gtoceum/core/common/chemistry/ChamberPanel.java) |
 | Reservoir yields, lake placement and air collection | [Mineralogy resources](../mods/gregtech-mineralogy/src/main/resources) and [Atmospheres](../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/Atmospheres.java) |
 | Material registration, fluid transport, saved fields and depletion | [GT8](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/api) |
 | Special reagents, conditions, generator scaling and recipe output | [CoreReagents](../core/src/main/java/dev/gtoceum/core/common/recipe/CoreReagents.java) and [CoreChemistry](../core/src/main/java/dev/gtoceum/core/common/recipe/CoreChemistry.java) |
@@ -54,7 +54,7 @@ The provider supplies a fresh [ReactorLogic](../mods/gregtech-chemistry/src/main
 for each ordinary reactor and the large controller. Core uses the same factory for ULV. GT8 alone
 creates standard recipe logic. The optional [preparation hook](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/api/machine/feature/IRecipeLogicMachine.java)
 applies settings before GT modifiers. The lock retains the registry recipe and only the working copy
-gets the operating point. The Chemical Plant calls the same calculation separately for each chamber.
+gets the operating point. The Chemical Plant and Complex call the same calculation separately for each chamber. The Complex can link a chamber to another chamber’s exclusive GT outputs through a [view of the physical inventory](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/machine/ChamberBuffer.java).
 
 The provider supplies the large controller and pattern under GT8's own ID. The
 [shell](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/machine/ReactorShell.java)

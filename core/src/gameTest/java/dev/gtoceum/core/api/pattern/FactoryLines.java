@@ -7,6 +7,7 @@ import cc.aoii.chemistry.material.IndustrialGases;
 import cc.aoii.chemistry.reaction.OperatingWindow;
 import cc.aoii.chemistry.reaction.ReactionCatalog.Direction;
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.blockentity.IPaintable;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
@@ -23,6 +24,7 @@ import dev.gtoceum.core.api.machine.multiblock.*;
 import dev.gtoceum.core.common.chemistry.ChemicalPlantMachine;
 import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.data.machines.*;
+import dev.gtoceum.core.common.machine.multiblock.part.ThreadPartMachine;
 import dev.gtoceum.core.common.machine.steam.SteamVacuumPumpMachine;
 import dev.gtoceum.core.common.wireless.energy.WirelessEnergyHatch;
 import net.minecraft.core.BlockPos;
@@ -388,6 +390,150 @@ public final class FactoryLines {
             throw new IllegalStateException("Pressure recovery repeated, dropped or consumed part of the charge");
     }
 
+    private static ItemBusPartMachine bus(ChemicalPlantMachine plant, int tier, IO io) {
+        return plant.getParts().stream().filter(ItemBusPartMachine.class::isInstance).map(ItemBusPartMachine.class::cast)
+                .filter(part -> part.getTier() == tier && part.getInventory().getHandlerIO() == io)
+                .findFirst().orElseThrow();
+    }
+
+    /** Follow the same blue dye through both banks, using only real GT inventories for intermediate products. */
+    private void complex() {
+        var thread = GTOMachines.THREAD_HATCH[GTValues.UHV].get().getBlock();
+        var casing = GTBlocks.CASING_PTFE_INERT.get();
+        // Socket order follows the template from its back wall to the controller. The distinct bus tiers
+        // let us inspect each bank without using the addressing code under test.
+        Block[] ports = new Block[43];
+        java.util.Arrays.fill(ports, casing);
+        ports[0] = GTMachines.ITEM_IMPORT_BUS[GTValues.MV].get().getBlock();
+        ports[1] = GTMachines.ITEM_EXPORT_BUS[GTValues.MV].get().getBlock();
+        ports[2] = thread;
+        ports[3] = GTMachines.ENERGY_INPUT_HATCH[GTValues.LV].get().getBlock();
+        ports[4] = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock();
+        ports[38] = GTMachines.ITEM_IMPORT_BUS[GTValues.IV].get().getBlock();
+        ports[39] = GTMachines.ITEM_EXPORT_BUS[GTValues.IV].get().getBlock();
+        ports[40] = GTMachines.FLUID_EXPORT_HATCH[GTValues.IV].get().getBlock();
+        ports[41] = GTMachines.FLUID_IMPORT_HATCH_4X[GTValues.IV].get().getBlock();
+        var plant = (ChemicalPlantMachine) form(MultiBlockA.CHEMICAL_COMPLEX.get(), new BlockPos(940, 205, 800),
+                "chemical_complex", 'L', 'B', ports);
+        var logic = plant.chambers();
+        if (logic.installed() != 16 || logic.totalParallels() < 16 || logic.color(0) != logic.color(8))
+            throw new IllegalStateException("A UHV Thread Hatch must open the second bank");
+        var inlet = bus(plant, GTValues.IV, IO.IN);
+        var front = bus(plant, GTValues.IV, IO.OUT).getInventory();
+        var rear = bus(plant, GTValues.MV, IO.OUT).getInventory();
+        var gases = plant.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(h -> h.tank.getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow().tank;
+        for (var part : plant.getParts()) {
+            if (part instanceof ItemBusPartMachine || part instanceof FluidHatchPartMachine)
+                part.setPaintingColor(DyeColor.BLUE.getMapColor().col);
+        }
+        for (int slot = 0; slot < 16; slot++) logic.setEnabled(slot, slot == 0);
+        for (int slot : new int[] {0, 8}) {
+            logic.setSharedInputs(slot, false);
+            logic.setSharedOutputs(slot, false);
+            logic.setMode(slot, 1);
+        }
+        inlet.getCircuitSlot().setCurrentCircuit(1);
+        bus(plant, GTValues.MV, IO.IN).getCircuitSlot().setCurrentCircuit(1);
+        plant.getEnergyContainer().changeEnergy(plant.getEnergyContainer().getEnergyCapacity());
+        var calcite = ChemicalHelper.get(TagPrefix.dust, GTMaterials.Calcite, 5);
+        var quicklime = ChemicalHelper.get(TagPrefix.dust, GTMaterials.Quicklime, 2);
+        var carbonDioxide = GTMaterials.CarbonDioxide.getFluid(1000);
+        inlet.getInventory().storage.insertItem(0, calcite.copy(), false);
+        logic.selectRecipe(0, false);
+        logic.findAndHandleRecipe();
+        var first = logic.batch(0);
+        if (first == null || !logic.lock(0).endsWith("/quicklime_from_calcite"))
+            throw new IllegalStateException("A could not select calcination in reactor mode");
+        logic.setMode(0, 2);
+        run(plant, first.duration + 1);
+        logic.findAndHandleRecipe();
+        var lime = front.storage.getStackInSlot(0);
+        if (logic.state(0) != ChamberSchedule.State.UNAVAILABLE || !lime.is(quicklime.getItem()) ||
+                lime.getCount() != 2 || stored(plant, carbonDioxide) != 1000 || !rear.storage.getStackInSlot(0).isEmpty())
+            throw new IllegalStateException("A new mode affected paid products or silently switched a lock");
+
+        logic.setEnabled(0, false);
+        logic.setEnabled(8, true);
+        logic.setSource(8, 2);
+        logic.findAndHandleRecipe();
+        if (logic.state(8) != ChamberSchedule.State.SOURCE) throw new IllegalStateException("B has no buffer");
+        logic.setSource(8, 1);
+        logic.selectRecipe(8, false);
+        if (!logic.lock(8).endsWith("/calcite_from_quicklime") || front.storage.getStackInSlot(0).getCount() != 2 ||
+                stored(plant, carbonDioxide) != 1000) throw new IllegalStateException("I's simulation changed A's stock");
+        front.setRecipeHandlingActive(false);
+        logic.findAndHandleRecipe();
+        if (logic.batch(8) != null || stored(plant, carbonDioxide) != 1000)
+            throw new IllegalStateException("The link paid without a usable bus");
+        front.setRecipeHandlingActive(true);
+        logic.findAndHandleRecipe();
+        var reverse = logic.batch(8);
+        if (reverse == null || !front.storage.getStackInSlot(0).isEmpty() || stored(plant, carbonDioxide) != 0)
+            throw new IllegalStateException("I must draw exactly once from both of A's outputs");
+
+        logic.selectRecipe(0, true);
+        gases.setFluidInTank(0, GTMaterials.Oxygen.getFluid(1000));
+        gases.setFluidInTank(1, GTMaterials.Ethylene.getFluid(144));
+        logic.selectRecipe(0, false);
+        logic.setEnabled(0, true);
+        logic.findAndHandleRecipe();
+        var resin = logic.batch(0);
+        if (resin == null || !logic.lock(0).endsWith("/polyethylene_from_oxygen") ||
+                resin.recipeType == reverse.recipeType || logic.scopedHandlers() != null || logic.scopedType() != null)
+            throw new IllegalStateException("Polymer and reactor modes leaked across chambers");
+        run(plant, 1);
+        int elapsed = logic.elapsed(8);
+        if (elapsed != 1 || logic.elapsed(0) != 1) throw new IllegalStateException("Missing simultaneous progress");
+        var socket = part(plant, ThreadPartMachine.class).getBlockPos();
+        var lookup = level.registryAccess();
+        var snapshot = logic.getSyncDataHolder().serializeNBT(lookup);
+        plant.invalidateStructure();
+        logic.setSource(8, 0);
+        logic.setMode(0, 0);
+        level.setBlockAndUpdate(socket, casing.defaultBlockState());
+        logic.getSyncDataHolder().deserializeNBT(lookup, snapshot);
+        plant.checkAndFormStructure();
+        run(plant, resin.duration + 1);
+        var polyethylene = GTMaterials.Polyethylene.getFluid(1);
+        if (logic.installed() != 8 || logic.mode(0) != 2 || logic.source(8) != 1 || logic.elapsed(8) != elapsed ||
+                logic.state(8) != ChamberSchedule.State.MISSING || !rear.storage.getStackInSlot(0).isEmpty() ||
+                stored(plant, polyethylene) != 216) throw new IllegalStateException("Bank removal disturbed a paid job");
+        plant.invalidateStructure();
+        level.setBlockAndUpdate(socket, thread.defaultBlockState());
+        plant.checkAndFormStructure();
+        run(plant, reverse.duration + 1);
+        var returned = rear.storage.getStackInSlot(0);
+        if (logic.installed() != 16 || logic.batch(8) != null || !returned.is(calcite.getItem()) ||
+                returned.getCount() != 5 || !front.storage.getStackInSlot(0).isEmpty() ||
+                stored(plant, polyethylene) != 216 || stored(plant, carbonDioxide) != 0)
+            throw new IllegalStateException("Restoring the hatch duplicated or lost a linked batch");
+
+        // B through G cannot use this charge in reactor mode. H and P share the same physical
+        // stock in polymer mode. A previous empty lookup and the reactor misses must not hide it.
+        logic.setEnabled(0, false);
+        logic.setEnabled(8, false);
+        inlet.setPaintingColor(IPaintable.UNPAINTED_COLOR);
+        for (var part : plant.getParts()) {
+            if (part instanceof FluidHatchPartMachine hatch) hatch.setPaintingColor(IPaintable.UNPAINTED_COLOR);
+        }
+        for (int slot = 1; slot <= 7; slot++) {
+            logic.setEnabled(slot, true);
+            logic.setMode(slot, slot == 7 ? 2 : 1);
+        }
+        logic.setEnabled(15, true);
+        logic.setMode(15, 2);
+        logic.findAndHandleRecipe();
+        gases.setFluidInTank(0, GTMaterials.Oxygen.getFluid(1000));
+        gases.setFluidInTank(1, GTMaterials.Ethylene.getFluid(144));
+        logic.findAndHandleRecipe();
+        if ((logic.batch(7) == null) == (logic.batch(15) == null))
+            throw new IllegalStateException("Exactly one polymer job must start from a shared charge");
+        run(plant, resin.duration + 1);
+        if (stored(plant, polyethylene) != 432) throw new IllegalStateException("Shared polymer balance");
+    }
+
     public void check() {
         var bus = GTMachines.ITEM_IMPORT_BUS[GTValues.IV].get().getBlock();
         var output = GTMachines.ITEM_EXPORT_BUS[GTValues.IV].get().getBlock();
@@ -427,7 +573,8 @@ public final class FactoryLines {
         chambers((ChemicalPlantMachine) source);
         directions((ChemicalPlantMachine) source);
         pressure((ChemicalPlantMachine) source);
-        GtoceumCore.LOGGER.info("Powered encapsulation and independent Chemical Plant chambers passed");
+        complex();
+        GtoceumCore.LOGGER.info("Powered encapsulation, Chemical Plant and linked Chemical Complex chambers passed");
         var star = form(GeneratorMultiblock.ANNIHILATE_GENERATOR.get(), new BlockPos(1024, 196, 1024),
                 "annihilate_generator", 'N', 'K', bus, output, GTOMachines.WIRELESS_ENERGY_INTERFACE_HATCH.get().getBlock(),
                 GTBlocks.HIGH_POWER_CASING.get());

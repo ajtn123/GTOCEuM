@@ -5,7 +5,7 @@ import re
 import unittest
 from collections import Counter
 
-from port import chemistry, machine_rewrites, materials, mineralogy, recipe_rewrites
+from port import chemistry, machine_rewrites, materials, mbs, mineralogy, recipe_rewrites
 from port.common import CORE_JAVA, GREGTECH, RESOURCES
 from workspace import ROOT
 
@@ -346,7 +346,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     rewrite(source.replace(head, ''))
 
-    def test_only_the_chemical_plant_gets_independent_chambers(self):
+    def test_chemical_plant_and_complex_have_distinct_chamber_layouts(self):
         factory = 'CoilMultiblockMachine.createCoilMachine(false, false)'
         field = f' CHEMICAL_PLANT = multiblock("chemical_plant", "plant", {factory}).parallelizableTooltips().register();'
         neighbor = field.replace('CHEMICAL_PLANT', 'OTHER_PLANT')
@@ -357,6 +357,50 @@ class ChemistryIntegrationTests(unittest.TestCase):
         controllers = (DATA / 'machines/MultiBlockA.java').read_text()
         self.assertIn('CorePlants.create(IndustrialPlant.CHEMICAL_PLANT, ChemicalPlantMachine::new)', controllers)
         self.assertIn('gtoceum_core.chamber.install', controllers)
+        factory = 'CoilCrossRecipeMultiblockMachine::createCoilParallel'
+        field = f' CHEMICAL_COMPLEX = create({factory}).coilParallelTooltips().multipleRecipesTooltips().register();'
+        neighbor = field.replace('CHEMICAL_COMPLEX', 'OTHER_COMPLEX')
+        result = machine_rewrites.chamber_complex(field + '\n' + neighbor)
+        self.assertIn(neighbor, result)
+        self.assertEqual(result.count('ChemicalPlantMachine::complex'), 1)
+        self.assertEqual(result.count('gtoceum_core.chamber.expand'), 1)
+        self.assertEqual(result.count('.coilParallelTooltips()'), 2)
+        self.assertIn('CorePlants.create(IndustrialPlant.CHEMICAL_COMPLEX, ChemicalPlantMachine::complex)', controllers)
+        self.assertEqual(controllers.count('ChemicalPlantMachine::'), 2)
+
+    def test_complex_has_two_independently_addressable_banks(self):
+        pattern = mbs.read(RESOURCES / 'gtoceum_core/pattern/chemical_complex.mbs')
+        self.assertEqual(pattern.aisle_dir, 'FRONT')
+        self.assertEqual(len(pattern.aisles), 13)
+
+        def positions(symbol):
+            return [z for z, rows in enumerate(pattern.aisles) for row in rows for c in row if c == symbol]
+
+        self.assertEqual(positions('L'), [12])
+        sockets = positions('B')
+        # The full machine fixture installs blue ports in these two groups of sockets.
+        self.assertEqual(sockets[:5], [0] * 5)
+        self.assertEqual(sockets[38:42], [12] * 4)
+        self.assertGreaterEqual(sum(12 - z >= 6 for z in sockets), 16)
+        self.assertGreaterEqual(sum(12 - z < 6 for z in sockets), 16)
+
+    def test_complex_components_keep_process_gates(self):
+        source = (RECIPES / 'classified/AssemblyLine.java').read_text()
+        rewrite = recipe_rewrites.chemical_complex
+        self.assertEqual(rewrite(source), source)
+        head = '.recipeBuilder(CoreRecipes.id("large_chemical_plant"))'
+        body = source.split(head)[1].split('.save(')[0]
+        self.assertNotIn('GTMultiMachines.', body)
+        self.assertIn('CustomTags.UEV_CIRCUITS, 4', body)
+        self.assertIn('GTItems.FLUID_REGULATOR_UHV, 8', body)
+        self.assertEqual(body.count('.inputFluids('), 3)
+        self.assertIn('.outputItems(MultiBlockA.CHEMICAL_COMPLEX.asItem())', body)
+        self.assertIn('ResearchNode.require("laser_reaction_adjuster")', body)
+        self.assertIn('.EUt(1966080)', body)
+        self.assertIn('.duration(800)', body)
+        for invalid in ('', source + head, head + '.inputFluids(a).inputItems(b).outputItems(c).save(output);'):
+            with self.assertRaises(ValueError):
+                rewrite(invalid)
 
     def test_chamber_controls_and_wait_reasons_are_translated(self):
         schedule = (chemistry.JAVA / 'machine/ChamberSchedule.java').read_text()

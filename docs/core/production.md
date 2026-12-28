@@ -58,6 +58,16 @@ The pressure check replaces the recording link with a second input hatch. It ask
 
 The same fixture sets circuit 2 on D, restores a paused lock and checks that an excessive temperature leaves the gas untouched. It changes the targets during a paid job and returns the collected dinitrogen tetroxide on circuit 22. The final output must be exactly 2,000 mB of nitrogen dioxide.
 
+## Chemical Complex
+
+The Assembly Line craft still requires laser reaction adjuster research, UEV circuits, 1,966,080 EU/t and 800 ticks. Its item inputs include eight inert PTFE casings, four UEV circuits and UHV pumps and regulators. The craft no longer consumes sixteen Large Chemical Reactors.
+
+The [port chart](../../mods/gregtech-chemistry/README.md#linking-chambers-in-the-chemical-complex) shows how to address A–H at the front and I–P at the rear. Start with eight chambers, install a UV Thread Hatch for twelve or use UHV or above for sixteen. Coils increase the total parallel allowance. Each chamber can follow the controller or pin its own reactor or polymerization mode. Locks, pressure and vacuum work as in the Chemical Plant.
+
+For example, use circuit 1 on the front and rear blue input buses. A can convert five calcite dusts to two quicklime dusts and 1,000 mB of carbon dioxide. Select A as the source for I and lock I to the reverse recipe. I draws the two products from A's dedicated GT bus and tank. Disable shared inputs and outputs to isolate both steps. A finished intermediate takes up real storage until I uses it.
+
+The full-world FactoryLines check switches A to polyethylene production after calcination. It saves the running jobs, removes the Thread Hatch and checks that A delivers 216 mB while I holds its progress. Restoring the hatch should let I return exactly five calcite dusts.
+
 ## Heat and processing encapsulation
 
 Connect heater and consumer with copper heat pipes. A valve closes the path by redstone, and a screwdriver inverts it. A network has up to 256 nodes in loaded chunks. A boiler checks for room for the steam before it uses water. Test: `gto_heat_network`.

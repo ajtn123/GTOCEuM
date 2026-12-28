@@ -217,6 +217,19 @@ gtoceum_core:
       extension: 恢复浸出罐扩展模块，继续处理已投入的原料。
   chamber:
     install: 将内部最多两个聚四氟乙烯管道方块换成高压管道方块，依次解锁反应室 C 和 D。
+    expand: 默认有 8 个反应室。安装 UV 线程仓可扩展到 12 个，UHV 及以上可扩展到 16 个。线圈决定共用并行上限。
+    front: A–H · 控制器一侧，深度 0–5
+    rear: I–P · 后侧，深度 6–12
+    complex_ports: 从控制器所在平面开始计算深度。按按钮提示为专用端口染色。未染色端口可以共用，青色输入仓用于供压。
+    thread: 需要线程仓
+    mode: 切换模式
+    mode_hint: 依次切换为跟随控制器、固定化学反应或固定聚合反应。模式与锁定的配方冲突时，反应室会等待模式匹配。
+    follow: "跟随控制器 · %s"
+    pinned: "固定模式 · %s"
+    source: 切换来源
+    source_hint: 暂停后，选择另一反应室已染色的 GT 输出总线和输出仓作为原料来源。仅支持本复合体独占的本地端口。切过最后一室即可断开。
+    unlinked: 未连接内部原料来源
+    from: "从反应室 %s 取料"
     capacity: "%s 个反应室 · ×%s · %s K"
     power: "%s / %s EU/t"
     reservoir: "高压氮气占用 · %s / %s mB"
@@ -241,7 +254,7 @@ gtoceum_core:
     locked: 已锁定 %s
     plant: 反应釜工况 · %s
     steel: "钢制结构自动设置 · %s K · %s kPa"
-    plant_hint: 点击反应釜的 K 按钮或化工厂的反应室按钮。输入 0 自动调节。仅化工厂在加压并行时需要用青色流体输入仓储备高压氮气。
+    plant_hint: 点击反应釜的 K 按钮或化工厂、化工复合体的反应室按钮。输入 0 自动调节。两种多反应室设备在加压并行时都可用青色输入仓储备高压氮气。
     forward: 正向
     reverse: 逆向
     next: "下一批 · %s · %s K · %s kPa"
@@ -259,12 +272,12 @@ gtoceum_core:
     run_hint: 暂停或恢复本室。已投入的原料、进度和产物都会保留。
     input_on: 允许共用输入
     input_off: 仅用专用输入
-    input_hint: 优先使用本室颜色的输入端口。允许从未染色的端口补充原料。
+    input_hint: 先从已连接的反应室取料，再从专用输入端口取料。允许从未染色的端口补充原料。
     output_on: 允许共用输出
     output_off: 仅用专用输出
     output_hint: 优先使用专用输出。所有可用的输出端口都满时，产物会留在本室。
     parallels: 并行上限
-    parallels_hint: 同一配方每次最多处理的批数。安装并行控制仓可提高全厂的并行上限。
+    parallels_hint: 同一配方每次最多处理的批数。化工厂可安装并行控制仓，化工复合体可升级线圈，提高总并行上限。
     temperature: 温度（K）
     temperature_hint: 293–1600 K，受线圈温度限制。输入 0 自动调温。
     pressure: 压强（kPa）
@@ -276,6 +289,7 @@ gtoceum_core:
       idle: 等待原料
       ambiguous: 请选择配方
       unavailable: 锁定的配方不可用
+      source: 请检查来源室的输出端口
       conditions: 请检查反应条件
       power: 等待供电
       parallels: 并行已满

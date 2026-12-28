@@ -674,12 +674,12 @@ public final class MultiBlockA {
             .workableCasingRenderer(GtoceumCore.id("block/manipulator"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
 
-    public static final MachineEntry<MultiblockMachineDefinition> CHEMICAL_COMPLEX = CorePlants.create(IndustrialPlant.CHEMICAL_COMPLEX, CoilCrossRecipeMultiblockMachine::createCoilParallel)
+    public static final MachineEntry<MultiblockMachineDefinition> CHEMICAL_COMPLEX = CorePlants.create(IndustrialPlant.CHEMICAL_COMPLEX, ChemicalPlantMachine::complex)
             .allRotation()
             .tips(GTOMachineStories.ChemicalComplexTooltips)
             .coilParallelTooltips()
             .laserTooltips()
-            .multipleRecipesTooltips()
+            .tips(Component.translatable("gtoceum_core.chamber.expand"))
             .block(GTBlocks.CASING_PTFE_INERT)
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_inert_ptfe"), GTCEu.id("block/machines/chemical_reactor"))
             .register();

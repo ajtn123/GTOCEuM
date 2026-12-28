@@ -287,9 +287,16 @@ def chamber_plant(text):
                                      '.tips(Component.translatable("gtoceum_core.chamber.install"))'})
 
 
+def chamber_complex(text):
+    """Keep both recipe types, laser ports and coil scaling on the expandable controller."""
+    return in_definition(text, 'CHEMICAL_COMPLEX', {
+        'CoilCrossRecipeMultiblockMachine::createCoilParallel': 'ChemicalPlantMachine::complex',
+        '.multipleRecipesTooltips()': '.tips(Component.translatable("gtoceum_core.chamber.expand"))'})
+
+
 @adapted('machines/MultiBlockA.java')
 def multiblock_a(text):
-    text = chamber_plant(text)
+    text = chamber_complex(chamber_plant(text))
     text = modifiers(
         text, CHEMICAL_PLANT='.recipeModifier(ProductionModifiers.coilDiscount(0.25))',
         PLASMA_CONDENSER='.recipeModifier(ProductionModifiers.PLASMA).perfectOverclock()',
