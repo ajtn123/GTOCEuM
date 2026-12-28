@@ -103,8 +103,11 @@ class OreRecipeTests(unittest.TestCase):
         self.assertIn('roll(keys.dust(ADAMANTINE_COMPOUNDS), 1, 5000)', products)
         for name in ('rare_earth_oxide_dust', 'rare_earth_metal_dust', 'naquadah_contain_rare_earth_dust'):
             self.assertEqual(minerals.count(f'heated(DIGESTION, "{name}"'), 1)
-            self.assertIn(('DIGESTION_TREATMENT_RECIPES', name),
-                          chemistry.CATALOG_REPLACEMENTS['classified/DigestionTeatment.java'])
+        source = 'classified/DigestionTeatment.java'
+        self.assertIn(source, chemistry.RETIRED_LOADERS)
+        self.assertFalse((RECIPES / source).exists())
+        loader = (chemistry.JAVA / 'recipe/Digestion.java').read_text()
+        self.assertEqual(loader.count('ReactionRecipes.industrial(book, Group.DIGESTION_TREATMENT)'), 1)
 
     def test_orechid_outputs_cannot_feed_either_flower(self):
         fixes = (CORE_JAVA / 'RecipeFixes.java').read_text(encoding='utf-8')

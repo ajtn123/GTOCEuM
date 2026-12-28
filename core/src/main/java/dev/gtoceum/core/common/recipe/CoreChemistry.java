@@ -43,6 +43,9 @@ public final class CoreChemistry {
             case CLEAN_BEDROCK_SOLUTION -> GTOMaterials.CleanBedrockSolution.getId();
             case COSMIC_DUST -> GTOMaterials.CosmicDust.getId();
             case COSMIC_DUST_DISPERSANT -> GTOMaterials.CosmicDustDispersant.getId();
+            case NAQUADAH_FUEL -> GTOMaterials.NaquadahFuel.getId();
+            case ENRICHED_NAQUADAH_FUEL -> GTOMaterials.EnrichedNaquadahFuel.getId();
+            case TARANIUM -> GTOMaterials.Taranium.getId();
             case AEROGEL_POROUS_PARTICLES -> GTOMaterials.AerogelPorousParticles.getId();
             case NANO_SCALE_SILICON_CARBIDE -> GTOMaterials.NanoScaleSiliconCarbide.getId();
             case INVALIDATION_CASCADE_MFPC -> GTOMaterials.InvalidationCascadeMFPC.getId();

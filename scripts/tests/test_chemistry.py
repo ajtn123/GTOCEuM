@@ -225,6 +225,20 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertFalse(chemistry.needs_inputs('Electrolysis'))
         self.assertNotIn('gtoceum_core:', (chemistry.JAVA / 'reaction/ElectrolysisReactions.java').read_text())
 
+    def test_refinery_finishing_uses_the_catalog_without_a_second_fuel_pass(self):
+        source = 'classified/DigestionTeatment.java'
+        self.assertIn(source, chemistry.RETIRED_LOADERS)
+        self.assertFalse((RECIPES / source).exists())
+        loader = (RECIPES / 'classified/$ClassifiedRecipe.java').read_text()
+        self.assertNotIn('DigestionTeatment.init()', loader)
+        for name in ('Digestion', 'Cracking'):
+            self.assertEqual(loader.count(f'cc.aoii.chemistry.recipe.{name}.register('), 1)
+            self.assertNotIn('book.recipe(', (ADDON / f'{name}.java').read_text())
+        bindings = (ADDON / 'ReactionRecipes.java').read_text()
+        self.assertIn('case PLASMA -> FluidStorageKeys.PLASMA', bindings)
+        for path in ('naquadah_solution', 'xenoxene_mixture', 'enriched_xenoxene', 'silica_gel_base'):
+            self.assertIn(('MIXER_RECIPES', path), chemistry.CATALOG_REPLACEMENTS['classified/Mixer.java'])
+
     def test_each_industrial_catalog_group_has_one_recipe_pass(self):
         catalog = (chemistry.JAVA / 'reaction/ReactionCatalog.java').read_text()
         groups = catalog.split('public enum Group {', 1)[1].split(';', 1)[0]

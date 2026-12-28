@@ -24,7 +24,6 @@ public final class $ClassifiedRecipe {
         LiquefactionFurnace.init();
         cc.aoii.chemistry.recipe.Desulfurization.register(CoreChemistry.book());
         cc.aoii.chemistry.recipe.Digestion.register(CoreChemistry.book());
-        DigestionTeatment.init();
         cc.aoii.chemistry.recipe.Dissolution.register(CoreChemistry.book());
         VacuumDrying.init();
         FlotatingBeneficiation.init();

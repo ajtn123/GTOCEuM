@@ -298,6 +298,7 @@ PROCESSES = {
     'generated/PetrochemRecipes.java': 'SteamCracking',
 }
 RETIRED_LOADERS = {
+    'classified/DigestionTeatment.java',
     'processing/MembraneMaterialRecipes.java',
     'processing/PlatGroupMetals.java',
     'processing/Lanthanidetreatment.java',
@@ -436,6 +437,10 @@ CATALOG_REPLACEMENTS = {
         ('VACUUM_RECIPES', 'liquid_jupiter_air'),
     },
     'classified/Mixer.java': {
+        *(('MIXER_RECIPES', path) for path in (
+            'viscoelastic_polyurethane', 'silica_gel_base', 'xenoxene_mixture',
+            'viscoelastic_polyurethane_foam', 'naquadah_solution', 'enriched_xenoxene',
+        )),
         ('MIXER_RECIPES', 'kelp_slurry'),
         ('MIXER_RECIPES', 'coolant_liquid'),
         ('MIXER_RECIPES', 'sodium_nitrate_solution'),
@@ -447,11 +452,6 @@ CATALOG_REPLACEMENTS = {
         *(('MIXER_RECIPES', path) for path in (
             'actinoids_dust', 'znfealcl_dust', 'silica_alumina_gel_dust', 'perlite_dust',
             'lanthanum_fullerene_mix_dust', 'rhodium_rhenium_naquadah_dust', 'potin', 'tin_alloy',
-        )),
-    },
-    'classified/DigestionTeatment.java': {
-        *(('DIGESTION_TREATMENT_RECIPES', path) for path in (
-            'rare_earth_oxide_dust', 'naquadah_contain_rare_earth_dust', 'rare_earth_metal_dust',
         )),
     },
     'classified/Centrifuge.java': {
@@ -476,6 +476,8 @@ CATALOG_REPLACEMENTS = {
         ('CHEMICAL_BATH_RECIPES', 'naquadria_sulfate_dust'),
     },
     'classified/ChemicaRreactor.java': {
+        ('LARGE_CHEMICAL_RECIPES', 'diphenylmethanediisocyanatemixture'),
+        ('LARGE_CHEMICAL_RECIPES', 'diaminodiphenylmethanmixture'),
         ('CHEMICAL_RECIPES', 'fluorite_dust'),
         ('CHEMICAL_RECIPES', 'zirconium_hafnium_chloride'),
         ('LARGE_CHEMICAL_RECIPES', 'saturated_fullerene_sieving_matrix'),

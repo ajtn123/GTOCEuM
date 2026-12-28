@@ -133,7 +133,6 @@ public enum CoreReagents implements
     }
     @Override public MaterialRegistryEntry strontiumCarbonateCeramic() { return GTOMaterials.StrontiumCarbonateCeramic; }
     @Override public MaterialRegistryEntry sunnarium() { return GTOMaterials.Sunnarium; }
-    @Override public MaterialRegistryEntry taranium() { return GTOMaterials.Taranium; }
     @Override public MaterialRegistryEntry tellurateCeramics() { return GTOMaterials.TellurateCeramics; }
     @Override public MaterialRegistryEntry thuliumHexaborideCeramics() { return GTOMaterials.ThuliumHexaborideCeramics; }
     @Override public MaterialRegistryEntry titanium50() { return GTOMaterials.Titanium50; }

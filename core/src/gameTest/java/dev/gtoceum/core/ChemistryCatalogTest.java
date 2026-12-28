@@ -391,7 +391,12 @@ final class ChemistryCatalogTest {
     }
 
     private static FluidStack fluid(Species substance) {
-        var phase = substance.form() == Species.Form.GAS ? FluidStorageKeys.GAS : FluidStorageKeys.LIQUID;
+        var phase = switch (substance.form()) {
+            case GAS -> FluidStorageKeys.GAS;
+            case LIQUID -> FluidStorageKeys.LIQUID;
+            case PLASMA -> FluidStorageKeys.PLASMA;
+            default -> throw new AssertionError("Unexpected fluid form " + substance.form());
+        };
         return GTRegistries.MATERIALS.getValue(Identifier.parse(substance.id())).getFluid(phase, 1);
     }
 }
