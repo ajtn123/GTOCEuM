@@ -357,6 +357,20 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertFalse(chemistry.needs_inputs('Dissolution'))
         self.assertNotIn('ProcessTanks.dissolve', (ADDON / 'StandaloneProcessing.java').read_text())
 
+    def test_fuel_refinery_uses_complete_banks_without_duplicate_launch_fuel_recipes(self):
+        layout = mbs.read(RESOURCES / 'gtoceum_core/pattern/fuel_refining_complex.mbs')
+        self.assertEqual(sum(row.count('X') for layer in layout.aisles for row in layer), 168)
+        self.assertIn('classified/FuelRefining.java', chemistry.RETIRED_LOADERS)
+        self.assertFalse(chemistry.needs_inputs('Heating'))
+        self.assertNotIn('FuelRefining.init();', (RECIPES / 'classified/$ClassifiedRecipe.java').read_text())
+        self.assertNotIn('id("cryo_fuel")', (CORE_JAVA / 'api/space/SpaceRecipes.java').read_text())
+        controller = (DATA / 'machines/MultiBlockB.java').read_text()
+        self.assertIn('IndustrialPlant.FUEL_REFINING_COMPLEX, FuelRefineryMachine::new', controller)
+        self.assertIn('gtoceum_core.refinery.install', controller)
+        self.assertIn('case DIMENSIONALLY_TRANSCENDENT_PROSAIC_CATALYST -> '
+                      'GTOMaterials.DimensionallyTranscendentProsaicCatalyst.getId()',
+                      (CORE_JAVA / 'common/recipe/CoreChemistry.java').read_text())
+
     def test_cooling_section_stays_a_part_of_the_seeded_chamber(self):
         self.assertEqual(chemistry.plants()['CRYSTALLIZATION_CHAMBER'][1], ['CRYSTALLIZATION_RECIPES'])
         self.assertFalse(chemistry.needs_inputs('CrystalGrowth'))

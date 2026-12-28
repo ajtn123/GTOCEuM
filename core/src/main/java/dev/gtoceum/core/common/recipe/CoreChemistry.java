@@ -78,6 +78,14 @@ public final class CoreChemistry {
             case SOUL_CRYSTAL -> GTOMaterials.SoulCrystal.getId();
             case SOUL_SHELF -> optional(CoreRecipes.soulShelf());
             case ECHO_GRASS -> optional(CoreRecipes.echoGrass());
+            case GOLD_ALGAE -> GTOItems.GOLD_ALGAE.getId();
+            case STELLAR_ENERGY_ROCKET_FUEL -> GTOMaterials.StellarEnergyRocketFuel.getId();
+            case HYPER_FUEL_1 -> GTOMaterials.HyperFuel1.getId();
+            case CONCENTRATION_MIXING_HYPER_FUEL_1 -> GTOMaterials.ConcentrationMixingHyperFuel1.getId();
+            case CONCENTRATION_MIXING_HYPER_FUEL_2 -> GTOMaterials.ConcentrationMixingHyperFuel2.getId();
+            case DIMENSIONALLY_TRANSCENDENT_PROSAIC_CATALYST -> GTOMaterials.DimensionallyTranscendentProsaicCatalyst.getId();
+            case STARMETAL -> GTOMaterials.Starmetal.getId();
+            case DRACONIUM -> GTOMaterials.Draconium.getId();
             case NANO_SCALE_TUNGSTEN -> GTOMaterials.NanoScaleTungsten.getId();
             case TRINIUM_COMPOUND_FRONT -> GTOMaterials.TriniumCompoundFront.getId();
             case FLUORITE -> GTOMaterials.Fluorite.getId();

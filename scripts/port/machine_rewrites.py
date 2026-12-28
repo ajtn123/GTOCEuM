@@ -361,6 +361,10 @@ def multiblock_a(text):
 
 @adapted('machines/MultiBlockB.java')
 def multiblock_b(text):
+    text = add_import(text, 'dev.gtoceum.core.common.chemistry.FuelRefineryMachine')
+    text = in_definition(text, 'FUEL_REFINING_COMPLEX', {
+        'CoilCrossRecipeMultiblockMachine.createCheckedTemperatureParallel(true)': 'FuelRefineryMachine::new',
+        '.coilParallelTooltips()': '.tips(Component.translatable("gtoceum_core.refinery.install"))'})
     return definition(text, 'WATER_PURIFICATION_PLANT', lambda body: sub(
         r'(\.workableCasingRenderer\([^\n]*\))\n', r'\1.effect("link_range")\n', body, count=1))
 

@@ -21,7 +21,6 @@ public enum CoreReagents implements
         ChemicalReactions.Inputs,
         Electroplating.Inputs,
         Fermentation.Inputs,
-        Heating.Inputs,
         MembraneProcessing.Inputs,
         Mixing.Inputs,
         RareEarthProcessing.Inputs,
@@ -50,7 +49,6 @@ public enum CoreReagents implements
         return GTOMaterials.BasicFibroblastGrowthFactor;
     }
     @Override public MaterialRegistryEntry basicMFPC() { return GTOMaterials.BasicMFPC; }
-    @Override public MaterialRegistryEntry bedrockGas() { return GTOMaterials.BedrockGas; }
     @Override public MaterialRegistryEntry bifidobacteriumBreve() { return GTOMaterials.BifidobacteriumBreve; }
     @Override public MaterialRegistryEntry blood() { return GTOMaterials.Blood; }
     @Override public MaterialRegistryEntry bloodCells() { return GTOMaterials.BloodCells; }
@@ -59,7 +57,6 @@ public enum CoreReagents implements
     @Override public MaterialRegistryEntry chargedCaesiumCeriumCobaltIndium() {
         return GTOMaterials.ChargedCaesiumCeriumCobaltIndium;
     }
-    @Override public MaterialRegistryEntry cleanBedrockSolution() { return GTOMaterials.CleanBedrockSolution; }
     @Override public MaterialRegistryEntry cosmicComputingMixture() { return GTOMaterials.CosmicComputingMixture; }
     @Override public MaterialRegistryEntry cosmicCopperIKPBANanotubes() {
         return GTOMaterials.CosmicCopperIKPBANanotubes;
@@ -135,7 +132,6 @@ public enum CoreReagents implements
     @Override public Item dustBlizz() { return GTOItems.DUST_BLIZZ.asItem(); }
     @Override public Item dustCryotheum() { return GTOItems.DUST_CRYOTHEUM.asItem(); }
     @Override public Item essence() { return GTOItems.ESSENCE.asItem(); }
-    @Override public Item goldAlgae() { return GTOItems.GOLD_ALGAE.asItem(); }
     @Override public Item hassiumSeedCrystal() { return GTOItems.HASSIUM_SEED_CRYSTAL.asItem(); }
     @Override public Item highStrengthConcrete() { return GTOBlocks.HIGH_STRENGTH_CONCRETE.asItem(); }
     @Override public Item highlyReflectiveMirror() { return GTOItems.HIGHLY_REFLECTIVE_MIRROR.asItem(); }

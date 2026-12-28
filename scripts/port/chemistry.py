@@ -326,6 +326,7 @@ RETIRED_LOADERS = {
     'classified/VacuumDrying.java',
     'classified/FlotatingBeneficiation.java',
     'classified/Crystallization.java',
+    'classified/FuelRefining.java',
     'classified/FluidHeater.java',
     'classified/Desulfurizer.java',
     'classified/HeatExchanger.java',

@@ -37,6 +37,7 @@ import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 import dev.gtoceum.core.api.pattern.Symbols;
 import dev.gtoceum.core.api.tooltip.Tips;
 import dev.gtoceum.core.common.chemistry.CorePlants;
+import dev.gtoceum.core.common.chemistry.FuelRefineryMachine;
 import dev.gtoceum.core.common.chemistry.ProcessFitting;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOMaterials;
@@ -130,11 +131,11 @@ public final class MultiBlockB {
             .workableCasingRenderer(GTCEu.id("block/casings/gcym/corrosion_proof_casing"), GTCEu.id("block/multiblock/gcym/large_brewer"))
             .register();
 
-    public static final MachineEntry<MultiblockMachineDefinition> FUEL_REFINING_COMPLEX = CorePlants.create(IndustrialPlant.FUEL_REFINING_COMPLEX, CoilCrossRecipeMultiblockMachine.createCheckedTemperatureParallel(true))
+    public static final MachineEntry<MultiblockMachineDefinition> FUEL_REFINING_COMPLEX = CorePlants.create(IndustrialPlant.FUEL_REFINING_COMPLEX, FuelRefineryMachine::new)
             .nonYAxisRotation()
             .tips(Tips.bonus(Component.translatable("gtceu.machine.electric_blast_furnace.tooltip.2")))
             .laserTooltips()
-            .coilParallelTooltips()
+            .tips(Component.translatable("gtoceum_core.refinery.install"))
             .parallelizableOverclock()
             .moduleTooltips(OVERCLOCK_HATCH, THREAD_HATCH)
             .block(GTBlocks.HIGH_POWER_CASING)

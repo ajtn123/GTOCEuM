@@ -31,7 +31,6 @@ public final class $ClassifiedRecipe {
         AlloySmelter.init();
         AtomicEnergyExcitation.init();
         cc.aoii.chemistry.recipe.FuelRefining.register(CoreChemistry.book());
-        FuelRefining.init();
         NanoForge.init();
         NanitesIntegratedProcessingCenter.init();
         cc.aoii.chemistry.recipe.Petrochemistry.register(CoreChemistry.book());
@@ -100,7 +99,7 @@ public final class $ClassifiedRecipe {
         ForgeHammer.init();
         Blast.init();
         Extractor.init();
-        cc.aoii.chemistry.recipe.Heating.register(CoreChemistry.book(), CoreReagents.INSTANCE);
+        cc.aoii.chemistry.recipe.Heating.register(CoreChemistry.book());
         SpaceProbeSurfaceReception.init();
         AnnihilateGenerator.init();
         CosmosSimulation.init();

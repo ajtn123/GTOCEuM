@@ -209,6 +209,10 @@ gtoceum_core:
     industrial_flotation_cell:
       extension:
         desc: Raises base capacity from one to eight jobs before roof upgrades. Supports laser, acceleration and input/output hatches.
+  refinery:
+    install: Install at least 42 Electrolytic Cells. Fill the unused cell positions with Clean Stainless Steel Casings. Each complete bank of 42 doubles throughput up to the full coil limit at 168.
+    capacity: Cells %s/%s · %s banks · %s K · Parallel limit %s
+    need: Restore enough cells and coil capacity for %s parallel charges to finish this batch.
   crystal:
     install: Each seeded charge consumes its seed. The coils alone must reach the listed temperature. Replace the center of the roof with a Precision Cooling Section for parallel growth.
     cooling: Fit in the center of the Crystallization Chamber roof to grow up to four crystals at once. An optional Parallel Hatch sets the limit instead.

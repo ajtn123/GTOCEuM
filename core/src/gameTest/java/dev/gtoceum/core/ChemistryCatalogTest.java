@@ -249,6 +249,7 @@ final class ChemistryCatalogTest {
             case DEHYDRATOR -> GTORecipeTypes.DEHYDRATOR_RECIPES;
             case VACUUM_DRYER -> GTORecipeTypes.VACUUM_DRYING_RECIPES;
             case CRYSTALLIZER -> GTORecipeTypes.CRYSTALLIZATION_RECIPES;
+            case FUEL_REFINERY -> GTORecipeTypes.FUEL_REFINING_RECIPES;
             case FLOTATION_CELL -> GTORecipeTypes.FLOTATING_BENEFICIATION_RECIPES;
             case EVAPORATION_PLANT -> GTORecipeTypes.EVAPORATION_RECIPES;
         };

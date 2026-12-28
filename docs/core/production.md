@@ -168,6 +168,14 @@ advanced ports, independent feeds and coil scaling after laser reaction adjuster
 craft uses pumps, motors, regulators, robot arms and a field generator directly. It retains the two plasmas,
 the solder and the high durability compound steel. See the [placement guide](../../mods/gregtech-chemistry/README.md#fitting-the-leaching-tank).
 
+## Fuel Refining Complex
+
+The [twelve refinery grades](../../mods/gregtech-chemistry/README.md#refining-fuel) all use
+the same controller. Fill at least 42 of the 168 Electrolytic Cell positions. Clean Stainless
+Steel Casings can fill the others. Capacity is one eighth of the coil limit at 42 cells,
+one quarter at 84, one half at 126 and full at 168. Each voltage tier above MV still adds
+100 K. Adding a Thread Hatch in the side extension allows different jobs at the same time.
+
 ## Crystallization Chamber
 
 Use the [growth table](../../mods/gregtech-chemistry/README.md#growing-crystals) to choose the seed,
