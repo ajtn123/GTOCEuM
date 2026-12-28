@@ -330,13 +330,13 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertFalse(list(ASSETS.rglob('worldgen')))
         self.assertFalse(list(ASSETS.rglob('bedrock_fluid')))
 
-    def test_leaching_fittings_replace_only_the_two_obsolete_controllers(self):
+    def test_fittings_replace_only_the_designated_machine_shells(self):
         definitions = ''.join(p.read_text() for p in (DATA / 'machines').glob('MultiBlock*.java'))
         self.assertEqual(chemistry.plants()['DISSOLVING_TANK'][1],
                          ['DISSOLUTION_TREATMENT_RECIPES', 'DIGESTION_TREATMENT_RECIPES'])
-        for field, (method, old_modes) in chemistry.TANK_FITTINGS.items():
+        for field, (method, old_modes) in chemistry.PROCESS_FITTINGS.items():
             self.assertNotIn(field, chemistry.plants())
-            machine = f'MachineEntry<MachineDefinition> {field} = LeachingPart.{method}()'
+            machine = f'MachineEntry<MachineDefinition> {field} = ProcessFitting.{method}()'
             self.assertEqual(definitions.count(machine), 1)
             self.assertNotIn(f'MachineEntry<MultiblockMachineDefinition> {field} =', definitions)
             body = (f'    public static final MachineEntry<MultiblockMachineDefinition> {field} = '
@@ -345,17 +345,48 @@ class ChemistryIntegrationTests(unittest.TestCase):
                     '            .tips(GTOMachineStories.Test)\n'
                     '            .workableCasingRenderer(shell, front).recipeFluid()\n'
                     '            .register();')
-            changed = chemistry.leaching_fitting(field, body, old_modes)
+            changed = chemistry.process_fitting(field, body, old_modes)
             self.assertIn(machine, changed)
             self.assertNotIn('recipeFluid', changed)
             self.assertNotIn('recipeTypes', changed)
             with self.assertRaises(ValueError):
-                chemistry.leaching_fitting(field, body, [])
+                chemistry.process_fitting(field, body, [])
         lid = RESOURCES / 'assets/gtoceum_core/models/block/machine/digestion_tank.json'
         self.assertNotIn('gtceu:fluid_area', lid.read_text())
         self.assertFalse((RECIPES / 'classified/DissolutionTreatment.java').exists())
         self.assertFalse(chemistry.needs_inputs('Dissolution'))
         self.assertNotIn('ProcessTanks.dissolve', (ADDON / 'StandaloneProcessing.java').read_text())
+
+    def test_one_dryer_keeps_both_modes_and_researched_fittings(self):
+        self.assertEqual(chemistry.plants()['VACUUM_DRYING_FURNACE'][1],
+                         ['VACUUM_DRYING_RECIPES', 'DEHYDRATOR_RECIPES'])
+        factory = ('CoilCustomParallelMultiblockMachine.createParallelCoil(m -> {'
+                   ' if (m.getRecipeType() == DEHYDRATOR_RECIPES) return ceil(900.0D); return 1; }, false, false)')
+        field = f' VACUUM_DRYING_FURNACE = create({factory}).specialParallelizableTooltips().register();'
+        neighbor = field.replace('VACUUM_DRYING_FURNACE', 'NEIGHBOR')
+        result = machine_rewrites.vacuum_dryer('package example;\n' + field + '\n' + neighbor)
+        self.assertIn(neighbor, result)
+        self.assertEqual(result.count('VacuumDryerMachine::new'), 1)
+        self.assertEqual(result.count('gtoceum_core.dryer.install'), 1)
+        with self.assertRaises(ValueError):
+            machine_rewrites.vacuum_dryer('package example;\n' + field.replace('900.0D', '500.0D'))
+        actual = (DATA / 'machines/MultiBlockA.java').read_text()
+        self.assertIn('CorePlants.create(IndustrialPlant.VACUUM_DRYING_FURNACE, VacuumDryerMachine::new)', actual)
+        self.assertFalse((RECIPES / 'classified/VacuumDrying.java').exists())
+        self.assertFalse(chemistry.needs_inputs('Dehydration'))
+        patterns = RESOURCES / 'gtoceum_core/pattern'
+        dryer = mbs.read(patterns / 'vacuum_drying_furnace.mbs')
+        self.assertEqual(Counter(''.join(row for aisle in dryer.aisles for row in aisle)),
+                         Counter({'A': 16, 'B': 24, 'C': 1, '~': 1, ' ': 3}))
+        for file, part, research in (
+                ('AssemblyLine', 'mega_vacuum_drying_furnace', 'laser_high_temp_thermal_processing'),
+                ('AssemblyLineA', 'molecular_oscillation_dehydrator', 'laser_crushing_rotating')):
+            self.assertFalse((patterns / f'{part}.mbs').exists())
+            source = (RECIPES / f'classified/{file}.java').read_text()
+            body = source.split(f'.recipeBuilder(CoreRecipes.id("{part}"))')[1].split('.save(')[0]
+            self.assertIn(f'ResearchNode.require("{research}")', body)
+            self.assertIn(f'.outputItems(MultiBlockB.{part.upper()}.asItem())', body)
+            self.assertNotIn('.inputItems(MultiBlock', body)
 
     def test_leaching_assembly_preserves_research_without_consuming_controllers(self):
         for file, paths in [('classified/Assembler.java', ('digestion_tank', 'dissolving_tank')),

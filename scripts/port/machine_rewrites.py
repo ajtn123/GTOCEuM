@@ -294,9 +294,24 @@ def chamber_complex(text):
         '.multipleRecipesTooltips()': '.tips(Component.translatable("gtoceum_core.chamber.expand"))'})
 
 
+def vacuum_dryer(text):
+    """Move both coil limits to the fitted dryer without losing the original overclock or muffler."""
+    def bind(body):
+        factory = re.search(r'CoilCustomParallelMultiblockMachine\.createParallelCoil\(m -> \{.*?'
+                            r'\}, false, false\)', body, re.S)
+        if not factory or 'DEHYDRATOR_RECIPES' not in factory[0] or '900.0D' not in factory[0]:
+            raise ValueError('Review vacuum drying coil limits')
+        body = body.replace(factory[0], 'VacuumDryerMachine::new')
+        return replace(body, {'.specialParallelizableTooltips()':
+                              '.tips(Component.translatable("gtoceum_core.dryer.install"))'})
+
+    text = add_import(text, 'dev.gtoceum.core.common.chemistry.VacuumDryerMachine')
+    return definition(text, 'VACUUM_DRYING_FURNACE', bind)
+
+
 @adapted('machines/MultiBlockA.java')
 def multiblock_a(text):
-    text = chamber_complex(chamber_plant(text))
+    text = vacuum_dryer(chamber_complex(chamber_plant(text)))
     text = modifiers(
         text, CHEMICAL_PLANT='.recipeModifier(ProductionModifiers.coilDiscount(0.25))',
         PLASMA_CONDENSER='.recipeModifier(ProductionModifiers.PLASMA).perfectOverclock()',

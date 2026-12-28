@@ -20,6 +20,7 @@ import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
+import dev.gtoceum.core.common.recipe.condition.DryingCondition;
 import dev.gtoceum.core.common.recipe.condition.HeatCondition;
 import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -54,6 +55,9 @@ public final class CoreChemistry {
             case CALCIUM_OXIDE_CERAMIC -> GTOMaterials.CalciumOxideCeramic.getId();
             case BIOWARE_CIRCUIT_BOARD -> GTOItems.BIOWARE_CIRCUIT_BOARD.getId();
             case BIOWARE_PRINTED_CIRCUIT_BOARD -> GTOItems.BIOWARE_PRINTED_CIRCUIT_BOARD.getId();
+            case GRAPHENE_IRON_PLATE -> GTOItems.GRAPHENE_IRON_PLATE.getId();
+            case NANO_SCALE_TUNGSTEN -> GTOMaterials.NanoScaleTungsten.getId();
+            case TRINIUM_COMPOUND_FRONT -> GTOMaterials.TriniumCompoundFront.getId();
             case FLUORITE -> GTOMaterials.Fluorite.getId();
             case ADAMANTINE_COMPOUNDS -> GTOMaterials.AdamantineCompounds.getId();
             case BEDROCK_GAS -> GTOMaterials.BedrockGas.getId();
@@ -145,6 +149,8 @@ public final class CoreChemistry {
         if (type == AUTOCLAVE_RECIPES && (id.equals("impregnated_alkane_filled_mfpc_dust")
                 || id.equals("impregnated_alkane_filled_recycled_mfpc_dust"))) {
             recipe.addCondition(new VacuumCondition(4));
+        } else if (type == VACUUM_DRYING_RECIPES) {
+            recipe.addCondition(new DryingCondition(id.equals("trinium_compound")));
         } else if (type == LARGE_CHEMICAL_RECIPES && id.equals("cosmic_superconductor")) {
             recipe.cleanroom(GTOCleanroomTypes.LAW_CLEANROOM);
         } else if (type == FUEL_CELL_ENERGY_ABSORPTION_RECIPES && id.equals("gtoceum_core_stellar_energy_rocket_fuel")) {

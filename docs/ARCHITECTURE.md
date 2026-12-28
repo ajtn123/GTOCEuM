@@ -65,6 +65,13 @@ restores native perfect overclocking. Both paths keep GT batch mode and part che
 heat condition reads the fitted coil and paid point. Without Chemistry the original PTFE
 structure, HV craft and overclocking remain in GT8.
 
+[ProcessFitting](../core/src/main/java/dev/gtoceum/core/common/chemistry/ProcessFitting.java)
+registers the leaching lid and manifold and the two dryer upgrades as single-vessel parts.
+The [dryer](../core/src/main/java/dev/gtoceum/core/common/chemistry/VacuumDryerMachine.java)
+records the coil temperature and mode-specific fittings on each paid batch. Chemistry's
+[equipment rules](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/machine/DryingChamber.java)
+check restored jobs against the current heat and vacuum supply.
+
 Chemistry builds the [reaction catalog](core/recipes.md#chemical-reactions) once from material IDs,
 phases and formula units. Each reload resolves the GT8 materials. The registration group selects the
 base pass or the industrial recipe book independently of the equipment. The latter uses Core's

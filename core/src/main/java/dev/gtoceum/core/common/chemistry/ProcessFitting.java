@@ -1,0 +1,56 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core.common.chemistry;
+
+import cc.aoii.chemistry.machine.structure.PlantParts.Hatch;
+import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
+import com.gregtechceu.gtceu.api.data.RotationState;
+import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
+import com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine;
+import com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties;
+import dev.gtoceum.core.CoreRegistration;
+import dev.gtoceum.core.api.registry.GTOMachineBuilder;
+
+/** A researched process upgrade occupies one physical socket on exactly one vessel. */
+public final class ProcessFitting extends MultiblockPartMachine {
+    private final Hatch type;
+
+    private ProcessFitting(BlockEntityCreationInfo info, Hatch type) {
+        super(info);
+        this.type = type;
+    }
+
+    public Hatch type() {
+        return type;
+    }
+
+    public static GTOMachineBuilder lid() {
+        return fitting("digestion_tank", GTValues.IV, Hatch.DIGESTION_LID).tooltipsKey("gtoceum_core.leaching.lid");
+    }
+
+    public static GTOMachineBuilder manifold() {
+        return fitting("dissolution_core", GTValues.UIV, Hatch.LEACHING_MANIFOLD).tooltipsKey("gtoceum_core.leaching.manifold");
+    }
+
+    public static GTOMachineBuilder trays() {
+        return fitting("mega_vacuum_drying_furnace", GTValues.UIV, Hatch.DRYING_TRAYS)
+                .tooltipsKey("gtoceum_core.dryer.trays");
+    }
+
+    public static GTOMachineBuilder vibrationUnit() {
+        return fitting("molecular_oscillation_dehydrator", GTValues.UEV, Hatch.VIBRATION_UNIT)
+                .tooltipsKey("gtoceum_core.dryer.unit");
+    }
+
+    private static GTOMachineBuilder fitting(String id, int tier, Hatch type) {
+        return new GTOMachineBuilder(CoreRegistration.REGISTRATE.machine(id, info -> new ProcessFitting(info, type))
+                .rotationState(RotationState.NON_Y_AXIS).allowExtendedFacing(true)
+                .modelProperty(GTMachineModelProperties.IS_FORMED, false))
+                .tier(tier);
+    }
+
+    @Override
+    public boolean canShared(MultiblockControllerMachine controller, String substructureName) {
+        return false;
+    }
+}

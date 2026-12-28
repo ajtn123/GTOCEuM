@@ -42,6 +42,7 @@ import dev.gtoceum.core.api.tooltip.TipRole;
 import dev.gtoceum.core.api.tooltip.Tips;
 import dev.gtoceum.core.common.chemistry.ChemicalPlantMachine;
 import dev.gtoceum.core.common.chemistry.CorePlants;
+import dev.gtoceum.core.common.chemistry.VacuumDryerMachine;
 import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.data.translation.GTOMachineStories;
 import dev.gtoceum.core.common.data.translation.GTOMachineTooltips;
@@ -1547,12 +1548,7 @@ public final class MultiBlockA {
             .workableCasingRenderer(GtoceumCore.id("block/casings/hastelloy_n_75_casing"), GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
             .register();
 
-    public static final MachineEntry<MultiblockMachineDefinition> VACUUM_DRYING_FURNACE = CorePlants.create(IndustrialPlant.VACUUM_DRYING_FURNACE, CoilCustomParallelMultiblockMachine.createParallelCoil(m -> {
-        if (m.getRecipeType() == GTORecipeTypes.DEHYDRATOR_RECIPES.get()) {
-            return 1L << (long) (m.getTemperature() / 900.0D);
-        }
-        return 1;
-    }, false, false))
+    public static final MachineEntry<MultiblockMachineDefinition> VACUUM_DRYING_FURNACE = CorePlants.create(IndustrialPlant.VACUUM_DRYING_FURNACE, VacuumDryerMachine::new)
             .allRotation()
             .tips(Tips.bonus(Component.translatable("gtceu.machine.electric_blast_furnace.tooltip.2")))
             .tips(Tips.feature(Component.translatable("gtoceum_core.machine.recipe.run", Component.translatable("recipe_type.gtoceum_core.vacuum_drying"))))
@@ -1561,7 +1557,7 @@ public final class MultiBlockA {
             .tips(Tips.feature(Component.translatable("gtoceum_core.machine.recipe.run", Component.translatable("recipe_type.gtoceum_core.dehydrator"))))
             .tip(TipRole.BONUS, "gtoceum_tooltips.common.for_every_900k_increase_in_coil")
             .tip(TipRole.FORMULA, "gtoceum_tooltips.common.formula_2_round_down_temperature_900")
-            .specialParallelizableTooltips()
+            .tips(Component.translatable("gtoceum_core.dryer.install"))
             .overclock(ProductionModifiers.DRYER)
             .block(GTOBlocks.RED_STEEL_CASING)
             .workableCasingRenderer(GtoceumCore.id("block/casings/red_steel_casing"), GTCEu.id("block/multiblock/fusion_reactor"))

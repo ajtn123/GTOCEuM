@@ -22,9 +22,12 @@ import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.MachinePortTest;
 import dev.gtoceum.core.api.machine.multiblock.*;
 import dev.gtoceum.core.common.chemistry.ChemicalPlantMachine;
+import dev.gtoceum.core.common.chemistry.ProcessFitting;
+import dev.gtoceum.core.common.chemistry.VacuumDryerMachine;
 import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.data.machines.*;
 import dev.gtoceum.core.common.machine.multiblock.part.ThreadPartMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.maintenance.VacuumHatchPartMachine;
 import dev.gtoceum.core.common.machine.steam.SteamVacuumPumpMachine;
 import dev.gtoceum.core.common.wireless.energy.WirelessEnergyHatch;
 import net.minecraft.core.BlockPos;
@@ -534,6 +537,76 @@ public final class FactoryLines {
         if (stored(plant, polyethylene) != 432) throw new IllegalStateException("Shared polymer balance");
     }
 
+    private void replaceDryerPart(VacuumDryerMachine dryer, BlockPos pos, Block block) {
+        dryer.invalidateStructure();
+        level.setBlockAndUpdate(pos, block.defaultBlockState());
+        dryer.checkAndFormStructure();
+        if (!dryer.isFormed()) throw new IllegalStateException("Dryer repair " + dryer.getDefaultPatternState().getErrors());
+        dryer.getEnergyContainer().changeEnergy(dryer.getEnergyContainer().getEnergyCapacity());
+    }
+
+    /** Pay for one real froth charge, then remove each of the utilities which admitted it. */
+    private void drying() {
+        var pos = new BlockPos(716, 232, 676);
+        var tray = MultiBlockB.MEGA_VACUUM_DRYING_FURNACE.get().getBlock();
+        var pump = GTOMachines.VACUUM_HATCH.get().getBlock();
+        var shell = GTOBlocks.RED_STEEL_CASING.get();
+        var dryer = (VacuumDryerMachine) form(MultiBlockA.VACUUM_DRYING_FURNACE.get(), pos,
+                "vacuum_drying_furnace", '~', 'A', GTMachines.FLUID_IMPORT_HATCH[GTValues.IV].get().getBlock(),
+                GTMachines.FLUID_EXPORT_HATCH_4X[GTValues.IV].get().getBlock(),
+                GTMachines.ITEM_EXPORT_BUS[GTValues.IV].get().getBlock(),
+                GTMachines.ENERGY_INPUT_HATCH[GTValues.IV].get().getBlock(), pump, tray, shell);
+        var trayPos = part(dryer, ProcessFitting.class).getBlockPos();
+        var pumpPos = part(dryer, VacuumHatchPartMachine.class).getBlockPos();
+        dryer.invalidateStructure();
+        for (var coil : BlockPos.betweenClosed(pos.offset(-4, -4, -4), pos.offset(4, 4, 4))) {
+            if (level.getBlockState(coil).getBlock() instanceof com.gregtechceu.gtceu.common.block.CoilBlock)
+                level.setBlockAndUpdate(coil, GTBlocks.COIL_HSSG.get().defaultBlockState());
+        }
+        dryer.checkAndFormStructure();
+        if (!dryer.isFormed() || dryer.equipment().trays() != 1 || dryer.getParallelLimit() != 64)
+            throw new IllegalStateException("The first tray bank must unlock the 5400 K coils' parallel limit");
+        var batch = recipe("vacuum_drying/pyrope_front_pro");
+        var compound = recipe("vacuum_drying/trinium_compound");
+        var trinium = compound.conditions.stream()
+                .filter(dev.gtoceum.core.common.recipe.condition.DryingCondition.class::isInstance)
+                .findFirst().orElseThrow();
+        var logic = dryer.getRecipeLogic();
+        var feed = dryer.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(h -> h.tank.getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow().tank;
+        feed.setFluidInTank(0, GTOMaterials.PyropeFront.getFluid(4000));
+        replaceDryerPart(dryer, pumpPos, GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock());
+        if (logic.checkMatchedRecipeAvailable(batch) || feed.getFluidInTank(0).getAmount() != 4000)
+            throw new IllegalStateException("No vacuum must leave the entire froth charge in the inlet");
+        replaceDryerPart(dryer, pumpPos, pump);
+        if (!trinium.check(compound, logic) || !logic.checkMatchedRecipeAvailable(batch) || !feed.getFluidInTank(0).isEmpty())
+            throw new IllegalStateException("Drying start " + logic.getBestFailureReason());
+        logic.serverTick();
+        int elapsed = logic.getProgress();
+        replaceDryerPart(dryer, trayPos, shell);
+        logic.serverTick();
+        if (elapsed <= 0 || !logic.isWaiting() || logic.getProgress() != elapsed || dryer.getParallelLimit() != 1 ||
+                dryer.rejectRecipe(batch) != null || trinium.check(compound, logic))
+            throw new IllegalStateException("Tray removal must hold paid work without changing the base froth recipe");
+        replaceDryerPart(dryer, trayPos, tray);
+        replaceDryerPart(dryer, pumpPos, GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock());
+        logic.serverTick();
+        if (!logic.isWaiting() || logic.getProgress() != elapsed)
+            throw new IllegalStateException("Pump loss must preserve the paid charge");
+        replaceDryerPart(dryer, pumpPos, pump);
+        for (int tick = 0; tick <= batch.duration && logic.isActive(); tick++) {
+            dryer.getEnergyContainer().changeEnergy(dryer.getEnergyContainer().getEnergyCapacity());
+            logic.serverTick();
+        }
+        var bus = part(dryer, ItemBusPartMachine.class).getInventory().storage;
+        int dust = 0;
+        for (int slot = 0; slot < bus.getSlots(); slot++) dust += bus.getStackInSlot(slot).getCount();
+        if (dust != 368 || stored(dryer, GTOMaterials.RedMud.getFluid(1)) != 200 ||
+                stored(dryer, GTMaterials.Water.getFluid(1)) != 2000)
+            throw new IllegalStateException("A repaired dryer must return one full set of products, got " + dust + " dust");
+    }
+
     public void check() {
         var bus = GTMachines.ITEM_IMPORT_BUS[GTValues.IV].get().getBlock();
         var output = GTMachines.ITEM_EXPORT_BUS[GTValues.IV].get().getBlock();
@@ -574,6 +647,7 @@ public final class FactoryLines {
         directions((ChemicalPlantMachine) source);
         pressure((ChemicalPlantMachine) source);
         complex();
+        drying();
         GtoceumCore.LOGGER.info("Powered encapsulation, Chemical Plant and linked Chemical Complex chambers passed");
         var star = form(GeneratorMultiblock.ANNIHILATE_GENERATOR.get(), new BlockPos(1024, 196, 1024),
                 "annihilate_generator", 'N', 'K', bus, output, GTOMachines.WIRELESS_ENERGY_INTERFACE_HATCH.get().getBlock(),

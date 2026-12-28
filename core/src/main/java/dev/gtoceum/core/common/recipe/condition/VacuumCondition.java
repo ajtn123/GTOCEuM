@@ -5,9 +5,9 @@
 // Changes:
 // - Moved from com.gtocore to dev.gtoceum.core and written for GregTech Modern 8's recipe conditions, with a codec.
 // - Query Stellaris for local oxygen in orbit, including active oxygen distributors.
+// - Share a loaded-chunk supply check with the vacuum dryer and diagnostic overlay.
 package dev.gtoceum.core.common.recipe.condition;
 
-import dev.gtoceum.core.api.machine.feature.IVacuumMachine;
 import dev.gtoceum.core.api.machine.part.IVacuumPartMachine;
 import dev.gtoceum.core.common.data.GTORecipeConditions;
 import dev.gtoceum.core.api.space.SpaceEnvironment;
@@ -19,7 +19,6 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeCondition;
 import com.gregtechceu.gtceu.api.recipe.condition.RecipeConditionType;
 
-import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 
 import com.mojang.serialization.Codec;
@@ -73,7 +72,7 @@ public final class VacuumCondition extends RecipeCondition<VacuumCondition> {
                 SpaceEnvironment.vacuum(machine.getLevel(), machine.getBlockPos());
     }
 
-    /** Shared by recipe checks and the diagnostic overlay. Ambient vacuum satisfies any tier. */
+    /** Installed and adjacent supply only. The general recipe condition checks ambient vacuum separately. */
     public static int suppliedTier(MetaMachine machine) {
         int best = 0;
         if (machine instanceof MultiblockControllerMachine controller) {
@@ -81,15 +80,7 @@ public final class VacuumCondition extends RecipeCondition<VacuumCondition> {
                 if (part instanceof IVacuumPartMachine vacuum) best = Math.max(best, vacuum.getVacuumTier());
             }
         }
-        var level = machine.getLevel();
-        if (level == null) return best;
-        for (Direction side : Direction.Plane.HORIZONTAL) {
-            var pos = machine.getBlockPos().relative(side);
-            if (level.hasChunkAt(pos) && MetaMachine.getMachine(level, pos) instanceof IVacuumMachine vacuum) {
-                best = Math.max(best, vacuum.getVacuumTier());
-            }
-        }
-        return best;
+        return Math.max(best, IVacuumPartMachine.adjacentTier(machine, true));
     }
 
     @Override

@@ -11,6 +11,7 @@ import brachy.modularui.api.widget.IWidget;
 import brachy.modularui.value.sync.PanelSyncManager;
 import cc.aoii.chemistry.machine.LeachingTank;
 import cc.aoii.chemistry.machine.ProcessTanks;
+import cc.aoii.chemistry.machine.structure.PlantParts.Hatch;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
@@ -25,7 +26,7 @@ import dev.gtoceum.core.api.machine.part.GTOPartAbility;
 import dev.gtoceum.core.api.pattern.GTOPredicates;
 import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 import dev.gtoceum.core.api.pattern.StructureModules;
-import dev.gtoceum.core.common.chemistry.LeachingPart;
+import dev.gtoceum.core.common.chemistry.ProcessFitting;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.machine.multiblock.part.ProgrammableHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.ThreadPartMachine;
@@ -111,9 +112,9 @@ public final class DissolvingTankMachine extends CoilCrossRecipeMultiblockMachin
         boolean manifold = false;
         boolean advanced = false;
         for (var part : getParts()) {
-            if (part instanceof LeachingPart fitting) {
-                if (fitting.isLid()) lid = true;
-                else manifold = true;
+            if (part instanceof ProcessFitting fitting) {
+                if (fitting.type() == Hatch.DIGESTION_LID) lid = true;
+                if (fitting.type() == Hatch.LEACHING_MANIFOLD) manifold = true;
             } else if (part instanceof ProgrammableHatchPartMachine || part instanceof ThreadPartMachine
                     || PartAbility.INPUT_LASER.isApplicable(part.getBlockState().getBlock())
                     || GTOPartAbility.OVERCLOCK_HATCH.isApplicable(part.getBlockState().getBlock())) {

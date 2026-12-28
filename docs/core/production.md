@@ -161,6 +161,21 @@ advanced ports, independent feeds and coil scaling after laser reaction adjuster
 craft uses pumps, motors, regulators, robot arms and a field generator directly. It retains the two plasmas,
 the solder and the high durability compound steel. See the [placement guide](../../mods/gregtech-chemistry/README.md#fitting-the-leaching-tank).
 
+## Vacuum Drying Furnace
+
+Use one furnace for both vacuum drying and dehydration. Place a pump beside the controller
+or its Vacuum Interface. With no upgrades, a tier 1 pump dries one batch of froth and
+dehydration runs without vacuum. Keep the two fluid outlets free for residue and water.
+
+| Research | Upgrade | Effect |
+| --- | --- | --- |
+| Laser high-temperature thermal processing | Drying Tray Bank | Up to three banks. Each adds a set of coil parallels and one required vacuum tier. The first bank unlocks trinium drying. |
+| Laser crushing and rotation | Molecular Vibration Unit | Doubles dehydration parallels and needs vacuum tier 2. |
+
+See the [placement and yield guide](../../mods/gregtech-chemistry/README.md#drying-froths-and-solutions)
+for examples. The FactoryLines test removes both a tray bank and the vacuum supply during
+one pyrope charge and checks for exactly one set of products after repairs.
+
 ## Processing tanks
 
 **Samples from Glacio.** Far Orbits has no Glacian Rams. A World Data Scanner on Glacio turns 20 Glacio stone and a reusable Glacio record into a spirit. A spirit and 16 gold ingots, gilded blackstone, raw porkchops or gunpowder give the Pygro, Pygro Brute, Mogler or Sulfur Creeper sample.

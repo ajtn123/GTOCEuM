@@ -20,7 +20,6 @@ public enum CoreReagents implements
         ChemicalBaths.Inputs,
         ChemicalReactions.Inputs,
         CrystalGrowth.Inputs,
-        Dehydration.Inputs,
         Electroplating.Inputs,
         Fermentation.Inputs,
         Heating.Inputs,
@@ -142,7 +141,6 @@ public enum CoreReagents implements
     @Override public Item dustCryotheum() { return GTOItems.DUST_CRYOTHEUM.asItem(); }
     @Override public Item essence() { return GTOItems.ESSENCE.asItem(); }
     @Override public Item goldAlgae() { return GTOItems.GOLD_ALGAE.asItem(); }
-    @Override public Item grapheneIronPlate() { return GTOItems.GRAPHENE_IRON_PLATE.asItem(); }
     @Override public Item hassiumSeedCrystal() { return GTOItems.HASSIUM_SEED_CRYSTAL.asItem(); }
     @Override public Item highPuritySingleCrystalSilicon() {
         return GTOItems.HIGH_PURITY_SINGLE_CRYSTAL_SILICON.asItem();

@@ -10,6 +10,8 @@ block:
     digestion_tank: Digestion Lid
     dissolution_core: Leaching Manifold
     dissolving_tank: Leaching Tank
+    mega_vacuum_drying_furnace: Drying Tray Bank
+    molecular_oscillation_dehydrator: Molecular Vibration Unit
     mana_to_source_converter: Mana-to-Source Converter
     ancient_return_anchor: Return to the Overworld
     ev_me_eu_output: EV ME EU Output Interface
@@ -199,6 +201,19 @@ gtoceum_core:
     heat_detector_cover: Outputs a redstone signal from stored heat. Use a screwdriver to invert it.
     steam_pump: Transfers up to 1,000,000 mB/t of steam. Other fluids stay in the tank.
     grass_harvester: Use on grass, ferns or seagrass to harvest seeds and occasional vegetables.
+  dryer:
+    trays: Replace up to three red steel casings. Each bank adds one set of coil parallels and raises the vacuum requirement by one tier. The first unlocks trinium drying.
+    unit: Replace one red steel casing to double dehydration parallels. Requires vacuum tier 2.
+    install: Keep at least two red steel casings. To use thread, overclock or laser hatches, fit a tray bank for vacuum drying or a vibration unit for dehydration.
+    required: Vacuum tier 1 plus one per tray bank. Place a pump beside the controller or Vacuum Interface at the same height. A Vacuum Maintenance Hatch supplies tier 4.
+    trinium: Install at least one Drying Tray Bank and supply vacuum tier 2. Each extra bank requires one more tier.
+    banks: Tray banks %s/%s · No vibration unit
+    installed: Tray banks %s/%s · Vibration unit installed
+    vacuum: Vacuum tier %s · Required %s
+    capacity: Up to %s K · %s parallel · %s jobs
+    need:
+      trays: Drying Tray Banks required · %s
+      unit: Install the Molecular Vibration Unit.
   leaching:
     vessel: Coils %s/8   Lining %s/4
     open: No digestion lid

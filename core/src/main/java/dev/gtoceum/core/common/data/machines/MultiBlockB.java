@@ -27,7 +27,6 @@ import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.machine.multiblock.CoilCrossRecipeMultiblockMachine;
 import dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine;
 import dev.gtoceum.core.api.machine.multiblock.CrossRecipeMultiblockMachine;
-import dev.gtoceum.core.api.machine.multiblock.MufflerRecovery;
 import dev.gtoceum.core.api.machine.multiblock.TierCasingCrossRecipeMultiblockMachine;
 import dev.gtoceum.core.api.pattern.GTOPredicates;
 import dev.gtoceum.core.api.pattern.MultiBlockFileReader;
@@ -38,7 +37,7 @@ import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 import dev.gtoceum.core.api.pattern.Symbols;
 import dev.gtoceum.core.api.tooltip.Tips;
 import dev.gtoceum.core.common.chemistry.CorePlants;
-import dev.gtoceum.core.common.chemistry.LeachingPart;
+import dev.gtoceum.core.common.chemistry.ProcessFitting;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.translation.GTOMachineStories;
@@ -57,7 +56,7 @@ public final class MultiBlockB {
 
     public static void init() {}
 
-    public static final MachineEntry<MachineDefinition> DIGESTION_TANK = LeachingPart.lid()
+    public static final MachineEntry<MachineDefinition> DIGESTION_TANK = ProcessFitting.lid()
             .tips(GTOMachineStories.DigestionTankTooltips)
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"), GTCEu.id("block/multiblock/gcym/large_maceration_tower"))
             .register();
@@ -420,24 +419,13 @@ public final class MultiBlockB {
             .workableCasingRenderer(cc.aoii.chemistry.Chemistry.id("block/reinforced_sterile_water_plant_casing"), GtoceumCore.id("block/multiblock/general2"))
             .register();
 
-    public static final MachineEntry<MultiblockMachineDefinition> MEGA_VACUUM_DRYING_FURNACE = CorePlants.create(IndustrialPlant.MEGA_VACUUM_DRYING_FURNACE, CoilCrossRecipeMultiblockMachine.createCheckedTemperatureParallel(false))
-            .nonYAxisRotation()
+    public static final MachineEntry<MachineDefinition> MEGA_VACUUM_DRYING_FURNACE = ProcessFitting.trays()
             .tips(GTOMachineStories.MegaVacuumDryingFurnaceTooltips)
-            .coilParallelTooltips()
-            .laserTooltips()
-            .multipleRecipesTooltips()
-            .block(GTBlocks.HIGH_POWER_CASING)
             .workableCasingRenderer(GTCEu.id("block/casings/hpca/high_power_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
-            .recoveryStacks(MufflerRecovery::tinyDust)
             .register();
 
-    public static final MachineEntry<MultiblockMachineDefinition> MOLECULAR_OSCILLATION_DEHYDRATOR = CorePlants.create(IndustrialPlant.MOLECULAR_OSCILLATION_DEHYDRATOR, CoilCrossRecipeMultiblockMachine::createCoilParallel)
-            .nonYAxisRotation()
+    public static final MachineEntry<MachineDefinition> MOLECULAR_OSCILLATION_DEHYDRATOR = ProcessFitting.vibrationUnit()
             .tips(GTOMachineStories.MolecularOscillationDehydratorTooltips)
-            .coilParallelTooltips()
-            .laserTooltips()
-            .multipleRecipesTooltips()
-            .block(GTBlocks.HIGH_POWER_CASING)
             .workableCasingRenderer(GtoceumCore.id("block/casings/iridium_casing"), GTCEu.id("block/multiblock/cleanroom"))
             .register();
 

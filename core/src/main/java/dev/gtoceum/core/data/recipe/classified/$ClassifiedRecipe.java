@@ -25,7 +25,7 @@ public final class $ClassifiedRecipe {
         cc.aoii.chemistry.recipe.Desulfurization.register(CoreChemistry.book());
         cc.aoii.chemistry.recipe.Digestion.register(CoreChemistry.book());
         cc.aoii.chemistry.recipe.Dissolution.register(CoreChemistry.book());
-        VacuumDrying.init();
+        cc.aoii.chemistry.recipe.VacuumDrying.register(CoreChemistry.book());
         FlotatingBeneficiation.init();
         SpaceDebrisCollection.init();
         AlloySmelter.init();
@@ -75,7 +75,7 @@ public final class $ClassifiedRecipe {
         FissionReactor.init();
         NeutronActivator.init();
         ImplosionCompressor.init();
-        cc.aoii.chemistry.recipe.Dehydration.register(CoreChemistry.book(), CoreReagents.INSTANCE);
+        cc.aoii.chemistry.recipe.Dehydration.register(CoreChemistry.book());
         ArcGenerator.init();
         cc.aoii.chemistry.recipe.Cooling.register(CoreChemistry.book());
         Vacuum.init();

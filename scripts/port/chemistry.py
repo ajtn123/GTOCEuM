@@ -75,21 +75,23 @@ def plants():
     return modes
 
 
-# These two machine shells now fit into the leaching tank. Retain their item IDs, lore and casing art.
-TANK_FITTINGS = {
+# Reuse the original machine IDs, lore and casing art on removable vessel fittings.
+PROCESS_FITTINGS = {
     'DIGESTION_TANK': ('lid', ['DIGESTION_TREATMENT_RECIPES']),
     'DISSOLUTION_CORE': ('manifold', ['DISSOLUTION_TREATMENT_RECIPES', 'DIGESTION_TREATMENT_RECIPES']),
+    'MEGA_VACUUM_DRYING_FURNACE': ('trays', ['VACUUM_DRYING_RECIPES']),
+    'MOLECULAR_OSCILLATION_DEHYDRATOR': ('vibrationUnit', ['DEHYDRATOR_RECIPES']),
 }
 
 
-def leaching_fitting(field, body, modes):
-    method, expected = TANK_FITTINGS[field]
+def process_fitting(field, body, modes):
+    method, expected = PROCESS_FITTINGS[field]
     story = re.search(r'\.tips\(GTOMachineStories\.\w+\)', body)
     casing = re.search(r'\.workableCasingRenderer\([^\n]+\)', body)
     if modes != expected or not story or not casing or f'multiblock("{field.lower()}",' not in body:
         raise ValueError(f'Review the old machine shell for {field}')
     renderer = casing[0].removesuffix('.recipeFluid()')
-    return (f'    public static final MachineEntry<MachineDefinition> {field} = LeachingPart.{method}()\n'
+    return (f'    public static final MachineEntry<MachineDefinition> {field} = ProcessFitting.{method}()\n'
             f'            {story[0]}\n'
             f'            {renderer}\n'
             '            .register();')
@@ -103,12 +105,12 @@ def bind_plants(text):
 
     def bind(match):
         body, field = match[0], match[1]
-        if field not in plants() and field not in TANK_FITTINGS:
+        if field not in plants() and field not in PROCESS_FITTINGS:
             return body
         types = re.findall(r'\.recipeTypes\(([^)]+)\)', body)
         actual = re.findall(r'\b([A-Z_0-9]+_RECIPES)\b', ','.join(types))
-        if field in TANK_FITTINGS:
-            return leaching_fitting(field, body, actual)
+        if field in PROCESS_FITTINGS:
+            return process_fitting(field, body, actual)
         path, expected = plants()[field]
         if field == 'DISSOLVING_TANK':
             actual.append('DIGESTION_TREATMENT_RECIPES')
@@ -128,8 +130,8 @@ def bind_plants(text):
 
     text = re.sub(r'(?ms)^    public static final MachineEntry<MultiblockMachineDefinition> (\w+) = '
                   r'multiblock\(.*?\.register\(\);', bind, text)
-    if ' = LeachingPart.' in text:
-        text = add_import(text, 'dev.gtoceum.core.common.chemistry.LeachingPart')
+    if ' = ProcessFitting.' in text:
+        text = add_import(text, 'dev.gtoceum.core.common.chemistry.ProcessFitting')
         text = add_import(text, 'com.gregtechceu.gtceu.api.machine.MachineDefinition')
     if 'CorePlants.create(' in text:
         text = add_import(text, 'cc.aoii.chemistry.machine.structure.IndustrialPlant')
@@ -284,6 +286,7 @@ PROCESSES = {
     'classified/FuelRefining.java': 'FuelRefining',
     'classified/DissolutionTreatment.java': 'Dissolution',
     'classified/Dehydrator.java': 'Dehydration',
+    'classified/VacuumDrying.java': 'VacuumDrying',
     'classified/Evaporation.java': 'Evaporation',
     'classified/GasCompressor.java': 'GasCompression',
     'classified/ElectroPlating.java': 'Electroplating',
@@ -305,6 +308,7 @@ RETIRED_LOADERS = {
     'classified/ChemicalVaporDepositio.java',
     'classified/Electrolyzer.java',
     'classified/Dehydrator.java',
+    'classified/VacuumDrying.java',
     'classified/FluidHeater.java',
     'classified/Desulfurizer.java',
     'classified/HeatExchanger.java',

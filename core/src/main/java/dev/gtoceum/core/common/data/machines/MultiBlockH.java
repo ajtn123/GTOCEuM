@@ -35,7 +35,7 @@ import dev.gtoceum.core.api.tooltip.GTOTips;
 import dev.gtoceum.core.api.tooltip.StatKind;
 import dev.gtoceum.core.api.tooltip.Tips;
 import dev.gtoceum.core.common.chemistry.CorePlants;
-import dev.gtoceum.core.common.chemistry.LeachingPart;
+import dev.gtoceum.core.common.chemistry.ProcessFitting;
 import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.data.translation.GTOMachineStories;
 import dev.gtoceum.core.common.data.translation.GTOMachineTooltips;
@@ -285,7 +285,7 @@ public final class MultiBlockH {
             .workableCasingRenderer(GtoceumCore.id("block/casings/hyper_mechanical_casing"), GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
             .register();
 
-    public static final MachineEntry<MachineDefinition> DISSOLUTION_CORE = LeachingPart.manifold()
+    public static final MachineEntry<MachineDefinition> DISSOLUTION_CORE = ProcessFitting.manifold()
             .tips(GTOMachineStories.DissolutionCoreTooltips)
             .workableCasingRenderer(GtoceumCore.id("block/casings/hyper_mechanical_casing"), GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
             .register();

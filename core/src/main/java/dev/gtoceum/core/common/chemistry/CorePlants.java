@@ -225,6 +225,9 @@ public enum CorePlants implements IndustrialPlant.Platform {
             case DEGASSING_CONTROL_HATCH -> GTOMachines.DEGASSING_CONTROL_HATCH.get();
             case DIGESTION_LID -> MultiBlockB.DIGESTION_TANK.get();
             case LEACHING_MANIFOLD -> MultiBlockH.DISSOLUTION_CORE.get();
+            case DRYING_TRAYS -> MultiBlockB.MEGA_VACUUM_DRYING_FURNACE.get();
+            case VIBRATION_UNIT -> MultiBlockB.MOLECULAR_OSCILLATION_DEHYDRATOR.get();
+            case VACUUM_INTERFACE -> GTOMachines.VACUUM_INTERFACE.get();
             case ENERGY_DATA_HOLDER -> ExResearchMachines.ENERGY_DATA_HOLDER.get();
             case HEAT_HATCH -> GTOMachines.HEAT_HATCH.get();
             case HEAT_SENSOR -> GTOMachines.HEAT_SENSOR.get();

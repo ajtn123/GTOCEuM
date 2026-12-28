@@ -30,6 +30,7 @@ import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
 import com.gregtechceu.gtceu.common.recipe.condition.CleanroomCondition;
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.chemistry.ChamberInformation;
+import dev.gtoceum.core.common.recipe.condition.DryingCondition;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
@@ -245,6 +246,7 @@ final class ChemistryCatalogTest {
             case FLUID_HEATER -> GTRecipeTypes.FLUID_HEATER_RECIPES;
             case DISTILLERY -> GTRecipeTypes.DISTILLERY_RECIPES;
             case DEHYDRATOR -> GTORecipeTypes.DEHYDRATOR_RECIPES;
+            case VACUUM_DRYER -> GTORecipeTypes.VACUUM_DRYING_RECIPES;
             case EVAPORATION_PLANT -> GTORecipeTypes.EVAPORATION_RECIPES;
         };
         var typeId = type.get().id;
@@ -262,6 +264,11 @@ final class ChemistryCatalogTest {
             case CLEAN -> List.of(CleanroomType.CLEANROOM);
             case STERILE -> List.of(CleanroomType.STERILE_CLEANROOM);
         };
+        var drying = job.conditions.stream().filter(DryingCondition.class::isInstance)
+                .map(DryingCondition.class::cast).map(DryingCondition::requiresTrays).toList();
+        h.assertTrue(drying.equals(vessel == Equipment.VACUUM_DRYER ?
+                        List.of(route.path().equals("trinium_compound")) : List.of()),
+                "Vacuum or researched tray gate changed for " + key);
         h.assertTrue(plan.reaction().equals(job.data.getStringOr("chemistry_reaction", ""))
                         && route.direction().name().toLowerCase(Locale.ROOT)
                         .equals(job.data.getStringOr("chemistry_direction", ""))
@@ -386,6 +393,7 @@ final class ChemistryCatalogTest {
             case PURIFIED_ORE -> TagPrefix.crushedPurified;
             case CATALYST -> ChemicalForms.CATALYST;
             case ROD -> TagPrefix.rod;
+            case LONG_ROD -> TagPrefix.rodLong;
             case GEM -> TagPrefix.gem;
             case INGOT -> TagPrefix.ingot;
             case NUGGET -> TagPrefix.nugget;
