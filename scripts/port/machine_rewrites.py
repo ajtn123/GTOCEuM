@@ -312,6 +312,11 @@ def vacuum_dryer(text):
 @adapted('machines/MultiBlockA.java')
 def multiblock_a(text):
     text = vacuum_dryer(chamber_complex(chamber_plant(text)))
+    text = in_definition(text, 'RARE_EARTH_CENTRIFUGAL', {
+        'ElectricMultiblockMachine::new': 'RareEarthCentrifugeMachine::new',
+        '.parallelizableTooltips()': '.parallelizableTooltips()\n'
+                                   '            .tips(Component.translatable("gtoceum_core.cascade.banks"))'})
+    text = add_import(text, 'dev.gtoceum.core.common.chemistry.RareEarthCentrifugeMachine')
     text = modifiers(
         text, CHEMICAL_PLANT='.recipeModifier(ProductionModifiers.coilDiscount(0.25))',
         PLASMA_CONDENSER='.recipeModifier(ProductionModifiers.PLASMA).perfectOverclock()',

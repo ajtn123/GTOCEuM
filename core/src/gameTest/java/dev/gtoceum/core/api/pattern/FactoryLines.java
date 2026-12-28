@@ -24,6 +24,7 @@ import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.api.machine.multiblock.*;
 import dev.gtoceum.core.common.chemistry.ChemicalPlantMachine;
 import dev.gtoceum.core.common.chemistry.ProcessFitting;
+import dev.gtoceum.core.common.chemistry.RareEarthCentrifugeMachine;
 import dev.gtoceum.core.common.chemistry.VacuumDryerMachine;
 import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.data.machines.*;
@@ -395,7 +396,7 @@ public final class FactoryLines {
             throw new IllegalStateException("Pressure recovery repeated, dropped or consumed part of the charge");
     }
 
-    private static ItemBusPartMachine bus(ChemicalPlantMachine plant, int tier, IO io) {
+    private static ItemBusPartMachine bus(WorkableElectricMultiblockMachine plant, int tier, IO io) {
         return plant.getParts().stream().filter(ItemBusPartMachine.class::isInstance).map(ItemBusPartMachine.class::cast)
                 .filter(part -> part.getTier() == tier && part.getInventory().getHandlerIO() == io)
                 .findFirst().orElseThrow();
@@ -657,6 +658,65 @@ public final class FactoryLines {
             throw new IllegalStateException("A repaired dryer must return one full set of products, got " + dust + " dust");
     }
 
+    private void rareEarths() {
+        var shell = GTBlocks.CASING_HSSE_STURDY.get();
+        var glass = GTOBlocks.BOROSILICATE_GLASS.get();
+        var low = GTBlocks.CASING_TEMPERED_GLASS.get();
+        var ports = new Block[] {
+                GTMachines.ITEM_IMPORT_BUS[GTValues.IV].get().getBlock(),
+                GTMachines.ITEM_EXPORT_BUS[GTValues.IV].get().getBlock(),
+                GTMachines.FLUID_IMPORT_HATCH[GTValues.IV].get().getBlock(),
+                GTMachines.FLUID_EXPORT_HATCH[GTValues.IV].get().getBlock(),
+                GTMachines.ENERGY_INPUT_HATCH[GTValues.UEV].get().getBlock(),
+                GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock(),
+                MultiBlockA.ADVANCED_RARE_EARTH_CENTRIFUGAL.get().getBlock(),
+                low, glass, glass, glass, glass, glass, glass, glass, shell };
+        var host = (RareEarthCentrifugeMachine) form(MultiBlockA.RARE_EARTH_CENTRIFUGAL.get(),
+                new BlockPos(744, 232, 676), "rare_earth_centrifugal", 'a', 'b', ports);
+        if (host.getParallelLimit() != 16 || host.threadLimit() != 1)
+            throw new IllegalStateException("Tempered glass must limit a mixed cascade to 16 parallels");
+        var upgrade = new ArrayList<BlockPos>();
+        BlockPos window = null;
+        for (var entry : host.getDefaultPatternState().getCache().long2ObjectEntrySet()) {
+            var state = entry.getValue().getBlockState();
+            if (state.is(low)) window = BlockPos.of(entry.getLongKey());
+            if (state.is(GTBlocks.CASING_TUNGSTENSTEEL_GEARBOX.get())) upgrade.add(BlockPos.of(entry.getLongKey()));
+        }
+        if (window == null || upgrade.size() != 24) throw new IllegalStateException("Missing rotor sockets or glass");
+        host.invalidateStructure();
+        for (int i = 0; i < 8; i++)
+            level.setBlockAndUpdate(upgrade.get(i), GTOBlocks.AMPROSIUM_GEARBOX.get().defaultBlockState());
+        host.checkAndFormStructure();
+        if (!host.isFormed() || host.threadLimit() != 2) throw new IllegalStateException("Extra rotor bank");
+        var inlet = input(host).getInventory().storage;
+        inlet.setStackInSlot(0, ChemicalHelper.get(TagPrefix.dust, GTOMaterials.RareEarthMetal, 2));
+        host.getEnergyContainer().changeEnergy(host.getEnergyContainer().getEnergyCapacity());
+        var logic = host.getRecipeLogic();
+        var batch = recipe("rare_earth_centrifugal/rare_earth_centrifugal");
+        if (!logic.checkMatchedRecipeAvailable(batch) || !inlet.getStackInSlot(0).isEmpty())
+            throw new IllegalStateException("Cannot start two rare earth charges " + logic.getBestFailureReason());
+        logic.serverTick();
+        int progress = logic.getProgress();
+        replacePart(host, window, shell);
+        logic.serverTick();
+        if (progress <= 0 || !logic.isWaiting() || logic.getProgress() != progress || host.rejectRecipe(batch) == null)
+            throw new IllegalStateException("Removing a glass window lost or advanced a paid cascade job");
+        replacePart(host, window, glass);
+        if (host.getParallelLimit() != 64) throw new IllegalStateException("Borosilicate cascade should allow 64");
+        for (int tick = 0; tick <= batch.duration && logic.isActive(); tick++) {
+            host.getEnergyContainer().changeEnergy(host.getEnergyContainer().getEnergyCapacity());
+            logic.serverTick();
+        }
+        var outlet = bus(host, GTValues.IV, IO.OUT).getInventory().storage;
+        var types = new java.util.HashSet<net.minecraft.world.item.Item>();
+        for (int i = 0; i < outlet.getSlots(); i++) {
+            var stack = outlet.getStackInSlot(i);
+            if (!stack.isEmpty() && (stack.getCount() != 2 || !types.add(stack.getItem())))
+                throw new IllegalStateException("Unexpected rare earth yield " + stack);
+        }
+        if (types.size() != 17 || logic.isActive()) throw new IllegalStateException("Expected 17 distinct fractions");
+    }
+
     public void check() {
         var bus = GTMachines.ITEM_IMPORT_BUS[GTValues.IV].get().getBlock();
         var output = GTMachines.ITEM_EXPORT_BUS[GTValues.IV].get().getBlock();
@@ -698,6 +758,7 @@ public final class FactoryLines {
         pressure((ChemicalPlantMachine) source);
         complex();
         drying(flotation());
+        rareEarths();
         GtoceumCore.LOGGER.info("Powered encapsulation, Chemical Plant and linked Chemical Complex chambers passed");
         var star = form(GeneratorMultiblock.ANNIHILATE_GENERATOR.get(), new BlockPos(1024, 196, 1024),
                 "annihilate_generator", 'N', 'K', bus, output, GTOMachines.WIRELESS_ENERGY_INTERFACE_HATCH.get().getBlock(),

@@ -21,6 +21,7 @@ import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.machines.ExResearchMachines;
+import dev.gtoceum.core.common.data.machines.MultiBlockA;
 import dev.gtoceum.core.common.data.machines.MultiBlockB;
 import dev.gtoceum.core.common.data.machines.MultiBlockH;
 import dev.gtoceum.core.common.machine.multiblock.electric.processing.IndustrialFlotationCellMachine;
@@ -142,7 +143,6 @@ public enum CorePlants implements IndustrialPlant.Platform {
             case COBALT_OXIDE_CERAMIC_STRONG_THERMALLY_CONDUCTIVE_MECHANICAL_BLOCK -> GTOBlocks.COBALT_OXIDE_CERAMIC_STRONG_THERMALLY_CONDUCTIVE_MECHANICAL_BLOCK.get();
             case CONTAINMENT_FIELD_GENERATOR -> GTOBlocks.CONTAINMENT_FIELD_GENERATOR.get();
             case COOLANT_PIPE_CASING -> GTOBlocks.COOLANT_PIPE_CASING.get();
-            case DEGENERATE_RHENIUM_CONSTRAINED_CASING -> GTOBlocks.DEGENERATE_RHENIUM_CONSTRAINED_CASING.get();
             case DIMENSION_INJECTION_CASING -> GTOBlocks.DIMENSION_INJECTION_CASING.get();
             case ELECTRIC_POWER_TRANSMISSION_CASING -> GTOBlocks.ELECTRIC_POWER_TRANSMISSION_CASING.get();
             case ELECTRON_PERMEABLE_AMPROSIUM_COATED_GLASS -> GTOBlocks.ELECTRON_PERMEABLE_AMPROSIUM_COATED_GLASS.get();
@@ -153,9 +153,7 @@ public enum CorePlants implements IndustrialPlant.Platform {
             case HERMETIC_CASING_UEV -> GTOBlocks.HERMETIC_CASING_UEV.get();
             case HIGH_STRENGTH_CONCRETE -> GTOBlocks.HIGH_STRENGTH_CONCRETE.get();
             case HIGH_STRENGTH_SUPPORT_MECHANICAL_CASING -> GTOBlocks.HIGH_STRENGTH_SUPPORT_MECHANICAL_CASING.get();
-            case HIGH_STRENGTH_SUPPORT_SPINDLE -> GTOBlocks.HIGH_STRENGTH_SUPPORT_SPINDLE.get();
             case HOLLOW_CASING -> GTOBlocks.HOLLOW_CASING.get();
-            case HYPER_CORE -> GTOBlocks.HYPER_CORE.get();
             case HYPER_MECHANICAL_CASING -> GTOBlocks.HYPER_MECHANICAL_CASING.get();
             case IMPROVED_SUPERCONDUCTOR_COIL -> GTOBlocks.IMPROVED_SUPERCONDUCTOR_COIL.get();
             case INDUSTRIAL_FRAMELESS_GLASS -> GTOBlocks.INDUSTRIAL_FRAMELESS_GLASS.get();
@@ -196,7 +194,6 @@ public enum CorePlants implements IndustrialPlant.Platform {
             case SUPERCRITICAL_TURBINE_CASING -> GTOBlocks.SUPERCRITICAL_TURBINE_CASING.get();
             case THREE_PROOF_COMPUTER_CASING -> GTOBlocks.THREE_PROOF_COMPUTER_CASING.get();
             case TITANIUM_ALLOY_FRAME_INTERNAL -> GTOBlocks.TITANIUM_ALLOY_FRAME_INTERNAL.get();
-            case TITANIUM_NITRIDE_CERAMIC_IMPACT_RESISTANT_MECHANICAL_BLOCK -> GTOBlocks.TITANIUM_NITRIDE_CERAMIC_IMPACT_RESISTANT_MECHANICAL_BLOCK.get();
             case TRANSCENDENTALLY_AMPLIFIED_MAGNETIC_CONFINEMENT_CASING -> GTOBlocks.TRANSCENDENTALLY_AMPLIFIED_MAGNETIC_CONFINEMENT_CASING.get();
             case TUNGSTEN_ALLOY_IMPACT_RESISTANT_MECHANICAL_BLOCK -> GTOBlocks.TUNGSTEN_ALLOY_IMPACT_RESISTANT_MECHANICAL_BLOCK.get();
         };
@@ -205,7 +202,6 @@ public enum CorePlants implements IndustrialPlant.Platform {
     @Override
     public MaterialRegistryEntry alloy(Alloy key) {
         return switch (key) {
-            case Amprosium -> GTOMaterials.Amprosium;
             case BabbittAlloy -> GTOMaterials.BabbittAlloy;
             case HastelloyN -> GTOMaterials.HastelloyN;
             case Inconel242 -> GTOMaterials.Inconel242;
@@ -226,6 +222,7 @@ public enum CorePlants implements IndustrialPlant.Platform {
             case DRYING_TRAYS -> MultiBlockB.MEGA_VACUUM_DRYING_FURNACE.get();
             case VIBRATION_UNIT -> MultiBlockB.MOLECULAR_OSCILLATION_DEHYDRATOR.get();
             case FLOTATION_AERATOR -> MultiBlockH.GIANT_FLOTATION_TANK.get();
+            case RARE_EARTH_CASCADE -> MultiBlockA.ADVANCED_RARE_EARTH_CENTRIFUGAL.get();
             case VACUUM_INTERFACE -> GTOMachines.VACUUM_INTERFACE.get();
             case ENERGY_DATA_HOLDER -> ExResearchMachines.ENERGY_DATA_HOLDER.get();
             case HEAT_HATCH -> GTOMachines.HEAT_HATCH.get();

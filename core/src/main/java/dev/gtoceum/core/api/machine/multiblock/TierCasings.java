@@ -71,16 +71,25 @@ public final class TierCasings {
 
     /** Reads the tiers from a formed structure: for each key, its lowest tier block, or 0 without one. */
     public void read(PatternState state) {
+        readAndCount(state, null);
+    }
+
+    /** Count the windows or casing blocks of one optional upgrade during the existing formation scan. */
+    public int readAndCount(PatternState state, String countKey) {
         tiers.clear();
+        int count = 0;
         for (String key : keys) {
             var blockTiers = blockTiers(key);
             int lowest = Integer.MAX_VALUE;
+            boolean counting = key.equals(countKey);
             for (var info : state.getCache().values()) {
                 int tier = blockTiers.getOrDefault(info.getBlockState().getBlock(), Integer.MAX_VALUE);
+                if (counting && tier != Integer.MAX_VALUE) count++;
                 if (tier < lowest) lowest = tier;
             }
             tiers.put(key, lowest == Integer.MAX_VALUE ? 0 : lowest);
         }
+        return count;
     }
 
     public Object2IntMap<String> getTiers() {

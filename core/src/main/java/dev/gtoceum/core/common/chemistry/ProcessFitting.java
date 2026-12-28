@@ -47,6 +47,11 @@ public final class ProcessFitting extends MultiblockPartMachine {
                 .tooltipsKey("gtoceum_core.flotation.aerator");
     }
 
+    public static GTOMachineBuilder cascade() {
+        return fitting("comprehensive_tombarthite_processing_facility", GTValues.UIV, Hatch.RARE_EARTH_CASCADE)
+                .tooltipsKey("gtoceum_core.cascade.install");
+    }
+
     private static GTOMachineBuilder fitting(String id, int tier, Hatch type) {
         return new GTOMachineBuilder(CoreRegistration.REGISTRATE.machine(id, info -> new ProcessFitting(info, type))
                 .rotationState(RotationState.NON_Y_AXIS).allowExtendedFacing(true)

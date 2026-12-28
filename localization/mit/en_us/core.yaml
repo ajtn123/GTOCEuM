@@ -13,6 +13,8 @@ block:
     mega_vacuum_drying_furnace: Drying Tray Bank
     molecular_oscillation_dehydrator: Molecular Vibration Unit
     giant_flotation_tank: High-Capacity Aerator
+    rare_earth_centrifugal: Rare Earth Centrifuge
+    comprehensive_tombarthite_processing_facility: Rare Earth Cascade
     mana_to_source_converter: Mana-to-Source Converter
     ancient_return_anchor: Return to the Overworld
     ev_me_eu_output: EV ME EU Output Interface
@@ -206,6 +208,17 @@ gtoceum_core:
     industrial_flotation_cell:
       extension:
         desc: Raises base capacity from one to eight jobs before roof upgrades. Supports laser, acceleration and input/output hatches.
+  cascade:
+    banks: Every eight Amprosium Gearboxes in place of Tungstensteel Gearboxes add one independent job. Allow at least 17 free output slots for the mixed feeds.
+    install: Fit in the Rare Earth Centrifuge with eight tiered glass blocks to enable laser power. Each tier of the lowest glass grade quadruples capacity. Use a Parallel Hatch to set a lower limit.
+    capacity: Gearboxes %s/%s · %s jobs · %s parallel each
+    installed: Cascade installed · Glass %s/%s · Tier %s
+    open: No cascade · Glass %s/%s · Tier %s
+    need:
+      module: Install the Rare Earth Cascade to use lasers or resume a cascade batch.
+      windows: Additional tiered glass blocks needed · %s
+      grade: Restore all eight windows to tier %s or higher.
+      rotors: Amprosium Gearboxes required · %s
   flotation:
     install: Replace up to four of the five roof casings with Flotation Cells. Each adds a job. Fit an aerator in the fifth position. Use a screwdriver to allow or prevent duplicate jobs.
     aerator: Install in the Industrial Flotation Cell roof to double parallels per job. Each extra roof cell now adds two jobs. The side extension raises base capacity from one to eight jobs.
@@ -677,6 +690,7 @@ recipe_type:
     encapsulated_job: Packaged production line
     extraction_job: Resource extraction
     flotating_beneficiation: Froth Flotation
+    rare_earth_centrifugal: Rare Earth Centrifuging
 
 advancement:
   gtoceum_core:

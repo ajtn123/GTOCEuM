@@ -82,6 +82,10 @@ PROCESS_FITTINGS = {
     'MEGA_VACUUM_DRYING_FURNACE': ('trays', ['VACUUM_DRYING_RECIPES']),
     'MOLECULAR_OSCILLATION_DEHYDRATOR': ('vibrationUnit', ['DEHYDRATOR_RECIPES']),
     'GIANT_FLOTATION_TANK': ('aerator', ['FLOTATING_BENEFICIATION_RECIPES']),
+    'ADVANCED_RARE_EARTH_CENTRIFUGAL': ('cascade', ['RARE_EARTH_CENTRIFUGAL_RECIPES']),
+}
+FITTING_PATHS = {
+    'ADVANCED_RARE_EARTH_CENTRIFUGAL': 'comprehensive_tombarthite_processing_facility',
 }
 
 
@@ -89,7 +93,8 @@ def process_fitting(field, body, modes):
     method, expected = PROCESS_FITTINGS[field]
     story = re.search(r'\.tips\(GTOMachineStories\.\w+\)', body)
     casing = re.search(r'\.workableCasingRenderer\([^\n]+\)', body)
-    if modes != expected or not story or not casing or f'multiblock("{field.lower()}",' not in body:
+    path = FITTING_PATHS.get(field, field.lower())
+    if modes != expected or not story or not casing or not re.search(rf'multiblock\(\s*"{path}",', body):
         raise ValueError(f'Review the old machine shell for {field}')
     renderer = casing[0].removesuffix('.recipeFluid()')
     return (f'    public static final MachineEntry<MachineDefinition> {field} = ProcessFitting.{method}()\n'

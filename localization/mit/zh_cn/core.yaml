@@ -13,6 +13,8 @@ block:
     mega_vacuum_drying_furnace: 真空干燥盘组
     molecular_oscillation_dehydrator: 分子振动单元
     giant_flotation_tank: 大流量曝气器
+    rare_earth_centrifugal: 稀土离心机
+    comprehensive_tombarthite_processing_facility: 稀土离心级联模块
     mana_to_source_converter: 魔力转源质转换器
     ancient_return_anchor: 返回主世界
     ev_me_eu_output: EV ME EU 输出接口
@@ -206,6 +208,17 @@ gtoceum_core:
     industrial_flotation_cell:
       extension:
         desc: 基础任务数由一项提升至八项，顶部扩展另计。可安装激光仓、加速仓和输入输出仓。
+  cascade:
+    banks: 每将八个钨钢齿轮箱替换为安普洛齿轮箱，即可增加一项独立任务。处理混合稀土时，至少预留 17 个空输出槽。
+    install: 在稀土离心机外壳上安装此模块和八个分级玻璃方块，启用激光供电。并行上限为 4 的最低玻璃等级次方，可用并行控制仓调低。
+    capacity: 安普洛齿轮箱 %s/%s · %s 项任务 · 每项 %s 并行
+    installed: 已安装级联模块 · 玻璃 %s/%s · 等级 %s
+    open: 未安装级联模块 · 玻璃 %s/%s · 等级 %s
+    need:
+      module: 使用激光供电或恢复级联任务需要安装稀土离心级联模块。
+      windows: 还需安装 %s 个分级玻璃方块。
+      grade: 请将全部八个玻璃方块恢复至 %s 级或更高。
+      rotors: 需要 %s 个安普洛齿轮箱。
   flotation:
     install: 顶部五个外壳中最多四个可替换为浮选矿池单元，每个单元增加一项任务。剩余位置可安装曝气器。用螺丝刀切换是否允许重复配方。
     aerator: 安装在工业浮选机顶部，使每项任务的并行数翻倍，每个额外浮选矿池单元可增加两项任务。侧面扩展模块可将基础任务数从一项提升至八项。
@@ -677,6 +690,7 @@ recipe_type:
     encapsulated_job: 封装产线
     extraction_job: 资源采集作业
     flotating_beneficiation: 泡沫浮选
+    rare_earth_centrifugal: 稀土离心
 
 advancement:
   gtoceum_core:

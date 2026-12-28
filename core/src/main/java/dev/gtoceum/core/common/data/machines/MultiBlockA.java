@@ -16,6 +16,7 @@ import cc.aoii.chemistry.machine.structure.IndustrialPlant;
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.multiblock.Predicates;
@@ -42,6 +43,8 @@ import dev.gtoceum.core.api.tooltip.TipRole;
 import dev.gtoceum.core.api.tooltip.Tips;
 import dev.gtoceum.core.common.chemistry.ChemicalPlantMachine;
 import dev.gtoceum.core.common.chemistry.CorePlants;
+import dev.gtoceum.core.common.chemistry.ProcessFitting;
+import dev.gtoceum.core.common.chemistry.RareEarthCentrifugeMachine;
 import dev.gtoceum.core.common.chemistry.VacuumDryerMachine;
 import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.data.translation.GTOMachineStories;
@@ -140,21 +143,18 @@ public final class MultiBlockA {
             .workableCasingRenderer(GtoceumCore.id("block/casings/antifreeze_heatproof_machine_casing"), GTCEu.id("block/multiblock/vacuum_freezer"))
             .register();
 
-    public static final MachineEntry<MultiblockMachineDefinition> RARE_EARTH_CENTRIFUGAL = CorePlants.create(IndustrialPlant.RARE_EARTH_CENTRIFUGAL, ElectricMultiblockMachine::new)
+    public static final MachineEntry<MultiblockMachineDefinition> RARE_EARTH_CENTRIFUGAL = CorePlants.create(IndustrialPlant.RARE_EARTH_CENTRIFUGAL, RareEarthCentrifugeMachine::new)
             .allRotation()
             .tips(GTOMachineStories.RareEarthCentrifugalTooltips)
             .parallelizableTooltips()
+            .tips(Component.translatable("gtoceum_core.cascade.banks"))
             .parallelizableOverclock()
             .block(GTBlocks.CASING_HSSE_STURDY)
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_sturdy_hsse"), GTCEu.id("block/multiblock/gcym/large_centrifuge"))
             .register();
 
-    public static final MachineEntry<MultiblockMachineDefinition> ADVANCED_RARE_EARTH_CENTRIFUGAL = CorePlants.create(IndustrialPlant.ADVANCED_RARE_EARTH_CENTRIFUGAL, TierCasingCrossRecipeMultiblockMachine.createGasTieredParallel())
-            .nonYAxisRotation()
+    public static final MachineEntry<MachineDefinition> ADVANCED_RARE_EARTH_CENTRIFUGAL = ProcessFitting.cascade()
             .tips(GTOMachineStories.ComprehensiveTombarthiteProcessingFacilityTooltips)
-            .glassParallelTooltips()
-            .laserTooltips()
-            .block(GTOBlocks.SPS_CASING)
             .workableCasingRenderer(GtoceumCore.id("block/casings/sps_casing"), GTCEu.id("block/multiblock/gcym/large_centrifuge"))
             .register();
 

@@ -114,6 +114,12 @@ to spend the same liquid. Use a resin to target one metal, or use the Rare Earth
 on enriched and diluted solution to collect a small dust of every oxide. Leave 17 output
 slots available for that centrifuge.
 
+All six centrifuge recipes work in the base machine. Each set of eight Amprosium Gearboxes
+in the core adds another independent feed. Fit the Rare Earth Cascade and eight tiered
+glass windows in the casing after Rare Earth Direct Separation Technology research.
+The controller accepts laser power once the cascade is complete. A Parallel Hatch can
+limit batch size. See the [capacity table](../../mods/gregtech-chemistry/README.md#expanding-the-rare-earth-centrifuge).
+
 The Laser Engraver and Dimensional Focus Engraving Array each accept a carbon nanite,
 a reusable Nether Star lens, 4,000 mB of the chosen liquid metal and 4,000 mB of P507.
 The 17 [resin columns](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/reaction/ResinColumn.java)

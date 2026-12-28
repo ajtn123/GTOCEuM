@@ -340,7 +340,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
             self.assertEqual(definitions.count(machine), 1)
             self.assertNotIn(f'MachineEntry<MultiblockMachineDefinition> {field} =', definitions)
             body = (f'    public static final MachineEntry<MultiblockMachineDefinition> {field} = '
-                    f'multiblock("{field.lower()}", "tank", factory)\n'
+                    f'multiblock("{chemistry.FITTING_PATHS.get(field, field.lower())}", "tank", factory)\n'
                     f'            .recipeTypes({", ".join(old_modes)})\n'
                     '            .tips(GTOMachineStories.Test)\n'
                     '            .workableCasingRenderer(shell, front).recipeFluid()\n'
@@ -356,6 +356,24 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertFalse((RECIPES / 'classified/DissolutionTreatment.java').exists())
         self.assertFalse(chemistry.needs_inputs('Dissolution'))
         self.assertNotIn('ProcessTanks.dissolve', (ADDON / 'StandaloneProcessing.java').read_text())
+
+    def test_separator_has_three_rotor_banks_and_enough_room_for_the_cascade(self):
+        patterns = RESOURCES / 'gtoceum_core/pattern'
+        centrifuge = mbs.read(patterns / 'rare_earth_centrifugal.mbs')
+        counts = Counter(''.join(row for layer in centrifuge.aisles for row in layer))
+        self.assertEqual(counts['c'], 3 * 8)
+        self.assertEqual(counts['b'] - 72 - 8 - 1, 8)  # free ports after glass and cascade
+        self.assertEqual(chemistry.plants()['RARE_EARTH_CENTRIFUGAL'][1], ['RARE_EARTH_CENTRIFUGAL_RECIPES'])
+        controller = (DATA / 'machines/MultiBlockA.java').read_text()
+        self.assertIn('IndustrialPlant.RARE_EARTH_CENTRIFUGAL, RareEarthCentrifugeMachine::new', controller)
+        path = 'comprehensive_tombarthite_processing_facility'
+        self.assertFalse((patterns / f'{path}.mbs').exists())
+        self.assertIn(f'fitting("{path}"', (CORE_JAVA / 'common/chemistry/ProcessFitting.java').read_text())
+        line = (RECIPES / 'classified/AssemblyLine.java').read_text()
+        craft = line.split(f'.recipeBuilder(CoreRecipes.id("{path}"))')[1].split('.save(')[0]
+        self.assertIn('.outputItems(MultiBlockA.ADVANCED_RARE_EARTH_CENTRIFUGAL.asItem())', craft)
+        self.assertIn('ResearchNode.require("rare_earth_processing")', craft)
+        self.assertIn('GTOTagPrefix.NANITES, GTOMaterials.Enderium, 4', craft)
 
     def test_flotation_roof_and_aerator_replace_the_giant_tank(self):
         self.assertEqual(chemistry.plants()['INDUSTRIAL_FLOTATION_CELL'][1],
