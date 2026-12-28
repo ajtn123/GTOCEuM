@@ -159,6 +159,17 @@ class ChemistryIntegrationTests(unittest.TestCase):
             if native.is_file():
                 self.assertIn(f'recipeBuilder("{name}")', native.read_text())
 
+    def test_silicone_circuit_moves_without_removing_the_research_loader(self):
+        source = 'processing/NewResearchSystem.java'
+        key = ('CHEMICAL_RECIPES', 'polydimethylsiloxane_from_silicon')
+        self.assertEqual({key}, chemistry.CATALOG_REPLACEMENTS[source])
+        unrelated = '        initResearch();\n'
+        original = (f'        {key[0]}.recipeBuilder(CoreRecipes.id("{key[1]}"))\n'
+                    '                .circuitMeta(2).save(CoreRecipes.output());\n\n' + unrelated)
+        self.assertEqual(chemistry.pack_recipes(source, original), unrelated)
+        self.assertTrue(chemistry.PACK_RECIPE.findall((RECIPES / source).read_text()))
+        self.assertNotIn(f'"{key[1]}"', (ADDON / 'base/ReactorRecipes.java').read_text())
+
     def test_formic_acid_uses_the_catalog_in_both_installations(self):
         key = ('CHEMICAL_RECIPES', 'formic_acid')
         self.assertIn(key, chemistry.CATALOG_REPLACEMENTS['MiscRecipe.java'])
@@ -396,7 +407,8 @@ class ChemistryIntegrationTests(unittest.TestCase):
         groups = re.findall(r'(\w+)\.init\(provider\);', fallback)
         self.assertTrue(groups)
         # The addon replaces these complete GT8 loaders through ReactionRecipes.base.
-        for moved in ('RareEarthRecipes', 'PlatGroupMetalsRecipes', 'PetrochemRecipes', 'PolymerRecipes'):
+        for moved in ('RareEarthRecipes', 'PlatGroupMetalsRecipes', 'PetrochemRecipes', 'PolymerRecipes',
+                      'AcidRecipes'):
             self.assertIn(moved, groups)
             groups.remove(moved)
         self.assertEqual(re.findall(r'(\w+)\.init\(provider\);', new), groups)

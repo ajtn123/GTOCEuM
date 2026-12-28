@@ -283,7 +283,7 @@ PROCESS_CALL = re.compile(r'book\.recipe\(([A-Z_0-9]+_RECIPES), "([a-z0-9_./-]+)
 PACK_RECIPE = re.compile(r'(?m)^        ([A-Z_0-9]+_RECIPES)\.recipeBuilder\(CoreRecipes\.id\("([a-z0-9_./-]+)"\)\)'
                          r'\s*\.[^;]+?\.save\(CoreRecipes\.output\(\)\);\n?')
 
-# Source identities retired by catalog rules. The circuit choices from MiscRecipe are already part
+# Source identities retired by catalog rules. The circuit choices from Core are already part
 # of the native plans. These IDs also cover GT8's automatic copies into the large reactor.
 CATALOG_REPLACEMENTS = {
     'MiscRecipe.java': {
@@ -297,6 +297,16 @@ CATALOG_REPLACEMENTS = {
         ('CHEMICAL_RECIPES', 'ethylene_from_ethanol'),
         ('CHEMICAL_RECIPES', 'vinyl_chloride_from_ethane'),
         ('CHEMICAL_RECIPES', 'styrene_from_ethylbenzene'),
+        ('CHEMICAL_RECIPES', 'methanol_from_monoxide'),
+        ('LARGE_CHEMICAL_RECIPES', 'iron_2_chloride'),
+        ('CHEMICAL_RECIPES', 'hypochlorous_acid'),
+        ('CHEMICAL_RECIPES', 'hypochlorous_acid_mercury'),
+        ('CHEMICAL_RECIPES', 'dimethylchlorosilane_from_chloromethane'),
+        ('CHEMICAL_RECIPES', 'benzene_from_biphenyl'),
+        ('CHEMICAL_RECIPES', 'polychlorinated_biphenyl'),
+    },
+    'processing/NewResearchSystem.java': {
+        ('CHEMICAL_RECIPES', 'polydimethylsiloxane_from_silicon'),
     },
     'classified/ReactionFurnace.java': {
         ('REACTION_FURNACE_RECIPES', 'carbon_dioxide'),
@@ -343,6 +353,15 @@ CATALOG_REPLACEMENTS = {
         ('CHEMICAL_RECIPES', 'iodine_containing_slurry'),
         ('CHEMICAL_RECIPES', 'titanium_tetrachloride_1'),
         ('CHEMICAL_RECIPES', 'titanium_tetrafluoride'),
+        *(('CHEMICAL_RECIPES', path) for path in (
+            'dimethylether', 'formaldehyde', 'formaldehyde_a', 'acetaldehyde', 'terephthalicacid',
+            'ethylanthraquinone', 'ethylanthrahydroquinone', 'hydrogen_peroxide',
+            'methylamine', 'sodium_hypochlorite_dust', 'dichloromethane',
+            'trimethylchlorosilane', 'para_benzoquinone',
+        )),
+        *(('LARGE_CHEMICAL_RECIPES', path) for path in (
+            'glycerol_a', 'siliconoil', 'hydroquinone',
+        )),
         *(('CHEMICAL_RECIPES', f'desulfurize_{feed}') for feed in (
             'heavy_fuel', 'light_fuel', 'naphtha', 'refinery_gas',
         )),

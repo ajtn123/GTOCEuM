@@ -335,13 +335,6 @@ public final class MiscRecipe {
                 .outputItems(PLASTIC_CIRCUIT_BOARD)
                 .save(CoreRecipes.output());
 
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("methanol_from_monoxide"))
-                .circuitMeta(1)
-                .inputFluids(Hydrogen, 4000)
-                .inputFluids(CarbonMonoxide, 1000)
-                .outputFluids(Methanol.getFluid(1000))
-                .duration(360).EUt(30).save(CoreRecipes.output());
-
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("vacuum_tube_plain"))
                 .inputItems(GLASS_TUBE)
                 .inputItems(bolt, Steel)
@@ -431,54 +424,6 @@ public final class MiscRecipe {
                 .inputFluids(PolychlorinatedBiphenyl, 750)
                 .inputFluids(GTOMaterials.CoolantLiquid, 250)
                 .outputFluids(PCBCoolant.getFluid(1000))
-                .save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("hypochlorous_acid_mercury"))
-                .circuitMeta(10)
-                .inputFluids(Mercury, 1000)
-                .inputFluids(Water, 10000)
-                .inputFluids(Chlorine, 10000)
-                .outputFluids(HypochlorousAcid.getFluid(10000))
-                .duration(600).EUt(VA[ULV]).save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("hypochlorous_acid"))
-                .circuitMeta(11)
-                .inputFluids(Water, 1000)
-                .inputFluids(Chlorine, 2000)
-                .outputFluids(DilutedHydrochloricAcid.getFluid(1000))
-                .outputFluids(HypochlorousAcid.getFluid(1000))
-                .duration(120).EUt(VA[LV]).save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("benzene_from_biphenyl"))
-                .circuitMeta(1)
-                .inputItems(dust, Biphenyl, 2)
-                .inputFluids(Hydrogen, 2000)
-                .outputFluids(Benzene.getFluid(2000))
-                .duration(400).EUt(VA[EV]).save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("polychlorinated_biphenyl"))
-                .circuitMeta(2)
-                .inputItems(dust, Biphenyl, 2)
-                .inputFluids(Chlorine, 4000)
-                .outputFluids(PolychlorinatedBiphenyl.getFluid(1000))
-                .outputFluids(HydrochloricAcid.getFluid(2000))
-                .duration(200).EUt(VH[HV]).save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("dimethylchlorosilane_from_chloromethane"))
-                .circuitMeta(1)
-                .inputItems(dust, Silicon)
-                .inputFluids(Chloromethane, 2000)
-                .outputFluids(Dimethyldichlorosilane.getFluid(1000))
-                .duration(240).EUt(96).save(CoreRecipes.output());
-
-        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("iron_2_chloride"))
-                .circuitMeta(1)
-                .inputFluids(Iron3Chloride, 2000)
-                .inputFluids(Chlorobenzene, 1000)
-                .outputFluids(Iron2Chloride.getFluid(2000))
-                .outputFluids(HydrochloricAcid.getFluid(1000))
-                .outputFluids(Dichlorobenzene.getFluid(1000))
-                .duration(400).EUt(VA[MV])
                 .save(CoreRecipes.output());
 
         MIXER_RECIPES.recipeBuilder(CoreRecipes.id("tantalum_carbide"))

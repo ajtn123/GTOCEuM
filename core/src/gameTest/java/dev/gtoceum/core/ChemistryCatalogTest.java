@@ -75,7 +75,7 @@ final class ChemistryCatalogTest {
                 h.assertTrue(inlet.size() == 1 && inlet.getFirst().getAmount() > 0
                                 && full % inlet.getFirst().getAmount() == 0, "Invalid distillery feed " + key);
                 // GT chooses a different scale for each cut. Compare like volumes, including solid recovery.
-                checkBatch(h, job, cut.batch(), cut.circuit(), null, full / inlet.getFirst().getAmount());
+                checkBatch(h, job, cut.batch(), cut.circuit(), List.of(), full / inlet.getFirst().getAmount());
             }
         }
     }
@@ -262,22 +262,35 @@ final class ChemistryCatalogTest {
                 .map(HeatCondition.class::cast).mapToInt(HeatCondition::threshold).findFirst().orElse(0);
         var rooms = job.conditions.stream().filter(CleanroomCondition.class::isInstance)
                 .map(CleanroomCondition.class::cast).map(CleanroomCondition::getCleanroom).toList();
-        var expectedRooms = route.environment().cleanroom() ? List.of(CleanroomType.CLEANROOM) : List.of();
+        var expectedRooms = route.conditions().cleanroom() ? List.of(CleanroomType.CLEANROOM) : List.of();
         h.assertTrue(plan.reaction().equals(job.data.getStringOr("chemistry_reaction", ""))
                         && route.direction().name().toLowerCase(Locale.ROOT)
                         .equals(job.data.getStringOr("chemistry_direction", ""))
                         && route.cost().ticks() == job.duration && route.cost().euPerTick() == job.getInputEUt().voltage()
                         && heat == job.data.getIntOr("ebf_temp", 0)
-                        && contact == route.environment().contactKelvin()
+                        && contact == route.conditions().contactKelvin()
                         && rooms.equals(expectedRooms)
                         && route.equipment().controlled() == job.conditions.stream().anyMatch(VesselCondition.class::isInstance),
                 "Wrong direction, cost or conditions for " + key);
-        checkBatch(h, job, plan.batch(), route.circuit(), plan.catalyst(), 1);
+        checkBatch(h, job, plan.batch(), route.circuit(), plan.catalysts(), 1);
     }
 
     private static void checkBatch(GameTestHelper h, GTRecipe job, Batch batch, int circuit,
-                                   Species.Portion catalyst, int factor) {
-        checkFluids(h, job.id, batch.inputs(), RecipeHelper.getInputFluids(job), factor);
+                                   List<Species.Portion> catalysts, int factor) {
+        var feeds = RecipeHelper.getInputFluids(job);
+        var tanks = job.getInputContents(FluidRecipeCapability.CAP);
+        int retained = 0;
+        for (var catalyst : catalysts) {
+            if (catalyst.species().form().solid()) continue;
+            var actual = feeds.get(retained++);
+            h.assertTrue(actual.getFluid() == fluid(catalyst.species()).getFluid() &&
+                    actual.getAmount() == catalyst.amount(), "Wrong retained fluid for " + job.id);
+        }
+        for (int i = 0; i < tanks.size(); i++) {
+            h.assertTrue((tanks.get(i).chance() == 0) == (i < retained),
+                    "Unexpected reusable fluid slot in " + job.id);
+        }
+        checkFluids(h, job.id, batch.inputs(), feeds.subList(retained, feeds.size()), factor);
         checkFluids(h, job.id, batch.outputs(), RecipeHelper.getOutputFluids(job), factor);
         var items = job.getInputContents(ItemRecipeCapability.CAP);
         int in = 0;
@@ -287,7 +300,8 @@ final class ChemistryCatalogTest {
                     ItemRecipeCapability.CAP.of(selector.content()).test(IntCircuitBehaviour.stack(circuit)),
                     "Wrong reusable circuit for " + job.id);
         }
-        if (catalyst != null) {
+        for (var catalyst : catalysts) {
+            if (!catalyst.species().form().solid()) continue;
             var item = items.get(in++);
             var ingredient = ItemRecipeCapability.CAP.of(item.content());
             var expected = solid(catalyst.species(), catalyst.amount());
@@ -356,6 +370,7 @@ final class ChemistryCatalogTest {
             case PURIFIED_ORE -> TagPrefix.crushedPurified;
             case CATALYST -> ChemicalForms.CATALYST;
             case ROD -> TagPrefix.rod;
+            case GEM -> TagPrefix.gem;
             case INGOT -> TagPrefix.ingot;
             case HOT_INGOT -> TagPrefix.ingotHot;
             default -> throw new AssertionError("Unexpected solid form " + substance.form());

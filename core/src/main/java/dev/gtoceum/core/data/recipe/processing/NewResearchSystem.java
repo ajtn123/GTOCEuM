@@ -51,15 +51,6 @@ public final class NewResearchSystem {
 
     public static void init() {
         // 重写配方
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("polydimethylsiloxane_from_silicon"))
-                .inputItems(dust, Silicon)
-                .inputFluids(HydrochloricAcid, 2000)
-                .inputFluids(Methanol, 2000)
-                .outputItems(dust, Polydimethylsiloxane, 3)
-                .outputFluids(DilutedHydrochloricAcid.getFluid(2000))
-                .circuitMeta(2)
-                .duration(480).EUt(96).save(CoreRecipes.output());
-
         ASSEMBLER_MODULE_RECIPES.recipeBuilder(CoreRecipes.id("obsidian_matr1x"))
                 .inputItems(GTOItems.COSMIC_PRINTED_CIRCUIT_BOARD, 8)
                 .inputItems(GTOItems.COSMIC_PROCESSING_CORE, 32)
