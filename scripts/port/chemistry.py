@@ -294,6 +294,7 @@ CATALOG_REPLACEMENTS = {
     },
     'classified/ReactionFurnace.java': {
         ('REACTION_FURNACE_RECIPES', 'carbon_dioxide'),
+        ('REACTION_FURNACE_RECIPES', 'iridium_dioxide_dust'),
         *(('REACTION_FURNACE_RECIPES', f'{metal}_dust') for metal in (
             'lanthanum', 'cerium', 'praseodymium', 'neodymium', 'promethium', 'samarium',
             'europium', 'gadolinium', 'terbium', 'dysprosium', 'holmium', 'erbium', 'thulium',

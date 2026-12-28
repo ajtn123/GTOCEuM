@@ -352,8 +352,9 @@ class ChemistryIntegrationTests(unittest.TestCase):
         groups = re.findall(r'(\w+)\.init\(provider\);', fallback)
         self.assertTrue(groups)
         # The addon replaces these complete GT8 loaders through ReactionRecipes.base.
-        self.assertIn('RareEarthRecipes', groups)
-        groups.remove('RareEarthRecipes')
+        for moved in ('RareEarthRecipes', 'PlatGroupMetalsRecipes'):
+            self.assertIn(moved, groups)
+            groups.remove(moved)
         self.assertEqual(re.findall(r'(\w+)\.init\(provider\);', new), groups)
         self.assertEqual(new.count('commonProcesses(provider);'), 1)
         self.assertEqual(new.count('ReactionRecipes.base(provider);'), 1)

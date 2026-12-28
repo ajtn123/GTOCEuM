@@ -230,6 +230,7 @@ final class ChemistryCatalogTest {
             case DISSOLUTION -> GTORecipeTypes.DISSOLUTION_TREATMENT_RECIPES;
             case RARE_EARTH_CENTRIFUGE -> GTORecipeTypes.RARE_EARTH_CENTRIFUGAL_RECIPES;
             case POLYMERIZER -> GTORecipeTypes.POLYMERIZATION_REACTOR_RECIPES;
+            case SOLIDIFIER -> GTRecipeTypes.FLUID_SOLIDFICATION_RECIPES;
             case ELECTROLYZER -> GTRecipeTypes.ELECTROLYZER_RECIPES;
             case DISTILLATION -> GTRecipeTypes.DISTILLATION_RECIPES;
             case BLAST_FURNACE -> GTRecipeTypes.BLAST_RECIPES;
