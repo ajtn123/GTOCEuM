@@ -15,6 +15,7 @@ block:
     giant_flotation_tank: High-Capacity Aerator
     rare_earth_centrifugal: Rare Earth Centrifuge
     comprehensive_tombarthite_processing_facility: Rare Earth Cascade
+    large_crystallization_chamber: Precision Cooling Section
     mana_to_source_converter: Mana-to-Source Converter
     ancient_return_anchor: Return to the Overworld
     ev_me_eu_output: EV ME EU Output Interface
@@ -208,6 +209,12 @@ gtoceum_core:
     industrial_flotation_cell:
       extension:
         desc: Raises base capacity from one to eight jobs before roof upgrades. Supports laser, acceleration and input/output hatches.
+  crystal:
+    install: Each seeded charge consumes its seed. The coils alone must reach the listed temperature. Replace the center of the roof with a Precision Cooling Section for parallel growth.
+    cooling: Fit in the center of the Crystallization Chamber roof to grow up to four crystals at once. An optional Parallel Hatch sets the limit instead.
+    basic: Coils %s K · Capacity %s · No precision cooling
+    precision: Coils %s K · Capacity %s · Precision cooling
+    need: Restore precision cooling and capacity for %s crystals to finish this batch.
   cascade:
     banks: Every eight Amprosium Gearboxes in place of Tungstensteel Gearboxes add one independent job. Allow at least 17 free output slots for the mixed feeds.
     install: Fit in the Rare Earth Centrifuge with eight tiered glass blocks to enable laser power. Each tier of the lowest glass grade quadruples capacity. Use a Parallel Hatch to set a lower limit.

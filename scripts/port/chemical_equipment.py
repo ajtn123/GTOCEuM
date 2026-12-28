@@ -186,6 +186,14 @@ HAND = {
             'D': 'GTMachines.HULL[GTValues.LV].asItem()',
             'E': 'new MaterialEntry(TagPrefix.pipeHugeFluid, GTMaterials.Gold)',
             'F': 'CustomTags.MV_CIRCUITS'}),
+    'large_crystallization_chamber': (
+        'ABA', 'CDC', 'EFE', {
+            'A': 'new MaterialEntry(TagPrefix.spring, GTMaterials.Naquadah)',
+            'B': 'GTItems.ELECTRIC_PUMP_LuV.asItem()',
+            'C': 'GTItems.FIELD_GENERATOR_LuV.asItem()',
+            'D': 'GTMachines.HULL[GTValues.LuV].asItem()',
+            'E': 'GTItems.SENSOR_LuV.asItem()',
+            'F': 'CustomTags.UV_CIRCUITS'}),
     'chemical_vapor_deposition': (
         'ABA', 'CDC', 'EFE', {
             'A': 'new MaterialEntry(TagPrefix.pipeTinyFluid, GTMaterials.Polytetrafluoroethylene)',

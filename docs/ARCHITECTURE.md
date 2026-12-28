@@ -66,7 +66,7 @@ heat condition reads the fitted coil and paid point. Without Chemistry the origi
 structure, HV craft and overclocking remain in GT8.
 
 [ProcessFitting](../core/src/main/java/dev/gtoceum/core/common/chemistry/ProcessFitting.java)
-registers the leaching lid and manifold, flotation aerator, rare earth cascade and two dryer upgrades as single-vessel parts.
+registers the leaching lid and manifold, flotation aerator, rare earth cascade, precision cooling section and two dryer upgrades as single-vessel parts.
 Chemistry defines thirteen [flotation feeds](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/reaction/FlotationFeed.java).
 Core adds [two later treatments](../core/src/main/java/dev/gtoceum/core/common/recipe/FlotationReagents.java)
 per feed when building the catalog, and provides the milled ore prefix during recipe registration.

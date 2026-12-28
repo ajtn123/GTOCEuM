@@ -23,6 +23,7 @@ import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.machines.ExResearchMachines;
 import dev.gtoceum.core.common.data.machines.MultiBlockA;
 import dev.gtoceum.core.common.data.machines.MultiBlockB;
+import dev.gtoceum.core.common.data.machines.MultiBlockG;
 import dev.gtoceum.core.common.data.machines.MultiBlockH;
 import dev.gtoceum.core.common.machine.multiblock.electric.processing.IndustrialFlotationCellMachine;
 import dev.gtoceum.core.common.recipe.CoreChemistry;
@@ -139,7 +140,6 @@ public enum CorePlants implements IndustrialPlant.Platform {
             case AMPROSIUM_PIPE_CASING -> GTOBlocks.AMPROSIUM_PIPE_CASING.get();
             case ANTIFREEZE_HEATPROOF_MACHINE_CASING -> GTOBlocks.ANTIFREEZE_HEATPROOF_MACHINE_CASING.get();
             case BIOLOGICAL_MECHANICAL_CASING -> GTOBlocks.BIOLOGICAL_MECHANICAL_CASING.get();
-            case BORON_CARBIDE_CERAMIC_RADIATION_RESISTANT_MECHANICAL_CUBE -> GTOBlocks.BORON_CARBIDE_CERAMIC_RADIATION_RESISTANT_MECHANICAL_CUBE.get();
             case COBALT_OXIDE_CERAMIC_STRONG_THERMALLY_CONDUCTIVE_MECHANICAL_BLOCK -> GTOBlocks.COBALT_OXIDE_CERAMIC_STRONG_THERMALLY_CONDUCTIVE_MECHANICAL_BLOCK.get();
             case CONTAINMENT_FIELD_GENERATOR -> GTOBlocks.CONTAINMENT_FIELD_GENERATOR.get();
             case COOLANT_PIPE_CASING -> GTOBlocks.COOLANT_PIPE_CASING.get();
@@ -166,7 +166,6 @@ public enum CorePlants implements IndustrialPlant.Platform {
             case LOW_TEMPERATURE_FUEL_PIPE_CASING -> GTOBlocks.LOW_TEMPERATURE_FUEL_PIPE_CASING.get();
             case MACHINING_CONTROL_CASING_MK2 -> GTOBlocks.MACHINING_CONTROL_CASING_MK2.get();
             case MACHINING_CONTROL_CASING_MK3 -> GTOBlocks.MACHINING_CONTROL_CASING_MK3.get();
-            case MAGNESIUM_OXIDE_CERAMIC_HIGH_TEMPERATURE_INSULATION_MECHANICAL_BLOCK -> GTOBlocks.MAGNESIUM_OXIDE_CERAMIC_HIGH_TEMPERATURE_INSULATION_MECHANICAL_BLOCK.get();
             case MAGTECH_CASING -> GTOBlocks.MAGTECH_CASING.get();
             case MOLECULAR_CASING -> GTOBlocks.MOLECULAR_CASING.get();
             case NAQUADAH_ALLOY_CASING -> GTOBlocks.NAQUADAH_ALLOY_CASING.get();
@@ -223,6 +222,7 @@ public enum CorePlants implements IndustrialPlant.Platform {
             case VIBRATION_UNIT -> MultiBlockB.MOLECULAR_OSCILLATION_DEHYDRATOR.get();
             case FLOTATION_AERATOR -> MultiBlockH.GIANT_FLOTATION_TANK.get();
             case RARE_EARTH_CASCADE -> MultiBlockA.ADVANCED_RARE_EARTH_CENTRIFUGAL.get();
+            case PRECISION_COOLING -> MultiBlockG.LARGE_CRYSTALLIZATION_CHAMBER.get();
             case VACUUM_INTERFACE -> GTOMachines.VACUUM_INTERFACE.get();
             case ENERGY_DATA_HOLDER -> ExResearchMachines.ENERGY_DATA_HOLDER.get();
             case HEAT_HATCH -> GTOMachines.HEAT_HATCH.get();

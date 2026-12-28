@@ -23,6 +23,7 @@ import dev.gtoceum.core.MachinePortTest;
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.api.machine.multiblock.*;
 import dev.gtoceum.core.common.chemistry.ChemicalPlantMachine;
+import dev.gtoceum.core.common.chemistry.CrystallizationMachine;
 import dev.gtoceum.core.common.chemistry.ProcessFitting;
 import dev.gtoceum.core.common.chemistry.RareEarthCentrifugeMachine;
 import dev.gtoceum.core.common.chemistry.VacuumDryerMachine;
@@ -717,6 +718,76 @@ public final class FactoryLines {
         if (types.size() != 17 || logic.isActive()) throw new IllegalStateException("Expected 17 distinct fractions");
     }
 
+    /** A hot charge retains its seeds across a cooling repair, but a cold chamber must leave them untouched. */
+    private void crystals() {
+        var def = MultiBlockG.CRYSTALLIZATION_CHAMBER.get();
+        var pos = new BlockPos(762, 232, 676);
+        level.setBlockAndUpdate(pos, def.getBlock().defaultBlockState());
+        var host = (CrystallizationMachine) MachinePortTest.formPlaced(level, def, pos, false);
+        host.setOwnerUUID(owner);
+        if (!host.isFormed()) throw new IllegalStateException("Crystal preview " + host.getDefaultPatternState().getErrors());
+        var roof = pos.relative(host.getFrontFacing().getOpposite(), 2).above(4);
+        var shell = GTBlocks.CASING_STEEL_SOLID.get();
+        var cooler = MultiBlockG.LARGE_CRYSTALLIZATION_CHAMBER.get().getBlock();
+        var coils = new ArrayList<BlockPos>();
+        var sockets = new ArrayList<BlockPos>();
+        for (var entry : host.getDefaultPatternState().getCache().long2ObjectEntrySet()) {
+            var p = BlockPos.of(entry.getLongKey());
+            var state = entry.getValue().getBlockState();
+            if (state.getBlock() instanceof com.gregtechceu.gtceu.common.block.CoilBlock) coils.add(p);
+            if (!p.equals(roof) && !p.equals(pos) && (state.is(shell) || MetaMachine.getMachine(level, p) != null))
+                sockets.add(p);
+        }
+        if (coils.size() != 16 || sockets.size() < 5) throw new IllegalStateException("Crystal sockets");
+        var ports = new Block[] { GTMachines.ITEM_IMPORT_BUS[GTValues.IV].get().getBlock(),
+                GTMachines.ITEM_EXPORT_BUS[GTValues.IV].get().getBlock(),
+                GTMachines.FLUID_IMPORT_HATCH_4X[GTValues.IV].get().getBlock(),
+                GTMachines.ENERGY_INPUT_HATCH[GTValues.IV].get().getBlock(),
+                GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock(), shell };
+        host.invalidateStructure();
+        for (int i = 0; i < sockets.size(); i++)
+            level.setBlockAndUpdate(sockets.get(i), ports[Math.min(i, ports.length - 1)].defaultBlockState());
+        for (var coil : coils) level.setBlockAndUpdate(coil, GTBlocks.COIL_CUPRONICKEL.get().defaultBlockState());
+        level.setBlockAndUpdate(roof, shell.defaultBlockState());
+        host.checkAndFormStructure();
+        if (!host.isFormed() || host.getParallelLimit() != 1) throw new IllegalStateException("Basic crystal capacity");
+        var batch = recipe("crystallization/ruby");
+        var logic = host.getRecipeLogic();
+        var items = input(host).getInventory().storage;
+        items.setStackInSlot(0, ChemicalHelper.get(GTOTagPrefix.CRYSTAL_SEED, GTMaterials.Ruby, 2));
+        items.setStackInSlot(1, ChemicalHelper.get(TagPrefix.dust, GTMaterials.Chromium, 2));
+        var feed = part(host, FluidHatchPartMachine.class).tank;
+        feed.setFluidInTank(0, GTMaterials.Aluminium.getFluid(864));
+        feed.setFluidInTank(1, GTMaterials.Oxygen.getFluid(8000));
+        host.getEnergyContainer().changeEnergy(host.getEnergyContainer().getEnergyCapacity());
+        if (host.rejectRecipe(batch) == null || logic.checkMatchedRecipeAvailable(batch) ||
+                items.getStackInSlot(0).getCount() != 2 || feed.getFluidInTank(0).getAmount() != 864)
+            throw new IllegalStateException("Cold crystal chamber charged ruby inputs");
+        host.invalidateStructure();
+        for (var coil : coils) level.setBlockAndUpdate(coil, GTBlocks.COIL_KANTHAL.get().defaultBlockState());
+        level.setBlockAndUpdate(roof, cooler.defaultBlockState());
+        host.checkAndFormStructure();
+        host.getEnergyContainer().changeEnergy(host.getEnergyContainer().getEnergyCapacity());
+        if (!host.isFormed() || host.getParallelLimit() != 4 || !logic.checkMatchedRecipeAvailable(batch) ||
+                !items.getStackInSlot(0).isEmpty() || !items.getStackInSlot(1).isEmpty() ||
+                !feed.getFluidInTank(0).isEmpty() || !feed.getFluidInTank(1).isEmpty())
+            throw new IllegalStateException("Two-seed ruby charge " + logic.getBestFailureReason());
+        logic.serverTick();
+        int progress = logic.getProgress();
+        replacePart(host, roof, shell);
+        logic.serverTick();
+        if (progress <= 0 || !logic.isWaiting() || logic.getProgress() != progress)
+            throw new IllegalStateException("Cooling repair must pause both crystals");
+        replacePart(host, roof, cooler);
+        for (int tick = 0; tick <= batch.duration && logic.isActive(); tick++) {
+            host.getEnergyContainer().changeEnergy(host.getEnergyContainer().getEnergyCapacity());
+            logic.serverTick();
+        }
+        var gems = bus(host, GTValues.IV, IO.OUT).getInventory().storage.getStackInSlot(0);
+        if (!net.minecraft.world.item.ItemStack.matches(gems, ChemicalHelper.get(GTOTagPrefix.ARTIFICIAL_GEM,
+                GTMaterials.Ruby, 2)) || logic.isActive()) throw new IllegalStateException("Ruby growth " + gems);
+    }
+
     public void check() {
         var bus = GTMachines.ITEM_IMPORT_BUS[GTValues.IV].get().getBlock();
         var output = GTMachines.ITEM_EXPORT_BUS[GTValues.IV].get().getBlock();
@@ -759,6 +830,7 @@ public final class FactoryLines {
         complex();
         drying(flotation());
         rareEarths();
+        crystals();
         GtoceumCore.LOGGER.info("Powered encapsulation, Chemical Plant and linked Chemical Complex chambers passed");
         var star = form(GeneratorMultiblock.ANNIHILATE_GENERATOR.get(), new BlockPos(1024, 196, 1024),
                 "annihilate_generator", 'N', 'K', bus, output, GTOMachines.WIRELESS_ENERGY_INTERFACE_HATCH.get().getBlock(),

@@ -50,6 +50,7 @@ final class ChemistryCraftTest {
         hand(h, "reaction_furnace", MultiBlockB.REACTION_FURNACE.asStack());
         hand(h, "liquefaction_furnace", MultiBlockB.LIQUEFACTION_FURNACE.asStack());
         hand(h, "crystallization_chamber", MultiBlockG.CRYSTALLIZATION_CHAMBER.asStack());
+        hand(h, "large_crystallization_chamber", MultiBlockG.LARGE_CRYSTALLIZATION_CHAMBER.asStack());
         hand(h, "chemical_vapor_deposition", MultiBlockC.CHEMICAL_VAPOR_DEPOSITION.asStack());
         controllers(h, GTRecipeTypes.ASSEMBLER_RECIPES, "wood_distillation", "dissolving_tank",
                 "digestion_tank", "vacuum_drying_furnace", "petrochemical_plant", "rare_earth_centrifugal");

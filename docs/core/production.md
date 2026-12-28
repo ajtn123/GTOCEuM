@@ -32,7 +32,7 @@ The greenhouse works by the weakest light over its nine plants. Darkness stops i
 
 ## Chemical controller costs
 
-The five hand crafts, six Assembler jobs and seventeen Assembly Line jobs in the
+The six hand crafts, six Assembler jobs and seventeen Assembly Line jobs in the
 [controller table](../../scripts/port/chemical_equipment.py) use hulls, casings and working parts.
 Each hand craft needs one circuit. The larger controllers keep their process fluids, research,
 assembly voltage and build time. The structure still determines how much work they can do.
@@ -43,6 +43,7 @@ assembly voltage and build time. The structure still determines how much work th
 | Gas Compressor | LV hull, piston, regulators, large steel pipework and dense steel plates |
 | Reaction Furnace | MV hull and circuit, two Cupronickel coils, LV motor and two Gold Drums |
 | Crystallization Chamber | LV hull and pump, MV circuit and regulators, two Cupronickel coils and gold pipes |
+| Precision Cooling Section | LuV hull, pump, sensors and field generators, Naquadah springs and a UV circuit |
 | Chemical Vapor Deposition | HV hull, circuit and regulators, PTFE and Tungsten Carbide pipes |
 | Chemical Plant | Two LuV circuits and motors, inert and pipe casings, environment control research |
 | High Temperature Reaction Hub | Heatproof casings, coils, UHV pumps, field generators and sensors, UIV circuits, coolant cells and ceramic flakes |
@@ -166,6 +167,19 @@ Select digestion mode. The block above the roof vent deals heat damage. A Leachi
 advanced ports, independent feeds and coil scaling after laser reaction adjuster research. Its Assembly Line
 craft uses pumps, motors, regulators, robot arms and a field generator directly. It retains the two plasmas,
 the solder and the high durability compound steel. See the [placement guide](../../mods/gregtech-chemistry/README.md#fitting-the-leaching-tank).
+
+## Crystallization Chamber
+
+Use the [growth table](../../mods/gregtech-chemistry/README.md#growing-crystals) to choose the seed,
+melt and coil grade. Cupronickel handles the first silicon boule on circuit 1. Ruby and Sapphire
+need at least 2,400 K. Increasing voltage cannot replace the coil upgrade.
+
+Replace the middle steel block on the roof with a Precision Cooling Section for up to four
+simultaneous charges of one recipe. A Parallel Hatch in the ordinary casing sets the limit
+on the upgraded chamber. Leave the energy and hatch extension in place if you already use it.
+A paid batch waits if the coils become too cold or its parallel capacity falls below the
+number of charges in progress. Repair the chamber to continue. Four cooling sections also
+go into the Crystal Builder.
 
 ## Industrial Flotation Cell
 

@@ -83,6 +83,7 @@ PROCESS_FITTINGS = {
     'MOLECULAR_OSCILLATION_DEHYDRATOR': ('vibrationUnit', ['DEHYDRATOR_RECIPES']),
     'GIANT_FLOTATION_TANK': ('aerator', ['FLOTATING_BENEFICIATION_RECIPES']),
     'ADVANCED_RARE_EARTH_CENTRIFUGAL': ('cascade', ['RARE_EARTH_CENTRIFUGAL_RECIPES']),
+    'LARGE_CRYSTALLIZATION_CHAMBER': ('cooling', ['CRYSTALLIZATION_RECIPES']),
 }
 FITTING_PATHS = {
     'ADVANCED_RARE_EARTH_CENTRIFUGAL': 'comprehensive_tombarthite_processing_facility',
@@ -94,12 +95,14 @@ def process_fitting(field, body, modes):
     story = re.search(r'\.tips\(GTOMachineStories\.\w+\)', body)
     casing = re.search(r'\.workableCasingRenderer\([^\n]+\)', body)
     path = FITTING_PATHS.get(field, field.lower())
-    if modes != expected or not story or not casing or not re.search(rf'multiblock\(\s*"{path}",', body):
+    if modes != expected or not casing or not re.search(rf'multiblock\(\s*"{path}",', body):
         raise ValueError(f'Review the old machine shell for {field}')
+    if not story and field != 'LARGE_CRYSTALLIZATION_CHAMBER':
+        raise ValueError(f'Review the old machine story for {field}')
+    lore = f'            {story[0]}\n' if story else ''
     renderer = casing[0].removesuffix('.recipeFluid()')
     return (f'    public static final MachineEntry<MachineDefinition> {field} = ProcessFitting.{method}()\n'
-            f'            {story[0]}\n'
-            f'            {renderer}\n'
+            f'{lore}            {renderer}\n'
             '            .register();')
 
 
@@ -322,6 +325,7 @@ RETIRED_LOADERS = {
     'classified/Dehydrator.java',
     'classified/VacuumDrying.java',
     'classified/FlotatingBeneficiation.java',
+    'classified/Crystallization.java',
     'classified/FluidHeater.java',
     'classified/Desulfurizer.java',
     'classified/HeatExchanger.java',

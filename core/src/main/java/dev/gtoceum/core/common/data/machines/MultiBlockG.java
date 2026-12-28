@@ -17,6 +17,7 @@ import cc.aoii.chemistry.machine.structure.IndustrialPlant;
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.data.*;
@@ -40,6 +41,8 @@ import dev.gtoceum.core.api.tooltip.StatKind;
 import dev.gtoceum.core.api.tooltip.TipRole;
 import dev.gtoceum.core.api.tooltip.Tips;
 import dev.gtoceum.core.common.chemistry.CorePlants;
+import dev.gtoceum.core.common.chemistry.CrystallizationMachine;
+import dev.gtoceum.core.common.chemistry.ProcessFitting;
 import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.data.translation.GTOMachineStories;
 import dev.gtoceum.core.common.data.translation.GTOMachineTooltips;
@@ -91,20 +94,17 @@ public final class MultiBlockG {
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_coke_bricks"), GTCEu.id("block/multiblock/coke_oven"))
             .register();
 
-    public static final MachineEntry<MultiblockMachineDefinition> CRYSTALLIZATION_CHAMBER = CorePlants.create(IndustrialPlant.CRYSTALLIZATION_CHAMBER, CoilMultiblockMachine.createCoilMachine(false, true))
+    public static final MachineEntry<MultiblockMachineDefinition> CRYSTALLIZATION_CHAMBER = CorePlants.create(IndustrialPlant.CRYSTALLIZATION_CHAMBER, CrystallizationMachine::new)
             .nonYAxisRotation()
             .tips(GTOMachineStories.CrystallizationChamberTooltips)
+            .tips(Component.translatable("gtoceum_core.crystal.install"))
             .overclock()
             .moduleTooltips(ACCELERATE_HATCH, EXTRA_ENERGY_HATCH)
             .block(GTBlocks.CASING_STEEL_SOLID)
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_solid_steel"), GTCEu.id("block/multiblock/large_chemical_reactor"))
             .register();
 
-    public static final MachineEntry<MultiblockMachineDefinition> LARGE_CRYSTALLIZATION_CHAMBER = CorePlants.create(IndustrialPlant.LARGE_CRYSTALLIZATION_CHAMBER, CoilMultiblockMachine.createCoilMachine(false, true))
-            .nonYAxisRotation()
-            .parallelizableTooltips()
-            .parallelizableOverclock()
-            .block(GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING)
+    public static final MachineEntry<MachineDefinition> LARGE_CRYSTALLIZATION_CHAMBER = ProcessFitting.cooling()
             .workableCasingRenderer(GTCEu.id("block/casings/gcym/high_temperature_smelting_casing"), GTCEu.id("block/multiblock/large_chemical_reactor"))
             .register();
 

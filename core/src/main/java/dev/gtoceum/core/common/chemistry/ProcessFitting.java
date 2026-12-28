@@ -52,6 +52,11 @@ public final class ProcessFitting extends MultiblockPartMachine {
                 .tooltipsKey("gtoceum_core.cascade.install");
     }
 
+    public static GTOMachineBuilder cooling() {
+        return fitting("large_crystallization_chamber", GTValues.UV, Hatch.PRECISION_COOLING)
+                .tooltipsKey("gtoceum_core.crystal.cooling");
+    }
+
     private static GTOMachineBuilder fitting(String id, int tier, Hatch type) {
         return new GTOMachineBuilder(CoreRegistration.REGISTRATE.machine(id, info -> new ProcessFitting(info, type))
                 .rotationState(RotationState.NON_Y_AXIS).allowExtendedFacing(true)

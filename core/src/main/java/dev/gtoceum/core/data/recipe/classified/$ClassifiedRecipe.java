@@ -133,8 +133,7 @@ public final class $ClassifiedRecipe {
         cc.aoii.chemistry.recipe.VaporDeposition.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         SuperMaterialForge.init();
         ElectricCooking.init();
-        cc.aoii.chemistry.recipe.CrystalGrowth.register(CoreChemistry.book(), CoreReagents.INSTANCE);
-        Crystallization.init();
+        cc.aoii.chemistry.recipe.CrystalGrowth.register(CoreChemistry.book());
         BiochemicalExtraction.init();
         cc.aoii.chemistry.recipe.BiochemicalReactions.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         BiochemicaReaction.init();

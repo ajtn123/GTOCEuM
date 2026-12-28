@@ -23,6 +23,10 @@ import dev.gtoceum.core.common.recipe.condition.DryingCondition;
 import dev.gtoceum.core.common.recipe.condition.HeatCondition;
 import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
+import org.jetbrains.annotations.Nullable;
 
 import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
 
@@ -32,7 +36,11 @@ public final class CoreChemistry {
 
     // First used after registration. Only registry keys survive a reload, never the writer or live stacks.
     private static final class Programs {
-        static final ReactionCatalog CATALOG = Reactions.withPackMaterials(key -> (switch (key) {
+        private static @Nullable Identifier optional(@Nullable Item item) {
+            return item == null ? null : BuiltInRegistries.ITEM.getKey(item);
+        }
+
+        static final ReactionCatalog CATALOG = Reactions.withPackMaterials(key -> java.util.Objects.toString(switch (key) {
             case TRINIUM_COMPOUND -> GTOMaterials.TriniumCompound.getId();
             case RAW_ALUMINUM -> GTOItems.RAW_ALUMINUM.getId();
             case METAL_COMPOUND_PARTICLES -> GTOMaterials.MetalCompoundParticles.getId();
@@ -56,6 +64,20 @@ public final class CoreChemistry {
             case BIOWARE_CIRCUIT_BOARD -> GTOItems.BIOWARE_CIRCUIT_BOARD.getId();
             case BIOWARE_PRINTED_CIRCUIT_BOARD -> GTOItems.BIOWARE_PRINTED_CIRCUIT_BOARD.getId();
             case GRAPHENE_IRON_PLATE -> GTOItems.GRAPHENE_IRON_PLATE.getId();
+            case ELECTRONIC_GRADE_SILICON -> GTOMaterials.ElectronicGradeSilicon.getId();
+            case ULTRA_HIGH_PURITY_SILICON -> GTOMaterials.UltraHighPuritySilicon.getId();
+            case HIGH_PURITY_SINGLE_CRYSTAL_SILICON -> GTOItems.HIGH_PURITY_SINGLE_CRYSTAL_SILICON.getId();
+            case VIBRANT_ALLOY -> GTOMaterials.VibrantAlloy.getId();
+            case ENDER_CRYSTAL -> GTOItems.ENDER_CRYSTAL.getId();
+            case LEPTON_TRAP_CRYSTAL -> GTOItems.LEPTON_TRAP_CRYSTAL.getId();
+            case ELECTRON_SOURCE -> GTOItems.ELECTRON_SOURCE.getId();
+            case PERIODICALLY_POLED_LITHIUM_NIOBATE_BOULE -> GTOItems.PERIODICALLY_POLED_LITHIUM_NIOBATE_BOULE.getId();
+            case TARANIUM_BOULE -> GTOItems.TARANIUM_BOULE.getId();
+            case SIC_WIDE_BANDGAP_SEMICONDUCTOR_SINGLE_CRYSTAL -> GTOItems.SIC_WIDE_BANDGAP_SEMICONDUCTOR_SINGLE_CRYSTAL.getId();
+            case GERMANIUM_DOPED_SINGLE_CRYSTAL_SILICON -> GTOItems.GERMANIUM_DOPED_SINGLE_CRYSTAL_SILICON.getId();
+            case SOUL_CRYSTAL -> GTOMaterials.SoulCrystal.getId();
+            case SOUL_SHELF -> optional(CoreRecipes.soulShelf());
+            case ECHO_GRASS -> optional(CoreRecipes.echoGrass());
             case NANO_SCALE_TUNGSTEN -> GTOMaterials.NanoScaleTungsten.getId();
             case TRINIUM_COMPOUND_FRONT -> GTOMaterials.TriniumCompoundFront.getId();
             case FLUORITE -> GTOMaterials.Fluorite.getId();
@@ -94,7 +116,7 @@ public final class CoreChemistry {
             case SEPARATION_ELECTROMAGNET -> GTOItems.SEPARATION_ELECTROMAGNET.getId();
             case PROTONATED_FULLERENE_SIEVING_MATRIX -> GTOItems.PROTONATED_FULLERENE_SIEVING_MATRIX.getId();
             case SATURATED_FULLERENE_SIEVING_MATRIX -> GTOItems.SATURATED_FULLERENE_SIEVING_MATRIX.getId();
-        }).toString(), FlotationReagents::register);
+        }, null), FlotationReagents::register);
     }
 
     public static ReactionCatalog catalog() {
@@ -105,6 +127,8 @@ public final class CoreChemistry {
         return new RecipeBook(CoreRecipes.output(), GtoceumCore.ID, CoreChemistry::machine, CoreChemistry::requirements,
                 catalog(), form -> switch (form) {
                     case FLAKE -> GTOTagPrefix.FLAKES;
+                    case CRYSTAL_SEED -> GTOTagPrefix.CRYSTAL_SEED;
+                    case ARTIFICIAL_GEM -> GTOTagPrefix.ARTIFICIAL_GEM;
                     case MILLED -> GTOTagPrefix.MILLED;
                     default -> ReactionRecipes.itemPrefix(form);
                 });

@@ -842,15 +842,6 @@ def biochemical_reaction(text):
     return text
 
 
-@after('classified/Crystallization.java')
-def crystallization(text):
-    text = guard(text, ['CRYSTALLIZATION:soul_crystal'],
-                 'CoreRecipes.soulShelf() != null && CoreRecipes.echoGrass() != null')
-    return replace(text, {'.notConsumable("apotheosis:soul_touched_sculkshelf")':
-                          '.notConsumable(CoreRecipes.soulShelf())',
-                          'RegistriesUtils.getItem("deeperdarker:echo_soil")': 'CoreRecipes.echoGrass()'})
-
-
 @after('classified/ArcGenerator.java')
 def arc_generator(text):
     # The staged pack has Botania Revived. Only register the industrial route if its ingredient exists.

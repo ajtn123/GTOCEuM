@@ -357,6 +357,26 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertFalse(chemistry.needs_inputs('Dissolution'))
         self.assertNotIn('ProcessTanks.dissolve', (ADDON / 'StandaloneProcessing.java').read_text())
 
+    def test_cooling_section_stays_a_part_of_the_seeded_chamber(self):
+        self.assertEqual(chemistry.plants()['CRYSTALLIZATION_CHAMBER'][1], ['CRYSTALLIZATION_RECIPES'])
+        self.assertFalse(chemistry.needs_inputs('CrystalGrowth'))
+        self.assertIn('classified/Crystallization.java', chemistry.RETIRED_LOADERS)
+        self.assertNotIn('Crystallization.init();', (RECIPES / 'classified/$ClassifiedRecipe.java').read_text())
+        bridge = (CORE_JAVA / 'common/recipe/CoreChemistry.java').read_text()
+        self.assertIn('optional(CoreRecipes.soulShelf())', bridge)
+        self.assertIn('optional(CoreRecipes.echoGrass())', bridge)
+        self.assertFalse((RESOURCES / 'gtoceum_core/pattern/large_crystallization_chamber.mbs').exists())
+        controller = (DATA / 'machines/MultiBlockG.java').read_text()
+        self.assertIn('IndustrialPlant.CRYSTALLIZATION_CHAMBER, CrystallizationMachine::new', controller)
+        self.assertIn('gtoceum_core.crystal.install', controller)
+        casing = (chemistry.JAVA / 'machine/structure/SeparationStructures.java').read_text()
+        self.assertEqual(casing.count('" aPa "'), 1)
+        self.assertEqual(casing.count('parts.hatch(Hatch.PRECISION_COOLING)'), 1)
+        self.assertIn('.inputItems(MultiBlockG.LARGE_CRYSTALLIZATION_CHAMBER.asItem(), 4)',
+                      (RECIPES / 'classified/AssemblyLine.java').read_text())
+        craft = (RECIPES / 'classified/Vanilla.java').read_text().split('id("large_crystallization_chamber")')[1]
+        self.assertNotIn('MultiBlockG.CRYSTALLIZATION_CHAMBER.', craft.split(';')[0])
+
     def test_separator_has_three_rotor_banks_and_enough_room_for_the_cascade(self):
         patterns = RESOURCES / 'gtoceum_core/pattern'
         centrifuge = mbs.read(patterns / 'rare_earth_centrifugal.mbs')
@@ -494,7 +514,8 @@ class ChemistryIntegrationTests(unittest.TestCase):
         source = (RECIPES / file).read_text()
         self.assertEqual(chemical_equipment.apply(file, source), source)
         tiers = {'liquefaction_furnace': 'LV', 'reaction_furnace': 'MV', 'gas_compressor': 'LV',
-                 'crystallization_chamber': 'MV', 'chemical_vapor_deposition': 'HV'}
+                 'crystallization_chamber': 'MV', 'large_crystallization_chamber': 'UV',
+                 'chemical_vapor_deposition': 'HV'}
         self.assertEqual(set(tiers), set(chemical_equipment.HAND))
         for name, (*grid, parts) in chemical_equipment.HAND.items():
             self.assertEqual(len(grid), 3)

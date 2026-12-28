@@ -435,6 +435,10 @@ def multiblock_f(text):
 
 @adapted('machines/MultiBlockG.java')
 def multiblock_g(text):
+    text = add_import(text, 'dev.gtoceum.core.common.chemistry.CrystallizationMachine')
+    text = in_definition(text, 'CRYSTALLIZATION_CHAMBER', {
+        'CoilMultiblockMachine.createCoilMachine(false, true)': 'CrystallizationMachine::new',
+        '.overclock()': '.tips(Component.translatable("gtoceum_core.crystal.install"))\n            .overclock()'})
     text = modifiers(text, POLYMERIZATION_REACTOR='.recipeModifier(ProductionModifiers.coilDiscount(0.5))')
     text = optional_blocks(text, 'FARMLAND', 'farmersdelight:rich_soil')
     text = optional_blocks(text, 'BARRIER', 'ars_nouveau:smooth_sourcestone', 'botania:mana_glass')

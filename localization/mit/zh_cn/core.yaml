@@ -15,6 +15,7 @@ block:
     giant_flotation_tank: 大流量曝气器
     rare_earth_centrifugal: 稀土离心机
     comprehensive_tombarthite_processing_facility: 稀土离心级联模块
+    large_crystallization_chamber: 精密冷却模块
     mana_to_source_converter: 魔力转源质转换器
     ancient_return_anchor: 返回主世界
     ev_me_eu_output: EV ME EU 输出接口
@@ -208,6 +209,12 @@ gtoceum_core:
     industrial_flotation_cell:
       extension:
         desc: 基础任务数由一项提升至八项，顶部扩展另计。可安装激光仓、加速仓和输入输出仓。
+  crystal:
+    install: 需要晶种的配方每份消耗一颗晶种。线圈本身须达到配方温度。用精密冷却模块替换顶部正中央的方块即可并行生长。
+    cooling: 安装在结晶器顶部正中央，最多可同时生长四颗晶体。另装并行控制仓后，并行上限由控制仓设定。
+    basic: 线圈 %s K · 并行上限 %s · 未安装精密冷却模块
+    precision: 线圈 %s K · 并行上限 %s · 精密冷却
+    need: 请恢复精密冷却，并将并行上限恢复至至少 %s，才能完成当前批次。
   cascade:
     banks: 每将八个钨钢齿轮箱替换为安普洛齿轮箱，即可增加一项独立任务。处理混合稀土时，至少预留 17 个空输出槽。
     install: 在稀土离心机外壳上安装此模块和八个分级玻璃方块，启用激光供电。并行上限为 4 的最低玻璃等级次方，可用并行控制仓调低。

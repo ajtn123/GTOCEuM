@@ -19,7 +19,6 @@ public enum CoreReagents implements
         Centrifugation.Inputs,
         ChemicalBaths.Inputs,
         ChemicalReactions.Inputs,
-        CrystalGrowth.Inputs,
         Electroplating.Inputs,
         Fermentation.Inputs,
         Heating.Inputs,
@@ -34,8 +33,6 @@ public enum CoreReagents implements
         return GTORecipeTypes.DIMENSIONAL_FOCUS_ENGRAVING_ARRAY_RECIPES;
     }
 
-    @Override public TagPrefixEntry artificialGem() { return GTOTagPrefix.ARTIFICIAL_GEM; }
-    @Override public TagPrefixEntry crystalSeed() { return GTOTagPrefix.CRYSTAL_SEED; }
     @Override public TagPrefixEntry nanites() { return GTOTagPrefix.NANITES; }
     @Override public TagPrefixEntry nano() { return GTOTagPrefix.NANO; }
     @Override public TagPrefixEntry particleSource() { return GTOTagPrefix.PARTICLE_SOURCE; }
@@ -71,7 +68,6 @@ public enum CoreReagents implements
     @Override public MaterialRegistryEntry cosmicSuperconductor() { return GTOMaterials.CosmicSuperconductor; }
     @Override public MaterialRegistryEntry cryolite() { return GTOMaterials.Cryolite; }
     @Override public MaterialRegistryEntry cupriavidusNecator() { return GTOMaterials.CupriavidusNecator; }
-    @Override public MaterialRegistryEntry electronicGradeSilicon() { return GTOMaterials.ElectronicGradeSilicon; }
     @Override public MaterialRegistryEntry enderium() { return GTOMaterials.Enderium; }
     @Override public MaterialRegistryEntry epidermalGrowthFactor() { return GTOMaterials.EpidermalGrowthFactor; }
     @Override public MaterialRegistryEntry eschericiaColi() { return GTOMaterials.EschericiaColi; }
@@ -127,7 +123,6 @@ public enum CoreReagents implements
     @Override public MaterialRegistryEntry triniumCompound() { return GTOMaterials.TriniumCompound; }
     @Override public MaterialRegistryEntry triniumCompoundFront() { return GTOMaterials.TriniumCompoundFront; }
     @Override public MaterialRegistryEntry tritiumNanonetLayer() { return GTOMaterials.TritiumNanonetLayer; }
-    @Override public MaterialRegistryEntry ultraHighPuritySilicon() { return GTOMaterials.UltraHighPuritySilicon; }
     @Override public MaterialRegistryEntry unknowWater() { return GTOMaterials.UnknowWater; }
     @Override public MaterialRegistryEntry vibranium() { return GTOMaterials.Vibranium; }
     @Override public MaterialRegistryEntry yeast() { return GTOMaterials.Yeast; }
@@ -142,9 +137,6 @@ public enum CoreReagents implements
     @Override public Item essence() { return GTOItems.ESSENCE.asItem(); }
     @Override public Item goldAlgae() { return GTOItems.GOLD_ALGAE.asItem(); }
     @Override public Item hassiumSeedCrystal() { return GTOItems.HASSIUM_SEED_CRYSTAL.asItem(); }
-    @Override public Item highPuritySingleCrystalSilicon() {
-        return GTOItems.HIGH_PURITY_SINGLE_CRYSTAL_SILICON.asItem();
-    }
     @Override public Item highStrengthConcrete() { return GTOBlocks.HIGH_STRENGTH_CONCRETE.asItem(); }
     @Override public Item highlyReflectiveMirror() { return GTOItems.HIGHLY_REFLECTIVE_MIRROR.asItem(); }
     @Override public Item magentaDyeMasterbatch() { return GTOItems.MAGENTA_DYE_MASTERBATCH.asItem(); }
