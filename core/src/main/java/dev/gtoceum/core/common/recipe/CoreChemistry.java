@@ -41,6 +41,28 @@ public final class CoreChemistry {
         }
 
         static final ReactionCatalog CATALOG = Reactions.withPackMaterials(key -> java.util.Objects.toString(switch (key) {
+            case DUST_BLIZZ -> GTOItems.DUST_BLIZZ.getId();
+            case DUST_CRYOTHEUM -> GTOItems.DUST_CRYOTHEUM.getId();
+            case ENDERIUM -> GTOMaterials.Enderium.getId();
+            case BLAZE_CASING -> GTOBlocks.BLAZE_CASING.getId();
+            case AEROGRAPHENE -> GTOItems.AEROGRAPHENE.getId();
+            case TITANIUM_50 -> GTOMaterials.Titanium50.getId();
+            case TITANIUM_50_TETRACHLORIDE -> GTOMaterials.Titanium50Tetrachloride.getId();
+            case EXTREME_STRENGTH_TRITANIUM_CASING -> GTOBlocks.EXTREME_STRENGTH_TRITANIUM_CASING.getId();
+            case DRACONIUM_BLOCK_CHARGED -> GTOBlocks.DRACONIUM_BLOCK_CHARGED.getId();
+            case DRAGON_STRENGTH_TRITANIUM_CASING -> GTOBlocks.DRAGON_STRENGTH_TRITANIUM_CASING.getId();
+            case FISSIONED_URANIUM_235 -> GTOMaterials.FissionedUranium235.getId();
+            case ENDER_OBSIDIAN -> GTOBlocks.ENDER_OBSIDIAN.getId();
+            case DRACONIUM_DIRT -> GTOItems.DRACONIUM_DIRT.getId();
+            case DRAGONSTONE -> GTOMaterials.Dragonstone.getId();
+            case INFUSED_OBSIDIAN -> GTOBlocks.INFUSED_OBSIDIAN.getId();
+            case SCORCHING_COSMIC_DUST -> GTOMaterials.ScorchingCosmicDust.getId();
+            case REARRANGED_COSMIC_DUST -> GTOMaterials.RearrangedCosmicDust.getId();
+            case HYPERTHERMOPHILIC_ARCHAEON -> GTOMaterials.HyperthermophilicArchaeon.getId();
+            case ASTRIUM -> GTOMaterials.Astrium.getId();
+            case CALORITE -> GTOMaterials.Calorite.getId();
+            case SANGUINITE -> GTOMaterials.Sanguinite.getId();
+            case SALAMANDER -> GTOMaterials.Salamander.getId();
             case TRINIUM_COMPOUND -> GTOMaterials.TriniumCompound.getId();
             case RAW_ALUMINUM -> GTOItems.RAW_ALUMINUM.getId();
             case METAL_COMPOUND_PARTICLES -> GTOMaterials.MetalCompoundParticles.getId();

@@ -24,7 +24,6 @@ public enum CoreReagents implements
         MembraneProcessing.Inputs,
         Mixing.Inputs,
         RareEarthProcessing.Inputs,
-        ReactionFurnace.Inputs,
         VaporDeposition.Inputs {
     INSTANCE;
 
@@ -65,7 +64,6 @@ public enum CoreReagents implements
     @Override public MaterialRegistryEntry cosmicSuperconductor() { return GTOMaterials.CosmicSuperconductor; }
     @Override public MaterialRegistryEntry cryolite() { return GTOMaterials.Cryolite; }
     @Override public MaterialRegistryEntry cupriavidusNecator() { return GTOMaterials.CupriavidusNecator; }
-    @Override public MaterialRegistryEntry enderium() { return GTOMaterials.Enderium; }
     @Override public MaterialRegistryEntry epidermalGrowthFactor() { return GTOMaterials.EpidermalGrowthFactor; }
     @Override public MaterialRegistryEntry eschericiaColi() { return GTOMaterials.EschericiaColi; }
     @Override public MaterialRegistryEntry etchedCarbonNanotube() { return GTOMaterials.EtchedCarbonNanotube; }
@@ -115,9 +113,6 @@ public enum CoreReagents implements
         return GTOMaterials.SolGelQDInterfaceModifiedMFPC;
     }
     @Override public MaterialRegistryEntry sunnarium() { return GTOMaterials.Sunnarium; }
-    @Override public MaterialRegistryEntry titanium50() { return GTOMaterials.Titanium50; }
-    @Override public MaterialRegistryEntry titanium50Tetrachloride() { return GTOMaterials.Titanium50Tetrachloride; }
-    @Override public MaterialRegistryEntry triniumCompound() { return GTOMaterials.TriniumCompound; }
     @Override public MaterialRegistryEntry triniumCompoundFront() { return GTOMaterials.TriniumCompoundFront; }
     @Override public MaterialRegistryEntry tritiumNanonetLayer() { return GTOMaterials.TritiumNanonetLayer; }
     @Override public MaterialRegistryEntry unknowWater() { return GTOMaterials.UnknowWater; }
@@ -126,11 +121,8 @@ public enum CoreReagents implements
 
     @Override public Item aerographene() { return GTOItems.AEROGRAPHENE.asItem(); }
     @Override public Item blackDyeMasterbatch() { return GTOItems.BLACK_DYE_MASTERBATCH.asItem(); }
-    @Override public Item blazeCasing() { return GTOBlocks.BLAZE_CASING.asItem(); }
     @Override public Item contaminatedPetriDish() { return GTOItems.CONTAMINATED_PETRI_DISH.asItem(); }
     @Override public Item cyanDyeMasterbatch() { return GTOItems.CYAN_DYE_MASTERBATCH.asItem(); }
-    @Override public Item dustBlizz() { return GTOItems.DUST_BLIZZ.asItem(); }
-    @Override public Item dustCryotheum() { return GTOItems.DUST_CRYOTHEUM.asItem(); }
     @Override public Item essence() { return GTOItems.ESSENCE.asItem(); }
     @Override public Item hassiumSeedCrystal() { return GTOItems.HASSIUM_SEED_CRYSTAL.asItem(); }
     @Override public Item highStrengthConcrete() { return GTOBlocks.HIGH_STRENGTH_CONCRETE.asItem(); }

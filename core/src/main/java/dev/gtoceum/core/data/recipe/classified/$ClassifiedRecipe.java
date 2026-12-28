@@ -19,8 +19,7 @@ public final class $ClassifiedRecipe {
     public static void init() {
         Vanilla.init();
         MolecularTransformer.init();
-        cc.aoii.chemistry.recipe.ReactionFurnace.register(CoreChemistry.book(), CoreReagents.INSTANCE);
-        ReactionFurnace.init();
+        cc.aoii.chemistry.recipe.ReactionFurnace.register(CoreChemistry.book());
         LiquefactionFurnace.init();
         cc.aoii.chemistry.recipe.Desulfurization.register(CoreChemistry.book());
         cc.aoii.chemistry.recipe.Digestion.register(CoreChemistry.book());

@@ -155,7 +155,6 @@ class ChemistryIntegrationTests(unittest.TestCase):
         ceramic = {
             'REACTOR': ('ChemicaRreactor', 'CHEMICAL_RECIPES'),
             'LARGE_REACTOR': ('ChemicaRreactor', 'LARGE_CHEMICAL_RECIPES'),
-            'REACTION_FURNACE': ('ReactionFurnace', 'REACTION_FURNACE_RECIPES'),
             'MIXER': ('Mixer', 'MIXER_RECIPES'),
         }
         for name, machines in groups.items():
@@ -163,8 +162,9 @@ class ChemistryIntegrationTests(unittest.TestCase):
             routes = re.findall(r'\.(?:run|heated)\((\w+), "(\w+)"', source)
             self.assertTrue(routes, name)
             for machine, path in routes:
-                if machine == 'DEHYDRATOR':
-                    self.assertIn('classified/Dehydrator.java', chemistry.RETIRED_LOADERS)
+                if machine in ('DEHYDRATOR', 'REACTION_FURNACE'):
+                    loader = 'ReactionFurnace' if machine == 'REACTION_FURNACE' else 'Dehydrator'
+                    self.assertIn(f'classified/{loader}.java', chemistry.RETIRED_LOADERS)
                     continue
                 loader, kind = (machines or ceramic)[machine]
                 self.assertIn((kind, path), chemistry.CATALOG_REPLACEMENTS[f'classified/{loader}.java'], name)
@@ -263,6 +263,16 @@ class ChemistryIntegrationTests(unittest.TestCase):
         old_fuel = 'rocket_fuel_from_dinitrogen_tetroxide'
         self.assertNotIn(old_fuel, (ADDON / 'base/MixerRecipes.java').read_text())
         self.assertNotIn(old_fuel, (CORE_JAVA / 'api/recipe/CoreRecipes.java').read_text())
+
+    def test_reaction_furnace_and_its_wet_intermediates_have_one_owner(self):
+        self.assertIn('classified/ReactionFurnace.java', chemistry.RETIRED_LOADERS)
+        self.assertFalse(chemistry.needs_inputs('ReactionFurnace'))
+        furnace = (ADDON / 'ReactionFurnace.java').read_text()
+        self.assertNotIn('book.recipe(', furnace)
+        self.assertEqual(furnace.count('ReactionRecipes.industrial(book, Group.ROASTING)'), 1)
+        for name in ('nitrated_triniite_compound_solution', 'actinium_oxalate_dust'):
+            self.assertIn(('CHEMICAL_RECIPES', name),
+                          chemistry.CATALOG_REPLACEMENTS['classified/ChemicaRreactor.java'])
 
     def test_pack_workpieces_extend_the_common_catalog_after_registration(self):
         bridge = (CORE_JAVA / 'common/recipe/CoreChemistry.java').read_text()

@@ -327,6 +327,7 @@ RETIRED_LOADERS = {
     'classified/FlotatingBeneficiation.java',
     'classified/Crystallization.java',
     'classified/FuelRefining.java',
+    'classified/ReactionFurnace.java',
     'classified/FluidHeater.java',
     'classified/Desulfurizer.java',
     'classified/HeatExchanger.java',
@@ -369,32 +370,6 @@ CATALOG_REPLACEMENTS = {
     },
     'processing/NewResearchSystem.java': {
         ('CHEMICAL_RECIPES', 'polydimethylsiloxane_from_silicon'),
-    },
-    'classified/ReactionFurnace.java': {
-        ('REACTION_FURNACE_RECIPES', 'zirconia_ceramic_dust'),
-        *(('REACTION_FURNACE_RECIPES', path) for path in (
-            'strontium_europium_aluminate_dust', 'bismuth_germanate_dust', 'zeolite_sieving_pellets_dust',
-            'cubic_zirconia_dust', 'tungsten_tetraboride_ceramics_dust', 'tellurate_ceramics_dust',
-            'thulium_hexaboride_ceramics_dust', 'silicon_nitride_ceramic_dust', 'lithium_oxide_ceramics_dust',
-            'titanium_nitride_ceramic_dust',
-        )),
-        *(('REACTION_FURNACE_RECIPES', path) for path in (
-            'hafnium_dust', 'boron_carbide_dust', 'rhenium_chloride_dust', 'hassium_chloride_dust',
-            'cadmium_sulfide_dust', 'sodium_thiosulfate_dust', 'silver_iodide_dust', 'germanium_dust',
-            'calcium_carbide_dust', 'phosphorus_pentasulfide_dust', 'cadmium_tungstate_dust',
-            'tellurium_oxide_dust', 'alumina_ceramic_dust', 'poly_aluminium_chloride',
-            'tetrahedrite_metallurgy', 'cobaltite_metallurgy', 'galena_metallurgy', 'chalcopyrite_metallurgy',
-            'blast_silicon_dioxide', 'aluminium_from_ruby_dust', 'aluminium_from_ruby_gem',
-            'aluminium_from_green_sapphire_dust', 'aluminium_from_green_sapphire_gem',
-            'aluminium_from_sapphire_dust', 'aluminium_from_sapphire_gem', 'sodium_aluminate',
-        )),
-        ('REACTION_FURNACE_RECIPES', 'carbon_dioxide'),
-        ('REACTION_FURNACE_RECIPES', 'iridium_dioxide_dust'),
-        *(('REACTION_FURNACE_RECIPES', f'{metal}_dust') for metal in (
-            'lanthanum', 'cerium', 'praseodymium', 'neodymium', 'promethium', 'samarium',
-            'europium', 'gadolinium', 'terbium', 'dysprosium', 'holmium', 'erbium', 'thulium',
-            'ytterbium', 'lutetium', 'scandium', 'yttrium',
-        )),
     },
     'processing/StoneDustProcess.java': {
         *(('MIXER_RECIPES', path) for path in (
@@ -510,6 +485,8 @@ CATALOG_REPLACEMENTS = {
         ('CHEMICAL_BATH_RECIPES', 'naquadria_sulfate_dust'),
     },
     'classified/ChemicaRreactor.java': {
+        ('CHEMICAL_RECIPES', 'nitrated_triniite_compound_solution'),
+        ('CHEMICAL_RECIPES', 'actinium_oxalate_dust'),
         *(('CHEMICAL_RECIPES', path) for path in (
             'phenolic_board', 'coated_board', 'phenolic_resin', 'sodium_ethylxanthate_dust', 'sodium_hydride_dust',
             'germanium_tetrachloride_solution', 'potassium_ethylxanthate_dust', 'sodium_borohydride_dust',
@@ -661,16 +638,6 @@ def pack_recipes(source, text):
     if source == 'classified/Vacuum.java':
         # GT8 declares the two remaining metal feeds as liquids.
         text = text.replace('FluidStorageKeys.MOLTEN', 'FluidStorageKeys.LIQUID')
-    if source == 'classified/ReactionFurnace.java':
-        # These five are built from a material name or a computed identifier, outside PACK_RECIPE.
-        text, loops = re.subn(r'    private static void registerBlastFurnaceMetallurgyRecipes\(\).*?'
-                              r'(    public static void init\(\) \{)\s*registerBlastFurnaceRecipes\(\);',
-                              r'\1', text, flags=re.S)
-        text, acid = re.subn(r'        REACTION_FURNACE_RECIPES.recipeBuilder\(CoreRecipes.id\('
-                             r'"Chromic_Acid_from_Potassium_Dichromate".*?\.save\(CoreRecipes\.output\(\)\);',
-                             '', text, flags=re.S)
-        if loops != 1 or acid != 1:
-            raise ValueError('Review computed roasting and chromic acid recipes')
     if moved:
         raise ValueError(f'Check Chemistry ownership of {source}: {sorted(moved)}')
     if source not in PROCESSES:
