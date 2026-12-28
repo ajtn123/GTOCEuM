@@ -1,11 +1,17 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core;
 
+import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
+import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.chemical.material.ItemMaterialData;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
+import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMachines;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import com.gregtechceu.gtceu.common.data.machines.GTMultiMachines;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
 import dev.gtoceum.core.common.data.GTOItems;
@@ -32,12 +38,40 @@ final class ChemistryCraftTest {
     private ChemistryCraftTest() {}
 
     static void check(GameTestHelper h) {
+        large(h);
         check(h, ULV, GTOMachines.ULV_CHEMICAL_REACTOR[0].asStack(), GTOItems.ULV_ELECTRIC_MOTOR.asStack(), Items.GLASS);
         for (var entry : GTMachines.CHEMICAL_REACTOR) {
             if (entry == null) continue;
             int tier = entry.get().getTier();
             check(h, tier, entry.asStack(), (ItemStack) MOTOR.get(tier), PIPE_REACTOR.get(tier));
         }
+    }
+
+    private static void large(GameTestHelper h) {
+        var machine = GTMultiMachines.LARGE_CHEMICAL_REACTOR.asStack();
+        var id = BuiltInRegistries.ITEM.getKey(machine.getItem());
+        var shaped = h.getLevel().recipeAccess().recipeMap()
+                .byKey(ResourceKey.create(Registries.RECIPE, id.withPrefix("shaped/")));
+        h.assertTrue(shaped != null && shaped.value() instanceof ShapedRecipe, "Missing large controller craft");
+        var craft = (ShapedRecipe) shaped.value();
+        var pipe = ChemicalHelper.get(TagPrefix.pipeNormalFluid, GTMaterials.Steel);
+        var rotor = ChemicalHelper.get(TagPrefix.rotor, GTMaterials.Steel);
+        var motor = GTItems.ELECTRIC_MOTOR_MV.asStack();
+        var hull = GTMachines.HULL[GTValues.MV].asStack();
+        var circuit = GTItems.ELECTRONIC_CIRCUIT_MV.asStack();
+        var grid = new ArrayList<>(List.of(circuit, rotor, circuit.copy(), pipe, motor, pipe.copy(),
+                ItemStack.EMPTY, hull, ItemStack.EMPTY));
+        var input = CraftingInput.of(3, 3, grid);
+        h.assertTrue(craft.matches(input, h.getLevel()) && ItemStack.matches(craft.assemble(input), machine),
+                "The large controller must be craftable at MV before PTFE");
+        grid.set(0, ItemStack.EMPTY);
+        h.assertFalse(craft.matches(CraftingInput.of(3, 3, grid), h.getLevel()), "Expected two MV circuits");
+        var bill = VanillaRecipeHelper.getRecyclingIngredients(1, " R ", "PMP", " H ",
+                'R', rotor, 'P', pipe, 'M', motor, 'H', hull);
+        var credit = ItemMaterialData.getMaterialInfo(machine.getItem());
+        h.assertTrue(credit != null && !credit.getMaterials().isEmpty() && credit.getMaterials().stream().allMatch(stack ->
+                        bill.getMaterials().stream().anyMatch(max -> stack.material() == max.material() && stack.amount() <= max.amount())),
+                "Large reactor recycling must only credit the MV hardware");
     }
 
     private static void check(GameTestHelper h, int tier, ItemStack machine, ItemStack motor, Object pipe) {

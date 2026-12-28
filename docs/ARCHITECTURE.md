@@ -44,7 +44,7 @@ Without Core, Chemistry provides a process plant, heated reactor and electrochem
 With Core, specialized controllers use Chemistry's plant definitions and shared equipment.
 GT8 chooses default deposits and atmospheric collection separately when Mineralogy is absent.
 
-During machine recipe registration, the same provider hands single-block Chemical Reactor crafts
+During machine recipe registration, the same provider hands single-block and large Chemical Reactor crafts
 to [ReactorCrafts](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/recipe/ReactorCrafts.java).
 The [Core converter](../scripts/port/recipe_rewrites.py) passes its ULV machine and motor to that
 builder in Core's own recipe pass. Only the shaped craft registers recycling data. Core derives
@@ -55,6 +55,15 @@ for each ordinary reactor and the large controller. Core uses the same factory f
 creates standard recipe logic. The optional [preparation hook](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/api/machine/feature/IRecipeLogicMachine.java)
 applies settings before GT modifiers. The lock retains the registry recipe and only the working copy
 gets the operating point. The Chemical Plant calls the same calculation separately for each chamber.
+
+The provider supplies the large controller and pattern under GT8's own ID. The
+[shell](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/machine/ReactorShell.java)
+is derived from the structure cache on formation. A route explicitly allows steel on its ordinary
+recipe. GT8 copies that marker to the large type. The steel controller checks eligibility before
+modification and uses GT's input and output limits for up to four simultaneous charges. PTFE
+restores native perfect overclocking. Both paths keep GT batch mode and part checks. Core's
+heat condition reads the fitted coil and paid point. Without Chemistry the original PTFE
+structure, HV craft and overclocking remain in GT8.
 
 Chemistry builds the [reaction catalog](core/recipes.md#chemical-reactions) once from material IDs,
 phases and formula units. Each reload resolves the GT8 materials. The registration group selects the

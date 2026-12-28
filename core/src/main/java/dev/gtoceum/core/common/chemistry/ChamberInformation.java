@@ -4,12 +4,15 @@ package dev.gtoceum.core.common.chemistry;
 import cc.aoii.chemistry.machine.ChamberPressure;
 import cc.aoii.chemistry.machine.ChamberProgram;
 import cc.aoii.chemistry.machine.ChamberRecipeLogic;
+import cc.aoii.chemistry.machine.LargeReactorMachine;
+import cc.aoii.chemistry.machine.ReactorShell;
 import cc.aoii.chemistry.machine.VesselCondition;
 import cc.aoii.chemistry.reaction.OperatingWindow.Limit;
 import cc.aoii.chemistry.reaction.OperatingWindow.Point;
 import cc.aoii.chemistry.reaction.ReactionCatalog.Direction;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
+import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
@@ -23,13 +26,23 @@ public final class ChamberInformation {
     private ChamberInformation() {}
 
     public static List<Component> guide(GTRecipe recipe) {
+        boolean large = recipe.recipeType == GTRecipeTypes.LARGE_CHEMICAL_RECIPES.get();
         var program = ChamberRecipeLogic.program(recipe);
-        if (program == null) return List.of();
+        if (program == null) return large ? List.of(LargeReactorMachine.liningHint(recipe)) : List.of();
         var range = program.window();
         var best = range.fastest(ChamberProgram.rating(ChamberProgram.MAX_KELVIN));
-        return List.of(Component.translatable(KEY + "plant", direction(program)),
-                VesselCondition.range(range, null), automatic(best), service(program, best, 1),
-                Component.translatable(KEY + "plant_hint"));
+        var rows = new ArrayList<Component>(6);
+        if (large) rows.add(LargeReactorMachine.liningHint(recipe));
+        rows.add(Component.translatable(KEY + "plant", direction(program)));
+        rows.add(VesselCondition.range(range, null));
+        rows.add(automatic(best));
+        if (large && recipe.data.getBooleanOr("chemistry_steel", false)) {
+            var steel = range.fastest(ReactorShell.STEEL_LIMIT);
+            rows.add(Component.translatable(KEY + "steel", steel.kelvin(), steel.kpa()));
+        }
+        rows.add(service(program, best, 1));
+        rows.add(Component.translatable(KEY + "plant_hint"));
+        return rows;
     }
 
     static List<Component> preview(ChamberRecipeLogic logic, int slot) {

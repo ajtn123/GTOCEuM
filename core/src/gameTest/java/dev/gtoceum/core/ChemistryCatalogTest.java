@@ -263,13 +263,17 @@ final class ChemistryCatalogTest {
                         && route.cost().ticks() == job.duration && route.cost().euPerTick() == job.getInputEUt().voltage()
                         && heat == job.data.getIntOr("ebf_temp", 0)
                         && route.conditions().towerOnly() == job.data.getBooleanOr("disable_distillery", false)
+                        && route.conditions().steel() == job.data.getBooleanOr("chemistry_steel", false)
                         && contact == route.conditions().contactKelvin()
                         && rooms.equals(expectedRooms)
                         && route.equipment().controlled() == job.conditions.stream().anyMatch(VesselCondition.class::isInstance),
                 "Wrong direction, cost or conditions for " + key);
         if (vessel == Equipment.REACTOR || vessel == Equipment.LARGE_REACTOR) {
             var guide = ChamberInformation.guide(job);
-            h.assertTrue(route.conditions().chamber() == null ? guide.isEmpty() : guide.size() == 5,
+            int lining = vessel == Equipment.LARGE_REACTOR ? 1 : 0;
+            int controls = route.conditions().chamber() == null ? 0 : 5;
+            int steel = lining > 0 && controls > 0 && route.conditions().steel() ? 1 : 0;
+            h.assertTrue(guide.size() == lining + controls + steel,
                     "Plant settings on the wrong viewer recipe " + key);
         }
         checkBatch(h, job, plan.batch(), route.circuit(), plan.catalysts(), 1);

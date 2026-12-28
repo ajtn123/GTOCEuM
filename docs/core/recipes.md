@@ -48,6 +48,11 @@ The [converter](../../scripts/port/chemistry.py) checks 282 source IDs across fo
 
 GT8 derives 306 large reactor copies and 237 distillery cuts. A cut retains the selected fluid and any solid at the native scale. GT8 preserves the exact probability of carbon dust on each of the 14 petroleum towers with a chance output. The [catalog check](../../core/src/gameTest/java/dev/gtoceum/core/ChemistryCatalogTest.java) expects 1,578 complete recipes, 34 engraving options and 21 electrode templates in the pack after replacement. It checks each entry by ID, by its input stacks in GT8's machine index and by its viewer category. The [chemistry_reactions GameTest](../../core/src/gameTest/java/dev/gtoceum/core/ChemistryReactionTest.java) also runs both carbonate directions, checks each compact compressor tier and transfers an actual batch from the Evaporator to the press.
 
+[LargeReactorTest](../../core/src/gameTest/java/dev/gtoceum/core/LargeReactorTest.java) forms an MV
+steel reactor, checks coil heating on polyethylene, blocks a bulk shortcut, runs four magnesite
+charges, fills a gas outlet and restores a paid PTFE job after partial relining. All 59 steel
+routes use the existing GT8 copies. No extra recipes are registered for the alternate shell.
+
 [Chemical Reactor crafts](../../mods/gregtech-chemistry/README.md#building-chemical-reactors) use one circuit by hand or two circuits per four machines in the Assembler. Both spend one hull, motor, rotor, cable and glass block or pipe per reactor. The [craft check](../../core/src/gameTest/java/dev/gtoceum/core/ChemistryCraftTest.java) covers the enabled tiers including Core's ULV machine, the recycling credit and the cost of recovering circuits through dismantling. Manufacturing these machines is separate from the reaction count.
 
 ## Recipe types

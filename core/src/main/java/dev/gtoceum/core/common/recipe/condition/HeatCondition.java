@@ -4,8 +4,10 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes: Use Modern coil temperatures and fluid-conditioned thermal contacts. The Large Alchemical Device always
 // has the heat it needs, as in GTOCore. Large boilers give their own temperature, as GTOCore's boiler mixin did.
+// Use the large reactor's internal coil at the paid batch temperature, limited by the installed shell.
 package dev.gtoceum.core.common.recipe.condition;
 
+import cc.aoii.chemistry.machine.LargeReactorMachine;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
@@ -49,6 +51,10 @@ public final class HeatCondition extends RecipeCondition<HeatCondition> {
     protected boolean testCondition(GTRecipe recipe, RecipeLogic logic) {
         var machine = logic.getMachine();
         if (machine instanceof LargeAlchemicalDeviceMachine) return true; // It heats itself.
+        if (machine instanceof LargeReactorMachine reactor && reactor.shell() != null) {
+            int limit = reactor.shell().maxKelvin();
+            if (Math.min(limit, recipe.data.getIntOr("vessel_kelvin", limit)) >= threshold) return true;
+        }
         int hottest = machine instanceof CoilMultiblockMachine coil ? coil.getTemperature() : -1;
         if (machine instanceof LargeBoilerMachine boiler) hottest = boiler.getCurrentTemperature() + 274;
         var contact = HeatInterfaceCover.find(machine);
@@ -63,7 +69,7 @@ public final class HeatCondition extends RecipeCondition<HeatCondition> {
         var level = machine.getLevel();
         if (level != null) for (var side : Direction.values()) {
             var pos = machine.getBlockPos().relative(side);
-            if (!level.hasChunkAt(pos)) continue;
+            if (level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null) continue;
             var neighbor = MetaMachine.getMachine(level, pos);
             if (neighbor instanceof dev.gtoceum.core.common.machine.ThermalMachine heat &&
                     heat.contact(side.getOpposite()) && heat.temperature() > 293)

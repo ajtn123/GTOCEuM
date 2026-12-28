@@ -2,6 +2,7 @@
 package dev.gtoceum.core;
 
 import cc.aoii.chemistry.Chemistry;
+import cc.aoii.chemistry.machine.LargeReactorMachine;
 import cc.aoii.chemistry.machine.ProcessMachines;
 import cc.aoii.chemistry.machine.ReactorLogic;
 import cc.aoii.chemistry.machine.VesselMachine;
@@ -37,7 +38,7 @@ final class ChemistryReactionTest {
         var filter = new BlockPos(5, 2, 5);
         h.setBlock(boiler, ProcessMachines.EVAPORATORS[GTValues.LV].get().getBlock());
         h.setBlock(filter, ProcessMachines.FILTER_PRESSES[GTValues.LV].get().getBlock());
-        var nitrogen = new BlockPos(2, 4, 2);
+        var nitrogen = new BlockPos(1, 4, 2);
         var oxygen = new BlockPos(5, 4, 2);
         var hydrogen = new BlockPos(2, 4, 5);
         h.setBlock(nitrogen, ProcessMachines.COMPACT_GAS_COMPRESSORS[GTValues.LV].get().getBlock());
@@ -45,14 +46,15 @@ final class ChemistryReactionTest {
         h.setBlock(hydrogen, ProcessMachines.COMPACT_GAS_COMPRESSORS[GTValues.HV].get().getBlock());
         var ordinary = new BlockPos(5, 4, 5);
         var primitive = new BlockPos(3, 2, 3);
-        var large = new BlockPos(3, 4, 3);
+        var large = new BlockPos(3, 4, 1);
         h.setBlock(ordinary, GTMachines.CHEMICAL_REACTOR[GTValues.LV].get().getBlock());
         h.setBlock(primitive, GTOMachines.ULV_CHEMICAL_REACTOR[0].get().getBlock());
         h.setBlock(large, GTMultiMachines.LARGE_CHEMICAL_REACTOR.get().getBlock());
         h.runAfterDelay(2, () -> {
             var small = (SimpleTieredMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(primitive));
             var multi = (WorkableElectricMultiblockMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(large));
-            h.assertTrue(small.getRecipeLogic() instanceof ReactorLogic && multi.getRecipeLogic() instanceof ReactorLogic,
+            h.assertTrue(small.getRecipeLogic() instanceof ReactorLogic && multi instanceof LargeReactorMachine
+                            && multi.getRecipeLogic() instanceof ReactorLogic,
                     "Both Core's ULV and GT's large reactor must install Chemistry controls");
             reactor(h, (SimpleTieredMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(ordinary)), small);
             var lv = (VesselMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(low));
@@ -67,6 +69,7 @@ final class ChemistryReactionTest {
                     GTMaterials.Hydrogen.getFluid(250));
             compress(h, hydrogen, GTMaterials.Hydrogen.getFluid(250), IndustrialGases.HighPressureHydrogen.getFluid(250),
                     GTMaterials.Steam.getFluid(1000));
+            LargeReactorTest.check(h, (LargeReactorMachine) multi);
             h.succeed();
         });
     }

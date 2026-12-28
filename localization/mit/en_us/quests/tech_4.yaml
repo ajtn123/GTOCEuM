@@ -63,8 +63,8 @@ quests:
         - Electrolyze lepidolite or fluorite dust for fluorine. Look for fluorite near galena. PTFE pipes carry acids that would eat steel.
     A4100D:
       quest_desc:
-        - Every reactor recipe runs here too, and it overclocks without waste. The cube needs one heating coil next to its PTFE pipe core.
-        - Add 100 mB of titanium tetrachloride, and 2,160 mB of ethylene become 30 ingots of polyethylene instead of 15.
+        - Install a PTFE Pipe Casing in the center. Replace every Solid Machine Casing with a Chemically Inert PTFE Machine Casing. Keep one coil beside the pipe. Open K to check for exposed steel. The fully lined reactor accepts every reactor recipe and overclocks without waste.
+        - On circuit 3, feed 2,160 mB of ethylene, 7,500 mB of oxygen and 100 mB of titanium tetrachloride for 4,320 mB of polyethylene, enough for 30 ingots.
     A4100E:
       quest_desc:
         - Titanium and every harder metal leaves the furnace too hot to touch. The freezer cools an ingot in a few seconds at 480 EU/t, so give it two energy hatches or an HV one.

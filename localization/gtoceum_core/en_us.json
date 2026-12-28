@@ -1949,6 +1949,7 @@
   "gtoceum_core.chamber.state.running": "Running",
   "gtoceum_core.chamber.state.unavailable": "Lock unavailable",
   "gtoceum_core.chamber.state.vacuum": "Need vacuum",
+  "gtoceum_core.chamber.steel": "Automatic in steel · %s K · %s kPa",
   "gtoceum_core.chamber.temperature": "Temperature (K)",
   "gtoceum_core.chamber.temperature_hint": "293–1600 K within the installed coil limit. Enter 0 for automatic heat.",
   "gtoceum_core.chamber.title": "Chamber %s · %s ports",

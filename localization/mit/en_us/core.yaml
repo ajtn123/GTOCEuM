@@ -246,6 +246,7 @@ gtoceum_core:
     next: "Next · %s · %s K · %s kPa"
     yield: One batch gives %s
     standard: "Automatic · %s K · %s kPa"
+    steel: "Automatic in steel · %s K · %s kPa"
     coil: Coils reach %s K. Need %s K.
     defaults: Auto temperature and pressure
     defaults_hint: Reset both controls to 0 for the next batch. Keep the recipe lock and parallel limit.

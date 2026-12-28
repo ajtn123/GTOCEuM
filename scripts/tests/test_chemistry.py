@@ -448,7 +448,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
 
     def test_reactor_hardware_is_conserved_across_batch_and_hand_crafts(self):
         source = (ADDON / 'ReactorCrafts.java').read_text()
-        shape = re.search(r'addShapedRecipe\(.*?machine, ([^;]+)\);', source, re.S)[1]
+        shape = re.search(r'addShapedRecipe\([^;]*?id, machine, ([^;]+)\);', source)[1]
         bindings = dict(re.findall(r"'(\w)', (\w+)", shape))
         hand = Counter(bindings[key] for row in re.findall(r'"(\w+)"', shape) for key in row)
         self.assertEqual(hand, Counter('hull motor rotor pipe cable circuit'.split()))
@@ -471,9 +471,13 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertEqual(single.count('ChemistryProvider::reactorLogic'), 1)
         self.assertRegex(single, r'GTRecipeTypes.CHEMICAL_RECIPES\)\s*\.recipeLogic\(ChemistryProvider::reactorLogic\)')
         multi = (gt / 'common/data/machines/GTMultiMachines.java').read_text()
-        self.assertEqual(multi.count('ChemistryProvider.reactorLogic()'), 1)
-        self.assertRegex(multi, r'multiblock\("large_chemical_reactor",\s*info -> '
-                                r'new WorkableElectricMultiblockMachine\(info, ChemistryProvider.reactorLogic\(\)\)')
+        vessel = multi.split('.multiblock("large_chemical_reactor",', 1)[1].split('.register();', 1)[0]
+        self.assertRegex(vessel, r'chemistry == null \? new WorkableElectricMultiblockMachine\(info\) :\s*'
+                                 r'chemistry.createLargeReactor\(info\)')
+        self.assertIn('chemistry.largeReactorPattern(definition)', vessel)
+        self.assertIn('blocks(CASING_PTFE_INERT.get()).setMinGlobalLimited(10)', vessel)
+        self.assertIn('OC_PERFECT_SUBTICK).getModifier(machine, recipe), BATCH_MODE', vessel)
+        self.assertIn('new WorkableElectricMultiblockMachine(info, createReactorLogic())', provider)
         ulv = (CORE_JAVA / 'api/registry/MachineRegisterUtils.java').read_text()
         self.assertRegex(ulv, r'recipeType == GTRecipeTypes.CHEMICAL_RECIPES\s*\? '
                               r'new SimpleTieredMachine\(info, tier, ChemistryProvider.reactorLogic\(\)')
@@ -481,13 +485,14 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertLess(host.index('setup.prepareRecipe(recipe)'), host.index('recipe = doModifyRecipe('))
 
     def test_ordinary_reactor_settings_are_bilingual(self):
-        keys = 'current defaults empty fastest fixed forward hint pressure reverse temperature title'.split()
+        keys = ('current defaults either empty fastest fixed forward hint lined needs_lining pipe pressure '
+                'ptfe reverse steel temperature title walls').split()
         for lang in ('en_us', 'zh_cn'):
             messages = read_json(ASSETS / f'assets/gregtech_chemistry/lang/{lang}.json')
             for key in keys:
                 text = messages[f'gregtech_chemistry.reactor.{key}']
                 self.assertTrue(text.strip())
-                placeholders = 2 if key in ('current', 'fastest', 'forward', 'reverse') else 0
+                placeholders = 2 if key in ('current', 'fastest', 'forward', 'reverse', 'lined', 'steel') else int(key == 'walls')
                 self.assertEqual(text.count('%s'), placeholders, (lang, key))
             pack = read_json(ROOT / f'localization/gtoceum_core/{lang}.json')
             self.assertIn('K', pack['gtoceum_core.chamber.plant_hint'])
@@ -502,6 +507,16 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertEqual(crafts.count('registerMachineRecipe(provider, GTMachines.CHEMICAL_REACTOR,'), 1)
         self.assertIn('GTMachines.CHEMICAL_REACTOR, "GRG", "WEW", "CMC"', crafts)
         self.assertEqual((chemistry.JAVA / 'ChemistryAddon.java').read_text().count('ReactorCrafts.tiered(output);'), 1)
+        self.assertEqual((chemistry.JAVA / 'ChemistryAddon.java').read_text().count('ReactorCrafts.large(output);'), 1)
+        fallback = crafts.split('private static void chemicalReactors(RecipeOutput provider) {', 1)[1].split('}', 1)[0]
+        self.assertEqual(crafts.count('"large_chemical_reactor"'), 1)
+        self.assertIn('GTMultiMachines.LARGE_CHEMICAL_REACTOR.asStack(), "CRC", "PMP", "CHC"', fallback)
+        self.assertIn('CustomTags.HV_CIRCUITS', fallback)
+        self.assertIn('GTMaterials.Polytetrafluoroethylene', fallback)
+        early = (ADDON / 'ReactorCrafts.java').read_text().split('public static void large(', 1)[1].split('}', 1)[0]
+        self.assertIn('GTMultiMachines.LARGE_CHEMICAL_REACTOR.asStack(), "CRC", "PMP", " H "', early)
+        self.assertIn('CIRCUIT.get(MV)', early)
+        self.assertIn('TagPrefix.pipeNormalFluid, GTMaterials.Steel', early)
         source = (gt / 'common/data/GTRecipes.java').read_text()
         self.assertRegex(source, r'if \(chemistry == null\) ChemistryRecipes.init\(consumer\);\s*'
                                  r'else chemistry.addChemicalRecipes\(consumer\);')

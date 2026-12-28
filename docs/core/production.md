@@ -32,7 +32,13 @@ The greenhouse works by the weakest light over its nine plants. Darkness stops i
 
 ## Chemical Reactors
 
-Use **K** on the [reactor panel](../../mods/gregtech-chemistry/README.md#setting-a-reactor) to set temperature and absolute pressure. Single blocks offer 28 adjustable recipes across their voltage tiers. The large reactor adds ten. Both keep the stock lock, diagnostics and inventory. Zero selects the fastest point for that control. An invalid setting holds the next charge. Fixed recipes ignore both fields. A partial tank, fresh feed or changed setpoint cannot affect a paid charge.
+Build a [steel Large Chemical Reactor](../../mods/gregtech-chemistry/README.md#building-a-large-chemical-reactor)
+at MV. Its 59 eligible recipes include 16 adjustable programs. It runs up to four charges
+at once, with a 1,400 K and 300 kPa limit. The center pipe and every steel wall casing must
+be replaced with PTFE for all 38 adjustable programs, large-only recipes and perfect overclocking.
+The controller reports any exposed steel. Repairing the lining resumes a held job.
+
+Use **K** on the [reactor panel](../../mods/gregtech-chemistry/README.md#setting-a-reactor) to set temperature and absolute pressure. Single blocks offer 28 adjustable recipes across their voltage tiers. The lined reactor adds ten. Both keep the stock lock, diagnostics and inventory. Zero selects the fastest point for that control. An invalid setting holds the next charge. Fixed recipes ignore both fields. A partial tank, fresh feed or changed setpoint cannot affect a paid charge.
 
 ## Chemical Plant
 

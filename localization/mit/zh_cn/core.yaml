@@ -240,6 +240,7 @@ gtoceum_core:
     automatic: 自动 · 仅在唯一匹配时启动
     locked: 已锁定 %s
     plant: 反应釜工况 · %s
+    steel: "钢制结构自动设置 · %s K · %s kPa"
     plant_hint: 点击反应釜的 K 按钮或化工厂的反应室按钮。输入 0 自动调节。仅化工厂在加压并行时需要用青色流体输入仓储备高压氮气。
     forward: 正向
     reverse: 逆向

@@ -1949,6 +1949,7 @@
   "gtoceum_core.chamber.state.running": "运行中",
   "gtoceum_core.chamber.state.unavailable": "锁定的配方不可用",
   "gtoceum_core.chamber.state.vacuum": "等待抽真空",
+  "gtoceum_core.chamber.steel": "钢制结构自动设置 · %s K · %s kPa",
   "gtoceum_core.chamber.temperature": "温度（K）",
   "gtoceum_core.chamber.temperature_hint": "293–1600 K，受线圈温度限制。输入 0 自动调温。",
   "gtoceum_core.chamber.title": "反应室 %s · %s端口",
