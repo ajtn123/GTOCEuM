@@ -1,7 +1,7 @@
 {
   "parent": "gtceu:block/machine/template/cube_all/sided",
   "textures": {
-    "all": "gtoceum_core:block/casings/naquadah_reinforced_plant_casing",
+    "all": "gregtech_chemistry:block/naquadah_reinforced_plant_casing",
     "overlay_front": "gtoceum_core:block/controllers/nano_phagocytosis_plant/overlay_front_active",
     "overlay_front_emissive": "gtoceum_core:block/controllers/nano_phagocytosis_plant/overlay_front_active_emissive"
   }

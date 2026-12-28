@@ -10,7 +10,7 @@
 // - Algae are declared by their item IDs. GTOLib's registerCircuits is CoreItems.circuits.
 // - Tooltip lines use translatable components; GTOLib's StringUtils colours are TextStyles stand-ins.
 // - Item.Properties.defaultDurability is durability in 26.1.
-// - GregTech Chemistry supplies the Gelid Cryotheum and Blazing Pyrotheum buckets.
+// - GregTech Chemistry supplies industrial components, catalysts, membranes and thermal fluid buckets.
 // - Research data is stored on the five data crystals by the scanner. Left out until their features:
 //   AffixCanvas: AFFIX_CANVAS.
 //   ColoringItems (gameCoin): GAME_COINS_1, GAME_COINS_10, GAME_COINS_100, GAME_COINS_1K, GAME_COINS_10K,
@@ -382,7 +382,7 @@ public final class GTOItems {
     public static final ItemEntry<Item> EIGENFOLDED_KERR_MANIFOLD = item("eigenfolded_kerr_manifold");
     public static final ItemEntry<Item> CLOSED_TIMELIKE_CURVE_COMPUTATIONAL_UNIT_CONTAINER = item("closed_timelike_curve_computational_unit_container");
     public static final ItemEntry<Item> CLOSED_TIMELIKE_CURVE_COMPUTATIONAL_UNIT = item("closed_timelike_curve_computational_unit");
-    public static final ItemEntry<Item> HIGHLY_DENSE_POLYMER_PLATE = ChemicalEquipment.Component.HIGHLY_DENSE_POLYMER_PLATE.register(REGISTRATE);
+    public static final ItemEntry<Item> HIGHLY_DENSE_POLYMER_PLATE = ChemicalEquipment.Component.HIGHLY_DENSE_POLYMER_PLATE.entry;
     public static final ItemEntry<Item> SPACE_PROBE_MK1 = item("space_probe_mk1");
     public static final ItemEntry<Item> SPACE_PROBE_MK2 = item("space_probe_mk2");
     public static final ItemEntry<Item> SPACE_PROBE_MK3 = item("space_probe_mk3");
@@ -424,8 +424,8 @@ public final class GTOItems {
     public static final ItemEntry<Item> PM_CHIP = item("pm_chip");
     public static final ItemEntry<Item> FM_WAFER = item("fm_wafer");
     public static final ItemEntry<Item> FM_CHIP = item("fm_chip");
-    public static final ItemEntry<Item> FULLERENE_POLYMER_MATRIX_SOFT_TUBING = ChemicalEquipment.Component.FULLERENE_POLYMER_MATRIX_SOFT_TUBING.register(REGISTRATE);
-    public static final ItemEntry<Item> FULLERENE_POLYMER_MATRIX_FINE_TUBING = ChemicalEquipment.Component.FULLERENE_POLYMER_MATRIX_FINE_TUBING.register(REGISTRATE);
+    public static final ItemEntry<Item> FULLERENE_POLYMER_MATRIX_SOFT_TUBING = ChemicalEquipment.Component.FULLERENE_POLYMER_MATRIX_SOFT_TUBING.entry;
+    public static final ItemEntry<Item> FULLERENE_POLYMER_MATRIX_FINE_TUBING = ChemicalEquipment.Component.FULLERENE_POLYMER_MATRIX_FINE_TUBING.entry;
     public static final ItemEntry<Item> DUST_BLIZZ = item("dust_blizz");
     public static final ItemEntry<Item> DUST_CRYOTHEUM = item("dust_cryotheum");
     public static final ItemEntry<Item> BEDROCK_DRILL = item("bedrock_drill");
@@ -496,23 +496,23 @@ public final class GTOItems {
     public static final ItemEntry<Item> CLOSTRIDIUM_PASTEURIANUM_DISH = item("clostridium_pasteurianum_dish");
     public static final ItemEntry<Item> HYPERTHERMOPHILIC_ARCHAEON_DISH = item("hyperthermophilic_archaeon_dish");
     public static final ItemEntry<Item> CONVERSION_SIMULATE_CARD = item("conversion_simulate_card");
-    public static final ItemEntry<Item> ACTIVATED_CARBON_FILTER_MESH = ChemicalEquipment.Component.ACTIVATED_CARBON_FILTER_MESH.register(REGISTRATE);
-    public static final ItemEntry<Item> EMPTY_QUARK_RELEASE_CATALYST_HOUSING = ChemicalEquipment.Component.EMPTY_QUARK_RELEASE_CATALYST_HOUSING.register(REGISTRATE);
-    public static final ItemEntry<Item> UNALIGNED_QUARK_RELEASING_CATALYST = ChemicalEquipment.Component.UNALIGNED_QUARK_RELEASING_CATALYST.register(REGISTRATE);
-    public static final ItemEntry<Item> UP_QUARK_RELEASING_CATALYST = ChemicalEquipment.Component.UP_QUARK_RELEASING_CATALYST.register(REGISTRATE);
-    public static final ItemEntry<Item> DOWN_QUARK_RELEASING_CATALYST = ChemicalEquipment.Component.DOWN_QUARK_RELEASING_CATALYST.register(REGISTRATE);
-    public static final ItemEntry<Item> BOTTOM_QUARK_RELEASING_CATALYST = ChemicalEquipment.Component.BOTTOM_QUARK_RELEASING_CATALYST.register(REGISTRATE);
-    public static final ItemEntry<Item> TOP_QUARK_RELEASING_CATALYST = ChemicalEquipment.Component.TOP_QUARK_RELEASING_CATALYST.register(REGISTRATE);
-    public static final ItemEntry<Item> STRANGE_QUARK_RELEASING_CATALYST = ChemicalEquipment.Component.STRANGE_QUARK_RELEASING_CATALYST.register(REGISTRATE);
-    public static final ItemEntry<Item> CHARM_QUARK_RELEASING_CATALYST = ChemicalEquipment.Component.CHARM_QUARK_RELEASING_CATALYST.register(REGISTRATE);
+    public static final ItemEntry<Item> ACTIVATED_CARBON_FILTER_MESH = ChemicalEquipment.Component.ACTIVATED_CARBON_FILTER_MESH.entry;
+    public static final ItemEntry<Item> EMPTY_QUARK_RELEASE_CATALYST_HOUSING = ChemicalEquipment.Component.EMPTY_QUARK_RELEASE_CATALYST_HOUSING.entry;
+    public static final ItemEntry<Item> UNALIGNED_QUARK_RELEASING_CATALYST = ChemicalEquipment.Component.UNALIGNED_QUARK_RELEASING_CATALYST.entry;
+    public static final ItemEntry<Item> UP_QUARK_RELEASING_CATALYST = ChemicalEquipment.Component.UP_QUARK_RELEASING_CATALYST.entry;
+    public static final ItemEntry<Item> DOWN_QUARK_RELEASING_CATALYST = ChemicalEquipment.Component.DOWN_QUARK_RELEASING_CATALYST.entry;
+    public static final ItemEntry<Item> BOTTOM_QUARK_RELEASING_CATALYST = ChemicalEquipment.Component.BOTTOM_QUARK_RELEASING_CATALYST.entry;
+    public static final ItemEntry<Item> TOP_QUARK_RELEASING_CATALYST = ChemicalEquipment.Component.TOP_QUARK_RELEASING_CATALYST.entry;
+    public static final ItemEntry<Item> STRANGE_QUARK_RELEASING_CATALYST = ChemicalEquipment.Component.STRANGE_QUARK_RELEASING_CATALYST.entry;
+    public static final ItemEntry<Item> CHARM_QUARK_RELEASING_CATALYST = ChemicalEquipment.Component.CHARM_QUARK_RELEASING_CATALYST.entry;
     public static final ItemEntry<Item> PLANT_FIBER = item("plant_fiber");
     public static final ItemEntry<Item> HEAVY_DUTY_PLATE_1 = item("heavy_duty_plate_1");
     public static final ItemEntry<Item> HEAVY_DUTY_PLATE_2 = item("heavy_duty_plate_2");
     public static final ItemEntry<Item> HEAVY_DUTY_PLATE_3 = item("heavy_duty_plate_3");
     public static final ItemEntry<Item> INGOT_FIELD_SHAPE = item("ingot_field_shape");
     public static final ItemEntry<Item> BALL_FIELD_SHAPE = item("ball_field_shape");
-    public static final ItemEntry<Item> NON_LINEAR_OPTICAL_LENS = ChemicalEquipment.Component.NON_LINEAR_OPTICAL_LENS.register(REGISTRATE);
-    public static final ItemEntry<Item> CATALYST_BASE = ChemicalEquipment.Component.CATALYST_BASE.register(REGISTRATE);
+    public static final ItemEntry<Item> NON_LINEAR_OPTICAL_LENS = ChemicalEquipment.Component.NON_LINEAR_OPTICAL_LENS.entry;
+    public static final ItemEntry<Item> CATALYST_BASE = ChemicalEquipment.Component.CATALYST_BASE.entry;
     public static final ItemEntry<Item> DIAMOND_CRYSTAL_CIRCUIT = item("diamond_crystal_circuit");
     public static final ItemEntry<Item> RUBY_CRYSTAL_CIRCUIT = item("ruby_crystal_circuit");
     public static final ItemEntry<Item> EMERALD_CRYSTAL_CIRCUIT = item("emerald_crystal_circuit");

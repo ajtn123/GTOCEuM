@@ -20,18 +20,14 @@ import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
-import com.gregtechceu.gtceu.common.data.GTMaterials;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.fluids.FluidStack;
 
 import brachy.modularui.api.widget.IWidget;
 import brachy.modularui.value.sync.PanelSyncManager;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -42,12 +38,9 @@ public final class ClarifierPurificationUnitMachine extends WaterPurificationUni
 
     @SaveField
     private int count;
-    @SaveField
-    private int chance;
-    private long inputCount;
 
     public ClarifierPurificationUnitMachine(BlockEntityCreationInfo info) {
-        super(info, Purification.Stage.CLARIFICATION.powerFactor());
+        super(info, Purification.Stage.CLARIFICATION);
     }
 
     private final RecordedFluid fluid = RecordedFluid.attach(this, GTOPredicates.DataKeys.A);
@@ -78,35 +71,11 @@ public final class ClarifierPurificationUnitMachine extends WaterPurificationUni
     }
 
     @Override
-    long prepareRecipe() {
-        eut = 0;
-        if (count > Purification.CLOG_LIMIT) {
-            var wash = Purification.Backwash.forClog(count, GTValues.RNG::nextInt);
-            if (!canOutputItem(GTOItems.SCRAP.get(), wash.scrap())) return 0;
-            if (fluidAmount(GTMaterials.Air.getFluid()) >= wash.air() && fluidAmount(Fluids.WATER) >= wash.water() &&
-                    inputFluid(GTMaterials.Air.getFluid(), wash.air()) && inputFluid(Fluids.WATER, wash.water()) &&
-                    outputItem(GTOItems.SCRAP.get(), wash.scrap())) {
-                count = 0;
-            } else {
-                return 0;
-            }
-        }
-        inputCount = Math.min(parallel(), fluidAmount(Fluids.WATER));
-        long outputCount = Purification.output(inputCount);
-        if (outputCount > 0) {
-            var inputs = new ArrayList<>(List.of(stack(Fluids.WATER, inputCount)));
-            chance = Purification.clarification(outputCount / 10,
-                    (grade, amount) -> addBoost(inputs, WaterPurificationPlantMachine.grade(grade), amount));
-            var builder = cycle().inputFluids(inputs.toArray(FluidStack[]::new));
-            if (GTValues.RNG.nextInt(100) < chance) {
-                builder.outputFluids(stack(WaterPurificationPlantMachine.grade(1), outputCount));
-            } else {
-                builder.outputFluids(stack(Fluids.WATER, outputCount));
-            }
-            recipe = builder.build();
-            if (matchRecipe(recipe)) calculateVoltage(inputCount);
-        }
-        return eut;
+    protected boolean ready() {
+        if (count <= Purification.CLOG_LIMIT) return true;
+        if (!backwash(count, GTOItems.SCRAP.get())) return false;
+        count = 0;
+        return true;
     }
 
     @Override
@@ -114,10 +83,5 @@ public final class ClarifierPurificationUnitMachine extends WaterPurificationUni
         if (!super.beforeWorking(recipe)) return false;
         count += Purification.sediment(inputCount, GTValues.RNG::nextInt);
         return true;
-    }
-
-    @Override
-    public double getSuccessChance() {
-        return chance;
     }
 }

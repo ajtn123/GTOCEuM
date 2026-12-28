@@ -7,7 +7,7 @@ GTOCore gets one of core's panel textures. The names come with `dev.ps1 port-lan
 import json
 import re
 
-from port.chemistry import bind_equipment
+from port.chemistry import bind_equipment, bind_model, equipment
 from port.common import (
     ASSETS, CORE_JAVA, GTO_GENERATED, GTO_JAVA, NAMESPACE, RESOURCES, Outputs, gto_json, header)
 from port.java import call, chained_calls, statements, string
@@ -44,6 +44,7 @@ CHANGES = [
     "blockstates, models, loot tables and tags are data from GTOCore's generated resources, so the Chinese names and "
     'texture paths are not repeated here.',
     "Render layers are left out: 26.1 picks a block's layer from its textures.",
+    "Use Chemistry’s entries and resources for its enclosures, glass and pipe casings.",
     "Glass casings are TransparentBlocks, as GregTech Modern 8's are.",
     'The Laureril mana pools and source jars are in dev.gtoceum.core.integration.magic.',
 ]
@@ -96,7 +97,8 @@ def read():
 
     def declare(typ, field, block_id, expression, kind='generated'):
         expression = bind_equipment(field, block_id, expression)
-        blocks[block_id] = 'active' if typ == 'ActiveBlock' else kind
+        if field not in equipment():
+            blocks[block_id] = 'active' if typ == 'ActiveBlock' else kind
         declarations.append(f'    public static final BlockEntry<{typ}> {field} = {expression};')
 
     # Copper pipes are passive conductors. Thermal endpoints traverse loaded neighbors on demand.
@@ -156,7 +158,7 @@ def generated_models(model_id, found):
     file = GTO_GENERATED / f'assets/gtocore/models/{path}.json'
     if not file.exists():
         return False
-    model = gto_json(file)
+    model = bind_model(gto_json(file))
     # Use native parents while the legacy perspective and layered casing loaders are unavailable.
     if model.get('loader') == 'forge:separate_transforms' and 'parent' in model.get('base', {}):
         model = {'parent': model['base']['parent']}

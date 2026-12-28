@@ -10,16 +10,15 @@ package dev.gtoceum.core.data.recipe;
 
 import dev.gtoceum.core.common.recipe.CoreChemistry;
 
+import dev.gtoceum.core.common.recipe.CoreReagents;
+
 import dev.gtoceum.core.data.recipe.research.ResearchRecipes;
 import dev.gtoceum.core.data.recipe.misc.ComponentRecipes;
 import dev.gtoceum.core.data.recipe.misc.SpaceStationRecipes;
-import dev.gtoceum.core.data.recipe.processing.MembraneMaterialRecipes;
 import dev.gtoceum.core.data.recipe.processing.NaquadahProcess;
-import dev.gtoceum.core.data.recipe.processing.PlatGroupMetals;
 import dev.gtoceum.core.data.recipe.processing.CompositeMaterialsProcessing;
 import dev.gtoceum.core.data.recipe.generated.ElementCopying;
 import dev.gtoceum.core.data.recipe.processing.StoneDustProcess;
-import dev.gtoceum.core.data.recipe.processing.Lanthanidetreatment;
 import dev.gtoceum.core.data.recipe.processing.NewResearchSystem;
 import dev.gtoceum.core.data.recipe.generated.RadiationHatchRecipes;
 import dev.gtoceum.core.data.recipe.generated.GlassRecipe;
@@ -55,18 +54,15 @@ public final class CoreRecipeLoader {
         OrganRecipes.init();
         FuelRecipe.init();
         cc.aoii.chemistry.recipe.BrineProcessing.register(CoreChemistry.book());
-        cc.aoii.chemistry.recipe.MembraneProcessing.register(CoreChemistry.book());
-        MembraneMaterialRecipes.init();
+        cc.aoii.chemistry.recipe.MembraneProcessing.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         cc.aoii.chemistry.recipe.NaquadahProcessing.register(CoreChemistry.book());
         NaquadahProcess.init();
         cc.aoii.chemistry.recipe.PlatinumGroup.register(CoreChemistry.book());
-        PlatGroupMetals.init();
         CompositeMaterialsProcessing.init();
         ElementCopying.init();
-        cc.aoii.chemistry.recipe.MineralSeparation.register(CoreChemistry.book());
+        cc.aoii.chemistry.recipe.MineralSeparation.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         StoneDustProcess.init();
-        cc.aoii.chemistry.recipe.RareEarthProcessing.register(CoreChemistry.book());
-        Lanthanidetreatment.init();
+        cc.aoii.chemistry.recipe.RareEarthProcessing.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         NewResearchSystem.init();
         RadiationHatchRecipes.init();
         cc.aoii.chemistry.recipe.SteamCracking.register(CoreChemistry.book());

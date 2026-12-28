@@ -338,7 +338,7 @@ final class SupplyAudit {
             }
         }
         if (Boolean.getBoolean("gtoceum.smoke.reload")) {
-            for (String key : List.of("fluid/gtoceum_core:isobutylene", "gregtech_chemistry:dicarboxy_biphenyl_dust",
+            for (String key : List.of("fluid/gregtech_chemistry:isobutylene", "gregtech_chemistry:dicarboxy_biphenyl_dust",
                     "gtoceum_core:saturn_ring_grunt", "fluid/gregtech_chemistry:flocculation_waste_solution",
                     "fluid/gregtech_chemistry:hot_sodium_potassium", "fluid/gregtech_chemistry:supercritical_sodium_potassium"))
                 helper.assertTrue(supplied.contains(key), "Missing baseline industrial route for " + key);

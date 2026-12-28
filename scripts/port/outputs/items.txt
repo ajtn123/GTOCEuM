@@ -4,14 +4,12 @@ src/main/resources/assets/gtceu/models/item/material_sets/dull/breeder_rod.json
 src/main/resources/assets/gtceu/models/item/material_sets/dull/carbon_fiber.json
 src/main/resources/assets/gtceu/models/item/material_sets/dull/carbon_fiber_mesh.json
 src/main/resources/assets/gtceu/models/item/material_sets/dull/carbon_fibres.json
-src/main/resources/assets/gtceu/models/item/material_sets/dull/catalyst.json
 src/main/resources/assets/gtceu/models/item/material_sets/dull/coin.json
 src/main/resources/assets/gtceu/models/item/material_sets/dull/crystal_seed.json
 src/main/resources/assets/gtceu/models/item/material_sets/dull/curved_plate.json
 src/main/resources/assets/gtceu/models/item/material_sets/dull/emitter_base.json
 src/main/resources/assets/gtceu/models/item/material_sets/dull/field_generator_casing.json
 src/main/resources/assets/gtceu/models/item/material_sets/dull/flake.json
-src/main/resources/assets/gtceu/models/item/material_sets/dull/membrane_electrode.json
 src/main/resources/assets/gtceu/models/item/material_sets/dull/milled.json
 src/main/resources/assets/gtceu/models/item/material_sets/dull/motor_enclosure.json
 src/main/resources/assets/gtceu/models/item/material_sets/dull/mxene.json
@@ -26,7 +24,6 @@ src/main/resources/assets/gtceu/models/item/material_sets/dull/superconductor_ba
 src/main/resources/assets/gtceu/models/item/material_sets/dull/target_base.json
 src/main/resources/assets/gtceu/models/item/material_sets/dull/zirconium_carbide_target.json
 src/main/resources/assets/gtoceum_core/items/actinium_superhydride_plasma_containment_cell.json
-src/main/resources/assets/gtoceum_core/items/activated_carbon_filter_mesh.json
 src/main/resources/assets/gtoceum_core/items/aerographene.json
 src/main/resources/assets/gtoceum_core/items/air_vent.json
 src/main/resources/assets/gtoceum_core/items/amorphous_matter.json
@@ -62,11 +59,9 @@ src/main/resources/assets/gtoceum_core/items/blue_algae.json
 src/main/resources/assets/gtoceum_core/items/blue_halide_lamp.json
 src/main/resources/assets/gtoceum_core/items/bone_ash_granule.json
 src/main/resources/assets/gtoceum_core/items/bose_einstein_cooling_container.json
-src/main/resources/assets/gtoceum_core/items/bottom_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/items/brevibacterium_petri_dish.json
 src/main/resources/assets/gtoceum_core/items/brown_algae.json
 src/main/resources/assets/gtoceum_core/items/carbon_kinetic_rotor.json
-src/main/resources/assets/gtoceum_core/items/catalyst_base.json
 src/main/resources/assets/gtoceum_core/items/cerebrum.json
 src/main/resources/assets/gtoceum_core/items/chain_command_block_core.json
 src/main/resources/assets/gtoceum_core/items/chaos_containment_unit.json
@@ -75,7 +70,6 @@ src/main/resources/assets/gtoceum_core/items/chaotic_core.json
 src/main/resources/assets/gtoceum_core/items/chaotic_energy_core.json
 src/main/resources/assets/gtoceum_core/items/charged_lepton_trap_crystal.json
 src/main/resources/assets/gtoceum_core/items/charged_triplet_neutronium_sphere.json
-src/main/resources/assets/gtoceum_core/items/charm_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/items/chitin.json
 src/main/resources/assets/gtoceum_core/items/closed_timelike_curve_computational_unit.json
 src/main/resources/assets/gtoceum_core/items/closed_timelike_curve_computational_unit_container.json
@@ -185,7 +179,6 @@ src/main/resources/assets/gtoceum_core/items/disposable_wire_cutter.json
 src/main/resources/assets/gtoceum_core/items/disposable_wire_cutter_mold.json
 src/main/resources/assets/gtoceum_core/items/disposable_wrench.json
 src/main/resources/assets/gtoceum_core/items/disposable_wrench_mold.json
-src/main/resources/assets/gtoceum_core/items/down_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/items/draconic_core.json
 src/main/resources/assets/gtoceum_core/items/draconic_energy_core.json
 src/main/resources/assets/gtoceum_core/items/draconium_antimatter_fuel_rod.json
@@ -205,7 +198,6 @@ src/main/resources/assets/gtoceum_core/items/electricaly_wired_petri_dish.json
 src/main/resources/assets/gtoceum_core/items/electron_source.json
 src/main/resources/assets/gtoceum_core/items/emerald_crystal_circuit.json
 src/main/resources/assets/gtoceum_core/items/empty_laser_cooling_container.json
-src/main/resources/assets/gtoceum_core/items/empty_quark_release_catalyst_housing.json
 src/main/resources/assets/gtoceum_core/items/ender_crystal.json
 src/main/resources/assets/gtoceum_core/items/ender_diamond.json
 src/main/resources/assets/gtoceum_core/items/energy_control_module_mk1.json
@@ -244,8 +236,6 @@ src/main/resources/assets/gtoceum_core/items/fm_chip.json
 src/main/resources/assets/gtoceum_core/items/fm_wafer.json
 src/main/resources/assets/gtoceum_core/items/fpga_chip.json
 src/main/resources/assets/gtoceum_core/items/fpga_wafer.json
-src/main/resources/assets/gtoceum_core/items/fullerene_polymer_matrix_fine_tubing.json
-src/main/resources/assets/gtoceum_core/items/fullerene_polymer_matrix_soft_tubing.json
 src/main/resources/assets/gtoceum_core/items/gaia_core.json
 src/main/resources/assets/gtoceum_core/items/germanium_doped_silicon_wafer.json
 src/main/resources/assets/gtoceum_core/items/germanium_doped_single_crystal_silicon.json
@@ -296,7 +286,6 @@ src/main/resources/assets/gtoceum_core/items/high_purity_silica_tube.json
 src/main/resources/assets/gtoceum_core/items/high_purity_silicon_boule.json
 src/main/resources/assets/gtoceum_core/items/high_purity_single_crystal_silicon.json
 src/main/resources/assets/gtoceum_core/items/highly_concurrent_intensive_optical_computing_channel.json
-src/main/resources/assets/gtoceum_core/items/highly_dense_polymer_plate.json
 src/main/resources/assets/gtoceum_core/items/highly_insulating_foil.json
 src/main/resources/assets/gtoceum_core/items/highly_reflective_mirror.json
 src/main/resources/assets/gtoceum_core/items/holy_root_mycelium.json
@@ -411,7 +400,6 @@ src/main/resources/assets/gtoceum_core/items/neutronium_antimatter_fuel_rod.json
 src/main/resources/assets/gtoceum_core/items/neutronium_sphere.json
 src/main/resources/assets/gtoceum_core/items/nm_chip.json
 src/main/resources/assets/gtoceum_core/items/nm_wafer.json
-src/main/resources/assets/gtoceum_core/items/non_linear_optical_lens.json
 src/main/resources/assets/gtoceum_core/items/nuclear_clock.json
 src/main/resources/assets/gtoceum_core/items/nuclear_star.json
 src/main/resources/assets/gtoceum_core/items/nuclear_waste.json
@@ -604,7 +592,6 @@ src/main/resources/assets/gtoceum_core/items/steam_pump.json
 src/main/resources/assets/gtoceum_core/items/steel_kinetic_rotor.json
 src/main/resources/assets/gtoceum_core/items/sterilized_petri_dish.json
 src/main/resources/assets/gtoceum_core/items/stopgap_measures.json
-src/main/resources/assets/gtoceum_core/items/strange_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/items/strange_structure_steel_45_plate.json
 src/main/resources/assets/gtoceum_core/items/streptococcus_petri_dish.json
 src/main/resources/assets/gtoceum_core/items/subatomic_sponge.json
@@ -642,7 +629,6 @@ src/main/resources/assets/gtoceum_core/items/temporal_matter.json
 src/main/resources/assets/gtoceum_core/items/tier_0_heart.json
 src/main/resources/assets/gtoceum_core/items/time_dilation_containment_unit.json
 src/main/resources/assets/gtoceum_core/items/timepiece.json
-src/main/resources/assets/gtoceum_core/items/top_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/items/topological_manipulator_unit.json
 src/main/resources/assets/gtoceum_core/items/transcendent_max_battery.json
 src/main/resources/assets/gtoceum_core/items/triplet_neutronium_sphere.json
@@ -667,7 +653,6 @@ src/main/resources/assets/gtoceum_core/items/ulv_electric_piston.json
 src/main/resources/assets/gtoceum_core/items/ulv_electric_pump.json
 src/main/resources/assets/gtoceum_core/items/ulv_fluid_regulator.json
 src/main/resources/assets/gtoceum_core/items/ulv_robot_arm.json
-src/main/resources/assets/gtoceum_core/items/unaligned_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/items/universal_circuit_ev.json
 src/main/resources/assets/gtoceum_core/items/universal_circuit_hv.json
 src/main/resources/assets/gtoceum_core/items/universal_circuit_iv.json
@@ -685,7 +670,6 @@ src/main/resources/assets/gtoceum_core/items/universal_circuit_uxv.json
 src/main/resources/assets/gtoceum_core/items/universal_circuit_zpm.json
 src/main/resources/assets/gtoceum_core/items/unstable_gaia_soul.json
 src/main/resources/assets/gtoceum_core/items/unstable_star.json
-src/main/resources/assets/gtoceum_core/items/up_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/items/uv_4a_wireless_energy_receive_cover.json
 src/main/resources/assets/gtoceum_core/items/uv_integrated_control_core.json
 src/main/resources/assets/gtoceum_core/items/uv_wireless_energy_receive_cover.json
@@ -715,7 +699,6 @@ src/main/resources/assets/gtoceum_core/items/zero_point_module_fragments.json
 src/main/resources/assets/gtoceum_core/items/zpm_4a_wireless_energy_receive_cover.json
 src/main/resources/assets/gtoceum_core/items/zpm_wireless_energy_receive_cover.json
 src/main/resources/assets/gtoceum_core/models/item/actinium_superhydride_plasma_containment_cell.json
-src/main/resources/assets/gtoceum_core/models/item/activated_carbon_filter_mesh.json
 src/main/resources/assets/gtoceum_core/models/item/aerographene.json
 src/main/resources/assets/gtoceum_core/models/item/air_vent.json
 src/main/resources/assets/gtoceum_core/models/item/amorphous_matter.json
@@ -751,11 +734,9 @@ src/main/resources/assets/gtoceum_core/models/item/blue_algae.json
 src/main/resources/assets/gtoceum_core/models/item/blue_halide_lamp.json
 src/main/resources/assets/gtoceum_core/models/item/bone_ash_granule.json
 src/main/resources/assets/gtoceum_core/models/item/bose_einstein_cooling_container.json
-src/main/resources/assets/gtoceum_core/models/item/bottom_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/models/item/brevibacterium_petri_dish.json
 src/main/resources/assets/gtoceum_core/models/item/brown_algae.json
 src/main/resources/assets/gtoceum_core/models/item/carbon_kinetic_rotor.json
-src/main/resources/assets/gtoceum_core/models/item/catalyst_base.json
 src/main/resources/assets/gtoceum_core/models/item/cerebrum.json
 src/main/resources/assets/gtoceum_core/models/item/chain_command_block_core.json
 src/main/resources/assets/gtoceum_core/models/item/chaos_containment_unit.json
@@ -764,7 +745,6 @@ src/main/resources/assets/gtoceum_core/models/item/chaotic_core.json
 src/main/resources/assets/gtoceum_core/models/item/chaotic_energy_core.json
 src/main/resources/assets/gtoceum_core/models/item/charged_lepton_trap_crystal.json
 src/main/resources/assets/gtoceum_core/models/item/charged_triplet_neutronium_sphere.json
-src/main/resources/assets/gtoceum_core/models/item/charm_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/models/item/chitin.json
 src/main/resources/assets/gtoceum_core/models/item/closed_timelike_curve_computational_unit.json
 src/main/resources/assets/gtoceum_core/models/item/closed_timelike_curve_computational_unit_container.json
@@ -874,7 +854,6 @@ src/main/resources/assets/gtoceum_core/models/item/disposable_wire_cutter.json
 src/main/resources/assets/gtoceum_core/models/item/disposable_wire_cutter_mold.json
 src/main/resources/assets/gtoceum_core/models/item/disposable_wrench.json
 src/main/resources/assets/gtoceum_core/models/item/disposable_wrench_mold.json
-src/main/resources/assets/gtoceum_core/models/item/down_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/models/item/draconic_core.json
 src/main/resources/assets/gtoceum_core/models/item/draconic_energy_core.json
 src/main/resources/assets/gtoceum_core/models/item/draconium_antimatter_fuel_rod.json
@@ -894,7 +873,6 @@ src/main/resources/assets/gtoceum_core/models/item/electricaly_wired_petri_dish.
 src/main/resources/assets/gtoceum_core/models/item/electron_source.json
 src/main/resources/assets/gtoceum_core/models/item/emerald_crystal_circuit.json
 src/main/resources/assets/gtoceum_core/models/item/empty_laser_cooling_container.json
-src/main/resources/assets/gtoceum_core/models/item/empty_quark_release_catalyst_housing.json
 src/main/resources/assets/gtoceum_core/models/item/ender_crystal.json
 src/main/resources/assets/gtoceum_core/models/item/ender_diamond.json
 src/main/resources/assets/gtoceum_core/models/item/energy_control_module_mk1.json
@@ -933,8 +911,6 @@ src/main/resources/assets/gtoceum_core/models/item/fm_chip.json
 src/main/resources/assets/gtoceum_core/models/item/fm_wafer.json
 src/main/resources/assets/gtoceum_core/models/item/fpga_chip.json
 src/main/resources/assets/gtoceum_core/models/item/fpga_wafer.json
-src/main/resources/assets/gtoceum_core/models/item/fullerene_polymer_matrix_fine_tubing.json
-src/main/resources/assets/gtoceum_core/models/item/fullerene_polymer_matrix_soft_tubing.json
 src/main/resources/assets/gtoceum_core/models/item/gaia_core.json
 src/main/resources/assets/gtoceum_core/models/item/germanium_doped_silicon_wafer.json
 src/main/resources/assets/gtoceum_core/models/item/germanium_doped_single_crystal_silicon.json
@@ -985,7 +961,6 @@ src/main/resources/assets/gtoceum_core/models/item/high_purity_silica_tube.json
 src/main/resources/assets/gtoceum_core/models/item/high_purity_silicon_boule.json
 src/main/resources/assets/gtoceum_core/models/item/high_purity_single_crystal_silicon.json
 src/main/resources/assets/gtoceum_core/models/item/highly_concurrent_intensive_optical_computing_channel.json
-src/main/resources/assets/gtoceum_core/models/item/highly_dense_polymer_plate.json
 src/main/resources/assets/gtoceum_core/models/item/highly_insulating_foil.json
 src/main/resources/assets/gtoceum_core/models/item/highly_reflective_mirror.json
 src/main/resources/assets/gtoceum_core/models/item/holy_root_mycelium.json
@@ -1116,7 +1091,6 @@ src/main/resources/assets/gtoceum_core/models/item/neutronium_antimatter_fuel_ro
 src/main/resources/assets/gtoceum_core/models/item/neutronium_sphere.json
 src/main/resources/assets/gtoceum_core/models/item/nm_chip.json
 src/main/resources/assets/gtoceum_core/models/item/nm_wafer.json
-src/main/resources/assets/gtoceum_core/models/item/non_linear_optical_lens.json
 src/main/resources/assets/gtoceum_core/models/item/nuclear_clock.json
 src/main/resources/assets/gtoceum_core/models/item/nuclear_star.json
 src/main/resources/assets/gtoceum_core/models/item/nuclear_waste.json
@@ -1309,7 +1283,6 @@ src/main/resources/assets/gtoceum_core/models/item/steam_pump.json
 src/main/resources/assets/gtoceum_core/models/item/steel_kinetic_rotor.json
 src/main/resources/assets/gtoceum_core/models/item/sterilized_petri_dish.json
 src/main/resources/assets/gtoceum_core/models/item/stopgap_measures.json
-src/main/resources/assets/gtoceum_core/models/item/strange_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/models/item/strange_structure_steel_45_plate.json
 src/main/resources/assets/gtoceum_core/models/item/streptococcus_petri_dish.json
 src/main/resources/assets/gtoceum_core/models/item/subatomic_sponge.json
@@ -1347,7 +1320,6 @@ src/main/resources/assets/gtoceum_core/models/item/temporal_matter.json
 src/main/resources/assets/gtoceum_core/models/item/tier_0_heart.json
 src/main/resources/assets/gtoceum_core/models/item/time_dilation_containment_unit.json
 src/main/resources/assets/gtoceum_core/models/item/timepiece.json
-src/main/resources/assets/gtoceum_core/models/item/top_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/models/item/topological_manipulator_unit.json
 src/main/resources/assets/gtoceum_core/models/item/transcendent_max_battery.json
 src/main/resources/assets/gtoceum_core/models/item/triplet_neutronium_sphere.json
@@ -1372,7 +1344,6 @@ src/main/resources/assets/gtoceum_core/models/item/ulv_electric_piston.json
 src/main/resources/assets/gtoceum_core/models/item/ulv_electric_pump.json
 src/main/resources/assets/gtoceum_core/models/item/ulv_fluid_regulator.json
 src/main/resources/assets/gtoceum_core/models/item/ulv_robot_arm.json
-src/main/resources/assets/gtoceum_core/models/item/unaligned_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/models/item/universal_circuit_ev.json
 src/main/resources/assets/gtoceum_core/models/item/universal_circuit_hv.json
 src/main/resources/assets/gtoceum_core/models/item/universal_circuit_iv.json
@@ -1390,7 +1361,6 @@ src/main/resources/assets/gtoceum_core/models/item/universal_circuit_uxv.json
 src/main/resources/assets/gtoceum_core/models/item/universal_circuit_zpm.json
 src/main/resources/assets/gtoceum_core/models/item/unstable_gaia_soul.json
 src/main/resources/assets/gtoceum_core/models/item/unstable_star.json
-src/main/resources/assets/gtoceum_core/models/item/up_quark_releasing_catalyst.json
 src/main/resources/assets/gtoceum_core/models/item/uv_4a_wireless_energy_receive_cover.json
 src/main/resources/assets/gtoceum_core/models/item/uv_integrated_control_core.json
 src/main/resources/assets/gtoceum_core/models/item/uv_wireless_energy_receive_cover.json

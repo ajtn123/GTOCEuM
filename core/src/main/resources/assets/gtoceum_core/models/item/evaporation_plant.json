@@ -1,6 +1,6 @@
 {
   "parent": "gtoceum_core:block/machine/evaporation_plant",
   "textures": {
-    "particle": "gtoceum_core:block/casings/stainless_evaporation_casing"
+    "particle": "gregtech_chemistry:block/stainless_evaporation_casing"
   }
 }

@@ -1,7 +1,7 @@
 {
   "parent": "gtceu:block/machine/template/cube_all/sided",
   "textures": {
-    "all": "gtoceum_core:block/sterile_water_plant_casing",
+    "all": "gregtech_chemistry:block/sterile_water_plant_casing",
     "overlay_front": "gtoceum_core:block/controllers/water_purification_plant/overlay_front",
     "overlay_front_emissive": "gtoceum_core:block/controllers/water_purification_plant/overlay_front_emissive"
   }

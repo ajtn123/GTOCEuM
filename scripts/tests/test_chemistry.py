@@ -55,7 +55,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
 
     def test_equipment_and_process_registrations(self):
         source = (DATA / 'GTOItems.java').read_text() + (DATA / 'GTOBlocks.java').read_text()
-        refs = re.findall(r'(\w+) = ChemicalEquipment\.(\w+)\.(\w+)\.register\(', source)
+        refs = re.findall(r'(\w+) = ChemicalEquipment\.(\w+)\.(\w+)\.(?:entry|bind\(GLASSMAP\))', source)
         self.assertCountEqual(refs, [(name, kind, name) for name, kind in chemistry.equipment().items()])
         types = (DATA / 'GTORecipeTypes.java').read_text()
         refs = re.findall(r'GTRecipeTypeEntry (\w+) = register\("(\w+)", ChemicalProcess\.(\w+)\)', types)
@@ -68,9 +68,12 @@ class ChemistryIntegrationTests(unittest.TestCase):
         standalone = (ADDON / 'RecipeBook.java').read_text()
         calls = Counter()
         for source, group in chemistry.PROCESSES.items():
-            self.assertEqual(loaders.count(f'.{group}.register(CoreChemistry.book());'), 1, group)
-            self.assertEqual(standalone.count(f' {group}.register(book);'), 1, group)
-            moved = chemistry.PROCESS_CALL.findall((ADDON / f'{group}.java').read_text())
+            suffix = ', CoreReagents.INSTANCE' if chemistry.needs_inputs(group) else ''
+            self.assertEqual(loaders.count(f'.{group}.register(CoreChemistry.book(){suffix});'), 1, group)
+            module = (ADDON / f'{group}.java').read_text()
+            self.assertEqual(standalone.count(f' {group}.register(book);'),
+                             int('public static void register(RecipeBook book)' in module), group)
+            moved = chemistry.PROCESS_CALL.findall(module)
             calls.update(moved)
             path = RECIPES / source
             if source in chemistry.RETIRED_LOADERS:
@@ -79,6 +82,151 @@ class ChemistryIntegrationTests(unittest.TestCase):
                 self.assertFalse(set(moved).intersection(chemistry.PACK_RECIPE.findall(path.read_text())), source)
         self.assertTrue(calls)
         self.assertFalse([recipe for recipe, count in calls.items() if count > 1])
+
+    def test_hatches_are_shared_and_core_registers_no_second_set(self):
+        core = (DATA / 'GTOMachines.java').read_text()
+        shared = (chemistry.JAVA / 'machine/ChemicalHatches.java').read_text()
+        for path in chemistry.HATCHES:
+            self.assertIn(f'{path.upper()} = ChemicalHatches.{path.upper()};', core)
+            self.assertNotIn(f'machine("{path}",', core)
+            self.assertIn(f'"{path}"', shared)
+            self.assertFalse((RESOURCES / f'assets/gtoceum_core/blockstates/{path}.json').exists())
+        self.assertIn('CATALYST_HATCH = ChemicalHatches.CATALYST;',
+                      (CORE_JAVA / 'api/machine/part/GTOPartAbility.java').read_text())
+        self.assertTrue((chemistry.JAVA / 'machine/water/TreatmentUnit.java').is_file())
+        water = CORE_JAVA / 'common/machine/multiblock/water'
+        stages = ''.join(p.read_text() for p in water.glob('*PurificationUnitMachine.java'))
+        self.assertEqual(len(set(re.findall(r'super\(info, Purification.Stage\.(\w+)\)', stages))), 8)
+        self.assertNotIn('prepareRecipe()', stages)
+
+    def test_plants_are_bound_once_and_all_patterns_resolve(self):
+        controllers = ''.join(p.read_text() for p in (DATA / 'machines').glob('*.java'))
+        bindings = re.findall(r'CorePlants\.create\(IndustrialPlant\.(\w+),', controllers)
+        self.assertCountEqual(bindings, list(chemistry.plants()))
+        layout = chemistry.JAVA / 'machine/structure'
+        structures = ''.join(p.read_text() for p in layout.glob('*Structures.java'))
+        declarations = (layout / 'IndustrialPlant.java').read_text()
+        self.assertEqual(len(chemistry.plants()), len(re.findall(r'(?m)^    \w+\("\w+",', declarations)))
+        patterns = set(re.findall(r'\btemplate\("([^"]+)"', structures))
+        self.assertIn('flotation_extension', patterns)
+        self.assertIn('FlotationModule.piece(', (CORE_JAVA / 'common/chemistry/CorePlants.java').read_text())
+        for path in patterns - {'flotation_extension'}:
+            self.assertTrue((RESOURCES / f'gtoceum_core/pattern/{path}.mbs').is_file(), path)
+        self.assertFalse(list(ASSETS.rglob('*.mbs')))
+        self.assertFalse(list(ASSETS.rglob('worldgen')))
+        self.assertFalse(list(ASSETS.rglob('bedrock_fluid')))
+
+    def test_equipment_models_names_and_drops(self):
+        root = ASSETS / 'assets/gregtech_chemistry'
+        langs = [read_json(root / f'lang/{lang}.json') for lang in ('en_us', 'zh_cn')]
+        standalone = (ADDON / 'StandaloneProcessing.java').read_text()
+        controllers = set(re.findall(r'\.multiblock\("(\w+)"', standalone))
+        self.assertIn('electrochemical_cell', controllers)
+        blocks = set(chemistry.HATCHES) | controllers
+        items = set()
+        for field, kind in chemistry.equipment().items():
+            name = field.lower()
+            if kind == 'Component':
+                items.add(name)
+            else:
+                blocks.add(name)
+                loot = read_json(ASSETS / f'data/gregtech_chemistry/loot_table/blocks/{name}.json')
+                self.assertEqual(loot['pools'][0]['entries'][0]['name'], f'gregtech_chemistry:{name}')
+        for name in items | blocks:
+            form = 'block' if name in blocks else 'item'
+            for lang in langs:
+                self.assertTrue(lang.get(f'{form}.gregtech_chemistry.{name}'), name)
+            self.assertTrue((root / f'items/{name}.json').is_file(), name)
+            if name in blocks:
+                self.assertTrue((root / f'blockstates/{name}.json').is_file(), name)
+        for group in ('blockstates', 'items', 'models'):
+            for path in (root / group).rglob('*.json'):
+                data = read_json(path)
+                self.assertNotIn('gtoceum_core:', str(data), path.name)
+                for ref in re.findall(r'"(?:model|parent)":\s*"gregtech_chemistry:([^"]+)"', path.read_text()):
+                    self.assertTrue((root / f'models/{ref}.json').is_file(), (path.name, ref))
+                for ref in data.get('textures', {}).values():
+                    if ref.startswith('gregtech_chemistry:'):
+                        self.assertTrue((root / 'textures' / (ref.split(':')[1] + '.png')).is_file(), ref)
+        for path, *_ in chemistry.process_types().values():
+            for lang in langs:
+                self.assertTrue(lang.get(f'recipe_type.gregtech_chemistry.{path}'), path)
+        for fluid in chemistry.INDUSTRIAL:
+            for suffix in ('still', 'flow'):
+                sprite = root / f'textures/block/fluid/{fluid}_{suffix}.png'
+                self.assertTrue(sprite.is_file(), sprite)
+                self.assertIn('animation', read_json(sprite.with_suffix('.png.mcmeta')))
+
+    def test_chemical_block_material_maps(self):
+        root = ASSETS / 'assets/gregtech_chemistry/textures/block'
+        files = {p.relative_to(root).with_suffix('') for p in root.rglob('*.png')}
+        colors = {p for p in files if p.parts[0] != 'fluid' and not p.name.endswith(('_n', '_s'))}
+        self.assertTrue(colors)
+        for suffix in ('_n', '_s'):
+            expected = {p.with_name(p.name + suffix) for p in colors}
+            maps = {p for p in files if p.name.endswith(suffix)}
+            self.assertEqual(maps, expected)
+            for path in maps:
+                with (root / path.with_suffix('.png')).open('rb') as image:
+                    header = image.read(24)
+                self.assertEqual(header[:8], b'\x89PNG\r\n\x1a\n', path)
+                self.assertEqual(header[16:24], (32).to_bytes(4, 'big') * 2, path)
+
+    def test_moved_renderer_textures_include_overrides(self):
+        casing = next(name.lower() for name, kind in chemistry.equipment().items() if kind == 'Casing')
+        for field in ('textures', 'texture_overrides'):
+            model = {field: {'all': f'gtoceum_core:block/casings/{casing}', 'side': 'gtceu:block/stone'}}
+            self.assertEqual(chemistry.bind_model(model)[field],
+                             {'all': f'gregtech_chemistry:block/{casing}', 'side': 'gtceu:block/stone'})
+        for path in (RESOURCES / 'assets/gtoceum_core/models/block/machine').glob('*.json'):
+            text = path.read_text()
+            if 'gtoceum_core:block/' in text:
+                self.assertEqual(json.loads(text), chemistry.bind_model(json.loads(text)), path.name)
+
+    def test_native_fallback_and_pack_conditions(self):
+        gt = GREGTECH / 'src/main/java/com/gregtechceu/gtceu'
+        if not gt.is_dir():
+            self.skipTest('Requires the GT8 fork')
+        source = (gt / 'common/data/GTRecipes.java').read_text()
+        self.assertRegex(source, r'if \(chemistry == null\) ChemistryRecipes.init\(consumer\);\s*'
+                                 r'else chemistry.addChemicalRecipes\(consumer\);')
+        self.assertRegex(source, r'if \(chemistry == null\) FuelRecipes.init\(consumer\);\s*'
+                                 r'else chemistry.addGeneratorFuels\(consumer, FuelRecipes::init\);')
+        fallback = (gt / 'data/recipe/serialized/chemistry/ChemistryRecipes.java').read_text()
+        base = ADDON / 'base'
+        new = (base / 'BaseChemistry.java').read_text()
+        self.assertNotIn('GAS_COLLECTOR_RECIPES', new + fallback)
+        self.assertEqual(source.count('DefaultAtmospheres.init(consumer);'), 1)
+        air = (gt / 'data/recipe/misc/DefaultAtmospheres.java').read_text()
+        self.assertIn('if (OreGenerationProvider.get().suppliesDefaultVeins()) return;', air)
+        self.assertEqual(air.count('GAS_COLLECTOR_RECIPES.recipeBuilder('), 3)
+        groups = re.findall(r'(\w+)\.init\(provider\);', fallback)
+        self.assertTrue(groups)
+        self.assertEqual(re.findall(r'(\w+)\.init\(provider\);', new), groups)
+        self.assertEqual(new.count('commonProcesses(provider);'), 1)
+        self.assertEqual(set(groups), {p.stem for p in base.glob('*.java')} - {'BaseChemistry'})
+        for path in chemistry.JAVA.rglob('*.java'):
+            text = path.read_text()
+            self.assertNotIn('com.gregtechceu.gtceu.data.recipe.serialized.chemistry.', text, path.name)
+            self.assertNotIn('dev.gtoceum.core.', text, path.name)
+        self.assertFalse((RECIPES / 'classified/FuelCellFuel.java').exists())
+        bridge = (CORE_JAVA / 'common/recipe/CoreChemistry.java').read_text()
+        for condition in ('HeatCondition', 'VacuumCondition', 'LAW_CLEANROOM', 'CoreRecipes.fuels()'):
+            self.assertIn(condition, bridge)
+        groups = {group for group in chemistry.PROCESSES.values() if chemistry.needs_inputs(group)}
+        reagents = (CORE_JAVA / 'common/recipe/CoreReagents.java').read_text()
+        self.assertEqual(set(re.findall(r'\b(\w+)\.Inputs\b', reagents)), groups)
+        for name in groups:
+            text = (ADDON / f'{name}.java').read_text()
+            if name == 'RareEarthProcessing':
+                self.assertEqual(text.count('base(book);'), 2)
+                for arguments in ('null', 'inputs'):
+                    self.assertEqual(text.count(f'extraction(book, {arguments});'), 1)
+                self.assertIn('LARGE_CHEMICAL_RECIPES, path).inputItems(dust, Carbon)', text)
+                self.assertIn('LASER_ENGRAVER_RECIPES, path).inputItems(inputs.nanites(), Carbon)', text)
+                self.assertEqual(text.count('new Resin('), 17)
+            elif 'void register(RecipeBook book)' in text:
+                self.assertEqual(text.count('register(book);'), 1, name)
 
     def test_stellaris_fluids_are_removed_from_water(self):
         tags = read_json(ASSETS / 'stellaris/data/minecraft/tags/fluid/water.json')

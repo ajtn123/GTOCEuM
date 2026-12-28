@@ -9,6 +9,7 @@ import shutil
 import tempfile
 from pathlib import Path, PurePosixPath
 
+from port.chemistry import HATCHES, bind_model
 from port.common import NAMESPACE, RESOURCES, Outputs
 from port.part_art import part_art, templates
 from workspace import CORE, LOGS, ROOT, gradle, logged
@@ -18,7 +19,7 @@ ASSETS = f'assets/{NAMESPACE}'
 MACHINES = f'{ASSETS}/models/block/machine/'
 # Core registers these four machines separately and supplies their own model variants.
 OWNED_ELSEWHERE = {'me_catalyst_pattern_buffer_v2', 'me_wildcard_pattern_buffer_v2', 'me_teleportation_endpoint',
-                   'mana_to_source_converter'}
+                   'mana_to_source_converter'} | HATCHES
 # Machines with the look of a vanilla block
 VANILLA = {'redstone_timer': 'repeater', 'crafting_station': 'crafting_table'}
 CONTROLLERS = f'{NAMESPACE}:block/controllers/'
@@ -85,7 +86,7 @@ def copy():
     out = Outputs('machine_models')
     states = {}
     for file in files:
-        model = json.loads((root / file).read_text())
+        model = bind_model(json.loads((root / file).read_text()))
         path = PurePosixPath(file)
         if path.parent == PurePosixPath(MACHINES):
             states[path.stem] = controller_states(model)

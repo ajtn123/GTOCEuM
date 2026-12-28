@@ -1,8 +1,20 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.common.recipe;
 
+import cc.aoii.chemistry.recipe.ChemicalProcess;
+import cc.aoii.chemistry.recipe.FuelCellFuel;
+import cc.aoii.chemistry.recipe.FuelOxidation;
 import cc.aoii.chemistry.recipe.RecipeBook;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
+import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import dev.gtoceum.core.GtoceumCore;
+import dev.gtoceum.core.common.data.GTOCleanroomTypes;
+import dev.gtoceum.core.common.data.GTOMaterials;
+import dev.gtoceum.core.common.data.GTORecipeDataKeys;
+import dev.gtoceum.core.common.recipe.condition.HeatCondition;
+import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
 import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
@@ -12,8 +24,21 @@ public final class CoreChemistry {
     private CoreChemistry() {}
 
     public static RecipeBook book() {
-        return new RecipeBook(CoreRecipes.output(), GtoceumCore.ID, machine -> switch (machine) {
+        return new RecipeBook(CoreRecipes.output(), GtoceumCore.ID, CoreChemistry::machine, CoreChemistry::requirements);
+    }
+
+    public static void fuelOxidation(int multiplier) {
+        var stellar = new FuelCellFuel("gtoceum_core:stellar_energy_rocket_fuel", 1000, 229, 362, 110, 65, 2, 0, 0);
+        FuelOxidation.register(book(), GTORecipeDataKeys.CONVERTED_ENERGY, CoreRecipes.fuels(), multiplier,
+                java.util.Map.of(stellar.fluidId(), stellar));
+    }
+
+    public static GTRecipeTypeEntry machine(ChemicalProcess process) {
+        return switch (process) {
             case ARC_GENERATOR -> ARC_GENERATOR_RECIPES;
+            case PHYSICAL_VAPOR_DEPOSITION -> PHYSICAL_VAPOR_DEPOSITION_RECIPES;
+            case BIOCHEMICAL_REACTION -> BIOCHEMICAL_REACTION_RECIPES;
+            case BIOCHEMICAL_EXTRACTION -> BIOCHEMICAL_EXTRACTION_RECIPES;
             case CHEMICAL_VAPOR_DEPOSITION -> CHEMICAL_VAPOR_DEPOSITION_RECIPES;
             case CRYSTALLIZATION -> CRYSTALLIZATION_RECIPES;
             case DEHYDRATOR -> DEHYDRATOR_RECIPES;
@@ -22,6 +47,7 @@ public final class CoreChemistry {
             case DISSOLUTION_TREATMENT -> DISSOLUTION_TREATMENT_RECIPES;
             case ELECTROPLATING -> ELECTROPLATING_RECIPES;
             case EVAPORATION -> EVAPORATION_RECIPES;
+            case FLOTATING_BENEFICIATION -> FLOTATING_BENEFICIATION_RECIPES;
             case FUEL_CELL_ENERGY_ABSORPTION -> FUEL_CELL_ENERGY_ABSORPTION_RECIPES;
             case FUEL_CELL_ENERGY_RELEASE -> FUEL_CELL_ENERGY_RELEASE_RECIPES;
             case FUEL_REFINING -> FUEL_REFINING_RECIPES;
@@ -33,8 +59,27 @@ public final class CoreChemistry {
             case RARE_EARTH_CENTRIFUGAL -> RARE_EARTH_CENTRIFUGAL_RECIPES;
             case REACTION_FURNACE -> REACTION_FURNACE_RECIPES;
             case STEAM_CRACKING -> STEAM_CRACKING_RECIPES;
+            case VACUUM_DRYING -> VACUUM_DRYING_RECIPES;
             case WATER_PURIFICATION_PLANT -> WATER_PURIFICATION_PLANT_RECIPES;
             case WOOD_DISTILLATION -> WOOD_DISTILLATION_RECIPES;
-        });
+        };
+    }
+
+    private static void requirements(GTRecipeTypeEntry type, String id, GTRecipeBuilder recipe) {
+        if (type == CHEMICAL_RECIPES &&
+                (id.equals("sapphire_sodium_aluminate_dust") || id.equals("greensapphire_sodium_aluminate_dust"))) {
+            recipe.addCondition(new HeatCondition(false, 650));
+        } else if (type == MIXER_RECIPES && id.equals("tin_alloy")) {
+            recipe.addCondition(new HeatCondition(false, 800));
+        } else if (type == AUTOCLAVE_RECIPES && (id.equals("impregnated_alkane_filled_mfpc_dust")
+                || id.equals("impregnated_alkane_filled_recycled_mfpc_dust"))) {
+            recipe.addCondition(new VacuumCondition(4));
+        } else if (type == LARGE_CHEMICAL_RECIPES && id.equals("cosmic_superconductor")) {
+            recipe.cleanroom(GTOCleanroomTypes.LAW_CLEANROOM);
+        } else if (type == FUEL_CELL_ENERGY_ABSORPTION_RECIPES && id.equals("gtoceum_core_stellar_energy_rocket_fuel")) {
+            recipe.outputItems(TagPrefix.dustTiny, GTMaterials.Saltpeter)
+                    .outputItems(TagPrefix.dustTiny, GTOMaterials.HmxExplosive, 3)
+                    .outputItems(TagPrefix.dustTiny, GTMaterials.Naquadah);
+        }
     }
 }

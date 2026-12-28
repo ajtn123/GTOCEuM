@@ -39,13 +39,9 @@ public final class HighEnergyLaserPurificationUnitMachine extends WaterPurificat
     private int await;
     @SaveField
     private int working;
-    @SaveField
-    private int chance;
-    @SaveField
-    private long inputCount;
 
     public HighEnergyLaserPurificationUnitMachine(BlockEntityCreationInfo info) {
-        super(info, Purification.Stage.LASER.powerFactor());
+        super(info, Purification.Stage.LASER);
     }
 
     /** The glass lens the laser wants. */
@@ -61,11 +57,6 @@ public final class HighEnergyLaserPurificationUnitMachine extends WaterPurificat
     protected void addReadouts(List<Component> lines) {
         lines.add(Component.translatable("gtoceum_core.machine.water_purification_unit.lens",
                 new net.minecraft.world.item.ItemStack(lens(index)).getHoverName()));
-    }
-
-    @Override
-    public double getSuccessChance() {
-        return chance;
     }
 
     private <T> @Nullable T part(Class<T> type) {
@@ -86,7 +77,7 @@ public final class HighEnergyLaserPurificationUnitMachine extends WaterPurificat
     }
 
     @Override
-    void onCycleTick() {
+    protected void onCycleTick() {
         int progress = getRecipeLogic().getProgress();
         boolean advance = progress > time;
         if (advance) {
@@ -103,7 +94,7 @@ public final class HighEnergyLaserPurificationUnitMachine extends WaterPurificat
     }
 
     @Override
-    void onLogicReset() {
+    protected void onLogicReset() {
         signal(0);
     }
 
@@ -117,17 +108,10 @@ public final class HighEnergyLaserPurificationUnitMachine extends WaterPurificat
     }
 
     @Override
-    long prepareRecipe() {
-        eut = 0;
+    protected boolean ready() {
         chance = 0;
-        await = 0;
-        working = 0;
+        await = working = 0;
         time = Purification.Laser.interval(GTValues.RNG::nextInt);
-        inputCount = Math.min(parallel(), fluidAmount(WaterPurificationPlantMachine.grade(5)));
-        if (inputCount > 0) {
-            recipe = cycle().inputFluids(stack(WaterPurificationPlantMachine.grade(5), inputCount)).build();
-            if (matchRecipe(recipe)) calculateVoltage(inputCount);
-        }
-        return eut;
+        return true;
     }
 }

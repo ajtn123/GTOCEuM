@@ -3,7 +3,7 @@
   "loader": "gtceu:machine",
   "machine": "gtoceum_core:evaporation_plant",
   "texture_overrides": {
-    "all": "gtoceum_core:block/casings/stainless_evaporation_casing"
+    "all": "gregtech_chemistry:block/stainless_evaporation_casing"
   },
   "variants": {
     "recipe_logic_status=idle": {

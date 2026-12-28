@@ -8,6 +8,7 @@
 // - The parts that registered for the abilities in init() register when they are ported.
 package dev.gtoceum.core.api.machine.part;
 
+import cc.aoii.chemistry.machine.ChemicalHatches;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 
 import java.util.Map;
@@ -28,7 +29,7 @@ public final class GTOPartAbility extends PartAbility {
     public static final PartAbility OUTPUT_MANA = new GTOPartAbility("output_mana");
     public static final PartAbility EXTRACT_MANA = new GTOPartAbility("extract_mana");
     public static final PartAbility COMPUTING_COMPONENT = new GTOPartAbility("computing_component");
-    public static final PartAbility CATALYST_HATCH = new GTOPartAbility("catalyst_hatch");
+    public static final PartAbility CATALYST_HATCH = ChemicalHatches.CATALYST;
     public static final PartAbility MANA_AMPLIFIER_HATCH = new GTOPartAbility("mana_amplifier_hatch");
     public static final PartAbility ITEMS_INPUT_BUS = new GTOPartAbility("items_input");
     public static final PartAbility ITEMS_OUTPUT_BUS = new GTOPartAbility("items_output");

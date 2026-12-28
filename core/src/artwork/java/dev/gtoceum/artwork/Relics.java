@@ -17,15 +17,6 @@ final class Relics extends Icon {
             case "affix_essence" -> essence(true, false);
             case "enchantment_essence" -> essence(false, false);
             case "enchantment_essence_glow" -> essence(false, true);
-            case "empty_quark_release_catalyst_housing" -> catalyst(0);
-            case "unaligned_quark_releasing_catalyst" -> catalyst(1);
-            case "up_quark_releasing_catalyst" -> catalyst(2);
-            case "down_quark_releasing_catalyst" -> catalyst(3);
-            case "charm_quark_releasing_catalyst" -> catalyst(4);
-            case "strange_quark_releasing_catalyst" -> catalyst(5);
-            case "top_quark_releasing_catalyst" -> catalyst(6);
-            case "bottom_quark_releasing_catalyst" -> catalyst(7);
-            case "catalyst_base" -> seed(STEEL, 0);
             case "remnant_erosion_catalyst_embryo" -> seed(PURPLE, 1);
             case "soul_thought_catalyst_embryo" -> seed(CYAN, 2);
             case "source_energy_catalyst_embryo" -> seed(GOLD, 3);
@@ -116,28 +107,6 @@ final class Relics extends Icon {
             spark(0xffffff, 8, 7, 3);
             spark(0xffffff, 23, 24, 3);
         }
-    }
-
-    private void catalyst(int grade) {
-        int c = new int[]{SLATE, ICE, RED, BLUE, GREEN, PINK, GOLD, PURPLE}[grade];
-        disc(INK, 16, 16, 13);
-        disc(STEEL, 16, 16, 12);
-        disc(DARK, 16, 16, 10);
-        for (int i : new int[]{4, 24}) {
-            plate(c, 13, i - 1, 6, 6);
-            plate(c, i - 1, 13, 6, 6);
-        }
-        if (grade == 0) return;
-        if (grade == 1) {
-            ball(c, 16, 16, 7);
-            return;
-        }
-        int s = grade % 2 == 0 ? 1 : -1;
-        int top = 16 - 7 * s, base = 16 + 5 * s;
-        poly(c, 16, top, 24, base, 8, base);
-        poly(hi(c), 16, top, 16, base, 8, base);
-        if (grade >= 4) diamond(INK, 16, 16 + s, 3, 3);
-        if (grade >= 6) box(c, 11, top, 10, 2);
     }
 
     private void seed(int c, int n) {

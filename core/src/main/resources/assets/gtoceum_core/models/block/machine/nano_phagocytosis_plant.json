@@ -3,7 +3,7 @@
   "loader": "gtceu:machine",
   "machine": "gtoceum_core:nano_phagocytosis_plant",
   "texture_overrides": {
-    "all": "gtoceum_core:block/casings/naquadah_reinforced_plant_casing"
+    "all": "gregtech_chemistry:block/naquadah_reinforced_plant_casing"
   },
   "variants": {
     "recipe_logic_status=idle": {

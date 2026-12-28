@@ -22,7 +22,6 @@ final class Materials extends Icon {
                  "preoxidized_micron_pan_fiber", "preoxidized_nano_pan_fiber", "preoxidized_atomic_pan_fiber",
                  "graphitized_atomic_pan_fiber", "kevlar_fiber", "plant_fiber", "consciousness_thread",
                  "simple_fiber_optic", "simple_fiber_optic_rough" -> fiber(id);
-            case "fullerene_polymer_matrix_soft_tubing", "fullerene_polymer_matrix_fine_tubing" -> tubing(id.contains("_fine_"));
             case "white_dye_masterbatch" -> pellets(LIGHT);
             case "black_dye_masterbatch" -> pellets(0x45445a);
             case "cyan_dye_masterbatch" -> pellets(CYAN);
@@ -42,7 +41,6 @@ final class Materials extends Icon {
             case "heavy_duty_plate_3" -> armor(0x68a9bf, 3);
             case "quantumchromodynamic_protective_plating" -> armor(PURPLE, 4);
             case "graphene_iron_plate" -> sheet(SLATE, 2, 0);
-            case "highly_dense_polymer_plate" -> sheet(0xb2c8c6, 3, 1);
             case "strange_structure_steel_45_plate" -> sheet(0x7987ab, 2, 2);
             case "special_ceramics" -> sheet(0xffdcb4, 3, 3);
             case "mica_based_sheet" -> sheet(0xcf9f79, 1, 0);
@@ -51,7 +49,6 @@ final class Materials extends Icon {
             case "highly_insulating_foil" -> foil(0x9dd5e4, 1);
             case "two_way_foil" -> foil(PURPLE, 2);
             case "nafion" -> foil(GREEN, 3);
-            case "activated_carbon_filter_mesh" -> weave(SLATE, 3, false);
             case "protonated_fullerene_sieving_matrix" -> weave(CYAN, 4, true);
             case "saturated_fullerene_sieving_matrix" -> weave(BLUE, 5, true);
             case "aerographene" -> weave(STEEL, 5, false);
@@ -116,23 +113,6 @@ final class Materials extends Icon {
         stroke(INK, 11, 11, 21, 21, 4);
         stroke(tie, 11, 11, 21, 21, 2);
         if (id.equals("simple_fiber_optic") || id.equals("consciousness_thread")) spark(LIGHT, 26, 6, 3);
-    }
-
-    private void tubing(boolean fine) {
-        int w = fine ? 3 : 5;
-        for (int i = 0; i < (fine ? 3 : 2); i++) {
-            int offset = i * (w + 2);
-            int x = 5 + offset, y = 5 + offset;
-            for (int pass = 0; pass < 2; pass++) {
-                int c = pass == 0 ? INK : fine ? TEAL : SLATE, t = w + 2 - pass * 2;
-                stroke(c, x, 26, x, y + 5, t);
-                stroke(c, x, y + 5, x + 5, y, t);
-                stroke(c, x + 5, y, 27, y, t);
-            }
-            line(ICE, x - 1, y + 5, x - 1, 25);
-            line(ICE, x + 5, y - 1, 26, y - 1);
-            box(INK, 27, y - 1, 2, 2);
-        }
     }
 
     private void pellets(int c) {

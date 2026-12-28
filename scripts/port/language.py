@@ -12,7 +12,7 @@ import json
 import re
 
 from port import translations
-from port.chemistry import MAGICAL, equipment
+from port.chemistry import MAGICAL
 from port.common import CORE_JAVA, GTO_GENERATED, GTO_JAVA, HERE, NAMESPACE
 from port.java import string
 from workspace import ROOT, write_changed
@@ -104,7 +104,6 @@ def items(generated):
     # CoreItems.circuits registers <name>_<tier> for each tier between two of GregTech's.
     for name, low, high in re.findall(r'\bcircuits\("([a-z0-9_]+)", GTValues\.(\w+), GTValues\.(\w+)', source):
         names += [f'{name}_{tier.lower()}' for tier in TIERS[TIERS.index(low):TIERS.index(high) + 1]]
-    names.extend(name.lower() for name, kind in equipment().items() if kind == 'Component')
     yield from with_tooltips('item', names, generated)
 
 
@@ -114,7 +113,6 @@ def blocks(generated):
                        source)
     names += [f'{tier.lower()}_hermetic_casing' for tier in re.findall(r'\bhermetic\(GTValues\.(\w+)', source)]
     names += [f'{coil.lower()}_coil_block' for coil in re.findall(r'\bcoil\(CoilType\.(\w+)', source)]
-    names.extend(name.lower() for name, kind in equipment().items() if kind != 'Component')
     yield from with_tooltips('block', names, generated)
 
 

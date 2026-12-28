@@ -1,7 +1,7 @@
 {
   "parent": "gtceu:block/machine/template/cube_all/sided",
   "textures": {
-    "all": "gtoceum_core:block/flocculation_casing",
+    "all": "gregtech_chemistry:block/flocculation_casing",
     "overlay_front": "gtoceum_core:block/controllers/flocculation_purification_unit/overlay_front",
     "overlay_front_emissive": "gtoceum_core:block/controllers/flocculation_purification_unit/overlay_front_emissive"
   }

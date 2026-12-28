@@ -5,7 +5,7 @@
 // Changes: Apply SteamCrackingPerformance normal settings to fresh Modern fluid outputs before parallel checks.
 package dev.gtoceum.core.common.machine.multiblock.steam;
 
-import cc.aoii.chemistry.machine.CrackingCurve;
+import cc.aoii.chemistry.machine.CrackerController;
 import cc.aoii.chemistry.machine.Refinery;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
@@ -13,8 +13,8 @@ import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 import dev.gtoceum.core.common.machine.multiblock.part.HeatHatchPartMachine;
 
 public final class LargeSteamCracker extends BaseSteamMultiblockMachine {
-    private static final CrackingCurve CURVE = new CrackingCurve(450, 1200, 450, 40, 95);
-    private int completed;
+    private final CrackerController controller = new CrackerController();
+
     public LargeSteamCracker(BlockEntityCreationInfo info) { super(info, 16, 32, 1); }
 
     @Override protected boolean canOverclock() { return true; }
@@ -25,31 +25,30 @@ public final class LargeSteamCracker extends BaseSteamMultiblockMachine {
     }
 
     public static int limit(int kelvin) {
-        return CURVE.parallelLimit(kelvin);
+        return CrackerController.CURVE.parallelLimit(kelvin);
     }
 
     @Override public int getMaxParallels() { return limit(temperature()); }
 
     public static GTRecipe split(GTRecipe source, int kelvin, int batches) {
-        return Refinery.crack(CURVE, source, kelvin, batches);
+        return Refinery.crack(CrackerController.CURVE, source, kelvin, batches);
     }
 
     @Override public ModifierFunction getOwnModifier(GTRecipe recipe) {
         return source -> {
-            if (getRecipeLogic().getTotalContinuousRunningTime() == 0) completed = 0;
-            var job = split(source, temperature(), completed);
+            var job = controller.prepare(source, temperature(), getRecipeLogic().getTotalContinuousRunningTime());
             return job == null ? null : super.getOwnModifier(job).apply(job);
         };
     }
 
     @Override public void afterWorking() {
         super.afterWorking();
-        completed = Math.min(CURVE.warmupBatches(), completed + 1);
+        controller.finish();
         getRecipeLogic().markLastRecipeDirty();
     }
 
     @Override public void invalidateStructure(String name) {
-        completed = 0;
+        controller.reset();
         super.invalidateStructure(name);
     }
 }

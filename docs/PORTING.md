@@ -62,8 +62,14 @@ This command runs separately from `port-all` so a Core sync leaves the public ad
 Edit chemical materials, equipment and recipe groups in [GregTech Chemistry](../mods/gregtech-chemistry).
 [The Chemistry bindings](../scripts/port/chemistry.py) read the addon's declarations, preserve
 Core's field names and place the calls in the original progression loader order. The converters
-reject renamed or unbound fields and unmatched recipes in mixed loaders. Core keeps the recipes
-that need pack-only ingredients. In Mineralogy, edit [reservoirs](../mods/gregtech-mineralogy/src/main/resources/reservoirs)
+reject renamed or unbound fields, changed machine modes and unmatched recipes in mixed loaders.
+Supply pack-only ingredients through [CoreReagents](../core/src/main/java/dev/gtoceum/core/common/recipe/CoreReagents.java)
+and progression conditions through [CoreChemistry](../core/src/main/java/dev/gtoceum/core/common/recipe/CoreChemistry.java).
+Edit plant layouts and port rules in Chemistry. [CorePlants](../core/src/main/java/dev/gtoceum/core/common/chemistry/CorePlants.java)
+connects the pack's controller factories, hardware and licensed structure files. The standalone GT8
+recipe fallback stays in the GregTech fork.
+
+In Mineralogy, edit [reservoirs](../mods/gregtech-mineralogy/src/main/resources/reservoirs)
 and [lakes](../mods/gregtech-mineralogy/src/main/resources/lakes) directly. A normal port leaves
 both addons' catalogs alone.
 

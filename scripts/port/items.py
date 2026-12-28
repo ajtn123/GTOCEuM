@@ -7,7 +7,7 @@ Item definitions and tags are data here. GregTech's tags, which GTOCore names in
 import json
 import re
 
-from port.chemistry import bind_equipment
+from port.chemistry import bind_equipment, equipment
 from port.common import (
     ASSETS, CORE_JAVA, GREGTECH_JAVA, GTO_GENERATED, GTO_JAVA, NAMESPACE, RESOURCES, Outputs, gto_json, header)
 from port.java import argument, call, snake, statements, string
@@ -69,7 +69,7 @@ CHANGES = [
     "Algae are declared by their item IDs. GTOLib's registerCircuits is CoreItems.circuits.",
     "Tooltip lines use translatable components; GTOLib's StringUtils colours are TextStyles stand-ins.",
     'Item.Properties.defaultDurability is durability in 26.1.',
-    'GregTech Chemistry supplies the Gelid Cryotheum and Blazing Pyrotheum buckets.',
+    'GregTech Chemistry supplies industrial components, catalysts, membranes and thermal fluid buckets.',
 ]
 BODY = '''\
 package dev.gtoceum.core.common.data;
@@ -134,7 +134,8 @@ class Items:
         self.declarations, self.ids, self.tags, self.left_out = [], [], {}, {}
 
     def declare(self, field, item_id, expression, kind='Item'):
-        self.ids.append(item_id)
+        if field not in equipment():
+            self.ids.append(item_id)
         expression = bind_equipment(field, item_id, expression)
         self.declarations.append(f'    public static final ItemEntry<{kind}> {field} = '
                                  f'{expression.replace("{id}", item_id)};')
@@ -274,8 +275,8 @@ def models(ids, out):
     # Preserve tint layers using the nearest installed material shapes.
     dull = RESOURCES / 'assets/gtceu/models/item/material_sets/dull'
     forms = {
-        'gem': 'artificial_gem', 'gem_chipped': 'crystal_seed', 'gem_flawed': 'catalyst', 'plate': 'mxene',
-        'plate_double': 'carbon_fiber_mesh membrane_electrode', 'plate_dense': 'field_generator_casing',
+        'gem': 'artificial_gem', 'gem_chipped': 'crystal_seed', 'plate': 'mxene',
+        'plate_double': 'carbon_fiber_mesh', 'plate_dense': 'field_generator_casing',
         'ingot': 'motor_enclosure', 'ingot_double': 'piston_housing', 'rod': 'carbon_fiber',
         'wire_fine': 'carbon_fibres', 'round': 'coin', 'lens': 'emitter_base sensor_casing', 'ring': 'pump_barrel',
         'foil': 'curved_plate flake', 'dust': 'milled', 'dust_small': 'nanites', 'dust_pure': 'mxene_precursor',

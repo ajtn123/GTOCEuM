@@ -37,8 +37,74 @@ def bind_equipment(field, path, expression):
         return expression
     if field.lower() != path:
         raise ValueError(f'Check Chemistry component ID for {field}')
-    params = 'REGISTRATE, GLASSMAP' if kind == 'Glass' else 'REGISTRATE'
-    return f'ChemicalEquipment.{kind}.{field}.register({params})'
+    access = 'bind(GLASSMAP)' if kind == 'Glass' else 'entry'
+    return f'ChemicalEquipment.{kind}.{field}.{access}'
+
+
+HATCHES = {'catalyst_hatch', 'advanced_catalyst_hatch',
+           'semipermeable_membrane_hatch', 'advanced_semipermeable_membrane_hatch'}
+
+
+def bind_hatches(text):
+    """Pack structures and progression recipes refer to the shared GT8 machine entries."""
+    if 'class GTOMachines ' not in text:
+        return text
+    for path in sorted(HATCHES):
+        field = path.upper()
+        pattern = rf'(\bMachineEntry<MachineDefinition> {field} = )machine\("{path}",[^;]+?\.register\(\);'
+        text, count = re.subn(pattern, rf'\1ChemicalHatches.{field};', text)
+        if count != 1:
+            raise ValueError(f'Check Chemistry hatch declaration {field}')
+    return add_import(text, 'cc.aoii.chemistry.machine.ChemicalHatches')
+
+
+@cache
+def plants():
+    """Use the addon's definitions as the list of chemical machines and their ordered operating modes."""
+    source = (JAVA / 'machine/structure/IndustrialPlant.java').read_text()
+    modes = {}
+    for field, path, body in re.findall(r'(?ms)^    (\w+)\("(\w+)",\s*[^,]+,\s*types -> new GTRecipeTypeEntry\[\] '
+                                        r'\{(.*?)\s*}\)', source):
+        recipes = [gt or process + '_RECIPES' for gt, process in
+                   re.findall(r'GTRecipeTypes\.(\w+)|ChemicalProcess\.(\w+)', body)]
+        if not recipes or field in modes:
+            raise ValueError(f'Check process modes of {field}')
+        modes[field] = path, recipes
+    if not modes:
+        raise ValueError('Missing Chemistry plant definitions')
+    return modes
+
+
+def bind_plants(text):
+    """Preserve the pack's controller adapters, progression modifiers and display calls."""
+    from port.java import argument
+    if 'multiblock(' not in text:
+        return text
+
+    def bind(match):
+        body, field = match[0], match[1]
+        if field not in plants():
+            return body
+        path, expected = plants()[field]
+        types = re.findall(r'\.recipeTypes\(([^)]+)\)', body)
+        actual = re.findall(r'\b([A-Z_0-9]+_RECIPES)\b', ','.join(types))
+        if expected != actual:
+            raise ValueError(f'Check process modes of {field}: {actual} / {expected}')
+        header = re.search(r'multiblock\(\s*"(\w+)",\s*"[^"]+",\s*', body)
+        structure = argument(body, '.structure(')
+        if not header or header[1] != path or not structure:
+            raise ValueError(f'Review Chemistry controller {field}')
+        body = body.replace(header[0], f'CorePlants.create(IndustrialPlant.{field}, ')
+        for call in ['.structure(' + structure + ')', *(f'.recipeTypes({names})' for names in types)]:
+            body = body.replace(call, '', 1)
+        return re.sub(r'\n[ \t]*(?=\n)', '', body)
+
+    text = re.sub(r'(?ms)^    public static final MachineEntry<MultiblockMachineDefinition> (\w+) = '
+                  r'multiblock\(.*?\.register\(\);', bind, text)
+    if 'CorePlants.create(' in text:
+        text = add_import(text, 'cc.aoii.chemistry.machine.structure.IndustrialPlant')
+        text = add_import(text, 'dev.gtoceum.core.common.chemistry.CorePlants')
+    return text
 
 
 @cache
@@ -56,7 +122,7 @@ def catalog():
     """The addon is authoritative. GTOCore's fields point at the same registered entries."""
     fields = {}
     for file in sorted((JAVA / 'material').glob('*.java')):
-        for field, path in re.findall(r'\bMaterialRegistryEntry (\w+) = OWNER\.material\("([a-z0-9_]+)"',
+        for field, path in re.findall(r'\bMaterialRegistryEntry (\w+) =\s+OWNER\.material\("([a-z0-9_]+)"',
                                       file.read_text()):
             if field in fields:
                 raise ValueError(f'Duplicate chemical field {field}')
@@ -96,15 +162,23 @@ def bind_flags(text):
     return text
 
 
-def industrial_sprites():
-    """The licensed sprite files stay in Core. Chemistry selects them when Core is installed."""
-    for name in INDUSTRIAL:
-        if name in {'gelid_cryotheum', 'blazing_pyrotheum', 'cryo_fuel'}:
-            yield f'block/fluid/{name}'
-            yield f'block/fluid/{name}_flow'
-        else:
-            yield f'block/fluid/fluid_{name}_still'
-            yield f'block/fluid/fluid_{name}_flowing'
+@cache
+def chemical_ids():
+    return {path for _, path in catalog().values()} | {name.lower() for name in equipment()} | set(INDUSTRIAL) | HATCHES
+
+
+def bind_casing(path):
+    """Casing art has a single path for blocks, controllers and previews."""
+    if path.startswith('gtoceum_core:block/') and path.rsplit('/', 1)[-1].upper() in equipment():
+        return 'gregtech_chemistry:block/' + path.rsplit('/', 1)[-1]
+    return path
+
+
+def bind_model(model):
+    for field in ('textures', 'texture_overrides'):
+        for slot, path in model.get(field, {}).items():
+            model[field][slot] = bind_casing(path)
+    return model
 
 
 def bind_fluids(text):
@@ -119,9 +193,16 @@ def bind_fluids(text):
                   r'\.(?:get\(\)(?:\.getSource\(\))?|getSource\(\))', r'\1.getFluid()', text)
     text = re.sub(r'(GTOFluids\.[A-Z_0-9]+)::get(?:Source)?\b', r'\1::getFluid', text)
     if 'gtoceum_core:' in text:
-        chemicals = {path for _, path in catalog().values()}
+        chemicals = chemical_ids()
         text = re.sub(r'gtoceum_core:([a-z0-9_]+)', lambda m: 'gregtech_chemistry:' + m[1]
                       if m[1] in chemicals else m[0], text)
+    if 'GtoceumCore.id("block/' in text:
+        def casing(match):
+            location = bind_casing('gtoceum_core:' + match[1])
+            if location.startswith('gregtech_chemistry:'):
+                return f'cc.aoii.chemistry.Chemistry.id("{location.split(":", 1)[1]}")'
+            return match[0]
+        text = re.sub(r'GtoceumCore\.id\("(block/[^"]+)"\)', casing, text)
     for name in INDUSTRIAL:
         text = text.replace(f'GTOFluids.{name.upper()}', f'ChemicalMaterials.{name.upper()}')
         text = text.replace(f'gtoceum_core:{name}', f'gregtech_chemistry:{name}')
@@ -136,6 +217,11 @@ def bind_fluids(text):
 # Addon entry points replace each group in the same position in the progression loader.
 # Mixed loaders keep their pack-only recipes. No second recipe list lives in the converter.
 PROCESSES = {
+    'classified/DigestionTeatment.java': 'Digestion',
+    'classified/Desulfurizer.java': 'Desulfurization',
+    'classified/HeatExchanger.java': 'HeatExchange',
+    'classified/Crystallization.java': 'CrystalGrowth',
+    'classified/BiochemicaReaction.java': 'BiochemicalReactions',
     'processing/BrineRecipes.java': 'BrineProcessing',
     'processing/MembraneMaterialRecipes.java': 'MembraneProcessing',
     'processing/PlatGroupMetals.java': 'PlatinumGroup',
@@ -166,6 +252,15 @@ PROCESSES = {
     'generated/PetrochemRecipes.java': 'SteamCracking',
 }
 RETIRED_LOADERS = {
+    'processing/MembraneMaterialRecipes.java',
+    'processing/PlatGroupMetals.java',
+    'processing/Lanthanidetreatment.java',
+    'classified/ChemicalVaporDepositio.java',
+    'classified/Electrolyzer.java',
+    'classified/Dehydrator.java',
+    'classified/FluidHeater.java',
+    'classified/Desulfurizer.java',
+    'classified/HeatExchanger.java',
     'processing/BrineRecipes.java',
     'classified/Cracking.java',
     'classified/WaterPurificationPlant.java',
@@ -180,6 +275,11 @@ PACK_RECIPE = re.compile(r'(?m)^        ([A-Z_0-9]+_RECIPES)\.recipeBuilder\(Cor
                          r'\s*\.[^;]+?\.save\(CoreRecipes\.output\(\)\);\n?')
 
 
+@cache
+def needs_inputs(group):
+    return 'public interface Inputs {' in (JAVA / 'recipe' / f'{group}.java').read_text()
+
+
 def bind_processes(text, classified):
     for source, group in PROCESSES.items():
         if classified != source.startswith('classified/'):
@@ -188,13 +288,16 @@ def bind_processes(text, classified):
         call = f'        {name}.init();'
         if text.count(call) != 1:
             raise ValueError(f'Expected one {name} call in the progression loader')
-        target = f'        cc.aoii.chemistry.recipe.{group}.register(CoreChemistry.book());'
+        inputs = ', CoreReagents.INSTANCE' if needs_inputs(group) else ''
+        target = f'        cc.aoii.chemistry.recipe.{group}.register(CoreChemistry.book(){inputs});'
         if source in RETIRED_LOADERS:
             package = source.removesuffix('.java').replace('/', '.')
             text = text.replace(f'import dev.gtoceum.core.data.recipe.{package};\n', '')
         else:
             target += '\n' + call
         text = text.replace(call, target)
+    if 'CoreReagents.INSTANCE' in text:
+        text = add_import(text, 'dev.gtoceum.core.common.recipe.CoreReagents')
     return add_import(text, 'dev.gtoceum.core.common.recipe.CoreChemistry')
 
 
@@ -212,12 +315,22 @@ def pack_recipes(source, text):
         moved.remove(match.groups())
         return ''
 
-    result = PACK_RECIPE.sub(keep, text)
+    text = PACK_RECIPE.sub(keep, text)
+    if source == 'classified/ReactionFurnace.java':
+        # These five are built from a material name or a computed identifier, outside PACK_RECIPE.
+        text, loops = re.subn(r'    private static void registerBlastFurnaceMetallurgyRecipes\(\).*?'
+                              r'(    public static void init\(\) \{)\s*registerBlastFurnaceRecipes\(\);',
+                              r'\1', text, flags=re.S)
+        text, acid = re.subn(r'        REACTION_FURNACE_RECIPES.recipeBuilder\(CoreRecipes.id\('
+                             r'"Chromic_Acid_from_Potassium_Dichromate".*?\.save\(CoreRecipes\.output\(\)\);',
+                             '', text, flags=re.S)
+        if loops != 1 or acid != 1:
+            raise ValueError('Review computed roasting and chromic acid recipes')
     if moved:
         raise ValueError(f'Check Chemistry ownership of {source}: {sorted(moved)}')
     # The names of the remaining hooks (and any calls to them) are local to their loader.
-    for method in re.findall(r'private static void (\w+)\(\) \{\s*}', result):
-        result = re.sub(rf'(?m)^ +{method}\(\);\n|^    private static void {method}\(\) \{{\s*}}\n', '', result)
-    result = re.sub(r'\{\n\n+', '{\n', result)
-    result = re.sub(r'\n\n+(\s*})', r'\n\1', result)
-    return re.sub(r'\n{3,}', '\n\n', result)
+    for method in re.findall(r'private static void (\w+)\(\) \{\s*}', text):
+        text = re.sub(rf'(?m)^ +{method}\(\);\n|^    private static void {method}\(\) \{{\s*}}\n', '', text)
+    text = re.sub(r'\{\n\n+', '{\n', text)
+    text = re.sub(r'\n\n+(\s*})', r'\n\1', text)
+    return re.sub(r'\n{3,}', '\n\n', text)

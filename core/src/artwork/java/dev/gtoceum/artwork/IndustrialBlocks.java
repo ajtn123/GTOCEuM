@@ -127,7 +127,7 @@ final class IndustrialBlocks {
             else throw new IllegalArgumentException(path);
             grade(tier + 1, c);
         } else if (name.startsWith("abs_")) {
-            plastic(dye(name.substring(4, name.length() - 7)), false);
+            plastic(dye(name.substring(4, name.length() - 7)));
         } else if (path.startsWith("panels/")) {
             panel(name);
         } else if (path.startsWith("coil/")) {
@@ -177,16 +177,8 @@ final class IndustrialBlocks {
         for (int i = 0; i < count; i++) box(shade(c, .48), 9 + i % 5 * 3, 29 - i / 5 * 2, 2, 1);
     }
 
-    // In block registration order. The Amprosium block still points to the neutronium model texture.
-    private static final List<String> BOROSILICATE = List.of("", "titanium_", "tungsten_", "hsss_", "naquadah_",
-            "tritanium_", "neutronium_", "enderium_", "taranium_", "quarks_", "draconium_", "cosmic_neutronium_");
-    private static final int[] GLASS_COLORS = {0xbadfed, 0xd09fe5, 0x6c7282, 0x90b6b2, 0x4e9277, 0xf25975,
-            0x64558a, 0x24cab5, 0xd49153, 0x6863d1, 0xb859de, 0x404062};
-
     private void window(String name) {
-        int level = BOROSILICATE.indexOf(name.replace("borosilicate_glass", ""));
-        int c = level >= 0 ? GLASS_COLORS[level] : switch (name) {
-            case "chemical_grade_glass" -> 0x92e9a2;
+        int c = switch (name) {
             case "accelerator_observation_glass" -> 0x76d6d5;
             case "vacuum_chamber_observation_glass" -> 0x92a5e6;
             case "infinity_glass" -> 0xf4eadd;
@@ -235,12 +227,6 @@ final class IndustrialBlocks {
                     box(GRAPHITE, 0, 3, 3, 3);
                     stud(c, 1, 1);
                     box(c, 12, 2, 8, 1);
-                } else if (level >= 0) {
-                    box(shade(c, -.38), 1, 1, 5, 3);
-                    box(shade(c, -.38), 1, 4, 3, 2);
-                    dot(WHITE, 2, 2);
-                    for (int i = 0; i <= level % 4; i++) box(shade(c, .55), 7 + i * 3, 1, 2, 1);
-                    for (int i = 0; i < level / 4; i++) box(c, 2 + i * 2, 5 - i * 2, 2, 2);
                 } else {
                     box(shade(c, .6), 1, 1, 6, 1);
                 }
@@ -502,13 +488,8 @@ final class IndustrialBlocks {
                 if (top) socket(0x518c9d, ICE);
                 else pipe(0x518c9d, ICE, 1);
             }
-            case "stabilized_naquadah_water_plant_casing" -> {
-                if (top) socket(0x486865, ICE);
-                else tank(0x486865, ICE);
-            }
 
             case "boron_carbide_ceramic_radiation_resistant_mechanical_cube" -> masonry(0x4d4c58, 2);
-            case "calcium_oxide_ceramic_anti_metal_corrosion_mechanical_block" -> masonry(0xebe3c9, 2);
             case "cobalt_oxide_ceramic_strong_thermally_conductive_mechanical_block" -> masonry(0x4565a7, 2);
             case "lithium_oxide_ceramic_heat_resistant_shock_resistant_mechanical_cube" -> masonry(0xe5aeaa, 2);
             case "magnesium_oxide_ceramic_high_temperature_insulation_mechanical_block" -> masonry(0xc8cfdb, 2);
@@ -520,13 +501,6 @@ final class IndustrialBlocks {
             case "spacecraft_thermal_shielding_casing" -> masonry(0x464c57, 4);
             case "inner_lining_of_smelting_furnace_casing" -> bricks(0x8d5141);
             case "creep_resistant_smelting_casing" -> bricks(0xb87952);
-            case "mc_nylon_tensile_mechanical_shell" -> plastic(0x9cb0bb, true);
-            case "pbi_radiation_resistant_mechanical_enclosure" -> plastic(0x886548, true);
-            case "peek_wear_resistant_mechanical_housing" -> plastic(0xb8ab88, true);
-            case "pi_high_temperature_insulation_mechanical_housing" -> plastic(0xd68740, true);
-            case "pps_corrosion_resistant_mechanical_housing" -> plastic(0x49636e, true);
-            case "pvc_plastic_mechanical_housing" -> plastic(0xd9dee1, true);
-            case "reinforced_epoxy_resin_mechanical_housing" -> plastic(0x699b79, true);
             case "brass_reinforced_wooden_casing" -> timber(0x9b6138, BRASS, false);
             case "infused_gold_reinforced_wooden_casing" -> timber(0x573e39, GOLD, false);
             case "aluminum_alloy_2090_leather_covered_mechanical_block" -> leather(0x925942, SILVER);
@@ -556,12 +530,9 @@ final class IndustrialBlocks {
             case "biological_mechanical_casing" -> metal(0x77a68e, 0xdaf794);
             case "space_elevator_mechanical_casing" -> metal(0x718399, 0xefa735);
             case "spacecraft_sealing_casing" -> metal(0xc6c7ba, 0xdb6535);
-            case "naquadah_reinforced_plant_casing" -> metal(0x4e6e64, ICE);
-            case "sterile_water_plant_casing" -> metal(0xc0dcdf, 0x459ac7);
-            case "inert_neutralization_water_plant_casing" -> metal(0x85b3aa, SILVER);
             case "spacetime_assembly_line_casing" -> metal(0x595580, 0xef92cb);
             case "infused_gold_casing" -> metal(0xe3ac47, 0xffef9b);
-            case "gold_block" -> plastic(0xf3bd39, false);
+            case "gold_block" -> plastic(0xf3bd39);
 
             case "accelerator_protection_casing" -> armor(0x586880, GOLD);
             case "vacuum_chamber_protection_casing" -> armor(0x8f9da5, ICE);
@@ -573,12 +544,10 @@ final class IndustrialBlocks {
             case "fission_reactor_casing" -> shielding(0x657165, 0xd5d64d);
             case "fusion_casing_mk4" -> armor(0x476173, 0x73e7f0);
             case "fusion_casing_mk5" -> armor(0x5e4e89, 0xf185ec);
-            case "high_pressure_resistant_casing" -> armor(0x677680, 0x638cac);
             case "neutronium_stable_casing" -> armor(NEUTRONIUM, SILVER);
             case "pressure_containment_casing" -> armor(0x657780, BRASS);
             case "pressure_resistant_housing_mechanical_block" -> armor(0x5e758c, SILVER);
             case "radiation_absorbent_casing" -> shielding(0x526054, GOLD);
-            case "reinforced_sterile_water_plant_casing" -> armor(0x92c2cd, 0xb9f7fb);
             case "shielded_accelerator" -> armor(0x343957, 0xff8665);
             case "singularity_reinforced_stellar_shielding_casing" -> armor(0x313246, 0xc275ba);
             case "spacecraft_dynamic_protective_mechanical_casing" -> armor(0xabb1ae, 0xdc803a);
@@ -607,13 +576,8 @@ final class IndustrialBlocks {
             case "inconel_625_pipe" -> pipe(INCONEL, BRASS, 2);
             case "machine_casing_pipe_iridium" -> pipe(IRIDIUM, 0x8275bf, 2);
             case "neutronium_pipe_casing" -> pipe(NEUTRONIUM, SILVER, 2);
-            case "chemical_corrosion_resistant_pipe_casing" -> pipe(0x67a599, GOLD, 2);
-            case "compressor_pipe_casing" -> pipe(0x9f8064, STEEL, 3);
             case "coolant_pip_casing" -> pipe(0x4c7fa6, ICE, 3);
-            case "high_pressure_pipe_casing" -> pipe(0x646e75, 0xff9046, 1);
             case "low_temperature_fuel_pip" -> pipe(0xa1b8ca, 0x4ea7f0, 2);
-            case "oil_gas_transportation_pipe_casing" -> pipe(0x655951, BRASS, 1);
-            case "quark_pipe" -> pipe(0x675692, 0xea77ff, 3);
             case "solar_heat_collector_pipe_casing" -> pipe(0xb26937, GOLD, 3);
             case "high_strength_support_spindle" -> pipe(0x81939e, SILVER, 1);
             case "high_strength_space_elevator_cable" -> pipe(0x465665, GOLD, 4);
@@ -621,11 +585,7 @@ final class IndustrialBlocks {
             case "accelerated_pipeline" -> rail(0x6b8da5, ICE);
             case "accelerator_magnetic_constrained_rail_casing" -> rail(0x485368, 0x70d8ff);
             case "vacuum_chamber_beam_block" -> rail(STEEL, 0xff6e77);
-            case "high_pressure_gas_storage_tanks_casing" -> tank(0x687887, GOLD);
             case "low_temperature_fuel_tank_casing" -> tank(0x9bbace, 0x498ac3);
-            case "flocculation_casing" -> tank(0x618b8c, 0xa8edce);
-            case "flotation_cell" -> tank(0x537287, 0x78daf6);
-            case "ozone_casing" -> tank(0x747cb0, 0xb1f2fa);
             case "module_connector" -> socket(0x857769, GOLD);
             case "spacecraft_docking_casing" -> socket(0xb3b4b0, 0xff923d);
             case "hollow_casing" -> socket(STEEL, GRAPHITE);
@@ -633,7 +593,6 @@ final class IndustrialBlocks {
             case "law_filter_casing" -> vents(SILVER, 0xc8f8ff);
             case "heat_sink_casing" -> vents(0x816458, 0xea8d4d);
             case "laser_cooling_casing" -> vents(0x698da3, ICE);
-            case "stainless_evaporation_casing" -> vents(0x9eb6ba, SILVER);
             case "supercritical_turbine_casing" -> vents(0x455a6b, 0x83ceca);
             case "steam_assembly_block" -> conveyor(0xb37548, GOLD);
             case "machine_casing_circuit_assembly_line" -> conveyor(0x50836b, 0x79ffb0);
@@ -694,7 +653,6 @@ final class IndustrialBlocks {
             case "leptonic_charge" -> rods(0x735988, 0xde90ff, 3);
             case "naquadria_charge" -> rods(0x395a4f, 0x84ff8c, 3);
             case "quantum_chromodynamic_charge" -> rods(0x3c538e, 0x83dcff, 3);
-            case "plasma_heater_casing" -> rods(0x793e4d, 0xff6857, 4);
             case "dyson_deployment_casing" -> solar(0xb39c83);
 
             case "accelerator_particle_constrained_casing" -> toroid(0x5b6877, 0x9feaff, 3);
@@ -702,7 +660,6 @@ final class IndustrialBlocks {
             case "dyson_control_toroid" -> toroid(0x875636, 0xffcb58, 2);
             case "optical_resonance_chamber" -> toroid(0x405a72, 0x88fff7, 1);
             case "high_energy_laser_emitter" -> toroid(0x725359, 0xff494c, 0);
-            case "high_energy_ultraviolet_emitter_casing" -> toroid(0x513e73, 0xbd6aff, 0);
             case "laser_trap_casing" -> toroid(0x483b49, 0xff4a7c, 5);
             case "central_graviton_flow_modulator" -> toroid(0x5a5373, 0x9ce9ff, 5);
             case "medial_graviton_flow_modulator" -> toroid(0x5a5373, 0xa491ff, 3);
@@ -785,16 +742,13 @@ final class IndustrialBlocks {
         }
     }
 
-    private void plastic(int c, boolean ribs) {
+    private void plastic(int c) {
         box(shade(c, -.57), 0, 0, 32, 32);
         slab(c, 1, 1, 30, 30, 3);
         slab(shade(c, -.23), 3, 3, 26, 26, 3);
         slab(c, 4, 4, 24, 24, 3);
         box(shade(c, .32), 6, 5, 9, 1);
         box(shade(c, .24), 5, 6, 2, 2);
-        if (ribs) for (int x : new int[]{2, 25}) for (int y = 8; y < 25; y += 4) {
-            slab(shade(c, -.24), x, y, 5, 3, 0);
-        }
     }
 
     private void bricks(int c) {

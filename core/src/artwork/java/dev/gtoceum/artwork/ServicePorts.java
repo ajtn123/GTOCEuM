@@ -18,9 +18,7 @@ final class ServicePorts extends PartFaces {
                     "creative_radiation_hatch", "pulse_core" -> nuclear(id);
             case "law_cleaning_maintenance_hatch", "law_configuration_cleaning_maintenance_hatch",
                     "sterile_cleaning_maintenance_hatch", "sterile_configuration_cleaning_maintenance_hatch" -> filter(id);
-            case "advanced_catalyst_hatch", "catalyst_hatch", "advanced_semipermeable_membrane_hatch",
-                    "semipermeable_membrane_hatch", "degassing_control_hatch", "infinite_intake_hatch",
-                    "vacuum_interface" -> process(id);
+            case "degassing_control_hatch", "infinite_intake_hatch", "vacuum_interface" -> process(id);
             case "grind_ball_hatch", "connecting_rod_hatch", "rotor_hatch", "spool_hatch", "wind_mill_turbine",
                     "industrial_platform_deployment_tools", "drone_hatch" -> machinery(id);
             case "block_bus", "huge_item_import_bus", "vault_hatch", "village_trading_station" -> logistics(id);
@@ -163,30 +161,8 @@ final class ServicePorts extends PartFaces {
     }
 
     private void process(String id) {
-        boolean advanced = id.startsWith("advanced");
-        bezel(advanced ? 0x987643 : 0x667f87);
+        bezel(0x667f87);
         switch (id) {
-            case "advanced_catalyst_hatch", "catalyst_hatch" -> {
-                plate(STEEL, 8, 6, 16, 20);
-                box(INK, 10, 9, 12, 13);
-                for (int i = 0; i < (advanced ? 3 : 1); i++) {
-                    int x = advanced ? 12 + i * 4 : 16;
-                    int y = advanced ? (i == 1 ? 13 : 17) : 16;
-                    ball(advanced ? LIME : GREEN, x, y, advanced ? 4 : 6);
-                }
-                box(advanced ? GOLD : ICE, 10, 7, 12, 2);
-                ports(GREEN, advanced ? 3 : 1);
-            }
-            case "advanced_semipermeable_membrane_hatch", "semipermeable_membrane_hatch" -> {
-                box(INK, 7, 7, 18, 18);
-                for (int x : new int[]{14, 18}) {
-                    if (x == 18 && !advanced) break;
-                    box(advanced ? GOLD : ICE, x, 7, 2, 18);
-                    for (int y = 9; y < 25; y += 4) box(SLATE, x, y, 2, 2);
-                }
-                for (int y = 9; y <= 21; y += 6) box(CYAN, 8, y, 4, 3);
-                box(TEAL, 21, 14, 3, 4);
-            }
             case "vacuum_interface" -> {
                 for (int y : new int[]{8, 14, 20}) box(COPPER, 6, y, 20, 4);
                 dial(RED, 16, 16, 10);

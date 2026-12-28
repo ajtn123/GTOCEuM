@@ -7,7 +7,6 @@
 package dev.gtoceum.core.common.machine.multiblock.water;
 
 import cc.aoii.chemistry.machine.water.Purification;
-import dev.gtoceum.core.common.data.GTOMaterials;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
@@ -21,23 +20,17 @@ public final class FlocculationPurificationUnitMachine extends WaterPurification
 
     public static final long CHEMICAL_PER_LEVEL = Purification.CHLORIDE_DOSE;
 
-    @SaveField
-    private long inputCount;
     /** The polyaluminium chloride taken this cycle, which is also the waste solution it gives back. */
     @SaveField
     private long outputCount;
 
     public FlocculationPurificationUnitMachine(BlockEntityCreationInfo info) {
-        super(info, Purification.Stage.FLOCCULATION.powerFactor());
+        super(info, Purification.Stage.FLOCCULATION);
     }
 
     @Override
-    void onCycleTick() {
-        if (getOffsetTimer() % 20 == 0) {
-            var chloride = GTOMaterials.PolyAluminiumChloride.getFluid();
-            long amount = fluidAmount(chloride);
-            if (inputFluid(chloride, amount)) outputCount += amount;
-        }
+    protected void onCycleTick() {
+        if (getOffsetTimer() % 20 == 0) outputCount += takeChloride();
     }
 
     /** The chloride taken this cycle. */
@@ -57,24 +50,12 @@ public final class FlocculationPurificationUnitMachine extends WaterPurification
     @Override
     public void afterWorking() {
         super.afterWorking();
-        outputFluid(GTOMaterials.FlocculationWasteSolution.getFluid(), outputCount);
-        long output = Purification.output(inputCount);
-        if (Math.random() * 100 < getSuccessChance()) {
-            outputFluid(WaterPurificationPlantMachine.grade(3), output);
-        } else {
-            outputFluid(WaterPurificationPlantMachine.grade(2), output);
-        }
+        flocculate(outputCount);
     }
 
     @Override
-    long prepareRecipe() {
-        eut = 0;
+    protected boolean ready() {
         outputCount = 0;
-        inputCount = Math.min(parallel(), fluidAmount(WaterPurificationPlantMachine.grade(2)));
-        if (inputCount > 0) {
-            recipe = cycle().inputFluids(stack(WaterPurificationPlantMachine.grade(2), inputCount)).build();
-            if (matchRecipe(recipe)) calculateVoltage(inputCount);
-        }
-        return eut;
+        return true;
     }
 }

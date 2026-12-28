@@ -9,7 +9,7 @@
   "loader": "gtceu:machine",
   "machine": "gtoceum_core:water_purification_plant",
   "texture_overrides": {
-    "all": "gtoceum_core:block/sterile_water_plant_casing"
+    "all": "gregtech_chemistry:block/sterile_water_plant_casing"
   },
   "variants": {
     "recipe_logic_status=idle": {

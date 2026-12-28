@@ -1,7 +1,7 @@
 {
   "parent": "gtceu:block/machine/template/cube_all/sided",
   "textures": {
-    "all": "gtoceum_core:block/reinforced_sterile_water_plant_casing",
+    "all": "gregtech_chemistry:block/reinforced_sterile_water_plant_casing",
     "overlay_back": "gtoceum_core:block/multiblock/mega_bath_tank/overlay_back_waiting",
     "overlay_back_emissive": "gtoceum_core:block/multiblock/mega_bath_tank/overlay_back_waiting_emissive",
     "overlay_bottom": "gtoceum_core:block/multiblock/mega_bath_tank/overlay_bottom_waiting",

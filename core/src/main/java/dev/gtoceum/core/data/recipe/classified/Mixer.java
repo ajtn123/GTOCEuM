@@ -23,8 +23,6 @@ import dev.gtoceum.core.common.data.GTOFluids;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.recipe.condition.GravityCondition;
-import dev.gtoceum.core.common.recipe.condition.HeatCondition;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.fluids.FluidStack;
 
@@ -34,14 +32,6 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.MIXER_RECIPES;
 
 final class Mixer {
     public static void init() {
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("mica_based_pulp"))
-                .inputItems(TagPrefix.dust, GTMaterials.Mica, 3)
-                .inputItems(TagPrefix.dust, GTMaterials.RawRubber, 2)
-                .outputItems(GTOItems.MICA_BASED_PULP, 5)
-                .EUt(8)
-                .duration(300)
-                .save(CoreRecipes.output());
-
         MIXER_RECIPES.recipeBuilder(CoreRecipes.id("concentration_mixing_hyper_fuel_1"))
                 .inputItems(TagPrefix.dust, GTMaterials.Hassium)
                 .inputItems(TagPrefix.dust, GTMaterials.Oganesson)
@@ -90,16 +80,6 @@ final class Mixer {
                 .duration(890)
                 .save(CoreRecipes.output());
 
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("high_energy_mixture_dust"))
-                .inputItems(TagPrefix.dust, GTMaterials.Glowstone, 4)
-                .inputItems(TagPrefix.dust, GTMaterials.Redstone, 2)
-                .inputItems(TagPrefix.dust, GTMaterials.Aluminium)
-                .circuitMeta(3)
-                .outputItems(TagPrefix.dust, GTOMaterials.HighEnergyMixture, 4)
-                .EUt(480)
-                .duration(600)
-                .save(CoreRecipes.output());
-
         MIXER_RECIPES.recipeBuilder(CoreRecipes.id("dimensionallytranscendentcrudecatalyst"))
                 .inputItems(GTOItems.RESONATING_GEM)
                 .inputFluids(GTMaterials.Nitrogen.getFluid(FluidStorageKeys.PLASMA, 1000))
@@ -109,14 +89,6 @@ final class Mixer {
                 .duration(200)
                 .save(CoreRecipes.output());
 
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("fertilizer_"))
-                .inputItems(GTItems.FERTILIZER)
-                .inputItems(GTOItems.SCRAP, 2)
-                .outputItems(GTItems.FERTILIZER, 2)
-                .EUt(480)
-                .duration(40)
-                .save(CoreRecipes.output());
-
         MIXER_RECIPES.recipeBuilder(CoreRecipes.id("copper_alloy_ingot_dust"))
                 .inputItems(TagPrefix.dust, GTMaterials.Copper)
                 .inputItems(TagPrefix.dust, GTMaterials.Silicon)
@@ -124,14 +96,6 @@ final class Mixer {
                 .outputItems(TagPrefix.dust, GTOMaterials.CopperAlloy, 2)
                 .EUt(30)
                 .duration(120)
-                .save(CoreRecipes.output());
-
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("molten_calcium_salts"))
-                .inputItems(TagPrefix.dust, GTMaterials.Calcium)
-                .inputFluids(GTOMaterials.Fluorite, 432)
-                .outputFluids(GTOMaterials.MoltenCalciumSalts.getFluid(1000))
-                .EUt(30)
-                .duration(160)
                 .save(CoreRecipes.output());
 
         MIXER_RECIPES.recipeBuilder(CoreRecipes.id("essence_seed"))
@@ -144,15 +108,6 @@ final class Mixer {
                 .duration(400)
                 .save(CoreRecipes.output());
 
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("enriched_xenoxene"))
-                .inputItems(TagPrefix.dust, GTOMaterials.Taranium)
-                .inputFluids(GTOMaterials.PurifiedXenoxene, 10000)
-                .inputFluids(GTOMaterials.RadoxGas, 100)
-                .outputFluids(GTOMaterials.EnrichedXenoxene.getFluid(10000))
-                .EUt(491520)
-                .duration(600)
-                .save(CoreRecipes.output());
-
         MIXER_RECIPES.recipeBuilder(CoreRecipes.id("conductive_alloy_dust"))
                 .inputItems(TagPrefix.dust, GTOMaterials.CopperAlloy)
                 .inputItems(TagPrefix.dust, GTMaterials.Iron)
@@ -163,15 +118,6 @@ final class Mixer {
                 .duration(240)
                 .save(CoreRecipes.output());
 
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("tin_alloy"))
-                .inputItems(TagPrefix.dust, GTMaterials.Iron)
-                .inputFluids(GTMaterials.Tin, 144)
-                .outputFluids(GTMaterials.TinAlloy.getFluid(288))
-                .EUt(30)
-                .duration(200)
-                .addCondition(new HeatCondition(false, 800))
-                .save(CoreRecipes.output());
-
         MIXER_RECIPES.recipeBuilder(CoreRecipes.id("pulsating_alloy_dust"))
                 .inputItems(TagPrefix.dust, GTMaterials.Iron)
                 .inputItems(TagPrefix.dust, GTMaterials.EnderPearl)
@@ -179,14 +125,6 @@ final class Mixer {
                 .outputItems(TagPrefix.dust, GTOMaterials.PulsatingAlloy, 2)
                 .EUt(30)
                 .duration(160)
-                .save(CoreRecipes.output());
-
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("rooted_dirt"))
-                .chancedInput(new ItemStack(Blocks.MOSS_CARPET.asItem()), 1000)
-                .inputItems(Blocks.DIRT.asItem())
-                .outputItems(Blocks.ROOTED_DIRT.asItem())
-                .EUt(16)
-                .duration(200)
                 .save(CoreRecipes.output());
 
         MIXER_RECIPES.recipeBuilder(CoreRecipes.id("hastelloy_n_dust"))
@@ -209,17 +147,6 @@ final class Mixer {
                 .EUt(1920)
                 .duration(800)
                 .cleanroom(GTOCleanroomTypes.LAW_CLEANROOM)
-                .save(CoreRecipes.output());
-
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("actinium_trinium_hydroxides_dust"))
-                .inputItems(TagPrefix.dust, GTOMaterials.ActiniumTriniumHydroxides, 58)
-                .inputItems(TagPrefix.dust, GTMaterials.Radium, 6)
-                .inputItems(GTOItems.PROTONATED_FULLERENE_SIEVING_MATRIX)
-                .inputFluids(GTMaterials.Water, 2000)
-                .outputItems(GTOItems.SATURATED_FULLERENE_SIEVING_MATRIX)
-                .outputFluids(GTOMaterials.ActiniumRadiumHydroxideSolution.getFluid(2000))
-                .EUt(245760)
-                .duration(210)
                 .save(CoreRecipes.output());
 
         MIXER_RECIPES.recipeBuilder(CoreRecipes.id("heavy_quark_enriched_mixture"))
@@ -327,15 +254,6 @@ final class Mixer {
                 .duration(600)
                 .save(CoreRecipes.output());
 
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("tungsten_boron_mixture_dust"))
-                .inputItems(TagPrefix.dust, GTMaterials.Tungsten)
-                .inputItems(TagPrefix.dust, GTMaterials.Boron, 4)
-                .circuitMeta(2)
-                .outputItems(TagPrefix.dust, GTOMaterials.TungstenBoronMixture)
-                .EUt(480)
-                .duration(100)
-                .save(CoreRecipes.output());
-
         MIXER_RECIPES.recipeBuilder(CoreRecipes.id("dew_of_the_void"))
                 .inputItems(GTOItems.PULSATING_CRYSTAL)
                 .inputItems(GTOItems.GREEN_ALGAE, 8)
@@ -344,24 +262,6 @@ final class Mixer {
                 .outputFluids(new FluidStack(GTOFluids.DEW_OF_THE_VOID.getFluid(), 4000))
                 .EUt(120)
                 .duration(400)
-                .save(CoreRecipes.output());
-
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("bacterial_growth_medium"))
-                .inputFluids(GTMaterials.DistilledWater, 1000)
-                .inputFluids(GTOMaterials.BloodCells, 1000)
-                .outputFluids(GTOMaterials.BacterialGrowthMedium.getFluid(1000))
-                .EUt(120)
-                .duration(100)
-                .cleanroom(CleanroomType.STERILE_CLEANROOM)
-                .save(CoreRecipes.output());
-
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("animal_cells"))
-                .inputItems(TagPrefix.dust, GTMaterials.Meat, 2)
-                .inputFluids(GTMaterials.DistilledWater, 1000)
-                .outputFluids(GTOMaterials.AnimalCells.getFluid(1000))
-                .EUt(480)
-                .duration(100)
-                .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .save(CoreRecipes.output());
 
         MIXER_RECIPES.recipeBuilder(CoreRecipes.id("pluripotency_induction_gene_therapy_fluid"))
@@ -380,14 +280,6 @@ final class Mixer {
                 .circuitMeta(10)
                 .EUt(120)
                 .duration(500)
-                .save(CoreRecipes.output());
-
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("trinium_compound_front"))
-                .inputFluids(GTOMaterials.ActiniumRadiumHydroxideSolution, 1000)
-                .inputFluids(GTOMaterials.ResidualTriniiteSolution, 2000)
-                .outputFluids(GTOMaterials.TriniumCompoundFront.getFluid(3000))
-                .EUt(1920)
-                .duration(800)
                 .save(CoreRecipes.output());
 
         MIXER_RECIPES.recipeBuilder(CoreRecipes.id("titanium_tb6_dust"))

@@ -14,7 +14,6 @@ import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.common.data.GTOBlocks;
-import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 
 import static com.gregtechceu.gtceu.api.GTValues.*;
@@ -25,165 +24,12 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
 
 public final class StoneDustProcess {
     public static void init() {
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("uncommon_residues_output"))
-                .inputFluids(SodiumHydroxideSolution, 1000)
-                .inputItems(dust, StoneDustResidue, 24)
-                .outputItems(dust, UncommonResidues, 1)
-                .outputItems(dust, Magnetite, 1)
-                .outputFluids(SodiumHydroxideSolution.getFluid(925))
-                .outputFluids(RedMud.getFluid(75))
-                .duration(40).EUt(VA[MV])
-                .save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("partially_oxidized_residues_output"))
-                .inputItems(dust, UncommonResidues, 1)
-                .inputFluids(DioxygenDifluoride, 1000)
-                .outputItems(dust, PartiallyOxidizedResidues, 1)
-                .duration(80).EUt(VA[MV])
-                .save(CoreRecipes.output());
-
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("dioxygen_difluoride_output"))
-                .notConsumable(GTOItems.MICROFOCUS_X_RAY_TUBE)
-                .inputFluids(Oxygen, 2000)
-                .inputFluids(Fluorine, 2000)
-                .outputFluids(DioxygenDifluoride.getFluid(1000))
-                .duration(80).EUt(200)
-                .save(CoreRecipes.output());
-
-        DEHYDRATOR_RECIPES.recipeBuilder(CoreRecipes.id("oxidized_residues_output"))
-                .inputFluids(OxidizedResidualSolution, 2000)
-                .outputItems(dust, OxidizedResidues, 1)
-                .outputItems(dust, HeavyOxidizedResidues, 1)
-                .duration(80).EUt(3000)
-                .save(CoreRecipes.output());
-
-        REACTION_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("metallic_residues_output"))
-                .inputItems(dust, OxidizedResidues, 10)
-                .inputFluids(Hydrogen, 60000)
-                .outputItems(dust, MetallicResidues, 1)
-                .outputFluids(DiluteHydrofluoricAcid.getFluid(40000))
-                .duration(1600).EUt(VA[EV])
-                .blastFurnaceTemp(3500)
-                .save(CoreRecipes.output());
-
-        REACTION_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("heavy_metallic_residues_output"))
-                .inputItems(dust, HeavyOxidizedResidues, 10)
-                .inputFluids(Hydrogen, 60000)
-                .outputItems(dust, HeavyMetallicResidues, 1)
-                .outputFluids(DiluteHydrofluoricAcid.getFluid(40000))
-                .duration(1600).EUt(VA[EV])
-                .blastFurnaceTemp(3500)
-                .save(CoreRecipes.output());
-
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("ultraacidic_residue_solution_output"))
-                .inputFluids(HeliumIIIHydride, 1000)
-                .inputItems(dust, CleanInertResidues, 1)
-                .outputFluids(UltraacidicResidueSolution.getFluid(1000))
-                .duration(160).EUt(VA[EV])
-                .save(CoreRecipes.output());
-
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("metallic_residues_input"))
-                .notConsumable(GTOItems.SEPARATION_ELECTROMAGNET)
-                .inputItems(dust, MetallicResidues, 10)
-                .outputItems(dust, DiamagneticResidues, 3)
-                .outputItems(dust, ParamagneticResidues, 3)
-                .outputItems(dust, FerromagneticResidues, 3)
-                .outputItems(dust, UncommonResidues, 1)
-                .duration(80).EUt(VA[IV])
-                .save(CoreRecipes.output());
-
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("heavy_metallic_residues_input"))
-                .notConsumable(GTOItems.SEPARATION_ELECTROMAGNET)
-                .inputItems(dust, HeavyMetallicResidues, 10)
-                .outputItems(dust, HeavyDiamagneticResidues, 3)
-                .outputItems(dust, HeavyParamagneticResidues, 3)
-                .outputItems(dust, HeavyFerromagneticResidues, 3)
-                .outputItems(dust, ExoticHeavyResidues, 1)
-                .duration(80).EUt(VA[IV])
-                .save(CoreRecipes.output());
-
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("diamagnetic_residues_input"))
-                .inputItems(dust, DiamagneticResidues, 6)
-                .chancedOutput(dust, Calcium, 1, 2500)
-                .chancedOutput(dust, Zinc, 1, 2500)
-                .chancedOutput(dust, Copper, 1, 2500)
-                .chancedOutput(dust, Gallium, 1, 2500)
-                .chancedOutput(dust, Beryllium, 1, 2500)
-                .chancedOutput(dust, Tin, 1, 2500)
-                .duration(100).EUt(3000)
-                .save(CoreRecipes.output());
-
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("paramagnetic_residues_input"))
-                .inputItems(dust, ParamagneticResidues, 6)
-                .chancedOutput(dust, Sodium, 1, 2500)
-                .chancedOutput(dust, Potassium, 1, 2500)
-                .chancedOutput(dust, Magnesium, 1, 2500)
-                .chancedOutput(dust, Titanium, 1, 2500)
-                .chancedOutput(dust, Vanadium, 1, 2500)
-                .chancedOutput(dust, Manganese, 1, 2500)
-                .duration(100).EUt(3000)
-                .save(CoreRecipes.output());
-
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("ferromagnetic_residues_input"))
-                .inputItems(dust, FerromagneticResidues, 6)
-                .chancedOutput(dust, Iron, 1, 2500)
-                .chancedOutput(dust, Nickel, 1, 2500)
-                .chancedOutput(dust, Cobalt, 1, 2500)
-                .duration(100).EUt(3000)
-                .save(CoreRecipes.output());
-
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("heavy_diamagnetic_residues_input"))
-                .inputItems(dust, HeavyDiamagneticResidues, 6)
-                .chancedOutput(dust, Lead, 1, 2500)
-                .chancedOutput(dust, Cadmium, 1, 2500)
-                .chancedOutput(dust, Indium, 1, 2500)
-                .chancedOutput(dust, Gold, 1, 2500)
-                .chancedOutput(dust, Bismuth, 1, 2500)
-                .outputFluids(Mercury.getFluid(36))
-                .duration(120).EUt(3000)
-                .save(CoreRecipes.output());
-
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("heavy_paramagnetic_residues_input"))
-                .inputItems(dust, HeavyParamagneticResidues, 6)
-                .chancedOutput(dust, Thorium, 1, 2500)
-                .chancedOutput(dust, Uranium235, 1, 2500)
-                .chancedOutput(dust, Tungsten, 1, 2500)
-                .chancedOutput(dust, Hafnium, 1, 2500)
-                .chancedOutput(dust, Tantalum, 1, 2500)
-                .chancedOutput(dust, Thallium, 1, 2500)
-                .duration(120).EUt(3000)
-                .save(CoreRecipes.output());
-
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("heavy_ferromagnetic_residues_input"))
-                .inputItems(dust, HeavyFerromagneticResidues, 6)
-                .chancedOutput(dust, Dysprosium, 1, 2500)
-                .duration(120).EUt(3000)
-                .save(CoreRecipes.output());
-
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("exotic_heavy_residues_input"))
-                .inputItems(dust, ExoticHeavyResidues, 16)
-                .inputItems(dust, SodiumHydroxide, 3)
-                .inputItems(GTOItems.PROTONATED_FULLERENE_SIEVING_MATRIX)
-                .inputFluids(Water, 2000)
-                .outputItems(GTOItems.SATURATED_FULLERENE_SIEVING_MATRIX)
-                .outputFluids(SodiumHydroxideSolution.getFluid(1000))
-                .duration(40).EUt(VA[UHV])
-                .save(CoreRecipes.output());
-
         MACERATOR_RECIPES.recipeBuilder(CoreRecipes.id("saturn_ring_grunt"))
                 .inputItems(java.util.Objects.requireNonNullElse(CoreRecipes.optionalItem("stellaris_far_orbits:saturn_ring_stone"), GTOBlocks.SATURN_RING_STONE.asItem()))
                 .outputItems(GTOBlocks.SATURN_RING_GRUNT.asItem(), 4)
                 .chancedOutput(TagPrefix.dust, GTOMaterials.Cruptix, 1)
                 .EUt(30)
                 .duration(200)
-                .save(CoreRecipes.output());
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("asteroid_fragment_dust"))
-                .inputItems(GTOBlocks.SATURN_RING_GRUNT.asItem())
-                .outputItems(TagPrefix.dust, GTOMaterials.AsteroidFragment)
-                .inputFluids(GTMaterials.SulfuricAcid, 100)
-                .outputFluids(GTOMaterials.TitanylSulfate.getFluid(100))
-                .EUt(1920)
-                .duration(400)
                 .save(CoreRecipes.output());
         ELECTROLYZER_RECIPES.recipeBuilder(CoreRecipes.id("livingsteel_dust1"))
                 .inputItems(TagPrefix.dust, GTOMaterials.AsteroidFragment, 37)

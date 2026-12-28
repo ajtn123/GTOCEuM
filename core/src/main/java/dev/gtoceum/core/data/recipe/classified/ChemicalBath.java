@@ -12,8 +12,6 @@ package dev.gtoceum.core.data.recipe.classified;
 
 import appeng.core.definitions.AEBlocks;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
-import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
-import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.common.data.GTOBlocks;
@@ -24,39 +22,6 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.CHEMICAL_BATH_RECIPES;
 
 final class ChemicalBath {
     public static void init() {
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("petri_dish"))
-                .inputItems(GTOItems.CONTAMINATED_PETRI_DISH)
-                .outputItems(GTItems.PETRI_DISH)
-                .inputFluids(GTOMaterials.PiranhaSolution, 100)
-                .cleanroom(CleanroomType.CLEANROOM)
-                .duration(25).EUt(30).save(CoreRecipes.output());
-
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("kevlar_plate"))
-                .inputItems(GTOItems.WOVEN_KEVLAR)
-                .inputFluids(GTOMaterials.PolyurethaneResin, 1000)
-                .outputItems(TagPrefix.plate, GTOMaterials.Kevlar)
-                .EUt(480)
-                .duration(400)
-                .cleanroom(CleanroomType.CLEANROOM)
-                .save(CoreRecipes.output());
-
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("photon_carrying_wafer"))
-                .inputItems(GTOItems.RAW_PHOTON_CARRYING_WAFER)
-                .inputFluids(GTMaterials.Blaze, 288)
-                .outputItems(GTOItems.PHOTON_CARRYING_WAFER)
-                .EUt(1920)
-                .duration(800)
-                .cleanroom(CleanroomType.CLEANROOM)
-                .save(CoreRecipes.output());
-
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("high_strength_concrete"))
-                .inputItems(TagPrefix.frameGt, GTMaterials.Steel)
-                .inputFluids(GTMaterials.Concrete, 1152)
-                .outputItems(GTOBlocks.HIGH_STRENGTH_CONCRETE.asItem())
-                .EUt(480)
-                .duration(200)
-                .save(CoreRecipes.output());
-
         CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("damascus_steel_dust"))
                 .inputItems(TagPrefix.dust, GTMaterials.Steel)
                 .inputFluids(GTMaterials.Lubricant, 100)
@@ -64,41 +29,6 @@ final class ChemicalBath {
                 .EUt(120)
                 .duration(200)
                 .dimension(dev.gtoceum.core.ae.AncientWorld.DIMENSION)
-                .save(CoreRecipes.output());
-
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("resonating_gem"))
-                .inputItems(TagPrefix.gemExquisite, GTOMaterials.Resonarium)
-                .inputFluids(GTOMaterials.LiquidStarlight, 1000)
-                .outputItems(GTOItems.RESONATING_GEM)
-                .EUt(31457280)
-                .duration(400)
-                .cleanroom(CleanroomType.CLEANROOM)
-                .save(CoreRecipes.output());
-
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("x_ray_waveguide"))
-                .inputItems(GTOItems.FULLERENE_POLYMER_MATRIX_FINE_TUBING)
-                .inputFluids(GTOMaterials.IridiumTrichlorideSolution, 100)
-                .outputItems(GTOItems.X_RAY_WAVEGUIDE)
-                .EUt(8000000)
-                .duration(240)
-                .cleanroom(CleanroomType.CLEANROOM)
-                .save(CoreRecipes.output());
-
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("x_ray_mirror_plate"))
-                .inputItems(TagPrefix.plate, GTMaterials.Graphene)
-                .inputFluids(GTOMaterials.IridiumTrichlorideSolution, 100)
-                .outputItems(GTOItems.X_RAY_MIRROR_PLATE)
-                .EUt(2000000)
-                .duration(240)
-                .cleanroom(CleanroomType.CLEANROOM)
-                .save(CoreRecipes.output());
-
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("metal_residue_dust"))
-                .inputItems(TagPrefix.dust, GTOMaterials.PartiallyOxidizedResidues)
-                .inputFluids(GTOMaterials.BedrockGas, 100)
-                .outputItems(TagPrefix.dust, GTOMaterials.MetalResidue)
-                .EUt(122880)
-                .duration(200)
                 .save(CoreRecipes.output());
 
         CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("ender_obsidian"))
@@ -125,54 +55,6 @@ final class ChemicalBath {
                 .duration(1600)
                 .save(CoreRecipes.output());
 
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("yellow_dye_masterbatch"))
-                .inputItems(TagPrefix.dye, GTMaterials.DyeYellow, 3)
-                .outputItems(GTOItems.YELLOW_DYE_MASTERBATCH)
-                .inputFluids(GTMaterials.Polyethylene, 2000)
-                .EUt(2040)
-                .duration(150)
-                .save(CoreRecipes.output());
-
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("blue_dye_masterbatch"))
-                .inputItems(TagPrefix.dye, GTMaterials.DyeCyan, 3)
-                .outputItems(GTOItems.CYAN_DYE_MASTERBATCH)
-                .inputFluids(GTMaterials.Polyethylene, 2000)
-                .EUt(2040)
-                .duration(150)
-                .save(CoreRecipes.output());
-
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("red_dye_masterbatch"))
-                .inputItems(TagPrefix.dye, GTMaterials.DyeMagenta, 3)
-                .outputItems(GTOItems.MAGENTA_DYE_MASTERBATCH)
-                .inputFluids(GTMaterials.Polyethylene, 2000)
-                .EUt(2040)
-                .duration(150)
-                .save(CoreRecipes.output());
-
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("black_dye_masterbatch"))
-                .inputItems(TagPrefix.dye, GTMaterials.DyeBlack, 3)
-                .outputItems(GTOItems.BLACK_DYE_MASTERBATCH)
-                .inputFluids(GTMaterials.Polyethylene, 2000)
-                .EUt(2040)
-                .duration(150)
-                .save(CoreRecipes.output());
-
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("white_dye_masterbatch"))
-                .inputItems(TagPrefix.dye, GTMaterials.DyeWhite, 3)
-                .outputItems(GTOItems.WHITE_DYE_MASTERBATCH)
-                .inputFluids(GTMaterials.Polyethylene, 2000)
-                .EUt(2040)
-                .duration(150)
-                .save(CoreRecipes.output());
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("xenotime_copper_i_kpba_nanotubes_dust"))
-                .inputItems(TagPrefix.dust, GTOMaterials.PrussianBlueCopperINanotubes, 2)
-                .outputItems(TagPrefix.dust, GTOMaterials.CosmicCopperIKPBANanotubes, 2)
-                .inputFluids(GTOMaterials.CosmicDustDispersant, 3000)
-                .inputFluids(GTMaterials.Neutronium, 288)
-                .EUt(152000)
-                .duration(2400)
-                .cleanroom(CleanroomType.CLEANROOM)
-                .save(CoreRecipes.output());
         CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("scorching_cosmic_dust_dust"))
                 .inputItems(TagPrefix.dust, GTOMaterials.CosmicDust, 9)
                 .outputItems(TagPrefix.dust, GTOMaterials.ScorchingCosmicDust, 8)

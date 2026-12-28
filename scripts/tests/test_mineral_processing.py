@@ -5,7 +5,7 @@ import re
 import unittest
 
 from audit.vein_origins import materials
-from port import mineralogy
+from port import chemistry, mineralogy
 from port.common import CORE_JAVA, GREGTECH_JAVA
 from workspace import PACK
 
@@ -89,18 +89,28 @@ class OreRecipeTests(unittest.TestCase):
             self.assertIn(f'.inputItems({feed}, 16)', mill)
             self.assertIn('.outputItems(GTOTagPrefix.MILLED, GTMaterials.NaquadahEnriched,', mill)
 
+    @unittest.skipUnless(chemistry.JAVA.is_dir(), 'Chemistry submodule required')
     def test_rare_earth_processing_outputs_dust(self):
-        digestion = 'classified/DigestionTeatment'
+        reagents = (CORE_JAVA / 'common/recipe/CoreReagents.java').read_text()
+
+        def process(group, name):
+            text = (chemistry.JAVA / 'recipe' / f'{group}.java').read_text()
+            calls = re.findall(rf'book\.recipe\(\w+, "{name}"\)(.*?)\.save\(book\.output\(\)\)', text, re.S)
+            self.assertEqual(len(calls), 1, name)
+            return calls[0]
+
+        self.assertIn('rareEarthMetal() { return GTOMaterials.RareEarthMetal; }', reagents)
+        self.assertIn('adamantineCompounds() { return GTOMaterials.AdamantineCompounds; }', reagents)
         for name, feed, product in [
                 ('rare_earth_oxide_dust', 'RareEarthChlorides', 'RareEarthOxide'),
-                ('rare_earth_metal_dust', 'RareEarthOxide', 'RareEarthMetal'),
+                ('rare_earth_metal_dust', 'RareEarthOxide', 'inputs.rareEarthMetal()'),
                 ('naquadah_contain_rare_earth_dust', 'NaquadahContainRareEarthFluoride', 'NaquadahContainRareEarth')]:
-            step = recipe(digestion, name)
+            step = process('Digestion', name)
             self.assertRegex(step, rf'\.input\w+\([^\n]*\b{feed}\b')
-            self.assertIn(f'.outputItems(TagPrefix.dust, GTOMaterials.{product})', step)
-        residue = recipe('processing/Lanthanidetreatment', 'adamantine_compounds_dust')
-        self.assertIn('.inputItems(TagPrefix.dust, GTOMaterials.NaquadahContainRareEarth)', residue)
-        self.assertIn('.chancedOutput(TagPrefix.dust, GTOMaterials.AdamantineCompounds, 5000)', residue)
+            self.assertIn(f'.outputItems(TagPrefix.dust, {product})', step)
+        residue = process('RareEarthProcessing', 'adamantine_compounds_dust')
+        self.assertIn('.inputItems(TagPrefix.dust, NaquadahContainRareEarth)', residue)
+        self.assertIn('.chancedOutput(TagPrefix.dust, inputs.adamantineCompounds(), 5000)', residue)
 
     def test_orechid_outputs_cannot_feed_either_flower(self):
         fixes = (CORE_JAVA / 'RecipeFixes.java').read_text(encoding='utf-8')

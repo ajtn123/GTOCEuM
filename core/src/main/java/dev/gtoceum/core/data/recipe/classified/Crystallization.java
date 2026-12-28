@@ -24,24 +24,11 @@ import static com.gregtechceu.gtceu.api.data.tag.TagPrefix.*;
 import static com.gregtechceu.gtceu.common.data.GTItems.*;
 import static com.gregtechceu.gtceu.common.data.GTMaterials.*;
 import static dev.gtoceum.core.common.data.GTOItems.ENDER_CRYSTAL;
-import static dev.gtoceum.core.common.data.GTOItems.HIGH_PURITY_SINGLE_CRYSTAL_SILICON;
 import static dev.gtoceum.core.common.data.GTOMaterials.VibrantAlloy;
 import static dev.gtoceum.core.common.data.GTORecipeTypes.CRYSTALLIZATION_RECIPES;
 
 final class Crystallization {
-
     public static void init() {
-        CRYSTALLIZATION_RECIPES.recipeBuilder(CoreRecipes.id("ruby"))
-                .inputItems(GTOTagPrefix.CRYSTAL_SEED, GTMaterials.Ruby)
-                .inputItems(TagPrefix.dust, GTMaterials.Chromium)
-                .outputItems(GTOTagPrefix.ARTIFICIAL_GEM, GTMaterials.Ruby)
-                .inputFluids(GTMaterials.Aluminium, 432)
-                .inputFluids(GTMaterials.Oxygen, 4000)
-                .EUt(120)
-                .duration(2000)
-                .blastFurnaceTemp(2400)
-                .save(CoreRecipes.output());
-
         CRYSTALLIZATION_RECIPES.recipeBuilder(CoreRecipes.id("end_crystal"))
                 .inputItems(GTOTagPrefix.CRYSTAL_SEED, EnderPearl)
                 .inputItems(TagPrefix.dust, VibrantAlloy)
@@ -51,40 +38,6 @@ final class Crystallization {
                 .EUt(120)
                 .duration(20000)
                 .blastFurnaceTemp(5600)
-                .save(CoreRecipes.output());
-
-        CRYSTALLIZATION_RECIPES.recipeBuilder(CoreRecipes.id("sapphire"))
-                .inputItems(GTOTagPrefix.CRYSTAL_SEED, GTMaterials.Sapphire)
-                .inputItems(TagPrefix.dustTiny, GTMaterials.Iron)
-                .outputItems(GTOTagPrefix.ARTIFICIAL_GEM, GTMaterials.Sapphire)
-                .inputFluids(GTMaterials.Aluminium, 432)
-                .inputFluids(GTMaterials.Oxygen, 4000)
-                .EUt(120)
-                .duration(2000)
-                .blastFurnaceTemp(2400)
-                .save(CoreRecipes.output());
-
-        CRYSTALLIZATION_RECIPES.recipeBuilder(CoreRecipes.id("emerald"))
-                .inputItems(GTOTagPrefix.CRYSTAL_SEED, GTMaterials.Emerald)
-                .inputItems(TagPrefix.dustSmall, GTMaterials.Silicon, 6)
-                .inputItems(TagPrefix.dustSmall, GTMaterials.Beryllium, 3)
-                .outputItems(GTOTagPrefix.ARTIFICIAL_GEM, GTMaterials.Emerald)
-                .inputFluids(GTMaterials.Aluminium, 72)
-                .inputFluids(GTMaterials.Oxygen, 2500)
-                .EUt(120)
-                .duration(4000)
-                .blastFurnaceTemp(3400)
-                .save(CoreRecipes.output());
-
-        CRYSTALLIZATION_RECIPES.recipeBuilder(CoreRecipes.id("diamond"))
-                .inputItems(GTOTagPrefix.CRYSTAL_SEED, GTMaterials.Diamond)
-                .inputItems(TagPrefix.gemExquisite, GTMaterials.Diamond)
-                .outputItems(GTOTagPrefix.ARTIFICIAL_GEM, GTMaterials.Diamond)
-                .inputFluids(GTMaterials.Carbon, 576)
-                .inputFluids(GTMaterials.Helium, 1000)
-                .EUt(480)
-                .duration(6000)
-                .blastFurnaceTemp(5200)
                 .save(CoreRecipes.output());
 
         CRYSTALLIZATION_RECIPES.recipeBuilder(CoreRecipes.id("lepton_trap_crystal"))
@@ -109,54 +62,6 @@ final class Crystallization {
                 .blastFurnaceTemp(9900)
                 .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
-
-        CRYSTALLIZATION_RECIPES.recipeBuilder(CoreRecipes.id("silicon_boule"))
-                .inputItems(GTOTagPrefix.CRYSTAL_SEED, GTMaterials.Silicon)
-                .inputItems(dustSmall, GalliumArsenide)
-                .circuitMeta(1)
-                .inputFluids(GTOMaterials.ElectronicGradeSilicon, 4608)
-                .outputItems(SILICON_BOULE)
-                .blastFurnaceTemp(1784)
-                .duration(3000).EUt(VA[MV]).save(CoreRecipes.output());
-
-        CRYSTALLIZATION_RECIPES.recipeBuilder(CoreRecipes.id("phosphorus_boule"))
-                .inputItems(GTOTagPrefix.CRYSTAL_SEED, GTMaterials.Silicon)
-                .inputItems(dust, Phosphorus, 8)
-                .inputItems(dustSmall, GalliumArsenide, 2)
-                .inputFluids(GTOMaterials.ElectronicGradeSilicon, 9216)
-                .inputFluids(Nitrogen, 8000)
-                .outputItems(PHOSPHORUS_BOULE)
-                .blastFurnaceTemp(2484)
-                .duration(4000).EUt(VA[HV]).save(CoreRecipes.output());
-
-        CRYSTALLIZATION_RECIPES.recipeBuilder(CoreRecipes.id("naquadah_boule"))
-                .inputItems(GTOTagPrefix.CRYSTAL_SEED, GTOMaterials.ElectronicGradeSilicon)
-                .inputItems(ingot, Naquadah)
-                .inputItems(dust, GalliumArsenide)
-                .inputFluids(GTOMaterials.ElectronicGradeSilicon, 20736)
-                .inputFluids(Argon, 8000)
-                .outputItems(NAQUADAH_BOULE)
-                .blastFurnaceTemp(5400)
-                .duration(15000).EUt(VA[EV]).save(CoreRecipes.output());
-
-        CRYSTALLIZATION_RECIPES.recipeBuilder(CoreRecipes.id("neutronium_boule"))
-                .inputItems(GTOTagPrefix.CRYSTAL_SEED, GTOMaterials.ElectronicGradeSilicon)
-                .inputItems(ingot, Neutronium, 4)
-                .inputItems(dust, GalliumArsenide, 2)
-                .inputFluids(GTOMaterials.UltraHighPuritySilicon, 41472)
-                .inputFluids(Xenon, 8000)
-                .outputItems(NEUTRONIUM_BOULE)
-                .blastFurnaceTemp(6484)
-                .duration(18000).EUt(VA[IV]).save(CoreRecipes.output());
-
-        CRYSTALLIZATION_RECIPES.recipeBuilder(CoreRecipes.id("make_high_purity_single_crystal_silicon"))
-                .inputItems(GTOTagPrefix.CRYSTAL_SEED, GTOMaterials.UltraHighPuritySilicon)
-                .inputItems(dust, GalliumArsenide)
-                .inputFluids(GTOMaterials.UltraHighPuritySilicon, 20736)
-                .inputFluids(Xenon, 8000)
-                .outputItems(HIGH_PURITY_SINGLE_CRYSTAL_SILICON)
-                .blastFurnaceTemp(8684)
-                .duration(21000).EUt(VA[ZPM]).save(CoreRecipes.output());
 
         CRYSTALLIZATION_RECIPES.recipeBuilder(CoreRecipes.id("taranium_boulea"))
                 .inputItems(GTOTagPrefix.CRYSTAL_SEED, GTOMaterials.UltraHighPuritySilicon)

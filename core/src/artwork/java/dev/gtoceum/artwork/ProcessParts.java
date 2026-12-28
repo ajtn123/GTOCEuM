@@ -51,7 +51,6 @@ final class ProcessParts extends Icon {
             case "microfocus_x_ray_tube" -> xray();
             case "raw_vacuum_tube" -> vacuum();
             case "nanotube_spool" -> spool();
-            case "non_linear_optical_lens" -> lens();
             default -> { return false; }
         }
         return true;
@@ -419,18 +418,5 @@ final class ProcessParts extends Icon {
         stroke(INK, 29, 17, 29, 27, 3);
         line(STEEL, 20, 18, 29, 16);
         line(STEEL, 29, 17, 29, 26);
-    }
-
-    private void lens() {
-        oval(INK, 7, 2, 18, 28);
-        oval(0x3d439a, 8, 3, 16, 26);
-        oval(CYAN, 8, 4, 12, 23);
-        oval(TEAL, 10, 6, 9, 20);
-        oval(BLUE, 11, 9, 8, 16);
-        stroke(LIGHT, 10, 12, 14, 6, 2);
-        stroke(GOLD, 3, 16, 16, 16, 4);
-        stroke(PINK, 16, 16, 29, 8, 3);
-        stroke(CYAN, 16, 16, 29, 24, 3);
-        spark(LIGHT, 16, 16, 4);
     }
 }

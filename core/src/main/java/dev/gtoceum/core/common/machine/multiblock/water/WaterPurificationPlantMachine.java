@@ -10,6 +10,7 @@
 package dev.gtoceum.core.common.machine.multiblock.water;
 
 import cc.aoii.chemistry.machine.water.Purification;
+import cc.aoii.chemistry.machine.water.TreatmentController;
 import cc.aoii.chemistry.machine.water.TreatmentSupplies;
 import dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine;
 import dev.gtoceum.core.api.machine.multiblock.IOwnRecipeModifier;
@@ -25,7 +26,6 @@ import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
 import com.gregtechceu.gtceu.common.item.behavior.PortableScannerBehavior;
-import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
 
 import net.minecraft.core.BlockPos;
@@ -41,13 +41,10 @@ import brachy.modularui.screen.UISettings;
 import brachy.modularui.value.sync.BooleanSyncValue;
 import brachy.modularui.value.sync.PanelSyncManager;
 import brachy.modularui.widgets.ToggleButton;
-import it.unimi.dsi.fastutil.objects.Object2BooleanRBTreeMap;
-import it.unimi.dsi.fastutil.objects.Object2BooleanSortedMap;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 
@@ -76,13 +73,7 @@ public final class WaterPurificationPlantMachine extends ElectricMultiblockMachi
     @SyncToClient
     private boolean rangeShown;
 
-    /** The energy, in EU/t, left for the units while a cycle is prepared. */
-    long availableEu;
-
-    /** The linked units, the most demanding first, and whether each runs this cycle. */
-    final Object2BooleanSortedMap<WaterPurificationUnitMachine> units = new Object2BooleanRBTreeMap<>(
-            Comparator.<WaterPurificationUnitMachine>comparingLong(unit -> -unit.multiple)
-                    .thenComparingLong(unit -> unit.getBlockPos().asLong()));
+    private final TreatmentController<WaterPurificationUnitMachine> treatment = new TreatmentController<>();
 
     public WaterPurificationPlantMachine(BlockEntityCreationInfo info) {
         super(info, new CustomRecipeLogic(), m -> 1);
@@ -118,21 +109,15 @@ public final class WaterPurificationPlantMachine extends ElectricMultiblockMachi
 
     /** Links the formed units in range that no other plant runs, keeping those that run this cycle. */
     public void linkUnits() {
-        units.keySet().removeIf(unit -> !canLink(unit));
-        for (var unit : WaterPurificationUnitMachine.FORMED) {
-            if (!canLink(unit)) continue;
-            boolean own = getBlockPos().equals(unit.plant);
-            // After loading, a unit of this plant that is running goes on with the plant's cycle.
-            units.putIfAbsent(unit, own && unit.isRunning());
-            if (own) continue;
+        treatment.link(WaterPurificationUnitMachine.FORMED, this::canLink, unit -> getBlockPos().equals(unit.plant), unit -> {
             unit.plant = getBlockPos();
             unit.setChanged();
-        }
+        });
     }
 
     /** The units linked to the plant. */
     public java.util.Set<WaterPurificationUnitMachine> getUnits() {
-        return units.keySet();
+        return treatment.units();
     }
 
     public boolean isRangeShown() {
@@ -150,12 +135,11 @@ public final class WaterPurificationPlantMachine extends ElectricMultiblockMachi
         if (isRemote() || !isFormed()) return List.of();
         if (!isActive()) linkUnits();
         List<Component> lines = new ArrayList<>();
-        lines.add(Component.translatable(KEY + (units.isEmpty() ? "no_units" : "units")));
-        for (var entry : units.object2BooleanEntrySet()) {
-            var unit = entry.getKey();
+        lines.add(Component.translatable(KEY + (getUnits().isEmpty() ? "no_units" : "units")));
+        for (var unit : getUnits()) {
             var name = Component.translatable(unit.getDefinition().getDescriptionId());
-            lines.add(entry.getBooleanValue() && unit.isRunning() ?
-                    Component.translatable(KEY + "running", name, FormattingUtil.formatNumbers(unit.eut),
+            lines.add(treatment.selected(unit) && unit.isRunning() ?
+                    Component.translatable(KEY + "running", name, FormattingUtil.formatNumbers(unit.powerUsage()),
                             unit.chanceText()) :
                     Component.translatable(KEY + "idle", name));
         }
@@ -191,27 +175,7 @@ public final class WaterPurificationPlantMachine extends ElectricMultiblockMachi
             return null;
         }
         linkUnits();
-        availableEu = getOverclockVoltage();
-        long eut = 0;
-        for (var entry : units.object2BooleanEntrySet()) {
-            entry.setValue(false);
-            var unit = entry.getKey();
-            var logic = unit.getRecipeLogic();
-            if (logic.isWorking() || logic.isWaiting()) {
-                if (logic.getLastRecipe() != null) logic.onRecipeFinish();
-                else logic.resetRecipeLogic();
-            }
-            if (logic.isIdle()) {
-                long eu = unit.prepare(availableEu);
-                if (eu > 0) {
-                    entry.setValue(true);
-                    availableEu -= eu;
-                    eut += eu;
-                }
-            }
-        }
-        if (eut <= 0) return null;
-        return GTRecipeBuilder.ofRaw().duration(DURATION).EUt(eut).build();
+        return treatment.prepare(getOverclockVoltage());
     }
 
     @Override
@@ -222,58 +186,32 @@ public final class WaterPurificationPlantMachine extends ElectricMultiblockMachi
     @Override
     public boolean beforeWorking(@Nullable GTRecipe recipe) {
         if (!super.beforeWorking(recipe)) return false;
-        for (var entry : units.object2BooleanEntrySet()) {
-            var unit = entry.getKey();
-            if (entry.getBooleanValue() && unit.recipe != null) {
-                var logic = unit.getRecipeLogic();
-                logic.resetRecipeLogic();
-                logic.setupRecipe(unit.recipe);
-                entry.setValue(logic.isWorking());
-            }
-        }
+        treatment.start();
         return true;
     }
 
     @Override
     public boolean onWorking() {
         if (getOffsetTimer() % 20 == 0) linkUnits();
-        int progress = getRecipeLogic().getProgress();
-        for (var entry : units.object2BooleanEntrySet()) {
-            if (entry.getBooleanValue()) {
-                entry.getKey().onCycleTick();
-                entry.getKey().getRecipeLogic().setProgress(progress);
-            }
-        }
+        treatment.tick(getRecipeLogic().getProgress());
         return super.onWorking();
     }
 
     @Override
     public void onWaiting() {
-        for (var entry : units.object2BooleanEntrySet()) {
-            if (entry.getBooleanValue()) entry.getKey().getRecipeLogic().setWaiting(null);
-        }
+        treatment.pause();
         super.onWaiting();
     }
 
     @Override
     public void afterWorking() {
         super.afterWorking();
-        for (var entry : units.object2BooleanEntrySet()) {
-            if (entry.getBooleanValue() && entry.getKey().getRecipeLogic().getLastRecipe() != null) {
-                entry.getKey().getRecipeLogic().onRecipeFinish();
-            }
-            entry.setValue(false);
-        }
+        treatment.finish();
     }
 
     @Override
     public void invalidateStructure(String name) {
-        for (var entry : units.object2BooleanEntrySet()) {
-            if (entry.getBooleanValue()) {
-                entry.getKey().getRecipeLogic().resetRecipeLogic();
-                entry.setValue(false);
-            }
-        }
+        treatment.abort();
         super.invalidateStructure(name);
     }
 

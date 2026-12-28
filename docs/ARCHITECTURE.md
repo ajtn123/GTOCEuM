@@ -22,18 +22,25 @@
 ### Chemistry and natural fluids
 
 [GregTech Chemistry](../mods/gregtech-chemistry/README.md) and [GregTech Mineralogy](../mods/gregtech-mineralogy/README.md)
-both depend on GT8. Core loads after both and supplies research, equipment layouts, progression and
-cross-mod recipes.
+both depend on GT8. Core loads after both and supplies research, progression and cross-mod recipes.
 
 | Change | Where to edit |
 | --- | --- |
-| Chemical definitions, secondary phases and reactions | [Chemistry](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry) |
-| Casings, parts, membrane wear, catalyst hatches and water stages | [Chemistry machines](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/machine) |
+| Chemical definitions, hazards, secondary phases, native and industrial reactions | [Chemistry](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry) |
+| Equipment registration, plant layouts, port rules, machine logic and water treatment | [Chemistry machines](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/machine) |
+| Casings, glass, parts, hatches and industrial fluid textures | [Chemistry assets](../mods/gregtech-chemistry/src/main/resources/assets/gregtech_chemistry) |
+| Pack controllers, structure files and extension slots | [CorePlants](../core/src/main/java/dev/gtoceum/core/common/chemistry/CorePlants.java) and [patterns](../core/src/main/resources/gtoceum_core/pattern) |
 | Reservoir yields, lake placement and air collection | [Mineralogy resources](../mods/gregtech-mineralogy/src/main/resources) and [Atmospheres](../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/Atmospheres.java) |
 | Material registration, fluid transport, saved fields and depletion | [GT8](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/api) |
-| Progression and recipe output | [CoreChemistry](../core/src/main/java/dev/gtoceum/core/common/recipe/CoreChemistry.java) and [AtmosphericRecipes](../core/src/main/java/dev/gtoceum/core/api/space/AtmosphericRecipes.java) |
+| Special reagents, conditions, generator scaling and recipe output | [CoreReagents](../core/src/main/java/dev/gtoceum/core/common/recipe/CoreReagents.java) and [CoreChemistry](../core/src/main/java/dev/gtoceum/core/common/recipe/CoreChemistry.java) |
+| Pack collection machines | [AtmosphericRecipes](../core/src/main/java/dev/gtoceum/core/api/space/AtmosphericRecipes.java) |
 
-GT8 retains its native chemistry and default deposit pack if their respective providers are absent.
+GT8 runs one base chemistry pass. Its [provider](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/api/addon/ChemistryProvider.java)
+selects Chemistry's implementations when installed. GT8 keeps the built-in recipes for standalone use.
+Without Core, Chemistry provides a process plant, heated reactor and electrochemical cell with 19 modes.
+With Core, specialized controllers use Chemistry's plant definitions and shared equipment.
+GT8 chooses default deposits and atmospheric collection separately when Mineralogy is absent.
+
 Chemistry's optional [mixins](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/integration)
 bind Stellaris and Extra Botany to GT fluids. Mineralogy suppresses the separate Stellaris oil roll.
 Water, lava and NeoForge milk retain their native implementations. GT8 associates them with materials

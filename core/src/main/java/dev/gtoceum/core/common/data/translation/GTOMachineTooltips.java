@@ -112,11 +112,6 @@ public final class GTOMachineTooltips {
         t.feature(t.tr("gtoceum_tooltips.sensor.3"));
     });
 
-    public static final TipSpec CatalystHatchTooltips = GTOTips.of(t -> {
-        t.heading(ComponentSlang.MainFunction);
-        t.feature(t.tr("gtoceum_tooltips.catalyst_hatch.1"));
-        t.bonus(t.tr("gtoceum_tooltips.catalyst_hatch.2"));
-    });
 
     public static final TipSpec MeWirelessConnectionMachineTooltips = GTOTips.of(t -> {
         t.attention(Tx.join(t.tr("gtoceum_tooltips.me_wireless_connection_machine.1"), t.tr("gtoceum_tooltips.me_wireless_connection_machine.2")));
@@ -1103,11 +1098,6 @@ public final class GTOMachineTooltips {
         t.formula(t.tr("gtoceum_tooltips.fast_neutron_breeder.23"));
     });
 
-    public static final TipSpec AdvancedMembraneHatchTooltips = GTOTips.of(t -> {
-        t.feature(t.tr("gtoceum_tooltips.advanced_semipermeable_membrane_hatch.1"));
-        t.formula(t.tr("gtoceum_tooltips.advanced_semipermeable_membrane_hatch.2"));
-        t.requirement(t.tr("gtoceum_tooltips.advanced_semipermeable_membrane_hatch.3"));
-    });
 
     public static final TipSpec FuelCellGeneratorTooltips = GTOTips.of(t -> {
         t.feature(t.tr("gtoceum_tooltips.fuel_cell_generator.1"));

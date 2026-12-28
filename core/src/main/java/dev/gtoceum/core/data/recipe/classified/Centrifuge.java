@@ -111,16 +111,6 @@ final class Centrifuge {
                 .duration(40)
                 .save(CoreRecipes.output());
 
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("clean_bedrock_solution"))
-                .inputFluids(GTOMaterials.BedrockSootSolution, 2000)
-                .outputItems(TagPrefix.dustSmall, GTMaterials.Naquadah)
-                .outputItems(TagPrefix.dustTiny, GTMaterials.NaquadahEnriched)
-                .outputItems(TagPrefix.dustTiny, GTMaterials.Naquadria)
-                .outputFluids(GTOMaterials.CleanBedrockSolution.getFluid(1000))
-                .EUt(491520)
-                .duration(200)
-                .save(CoreRecipes.output());
-
         CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("tcetiedandelions"))
                 .inputFluids(GTOMaterials.SeaweedBroth, 1000)
                 .outputItems(GTOItems.TCETIEDANDELIONS, 64)
@@ -187,16 +177,6 @@ final class Centrifuge {
                 .duration(200)
                 .save(CoreRecipes.output());
 
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("inert_residues_dust"))
-                .notConsumable(GTOItems.SEPARATION_ELECTROMAGNET.asItem())
-                .inputItems(dust, GTOMaterials.MetalResidue, 10)
-                .inputFluids(GTMaterials.DistilledWater, 10000)
-                .outputItems(dust, GTOMaterials.InertResidues)
-                .outputFluids(GTOMaterials.OxidizedResidualSolution.getFluid(10000))
-                .EUt(491520)
-                .duration(200)
-                .save(CoreRecipes.output());
-
         CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("depleted_reactor_mox_quad"))
                 .inputItems(GTOItems.DEPLETED_REACTOR_MOX_QUAD)
                 .outputItems(GTOItems.REACTOR_FUEL_ROD, 4)
@@ -242,25 +222,6 @@ final class Centrifuge {
                 .chancedOutput(new ItemStack(GTOItems.NUCLEAR_WASTE.asItem(), 4), 3600)
                 .EUt(480)
                 .duration(80)
-                .save(CoreRecipes.output());
-
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("blood"))
-                .inputFluids(GTOMaterials.Blood, 1000)
-                .outputFluids(GTOMaterials.BloodCells.getFluid(500))
-                .outputFluids(GTOMaterials.BloodPlasma.getFluid(500))
-                .EUt(480)
-                .duration(200)
-                .cleanroom(CleanroomType.STERILE_CLEANROOM)
-                .save(CoreRecipes.output());
-
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("blood_plasma"))
-                .inputFluids(GTOMaterials.BloodPlasma, 1000)
-                .outputFluids(GTOMaterials.Catalase.getFluid(200))
-                .outputFluids(GTOMaterials.BasicFibroblastGrowthFactor.getFluid(200))
-                .outputFluids(GTOMaterials.EpidermalGrowthFactor.getFluid(200))
-                .EUt(480)
-                .duration(50)
-                .cleanroom(CleanroomType.STERILE_CLEANROOM)
                 .save(CoreRecipes.output());
 
         CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("stainless_steel_target_base_1"))
@@ -474,44 +435,6 @@ final class Centrifuge {
                 .chancedOutput(dust, GTOMaterials.LightEmittingChargedSuspiciousWaste, 4, 8000)
                 .EUt(491520)
                 .duration(320)
-                .save(CoreRecipes.output());
-
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("recycle_basic_mfpc_dust"))
-                .inputItems(dust, GTOMaterials.InvalidationCascadeMFPC)
-                .outputItems(dust, GTOMaterials.RecycleBasicMFPC)
-                .EUt(1200)
-                .duration(1200)
-                .save(CoreRecipes.output());
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("small_apatite_dust"))
-                .inputItems(dust, GTOMaterials.AerogelPorousParticles, 16)
-                .outputItems(TagPrefix.dustSmall, GTMaterials.Apatite, 4)
-                .outputItems(dust, GTOMaterials.SilicaAluminaGel)
-                .outputItems(TagPrefix.dustTiny, GTMaterials.Phosphorus, 8)
-                .outputItems(TagPrefix.dustTiny, GTOMaterials.NanoScaleSiliconCarbide, 8)
-                .EUt(360)
-                .duration(360)
-                .save(CoreRecipes.output());
-
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("jupiter_air"))
-                .inputFluids(GTOMaterials.JupiterAir.getFluid(FluidStorageKeys.GAS, 10000))
-                .outputFluids(GTMaterials.CarbonDioxide.getFluid(100))
-                .outputFluids(GTMaterials.Water.getFluid(100))
-                .outputFluids(GTMaterials.Methane.getFluid(3400))
-                .outputFluids(GTMaterials.Ammonia.getFluid(16000))
-                .outputFluids(GTMaterials.Hydrogen.getFluid(5000))
-                .outputFluids(GTMaterials.Helium.getFluid(100))
-                .EUt(1920)
-                .duration(100)
-                .save(CoreRecipes.output());
-        CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("glacial_air"))
-                .inputFluids(GTOMaterials.GlacioAir.getFluid(FluidStorageKeys.GAS, 10000))
-                .outputFluids(GTMaterials.CarbonDioxide.getFluid(500))
-                .outputItems(dust, GTMaterials.Ice, 1)
-                .outputFluids(GTMaterials.Argon.getFluid(400))
-                .outputFluids(GTMaterials.Oxygen.getFluid(2000))
-                .outputFluids(GTMaterials.Nitrogen.getFluid(7000))
-                .EUt(1920)
-                .duration(100)
                 .save(CoreRecipes.output());
     }
 }

@@ -4,20 +4,11 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes:
 // - Moved from com.gtocore to dev.gtoceum.core.
-// - Split in two. declare() runs at mod construction: it declares GTOCore's four new materials through GTOCEuM Core's
-//   registrate and moves GregTech's Neutronium field to Amprosium, so that GregTech's material, recipe and tool code
-//   reads Amprosium when it runs later. modify() runs in GregTech Modern's PostMaterialEvent, before GregTech's alloy
-//   blast properties are added, and edits GregTech's materials.
+// - Core declares Amprosium and binds the refining intermediates before applying progression overrides.
 // - Materials are MaterialRegistryEntry holders; Material methods are called on their values.
 // - setComponents(...) sets the material info's deferred component stacks.
 // - setMaterialIconSet(...) sets the material info's icon set.
-// - Fluid, dust and ingot properties are added only when the material lacks them, so that GregTech Modern 8's own
-//   fluids and properties on those materials stay. GTOCore replaced them; on GregTech 7 they were missing.
-// - Plasmas are queued only when the material has none queued.
-// - The high-pressure gases are stored without also queueing a GregTech fluid for the same key, which GregTech
-//   skipped with a warning.
-// - Properties that GregTech Modern 8 refuses to overwrite are removed first, as GTOCore did for Neutron's tool and
-//   rotor. Keep the smaller chemical dusts after Mineralogy moves the two deposits to their own materials.
+// - Chemistry supplies GT phase, hazard, composition and powder extensions.
 // - Mineralogy supplies ore properties and byproducts during this event.
 // - Rhodium-Plated Palladium does not get DISABLE_ALLOY_PROPERTY: GTOCore also removes its blast property, which the
 //   flag requires, and without one GregTech adds no alloy blast property anyway.
@@ -27,23 +18,19 @@ package dev.gtoceum.core.common.data.material;
 
 import java.util.List;
 
+import cc.aoii.chemistry.material.Refining;
 import cc.aoii.mineralogy.gto.OreProperties;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.chemical.material.event.PostMaterialEvent;
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlag;
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags;
-import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconSet;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.*;
 import com.gregtechceu.gtceu.api.data.chemical.material.stack.DeferredMaterialStack;
 import com.gregtechceu.gtceu.api.fluids.FluidBuilder;
-import com.gregtechceu.gtceu.api.fluids.FluidState;
-import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKey;
-import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
 import com.gregtechceu.gtceu.api.item.tool.GTToolType;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
 import com.gregtechceu.gtceu.common.data.GTElements;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
-import com.gregtechceu.gtceu.common.data.GTMedicalConditions;
 
 import dev.gtoceum.core.api.data.material.GTOMaterialFlags;
 import dev.gtoceum.core.api.data.material.GTOMaterialIconSet;
@@ -60,7 +47,7 @@ public final class GTMaterialExtend {
 
     private GTMaterialExtend() {}
 
-    /** Declares GTOCore's new materials and gives GregTech's Neutronium field to Amprosium. Runs at construction. */
+    /** Binds the refining intermediates and gives GregTech's Neutronium field to Amprosium. Runs at construction. */
     public static void declare() {
         Neutron = Neutronium;
         Amprosium = material("amprosium", "安普洛", b -> b
@@ -79,24 +66,9 @@ public final class GTMaterialExtend {
                 .formula("Ap", false));
         Neutronium = Amprosium;
 
-        PlatinumMetal = material("platinum_metal", "铂金属", b -> b
-                .dust()
-                .color(0xfff4ba).secondaryColor(0x8d8d71)
-                .iconSet(MaterialIconSet.LIGNITE)
-                .components(Platinum, 1)
-                .flags(DISABLE_DECOMPOSITION));
-
-        PalladiumMetal = material("palladium_metal", "钯金属", b -> b
-                .dust()
-                .color(0xbd92b5).secondaryColor(0x535b14)
-                .iconSet(MaterialIconSet.LIGNITE)
-                .components(Palladium, 1)
-                .flags(DISABLE_DECOMPOSITION));
-
-        NaquadahOxideMixture = material("naquadah_oxide_mixture", "氧化硅岩混合物", b -> b
-                .dust()
-                .color(0x000A1B)
-                .iconSet(MaterialIconSet.LIGNITE));
+        PlatinumMetal = Refining.PlatinumMetal;
+        PalladiumMetal = Refining.PalladiumMetal;
+        NaquadahOxideMixture = Refining.NaquadahOxideMixture;
     }
 
     /** GTOCore's edits to GregTech's materials. Runs in PostMaterialEvent. */
@@ -112,26 +84,8 @@ public final class GTMaterialExtend {
         RutheniumTriniumAmericiumNeutronate.value().setFormula("RuKe2AmAp2O8");
 
         WroughtIron.getMaterialInfo().setIconSet(GTOMaterialIconSet.WROUGHT_IRON);
-        components(Cooperite, PlatinumMetal, 3, Nickel, 1, Sulfur, 1, PalladiumMetal, 1);
         components(RutheniumTriniumAmericiumNeutronate, Ruthenium, 1, Trinium, 2, Americium, 1, Amprosium, 2,
                 Oxygen, 8);
-        flags(Clay, GENERATE_SMALL_DUST);
-        flags(Brick, GENERATE_SMALL_DUST);
-        flags(SodiumHydroxide, GENERATE_TINY_DUST);
-        flags(PotassiumDichromate, GENERATE_TINY_DUST);
-        flags(RareEarth, GENERATE_SMALL_DUST);
-        flags(AntimonyTrioxide, GENERATE_TINY_DUST);
-        flags(Ash, GENERATE_SMALL_DUST, GENERATE_TINY_DUST);
-        flags(DarkAsh, GENERATE_TINY_DUST);
-        flags(Bone, GENERATE_TINY_DUST);
-        flags(NaquadriaSulfate, GENERATE_TINY_DUST);
-        flags(InertMetalMixture, GENERATE_TINY_DUST);
-        flags(RarestMetalMixture, GENERATE_TINY_DUST);
-        flags(Meat, GENERATE_TINY_DUST);
-        flags(Obsidian, GENERATE_TINY_DUST);
-        flags(Stone, GENERATE_SMALL_DUST);
-        flags(TricalciumPhosphate, GENERATE_SMALL_DUST, GENERATE_TINY_DUST);
-        flags(Tungstate, GENERATE_SMALL_DUST, GENERATE_TINY_DUST);
         flags(Silicon, GENERATE_CRYSTAL_SEED);
         flags(EnderPearl, GENERATE_CRYSTAL_SEED);
         flags(Diamond, GENERATE_ARTIFICIAL_GEM);
@@ -144,9 +98,6 @@ public final class GTMaterialExtend {
         flags(Rubber, GENERATE_BOLT_SCREW, GENERATE_GEAR);
         Kanthal.getPropertyOrThrow(BLAST).setEUtOverride(GTValues.VA[GTValues.MV]);
         replace(Netherite, BLAST, new BlastProperty(1748, BlastProperty.GasTier.MID, 480, 1340, 120, 120));
-        liquid(Strontium);
-        liquid(Barium);
-        liquid(Cadmium);
         replace(Iron, TOOL, ToolProperty.Builder.of(2.0F, 2.0F, 256, 2, GTToolType.MINING_HAMMER, GTToolType.SPADE,
                 GTToolType.SAW, GTToolType.HARD_HAMMER, GTToolType.WRENCH, GTToolType.FILE, GTToolType.CROWBAR,
                 GTToolType.SCREWDRIVER, GTToolType.WIRE_CUTTER, GTToolType.SCYTHE, GTToolType.BUTCHERY_KNIFE,
@@ -178,11 +129,7 @@ public final class GTMaterialExtend {
         flags(HSSS, GENERATE_COMPONENT);
         flags(Osmiridium, GENERATE_COMPONENT);
         flags(Tritanium, GENERATE_COMPONENT, GENERATE_ROTOR);
-        flags(Monazite, DISABLE_DECOMPOSITION);
-        flags(Bastnasite, DISABLE_DECOMPOSITION);
         flags(Beryllium, GENERATE_TARGET_BASE);
-        components(PotassiumSulfate, Potassium, 2, Sulfur, 1, Oxygen, 4);
-        components(AmmoniumChloride, Nitrogen, 1, Hydrogen, 4, Chlorine, 1);
         flags(Duranium, GENERATE_FRAME);
         flags(Naquadria, GENERATE_FRAME);
         flags(Trinium, GENERATE_FRAME);
@@ -193,20 +140,9 @@ public final class GTMaterialExtend {
         flags(Neutronium, GENERATE_ROTOR, GENERATE_SPRING, GENERATE_GEAR, GENERATE_SMALL_GEAR, GENERATE_SPRING_SMALL);
         replace(Neutronium, WIRE, new WireProperties((int) GTValues.V[GTValues.UIV], 2, 64));
         replace(Mendelevium, WIRE, new WireProperties((int) GTValues.V[GTValues.UHV], 4, 16));
-        liquid(RutheniumTetroxide);
-        flags(RutheniumTetroxide, DISABLE_MATERIAL_RECIPES);
-        dust(Actinium);
-        liquid(Actinium);
-        dust(Selenium);
         flags(Aluminium, GENERATE_ROTOR);
         flags(Neutronium, GENERATE_NANITES);
-        ingot(Carbon);
-        flags(Carbon, GENERATE_FIBER, IS_CARBON_FIBER);
-        for (var fiber : List.of(Quartzite, TitaniumCarbide, Titanium, TungstenCarbide, Tantalum, Copper, Tungsten,
-                Aluminium, BorosilicateGlass)) {
-            flags(fiber, GENERATE_FIBER);
-        }
-        flags(RadAway, DISABLE_DECOMPOSITION);
+        flags(Carbon, IS_CARBON_FIBER);
         flags(Platinum, GENERATE_SPRING);
         flags(Chromium, GENERATE_GEAR);
         flags(Naquadah, GENERATE_NANITES, GENERATE_FRAME);
@@ -214,89 +150,31 @@ public final class GTMaterialExtend {
         flags(RutheniumTriniumAmericiumNeutronate, GENERATE_FINE_WIRE);
         flags(TitaniumTungstenCarbide, GENERATE_GEAR);
         flags(Europium, GENERATE_SPRING_SMALL);
-        ingot(Germanium);
         flags(Germanium, GENERATE_PLATE);
         replace(Germanium, BLAST,
                 new BlastProperty(3800, BlastProperty.GasTier.MID, GTValues.VA[GTValues.HV], 700, 120, 140));
-        liquid(Sodium);
-        ingot(Seaborgium);
-        liquid(Seaborgium);
         flags(Seaborgium, GENERATE_PLATE);
-        ingot(Dubnium);
-        liquid(Dubnium);
         flags(Dubnium, GENERATE_FINE_WIRE);
-        ingot(Rhenium);
         flags(Rhenium, GENERATE_PLATE);
         replace(Rhenium, BLAST,
                 new BlastProperty(7400, BlastProperty.GasTier.MID, GTValues.VA[GTValues.EV], 900, 480, 240));
-        liquid(Calcium);
-        ingot(Calcium);
-        for (var dustAndLiquid : List.of(Praseodymium, Gadolinium, Terbium, Dysprosium, Holmium, Erbium, Thulium,
-                Ytterbium, Scandium)) {
-            liquid(dustAndLiquid);
-            dust(dustAndLiquid);
-        }
         flags(NaquadahEnriched, GENERATE_FRAME);
         flags(NickelZincFerrite, GENERATE_FOIL);
         flags(Lead, GENERATE_FOIL);
-        liquid(Promethium);
-        dust(Promethium);
-        ingot(Polonium);
-        liquid(Polonium);
         replace(Polonium, BLAST,
                 new BlastProperty(3700, BlastProperty.GasTier.MID, GTValues.VA[GTValues.IV], 400, 120, 160));
-        ingot(Hafnium);
-        liquid(Hafnium);
         replace(Hafnium, BLAST,
                 new BlastProperty(6800, BlastProperty.GasTier.MID, GTValues.VA[GTValues.HV], 1100, 480, 180));
-        liquid(EnderEye);
-        liquid(EnderPearl);
-        dust(Protactinium);
-        liquid(Protactinium);
-        dust(Neptunium);
-        liquid(Neptunium);
-        for (var ingotAndLiquid : List.of(Curium, Berkelium, Einsteinium, Californium, Fermium, Mendelevium, Oganesson,
-                Flerovium, Nobelium, Lawrencium, Hassium)) {
-            ingot(ingotAndLiquid);
-            liquid(ingotAndLiquid);
-        }
         flags(Oganesson, GENERATE_PLATE);
         flags(Hassium, GENERATE_PLATE);
-        dust(Rubidium);
-        liquid(Rubidium);
-        ingot(Technetium);
         replace(Technetium, BLAST,
                 new BlastProperty(5600, BlastProperty.GasTier.MID, GTValues.VA[GTValues.HV], 800, 120, 240));
         flags(Technetium, GENERATE_PLATE);
-        dust(Francium);
-        dust(Strontium);
-        dust(Zirconium);
-        dust(Radium);
-        liquid(Radium);
-        dust(Tellurium);
-        liquid(Tellurium);
-        dust(Rutherfordium);
-        ingot(Astatine);
-        liquid(Astatine);
-        ingot(Bohrium);
-        liquid(Bohrium);
-        dust(Thallium);
-        liquid(Thallium);
-        dust(Meitnerium);
-        liquid(Meitnerium);
-        for (var ingotAndLiquid : List.of(Roentgenium, Copernicium, Nihonium, Moscovium, Livermorium, Tennessine)) {
-            ingot(ingotAndLiquid);
-            liquid(ingotAndLiquid);
-        }
         flags(ReinforcedEpoxyResin, GENERATE_ROD);
         // The molecular branch's hollow casing consumes four apatite rods.
         flags(Apatite, GENERATE_ROD);
-        liquid(Phosphorus);
         OreProperties.extend(NaquadahOxideMixture, PalladiumMetal, PlatinumMetal);
-        liquid(EchoShard);
-        ingot(Graphite);
         flags(VanadiumSteel, GENERATE_FRAME);
-        ingot(Lutetium);
         flags(Carbon, GENERATE_NANITES);
         flags(Iron, GENERATE_NANITES);
         flags(Glowstone, GENERATE_NANITES);
@@ -323,28 +201,6 @@ public final class GTMaterialExtend {
         for (var bathed : List.of(BlueSteel, BlackSteel, RedSteel, Silicon, Kanthal)) {
             flags(bathed, CAN_BE_COOLED_DOWN_BY_BATHING);
         }
-        for (var nano : List.of(Rhenium, Molybdenum, Tungsten, Niobium, Zirconium, Aluminium)) {
-            flags(nano, HAS_NANOSCALE_FORM);
-        }
-        plasma(Titanium);
-        liquid(Boron);
-        plasma(Boron);
-        liquid(Sulfur);
-        plasma(Sulfur);
-        for (var plasma : List.of(Calcium, Zinc, Niobium, Lead, Silver, Thorium, Xenon, Neon)) {
-            plasma(plasma);
-        }
-
-        for (var carcinogen : List.of(Americium, Naquadah, Dubnium, Praseodymium, Promethium, Protactinium,
-                Neptunium, Curium, Berkelium, Einsteinium, Californium, Fermium, Mendelevium, Rubidium)) {
-            carcinogen(carcinogen, HazardProperty.HazardTrigger.ANY, 1);
-        }
-        for (var carcinogen : List.of(NaquadahEnriched, Seaborgium, Oganesson, Flerovium, Nobelium, Lawrencium,
-                Hassium, Meitnerium, Roentgenium, Copernicium, Nihonium, Moscovium, Livermorium, Tennessine)) {
-            carcinogen(carcinogen, HazardProperty.HazardTrigger.ANY, 2);
-        }
-        carcinogen(Polonium, HazardProperty.HazardTrigger.ANY, 4);
-        carcinogen(Thallium, HazardProperty.HazardTrigger.INHALATION, 2);
     }
 
     private static void flags(MaterialRegistryEntry material, MaterialFlag... flags) {
@@ -361,40 +217,10 @@ public final class GTMaterialExtend {
         material.getMaterialInfo().setComponents(List.of(stacks));
     }
 
-    private static void liquid(MaterialRegistryEntry material) {
-        if (!material.hasProperty(FLUID)) {
-            material.setProperty(FLUID, new FluidProperty(FluidStorageKeys.LIQUID, new FluidBuilder()));
-        }
-    }
-
-    private static void dust(MaterialRegistryEntry material) {
-        if (!material.hasProperty(DUST)) material.setProperty(DUST, new DustProperty());
-    }
-
-    private static void ingot(MaterialRegistryEntry material) {
-        if (!material.hasProperty(INGOT)) material.setProperty(INGOT, new IngotProperty());
-    }
-
-    private static void plasma(MaterialRegistryEntry material) {
-        queue(material, FluidStorageKeys.PLASMA, new FluidBuilder().state(FluidState.PLASMA));
-    }
-
-    private static void queue(MaterialRegistryEntry material, FluidStorageKey key, FluidBuilder builder) {
-        FluidProperty fluid = material.getPropertyOrThrow(FLUID);
-        if (fluid.getQueuedBuilder(key) == null) {
-            fluid.enqueueRegistration(key, builder);
-        }
-    }
-
     /** Sets a property, replacing the material's own. */
     private static <T extends IMaterialProperty> void replace(MaterialRegistryEntry material, PropertyKey<T> key,
                                                               T property) {
         if (material.hasProperty(key)) material.removeProperty(key);
         material.setProperty(key, property);
-    }
-
-    private static void carcinogen(MaterialRegistryEntry material, HazardProperty.HazardTrigger trigger,
-                                   float progression) {
-        replace(material, HAZARD, new HazardProperty(trigger, GTMedicalConditions.CARCINOGEN, progression, true));
     }
 }

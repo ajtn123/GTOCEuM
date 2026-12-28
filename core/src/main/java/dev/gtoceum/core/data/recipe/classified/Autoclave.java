@@ -27,13 +27,6 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.AUTOCLAVE_RECIPES;
 
 final class Autoclave {
     public static void init() {
-        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("sterilized_petri_dish"))
-                .inputItems(GTItems.PETRI_DISH)
-                .inputFluids(GTOMaterials.AbsoluteEthanol, 100)
-                .outputItems(GTOItems.STERILIZED_PETRI_DISH)
-                .cleanroom(CleanroomType.STERILE_CLEANROOM)
-                .duration(25).EUt(7680).save(CoreRecipes.output());
-
         AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("spacetime_catalyst"))
                 .inputItems(GTOItems.INFINITY_CATALYST.get())
                 .inputFluids(GTOMaterials.SpaceTime, 1000)
@@ -49,15 +42,6 @@ final class Autoclave {
                 .EUt(30)
                 .duration(200)
                 .addCondition(new VacuumCondition(4))
-                .save(CoreRecipes.output());
-
-        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("hassium_seed_crystal"))
-                .inputItems(TagPrefix.dustTiny, GTMaterials.Hassium)
-                .inputFluids(GTMaterials.Nitrogen, 10000)
-                .outputItems(GTOItems.HASSIUM_SEED_CRYSTAL)
-                .EUt(31457280)
-                .duration(200)
-                .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
 
         AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("unstable_star"))
@@ -146,35 +130,6 @@ final class Autoclave {
                 .EUt(30)
                 .duration(100)
                 .addCondition(new VacuumCondition(2))
-                .save(CoreRecipes.output());
-        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("impregnated_alkane_filled_mfpc_dust"))
-                .inputItems(TagPrefix.dust, GTOMaterials.BasicMFPC)
-                .inputItems(TagPrefix.dustSmall, GTOMaterials.Cetane)
-                .outputItems(TagPrefix.dust, GTOMaterials.ImpregnatedAlkaneFilledMFPC)
-                .inputFluids(GTOMaterials.LiquidNitrogen, 2000)
-                .outputFluids(GTMaterials.Nitrogen.getFluid(2000))
-                .EUt(9000)
-                .duration(1600)
-                .addCondition(new VacuumCondition(4))
-                .save(CoreRecipes.output());
-        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("impregnated_alkane_filled_recycled_mfpc_dust"))
-                .inputItems(TagPrefix.dust, GTOMaterials.RecycleBasicMFPC)
-                .inputItems(TagPrefix.dustSmall, GTOMaterials.Cetane)
-                .outputItems(TagPrefix.dust, GTOMaterials.ImpregnatedAlkaneFilledMFPC)
-                .inputFluids(GTOMaterials.LiquidNitrogen, 2000)
-                .outputFluids(GTMaterials.Nitrogen.getFluid(2000))
-                .EUt(9000)
-                .duration(160)
-                .addCondition(new VacuumCondition(4))
-                .save(CoreRecipes.output());
-        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("etched_carbon_nanotube_dust"))
-                .inputItems(TagPrefix.dust, GTOMaterials.CarbonNanotubes)
-                .inputItems(TagPrefix.dustTiny, GTMaterials.RockSalt)
-                .outputItems(TagPrefix.dust, GTOMaterials.EtchedCarbonNanotube)
-                .inputFluids(GTOMaterials.SodiumHydroxideSolution, 1000)
-                .EUt(1222)
-                .duration(1222)
-                .cleanroom(CleanroomType.CLEANROOM)
                 .save(CoreRecipes.output());
     }
 }

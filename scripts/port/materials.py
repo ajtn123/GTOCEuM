@@ -2,7 +2,7 @@
 """Ports GTOCore's elements, material flags and materials, and core's delegates for GregTech's MaterialBuilder."""
 import re
 
-from port.chemistry import bind_flags, bind_fluids, bind_materials, catalog, industrial_sprites
+from port.chemistry import bind_flags, bind_fluids, bind_materials, catalog
 from port.common import CORE_JAVA, GREGTECH_JAVA, GTO_JAVA, header
 from port.java import add_import, tidy_imports
 from workspace import CORE, write_changed
@@ -167,8 +167,10 @@ def port_builder():
 
 
 def port():
-    fluids = set(industrial_sprites())
-    bound = set()
+    fluids = set()
+    # These three are bound by the hand-maintained GTMaterialExtend, separate from the ported classes.
+    extended = (CORE_JAVA / 'common/data/material/GTMaterialExtend.java').read_text()
+    bound = {field for field, (family, _) in catalog().items() if f'{field} = {family}.{field};' in extended}
     for path, (convert, changes) in FILES.items():
         text = convert(port_common((GTO_JAVA / path).read_text()))
         if convert is port_flags:

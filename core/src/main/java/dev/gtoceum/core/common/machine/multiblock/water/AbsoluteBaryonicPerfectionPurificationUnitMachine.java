@@ -9,7 +9,7 @@
 package dev.gtoceum.core.common.machine.multiblock.water;
 
 import cc.aoii.chemistry.machine.water.Purification;
-import dev.gtoceum.core.common.data.GTOItems;
+import cc.aoii.chemistry.machine.water.TreatmentSupplies;
 import dev.gtoceum.core.common.data.GTOMaterials;
 
 import com.gregtechceu.gtceu.api.GTValues;
@@ -47,8 +47,6 @@ public final class AbsoluteBaryonicPerfectionPurificationUnitMachine extends Wat
     @SaveField
     private int lastCatalyst = NONE;
     @SaveField
-    private long inputCount;
-    @SaveField
     private long pendingMatter;
     @SaveField
     private long pendingWater;
@@ -58,14 +56,12 @@ public final class AbsoluteBaryonicPerfectionPurificationUnitMachine extends Wat
     private List<ItemStack> outputs = new ArrayList<>();
 
     public AbsoluteBaryonicPerfectionPurificationUnitMachine(BlockEntityCreationInfo info) {
-        super(info, Purification.Stage.BARYONIC.powerFactor());
+        super(info, Purification.Stage.BARYONIC);
     }
 
     /** The six quark releasing catalysts. */
     public static List<Item> catalysts() {
-        return List.of(GTOItems.UP_QUARK_RELEASING_CATALYST.get(), GTOItems.DOWN_QUARK_RELEASING_CATALYST.get(),
-                GTOItems.STRANGE_QUARK_RELEASING_CATALYST.get(), GTOItems.CHARM_QUARK_RELEASING_CATALYST.get(),
-                GTOItems.BOTTOM_QUARK_RELEASING_CATALYST.get(), GTOItems.TOP_QUARK_RELEASING_CATALYST.get());
+        return TreatmentSupplies.catalysts();
     }
 
     @Override
@@ -112,7 +108,7 @@ public final class AbsoluteBaryonicPerfectionPurificationUnitMachine extends Wat
     }
 
     @Override
-    void onLogicReset() {
+    protected void onLogicReset() {
         if (isRemote() || catalyst1 == NONE && catalyst2 == NONE && lastCatalyst == NONE) return;
         catalyst1 = NONE;
         catalyst2 = NONE;
@@ -141,7 +137,7 @@ public final class AbsoluteBaryonicPerfectionPurificationUnitMachine extends Wat
     }
 
     @Override
-    void onCycleTick() {
+    protected void onCycleTick() {
         if (successful || getOffsetTimer() % 20 != 0 || getRecipeLogic().getLastRecipe() == null) return;
         scan();
     }
@@ -166,7 +162,7 @@ public final class AbsoluteBaryonicPerfectionPurificationUnitMachine extends Wat
                 if (pair) {
                     inv.setStackInSlot(i, stack.copyWithCount(count - 1));
                     takeLast();
-                    outputs.add(new ItemStack(GTOItems.UNALIGNED_QUARK_RELEASING_CATALYST.get(), 2));
+                    outputs.add(new ItemStack(TreatmentSupplies.spentCatalyst(), 2));
                     pendingMatter += Purification.MATTER_PER_PAIR;
                     lastCatalyst = NONE;
                     successful = true;
@@ -220,16 +216,5 @@ public final class AbsoluteBaryonicPerfectionPurificationUnitMachine extends Wat
         lastCatalyst = NONE;
         flush();
         notifyBlockUpdate();
-    }
-
-    @Override
-    long prepareRecipe() {
-        eut = 0;
-        inputCount = Math.min(parallel(), fluidAmount(WaterPurificationPlantMachine.grade(7)));
-        if (inputCount > 0) {
-            recipe = cycle().inputFluids(stack(WaterPurificationPlantMachine.grade(7), inputCount)).build();
-            if (matchRecipe(recipe)) calculateVoltage(inputCount);
-        }
-        return eut;
     }
 }

@@ -19,15 +19,6 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.DISSOLUTION_TREATMENT_
 
 final class DissolutionTreatment {
     public static void init() {
-        DISSOLUTION_TREATMENT_RECIPES.recipeBuilder(CoreRecipes.id("bedrock_soot_solution"))
-                .inputItems(TagPrefix.dust, GTMaterials.Naquadah, 10)
-                .inputFluids(GTOMaterials.BedrockSmoke, 10000)
-                .inputFluids(GTMaterials.DistilledWater, 10000)
-                .outputFluids(GTOMaterials.BedrockSootSolution.getFluid(10000))
-                .EUt(7680)
-                .duration(4000)
-                .save(CoreRecipes.output());
-
         DISSOLUTION_TREATMENT_RECIPES.recipeBuilder(CoreRecipes.id("cosmic_dust_dispersant"))
                 .inputItems(TagPrefix.dust, GTOMaterials.CosmicDust, 4)
                 .inputFluids(GTOMaterials.UltraLowViscosityIonicCarrier, 5000)

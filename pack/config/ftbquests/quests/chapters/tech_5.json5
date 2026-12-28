@@ -1287,7 +1287,7 @@
           "id": "0000000000A53039",
           "type": "item",
           "item": {
-            "id": "gtoceum_core:activated_carbon_filter_mesh",
+            "id": "gregtech_chemistry:activated_carbon_filter_mesh",
             "count": 1
           },
           "count": 2,

@@ -21,7 +21,6 @@ import dev.gtoceum.core.api.machine.multiblock.IParallelMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.ElectrochemicalMachine;
 import net.minecraft.network.chat.Component;
 
-import java.util.LinkedHashMap;
 import java.util.Map;
 
 import static com.gregtechceu.gtceu.api.GTValues.*;
@@ -34,12 +33,7 @@ public final class FlowFuelCellGenerator extends ElectrochemicalMachine implemen
 
     /** EU per mB, also the discharge rate of one 200 mB batch over 200 ticks. */
     public static Map<MaterialRegistryEntry, Long> electrolytes() {
-        var values = new LinkedHashMap<MaterialRegistryEntry, Long>();
-        values.put(IronChromiumRedoxFlowBatteryElectrolyte, V[UEV] / 50);
-        values.put(VanadiumRedoxFlowBatteryElectrolyte, V[UIV] * 3 / 50);
-        values.put(ZincIodideFlowBatteryElectrolyte, V[UXV] * 9 / 50);
-        values.put(OrganicMoleculeRedoxFlowBatteryElectrolyte, V[OpV] * 20 / 50);
-        values.put(SuperconductingIonRedoxFlowBatteryElectrolyte, V[MAX] * 80 / 50);
+        var values = FlowCells.electrolytes();
         values.put(AntimatterRedoxFlowBatteryElectrolyte, V[MAX] * 900 / 50);
         return values;
     }
@@ -79,7 +73,7 @@ public final class FlowFuelCellGenerator extends ElectrochemicalMachine implemen
             long rate = recipe.getOutputEUt().getTotalEU();
             if (membrane == null) {
                 return ModifierFunction.cancel(Component.translatable("gtceu.recipe_logic.insufficient_in")
-                        .append(" — ").append(Component.translatable("block.gtoceum_core.semipermeable_membrane_hatch")));
+                        .append(" — ").append(Component.translatable("block.gregtech_chemistry.semipermeable_membrane_hatch")));
             }
             if (rate <= 0) return ModifierFunction.cancel(Component.translatable("gtceu.recipe_logic.insufficient_fuel"));
             cap = FlowCells.dischargeLimit(getMaxVoltage(), rate, membrane.fuelcellParallel(), hatch.remaining(membrane));

@@ -14,8 +14,6 @@ import cc.aoii.chemistry.electrochemistry.ElectrolyteType;
 import cc.aoii.chemistry.electrochemistry.HalfReaction;
 import cc.aoii.chemistry.electrochemistry.IonAmount;
 import cc.aoii.chemistry.electrochemistry.Ions;
-import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
-import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.common.data.GTOItems;
@@ -29,66 +27,6 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.ELECTROPLATING_RECIPES
 
 public class ElectroPlating {
     public static void init() {
-        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("chlorine"))
-                .addData(HalfReaction.KEY, HalfReaction.encode(
-                        HalfReaction.builder(ElectrolyteType.WATER)
-                                .ions(new IonAmount(Ions.SODIUM, 4L))
-                                .build()))
-                .notConsumable(ChemicalHelper.getItem(TagPrefix.plate, GTMaterials.Platinum))
-                .inputFluids(GTMaterials.SaltWater.getFluid(1000))
-                .outputFluids(GTMaterials.Chlorine.getFluid(1000))
-                .outputFluids(RegistriesUtils.getFluidStack("minecraft:water", 1000))
-                .EUt(40L)
-                .duration(10)
-                .save(CoreRecipes.output());
-
-        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("rhodium_plated_palladium_ingot"))
-                .addData(HalfReaction.KEY, HalfReaction.encode(
-                        HalfReaction.builder(ElectrolyteType.WATER)
-                                .requiredIons(new IonAmount(Ions.RHODIUM, 2L))
-                                .build()))
-                .inputItems(TagPrefix.plate, GTMaterials.Palladium, 6)
-                .inputItems(TagPrefix.dust, GTMaterials.AmmoniumChloride, 2)
-                .outputItems(TagPrefix.ingot, GTMaterials.RhodiumPlatedPalladium, 8)
-                .notConsumableFluid(RegistriesUtils.getFluidStack("minecraft:water", 1000))
-                .outputFluids(GTMaterials.Ammonia.getFluid(2000))
-                .EUt(7680L)
-                .duration(2400)
-                .save(CoreRecipes.output());
-        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("rhodium_plating"))
-                .addData(HalfReaction.KEY, HalfReaction.encode(
-                        HalfReaction.builder(ElectrolyteType.WATER)
-                                .ions(new IonAmount(Ions.RHODIUM, 1L))
-                                .build()))
-                .inputItems(TagPrefix.plate, GTMaterials.Rhodium)
-                .chancedInput(GTOMaterials.TrisHydrochlorideSolution.getFluid(1000), 20)
-                .EUt(7680L)
-                .duration(200)
-                .save(CoreRecipes.output());
-
-        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("emerald_plating"))
-                .addData(HalfReaction.KEY, HalfReaction.encode(
-                        HalfReaction.builder(ElectrolyteType.MOLTEN_SALT)
-                                .ions(new IonAmount(Ions.BERYLLIUM, 3L))
-                                .build()))
-                .notConsumable(TagPrefix.plate, GTMaterials.Platinum)
-                .inputItems(TagPrefix.dust, GTOMaterials.SodiumFluoride, 6)
-                .inputItems(TagPrefix.gem, GTMaterials.Emerald)
-                .outputItems(TagPrefix.dust, GTMaterials.SiliconDioxide, 6)
-                .outputItems(TagPrefix.dust, GTOMaterials.Cryolite)
-                .EUt(120L)
-                .duration(4000)
-                .save(CoreRecipes.output());
-
-        ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("nano_gold_deposited_carbon_nanotube_dust"))
-                .addData(HalfReaction.KEY, HalfReaction.encode(ElectrolyteType.WATER, new IonAmount(Ions.PROTON, 1), new IonAmount(Ions.CHLORIDE, 4)))
-                .inputItems(TagPrefix.dust, GTOMaterials.EtchedCarbonNanotube)
-                .outputItems(TagPrefix.dust, GTOMaterials.NanoGoldDepositedCarbonNanotube)
-                .inputFluids(GTOMaterials.ChloroauricAcid, 1000)
-                .EUt(129600)
-                .duration(1296)
-                .save(CoreRecipes.output());
-
         ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id("cycle_of_blossoms_solvent"))
                 .addData(HalfReaction.KEY, HalfReaction.encode(
                         HalfReaction.builder(ElectrolyteType.WATER)

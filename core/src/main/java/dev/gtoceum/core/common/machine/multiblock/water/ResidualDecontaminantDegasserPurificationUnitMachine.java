@@ -13,18 +13,14 @@ import cc.aoii.chemistry.machine.water.TreatmentSupplies;
 import dev.gtoceum.core.common.machine.multiblock.part.IndicatorHatchPartMachine;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
-import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
-import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import org.jetbrains.annotations.Nullable;
 
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -36,8 +32,6 @@ import java.util.Map;
 public final class ResidualDecontaminantDegasserPurificationUnitMachine extends WaterPurificationUnitMachine {
 
     @SaveField
-    private long inputCount;
-    @SaveField
     private boolean successful;
     @SaveField
     private boolean failed;
@@ -45,7 +39,7 @@ public final class ResidualDecontaminantDegasserPurificationUnitMachine extends 
     private FluidStack fluidStack = FluidStack.EMPTY;
 
     public ResidualDecontaminantDegasserPurificationUnitMachine(BlockEntityCreationInfo info) {
-        super(info, Purification.Stage.DEGASSING.powerFactor());
+        super(info, Purification.Stage.DEGASSING);
     }
 
     /** The fluid a signal names; empty for 12 and 14. */
@@ -84,7 +78,7 @@ public final class ResidualDecontaminantDegasserPurificationUnitMachine extends 
     }
 
     @Override
-    void onLogicReset() {
+    protected void onLogicReset() {
         signal(0);
     }
 
@@ -98,26 +92,15 @@ public final class ResidualDecontaminantDegasserPurificationUnitMachine extends 
     }
 
     @Override
-    void onCycleTick() {
+    protected void onCycleTick() {
         if (!failed && getOffsetTimer() % 20 == 0) degas();
     }
 
     /** A second of the cycle: takes every fluid but the grade 6 water and checks it against the request. */
     public void degas() {
-        var water = WaterPurificationPlantMachine.grade(6);
-        Map<Fluid, Long> held = new LinkedHashMap<>();
-        for (var handler : getCapabilitiesFlat(IO.IN, FluidRecipeCapability.CAP)) {
-            for (Object content : handler.getContents()) {
-                if (content instanceof FluidStack stack && !stack.isEmpty() && stack.getFluid() != water) {
-                    held.merge(stack.getFluid(), (long) stack.getAmount(), Long::sum);
-                }
-            }
-        }
-        long supplied = fluidStack.isEmpty() ? 0 : held.getOrDefault(fluidStack.getFluid(), 0L);
-        var check = Purification.degas(fluidStack.getAmount(), supplied, held.size());
+        var check = checkGas(fluidStack);
         if (check == Purification.GasCheck.CLEAN) successful = true;
         if (check == Purification.GasCheck.CONTAMINATED) failed = true;
-        held.forEach(this::inputFluid);
     }
 
     @Override
@@ -130,15 +113,8 @@ public final class ResidualDecontaminantDegasserPurificationUnitMachine extends 
     }
 
     @Override
-    long prepareRecipe() {
-        eut = 0;
-        successful = false;
-        failed = false;
-        inputCount = Math.min(parallel(), fluidAmount(WaterPurificationPlantMachine.grade(6)));
-        if (inputCount > 0) {
-            recipe = cycle().inputFluids(stack(WaterPurificationPlantMachine.grade(6), inputCount)).build();
-            if (matchRecipe(recipe)) calculateVoltage(inputCount);
-        }
-        return eut;
+    protected boolean ready() {
+        successful = failed = false;
+        return true;
     }
 }

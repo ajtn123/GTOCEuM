@@ -68,18 +68,10 @@ final class FluidArt {
     }
 
     private enum Liquid {
-        BLAZING_PYROTHEUM(0x911338, 0xd62e1f, 0xff6f14, 0xffbc27, 0xfff7aa),
-        GELID_CRYOTHEUM(0x18569c, 0x2798cc, 0x39d8e4, 0x9df5ef, 0xf0fffe),
-        CRYO_FUEL(0x171b72, 0x2552bd, 0x438ef1, 0x82d5ff, 0xd1fff8),
-        HOOTCH(0x78381a, 0x9f511e, 0xcb7b2a, 0xf2b754, 0xffedaf),
-        FIRE_WATER(0x742139, 0xb22d2e, 0xec5333, 0xff9050, 0xffe899),
         DEW_OF_THE_VOID(0x180f39, 0x381863, 0x673199, 0xb561e9, 0xf1c7ff),
-        NUTRIENT_DISTILLATION(0x34421e, 0x53622c, 0x788835, 0xb2b74d, 0xe2e884),
         XP_JUICE(0x0a5927, 0x1c8d2a, 0x64d432, 0xb8ef35, 0xf6ff84),
         VAPOR_OF_LEVITY(0x7c78ab, 0xaba0d0, 0xcabee6, 0xe4e5fc, 0xfffaff),
         LIQUID_SUNSHINE(0xea6a18, 0xfaa629, 0xffda46, 0xffeb83, 0xffffd0),
-        CLOUD_SEED(0x53749b, 0x759bc0, 0x9fbdd2, 0xc2dce4, 0xeaf8fa),
-        CLOUD_SEED_CONCENTRATED(0x1b2247, 0x34436a, 0x54618b, 0x8995c7, 0xd6e7ff),
 
         CHAOS(0x09071a, 0x20102e, 0x52205c, 0xb438af, 0xff81df),
         CHAOS_INFINITY_ALLOY(0x140f24, 0x3d2041, 0x812f6e, 0xd96284, 0xffba76),
@@ -126,17 +118,9 @@ final class FluidArt {
                     + .055 * wave(4 * x + 5 * y - t);
             double ribbon = flowing ? x * 3 + .08 * wave(2 * v) : y * 3 + .15 * wave(u + v + t);
             return switch (this) {
-                case BLAZING_PYROTHEUM, GELID_CRYOTHEUM, CLOUD_SEED, CLOUD_SEED_CONCENTRATED,
-                     DIMENSIONALLYTRANSCENDENTRESIDUE, RAW_STAR_MATTER_PLASMA, PRIMORDIALMATTER ->
-                        grains(u, v, x, y, swell, t);
-                case CRYO_FUEL -> band(.38 + .6 * swell + .46 * line(ribbon, .16) + .22 * line(2 * ribbon + .23, .18));
-                case HOOTCH -> band(.44 + .65 * swell + .18 * line(ribbon - t, .21));
-                case FIRE_WATER -> {
-                    double flame = wave(2 * u + .27 * wave(u + v + t) + .12 * wave(3 * v + t));
-                    yield band(.43 + .22 * flame + .72 * swell + .23 * line(x + y + t + .25 * flame, .2));
-                }
+                case DIMENSIONALLYTRANSCENDENTRESIDUE, RAW_STAR_MATTER_PLASMA, PRIMORDIALMATTER ->
+                        grains(x, y, swell, t);
                 case DEW_OF_THE_VOID -> band(.29 + .72 * swell + .17 * line(3 * x - y - t, .28));
-                case NUTRIENT_DISTILLATION -> band(.42 + .57 * swell + .11 * wave(5 * x - 4 * y + t));
                 case XP_JUICE -> band(.43 + .72 * swell + .14 * wave(3 * x + 4 * y - t));
                 case VAPOR_OF_LEVITY -> band(.48 + .16 * wave(ribbon) + .08 * wave(2 * ribbon + t)
                         + .33 * line(ribbon - .16, .13) + .3 * swell);
@@ -198,18 +182,10 @@ final class FluidArt {
             };
         }
 
-        private int grains(double u, double v, double x, double y, double swell, double t) {
-            // Flat ice faces and rounded droplets use the same moving centres with different refraction.
-            boolean ice = this == GELID_CRYOTHEUM;
-            Grain grain = Grain.at(4 * (ice ? u : x), 4 * (ice ? v : y), t);
+        private int grains(double x, double y, double swell, double t) {
+            Grain grain = Grain.at(4 * x, 4 * y, t);
             double r = grain.radius, edge = grain.edge;
             return band(switch (this) {
-                case BLAZING_PYROTHEUM -> .28 + .49 * r + .41 * edge + .68 * swell;
-                case GELID_CRYOTHEUM -> .29 + .39 * r + .4 * edge + .36 * swell
-                        + .07 * signum(wave(3 * u + 2 * v + t));
-                case CLOUD_SEED -> .74 - .57 * r + .5 * swell + .11 * wave(x + 3 * y);
-                case CLOUD_SEED_CONCENTRATED -> .59 - .64 * r + .43 * swell
-                        + edge * (.15 + .64 * line(u - v - t, .17));
                 case DIMENSIONALLYTRANSCENDENTRESIDUE -> .18 + .6 * swell + .48 * r + .36 * edge;
                 case RAW_STAR_MATTER_PLASMA -> .76 - .58 * r + .69 * swell + .31 * edge;
                 case PRIMORDIALMATTER -> .2 + .66 * swell + .4 * r + .31 * line(r - .27, .12);
@@ -220,11 +196,11 @@ final class FluidArt {
         /** Pixel highlights and suspended objects wrap onto the opposite edge, within this frame. */
         private void details(BufferedImage strip, int frame, double t, boolean flowing) {
             int count = switch (this) {
-                case HOOTCH, XP_JUICE, NUTRIENT_DISTILLATION -> 10;
+                case XP_JUICE -> 10;
                 case DEW_OF_THE_VOID, STABLE_BARYONIC_MATTER -> 5;
                 case COSMIC_NEUTRONIUM, STARLIGHT -> 23;
                 case CHAOS, SPACETIME, SPATIALFLUID, TEMPORALFLUID, MAGMATTER,
-                     BLAZING_PYROTHEUM, RAW_STAR_MATTER_PLASMA -> 14;
+                     RAW_STAR_MATTER_PLASMA -> 14;
                 default -> 7;
             };
             // Keep one large droplet or baryon visible inside a cropped bucket.
@@ -237,7 +213,7 @@ final class FluidArt {
                 if (flowing) y += frame * SIZE / FRAMES;
                 double glint = .5 + .5 * wave(a);
                 switch (this) {
-                    case HOOTCH, DEW_OF_THE_VOID, XP_JUICE -> {
+                    case DEW_OF_THE_VOID, XP_JUICE -> {
                         int radius = this == DEW_OF_THE_VOID ? 3 - i % 3 : i % 2 + 1;
                         for (int j = -radius; j <= radius; j++) for (int k = -radius; k <= radius; k++) {
                             double distance = sqrt(k * k + j * j);
@@ -254,14 +230,6 @@ final class FluidArt {
                             pixel(strip, frame, x, y + 1, tones[8]);
                             pixel(strip, frame, x, y - 1, tones[8]);
                         }
-                    }
-                    case NUTRIENT_DISTILLATION -> {
-                        int dx = (i & 1) == 0 ? 1 : -1;
-                        pixel(strip, frame, x, y, tones[1]);
-                        pixel(strip, frame, x + dx, y, tones[6]);
-                        pixel(strip, frame, x, y + 1, tones[7]);
-                        pixel(strip, frame, x + dx, y + 1, tones[8]);
-                        pixel(strip, frame, x + dx * 2, y + 2, tones[2]);
                     }
                     case STABLE_BARYONIC_MATTER -> {
                         for (int k = 0; k < 3; k++) {

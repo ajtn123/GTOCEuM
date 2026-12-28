@@ -5,19 +5,15 @@
 // Changes: Compare aggregate hatch contents before parallel execution. Keep inputs paid on a bad ratio.
 package dev.gtoceum.core.common.machine.multiblock.electric;
 
+import cc.aoii.chemistry.machine.ProcessLimits;
+import cc.aoii.chemistry.machine.ProcessTanks;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
-import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
-import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import dev.gtoceum.core.api.machine.multiblock.RecordedFluid;
 import dev.gtoceum.core.api.pattern.GTOPredicates;
 import dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine;
 import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 import dev.gtoceum.core.api.pattern.StructureModules;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
-
-import java.math.BigInteger;
 
 public final class DissolvingTankMachine extends ElectricMultiblockMachine {
     public DissolvingTankMachine(BlockEntityCreationInfo info) {
@@ -32,34 +28,13 @@ public final class DissolvingTankMachine extends ElectricMultiblockMachine {
         fluid.record(name);
     }
 
-    private long available(SizedFluidIngredient ingredient) {
-        long total = 0;
-        for (var handler : getCapabilitiesFlat(IO.IN, FluidRecipeCapability.CAP)) {
-            for (var value : handler.getContents()) {
-                if (value instanceof FluidStack stack && ingredient.ingredient().test(stack))
-                    total += stack.getAmount();
-            }
-        }
-        return total;
-    }
-
     public static boolean balanced(long a, long b, int first, int second) {
-        return a > 0 && b > 0 && BigInteger.valueOf(a).multiply(BigInteger.valueOf(second))
-                .equals(BigInteger.valueOf(b).multiply(BigInteger.valueOf(first)));
+        return ProcessLimits.balanced(a, b, first, second);
     }
 
     @Override public GTRecipe doModifyRecipe(GTRecipe recipe) {
-        if (StructureModules.has(this, StructureModuleKeys.DISSOLVING_TANK_EXTENSION.nameKey()))
-            return super.doModifyRecipe(recipe);
-        var feeds = recipe.getInputContents(FluidRecipeCapability.CAP);
-        if (feeds.size() < 2) return null;
-        var first = FluidRecipeCapability.CAP.of(feeds.get(0).content());
-        var second = FluidRecipeCapability.CAP.of(feeds.get(1).content());
-        long a = available(first), b = available(second);
-        if (a < first.amount() || b < second.amount()) return null;
-        if (balanced(a, b, first.amount(), second.amount())) return super.doModifyRecipe(recipe);
-        var spoiled = recipe.copy();
-        spoiled.outputs.clear();
-        return super.doModifyRecipe(spoiled);
+        var batch = ProcessTanks.dissolve(this, recipe,
+                StructureModules.has(this, StructureModuleKeys.DISSOLVING_TANK_EXTENSION.nameKey()));
+        return batch == null ? null : super.doModifyRecipe(batch);
     }
 }

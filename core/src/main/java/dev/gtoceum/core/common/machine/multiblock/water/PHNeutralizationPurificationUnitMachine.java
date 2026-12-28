@@ -12,12 +12,8 @@ import dev.gtoceum.core.common.machine.multiblock.part.SensorPartMachine;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
-import com.gregtechceu.gtceu.common.data.GTMaterials;
-import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
-import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.Item;
 
 import java.util.List;
 
@@ -30,15 +26,9 @@ public final class PHNeutralizationPurificationUnitMachine extends WaterPurifica
 
     @SaveField
     private float ph = 7;
-    @SaveField
-    private long inputCount;
 
     public PHNeutralizationPurificationUnitMachine(BlockEntityCreationInfo info) {
-        super(info, Purification.Stage.NEUTRALIZATION.powerFactor());
-    }
-
-    private static Item sodiumHydroxide() {
-        return ChemicalHelper.get(TagPrefix.dust, GTMaterials.SodiumHydroxide).getItem();
+        super(info, Purification.Stage.NEUTRALIZATION);
     }
 
     public float getPh() {
@@ -65,14 +55,9 @@ public final class PHNeutralizationPurificationUnitMachine extends WaterPurifica
     }
 
     @Override
-    void onCycleTick() {
+    protected void onCycleTick() {
         if (getOffsetTimer() % 20 == 0) {
-            int sh = (int) Math.min(Integer.MAX_VALUE, itemAmount(sodiumHydroxide()));
-            if (!inputItem(sodiumHydroxide(), sh)) sh = 0;
-            var acid = GTMaterials.HydrochloricAcid.getFluid();
-            int hc = (int) Math.min(Integer.MAX_VALUE, fluidAmount(acid));
-            if (!inputFluid(acid, hc)) hc = 0;
-            ph = Purification.addReagents(ph, sh, hc);
+            ph = neutralize(ph);
             updateSensors();
         }
     }
@@ -90,14 +75,8 @@ public final class PHNeutralizationPurificationUnitMachine extends WaterPurifica
     }
 
     @Override
-    long prepareRecipe() {
-        eut = 0;
+    protected boolean ready() {
         ph = Purification.initialPH(Math.random());
-        inputCount = Math.min(parallel(), fluidAmount(WaterPurificationPlantMachine.grade(3)));
-        if (inputCount > 0) {
-            recipe = cycle().inputFluids(stack(WaterPurificationPlantMachine.grade(3), inputCount)).build();
-            if (matchRecipe(recipe)) calculateVoltage(inputCount);
-        }
-        return eut;
+        return true;
     }
 }

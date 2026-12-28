@@ -830,7 +830,7 @@
           "id": "0000000000AA2023",
           "type": "item",
           "item": {
-            "id": "gtoceum_core:non_linear_optical_lens",
+            "id": "gregtech_chemistry:non_linear_optical_lens",
             "count": 1
           }
         },

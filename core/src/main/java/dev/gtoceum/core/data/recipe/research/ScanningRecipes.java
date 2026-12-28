@@ -23,7 +23,7 @@ public final class ScanningRecipes {
     public static void init() {
         /// 基元扫描
         DataScanningManager.registerDataScanning(Items.COMPASS, ResearchPoints.of(ResearchTag.MECHANICS, 1));
-        DataScanningManager.registerDataScanning("gtoceum_core:catalyst_base", ResearchPoints.of(ResearchTag.CATALYSIS, 1L));
+        DataScanningManager.registerDataScanning("gregtech_chemistry:catalyst_base", ResearchPoints.of(ResearchTag.CATALYSIS, 1L));
         DataScanningManager.registerDataScanning("gtceu:stem_cells", ResearchPoints.of(ResearchTag.BIOLOGY, 2L));
         DataScanningManager.registerDataScanning("gtoceum_core:biological_cells", ResearchPoints.of(ResearchTag.BIOLOGY, 6L));
         DataScanningManager.registerDataScanning("gtoceum_core:cell_component_1m", ResearchPoints.of(ResearchTag.DATA_STORAGE, 10L));
@@ -93,7 +93,7 @@ public final class ScanningRecipes {
         DataScanningManager.registerDataScanning("gtoceum_core:microcosm", ResearchPoints.of(ResearchTag.ASSEMBLY, 30L, ResearchTag.DATA_STORAGE, 60L, ResearchTag.SUPRACAUSAL, 1L));
 
         DataScanningManager.registerDataScanning("gtoceum_core:highly_concurrent_intensive_optical_computing_channel", ResearchPoints.of(ResearchTag.ASSEMBLY, 4L, ResearchTag.OPTICS, 6L));
-        DataScanningManager.registerDataScanning("gtoceum_core:non_linear_optical_lens", ResearchPoints.of(ResearchTag.OPTICS, 2L));
+        DataScanningManager.registerDataScanning("gregtech_chemistry:non_linear_optical_lens", ResearchPoints.of(ResearchTag.OPTICS, 2L));
         DataScanningManager.registerDataScanning("gtoceum_core:laser_diode", ResearchPoints.of(ResearchTag.OPTICS, 2L));
         DataScanningManager.registerDataScanning("gtoceum_core:high_energy_laser_emitter", ResearchPoints.of(ResearchTag.OPTICS, 3L, ResearchTag.ASSEMBLY, 4L));
         DataScanningManager.registerDataScanning("gtoceum_core:optical_wafer", ResearchPoints.of(ResearchTag.OPTICS, 2L));

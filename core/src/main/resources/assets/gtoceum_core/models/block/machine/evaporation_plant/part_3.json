@@ -1,7 +1,7 @@
 {
   "parent": "gtceu:block/machine/template/cube_all/sided",
   "textures": {
-    "all": "gtoceum_core:block/casings/stainless_evaporation_casing",
+    "all": "gregtech_chemistry:block/stainless_evaporation_casing",
     "overlay_front": "gtoceum_core:block/controllers/evaporation_plant/overlay_front_paused",
     "overlay_front_emissive": "gtoceum_core:block/controllers/evaporation_plant/overlay_front_paused_emissive"
   }

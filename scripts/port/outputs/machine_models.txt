@@ -1,7 +1,6 @@
 src/main/resources/assets/gtoceum_core/blockstates/absolute_baryonic_perfection_purification_unit.json
 src/main/resources/assets/gtoceum_core/blockstates/adjustable_semi_reflector.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_assembly_line.json
-src/main/resources/assets/gtoceum_core/blockstates/advanced_catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_cooler.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_heat_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_hyper_reactor.json
@@ -9,7 +8,6 @@ src/main/resources/assets/gtoceum_core/blockstates/advanced_infinite_driller.jso
 src/main/resources/assets/gtoceum_core/blockstates/advanced_integrated_ore_processor.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_mana_distributor.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_mass_fabricator.json
-src/main/resources/assets/gtoceum_core/blockstates/advanced_semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/advanced_sps_crafting.json
 src/main/resources/assets/gtoceum_core/blockstates/alchemy_cauldron.json
 src/main/resources/assets/gtoceum_core/blockstates/algae_farm.json
@@ -39,7 +37,6 @@ src/main/resources/assets/gtoceum_core/blockstates/boiler.json
 src/main/resources/assets/gtoceum_core/blockstates/boss_summoner.json
 src/main/resources/assets/gtoceum_core/blockstates/brick_kiln.json
 src/main/resources/assets/gtoceum_core/blockstates/catalysis_data_holder.json
-src/main/resources/assets/gtoceum_core/blockstates/catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/celestial_condenser.json
 src/main/resources/assets/gtoceum_core/blockstates/chemical_complex.json
 src/main/resources/assets/gtoceum_core/blockstates/chemical_energy_devourer.json
@@ -728,7 +725,6 @@ src/main/resources/assets/gtoceum_core/blockstates/rotor_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/rune_engraving_chamber.json
 src/main/resources/assets/gtoceum_core/blockstates/runic_altar.json
 src/main/resources/assets/gtoceum_core/blockstates/satellite_control_center.json
-src/main/resources/assets/gtoceum_core/blockstates/semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/sintering_furnace.json
 src/main/resources/assets/gtoceum_core/blockstates/slaughterhouse.json
 src/main/resources/assets/gtoceum_core/blockstates/slidey_machine.json
@@ -1214,7 +1210,6 @@ src/main/resources/assets/gtoceum_core/blockstates/zpm_world_data_scanner.json
 src/main/resources/assets/gtoceum_core/items/absolute_baryonic_perfection_purification_unit.json
 src/main/resources/assets/gtoceum_core/items/adjustable_semi_reflector.json
 src/main/resources/assets/gtoceum_core/items/advanced_assembly_line.json
-src/main/resources/assets/gtoceum_core/items/advanced_catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/items/advanced_cooler.json
 src/main/resources/assets/gtoceum_core/items/advanced_heat_hatch.json
 src/main/resources/assets/gtoceum_core/items/advanced_hyper_reactor.json
@@ -1222,7 +1217,6 @@ src/main/resources/assets/gtoceum_core/items/advanced_infinite_driller.json
 src/main/resources/assets/gtoceum_core/items/advanced_integrated_ore_processor.json
 src/main/resources/assets/gtoceum_core/items/advanced_mana_distributor.json
 src/main/resources/assets/gtoceum_core/items/advanced_mass_fabricator.json
-src/main/resources/assets/gtoceum_core/items/advanced_semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/items/advanced_sps_crafting.json
 src/main/resources/assets/gtoceum_core/items/alchemy_cauldron.json
 src/main/resources/assets/gtoceum_core/items/algae_farm.json
@@ -1252,7 +1246,6 @@ src/main/resources/assets/gtoceum_core/items/boiler.json
 src/main/resources/assets/gtoceum_core/items/boss_summoner.json
 src/main/resources/assets/gtoceum_core/items/brick_kiln.json
 src/main/resources/assets/gtoceum_core/items/catalysis_data_holder.json
-src/main/resources/assets/gtoceum_core/items/catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/items/celestial_condenser.json
 src/main/resources/assets/gtoceum_core/items/chemical_complex.json
 src/main/resources/assets/gtoceum_core/items/chemical_energy_devourer.json
@@ -1941,7 +1934,6 @@ src/main/resources/assets/gtoceum_core/items/rotor_hatch.json
 src/main/resources/assets/gtoceum_core/items/rune_engraving_chamber.json
 src/main/resources/assets/gtoceum_core/items/runic_altar.json
 src/main/resources/assets/gtoceum_core/items/satellite_control_center.json
-src/main/resources/assets/gtoceum_core/items/semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/items/sintering_furnace.json
 src/main/resources/assets/gtoceum_core/items/slaughterhouse.json
 src/main/resources/assets/gtoceum_core/items/slidey_machine.json
@@ -2436,8 +2428,6 @@ src/main/resources/assets/gtoceum_core/models/block/machine/advanced_assembly_li
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_assembly_line/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_assembly_line/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_assembly_line/part_3.json
-src/main/resources/assets/gtoceum_core/models/block/machine/advanced_catalyst_hatch.json
-src/main/resources/assets/gtoceum_core/models/block/machine/advanced_catalyst_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_cooler.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_cooler/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_cooler/part_1.json
@@ -2470,8 +2460,6 @@ src/main/resources/assets/gtoceum_core/models/block/machine/advanced_mass_fabric
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_mass_fabricator/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_mass_fabricator/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_mass_fabricator/part_3.json
-src/main/resources/assets/gtoceum_core/models/block/machine/advanced_semipermeable_membrane_hatch.json
-src/main/resources/assets/gtoceum_core/models/block/machine/advanced_semipermeable_membrane_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_sps_crafting.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_sps_crafting/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/advanced_sps_crafting/part_1.json
@@ -2590,8 +2578,6 @@ src/main/resources/assets/gtoceum_core/models/block/machine/brick_kiln/part_2.js
 src/main/resources/assets/gtoceum_core/models/block/machine/brick_kiln/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/catalysis_data_holder.json
 src/main/resources/assets/gtoceum_core/models/block/machine/catalysis_data_holder/part_0.json
-src/main/resources/assets/gtoceum_core/models/block/machine/catalyst_hatch.json
-src/main/resources/assets/gtoceum_core/models/block/machine/catalyst_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/celestial_condenser.json
 src/main/resources/assets/gtoceum_core/models/block/machine/celestial_condenser/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/celestial_condenser/part_1.json
@@ -4976,8 +4962,6 @@ src/main/resources/assets/gtoceum_core/models/block/machine/satellite_control_ce
 src/main/resources/assets/gtoceum_core/models/block/machine/satellite_control_center/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/satellite_control_center/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/satellite_control_center/part_3.json
-src/main/resources/assets/gtoceum_core/models/block/machine/semipermeable_membrane_hatch.json
-src/main/resources/assets/gtoceum_core/models/block/machine/semipermeable_membrane_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/sintering_furnace.json
 src/main/resources/assets/gtoceum_core/models/block/machine/sintering_furnace/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/sintering_furnace/part_1.json
@@ -6415,7 +6399,6 @@ src/main/resources/assets/gtoceum_core/models/block/parts/vent.json
 src/main/resources/assets/gtoceum_core/models/item/absolute_baryonic_perfection_purification_unit.json
 src/main/resources/assets/gtoceum_core/models/item/adjustable_semi_reflector.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_assembly_line.json
-src/main/resources/assets/gtoceum_core/models/item/advanced_catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_cooler.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_heat_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_hyper_reactor.json
@@ -6423,7 +6406,6 @@ src/main/resources/assets/gtoceum_core/models/item/advanced_infinite_driller.jso
 src/main/resources/assets/gtoceum_core/models/item/advanced_integrated_ore_processor.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_mana_distributor.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_mass_fabricator.json
-src/main/resources/assets/gtoceum_core/models/item/advanced_semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/advanced_sps_crafting.json
 src/main/resources/assets/gtoceum_core/models/item/alchemy_cauldron.json
 src/main/resources/assets/gtoceum_core/models/item/algae_farm.json
@@ -6453,7 +6435,6 @@ src/main/resources/assets/gtoceum_core/models/item/boiler.json
 src/main/resources/assets/gtoceum_core/models/item/boss_summoner.json
 src/main/resources/assets/gtoceum_core/models/item/brick_kiln.json
 src/main/resources/assets/gtoceum_core/models/item/catalysis_data_holder.json
-src/main/resources/assets/gtoceum_core/models/item/catalyst_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/celestial_condenser.json
 src/main/resources/assets/gtoceum_core/models/item/chemical_complex.json
 src/main/resources/assets/gtoceum_core/models/item/chemical_energy_devourer.json
@@ -7142,7 +7123,6 @@ src/main/resources/assets/gtoceum_core/models/item/rotor_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/rune_engraving_chamber.json
 src/main/resources/assets/gtoceum_core/models/item/runic_altar.json
 src/main/resources/assets/gtoceum_core/models/item/satellite_control_center.json
-src/main/resources/assets/gtoceum_core/models/item/semipermeable_membrane_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/sintering_furnace.json
 src/main/resources/assets/gtoceum_core/models/item/slaughterhouse.json
 src/main/resources/assets/gtoceum_core/models/item/slidey_machine.json

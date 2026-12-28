@@ -2197,98 +2197,34 @@ public final class MaterialB {
         NickelTetracarbonyl = IndustrialMixtures.NickelTetracarbonyl;
         HydrogenSaturatedNickelTetracarbonyl = IndustrialMixtures.HydrogenSaturatedNickelTetracarbonyl;
         PolyacrylicAcid = Polymers.PolyacrylicAcid;
-        SuperP = material("super_p", "超级碳黑", b -> b
-                .dust()
-                .color(0x000000)
-                .iconSet(DULL)
-                .formula("C"));
-        AcetyleneBlack = material("acetylene_black", "乙炔黑", b -> b
-                .dust()
-                .color(0x000010)
-                .iconSet(DULL)
-                .formula("C"));
-        SOGraphite = material("so_graphite", "S-O导电石墨", b -> b
-                .dust()
-                .color(0x808080)
-                .iconSet(DULL)
-                .formula("C"));
+        SuperP = IndustrialMixtures.SuperP;
+        AcetyleneBlack = IndustrialMixtures.AcetyleneBlack;
+        SOGraphite = IndustrialMixtures.SOGraphite;
 
-        PolypropyleneGlycol425 = material("polypropylene_glycol_425", "Polypropylene Glycol 425", "聚丙二醇425", b -> b
-                .liquid()
-                .color(0xb1ab5f)
-                .iconSet(DULL)
-                .formula("H(C3H6O)nOH (n ≈ 7)"));
+        PolypropyleneGlycol425 = Polymers.PolypropyleneGlycol425;
 
-        Isobutylene = material("isobutylene", "异丁烯", b -> b
-                .gas()
-                .color(0xa68863)
-                .iconSet(DULL)
-                .components(Carbon, 4, Hydrogen, 8));
+        Isobutylene = OrganicCompounds.Isobutylene;
 
-        CrudeDiisobutylphosphine = material("crude_diisobutylphosphine", "Crude Diisobutylphosphine", "二异丁基膦粗品", b -> b
-                .liquid()
-                .color(0x637842)
-                .iconSet(DULL));
+        CrudeDiisobutylphosphine = IndustrialMixtures.CrudeDiisobutylphosphine;
 
-        Diisobutylphosphine = material("diisobutylphosphine", "二异丁基膦", b -> b
-                .liquid()
-                .color(0x54ab40)
-                .iconSet(DULL)
-                .formula("C8H19P"));
+        Diisobutylphosphine = OrganicCompounds.Diisobutylphosphine;
 
-        SodiumDiisobutylDithiophosphinateSolution = material("sodium_diisobutyl_dithiophosphinate_solution", "Sodium Diisobutyl Dithiophosphinate Solution", "二异丁基二硫代次膦酸钠溶液", b -> b
-                .liquid()
-                .color(0x4b7047)
-                .iconSet(DULL)
-                .formula("Na[(C4H9)2PS2](aq)"));
+        SodiumDiisobutylDithiophosphinateSolution = Solutions.SodiumDiisobutylDithiophosphinateSolution;
 
-        SodiumHypophosphite = material("sodium_hypophosphite", "次磷酸钠", b -> b
-                .dust()
-                .color(0xbf4d96)
-                .iconSet(DULL)
-                .formula("NaH2PO2"));
+        SodiumHypophosphite = InorganicCompounds.SodiumHypophosphite;
 
-        PropyleneOxide = material("propylene_oxide", "环氧丙烷", b -> b
-                .liquid()
-                .color(0xbf5e69)
-                .iconSet(DULL)
-                .formula("C3H6O"));
+        PropyleneOxide = OrganicCompounds.PropyleneOxide;
 
-        PropyleneGlycol = material("propylene_glycol", "Propylene Glycol", "1,2-丙二醇", b -> b
-                .liquid()
-                .color(0xb0718e)
-                .iconSet(DULL)
-                .formula("C3H8O2"));
+        PropyleneGlycol = OrganicCompounds.PropyleneGlycol;
 
-        TS1 = material("titanium_silicalite_1", "Titanium Silicalite-1", "钛硅分子筛-1", b -> b
-                .dust()
-                .color(0xd06ed8)
-                .iconSet(DULL)
-                .flags(GENERATE_CATALYST)
-                .formula("(Si1−xTix)O2"));
+        TS1 = Catalysts.TS1;
 
-        OleflexCatalyst = material("oleflex_catalyst", "Oleflex Catalyst", "催化脱氢专用催化剂", b -> b
-                .dust()
-                .color(0x9c7a34)
-                .iconSet(DULL)
-                .flags(GENERATE_CATALYST)
-                .formula("Pt-Sn/Al2O3"));
+        OleflexCatalyst = Catalysts.OleflexCatalyst;
 
-        GTOExclusiveColaLacticAcid = material("gto_exclusive_cola_lactic_acid", "GTO独家秘方可乐乳酸", b -> b
-                .liquid()
-                .color(0xeceae4)
-                .iconSet(DULL)
-                .formula("C3H6O3"));
+        GTOExclusiveColaLacticAcid = IndustrialMixtures.GTOExclusiveColaLacticAcid;
 
-        LacticAcid = material("lactic_acid", "乳酸", b -> b
-                .liquid()
-                .color(0xfcfae4)
-                .iconSet(DULL)
-                .formula("C3H6O3"));
+        LacticAcid = OrganicCompounds.LacticAcid;
 
-        GoldenAppleFlavoring = material("golden_apple_flavoring", "金苹果香精", b -> b
-                .liquid()
-                .color(0xfce4b0)
-                .iconSet(DULL));
+        GoldenAppleFlavoring = IndustrialMixtures.GoldenAppleFlavoring;
     }
 }

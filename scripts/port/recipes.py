@@ -24,7 +24,7 @@ REPORT = ROOT / 'docs/generated/left-out-recipes.md'
 # GTOCore's own recipe loaders. Not ported: its copies of GregTech's loaders (gtm/, the other generated/ handlers, the
 # ComponentRecipes of the low tiers and RecipeFilter), whose changes need a comparison with GregTech Modern 8 one by
 # one, and the loaders in mod/, ae2/ and builder/.
-EXTERNAL_LOADERS = RETIRED_LOADERS.union(magic.SOURCES)
+EXTERNAL_LOADERS = RETIRED_LOADERS.union(magic.SOURCES, {'classified/FuelCellFuel.java'})
 SOURCES = sorted([
     *(path.relative_to(LOADERS).as_posix() for folder in ('classified', 'processing', 'research')
       for path in (LOADERS / folder).glob('*.java')

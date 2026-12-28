@@ -26,6 +26,7 @@ STAND_INS = {f'com.gregtechceu.gtceu.api.tooltip.{name}': f'dev.gtoceum.core.api
 # Tooltips whose machines the core writes by hand with texts of its own, or does not have
 MINE_TOOLTIPS = {'VoidMinerTooltips', 'LargeVoidMinerTooltips', 'PlanetCoreDrillingTooltips'}
 EXCLUDED = MINE_TOOLTIPS | set('''
+CatalystHatchTooltips AdvancedMembraneHatchTooltips
 SlotMachineTooltips WideSlotMachineTooltips JustGet10MachineTooltips Game2048MachineTooltips TetrisTooltips
 SlideyTooltips SokobanTooltips Game24MachineTooltips NumberPuzzleTooltips KlotskiTooltips SudokuTooltips
 MinesweeperCoreTooltips VillageTradingStationTooltips PanGalaxyGregTechTradingStationTooltips slotBonusTips percentText

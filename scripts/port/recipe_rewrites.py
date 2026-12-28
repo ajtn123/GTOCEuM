@@ -510,14 +510,6 @@ def gcy_recipes(text):
     return replace(text, {'PARALLEL[': 'dev.gtoceum.core.common.data.AdvancedParallelHatches.HATCH['})
 
 
-@before('classified/FuelCellFuel.java')
-def fuel_cell_fuel(text):
-    text = replace(text, {'whole mol; see docs/fuel-cell-fuels.md.': 'whole mol.'})  # GTOCore has not published it.
-    text = sub(r' +new FuelCellFuel\("ad_astra:cryo_fuel".*?\n', '', text)
-    missing = 'throw new IllegalArgumentException("Missing fuel composition: " + fluidId);'
-    return replace(text, {missing: 'return null;'})
-
-
 @before('classified/FuelCell.java')
 def fuel_cell(text):
     """Uses this reload's generator EU values. Modern's jetpack table only records durations."""
@@ -531,37 +523,9 @@ def fuel_cell(text):
                 FlowFuelCellGenerator.electrolytes());''' + text[end:]
     text = add_import(text, 'cc.aoii.chemistry.recipe.FlowCells')
     text = add_import(text, 'dev.gtoceum.core.common.recipe.CoreChemistry')
-    start = text.index('        PowerlessJetpack.FUELS.forEach')
-    end = text.index('            long scaledFuelEnergy =', start)
-    text = text[:start] + '''        var seen = new java.util.HashSet<Fluid>();
-        CoreRecipes.fuels().forEach(source -> {
-            // A shared tag can list another mod's fluid before the one with a known composition.
-            var cap = FluidRecipeCapability.CAP;
-            var input = cap.of(source.getInputContents(cap).getFirst().content());
-            var composition = input.ingredient().fluids().stream()
-                    .map(holder -> FuelCellFuel.find(BuiltInRegistries.FLUID.getKey(holder.value()).toString()))
-                    .filter(java.util.Objects::nonNull).findFirst().orElse(null);
-            if (composition == null) return;
-            var fluid = BuiltInRegistries.FLUID.getValue(Identifier.parse(composition.fluidId()));
-            if (!seen.add(fluid)) return;
-            long generatorEnergy = Math.multiplyExact(source.getOutputEUt().getTotalEU(), source.duration);
-''' + text[end:]
-    text = replace(text, {
-        '/ fuel.amount();': '/ input.amount();',
-        '(long) fuelEnergy, FUEL_ENERGY_MULTIPLIER': 'generatorEnergy, FUEL_ENERGY_MULTIPLIER',
-        'reaction.ions(new IonAmount(Ions.PROTON, fuel.protons()), new IonAmount(Ions.CHLORIDE,':
-            'reaction.ions(new IonAmount(Ions.CHLORIDE,',
-        '.inputFluids(fluid, fuel.amount())': '.inputFluids(new FluidStack(fluid, Math.toIntExact(fuel.amount())))',
-        ', "ad_astra:cryo_fuel"': ''})
-    text = sub(r'Fluids\((\w+)\.getFluid\(\), ([^;]+)\);', r'Fluids(\1.getFluid(Math.toIntExact(\2)));', text)
-    text = sub(r' +case "ad_astra:cryo_fuel" -> fuel.amount\(\);\n', '', text)
-    text = sub(r'(?s)if \(fuel.fluidId\(\).equals\("ad_astra:cryo_fuel"\)\) \{.*?} else if', 'if', text)
-    text = sub(r'import com\.gregtechceu\.gtceu\.common\.item\.armor\.PowerlessJetpack;', '', text)
-    for name in ('net.minecraft.core.registries.BuiltInRegistries', 'net.minecraft.resources.Identifier',
-                 'com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability',
-                 'net.neoforged.neoforge.fluids.FluidStack'):
-        text = add_import(text, name)
-    return text
+    start = text.index('        registerFuelOxidationRecipes();')
+    text = text[:start] + '        CoreChemistry.fuelOxidation(FUEL_ENERGY_MULTIPLIER);\n    }\n}\n'
+    return sub(r'import com\.gregtechceu\.gtceu\.common\.item\.armor\.PowerlessJetpack;', '', text)
 
 
 @before('misc/ComponentRecipes.java')

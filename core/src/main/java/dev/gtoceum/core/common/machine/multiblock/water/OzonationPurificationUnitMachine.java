@@ -8,14 +8,9 @@
 package dev.gtoceum.core.common.machine.multiblock.water;
 
 import cc.aoii.chemistry.machine.water.Purification;
-import dev.gtoceum.core.common.data.GTOMaterials;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
-import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 
-import net.neoforged.neoforge.fluids.FluidStack;
-
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -27,46 +22,8 @@ public final class OzonationPurificationUnitMachine extends WaterPurificationUni
 
     public static final long OZONE_LIMIT = Purification.OZONE_LIMIT;
 
-    @SaveField
-    private int chance;
-
     public OzonationPurificationUnitMachine(BlockEntityCreationInfo info) {
-        super(info, Purification.Stage.OZONATION.powerFactor());
-    }
-
-    @Override
-    public double getSuccessChance() {
-        return chance;
-    }
-
-    @Override
-    long prepareRecipe() {
-        eut = 0;
-        var ozone = GTOMaterials.Ozone.getFluid();
-        long ozoneCount = fluidAmount(ozone);
-        if (ozoneCount > OZONE_LIMIT) {
-            inputFluid(ozone, ozoneCount);
-            doExplosion(10);
-            return 0;
-        }
-        long inputCount = Math.min(parallel(), Math.min(fluidAmount(WaterPurificationPlantMachine.grade(1)),
-                ozoneCount * 10000));
-        long outputCount = Purification.output(inputCount);
-        if (outputCount > 0) {
-            var inputs = new ArrayList<>(List.of(stack(WaterPurificationPlantMachine.grade(1), inputCount)));
-            if (inputCount >= 10000) inputs.add(stack(ozone, inputCount / 10000));
-            chance = Purification.ozonation(outputCount / 10, ozoneCount,
-                    (grade, amount) -> addBoost(inputs, WaterPurificationPlantMachine.grade(grade), amount));
-            var builder = cycle().inputFluids(inputs.toArray(FluidStack[]::new));
-            if (Math.random() * 100 <= chance) {
-                builder.outputFluids(stack(WaterPurificationPlantMachine.grade(2), outputCount));
-            } else {
-                builder.outputFluids(stack(WaterPurificationPlantMachine.grade(1), outputCount));
-            }
-            recipe = builder.build();
-            if (matchRecipe(recipe)) calculateVoltage(inputCount);
-        }
-        return eut;
+        super(info, Purification.Stage.OZONATION);
     }
 
     /** The success chance the ozone held gives, before higher grades: 80% at about 1,020,000 mB. */

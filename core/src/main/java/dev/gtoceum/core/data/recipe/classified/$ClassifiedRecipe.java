@@ -11,6 +11,7 @@
 package dev.gtoceum.core.data.recipe.classified;
 
 import dev.gtoceum.core.common.recipe.CoreChemistry;
+import dev.gtoceum.core.common.recipe.CoreReagents;
 import dev.gtoceum.core.config.GTORules;
 
 public final class $ClassifiedRecipe {
@@ -18,12 +19,13 @@ public final class $ClassifiedRecipe {
     public static void init() {
         Vanilla.init();
         MolecularTransformer.init();
-        cc.aoii.chemistry.recipe.ReactionFurnace.register(CoreChemistry.book());
+        cc.aoii.chemistry.recipe.ReactionFurnace.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         ReactionFurnace.init();
         LiquefactionFurnace.init();
-        Desulfurizer.init();
+        cc.aoii.chemistry.recipe.Desulfurization.register(CoreChemistry.book());
+        cc.aoii.chemistry.recipe.Digestion.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         DigestionTeatment.init();
-        cc.aoii.chemistry.recipe.Dissolution.register(CoreChemistry.book());
+        cc.aoii.chemistry.recipe.Dissolution.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         DissolutionTreatment.init();
         VacuumDrying.init();
         FlotatingBeneficiation.init();
@@ -49,22 +51,21 @@ public final class $ClassifiedRecipe {
         DrillingModule.init();
         MinerModule.init();
         ArcFurnace.init();
-        cc.aoii.chemistry.recipe.Autoclaving.register(CoreChemistry.book());
+        cc.aoii.chemistry.recipe.Autoclaving.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         Autoclave.init();
         Macerator.init();
         Canner.init();
-        cc.aoii.chemistry.recipe.Centrifugation.register(CoreChemistry.book());
+        cc.aoii.chemistry.recipe.Centrifugation.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         Centrifuge.init();
-        cc.aoii.chemistry.recipe.ChemicalBaths.register(CoreChemistry.book());
+        cc.aoii.chemistry.recipe.ChemicalBaths.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         ChemicalBath.init();
-        cc.aoii.chemistry.recipe.ChemicalReactions.register(CoreChemistry.book());
+        cc.aoii.chemistry.recipe.ChemicalReactions.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         ChemicaRreactor.init();
         Compressor.init();
         Cutter.init();
         cc.aoii.chemistry.recipe.Distillation.register(CoreChemistry.book());
         Distillery.init();
-        cc.aoii.chemistry.recipe.Electrolysis.register(CoreChemistry.book());
-        Electrolyzer.init();
+        cc.aoii.chemistry.recipe.Electrolysis.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         PrecisionAssembler.init();
         CircuitAssemblyLine.init();
         DecayHastener.init();
@@ -76,15 +77,14 @@ public final class $ClassifiedRecipe {
         FissionReactor.init();
         NeutronActivator.init();
         ImplosionCompressor.init();
-        cc.aoii.chemistry.recipe.Dehydration.register(CoreChemistry.book());
-        Dehydrator.init();
+        cc.aoii.chemistry.recipe.Dehydration.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         ArcGenerator.init();
         Vacuum.init();
         cc.aoii.chemistry.recipe.Cracking.register(CoreChemistry.book());
         FluidSolidfication.init();
         FormingPress.init();
         Fusion.init();
-        cc.aoii.chemistry.recipe.Mixing.register(CoreChemistry.book());
+        cc.aoii.chemistry.recipe.Mixing.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         Mixer.init();
         Packer.init();
         LaserEngraver.init();
@@ -101,8 +101,7 @@ public final class $ClassifiedRecipe {
         ForgeHammer.init();
         Blast.init();
         Extractor.init();
-        cc.aoii.chemistry.recipe.Heating.register(CoreChemistry.book());
-        FluidHeater.init();
+        cc.aoii.chemistry.recipe.Heating.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         SpaceProbeSurfaceReception.init();
         AnnihilateGenerator.init();
         CosmosSimulation.init();
@@ -112,7 +111,7 @@ public final class $ClassifiedRecipe {
         OreWasher.init();
         Lathe.init();
         ElectromagneticSeparator.init();
-        cc.aoii.chemistry.recipe.Fermentation.register(CoreChemistry.book());
+        cc.aoii.chemistry.recipe.Fermentation.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         Fermenting.init();
         Pyrolyse.init();
         Loom.init();
@@ -120,7 +119,7 @@ public final class $ClassifiedRecipe {
         AlloyBlast.init();
         Extruder.init();
         Brewing.init();
-        HeatExchanger.init();
+        cc.aoii.chemistry.recipe.HeatExchange.register(CoreChemistry.book());
         DragonEggCopier.init();
         LavaFurnace.init();
         MassFabricator.init();
@@ -132,12 +131,13 @@ public final class $ClassifiedRecipe {
         Unpacker.init();
         cc.aoii.chemistry.recipe.WaterPurification.register(CoreChemistry.book());
         PhysicalVaporDeposition.init();
-        cc.aoii.chemistry.recipe.VaporDeposition.register(CoreChemistry.book());
-        ChemicalVaporDepositio.init();
+        cc.aoii.chemistry.recipe.VaporDeposition.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         SuperMaterialForge.init();
         ElectricCooking.init();
+        cc.aoii.chemistry.recipe.CrystalGrowth.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         Crystallization.init();
         BiochemicalExtraction.init();
+        cc.aoii.chemistry.recipe.BiochemicalReactions.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         BiochemicaReaction.init();
         Laminator.init();
         Cluster.init();
@@ -147,7 +147,7 @@ public final class $ClassifiedRecipe {
         LaserWelder.init();
         FastNeutronBreeder.init();
         NeutronIrradiation.init();
-        cc.aoii.chemistry.recipe.Electroplating.register(CoreChemistry.book());
+        cc.aoii.chemistry.recipe.Electroplating.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         ElectroPlating.init();
         FuelCell.init();
         BioOscillation.init();

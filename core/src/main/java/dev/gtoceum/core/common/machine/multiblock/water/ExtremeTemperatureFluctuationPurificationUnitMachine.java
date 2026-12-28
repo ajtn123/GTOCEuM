@@ -10,13 +10,10 @@
 package dev.gtoceum.core.common.machine.multiblock.water;
 
 import cc.aoii.chemistry.machine.water.Purification;
-import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.machine.multiblock.part.SensorPartMachine;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
-import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
-import com.gregtechceu.gtceu.common.data.GTMaterials;
 
 import net.minecraft.network.chat.Component;
 
@@ -33,14 +30,10 @@ public final class ExtremeTemperatureFluctuationPurificationUnitMachine extends 
     @SaveField
     private int heat = Purification.ThermalCycle.AMBIENT;
     @SaveField
-    private int chance = 1;
-    @SaveField
-    private long inputCount;
-    @SaveField
     private boolean cycle;
 
     public ExtremeTemperatureFluctuationPurificationUnitMachine(BlockEntityCreationInfo info) {
-        super(info, Purification.Stage.THERMAL_CYCLING.powerFactor());
+        super(info, Purification.Stage.THERMAL_CYCLING);
     }
 
     public int getHeat() {
@@ -54,11 +47,6 @@ public final class ExtremeTemperatureFluctuationPurificationUnitMachine extends 
     @Override
     protected void addReadouts(List<Component> lines) {
         lines.add(Component.translatable("gtoceum_core.machine.water_purification_unit.temperature", heat));
-    }
-
-    @Override
-    public double getSuccessChance() {
-        return chance;
     }
 
     private void updateSensors() {
@@ -77,32 +65,14 @@ public final class ExtremeTemperatureFluctuationPurificationUnitMachine extends 
     }
 
     @Override
-    void onCycleTick() {
+    protected void onCycleTick() {
         if (getOffsetTimer() % 20 == 0) tickHeat();
     }
 
     /** A second of the cycle: takes the helium, moves the heat and checks the swing, until the water has boiled off. */
     public void tickHeat() {
         if (inputCount <= 0) return;
-        var helium = GTMaterials.Helium.getFluid();
-        var liquid = GTMaterials.Helium.getFluid(FluidStorageKeys.LIQUID);
-        var plasma = GTMaterials.Helium.getFluid(FluidStorageKeys.PLASMA);
-        var step = new Purification.ThermalCycle(heat, chance, cycle);
-        int heliumLiquid = (int) Math.min(Purification.HELIUM_LIQUID_LIMIT, fluidAmount(liquid));
-        if (inputFluid(liquid, heliumLiquid)) {
-            step = step.cool(heliumLiquid, Math.random());
-            outputFluid(helium, heliumLiquid);
-        }
-        int heliumPlasma = (int) Math.min(Purification.HELIUM_PLASMA_LIMIT, fluidAmount(plasma));
-        if (inputFluid(plasma, heliumPlasma)) {
-            step = step.heat(heliumPlasma, Math.random());
-            outputFluid(helium, heliumPlasma);
-        }
-        if (step.overheated()) {
-            outputFluid(GTOMaterials.SupercriticalSteam.getFluid(), inputCount * 9);
-            inputCount = 0;
-        }
-        step = step.finishTick();
+        var step = exchangeHeat(new Purification.ThermalCycle(heat, chance, cycle));
         heat = step.kelvin();
         cycle = step.heated();
         chance = step.chance();
@@ -110,17 +80,11 @@ public final class ExtremeTemperatureFluctuationPurificationUnitMachine extends 
     }
 
     @Override
-    long prepareRecipe() {
-        eut = 0;
+    protected boolean ready() {
         heat = Purification.ThermalCycle.AMBIENT;
         chance = 1;
         cycle = false;
-        inputCount = Math.min(parallel(), fluidAmount(WaterPurificationPlantMachine.grade(4)));
-        if (inputCount > 0) {
-            recipe = cycle().inputFluids(stack(WaterPurificationPlantMachine.grade(4), inputCount)).build();
-            if (matchRecipe(recipe)) calculateVoltage(inputCount);
-        }
         updateSensors();
-        return eut;
+        return true;
     }
 }

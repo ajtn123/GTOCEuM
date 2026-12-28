@@ -1,7 +1,7 @@
 {
   "parent": "gtceu:block/machine/template/cube_all/sided",
   "textures": {
-    "all": "gtoceum_core:block/casings/naquadah_reinforced_plant_casing",
+    "all": "gregtech_chemistry:block/naquadah_reinforced_plant_casing",
     "overlay_back": "gtoceum_core:block/multiblock/extreme_electric_furnace/overlay_back_active",
     "overlay_back_emissive": "gtoceum_core:block/multiblock/extreme_electric_furnace/overlay_back_active_emissive",
     "overlay_bottom": "gtoceum_core:block/multiblock/extreme_electric_furnace/overlay_bottom_active",

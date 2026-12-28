@@ -11,7 +11,6 @@
 package dev.gtoceum.core.data.recipe.classified;
 
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
-import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
@@ -30,7 +29,6 @@ import static dev.gtoceum.core.common.data.GTOMaterials.SodiumMolybdate;
 import static dev.gtoceum.core.common.data.GTORecipeTypes.BIOCHEMICAL_REACTION_RECIPES;
 
 final class BiochemicaReaction {
-
     public static void init() {
         BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("pygro_sample"))
                 .inputItems(Items.GOLD_INGOT, 16)
@@ -75,23 +73,6 @@ final class BiochemicaReaction {
                 .inputFluids(GTMaterials.Mutagen, 1000)
                 .EUt(7680L)
                 .duration(1600)
-                .save(CoreRecipes.output());
-
-        BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("succinic_acid_dust"))
-                .inputItems(dust, GTMaterials.Sugar, 24)
-                .inputItems(dust, GTOMaterials.EschericiaColi)
-                .outputItems(dust, GTOMaterials.SuccinicAcid, 14)
-                .EUt(480)
-                .duration(200)
-                .save(CoreRecipes.output());
-
-        BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("succinic_anhydride"))
-                .inputItems(dust, GTOMaterials.Succinimide, 12)
-                .inputItems(dust, GTOMaterials.BrevibacteriumFlavium)
-                .outputItems(dust, GTOMaterials.SuccinicAnhydride, 11)
-                .outputFluids(GTMaterials.Ammonia.getFluid(1000))
-                .EUt(7680)
-                .duration(50)
                 .save(CoreRecipes.output());
 
         BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("shewanella_petri_dish"))
@@ -231,22 +212,6 @@ final class BiochemicaReaction {
                 .duration(200)
                 .save(CoreRecipes.output());
 
-        BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("linoleic_acid"))
-                .inputItems(dust, GTOMaterials.Yeast, 6)
-                .inputFluids(GTMaterials.Biomass, 1000)
-                .outputFluids(GTOMaterials.LinoleicAcid.getFluid(1000))
-                .EUt(480)
-                .duration(200)
-                .save(CoreRecipes.output());
-
-        BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("chitosan"))
-                .inputItems(dust, GTOMaterials.BifidobacteriumBreve, 8)
-                .inputFluids(GTOMaterials.Chitin, 1000)
-                .outputFluids(GTOMaterials.Chitosan.getFluid(1000))
-                .EUt(1920)
-                .duration(100)
-                .save(CoreRecipes.output());
-
         BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("pluripotency_induction_gene_plasmids"))
                 .inputItems(dust, GTOMaterials.EschericiaColi, 8)
                 .inputFluids(GTOMaterials.Cas9Protein, 1000)
@@ -265,57 +230,6 @@ final class BiochemicaReaction {
                 .outputFluids(GTOMaterials.Cas9Protein.getFluid(1000))
                 .EUt(480)
                 .duration(100)
-                .save(CoreRecipes.output());
-
-        BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("biotin"))
-                .inputItems(dust, GTOMaterials.CupriavidusNecator, 2)
-                .inputItems(dust, GTMaterials.Sugar, 2)
-                .inputFluids(GTMaterials.Hydrogen, 1000)
-                .inputFluids(GTMaterials.Nitrogen, 1000)
-                .outputFluids(GTOMaterials.Biotin.getFluid(1000))
-                .EUt(7680)
-                .duration(40)
-                .save(CoreRecipes.output());
-
-        BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("clear_ammonia_solution"))
-                .inputItems(dust, GTOMaterials.BrevibacteriumFlavium, 4)
-                .inputItems(dust, GTMaterials.Sugar, 4)
-                .outputItems(dust, GTOMaterials.Glutamine, 40)
-                .inputFluids(GTOMaterials.ClearAmmoniaSolution, 1000)
-                .EUt(7680)
-                .duration(500)
-                .save(CoreRecipes.output());
-
-        BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("raw_growth_medium"))
-                .inputItems(dust, GTOMaterials.Glutamine, 20)
-                .inputFluids(GTOMaterials.BasicFibroblastGrowthFactor, 1000)
-                .inputFluids(GTOMaterials.AmmoniumNitrateSolution, 1000)
-                .inputFluids(GTOMaterials.B27Supplement, 1000)
-                .inputFluids(GTOMaterials.EpidermalGrowthFactor, 1000)
-                .outputFluids(GTMaterials.RawGrowthMedium.getFluid(4000))
-                .EUt(480)
-                .duration(500)
-                .save(CoreRecipes.output());
-
-        BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("unknownnutrientagar"))
-                .inputItems(dust, GTMaterials.Salt, 16)
-                .inputItems(dust, GTMaterials.Meat, 16)
-                .inputItems(dust, GTMaterials.Agar, 16)
-                .inputFluids(GTOMaterials.UnknowWater, 4000)
-                .inputFluids(GTMaterials.PhthalicAcid, 4000)
-                .outputFluids(GTOMaterials.UnknownNutrientAgar.getFluid(8000))
-                .EUt(1920)
-                .duration(400)
-                .save(CoreRecipes.output());
-
-        BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("rawgrowthmedium"))
-                .inputItems(dust, GTOMaterials.Glutamine, 20)
-                .inputFluids(GTOMaterials.BiomediumRaw, 1000)
-                .inputFluids(GTMaterials.Mutagen, 1000)
-                .inputFluids(GTMaterials.Biomass, 100000)
-                .outputFluids(GTMaterials.RawGrowthMedium.getFluid(100000))
-                .EUt(8388608)
-                .duration(20)
                 .save(CoreRecipes.output());
 
         BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("biomediumraw"))
@@ -374,16 +288,6 @@ final class BiochemicaReaction {
                 .EUt(7680)
                 .duration(500)
                 .addData(GTORecipeDataKeys.RADIOACTIVITY, 240)
-                .save(CoreRecipes.output());
-
-        BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("alpha_lipoic_acid"))
-                .inputItems(dust, GTOMaterials.BrevibacteriumFlavium, 8)
-                .inputItems(dust, GTMaterials.Sulfur, 4)
-                .inputFluids(GTMaterials.Biomass, 1000)
-                .outputFluids(GTOMaterials.LipoicAcid.getFluid(1000))
-                .cleanroom(CleanroomType.STERILE_CLEANROOM)
-                .EUt(1920)
-                .duration(200)
                 .save(CoreRecipes.output());
 
         if (CoreRecipes.optionalItem("stellaris_far_orbits:mercury_stone") != null) BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("hyperthermophilic_archaeon_dish"))

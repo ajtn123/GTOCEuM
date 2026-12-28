@@ -21,14 +21,6 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
 
 public final class NaquadahProcess {
     public static void init() {
-        REACTION_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("low_purity_naquadah_emulsion")).EUt(VA[HV]).duration(100)
-                .inputItems(dust, NaquadahOxideMixture, 6)
-                .inputFluids(FluoroantimonicAcid, 2000)
-                .outputItems(dust, TitaniumTrifluoride, 1)
-                .outputFluids(LowPurityNaquadahEmulsion.getFluid(2000))
-                .blastFurnaceTemp(4200)
-                .save(CoreRecipes.output());
-
         // STARTING POINT
 
         NEUTRON_ACTIVATOR_RECIPES.recipeBuilder(CoreRecipes.id("naquadah_separation"))

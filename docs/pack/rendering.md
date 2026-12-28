@@ -23,7 +23,8 @@ lighting on the original color textures. Iris can allocate two additional textur
 | --- | --- | --- |
 | Pastoral Beta 1.6.4 | 614 pairs for the base pack's own tiles | Stone, deepslate, planks, concrete, metals, glass and ores. The companion ships relief derived from Pastoral and leaves the original colors in the upstream ZIP. |
 | Pastoral Compat | 1,375 pairs covering every modded block sprite | Mineral facets continue across the two tint masks and painted highlights. Animated maps follow the original frame order. |
-| Core industrial blocks | 3,542 normal and specular pairs plus 3,004 emissive masks | Casing edges catch the light. A controller's symbol sits under flat glass. Status marks and coil lights follow their existing cutouts. |
+| Core industrial blocks | 3,498 normal and specular pairs plus 3,004 emissive masks | Casing edges catch the light. A controller's symbol sits under flat glass. Status marks and coil lights follow their existing cutouts. |
+| [Chemistry](../../mods/gregtech-chemistry/src/main/resources/assets/gregtech_chemistry/textures/block) | 44 normal and specular pairs | Casings and hatch faces retain their relief. Glass panels stay flat. |
 
 The [companion generator](../../resources/pastoral-compat/src/pbr.mjs) and [Core artwork generator](../../core/src/artwork/java/dev/gtoceum/artwork/BlockMaterials.java)
 write LabPBR 1.3 siblings next to each color sprite. In `_n.png`, red and green give the tangent direction,

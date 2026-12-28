@@ -20,7 +20,7 @@ Rules for adding files and publishing builds. The [notices](../NOTICE.md) say wh
 | Source | License | Use |
 | --- | --- | --- |
 | GTOCore-Main, current code | PolyForm Noncommercial 1.0.0 since `be76b59c` (October 20, 2026) | Core and Far Orbits. Keep the noncommercial terms out of LGPL and GPL forks. |
-| GTOCore-Main, [public code at `4c4e354d`](https://github.com/GregTech-Odyssey/GTOCore-Main/tree/4c4e354d2287be04f1f9ebe92234f104ac60ba3c/src/main/java/com/gtocore) | LGPL-3.0 | Mineralogy's materials, hosts, redistributed veins, planetary features, reservoirs and atmospheres. [Chemistry](../mods/gregtech-chemistry/NOTICE.md) adapts the chemical definitions, equipment, processing and reactions from `com.gtocore` Java at this revision. |
+| GTOCore-Main, [public code at `4c4e354d`](https://github.com/GregTech-Odyssey/GTOCore-Main/tree/4c4e354d2287be04f1f9ebe92234f104ac60ba3c/src/main/java/com/gtocore) | LGPL-3.0 | Mineralogy's materials, hosts, redistributed veins, planetary features, reservoirs and atmospheres. [Chemistry](../mods/gregtech-chemistry/NOTICE.md) adapts chemical definitions, equipment, Java plant layouts, processing and reactions from `com.gtocore` Java at this revision. |
 | GTOCore-Main, textures, models, texts and other assets | CC BY-NC-SA 4.0 | The same. Texts and data written in its code follow both licenses. Some textures come from Darkpuppey's Modded Overhauls and Astral Sorcery with permission given only to GTO. GTO does not list the files, so none of its textures are used. |
 | GTOCore's quests: `com/gtocore/data/quest/`, `textures/quest/`, `textures/gui/quest_icons.png`, `ui/questbook.json`, `gtocore.quest.*` | All Rights Reserved | None |
 | GTOCore's monitor system, `com.gtocore.common.machine.monitor` | All Rights Reserved | None |
@@ -35,6 +35,10 @@ Rules for adding files and publishing builds. The [notices](../NOTICE.md) say wh
 | Ad Astra | MIT for code, `resources/data/`, shaders and build scripts. All Rights Reserved for everything else. | The MIT part |
 
 Referring to another mod's blocks, items, models or textures by ID copies nothing and is always possible.
+
+Chemistry uses the earlier LGPL Java sources for plant definitions. The pack's external `.mbs` files
+and the newer flotation extension stay in Core. The [Chemistry notice](../mods/gregtech-chemistry/NOTICE.md)
+credits GT8's base recipes and models and aoi's original equipment and fluid artwork.
 
 ## JARs and archives
 
