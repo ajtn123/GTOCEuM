@@ -1,8 +1,8 @@
 {
   "id": "0000000000B10000",
-  "group": "",
+  "group": "0000000000B00000",
   "filename": "magic_1",
-  "order_index": 16,
+  "order_index": 0,
   "quests": [
     {
       "id": "0000000000B11001",

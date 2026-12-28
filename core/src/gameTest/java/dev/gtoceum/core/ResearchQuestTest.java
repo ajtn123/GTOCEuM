@@ -31,12 +31,22 @@ final class ResearchQuestTest {
     private static void chapters(GameTestHelper h, ServerQuestFile file) {
         if (!net.neoforged.fml.ModList.get().isLoaded("masterfulbotany")) return;
         var translations = file.getTranslationManager();
+        var technology = file.getChapterGroup(0xA00000L);
+        var magic = file.getChapterGroup(0xB00000L);
+        for (var group : List.of(technology, magic)) {
+            h.assertTrue(!group.isDefaultGroup(), "Named chapter group " + group.getCodeString());
+            for (var language : List.of("en_us", "zh_cn")) {
+                h.assertTrue(translations.getStringTranslation(group, language, TranslationKey.TITLE).isPresent(),
+                        "Group title of " + group.getCodeString() + " in " + language);
+            }
+        }
         // Tech I to XV, then Magic I and II
         int[] sizes = {27, 20, 29, 28, 32, 29, 24, 29, 30, 34, 24, 33, 34, 33, 36, 19, 19};
         for (int i = 0; i < sizes.length; i++) {
             long id = i < 15 ? 0xA10000L + i * 0x10000L : 0xB10000L + (i - 15) * 0x10000L;
             var chapter = file.getChapter(id);
             h.assertTrue(chapter != null && chapter.getQuests().size() == sizes[i], "Quest chapter " + Long.toHexString(id));
+            h.assertTrue(chapter.getGroup() == (i < 15 ? technology : magic), "Chapter group of " + chapter.getCodeString());
             for (var language : List.of("en_us", "zh_cn")) {
                 h.assertTrue(translations.getStringTranslation(chapter, language, TranslationKey.TITLE).isPresent(),
                         "Chapter title in " + language);

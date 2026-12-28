@@ -2,6 +2,10 @@
 
 quests:
   chapter_groups:
+    A00000:
+      title: 科技
+    B00000:
+      title: 魔法
     E00000:
       title: 博物志
     F00000:

@@ -1,6 +1,13 @@
 # Quests
 
-[Natural History and Miscellaneous](../../pack/config/ftbquests/quests/chapter_groups.json5) are named groups. Tech and Magic stay in the default group.
+The quest book has [four groups](../../pack/config/ftbquests/quests/chapter_groups.json5). Within a group, `order_index` starts at zero and the chapter IDs start at one.
+
+| Group | ID | Chapters | Quests |
+| --- | --- | --- | ---: |
+| Technology | `A00000` | Tech I to XV | 442 |
+| Magic | `B00000` | Magic I and II | 38 |
+| Natural History | `E00000` | Mineralogy | 239 |
+| Miscellaneous | `F00000` | GregTech | 6 |
 
 ## Miscellaneous
 
@@ -38,7 +45,9 @@ Tech and magic prerequisites follow the recipes. If a quest cannot be done witho
 
 [Mineralogy](../../pack/config/ftbquests/quests/chapters/mineralogy.json5) is a field guide and a collection for the team. It never gates technology or magic. The book opens at the field notebook. The ten method entries below it cover indicators, ore bodies, prospecting, Blacklight, washing, sampling, surveying, open pits, density maps and satellite leads. The first two use reading checkmarks. The others check equipment, so handling a tool is enough to complete its entry.
 
-The 213 specimen quests are independent. Follow the round icons in any order. A named sample in a player's inventory records a find without consuming it. The three diamond frames for Red Beryl, Taaffeite and Grandidierite are optional. Each collection has a different coloured bundle. Tick it after finding its contents. The fourteen bundles account for all 210 ordinary specimens and unlock the curator entry. The bundles and curator are optional too. All progress uses FTB Quests and its team data.
+Each of the 213 materials registered in [Specimens.java](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/Specimens.java) has one independent quest. The [mineral catalog](../core/ores.md#mineral-catalog) classifies them as 173 species, 38 varieties, Amber and Chert. Ore hosts and gem grades share the same quest. The four other Mineralogy entries in the catalog have separate registrations. Fluorite, Wolframite, Phosphorite and Moon Cheese have no specimen quest.
+
+Follow the round icons in any order. A named sample in a player's inventory records a find without consuming it. The three diamond frames for Red Beryl, Taaffeite and Grandidierite are optional. Each collection has a different coloured bundle. Tick it after finding its contents. The fourteen bundles account for all 210 ordinary specimens and unlock the curator entry. The bundles and curator are optional too. All progress uses FTB Quests and its team data.
 
 Each specimen has a [Smart Filter](../../scripts/port/mineralogy_quests.py) for its own item tag. A sample can be an ore in any registered host, raw ore, a storage block, crushed or washed ore, named dust or an available gem grade. Aquamarine and Morganite both refine to Beryl dust. The clean dust records Beryl alone. Deposits in the guide are leads. An item check cannot tell how a team obtained its sample.
 
@@ -71,7 +80,7 @@ Every chapter group, chapter, quest, task and reward has its own ID of ten zeros
 
 | Digit | Meaning | Values |
 | --- | --- | --- |
-| 1 | Line | `A` Tech, `B` Magic, `E` Natural History, `F` Miscellaneous |
+| 1 | Line | `A` Technology, `B` Magic, `E` Natural History, `F` Miscellaneous |
 | 2 | Chapter in the line | `0` for a group, `1` to `F` for chapters. Mineralogy uses `E1`, GregTech uses `F1` |
 | 3 | Type | `0` group or chapter, `1` quest, `2` task, `3` reward |
 | 4 to 6 | Number | Hexadecimal, from `001`. Groups and chapters use `000`. In Mineralogy the first of the three digits selects the case and the last two select a slot. Case 0 is the field guide. Slot 00 in cases 1 to E is the collection badge. |

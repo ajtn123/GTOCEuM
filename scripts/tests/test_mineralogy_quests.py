@@ -24,13 +24,29 @@ class MineralogyQuestTests(unittest.TestCase):
                          for q in cls.entries if 'specimen' in q['tags']}
         cls.tags = {p.stem: read(p)['values'] for p in guide.TAGS.glob('*.json')}
 
-    def test_groups_and_gregtech_references(self):
+    def test_all_chapters_have_ordered_groups(self):
         groups = read(QUESTS / 'chapter_groups.json5')['chapter_groups']
-        self.assertEqual([g['id'][-6:] for g in groups], ['E00000', 'F00000'])
+        expected = {
+            'A00000': [f'tech_{i}' for i in range(1, 16)],
+            'B00000': ['magic_1', 'magic_2'],
+            'E00000': ['mineralogy'],
+            'F00000': ['gregtech'],
+        }
+        self.assertEqual([g['id'][-6:] for g in groups], list(expected))
+        chapters = {p.stem: read(p) for p in (QUESTS / 'chapters').glob('*.json5')}
+        self.assertCountEqual(chapters.keys(), [name for names in expected.values() for name in names])
+        for group in groups:
+            for index, name in enumerate(expected[group['id'][-6:]]):
+                self.assertEqual(chapters[name]['group'], group['id'], name)
+                self.assertEqual(chapters[name]['order_index'], index, name)
+        for language in LANGUAGES:
+            labels = read(QUESTS / 'lang' / language / 'chapter_group.json5')
+            for group in groups:
+                self.assertTrue(labels[f"chapter_group.{group['id']}.title"])
+
+    def test_gregtech_and_quest_references(self):
         self.assertEqual(self.chapter['id'], guide.code(0, 0))
-        self.assertEqual(self.chapter['group'], groups[0]['id'])
         gt = read(QUESTS / 'chapters/gregtech.json5')
-        self.assertEqual(gt['group'], groups[1]['id'])
         self.assertEqual(gt['id'][-6:], 'F10000')
         self.assertEqual([q['id'][-6:] for q in gt['quests']], [f'F11{i:03X}' for i in range(1, 7)])
         self.assertEqual([q['tasks'][0]['type'] for q in gt['quests']],

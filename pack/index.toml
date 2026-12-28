@@ -38,7 +38,7 @@ hash = "98eb6603ac848ab610b31332827ff865d9bf057fe2f24e3c17ba4d51e87593ec"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.json5"
-hash = "0f9d0c141ca77d4d18b207f95f4457f4e3fd10132b51176cc4d353a2debfc5e9"
+hash = "1db6dca261dcc7fefa6a5ac5ba5ab6464386c0aeb25d391d864a71a121807cfe"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/gregtech.json5"
@@ -46,11 +46,11 @@ hash = "7215683310d3075587506b4716bdf0b888c79b82923047b9d2d3e64195dc7a00"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/magic_1.json5"
-hash = "131f6b8aba7639ca24be1238a33f61dd1f46204695fe24ee41234729d659c3c8"
+hash = "13ee20371b8c7e42fe40fcf79700b569d7b6216232fde0c2035edba42c349af1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/magic_2.json5"
-hash = "6b04e18f8491a0997c03ccf947dd21fe77c551aabb365089bc62e6c5953da202"
+hash = "fea706c25a1d672d07f7d5985e1077c7f9bdef77e3cf9ce4555a08823ad27ec3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mineralogy.json5"
@@ -58,63 +58,63 @@ hash = "1f464a94f3d12b82c69db9f5f6d43405649d6f6a835742b6dcb4861256a39f53"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tech_1.json5"
-hash = "3669d84a2aa0f24e3d980d866a5dbf022659a9f65cd0698f21a710bafd8de630"
+hash = "0a668666cccf5deacc2cd88a0d13d04cadfaa08e0a2f419dd4ce0758208936c2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tech_10.json5"
-hash = "21cf2ee6e621c5f1d9c1ecbe7418d6ddaf834419484dd21262b1b6695ee7023a"
+hash = "cf3e791a55ebb9debd6d3e938dd3ac281529ce4a7d270b9cb99ab4ec2ec3508c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tech_11.json5"
-hash = "adc96d68b3203ba04d633f4c808aeb89e174df23c30e104e6ef54a749bc1dffd"
+hash = "704bf01d0724ee002f56990620121d4395fe1d7ffffa5e78a6014ccfe561c800"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tech_12.json5"
-hash = "9bad0ad2bc1ff6d970b54c9fc92229a3f1d3e13663d3b2a20f8aee22cef37a35"
+hash = "379d456e799927953d593de5c7b4116945b6a88b521c000d4e59978cd0b8aaa4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tech_13.json5"
-hash = "125e6b30884dffe6e83c7956ca87ce12f2ce8096645c570a0f1c234b72827f1b"
+hash = "06464cdba59099026d057bfc96b209de181a3682185b1ab238549509b1e8e71a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tech_14.json5"
-hash = "2de117e774b257104644eda6bc74dbfcb5d6656a8af740d506057269a99d7a07"
+hash = "8f86026cf9c3f8b38a0098a5f21ad6e4347750e64028f44254255850f13d1c0f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tech_15.json5"
-hash = "0bd05f039eb842751faa6e60a9a1cf1c5bd104385882150f763800ea7977ffc0"
+hash = "0a6c747800dc66fe5665aff9631c9e8f1a6784575021060626145baf725cf1fc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tech_2.json5"
-hash = "7960c9f1a431fc39cc94e0577abc222b39994c1e527b2372e3c17e9e9664dc8f"
+hash = "c11cf802608d27f09be68ebb459df4036b373bb39782c81bd4d5bdc0473e5a0e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tech_3.json5"
-hash = "7f67860101f1335d7c8303ce2601913fbe0cbac76d09fe9f1cc8e6e1faa1c832"
+hash = "4ca98c3324507da8756d1eb4c480fac2c2195ef47be9f9c3d7945be1e4f512b5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tech_4.json5"
-hash = "72e3a200cdc854780fa8eedaf701f529d226ed050389cbdd38dbae93ab921059"
+hash = "c39804817e9d493f045eda2618c1737400bc88de4bf89517bea0063e429fb83a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tech_5.json5"
-hash = "1963731b4ac054eac836d9dfbfbb4283ae087fde546550d7b5c5dfede19e001c"
+hash = "288a6653e656e9e3a32c0cb5532af4f8b1c71b2902c6da4d49c059119c9a0697"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tech_6.json5"
-hash = "bdffcdc6577db839de284fec2dea773980b0e5b22f65a5bac12949a18f4ad476"
+hash = "6043cc98d89025429006d9a09f33c6a0b99230c9132f081a2be6fe064293bbf1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tech_7.json5"
-hash = "11c52b06ab4cbf925cfeb1bf536f569576521046b0cb3c496e4594a30332c1aa"
+hash = "73fed6ca1c84d92ced76bc7d82fba9c62899afccb28bc50aaed353a0a61a29e9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tech_8.json5"
-hash = "03c37bc67d9b045320df20cd8b5a8ee74502e6c3a5a11e87095de96c47a09aa7"
+hash = "686c63ed8cb78173a132617e8e0ce22fd809f264747f3d80ce9d2bb961977a2b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tech_9.json5"
-hash = "11d5c0eb2c50070c161fe408ab657df00aee4e41ee8f3a52e41b3aeeed9b79e6"
+hash = "f1e698990c1b42155dd121d592c456687bed04acba887d4ff1981553f2087f3a"
 
 [[files]]
 file = "config/ftbquests/quests/data.json5"
@@ -122,7 +122,7 @@ hash = "6af11f605a314572bbf0d3f9cfcfc3acca74ae3e1da931c45296281306bc8ae9"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapter_group.json5"
-hash = "a8295a2f39a15cbc12932d07e8e9a45f3b23f1603ff9d1e0be7df2914f3b361a"
+hash = "4376e3ffdfbd5a44bd6d1d8676682778071ff32f9c87f74fcb43c2ba33d9deee"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/gregtech.json5"
@@ -202,7 +202,7 @@ hash = "76a4742d648bb41448b3870ba88d38f540cbbb55bfadaecfbaf0c1574a78a1c0"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/chapter_group.json5"
-hash = "145a281f7b07c73ca1db367944f41141a6305690b867590d3bb89d549408a5fb"
+hash = "70b18232ec114944f07bee069e67df40ecb7bed0498ed964acbf0757180d4ccc"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/gregtech.json5"

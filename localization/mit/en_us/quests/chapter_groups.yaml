@@ -2,6 +2,10 @@
 
 quests:
   chapter_groups:
+    A00000:
+      title: Technology
+    B00000:
+      title: Magic
     E00000:
       title: Natural History
     F00000:

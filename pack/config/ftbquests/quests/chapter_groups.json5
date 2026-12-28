@@ -1,6 +1,14 @@
 {
   "chapter_groups": [
     {
+      "id": "0000000000A00000",
+      "icon": { "id": "minecraft:piston", "count": 1 }
+    },
+    {
+      "id": "0000000000B00000",
+      "icon": { "id": "minecraft:enchanting_table", "count": 1 }
+    },
+    {
       "id": "0000000000E00000",
       "icon": { "id": "minecraft:amethyst_cluster", "count": 1 }
     },

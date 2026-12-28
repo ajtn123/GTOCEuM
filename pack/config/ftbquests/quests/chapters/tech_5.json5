@@ -1,8 +1,8 @@
 {
   "id": "0000000000A50000",
-  "group": "",
+  "group": "0000000000A00000",
   "filename": "tech_5",
-  "order_index": 5,
+  "order_index": 4,
   "quests": [
     {
       "id": "0000000000A51001",
