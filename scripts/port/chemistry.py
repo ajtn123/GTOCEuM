@@ -673,6 +673,13 @@ def pack_recipes(source, text):
     # The names of the remaining hooks (and any calls to them) are local to their loader.
     for method in re.findall(r'private static void (\w+)\(\) \{\s*}', text):
         text = re.sub(rf'(?m)^ +{method}\(\);\n|^    private static void {method}\(\) \{{\s*}}\n', '', text)
+    return tidy_process(source, text)
+
+
+def tidy_process(source, text):
+    """Keep mixed loaders stable when ownership or a later compiler omission removes the last job."""
+    if source not in PROCESSES:
+        return text
     text = re.sub(r'\{\n\n+', '{\n', text)
     text = re.sub(r'\n\n+(\s*})', r'\n\1', text)
     return re.sub(r'\n{3,}', '\n\n', text)

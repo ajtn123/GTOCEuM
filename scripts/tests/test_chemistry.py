@@ -4,9 +4,11 @@ import json
 import re
 import unittest
 from collections import Counter
+from unittest.mock import patch
 
 from port import chemical_equipment, chemistry, machine_rewrites, materials, mbs, mineralogy, recipe_rewrites
 from port.common import CORE_JAVA, GREGTECH, RESOURCES
+from port.javac import Classes
 from workspace import ROOT
 
 DATA = CORE_JAVA / 'common/data'
@@ -26,6 +28,19 @@ def read_json(path):
 
 
 class ChemicalConversionTests(unittest.TestCase):
+    def test_electrochemical_imports_follow_the_addon_classpath(self):
+        # FlowCells replaces IonCombinations.init(). An unused import is not a missing production step.
+        package = 'cc.aoii.chemistry.electrochemistry.'
+        with patch('port.javac.library_classes', return_value={package + 'IonAmount', package + 'HalfReaction'}):
+            classes = Classes([])
+        original = 'com.gtocore.api.electrochemistry.'
+        imports = '\n'.join(f'import {original}{name};' for name in ('IonAmount', 'IonCombinations', 'HalfReaction'))
+        self.assertEqual(classes.port_imports(imports).splitlines(),
+                         [f'import {package}IonAmount;', '', f'import {package}HalfReaction;'])
+        report = (ROOT / 'docs/generated/left-out-recipes.md').read_text()
+        self.assertNotIn('## IonCombinations (class)', report)
+        self.assertNotIn('recipe cryo_fuel`', report)
+
     def test_ulv_reactor_crafts_are_delegated_exactly_once(self):
         source = ('VanillaRecipeHelper.addShapedRecipe(true, GTOCore.id("ulv_chemical_reactor"), '
                   'GTOMachines.ULV_CHEMICAL_REACTOR[0].asItem(), "GRG", "WEW", "CMC", '
@@ -370,6 +385,12 @@ class ChemistryIntegrationTests(unittest.TestCase):
             neighbors = (RECIPES / source).read_text()
             self.assertIn((machine, retained), chemistry.PACK_RECIPE.findall(neighbors))
             self.assertEqual(chemistry.pack_recipes(source, original + neighbors), neighbors)
+
+    def test_omission_at_the_end_of_a_mixed_loader_keeps_its_layout(self):
+        body = '    public static void init() {\n        keep();\n\n    }\n'
+        self.assertEqual(chemistry.tidy_process('classified/Fermenting.java', body),
+                         '    public static void init() {\n        keep();\n    }\n')
+        self.assertEqual(chemistry.tidy_process('Other.java', body), body)
 
     def test_biochemical_batches_preserve_pack_only_neighbors_and_optional_items(self):
         source = 'classified/BiochemicaReaction.java'

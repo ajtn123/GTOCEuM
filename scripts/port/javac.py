@@ -79,7 +79,8 @@ class Classes:
         if name.startswith(('java.', 'javax.')):
             return name
         if name.startswith('com.gtocore.api.electrochemistry.'):
-            return 'cc.aoii.chemistry.electrochemistry.' + name.rsplit('.', 1)[1]
+            target = 'cc.aoii.chemistry.electrochemistry.' + name.rsplit('.', 1)[1]
+            return target if target in self.known else None
         if name.startswith('com.gtocore.'):
             name = name.replace('com.gtocore.', 'dev.gtoceum.core.', 1)
             return name if name in self.known else None

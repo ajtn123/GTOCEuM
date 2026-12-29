@@ -10,7 +10,7 @@ import re
 from functools import cache
 
 from port import chemical_equipment, magic, magic_recipes, research
-from port.chemistry import RETIRED_LOADERS, bind_fluids, bind_processes
+from port.chemistry import RETIRED_LOADERS, bind_fluids, bind_processes, tidy_process
 from port.common import CORE_JAVA, GREGTECH_JAVA, GTO_JAVA, header
 from port.java import Source, mask, tidy_imports
 from port.javac import Classes, Omission, Ported, by_reason, compile_and_leave_out
@@ -201,7 +201,8 @@ def finish(file):
     if what := file.left_out({'recipe': 'recipe', 'other': 'other statement'}):
         changes.append(f'Left out until what they use is ported: {what}. docs/generated/left-out-recipes.md lists '
                        'them.')
-    return header(f'data/recipe/{file.source}', 'port-recipes', changes) + tidy_imports(file.text)
+    text = tidy_process(file.source, file.text)
+    return header(f'data/recipe/{file.source}', 'port-recipes', changes) + tidy_imports(text)
 
 
 def report(omissions):
