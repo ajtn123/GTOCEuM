@@ -122,10 +122,10 @@ final class ChemistryCatalogTest {
         // authoring method shared by multiple batch types, so counting methods masks some regressions.
         var counts = catalog.plans().stream().collect(Collectors.groupingBy(
                 p -> p.batch().getClass().getSimpleName(), Collectors.counting()));
-        h.assertTrue(counts.equals(Map.of("Equation", 616L, "Recovery", 536L,
-                        "Formulation", soul ? 261L : 260L, "IsotopeSelection", 5L)),
+        h.assertTrue(counts.equals(Map.of("Equation", 620L, "Recovery", 537L,
+                        "Formulation", soul ? 269L : 268L, "IsotopeSelection", 5L)),
                 "Unexpected pack reaction batches " + counts);
-        h.assertTrue(catalog.routes(Equipment.REACTOR).size() == 380
+        h.assertTrue(catalog.routes(Equipment.REACTOR).size() == 387
                         && catalog.plans().stream().mapToInt(p -> p.distilleryCuts().size()).sum() == 265,
                 "Unexpected number of native large reactor copies or distillery cuts");
     }

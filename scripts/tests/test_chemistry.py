@@ -151,6 +151,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
         groups = {
             'IndustrialCentrifuges': {'CENTRIFUGE': ('Centrifuge', 'CENTRIFUGE_RECIPES')},
             'CeramicFeedstocks': {}, 'CeramicReactions': {}, 'BoardReactions': {}, 'HalogenIntermediates': {},
+            'FlowElectrolytes': {}, 'SoapReactions': {}, 'HydrideReactions': {},
         }
         ceramic = {
             'REACTOR': ('ChemicaRreactor', 'CHEMICAL_RECIPES'),
@@ -177,7 +178,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
         for metal in ('sodium', 'potassium'):
             self.assertIn(('CHEMICAL_RECIPES', f'{metal}_ethylxanthate_dust'), reactor)
 
-    def test_mixed_reactor_loader_keeps_pack_neighbors_after_halogen_migration(self):
+    def test_mixed_reactor_loader_keeps_pack_neighbors_after_catalog_migration(self):
         source = 'classified/ChemicaRreactor.java'
         catalog = chemistry.CATALOG_REPLACEMENTS[source]
         module = (ADDON / 'ChemicalReactions.java').read_text()
@@ -185,6 +186,11 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertIn(('CHEMICAL_RECIPES', 'benzyl_chloride'), catalog)
         self.assertIn(('LARGE_CHEMICAL_RECIPES', 'ethyl_trifluoroacetate'), catalog)
         self.assertIn(('LARGE_CHEMICAL_RECIPES', 'optical_wafer'), builders)
+        self.assertIn(('LARGE_CHEMICAL_RECIPES', 'organic_molecule_energy_storage_anode'), catalog)
+        for path in ('organic_molecule_energy_storage_cathode', 'superconducting_ion_energy_release_cathode',
+                     'superconducting_ion_energy_release_anode'):
+            self.assertIn(('LARGE_CHEMICAL_RECIPES', path), builders)
+        self.assertIn('.notConsumable(inputs.nanites(), Copper)', module)
         self.assertIn(('CHEMICAL_RECIPES', 'acetylene'), builders)
         self.assertIn('.outputItems(TagPrefix.dust, GTMaterials.CalciumHydroxide, 5)', module)
         original = ''.join(f'        {kind}.recipeBuilder(CoreRecipes.id("{key}"))\n'

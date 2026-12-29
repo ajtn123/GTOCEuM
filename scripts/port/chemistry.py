@@ -533,6 +533,15 @@ CATALOG_REPLACEMENTS = {
         ('CHEMICAL_RECIPES', 'titanium_tetrachloride_1'),
         ('CHEMICAL_RECIPES', 'titanium_tetrafluoride'),
         *(('CHEMICAL_RECIPES', path) for path in (
+            'soap_2', 'soap_1', 'deglycerated_soap', 'aluminium_hydride_dust', 'diborane',
+            'dimethyl_sulfide', 'borane_dimethyl_sulfide',
+        )),
+        *(('LARGE_CHEMICAL_RECIPES', path) for path in (
+            'iron_chromium_energy_release_cathode', 'hydrogen_vanadium_energy_release_cathode',
+            'all_vanadium_energy_release_anode', 'zinc_iodide_energy_release_cathode',
+            'zinc_iodide_energy_release_anode', 'organic_molecule_energy_storage_anode',
+        )),
+        *(('CHEMICAL_RECIPES', path) for path in (
             'dimethylether', 'formaldehyde', 'formaldehyde_a', 'acetaldehyde', 'terephthalicacid',
             'ethylanthraquinone', 'ethylanthrahydroquinone', 'hydrogen_peroxide',
             'methylamine', 'sodium_hypochlorite_dust', 'dichloromethane',
