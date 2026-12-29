@@ -171,6 +171,7 @@ public final class PortSmokeTest {
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_surface_speed"), SurfaceSpeedTest::check);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_blocks"), PortSmokeTest::checkBlocks);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_fluids"), PortSmokeTest::checkFluids);
+            tests.register(GtoceumCore.id("gto_fluid_transport"), named(FluidTransportTest::check));
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_recipe_types"), PortSmokeTest::checkRecipeTypes);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_recipes"), PortSmokeTest::checkRecipes);
         });

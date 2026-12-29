@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.api.space;
 
+import cc.aoii.mineralogy.Reservoirs;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.block.OreBlock;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
@@ -260,9 +261,14 @@ public final class SpaceWorldVerification {
     }
 
     private static String fluid(ServerLevel level) {
+        return fluid(level, new BlockPos(8, level.getMaxY() - 16, 8));
+    }
+
+    /** Drill the field directly beneath this controller. The caller owns the test site. */
+    public static String fluid(ServerLevel level, BlockPos pos) {
         var data = BedrockFluidVeinSavedData.getOrCreate(level);
-        var deposit = data.getFluidVeinWorldEntry(0, 0);
-        var pos = new BlockPos(8, level.getMaxY() - 16, 8);
+        int x = pos.getX() >> 4, z = pos.getZ() >> 4;
+        var deposit = data.getFluidVeinWorldEntry(x, z);
         var definition = GTMultiMachines.FLUID_DRILLING_RIG[GTValues.MV].get();
         level.setBlockAndUpdate(pos, definition.getBlock().defaultBlockState());
         var rig = (FluidDrillMachine) MachinePortTest.formPlaced(level, definition, pos, false);
@@ -275,16 +281,16 @@ public final class SpaceWorldVerification {
         input.changeEnergy(cost);
         var logic = rig.getRecipeLogic();
         logic.findAndHandleRecipe();
-        // GTOBedrockFluids has no Glacio deposit. Check that other worlds' definitions do not leak in.
+        // Mineralogy has no Glacio deposit. Check that other worlds' definitions do not leak in.
         if (level.dimension() == SpaceBody.GLACIO.surface()) {
             if (logic.isWorking() || !output.isEmpty()) throw new IllegalStateException("Glacio rig found fluid");
             return deposit == null || deposit.getDefinition() == null ? "n/a" : null;
         }
         if (deposit == null || deposit.getDefinition() == null) return null;
         var def = deposit.getDefinition().value();
-        int yield = data.getFluidYield(0, 0);
+        int yield = data.getFluidYield(x, z);
         if (!def.dimensionFilter.contains(level.dimension()) || yield < def.getMinimumYield() ||
-                yield > def.getMaximumYield() || data.getFluidInChunk(0, 0) != def.getStoredFluid()) return null;
+                yield > def.getMaximumYield() || data.getFluidInChunk(x, z) != def.getStoredFluid()) return null;
         if (!logic.isWorking()) throw new IllegalStateException("Idle fluid rig in " + level.dimension());
         for (int tick = 0; tick < 20; tick++) logic.serverTick();
         var fluid = output.getFluidInTank(0);
@@ -298,14 +304,20 @@ public final class SpaceWorldVerification {
         // Skip the middle of the vein in this disposable world, then run the real rig across exhaustion.
         for (int remaining : new int[] { maximum / 2, 1, 0 }) {
             logic.interruptRecipe();
-            data.depleteVein(0, 0, deposit.getOperationsRemaining() - remaining, true);
+            data.depleteVein(x, z, deposit.getOperationsRemaining() - remaining, true);
             int expected = Math.max(def.getDepletedYield(), yield * (infinite ? maximum : remaining) / maximum);
+            var sample = Reservoirs.sample(level, pos).orElseThrow();
+            if (sample.fluid() != def.getStoredFluid() || sample.yieldPerOperation() != expected ||
+                    sample.operations() != (infinite ? maximum : remaining))
+                throw new IllegalStateException("Wrong reservoir sample at " + remaining + " operations in " +
+                        level.dimension() + ": " + sample);
             int before = output.getFluidInTank(0).getAmount();
             input.changeEnergy(cost);
             logic.findAndHandleRecipe();
             if (logic.getFluidToProduce() != expected) throw new IllegalStateException("Wrong depleted yield");
             for (int tick = 0; tick < 20; tick++) logic.serverTick();
-            if (output.getFluidInTank(0).getAmount() - before != expected ||
+            if (output.getFluidInTank(0).getFluid() != sample.fluid() ||
+                    output.getFluidInTank(0).getAmount() - before != expected || input.getEnergyStored() != 0 ||
                     deposit.getOperationsRemaining() != (infinite ? maximum : Math.max(0, remaining - 1)))
                 throw new IllegalStateException("Drilling at " + remaining + " operations in " + level.dimension());
         }
