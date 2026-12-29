@@ -5,10 +5,13 @@ import appeng.api.config.Actionable;
 import appeng.api.features.P2PTunnelAttunement;
 import appeng.api.ids.AEComponents;
 import appeng.api.networking.security.IActionSource;
+import appeng.api.stacks.AEFluidKey;
 import appeng.api.stacks.AEKey;
+import appeng.api.storage.StorageCells;
 import appeng.api.util.AEColor;
 import appeng.blockentity.networking.CableBusBlockEntity;
 import appeng.core.definitions.AEBlocks;
+import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.me.service.P2PService;
 import appeng.util.SettingsFrom;
@@ -29,6 +32,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -45,10 +50,43 @@ public final class ManaNetworkTest {
     public static void register(RegisterEvent event) {
         event.register(Registries.TEST_FUNCTION, tests -> {
             tests.register(GtoceumCore.id("ae_mana_network"), helper -> {
-                if (ModList.get().isLoaded("botania") && ModList.get().isLoaded("ars_nouveau")) Magic.check(helper);
+                boolean ars = ModList.get().isLoaded("ars_nouveau");
+                if (ars) SourceCells.check(helper);
+                if (ars && ModList.get().isLoaded("botania")) Magic.check(helper);
                 else helper.succeed();
             });
         });
+    }
+
+    private static final class SourceCells {
+        private static void check(GameTestHelper helper) {
+            var creative = BuiltInRegistries.ITEM.getOptional(Identifier.parse("ars_nouveau:creative_source_cell"))
+                    .orElseThrow().getDefaultInstance();
+            var ordinary = AEItems.FLUID_CELL_1K.stack();
+            var handler = StorageCells.getHandler(creative);
+            // Query the handler directly so this catches a broken handler in any registration order.
+            helper.assertTrue(handler != null && handler.getCellInventory(ordinary, null) == null
+                    && handler.getCellInventory(Items.STONE.getDefaultInstance(), null) == null,
+                    "The creative Source handler must decline foreign items");
+            var source = SourceKey.INSTANCE;
+            var water = AEFluidKey.of(Fluids.WATER);
+            var cell = StorageCells.getCellInventory(creative, null);
+            helper.assertTrue(cell != null && cell.isInfinite() && cell.isInfinite(source)
+                    && !cell.isInfinite(water) && !cell.isInfinite(ManaKey.INSTANCE)
+                    && cell.getAvailableStacks().get(source) == Integer.MAX_VALUE,
+                    "Only Source is infinite in a creative Source cell");
+            helper.assertTrue(cell.insert(source, 123, Actionable.MODULATE, ACTION) == 123
+                    && cell.extract(source, Long.MAX_VALUE, Actionable.SIMULATE, ACTION) == Long.MAX_VALUE
+                    && cell.insert(water, 1, Actionable.MODULATE, ACTION) == 0
+                    && cell.extract(water, 1, Actionable.SIMULATE, ACTION) == 0,
+                    "Creative Source transfers are restricted to Source");
+            var fluids = StorageCells.getCellInventory(ordinary, null);
+            helper.assertTrue(fluids != null && !fluids.isInfinite()
+                    && fluids.insert(water, 1000, Actionable.MODULATE, ACTION) == 1000
+                    && fluids.extract(water, 2000, Actionable.MODULATE, ACTION) == 1000
+                    && fluids.extract(source, 1, Actionable.SIMULATE, ACTION) == 0,
+                    "Regular fluid cells supply only their stored fluid");
+        }
     }
 
     private static final class Magic {
