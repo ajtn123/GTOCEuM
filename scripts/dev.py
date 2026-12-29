@@ -141,6 +141,7 @@ def commands():
     command.add_argument('--current', type=Path, help='new routes file or folder of supply exports')
     command.add_argument('--machine', dest='machines', action='append', metavar='ID', default=[],
                          help='limit the audit to this recipe type, repeat for more')
+    command.add_argument('--chemistry', action='store_true', help='identify active chemistry routes at each revision')
     command.add_argument('--review', type=Path, help='JSON with manual dispositions and additions')
     command.add_argument('--output', type=Path, help='write both inventories and the review as JSON')
     command.add_argument('--survival', action='store_true', help='trace first sources in the staged pack')

@@ -173,7 +173,17 @@ def signature(row):
         return recipe['machine'], tuple(feeds), tuple(products)
 
 
-def review_routes(old, new, review):
+def coverage(rows, keys):
+    counts = Counter(dict.fromkeys(DISPOSITIONS, 0))
+    counts.update(rows[key]['disposition'] for key in keys)
+    total = len(keys)
+    reviewed = total - counts['unresolved']
+    replaced = sum(counts[name] for name in REPLACEMENTS)
+    return dict(total=total, counts=counts, reviewed=reviewed, replaced=replaced,
+                reviewProgress=reviewed / total if total else None, coverage=replaced / total if total else None)
+
+
+def review_routes(old, new, review, groups=None):
     if not isinstance(review, dict) or not isinstance(review.get('rows', {}), dict):
         raise ValueError('Expected a review object with rows keyed by baseline route')
     decisions = review.get('rows', {})
@@ -188,7 +198,6 @@ def review_routes(old, new, review):
         if key := signature(row):
             by_feed[key].append(path)
     rows, targets = {}, set()
-    counts = Counter(dict.fromkeys(DISPOSITIONS, 0))
     for path, row in old.items():
         decision = decisions.get(path, {})
         if not isinstance(decision, dict):
@@ -207,7 +216,6 @@ def review_routes(old, new, review):
         if disposition == 'retired' and 'note' not in decision:
             raise ValueError(f'Record the reason for retiring {path}')
         targets.update(selected)
-        counts[disposition] += 1
         entry = rows[path] = dict(decision, disposition=disposition, to=selected)
         if selected:
             entry['changes'] = {p: changes(row, new[p]) for p in selected}
@@ -218,10 +226,9 @@ def review_routes(old, new, review):
             entry['candidates'] = {p: changes(row, new[p]) for p in sorted(candidates)}
     if targets.intersection(additions):
         raise ValueError('An addition cannot also replace a baseline route')
-    reviewed = len(old) - counts['unresolved']
-    replaced = sum(counts[name] for name in REPLACEMENTS)
-    summary = dict(total=len(old), counts=counts, reviewed=reviewed, replaced=replaced,
-                   reviewProgress=reviewed / len(old) if old else None, coverage=replaced / len(old) if old else None)
+    summary = coverage(rows, old)
+    if groups is not None:
+        summary['groups'] = {name: coverage(rows, paths) for name, paths in groups.items()}
     return dict(summary=summary, rows=rows, additions=sorted(additions),
                 unassigned=sorted(new.keys() - targets - set(additions)))
 
@@ -263,7 +270,8 @@ def check_reload(diff):
         raise ValueError(f'Production changed across reload: {sample}')
 
 
-def audit_routes(baseline=None, current=None, machines=(), review=None, output=None, survival=False, check=False):
+def audit_routes(baseline=None, current=None, machines=(), review=None, output=None, survival=False, check=False,
+                 chemistry=False):
     folder = staged_run('gameTestServer')
     baseline = baseline or folder / 'routes-before.json'
     current = current or folder / 'routes-after.json'
@@ -276,18 +284,33 @@ def audit_routes(baseline=None, current=None, machines=(), review=None, output=N
         if output.resolve() in sources:
             raise ValueError('Use a separate output file for the comparison')
     before, after = snapshot(baseline, machines), snapshot(current, machines)
-    old, new = before['routes'], after['routes']
-    if not old and not new:
+    if not before['routes'] and not after['routes']:
         raise ValueError(f'No routes for {machines}')
+    choices = read(review) if review else {}
+    if chemistry:
+        from audit.chemistry import scope
+        if not isinstance(choices, dict):
+            raise ValueError('Expected a review object')
+        manual = choices.pop('scope', {})
+        if not isinstance(manual, dict) or manual.keys() - {'baseline', 'current'}:
+            raise ValueError('Scope decisions must be keyed by baseline or current')
+        for side, data in (('baseline', before), ('current', after)):
+            scope(data, manual.get(side, {}))
+            counts = data['scope']['counts']
+            print(f'Chemistry {side}: {counts["included"]}/{counts["total"]} parents in scope, '
+                  f'{counts["pending"]} unclassified, {counts["excluded"]} excluded, {counts["outside"]} outside')
+    old, new = before['routes'], after['routes']
     diff = delta(before, after)
     print(f'GT production: {len(old)} -> {len(new)} routes, {len(diff["changed"])} changed, '
           f'{len(diff["added"])} new IDs, {len(diff["removed"])} missing IDs')
-    if output or review or survival:
-        decisions = review_routes(old, new, read(review) if review else {})
+    if output or review or survival or chemistry:
+        decisions = review_routes(old, new, choices, before['scope']['groups'] if chemistry else None)
         summary = decisions['summary']
         print(f'Reviewed {summary["reviewed"]}/{len(old)}, replaced {summary["replaced"]}/{len(old)}, '
               f'{summary["counts"]["retired"]} retired, {summary["counts"]["unresolved"]} unresolved, '
               f'{len(decisions["additions"])} confirmed additions')
+        for name, group in sorted(summary.get('groups', {}).items()):
+            print(f'  {name}: {group["reviewed"]}/{group["total"]} reviewed, {group["replaced"]} replaced')
         report = dict(machines=sorted(set(machines)), baseline=before, current=after, changes=diff, review=decisions)
         if survival:
             from audit.activities import build

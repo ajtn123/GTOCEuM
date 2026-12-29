@@ -29,6 +29,45 @@ By default `--baseline` and `--current` read the staged pair. Either option also
 - `--check` fails for added, missing or changed routes and for changes in the context apart from the phase. Use it for reloads. For a migration, inspect the changed fields and both inventories in the output instead.
 - `--survival` uses the staged supply graph and current pack quests. It records the first reachable tier, sources of selected inputs, machine and gate witnesses, and direct quest item IDs under `survival`. A null tier means the graph found no route. Refresh the full export before using this option. Check tag tasks, item components, wear, structure capacity and throughput separately.
 
+## Identify the historical chemistry routes
+
+Compare the same installation and optional mods on each side. Use the first load of `ae752d34` as the historical baseline. Its GT8 build could carry material data from one load to the next, changing recycling costs and yields. Check reload stability separately with the unfiltered `--check`.
+
+```powershell
+.\dev.ps1 audit-routes --chemistry --baseline local/old/routes-before.json --current local/new/routes-before.json --output local/chemistry.json
+.\dev.ps1 audit-routes --chemistry --baseline local/old/routes-before.json --review local/decisions.json --survival --output local/chemistry-review.json
+```
+
+`--chemistry` needs the loaded mods and pack Git revision in each snapshot. It reads the pinned GT8, Chemistry and Core source files from local Git history without changing the checkout. Dirty builds use the working tree, except for the test harness on the memo revision. Run the comparison before changing those sources and keep the report. A `--machine` filter applies before scoping.
+
+The memo's 570 base names and 942 industrial names share 30 machine/path pairs. Only active parents count. Each side's `scope.groups` records the included IDs by source.
+
+| Group | Evidence |
+| --- | --- |
+| `gt8`, `base` | GT8's fallback or the addon's replacement pass, selected by installed mods. Includes named recipes, loop prefixes and tagged compact routes. |
+| `industrial` | Chemistry's industrial book, catalog tags and resin engraving jobs. |
+| `override`, `core` | Core IDs matching the base pass, and remaining names in the pack's process loaders, including historical cooling. Industrial book matches take precedence. |
+| `process` | Other jobs on dedicated chemical process types, including generated fuel treatments. |
+| `material` | GT8 decomposition, autoclaving, hot ingot cooling and selected ore treatments identified by their generated IDs. |
+| `manual` | Additional active parents included by a reviewer. |
+
+Review `scope.overlaps` when the same path survives in multiple namespaces. The audit keeps both live jobs. `scope.pending` lists unattributed IDs on mixed machines. `scope.excluded` lists paired electrode templates, standalone equipment crafts, extractor recycling with a matching item ID and explicit exclusions. The `outside` counts cover unrelated machines and other work on Assemblers, Macerators, Wiremills and Fluid Solidifiers. Generator tables stay in the snapshot context. Inspect the unfiltered report for other jobs and aliases.
+
+Coverage is provisional while scope decisions remain open. To include a missing family or exclude a non-production job, add `scope` to the review JSON. Each decision requires an active parent on that side and a reason. The two sides are independent. Dispositions and additions are checked against the resulting inventories.
+
+```json
+{
+  "scope": {
+    "baseline": {
+      "gtceu:chemical_reactor/example": {"include": true, "note": "Verified the old board treatment."}
+    },
+    "current": {
+      "mixer/example": {"include": false, "note": "This crafts a machine fitting."}
+    }
+  }
+}
+```
+
 ## Review a migration
 
 The review file is a JSON object. Key `rows` by the old path as shown in the report. Core paths omit the namespace. Include all replacement paths in `to`, or omit it for an unchanged ID. A review can cover part of the inventory.
