@@ -13,6 +13,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.BulkSectionAccess;
+import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.XoroshiroRandomSource;
 
 import java.util.HashSet;
@@ -70,7 +71,8 @@ final class MineralPocketTest {
 
     private static Set<BlockPos> find(GameTestHelper helper, GTOreDefinition vein, String name, BlockState host, long seed) {
         var level = helper.getLevel();
-        var scratch = level.getChunkAt(helper.absolutePos(BlockPos.ZERO)).getSections()[0].copy();
+        // A copied section skips Lithium's random-tick counters. Use the normal empty-section constructor.
+        var scratch = new LevelChunkSection(level.palettedContainerFactory());
         var found = new HashSet<BlockPos>();
         var plan = vein.veinGenerator().generate(level, new XoroshiroRandomSource(seed), vein, CENTER);
         try (var access = new BulkSectionAccess(level)) {

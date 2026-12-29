@@ -47,6 +47,16 @@ final class MineralogyTest {
     private MineralogyTest() {}
 
     static void check(GameTestHelper helper) {
+        try {
+            verify(helper);
+        } catch (RuntimeException failure) {
+            GtoceumCore.LOGGER.error("mineralogy failed", failure);
+            if (failure.getMessage() != null) throw failure;
+            throw new IllegalStateException("mineralogy failed with " + failure, failure);
+        }
+    }
+
+    private static void verify(GameTestHelper helper) {
         helper.assertTrue(OreGenerationProvider.get() instanceof MineralogyAddon, "Mineralogy owns ore generation");
         helper.assertTrue(OreGenerationProvider.get().suppliesDefaultVeins() &&
                         !helper.getLevel().getServer().getPackRepository().getSelectedIds()
