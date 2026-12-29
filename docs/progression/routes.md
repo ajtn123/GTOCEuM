@@ -58,6 +58,12 @@ The memo's 570 base names and 942 industrial names share 30 machine/path pairs. 
 | `material` | GT8 decomposition, autoclaving, hot ingot cooling and selected ore treatments identified by their generated IDs. |
 | `manual` | Additional active parents included by a reviewer. |
 
+The shared Arc Furnace and Assembler also serve unrelated industries. The audit recognizes
+the two arc jobs for anthracene and titanium dioxide nanotubes, the catalyst base and
+generated catalyst assemblies that actually take this base. Core's assembler paths use the
+same Chemistry item as the standalone machines. The remaining arc recycling jobs stay outside
+this scope.
+
 Review `scope.overlaps` when the same path survives in multiple namespaces. The audit keeps both live jobs. `scope.pending` lists unattributed IDs on mixed machines. `scope.excluded` lists paired electrode templates, standalone equipment crafts, extractor recycling with a matching item ID and explicit exclusions. The `outside` counts cover unrelated machines and other work on Assemblers, Macerators, Wiremills and Fluid Solidifiers. Generator tables stay in the snapshot context. Inspect the unfiltered report for other jobs and aliases.
 
 Coverage is provisional while scope decisions remain open. To include a missing family or exclude a non-production job, add `scope` to the review JSON. Each decision requires an active parent on that side and a reason. The two sides are independent. Dispositions and additions are checked against the resulting inventories.

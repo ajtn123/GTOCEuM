@@ -122,8 +122,9 @@ def classify(path, row, installed, ids, processes, machines):
         return 'base' if namespace == GT or machine in COMPACT else 'industrial'
     if namespace in (ADDON, CORE):
         # Both parts handlers name each supported dust at runtime. Avoid picking up unrelated catalyst crafts.
+        # Core's item binding resolves to the addon base even for a Core recipe ID.
         catalyst = machine == 'assembler' and key.endswith('_catalyst') and any(
-            namespace + 'catalyst_base' in entry['choices'] for entry in row['recipe']['inputs'])
+            ADDON + 'catalyst_base' in entry['choices'] for entry in row['recipe']['inputs'])
         if key in SUPPLIES or catalyst:
             return 'industrial' if namespace == ADDON else 'core'
     if namespace == ADDON and machine == 'assembler' and key not in ids['industrial']:

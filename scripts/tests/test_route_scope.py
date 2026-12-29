@@ -82,7 +82,7 @@ class ScopeTests(unittest.TestCase):
             ADDON + 'arc_furnace/titaniumdioxide_nanotube': route('gtceu:arc_furnace'),
             'gtceu:arc_furnace/arc_recycling_gear': route('gtceu:arc_furnace'),
             'assembler/catalyst_base': route('gtceu:assembler'),
-            'assembler/platinum_catalyst': route('gtceu:assembler', 'gtoceum_core:catalyst_base'),
+            'assembler/platinum_catalyst': route('gtceu:assembler', ADDON + 'catalyst_base'),
             ADDON + 'assembler/silver_catalyst': route('gtceu:assembler', ADDON + 'catalyst_base'),
             'assembler/other_catalyst': route('gtceu:assembler', 'gtceu:other'),
         }
