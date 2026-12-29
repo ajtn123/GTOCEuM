@@ -16,11 +16,9 @@ import net.minecraft.world.item.Item;
 public enum CoreReagents implements
         Autoclaving.Inputs,
         BiochemicalReactions.Inputs,
-        Centrifugation.Inputs,
         ChemicalBaths.Inputs,
         ChemicalReactions.Inputs,
         Electroplating.Inputs,
-        Fermentation.Inputs,
         MembraneProcessing.Inputs,
         RareEarthProcessing.Inputs,
         VaporDeposition.Inputs {
@@ -48,9 +46,6 @@ public enum CoreReagents implements
     }
     @Override public MaterialRegistryEntry basicMFPC() { return GTOMaterials.BasicMFPC; }
     @Override public MaterialRegistryEntry bifidobacteriumBreve() { return GTOMaterials.BifidobacteriumBreve; }
-    @Override public MaterialRegistryEntry blood() { return GTOMaterials.Blood; }
-    @Override public MaterialRegistryEntry bloodCells() { return GTOMaterials.BloodCells; }
-    @Override public MaterialRegistryEntry bloodPlasma() { return GTOMaterials.BloodPlasma; }
     @Override public MaterialRegistryEntry brevibacteriumFlavium() { return GTOMaterials.BrevibacteriumFlavium; }
     @Override public MaterialRegistryEntry chargedCaesiumCeriumCobaltIndium() {
         return GTOMaterials.ChargedCaesiumCeriumCobaltIndium;
@@ -119,7 +114,6 @@ public enum CoreReagents implements
     @Override public Item blackDyeMasterbatch() { return GTOItems.BLACK_DYE_MASTERBATCH.asItem(); }
     @Override public Item contaminatedPetriDish() { return GTOItems.CONTAMINATED_PETRI_DISH.asItem(); }
     @Override public Item cyanDyeMasterbatch() { return GTOItems.CYAN_DYE_MASTERBATCH.asItem(); }
-    @Override public Item essence() { return GTOItems.ESSENCE.asItem(); }
     @Override public Item hassiumSeedCrystal() { return GTOItems.HASSIUM_SEED_CRYSTAL.asItem(); }
     @Override public Item highStrengthConcrete() { return GTOBlocks.HIGH_STRENGTH_CONCRETE.asItem(); }
     @Override public Item highlyReflectiveMirror() { return GTOItems.HIGHLY_REFLECTIVE_MIRROR.asItem(); }
@@ -128,7 +122,6 @@ public enum CoreReagents implements
     @Override public Item opticalWafer() { return GTOItems.OPTICAL_WAFER.asItem(); }
     @Override public Item photonCarryingWafer() { return GTOItems.PHOTON_CARRYING_WAFER.asItem(); }
     @Override public Item rawPhotonCarryingWafer() { return GTOItems.RAW_PHOTON_CARRYING_WAFER.asItem(); }
-    @Override public Item redAlgae() { return GTOItems.RED_ALGAE.asItem(); }
     @Override public Item resonatingGem() { return GTOItems.RESONATING_GEM.asItem(); }
     @Override public Item sterilizedPetriDish() { return GTOItems.STERILIZED_PETRI_DISH.asItem(); }
     @Override public Item whiteDyeMasterbatch() { return GTOItems.WHITE_DYE_MASTERBATCH.asItem(); }

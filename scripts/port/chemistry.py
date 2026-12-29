@@ -330,6 +330,7 @@ RETIRED_LOADERS = {
     'classified/FuelRefining.java',
     'classified/ReactionFurnace.java',
     'classified/FluidHeater.java',
+    'classified/Vacuum.java',
     'classified/Desulfurizer.java',
     'classified/HeatExchanger.java',
     'classified/DissolutionTreatment.java',
@@ -432,18 +433,10 @@ CATALOG_REPLACEMENTS = {
         ('ELECTROLYZER_RECIPES', 'xenoauric_fluoroantimonic_acid'),
         ('ELECTROLYZER_RECIPES', 'gold_chloride'),
     },
-    'classified/Vacuum.java': {
-        ('VACUUM_RECIPES', 'liquid_hydrogen'),
-        ('VACUUM_RECIPES', 'liquid_oxygen'),
-        ('VACUUM_RECIPES', 'liquid_nitrogen'),
-        ('VACUUM_RECIPES', 'liquid_ammonia'),
-        ('VACUUM_RECIPES', 'liquid_glacial_air'),
-        ('VACUUM_RECIPES', 'liquid_jupiter_air'),
-    },
     'classified/Centrifuge.java': {
         *(('CENTRIFUGE_RECIPES', path) for path in (
-            'actinium_radium_nitrate_solution', 'clean_bedrock_solution', 'glacial_air', 'jupiter_air',
-            'recycle_basic_mfpc_dust', 'small_apatite_dust', 'superheavyradox',
+            'actinium_radium_nitrate_solution', 'blood', 'blood_plasma', 'clean_bedrock_solution', 'glacial_air',
+            'jupiter_air', 'recycle_basic_mfpc_dust', 'small_apatite_dust', 'superheavyradox',
             'uranium_sulfate_waste_solution', 'water_gas',
         )),
         ('CENTRIFUGE_RECIPES', 'heavily_fluorinated_trinium_solution'),
@@ -460,6 +453,7 @@ CATALOG_REPLACEMENTS = {
     'classified/Fermenting.java': {
         ('FERMENTING_RECIPES', path) for path in (
             'poisonous_potato', 'rotten_flesh', 'nutrient_distillation', 'fermented_biomass',
+            'cloud_seed_concentrated', 'hootch',
         )
     },
     'classified/ChemicalBath.java': {
@@ -617,9 +611,6 @@ def pack_recipes(source, text):
     # Native overrides do not replace the surrounding loader or its helper methods.
     pattern = PACK_RECIPE if source in PROCESSES else re.compile(PACK_RECIPE.pattern + r'\n?')
     text = pattern.sub(keep, text)
-    if source == 'classified/Vacuum.java':
-        # GT8 declares the two remaining metal feeds as liquids.
-        text = text.replace('FluidStorageKeys.MOLTEN', 'FluidStorageKeys.LIQUID')
     if moved:
         raise ValueError(f'Check Chemistry ownership of {source}: {sorted(moved)}')
     if source not in PROCESSES:

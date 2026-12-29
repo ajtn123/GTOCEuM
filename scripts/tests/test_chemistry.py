@@ -229,23 +229,23 @@ class ChemistryIntegrationTests(unittest.TestCase):
         if native.is_file():
             self.assertIn('recipeBuilder("formic_acid")', native.read_text())
 
-    def test_cooling_uses_the_pack_pass_once_and_leaves_metal_casts_in_core(self):
+    def test_cooling_uses_only_the_catalog_and_preserves_neighboring_loaders(self):
         source = 'classified/Vacuum.java'
-        loader = '        Vacuum.init();'
+        self.assertIn(source, chemistry.RETIRED_LOADERS)
+        self.assertNotIn(source, chemistry.CATALOG_REPLACEMENTS)
+        self.assertFalse((RECIPES / source).exists())
+        loader = '        ArcGenerator.init();\n        Vacuum.init();'
         bound = chemistry.bind_process(loader, source)
-        self.assertEqual(bound, '        cc.aoii.chemistry.recipe.Cooling.register(CoreChemistry.book());\n' + loader)
+        self.assertEqual(bound, '        ArcGenerator.init();\n'
+                                '        cc.aoii.chemistry.recipe.Cooling.register(CoreChemistry.book());')
         with self.assertRaisesRegex(ValueError, 'one unbound Vacuum'):
             chemistry.bind_process(bound, source)
-        self.assertIn(bound, (RECIPES / 'classified/$ClassifiedRecipe.java').read_text())
-
-        gas = ''.join(f'        {kind}.recipeBuilder(CoreRecipes.id("{path}"))\n'
-                      '                .duration(20).EUt(7).save(CoreRecipes.output());\n'
-                      for kind, path in sorted(chemistry.CATALOG_REPLACEMENTS[source]))
-        cast = ('        VACUUM_RECIPES.recipeBuilder(CoreRecipes.id("steel"))\n'
-                '                .inputFluids(GTMaterials.StainlessSteel.getFluid(FluidStorageKeys.MOLTEN, 144))\n'
-                '                .save(CoreRecipes.output());\n')
-        self.assertEqual(chemistry.pack_recipes(source, gas + cast), cast.replace('MOLTEN', 'LIQUID'))
-        self.assertNotIn('FluidStorageKeys.MOLTEN', (RECIPES / source).read_text())
+        generated = (RECIPES / 'classified/$ClassifiedRecipe.java').read_text()
+        self.assertIn(bound, generated)
+        self.assertNotIn('        Vacuum.init();', generated)
+        cooling = (ADDON / 'Cooling.java').read_text()
+        self.assertEqual(cooling.count('ReactionRecipes.industrial(book, Group.COOLING)'), 1)
+        self.assertIn('case LIQUID -> FluidStorageKeys.LIQUID', (ADDON / 'ReactionRecipes.java').read_text())
 
     def test_fuel_and_biomass_use_one_route_without_retiring_other_pack_recipes(self):
         for loader, key, retained in (
@@ -261,6 +261,25 @@ class ChemistryIntegrationTests(unittest.TestCase):
         old_fuel = 'rocket_fuel_from_dinitrogen_tetroxide'
         self.assertNotIn(old_fuel, (ADDON / 'base/MixerRecipes.java').read_text())
         self.assertNotIn(old_fuel, (CORE_JAVA / 'api/recipe/CoreRecipes.java').read_text())
+
+    def test_pack_separation_and_fermentation_keep_their_core_neighbors(self):
+        for loader, moved, retained in (
+                ('Centrifuge', ('blood', 'blood_plasma'), 'dragon_element'),
+                ('Fermenting', ('cloud_seed_concentrated', 'hootch'), 'vapor_of_levity')):
+            source = f'classified/{loader}.java'
+            machine = loader.upper() + '_RECIPES'
+            group = chemistry.PROCESSES[source]
+            self.assertNotIn(source, chemistry.RETIRED_LOADERS)
+            self.assertFalse(chemistry.needs_inputs(group))
+            self.assertNotIn('book.recipe(', (ADDON / f'{group}.java').read_text())
+            replacements = chemistry.CATALOG_REPLACEMENTS[source]
+            self.assertTrue({(machine, key) for key in moved} <= replacements)
+            original = ''.join(f'        {kind}.recipeBuilder(CoreRecipes.id("{key}"))\n'
+                               '                .duration(20).EUt(7).save(CoreRecipes.output());\n'
+                               for kind, key in sorted(replacements))
+            neighbors = (RECIPES / source).read_text()
+            self.assertIn((machine, retained), chemistry.PACK_RECIPE.findall(neighbors))
+            self.assertEqual(chemistry.pack_recipes(source, original + neighbors), neighbors)
 
     def test_reaction_furnace_and_its_wet_intermediates_have_one_owner(self):
         self.assertIn('classified/ReactionFurnace.java', chemistry.RETIRED_LOADERS)
@@ -831,7 +850,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
         # The addon replaces these complete GT8 loaders through ReactionRecipes.base.
         for moved in ('RareEarthRecipes', 'PlatGroupMetalsRecipes', 'PetrochemRecipes', 'PolymerRecipes',
                       'AcidRecipes', 'DistillationRecipes', 'LCRCombined', 'NaquadahRecipes', 'GemSlurryRecipes',
-                      'SeparationRecipes'):
+                      'SeparationRecipes', 'TitaniumRecipes'):
             self.assertIn(moved, groups)
             groups.remove(moved)
         self.assertEqual(re.findall(r'(\w+)\.init\(provider\);', new), groups)

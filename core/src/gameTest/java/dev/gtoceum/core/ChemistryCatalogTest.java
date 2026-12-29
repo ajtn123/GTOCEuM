@@ -33,6 +33,7 @@ import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
 import com.gregtechceu.gtceu.common.recipe.condition.CleanroomCondition;
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
+import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.common.chemistry.ChamberInformation;
 import dev.gtoceum.core.common.recipe.condition.DryingCondition;
 import dev.gtoceum.core.common.recipe.condition.GravityCondition;
@@ -54,6 +55,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /** Check actual GT recipes after replacement, including both kinds of native derivative. */
 final class ChemistryCatalogTest {
@@ -76,6 +78,7 @@ final class ChemistryCatalogTest {
         checkElectrodes(h);
         checkExchange(h);
         checkEngraving(h);
+        checkCoverage(h);
         for (var plan : CoreChemistry.catalog().plans()) {
             checkRoute(h, plan, plan.route().equipment());
             if (plan.route().equipment() == Equipment.REACTOR) checkRoute(h, plan, Equipment.LARGE_REACTOR);
@@ -99,9 +102,32 @@ final class ChemistryCatalogTest {
                 h.assertTrue(inlet.size() == 1 && inlet.getFirst().getAmount() > 0
                                 && full % inlet.getFirst().getAmount() == 0, "Invalid distillery feed " + key);
                 // GT chooses a different scale for each cut. Compare like volumes, including solid recovery.
-                checkBatch(h, job, cut.batch(), cut.circuit(), List.of(), full / inlet.getFirst().getAmount());
+                int scale = full / inlet.getFirst().getAmount();
+                var cost = plan.route().cost();
+                h.assertTrue(job.duration == Math.max(1, 2L * cost.ticks() / scale)
+                                && job.getInputEUt().voltage() == Math.max(1, cost.euPerTick() / 4)
+                                && job.data.getBooleanOr(GTRecipe.WAIT_FOR_OUTPUTS, false),
+                        "Wrong time, power or output handling on distillery cut " + key);
+                checkBatch(h, job, cut.batch(), cut.circuit(), List.of(), scale);
             }
         }
+    }
+
+    private static void checkCoverage(GameTestHelper h) {
+        var catalog = CoreChemistry.catalog();
+        boolean soul = CoreRecipes.soulShelf() != null && CoreRecipes.echoGrass() != null;
+        h.assertTrue((catalog.find(Equipment.CRYSTALLIZER, "soul_crystal") != null) == soul,
+                "Soul Crystal growth requires both Echo Grass and the reusable Soul Shelf");
+        // Count concrete batches, including Core's extra flotation treatments. Handwritten is an
+        // authoring method shared by multiple batch types, so counting methods masks some regressions.
+        var counts = catalog.plans().stream().collect(Collectors.groupingBy(
+                p -> p.batch().getClass().getSimpleName(), Collectors.counting()));
+        h.assertTrue(counts.equals(Map.of("Equation", 597L, "Recovery", 533L,
+                        "Formulation", soul ? 240L : 239L, "IsotopeSelection", 5L)),
+                "Unexpected pack reaction batches " + counts);
+        h.assertTrue(catalog.routes(Equipment.REACTOR).size() == 361
+                        && catalog.plans().stream().mapToInt(p -> p.distilleryCuts().size()).sum() == 265,
+                "Unexpected number of native large reactor copies or distillery cuts");
     }
 
     private static void checkExchange(GameTestHelper h) {
@@ -239,8 +265,8 @@ final class ChemistryCatalogTest {
         return job;
     }
 
-    private static void checkRoute(GameTestHelper h, Plan plan, Equipment vessel) {
-        GTRecipeTypeEntry type = switch (vessel) {
+    static GTRecipeTypeEntry type(Equipment vessel) {
+        return switch (vessel) {
             case REACTOR -> GTRecipeTypes.CHEMICAL_RECIPES;
             case LARGE_REACTOR -> GTRecipeTypes.LARGE_CHEMICAL_RECIPES;
             case MIXER -> GTRecipeTypes.MIXER_RECIPES;
@@ -280,10 +306,17 @@ final class ChemistryCatalogTest {
             case FLOTATION_CELL -> GTORecipeTypes.FLOTATING_BENEFICIATION_RECIPES;
             case EVAPORATION_PLANT -> GTORecipeTypes.EVAPORATION_RECIPES;
         };
-        var typeId = type.get().id;
-        var key = plan.route().group() == Group.BASE ? typeId.withSuffix("/" + plan.route().path())
+    }
+
+    static Identifier key(Plan plan, Equipment vessel) {
+        var typeId = type(vessel).get().id;
+        return plan.route().group() == Group.BASE ? typeId.withSuffix("/" + plan.route().path())
                 : GtoceumCore.id(typeId.getPath() + "/" + plan.route().path());
-        var job = recipe(h, type, key);
+    }
+
+    private static void checkRoute(GameTestHelper h, Plan plan, Equipment vessel) {
+        var key = key(plan, vessel);
+        var job = recipe(h, type(vessel), key);
         var route = plan.route();
         int heat = route.coil().resolve(s -> GTRegistries.MATERIALS.getValue(Identifier.parse(s.id())).getBlastTemperature());
         int contact = job.conditions.stream().filter(HeatCondition.class::isInstance)
@@ -306,6 +339,7 @@ final class ChemistryCatalogTest {
                         List.of(route.path().equals("trinium_compound")) : List.of()),
                 "Vacuum or researched tray gate changed for " + key);
         h.assertTrue(plan.reaction().equals(job.data.getStringOr("chemistry_reaction", ""))
+                        && job.data.getBooleanOr(GTRecipe.WAIT_FOR_OUTPUTS, false)
                         && route.direction().name().toLowerCase(Locale.ROOT)
                         .equals(job.data.getStringOr("chemistry_direction", ""))
                         && route.cost().ticks() == job.duration && route.cost().euPerTick() == job.getInputEUt().voltage()
@@ -449,7 +483,7 @@ final class ChemistryCatalogTest {
         return ChemicalHelper.get(prefix, GTRegistries.MATERIALS.getValue(Identifier.parse(substance.id())), count);
     }
 
-    private static FluidStack fluid(Species substance) {
+    static FluidStack fluid(Species substance) {
         var phase = switch (substance.form()) {
             case GAS -> FluidStorageKeys.GAS;
             case LIQUID -> FluidStorageKeys.LIQUID;

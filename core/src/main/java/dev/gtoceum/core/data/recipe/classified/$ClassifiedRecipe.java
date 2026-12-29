@@ -51,7 +51,7 @@ public final class $ClassifiedRecipe {
         Autoclave.init();
         Macerator.init();
         Canner.init();
-        cc.aoii.chemistry.recipe.Centrifugation.register(CoreChemistry.book(), CoreReagents.INSTANCE);
+        cc.aoii.chemistry.recipe.Centrifugation.register(CoreChemistry.book());
         Centrifuge.init();
         cc.aoii.chemistry.recipe.ChemicalBaths.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         ChemicalBath.init();
@@ -76,7 +76,6 @@ public final class $ClassifiedRecipe {
         cc.aoii.chemistry.recipe.Dehydration.register(CoreChemistry.book());
         ArcGenerator.init();
         cc.aoii.chemistry.recipe.Cooling.register(CoreChemistry.book());
-        Vacuum.init();
         cc.aoii.chemistry.recipe.Cracking.register(CoreChemistry.book());
         FluidSolidfication.init();
         FormingPress.init();
@@ -107,7 +106,7 @@ public final class $ClassifiedRecipe {
         OreWasher.init();
         Lathe.init();
         ElectromagneticSeparator.init();
-        cc.aoii.chemistry.recipe.Fermentation.register(CoreChemistry.book(), CoreReagents.INSTANCE);
+        cc.aoii.chemistry.recipe.Fermentation.register(CoreChemistry.book());
         Fermenting.init();
         Pyrolyse.init();
         Loom.init();
