@@ -2369,10 +2369,23 @@ public final class MachinePortTest {
             var charged = ChemicalPhases.ENERGY_STORAGE;
             var membrane = ChemicalHelper.get(GTOTagPrefix.ION_MEMBRANE.get(),
                     GTOMaterials.PolysulfonePolyvinylpyrrolidoneBlend.get());
-            hatch.getInventory().setStackInSlot(0, membrane);
             var logic = cell.getRecipeLogic();
             var power = cell.getEnergyContainer();
             power.changeEnergy(power.getEnergyCapacity());
+            // The smallest graphene charge of antimatter electrolyte would produce over six billion mB
+            // of water. The unscaled templates match, so the controller must reject the pair during search.
+            hatch.getInventory().setStackInSlot(0, ChemicalHelper.get(GTOTagPrefix.ION_MEMBRANE.get(),
+                    GTMaterials.Graphene.get()));
+            fuel.setFluidInTank(0, GTMaterials.NaturalGas.getFluid(1000));
+            water.setFluidInTank(0, GTMaterials.Water.getFluid(2800));
+            medium.setFluidInTank(0, GTOMaterials.AntimatterRedoxFlowBatteryElectrolyte.getFluid(depleted, 1));
+            long initialEnergy = power.getEnergyStored();
+            logic.findAndHandleRecipe();
+            helper.assertTrue(logic.isIdle() && power.getEnergyStored() == initialEnergy &&
+                    fuel.getFluidInTank(0).getAmount() == 1000 && water.getFluidInTank(0).getAmount() == 2800 &&
+                    medium.getFluidInTank(0).getAmount() == 1 && hatch.getInventory().getStackInSlot(0).getDamageValue() == 0,
+                    "An oversized charge must leave the cell, membrane and feeds available for a smaller pair");
+            hatch.getInventory().setStackInSlot(0, membrane);
             // Ethanol gives 18 * 32 EU per 3 mB at the generator, multiplied by 3 under normal rules.
             long density = GTValues.V[GTValues.UEV] / 50;
             int amount = (int) (576000L * 25 * 343 / 100 / density);
