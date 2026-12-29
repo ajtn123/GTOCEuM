@@ -12,13 +12,13 @@ NETHER = 'visit/minecraft:the_nether'
 END = 'visit/minecraft:the_end'
 
 
-def build():
-    graph = load()
-    data = exported('supply-survival')
+def build(folder=None):
+    graph = load(folder)
+    data = exported('supply-survival', folder)
     graph['recipes'].extend(data['recipes'])
     for key in ('requirements', 'craftingYields'):
         graph[key].update(data[key])
-    graph.update(exported('supply-costs'))
+    graph.update(exported('supply-costs', folder))
     graph.update(stations=data['stations'], tools=data['tools'], sources={}, handTools=set(graph['handTools']),
                  items=set(data['items']), destinations=data['bodies'], environment=[OW])
 
@@ -42,7 +42,7 @@ def build():
     stations(graph, source)
     environment(graph, source)
     hosts(graph, source)
-    research(graph, source)
+    research(graph, source, folder)
     controllers(graph)
     power(graph, source)
     return graph
@@ -405,8 +405,8 @@ def hosts(graph, source):
             gates.append(['source/power'])
 
 
-def research(graph, source):
-    data = exported('supply-scans')
+def research(graph, source, folder=None):
+    data = exported('supply-scans', folder)
     crystals = data['crystals']
     scans = data['scans']
     graph['income'] = {}

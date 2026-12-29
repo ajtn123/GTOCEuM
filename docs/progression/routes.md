@@ -45,6 +45,21 @@ By default `--baseline` and `--current` read the staged pair. Either option also
 
 ## Identify the historical chemistry routes
 
+If the old checkout still has its route and survival exports, compare access on both sides.
+Pass the old checkout root to `--baseline-pack`. The tool finds its staged folder from the
+old pack index and reads its own quest chapters, research scans and supplies. It uses
+`routes-before.json` there unless you give `--baseline`. It also enables `--survival` for
+the current installation. Each set of exports must match the corresponding recipe charges.
+
+```bash
+uv run scripts/dev.py audit-routes --chemistry --baseline-pack ../old-pack --review local/decisions.json --output local/access.json
+```
+
+`baselineSurvival` and `survival` include the individual machine copies.
+`accessChanges` lists earlier or later access, newly reachable routes and lost access
+for the reviewed parent pairs. A split has one comparison per successor. Retirements
+and unresolved matches have no successor and remain in the migration review.
+
 Compare the same installation and optional mods on each side. Use the first load of `ae752d34` as the historical baseline. Its GT8 build could carry material data from one load to the next, changing recycling costs and yields. Check reload stability separately with the unfiltered `--check`.
 
 ```powershell

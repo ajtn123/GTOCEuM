@@ -4,7 +4,7 @@ import json
 from collections import Counter, defaultdict
 
 from audit.graph import GT, TIERS, resolve, tier_voltage
-from workspace import PACK, replacing, staged_run
+from workspace import PACK, digest, replacing, staged_run
 
 REPLACEMENTS = ('converted', 'redesigned', 'merged')
 DISPOSITIONS = (*REPLACEMENTS, 'retained', 'retired', 'unresolved')
@@ -288,17 +288,44 @@ def check_reload(diff):
         raise ValueError(f'Production changed across reload: {sample}')
 
 
+def access_changes(previous, current, review):
+    """Compare each reviewed successor separately. Do not guess a match from a similar name or feed."""
+    changes = {}
+    for path, row in review['rows'].items():
+        old = previous[path]['tier']
+        for key in row['to']:
+            new = current[key]['tier']
+            if old == new:
+                continue
+            if old is None or new is None:
+                reason = 'lost' if new is None else 'gained'
+            else:
+                reason = 'earlier' if TIERS.index(new) < TIERS.index(old) else 'later'
+            changes.setdefault(path, {})[key] = dict(before=old, after=new, change=reason)
+    return changes
+
+
 def audit_routes(baseline=None, current=None, machines=(), review=None, output=None, survival=False, check=False,
-                 chemistry=False):
+                 chemistry=False, baseline_pack=None):
     folder = staged_run('gameTestServer')
-    baseline = baseline or folder / 'routes-before.json'
+    chapters = 'config/ftbquests/quests/chapters'
+    previous = folder
+    if baseline_pack:
+        index = baseline_pack / 'pack/index.toml'
+        if not index.is_file() or not (index.parent / chapters).is_dir():
+            raise ValueError(f'Expected a pack checkout with an index and quest chapters at {baseline_pack}')
+        previous = baseline_pack / 'local/pack-runs' / digest(index) / 'gameTestServer'
+        survival = True
+    baseline = baseline or previous / 'routes-before.json'
     current = current or folder / 'routes-after.json'
     if output:
         sources = {path.resolve() for path in (baseline, current, review) if path}
-        for folder in (baseline, current):
-            if folder.is_dir():
-                sources.update((folder / name).resolve() for name in (
-                    'supply-graph.json', 'supply-survival.json', 'supply-costs.json', 'routes-context.json'))
+        folders = [path for path in (baseline, current) if path.is_dir()]
+        if survival:
+            folders.extend((folder, previous))
+        for export in folders:
+            sources.update((export / name).resolve() for name in (
+                'supply-graph.json', 'supply-survival.json', 'supply-costs.json', 'supply-scans.json', 'routes-context.json'))
         if output.resolve() in sources:
             raise ValueError('Use a separate output file for the comparison')
     before, after = snapshot(baseline, machines), snapshot(current, machines)
@@ -332,9 +359,17 @@ def audit_routes(baseline=None, current=None, machines=(), review=None, output=N
         report = dict(machines=sorted(set(machines)), baseline=before, current=after, changes=diff, review=decisions)
         if survival:
             from audit.activities import build
-            report['survival'] = progression(new, build(), PACK / 'config/ftbquests/quests/chapters')
+            report['survival'] = progression(new, build(), PACK / chapters)
             reachable = sum(row['tier'] is not None for row in report['survival'].values())
             print(f'Survival reaches {reachable}/{len(report["survival"])} current recipes including copies')
+            if baseline_pack:
+                evidence = progression(old, build(previous), baseline_pack / 'pack' / chapters)
+                report['baselineSurvival'] = evidence
+                report['accessChanges'] = access_changes(evidence, report['survival'], decisions)
+                moves = Counter(change['change'] for targets in report['accessChanges'].values()
+                                for change in targets.values())
+                print(f'Historical survival reaches {sum(row["tier"] is not None for row in evidence.values())}'
+                      f'/{len(evidence)} recipes including copies. Reviewed access changes: {dict(sorted(moves.items()))}')
         if output:
             with replacing(output) as pending, pending.open('w', newline='\n') as stream:
                 json.dump(report, stream, sort_keys=True, indent=2)

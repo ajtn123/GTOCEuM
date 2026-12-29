@@ -7,8 +7,10 @@ from pathlib import Path
 from unittest.mock import patch
 
 import dev
-from audit.routes import LARGE, REACTOR, STILL, TOWER, check_reload, delta, group_copies, progression, review_routes, snapshot
+from audit.routes import (LARGE, REACTOR, STILL, TOWER, access_changes, check_reload, delta, group_copies, progression,
+                          review_routes, snapshot)
 from verify import gametests
+from workspace import digest
 
 
 def amount(key, quantity=1, chance=10000):
@@ -246,3 +248,46 @@ class RouteTests(unittest.TestCase):
         graph['selectors']['first'] = 5
         with self.assertRaisesRegex(ValueError, 'Staged supply data'):
             progression(jobs, graph, self.folder)
+
+    def test_access_changes_use_only_reviewed_successors(self):
+        previous = {'split': dict(tier='MV'), 'missing': dict(tier=None), 'retired': dict(tier='LV')}
+        current = {'a': dict(tier='LV'), 'b': dict(tier='HV'), 'c': dict(tier=None), 'd': dict(tier='MV')}
+        choices = {'rows': {'split': dict(to=['a', 'b', 'c', 'd']), 'missing': dict(to=['b']), 'retired': dict(to=[])}}
+        changes = access_changes(previous, current, choices)
+        self.assertEqual({k: v['change'] for k, v in changes['split'].items()},
+                         {'a': 'earlier', 'b': 'later', 'c': 'lost'})
+        self.assertEqual(changes['missing']['b'], dict(before=None, after='HV', change='gained'))
+        self.assertNotIn('retired', changes)
+
+    def test_baseline_pack_uses_its_own_graph_and_quests(self):
+        index = self.folder / 'old/pack/index.toml'
+        index.parent.mkdir(parents=True)
+        index.write_text('old')
+        run = self.folder / 'old/local/pack-runs' / digest(index) / 'gameTestServer'
+        run.mkdir(parents=True)
+        for name in ('old', 'new'):
+            path = self.folder / name / 'pack/config/ftbquests/quests/chapters'
+            path.mkdir(parents=True)
+            self.write(path / 'story.json5', dict(quests=[dict(id=name, tasks=[dict(type='item', item={'id': 'dust'})])]))
+        old, new = route(voltage=120), route(voltage=30)
+        self.write(run / 'routes-before.json', dict(context={}, routes={'old': old}))
+        self.write('routes-after.json', dict(context={}, routes={'new': new}))
+        review = self.write('review.json', dict(rows={'old': dict(disposition='converted', to=['new'])}))
+
+        def supply(folder=None):
+            key, row = ('old', old) if folder == run else ('new', new)
+            return dict(requirements={key: row['recipe']}, hosts={REACTOR: {'reactor': 2}},
+                        environment=['ore', 'reactor'], temperatures={}, selectors={}, research={},
+                        recipes=[dict(path=key, inputs=[['ore']], outputs=['dust'])])
+
+        with patch('audit.routes.PACK', self.folder / 'new/pack'), patch('audit.routes.staged_run', return_value=self.folder), \
+                patch('audit.activities.build', side_effect=supply):
+            args = ['audit-routes', '--baseline-pack', str(self.folder / 'old'), '--review', str(review), '--output']
+            with self.assertRaisesRegex(ValueError, 'separate output'):
+                dev.main([*args, str(run / 'supply-scans.json')])
+            result = self.folder / 'reviewed.json'
+            dev.main([*args, str(result)])
+            report = json.loads(result.read_text())
+            self.assertEqual(report['baselineSurvival']['old']['quests'], ['old'])
+            self.assertEqual(report['survival']['new']['quests'], ['new'])
+            self.assertEqual(report['accessChanges']['old']['new'], dict(before='MV', after='LV', change='earlier'))

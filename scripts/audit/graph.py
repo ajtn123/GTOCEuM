@@ -28,15 +28,15 @@ def group(namespace, names):
     return [namespace + name for name in names.split()]
 
 
-def exported(name):
-    path = staged_run('gameTestServer') / f'{name}.json'
+def exported(name, folder=None):
+    path = (folder or staged_run('gameTestServer')) / f'{name}.json'
     if not path.exists():
-        raise ValueError('The current pack has no recipe export. Run dev.ps1 verify-pack first.')
+        raise ValueError(f'Missing {path}. Run dev.ps1 verify-pack in the matching checkout first.')
     return json.loads(path.read_text())
 
 
-def load():
-    return exported('supply-graph')
+def load(folder=None):
+    return exported('supply-graph', folder)
 
 
 def constraints(graph, edge, voltage):

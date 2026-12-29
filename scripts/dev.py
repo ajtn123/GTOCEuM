@@ -138,6 +138,8 @@ def commands():
     command.add_argument('--sources', action='store_true', help='also the kinds of sources')
     command = cli.add('audit-routes', 'audit.routes:audit_routes', 'compare active GT production before and after reload')
     command.add_argument('--baseline', type=Path, help='old routes file or folder of supply exports')
+    command.add_argument('--baseline-pack', type=Path,
+                         help='also trace survival access with the staged exports and quests of this old checkout')
     command.add_argument('--current', type=Path, help='new routes file or folder of supply exports')
     command.add_argument('--machine', dest='machines', action='append', metavar='ID', default=[],
                          help='limit the audit to this recipe type, repeat for more')
