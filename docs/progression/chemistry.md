@@ -29,6 +29,30 @@ three gallium rolls per sludge charge remain independent. The integrated route s
 984,000 EU on this comparison. The split route also makes its intermediate products
 available to other machines.
 
+The [steel reactor test][steel] takes two salt dust and 1,000 mB each of ammonia, water and
+carbon dioxide at 350 K and 300 kPa. The pressure limit changes the bicarbonate step from
+400 ticks at 120 EU/t to 475 ticks at 98 EU/t. That is 46,550 EU for six sodium bicarbonate
+and two ammonium chloride dust. Allow 150 extra ticks for the two charges in one split cycle.
+
+Coils change the bill again. With Eternity coils and no overclocks, both the Cracker and
+Large Cracker draw 96 EU/t for 500 ticks on the slurry stage. That is 48,000 EU instead
+of 240,000 EU. Both still need 1,000 mB of steam and return 16,000 mB of cracked slurry.
+The [same test][coils] checks the Electric Blast Furnace on aluminium with those coils.
+It needs at least 1 EU/t and cannot start on an empty energy hatch.
+
+## Steam cracking
+
+Keep a full 1,000 mB in the heating bath and leave room for both cuts. The
+[Steam Cracker test][steam] runs 42 consecutive naphtha charges at 500 K.
+Each 1,000 mB charge takes 200 ticks and 12,000 mB of steam. The first returns 26 mB
+severe and 374 mB mild. After 40 completions the combined yield stays at 950 mB.
+Running out of feed resets the next charge to 400 mB.
+
+At 693 K the machine takes two charges together. Dropping below the starting temperature
+pauses both without spending more steam, even when the bath could run a new, cooler job.
+Restoring the temperature completes the original split for a total of 24,000 mB of steam.
+Once the job is fully paid, only the outlets need to clear.
+
 ## Brine and distilled water
 
 Each option produces two salt dust per 1,000 mB of fresh salt water. Start the evaporator
@@ -109,6 +133,9 @@ those grades, 40,000 mB costs 59,412,480 EU in 12,704 ticks.
 
 [line]: ../../mods/gregtech-chemistry/src/test/java/cc/aoii/chemistry/reaction/ProductionLineTest.java
 [bauxite]: ../../mods/gregtech-chemistry/src/test/java/cc/aoii/chemistry/reaction/BauxiteReactionsTest.java
+[steel]: ../../core/src/gameTest/java/dev/gtoceum/core/LargeReactorTest.java
+[coils]: ../../core/src/gameTest/java/dev/gtoceum/core/api/pattern/CoilPowerTest.java
+[steam]: ../../core/src/gameTest/java/dev/gtoceum/core/SteamCrackerTest.java
 [choices]: ../../mods/gregtech-chemistry/src/test/java/cc/aoii/chemistry/reaction/FactoryChoicesTest.java
 [audit]: routes.md
 [space]: ../core/space.md#rocket-fuel

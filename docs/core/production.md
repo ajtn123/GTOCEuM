@@ -77,7 +77,20 @@ For four bicarbonate batches at 400 kPa, keep 1,800 mB of high-pressure nitrogen
 
 To speed up B, place a working [vacuum pump](../../mods/gregtech-chemistry/README.md#using-a-vacuum-pump) beside the controller and set B to 80 kPa. Each simultaneous batch in B uses 20 kPa of the pump's capacity. This saves 5% of the base time. The nitrogen reservoir in A stays independent. Automatic pressure in B returns to 100 kPa and releases its share of the pump.
 
-In JEI, hover **Reactor settings** on either reactor recipe to see a supported direction, range and suggested targets. The [chamber panel](../../core/src/main/java/dev/gtoceum/core/common/chemistry/ChamberInformation.java) shows the next batch at your coil rating. Its cost is for one batch before GT modifiers. A paid batch retains its stored operating point. Press **Auto temperature and pressure** to reset both targets while retaining the selected recipe.
+In JEI, hover **Reactor settings** on either reactor recipe to see the direction, range and
+suggested targets. The [chamber panel](../../core/src/main/java/dev/gtoceum/core/common/chemistry/ChamberInformation.java)
+shows the next batch at your coil rating. The base quote scales to your requested batch count
+before discounts and overclocks. Once the chamber takes its feed, **Job total** shows the
+admitted count, working ticks and EU for that job. Changing targets affects the next charge.
+Press **Auto temperature and pressure** to reset both targets while keeping the selected recipe.
+
+**Feed limit** counts complete batches of the scarcest ingredient in the connected physical
+inputs. With 2,500 mB available and 1,000 mB needed per batch, a request for four leaves
+500 mB after two batches. Shared inputs can change before the job starts. Check the tray's
+remaining catalyst uses, pressure or vacuum supply and outlet space separately. Network
+inventories, separate input groups and ambiguous ingredients can show **Exact feed count
+unavailable**. The [stock check](../../core/src/main/java/dev/gtoceum/core/common/chemistry/ChamberStock.java)
+runs every five ticks while that panel is open.
 
 The access link records the first active recipe shown by GT. Pause the other chambers when choosing a step for encapsulation. The full-world [FactoryLines check](../../core/src/gameTest/java/dev/gtoceum/core/api/pattern/FactoryLines.java) uses a real plant, records silica sol, locks a paused batch, blocks a second chamber, saves and restores the controller logic, and removes and reinstalls D's pipe. It counts both exported fluids after each delivery.
 
@@ -98,6 +111,11 @@ recipe makes the wrong product or quantity. For example, a pattern for 216 mB of
 polyethylene needs the polymerizer. The reactor would make only 144 mB with the
 same feed. Restore the matching mode or change the pattern. Removing a pattern
 returns the queued ingredients to ME storage. A paid chamber still owes the original products.
+
+Each worker takes only the complete charges available in its own queue. It can run fewer
+parallels than requested, even when another order holds the rest of the material. Keep the
+selector circuit with its order. A linked proxy stops drawing when its buffer unloads and
+resumes once it reconnects. Hidden wildcard orders remember the pattern that owns the refund.
 
 The pressure check replaces the recording link with a second input hatch. It asks for four batches at 600 kPa with 1,999 mB available. Two should start. It then lowers the supply to 999 mB, reloads the controller and restores 1,000 mB. The expected result is exactly 2,000 mB of dinitrogen tetroxide, with 4,000 mB of unused feed and 1,000 mB of high-pressure nitrogen still present.
 
@@ -176,7 +194,17 @@ The charges set the smallest whole batches. Each side supplies the ions the othe
 
 **Programmable Hatches** (LV to OpV) each form a separate group of inputs. Put both halves of a reaction into the same hatch. A screwdriver switches between plating, electrolysis and following the controller, and sneaking with it shows the choice. Power, membrane and outputs are shared. Other machines see a normal dual hatch. Test: `gto_programmable_inputs`.
 
-**Flow fuel cell.** Charging takes fuel with its reactants on one side and spent electrolyte on the other, a fitting membrane and power. Idle, it can switch to discharging: each batch turns 200 mB of charged electrolyte into energy and 190 mB of spent electrolyte in 200 ticks. The energy of a fuel comes from GregTech's generator recipes at each reload: 38 fluids and metallic hydrogen with six electrolytes. Test: `gto_flow_fuel_cell`.
+**Flow fuel cell.** Charging takes fuel with its reactants on one side, spent electrolyte
+on the other, a fitting membrane and power. The pack has 38 fluid fuels, metallic hydrogen
+and six electrolytes. Each reload reads fuel values from the installed generators. A charge
+must fill at least 1 mB of electrolyte. If the smallest whole batch exceeds a stack's numeric
+limit, the cell skips it without taking feed or wearing the membrane. For example, natural
+gas with graphene and antimatter electrolyte would return over six billion mB of water.
+Try a less dense electrolyte.
+
+Switch to discharge while idle. Each run takes 200 mB of charged electrolyte and returns
+190 mB spent over 200 ticks. Use an output hatch rated for the full discharge rate. The
+`gto_flow_fuel_cell` test covers both directions and a blocked outlet.
 
 **Chemical Energy Devourer.** It takes air through an open intake and 10 mB of lubricant every 72 ticks. From UV, 320 mB of liquid oxygen doubles the power, and 480 mB of dinitrogen tetroxide on top quadruples it. Test: `gto_chemical_energy_devourer`.
 
