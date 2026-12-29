@@ -2,7 +2,7 @@
 import unittest
 
 from audit.factory import (DIMER, NITROGEN, PLANT, PLANT_RESEARCH, PRESSURE_PIPE, SILICA, STRUCTURES,
-                           Factory, checkpoint, plant_shell, route, supply_profile)
+                           Factory, checkpoint, itinerary, plant_shell, reactor_fluids, reactor_shell, route, supply_profile)
 from audit.graph import CORE, GT
 
 
@@ -55,6 +55,74 @@ def plant_graph():
 
 
 class FactoryTest(unittest.TestCase):
+    def test_large_reactor_uses_separate_tanks_with_enough_capacity(self):
+        def amounts(*quantities):
+            return [dict(choices=[f'fluid/product_{i}'], quantity=q) for i, q in enumerate(quantities)]
+
+        job = dict(voltage=120, inputs=amounts(1000, 1000, 1000), outputs=amounts(16000, 2000))
+        bulk = dict(voltage=480, inputs=amounts(9000, 54000), outputs=amounts(1000, 54000, 9000))
+        graph = dict(requirements={'steel': job, 'bulk': bulk}, jobHosts={
+            'steel': {'reactor/steel', 'reactor/lined'}, 'bulk': {'reactor/lined'}})
+        self.assertEqual(reactor_fluids(graph, False)['checked'], 1)
+        self.assertEqual(reactor_fluids(graph, True)['checked'], 2)
+        job['inputs'] = amounts(1, 1, 1, 1)
+        with self.assertRaisesRegex(ValueError, 'steel inputs'):
+            reactor_fluids(graph, False)
+        bulk['outputs'] = amounts(33000, 33000)
+        with self.assertRaisesRegex(ValueError, 'bulk outputs'):
+            reactor_fluids(graph, True)
+
+    def test_large_reactor_relines_without_reusing_the_blast_furnace(self):
+        shell, lined = reactor_shell(False), reactor_shell(True)
+        blast = STRUCTURES['MV']
+        raw = set(blast) | set(shell) | set(lined)
+        graph = dict(environment=['world'], recipes=[], requirements={}, handTools=set(), furnaceTicks={},
+                     assemblerEnergy={}, research={}, items=raw, hosts={}, sources={
+                         'gather': dict(inputs=[['world']], outputs=[*sorted(raw), 'power/2', 'power/3']),
+                         'steel': dict(inputs=[[k] for k in shell], outputs=['reactor/steel']),
+                         'lined': dict(inputs=[[k] for k in lined], outputs=['reactor/lined'])})
+        plan = route(graph, 'HV')
+        factory = Factory(graph)
+        with self.assertRaisesRegex(ValueError, 'before relining'):
+            checkpoint(factory, 'HV / ME', plan, {})
+        steel, _ = checkpoint(factory, 'MV', plan, {})
+        self.assertEqual(sum(blast.values()), 34)  # 3x4x3 with two internal air blocks.
+        self.assertEqual(steel['largeReactor']['parts'].total(), 27)
+        self.assertEqual(steel['reserved'][GT + 'cupronickel_coil_block'], 17)
+        self.assertEqual(steel['reserved'][GT + 'mv_energy_input_hatch'], 2)
+        self.assertEqual(steel['reserved'][GT + 'mv_input_hatch'], 4)
+        self.assertEqual(steel['reserved'][GT + 'mv_output_hatch'], 3)
+        self.assertEqual(steel['reserved'][GT + 'maintenance_hatch'], 2)
+        hv, _ = checkpoint(factory, 'HV / ME', plan, {})
+        self.assertEqual(hv['largeReactor']['parts'].total(), 27)
+        self.assertEqual(hv['largeReactor']['returned'], {GT + 'solid_machine_casing': 15, GT + 'steel_pipe_casing': 1,
+                                                         GT + 'mv_energy_input_hatch': 1})
+        self.assertEqual(hv['reserved'][GT + 'mv_energy_input_hatch'], 1)
+        self.assertEqual(hv['reserved'][GT + 'hv_energy_input_hatch'], 1)
+        self.assertEqual(hv['reserved'][GT + 'hv_input_hatch'], 2)
+        self.assertEqual(hv['reserved'][GT + 'hv_output_hatch'], 1)
+        self.assertEqual(hv['reserved'][GT + 'inert_machine_casing'], 12)
+        self.assertEqual(hv['reserved'][GT + 'solid_machine_casing'], 0)
+        self.assertEqual(hv['carried'][GT + 'solid_machine_casing'], 15)
+        self.assertEqual(hv['carried'][GT + 'large_chemical_reactor'], 1)
+
+    def test_first_cell_follows_the_mv_silicon_bath(self):
+        graph = dict(drives={'1': dict(fuel='fuel', launchCost=1)}, destinations={}, research={})
+        stages = list(itinerary(graph))
+        names = [stage[0] for stage in stages]
+        self.assertLess(names.index('LV tooling'), names.index('MV'))
+        self.assertLess(names.index('MV'), names.index('First cell'))
+        self.assertLess(names.index('First cell'), names.index('HV / ME'))
+        _, tier, _, goals = stages[names.index('First cell')]
+        self.assertEqual(tier, 'MV')
+        self.assertEqual(goals['ae2:item_storage_cell_1k'], 1)
+
+    def test_first_receiver_uses_the_chemistry_coolant(self):
+        graph = dict(drives={'1': dict(fuel='fuel', launchCost=1)}, destinations={}, research={})
+        goals = next(goals for name, _, _, goals in itinerary(graph) if name == 'UXV')
+        self.assertEqual(goals['fluid/gregtech_chemistry:gelid_cryotheum'], 1)
+        self.assertNotIn('fluid/' + CORE + 'gelid_cryotheum', goals)
+
     def test_working_chemical_plant_and_pipe_swaps(self):
         graph = plant_graph()
         plan = route(graph, 'LuV')

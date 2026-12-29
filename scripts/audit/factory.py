@@ -6,7 +6,7 @@ from fractions import Fraction
 from math import ceil
 from pathlib import Path
 
-from audit.activities import build
+from audit.activities import build, reactor_ports
 from audit.graph import CORE, GT, MC, constraints, quantities, resolve, tier_voltage, without_sources
 from audit.survival import milestones, require_keys
 from port import mbs
@@ -19,9 +19,9 @@ COPPER_LINES = {
 STRUCTURES = {
     'LV tooling': {GT + 'lv_bender': 1, GT + 'lv_wiremill': 1, GT + 'programmed_circuit': 2},
     'Bronze': {GT + 'firebricks': 32},
-    'MV': {GT + 'heatproof_machine_casing': 12, GT + 'cupronickel_coil_block': 16,
+    'MV': {GT + 'electric_blast_furnace': 1, GT + 'heatproof_machine_casing': 10, GT + 'cupronickel_coil_block': 16,
            GT + 'mv_energy_input_hatch': 1, GT + 'mv_input_bus': 1, GT + 'mv_output_bus': 1,
-           GT + 'mv_input_hatch': 1, GT + 'mv_muffler_hatch': 1},
+           GT + 'mv_input_hatch': 1, GT + 'mv_output_hatch': 1, GT + 'mv_muffler_hatch': 1, GT + 'maintenance_hatch': 1},
 }
 
 PLANT = CORE + 'chemical_plant'
@@ -32,6 +32,61 @@ PRESSURE_PIPE = 'gregtech_chemistry:high_pressure_pipe_casing'
 NITROGEN = 'fluid/gregtech_chemistry:high_pressure_nitrogen'
 SILICA = 'large_chemical_reactor/silicasol'
 DIMER = GT + 'large_chemical_reactor/dinitrogen_tetroxide_from_dioxide'
+
+
+def reactor_shell(lined):
+    """A 3x3x3 vessel with enough fluid hatches for a single job at its rated tier."""
+    parts = Counter(reactor_ports(lined))
+    walls = 24 - parts.total()  # Controller, central pipe and one touching coil have fixed positions.
+    if walls < 10:
+        raise ValueError('Too many ports for the large reactor')
+    parts[GT + 'large_chemical_reactor'] = parts[GT + 'cupronickel_coil_block'] = 1
+    parts[GT + ('ptfe_pipe_casing' if lined else 'steel_pipe_casing')] = 1
+    parts[GT + ('inert_machine_casing' if lined else 'solid_machine_casing')] = walls
+    return parts
+
+
+def reactor_fluids(graph, lined):
+    """Fit one rated charge, reserving a distinct 1x tank for each feed and each product."""
+    parts = reactor_ports(lined)
+    capacity = {}
+    for side in ('input', 'output'):
+        # FluidHatchPartMachine.getTankCapacity scales its 8-bucket base by 2**tier.
+        capacity[side + 's'] = [8000 << tier for tier, name in ((3, 'hv'), (2, 'mv'))
+                                for _ in range(parts.get(f'{GT}{name}_{side}_hatch', 0))]
+    host = 'reactor/lined' if lined else 'reactor/steel'
+    limit = tier_voltage('HV' if lined else 'MV')
+    checked = 0
+    for path, hosts in graph.get('jobHosts', {}).items():
+        job = graph['requirements'][path]
+        if host not in hosts or job['voltage'] > limit:
+            continue
+        for side, tanks in capacity.items():
+            amounts = sorted((slot['quantity'] for slot in job[side] if slot['choices'][0].startswith('fluid/')),
+                             reverse=True)
+            if len(amounts) > len(tanks) or any(need > tank for need, tank in zip(amounts, tanks)):
+                raise ValueError(f'{host} cannot fit {path} {side}: {amounts} mB in {tanks}')
+        checked += 1
+    return dict(tanks=capacity, checked=checked)
+
+
+def build_reactor(factory, plan, lined):
+    """Reserve a second coil and ports alongside the blast furnace. Return old hardware only after the swap."""
+    shell = reactor_shell(lined)
+    previous = reactor_shell(False) if lined else Counter()
+    blast = Counter(STRUCTURES['MV'])
+    if lined and (blast + previous) - factory.reserved:
+        raise ValueError('Missing steel reactor or blast furnace before relining')
+    parts = blast + shell
+    name = 'reactor/lined' if lined else 'reactor/steel'
+    targets = {**parts, name: 1, 'power/3' if lined else 'power/2': 1}
+    before, opened = factory.stock, factory.unlocked
+    actions = factory.stage(name, plan, targets)
+    returned = previous - shell
+    factory.reserved = (factory.reserved | parts) - returned
+    cost = summarize(factory, actions, before, opened)
+    return actions, dict(parts=shell, installed=shell - previous, returned=returned, eu=cost['eu'], ticks=cost['ticks'],
+                         fluids=reactor_fluids(factory.graph, lined))
 
 
 def plant_shell():
@@ -144,8 +199,9 @@ def build_plant(factory, plan):
 
 
 class Factory:
-    def __init__(self, graph, low_yield=False):
+    def __init__(self, graph, low_yield=False, *, manual_copper=False):
         self.low_yield = low_yield
+        self.manual_copper = manual_copper
         self.graph = graph
         self.edges = {edge['path']: edge for edge in graph['recipes']}
         self.stock = Counter()
@@ -180,7 +236,7 @@ class Factory:
                 chosen = chosen[len(edge['inputs']):]
             # These two single-output jobs can use machines installed in a previous stage.
             # Check the actual selector, machine and power. No new host can fund itself.
-            if path in COPPER_LINES and self.reserved[GT + 'lv_wiremill']:
+            if path in COPPER_LINES and not self.manual_copper and self.reserved[GT + 'lv_wiremill']:
                 path = COPPER_LINES[path]
                 replacement = self.edges[path]
                 if replacement['outputs'] != keys:
@@ -287,7 +343,7 @@ def itinerary(graph):
             goals['elevator/1'] = 1
         if name == 'UXV':
             goals.update({CORE + 'dyson_sphere_launch_silo': 1, CORE + 'dyson_sphere_receiving_station': 1,
-                          CORE + 'dyson_swarm_module': 64, 'fluid/' + CORE + 'gelid_cryotheum': 1})
+                          CORE + 'dyson_swarm_module': 64, 'fluid/gregtech_chemistry:gelid_cryotheum': 1})
         if name == 'Cosmic':
             goals.update({'visit/' + level: 1 for level in graph['destinations']})
             goals.update({prefix + node: 1 for node in graph['research'] for prefix in ('research/', 'discovery/')})
@@ -295,6 +351,8 @@ def itinerary(graph):
         yield name, tier, name == 'ME expansion', goals
         if name == 'LV':
             yield 'LV tooling', tier, False, STRUCTURES['LV tooling']
+        if name == 'MV':
+            # The engraver takes 30 EU/t, but its silicon plate needs the 120 EU/t hot-ingot bath.
             first = ['ae2:' + item for item in ('inscriber', 'item_storage_cell_1k', 'silicon_press',
                      'logic_processor_press', 'engineering_processor_press', 'calculation_processor_press')]
             yield 'First cell', tier, False, dict.fromkeys([*first, 'source/ae_power'], 1)
@@ -373,7 +431,13 @@ def summarize(factory, actions, start, opened, supply=None):
 
 def checkpoint(factory, name, plan, goals, supply=None):
     start, opened = factory.stock, factory.unlocked
-    actions = []
+    actions, reactor = [], None
+    if name == 'MV':
+        # Price the furnace first so the reactor subtotal cannot include the furnace's own ports or coils.
+        actions = factory.stage('MV', plan, STRUCTURES['MV'])
+    if name in ('MV', 'HV / ME'):
+        install, reactor = build_reactor(factory, plan, name == 'HV / ME')
+        actions[:0] = install
     if name == 'LuV':
         actions, plant = build_plant(factory, plan)
         feed = plant['steps'][-1]['firstFeed']
@@ -382,6 +446,8 @@ def checkpoint(factory, name, plan, goals, supply=None):
     # within LuV, retaining its installed parts while building the rest of that stage.
     actions[:0] = factory.stage(name, plan, goals)
     row = summarize(factory, actions, start, opened, supply)
+    if reactor is not None:
+        row['largeReactor'] = reactor
     if name == 'LuV':
         row['chemicalPlant'] = plant
     return row, len(actions)
@@ -398,6 +464,7 @@ def simulate(graph, supply=None):
             graph['defer'][path] = chance - certain
     normal = Factory(graph)
     low = Factory(graph, low_yield=True)
+    manual = None
     rows, previous = [], None
     reachable = set()
     for name, tier, preflight, goals in itinerary(graph):
@@ -410,8 +477,11 @@ def simulate(graph, supply=None):
         if preflight and any('visit/' + level in plan[0] for level, n in graph['destinations'].items() if n):
             raise ValueError('Preflight used planetary access')
         if name == 'LV tooling':
-            manual = Factory(graph)
+            # Compare the same workshop and cell from the same stock. Only the mechanized
+            # branch buys the optional copper tooling. Both branches pay for the MV furnace.
+            manual = Factory(graph, manual_copper=True)
             manual.stock, manual.reserved, manual.unlocked = normal.stock, normal.reserved, normal.unlocked
+            by_hand, with_tooling = [], []
         opened = normal.unlocked
         if name == 'Moon' and 'visit/stellaris:moon' in opened:
             raise ValueError('Moon reached before launch')
@@ -424,14 +494,17 @@ def simulate(graph, supply=None):
         row['halfYieldEU'] = adverse['eu']
         row['halfYieldTicks'] = adverse['ticks']
         row.update(name=name, tier=tier, targets=goals)
+        if manual is not None:
+            with_tooling.append(row)
+            if name != 'LV tooling':
+                by_hand.append(checkpoint(manual, name, plan, goals)[0])
         if name == 'First cell':
-            original, active = manual.stock, manual.unlocked
-            hand = summarize(manual, manual.stage(name, plan, goals), original, active)
             row['copperComparison'] = {}
             for key, count in [('minecraft:raw_copper', lambda r: r['sources']['minecraft:raw_copper']),
                                ('craftGrid', lambda r: sum(r['craftGrid'].values()))]:
-                row['copperComparison'][key] = dict(manual=count(hand), withTooling=count(rows[-1]) + count(row))
-            del manual
+                row['copperComparison'][key] = dict(manual=sum(map(count, by_hand)),
+                                                    withTooling=sum(map(count, with_tooling)))
+            manual = None
         if name == 'Dyson launch' and (row['consumedStock'][CORE + 'dyson_swarm_module'] != 64
                                        or row['batches'] != {'dyson_sphere/a': 1}):
             raise ValueError('First Dyson launch must spend 64 stored modules in one operation')

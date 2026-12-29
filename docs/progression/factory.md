@@ -9,8 +9,9 @@
 | Stages | Contents |
 | --- | --- |
 | Stone, Bronze, ULV | Tools, furnace, boiler, 32 primitive firebricks, a steam vacuum pump. Everything runs on steam. |
-| LV, LV tooling, First cell | An LV motor, then the bender, wiremill and selectors, the four presses and a 1k cell |
-| MV, HV / ME | The Electric Blast Furnace with its coils, casings and hatches, Dark Steel, the ME controls, a bridge pair and two teleportation endpoints |
+| LV, LV tooling | An LV motor, then the bender, wiremill and circuit selectors |
+| MV, First cell | The Electric Blast Furnace, steel Large Chemical Reactor, Dark Steel, the four presses and a 1k cell |
+| HV / ME | The PTFE reactor lining, ME controls, a bridge pair and two teleportation endpoints |
 | Earth orbit, ME expansion, Preflight, Moon | No surveyed world until the first landing. The Moon trip lives on what it carries. |
 | IV, LuV | Rocket Assembler, assembly line, Chemical Plant, the trips for drives 2 to 5 |
 | ZPM, UV, Lift | Computation, the station and orbital factory, the trips of tiers 6 to 8, the first elevator |
@@ -19,13 +20,40 @@
 
 Each new world costs one trip: two launches at its drive tier and 1,200 mB of oxygen. Together that is 104,000 mB of fuel for 26 round trips. Saturn Ring needs a powered NanoMuscle or QuarkTech chestplate on the first visit, the Sun and its orbit QuarkTech.
 
+### Lining the Large Chemical Reactor
+
+The MV workshop keeps the blast furnace installed while it builds a second
+vessel. Each structure has its own controller, two MV item buses, a maintenance
+hatch and an energy input. The furnace also needs a muffler above the center.
+
+| Machine | Casings | Cupronickel coils | Fluid inlets | Fluid outlets |
+| --- | ---: | ---: | --- | --- |
+| MV blast furnace | 10 heatproof | 16 | 1 MV | 1 MV |
+| MV steel reactor | 15 solid and one steel pipe | 1 | 3 MV | 2 MV |
+| Same reactor at HV | 12 inert and one PTFE pipe | 1 | 3 MV and 2 HV | 2 MV and 1 HV |
+
+Three inlets let the steel reactor take carbon dioxide, ammonia and water at
+the same time for sodium bicarbonate. Make the first PTFE in a single-block
+Chemical Reactor at HV. Replace twelve walls with inert casings, the other
+three with extra fluid hatches, the center pipe with PTFE and the power hatch
+with an HV one. The `largeReactor` report records the installed parts, the cost
+of each step and the old parts returned to inventory.
+
+The `fluids` check assigns one tank to each feed and product for **one** batch.
+It fits all 59 steel jobs at MV and all 577 large recipes rated up to HV in
+the lined layout. Some of these need later feeds. A standard MV tank holds
+32,000 mB, an HV one 64,000 mB. A partial lining still has the steel limits.
+The [live test](../../core/src/gameTest/java/dev/gtoceum/core/LargeReactorTest.java)
+checks a steel pipe behind new walls and a single exposed wall during a paid charge.
+
 ### Commissioning the Chemical Plant
 
 The LuV stage builds the researched controller, the shell from the pack's
 [plant pattern](../../core/src/main/resources/gtoceum_core/pattern/chemical_plant.mbs) and
 the seven ports used by the [pressure test](../../core/src/gameTest/java/dev/gtoceum/core/api/pattern/FactoryLines.java).
-It keeps 66 inert casings and 15 cupronickel coils in the plant. The blast furnace keeps its
-own 16 coils and MV inlet. One cyan MV inlet supplies regulated nitrogen to the plant.
+It keeps 66 inert casings and 15 cupronickel coils in the plant. The blast furnace
+and reactor keep their own 17 coils, giving 32 in total. One cyan MV inlet supplies
+regulated nitrogen to the plant.
 
 The `chemicalPlant.steps` entries price the initial build and each upgrade. Each upgrade
 returns a PTFE pipe casing to stock and spends 576 mB of high-pressure nitrogen in the
@@ -65,11 +93,38 @@ The plan checks machines and gates, but not every casing, cable and pipe. It doe
 | Topic | Result | What follows |
 | --- | --- | --- |
 | First LV power | A hot low-pressure solid boiler makes 60 mB in ten ticks, and an LV turbine at 32 EU/t takes 640 mB. Full load would need 11 boilers. | A steam buffer is enough. The first motor takes only 3,000 EU. |
-| Copper | With a bender and wiremill first, the first cell and its workshop take 1,004 raw copper instead of 1,754, and 2,568 crafting steps instead of 3,425. | The machines pay for themselves, so copper needs no discount. |
-| ME network | The 1k cell is an LV item, the controller and bridge pair MV, the teleportation endpoint HV. | Storage can come early. |
+| Copper | The MV workshop and first cell take 4,150 raw copper and 11,670 crafting steps with a bender and wiremill. By hand they take 8,668 raw copper and 17,556 steps. | The saving includes the cost of both machines and their selectors. |
+| ME network | The 1k cell, controller and bridge pair open at MV. The teleportation endpoint opens at HV. | The engraver runs at 30 EU/t. Cooling hot silicon for its plate takes 120 EU/t. |
 | Quantum Bridge | One singularity takes 256,000 cobblestone in the condenser. | Leave it optional for the first storage. |
 | First elevator | The controller is possible at UV, a working lift at UHV. | They are separate goals. |
 | Dyson and endgame | One launch from Earth takes 6,291,456,000 EU in 200 ticks and 512 CWU/t. | Measure a real factory before changing costs. |
+
+## Measuring Chemical Plants
+
+Use `verify-pack --reuse gto_plant_throughput` on a current staged pack. The
+[workload](../../core/src/gameTest/java/dev/gtoceum/core/api/pattern/ChemistryLoadTest.java)
+first feeds one Chemical Plant sixteen silica sol charges. It then builds two floors
+of sixteen Plants, warms each one with a separate charge and runs four measured rounds.
+Each Plant must deliver 144 mB of silica sol and 288 mB of hydrogen per charge.
+
+| Run | Controller calls | Energy spent |
+| --- | ---: | ---: |
+| One Plant, sixteen batches | 1,600 | 12,800,000 EU |
+| 32 Plants, four batches each | 12,800 | 102,400,000 EU |
+| 32 idle Plants, 100 steps | 3,200 | 0 EU |
+
+Look for `Chemistry factory_32` in `local/dev/verify-pack-focused.log`. The log
+gives the server thread's CPU time, elapsed time and allocated bytes. A separate
+line measures the median, 95th percentile and slowest step across all 32 controllers.
+These steps cover controller work and energy accounting. Chunk simulation, rendering
+and network delivery occur outside that measurement. `saveBytes` counts uncompressed
+controller data and `initialSyncBytes` counts the initial client payload.
+The test checks exact material, energy and tick totals. Timings vary by host and warmup.
+
+For a mixed load, run `verify-pack --reuse gto_chamber_acceptance`. The Complex
+runs 68 dimerization charges and four rounds of 68 polymer charges over 640
+steps. The test checks each chamber's output separately and compares the reported
+4,080 EU/t with the changes in stored energy.
 
 ## Sustained load
 
@@ -79,18 +134,18 @@ The plan checks machines and gates, but not every casing, cable and pipe. It doe
 | --- | ---: | ---: | ---: |
 | Hydrogen from drilling | 1,024,000,000 | 7 | 0 |
 | Helium from drilling | 1,024,000,000 | 7 | 0 |
-| Cosmic Element from the MK3 probe | 1,024,000 | 11 | 181 ticks |
-| Rocket fuel from mixing, for both drills | 12,288,000 | 106 | 0 |
-| RP-1 from kerosene | 12,288,000 | 4,222 | 13 ticks |
-| Liquid oxygen | 12,288,000 | 1,583 | 237 ticks |
-| Kerosene | 24,576,000 | 3,958 | 27 ticks |
-| High-pressure oxygen | 12,288,000 | 2,639 | 384 ticks |
+| Cosmic Element from the MK3 probe | 1,024,000 | 11 | 1 tick |
+| Rocket fuel from mixing, for both drills | 12,288,000 | 99 | 1 tick |
+| RP-1 from kerosene | 12,288,000 | 3,935 | 11 ticks |
+| Liquid oxygen | 12,288,000 | 1,476 | 200 ticks |
+| Kerosene | 24,576,000 | 3,689 | 25 ticks |
+| High-pressure oxygen | 12,288,000 | 2,459 | 128 ticks |
 
-Each step gets one batch of lead time plus its head start. The Eye takes 11,331,520,796,280 EU/t on average and still needs a buffer to start. The supply adds 12,177,409,847 EU/t. A batch also uses 49,152,000 mB of coal tar, 245,760 coke dust and 12,288,000 mB of oxygen.
+Each step gets one 1,999-tick batch of lead time plus its head start. The Eye takes 10,560,591,917,694 EU/t on average and still needs a buffer to start. The supply adds 11,348,931,739 EU/t. A batch also uses 49,152,000 mB of coal tar, 245,760 coke dust and 12,288,000 mB of oxygen.
 
-Two other fuels take fewer machines:
+Two alternatives reduce the refining equipment.
 
-- Refining the fuel directly at 6,300 K takes 1,979 lanes and no kerosene or liquid oxygen. It needs carbon dust, coal gas and oxygen.
-- Ordinary rocket fuel takes ten drill lanes per gas and 220 mixer lanes for 20,480,000 mB, made of oxygen and dimethylhydrazine.
+- Refining the fuel directly at 6,300 K takes 1,845 lanes and no kerosene or liquid oxygen. It needs carbon dust, coal gas and oxygen.
+- Ordinary rocket fuel takes ten drill lanes per gas and 205 mixer lanes for 20,480,000 mB, made of oxygen and dimethylhydrazine.
 
 `gto_optical_grid` runs 36 computing arrays with real power and coolant. The [longer run](../DEVELOPMENT.md#tests) covers 12,000 ticks with 600 network splits.

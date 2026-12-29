@@ -8,6 +8,7 @@ import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMachines;
@@ -15,19 +16,21 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
+import com.gregtechceu.gtceu.common.machine.multiblock.part.MaintenanceHatchPartMachine;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/** Run the same locked recipe in both shells with real MV ports. */
+/** Run the factory's MV Solvay line, then keep a locked recipe across the HV retrofit. */
 final class LargeReactorTest {
     private LargeReactorTest() {}
 
-    /** A second pair of fluid ports lets the lined vessel return both synthesis gas components. */
+    /** The gas cycle uses two inlets and two outlets. The MV workshop needs a third inlet for water. */
     static List<BlockPos> assemble(GameTestHelper h, LargeReactorMachine reactor, int tier, boolean lined) {
         var level = h.getLevel();
         reactor.setFrontFacing(Direction.NORTH);
@@ -35,11 +38,9 @@ final class LargeReactorTest {
         var pipe = front.south();
         var ports = new ArrayList<>(List.of(GTMachines.ITEM_IMPORT_BUS[tier], GTMachines.ITEM_EXPORT_BUS[tier],
                 GTMachines.FLUID_IMPORT_HATCH[tier], GTMachines.FLUID_EXPORT_HATCH[tier],
-                GTMachines.ENERGY_INPUT_HATCH[tier], GTMachines.AUTO_MAINTENANCE_HATCH));
-        if (lined) {
-            ports.add(GTMachines.FLUID_IMPORT_HATCH[tier]);
-            ports.add(GTMachines.FLUID_EXPORT_HATCH[tier]);
-        }
+                GTMachines.ENERGY_INPUT_HATCH[tier], GTMachines.MAINTENANCE_HATCH,
+                GTMachines.FLUID_IMPORT_HATCH[tier], GTMachines.FLUID_EXPORT_HATCH[tier]));
+        if (!lined) ports.add(GTMachines.FLUID_IMPORT_HATCH[tier]);
         var walls = new ArrayList<BlockPos>();
         int next = 0;
         for (var mutable : BlockPos.betweenClosed(front.offset(-1, -1, 0), front.offset(1, 1, 2))) {
@@ -59,6 +60,9 @@ final class LargeReactorTest {
             }
         }
         form(h, reactor, lined ? 0 : walls.size(), !lined);
+        for (var part : reactor.getParts()) {
+            if (part instanceof MaintenanceHatchPartMachine hatch) hatch.setMaintenanceProblems((byte) 63);
+        }
         return walls;
     }
 
@@ -66,7 +70,9 @@ final class LargeReactorTest {
         var level = h.getLevel();
         var pipe = reactor.getBlockPos().south();
         var walls = assemble(h, reactor, GTValues.MV, false);
+        h.assertTrue(walls.size() == 15, "The MV factory reserves 15 steel walls and nine ports");
         var logic = (ReactorLogic) reactor.getRecipeLogic();
+        bicarbonate(h, reactor, logic);
         var poly = ChemistryCatalogTest.recipe(h, GTRecipeTypes.LARGE_CHEMICAL_RECIPES,
                 GtoceumCore.id("large_chemical_reactor/polyethylene_from_oxygen"));
         logic.setTargets(600, 300);
@@ -79,9 +85,9 @@ final class LargeReactorTest {
         h.assertTrue(logic.prepareRecipe(bulk) == null, "The dedicated bulk route still needs PTFE");
         var feed = bus(reactor, IO.IN).getInventory().storage;
         var products = bus(reactor, IO.OUT).getInventory().storage;
-        var gas = reactor.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
-                .map(FluidHatchPartMachine.class::cast).filter(p -> p.tank.getHandlerIO() == IO.OUT)
-                .findFirst().orElseThrow().tank;
+        var outlets = ports(reactor, IO.OUT);
+        h.assertTrue(outlets.size() == 2, "Both MV outlets must be available");
+        var gas = outlets.getFirst().tank;
         var magnesite = ChemicalHelper.get(TagPrefix.dust, GTMaterials.Magnesite, 20);
         feed.setStackInSlot(0, magnesite.copy());
         logic.setRecipeLocked(true);
@@ -93,7 +99,7 @@ final class LargeReactorTest {
         h.assertTrue(logic.isWorking() && logic.getLockedRecipe() != null && logic.getLastRecipe().parallels == 4
                         && logic.getLastRecipe().data.getIntOr("vessel_kelvin", 0) == 1400
                         && feed.getStackInSlot(0).isEmpty(), "Pay once for four steel charges");
-        gas.setFluidInTank(0, GTMaterials.Water.getFluid(1000));
+        for (var out : outlets) out.tank.setFluidInTank(0, GTMaterials.Water.getFluid(1000));
         for (int i = 0; i < 500 && !logic.isWaiting(); i++) tick(reactor);
         h.assertTrue(logic.isWaiting() && logic.getProgress() == logic.getMaxProgress()
                         && products.getStackInSlot(0).isEmpty(), "A newly blocked gas outlet must also hold the solids");
@@ -103,9 +109,18 @@ final class LargeReactorTest {
                         && gas.getFluidInTank(0).is(GTMaterials.CarbonDioxide.getFluid())
                         && gas.getFluidInTank(0).getAmount() == 4000, "Deliver the four batches once");
 
+        var powerPos = reactor.getParts().stream().filter(part ->
+                PartAbility.INPUT_ENERGY.isApplicable(part.getDefinition().getBlock())).findFirst().orElseThrow().getBlockPos();
         reactor.invalidateStructure();
-        for (var wall : walls) level.setBlockAndUpdate(wall, GTBlocks.CASING_PTFE_INERT.get().defaultBlockState());
+        level.setBlockAndUpdate(powerPos, GTMachines.ENERGY_INPUT_HATCH[GTValues.HV].get().getBlock().defaultBlockState());
+        for (int i = 0; i < walls.size(); i++) {
+            var block = i < 12 ? GTBlocks.CASING_PTFE_INERT.get() : (i == 12 ? GTMachines.FLUID_EXPORT_HATCH :
+                    GTMachines.FLUID_IMPORT_HATCH)[GTValues.HV].get().getBlock();
+            level.setBlockAndUpdate(walls.get(i), block.defaultBlockState());
+        }
         form(h, reactor, 0, true);
+        h.assertTrue(ports(reactor, IO.IN).size() == 5 && ports(reactor, IO.OUT).size() == 3,
+                "The HV factory replaces three wall positions with additional fluid ports");
         reactor.invalidateStructure();
         level.setBlockAndUpdate(pipe, GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get().defaultBlockState());
         form(h, reactor, 0, false);
@@ -130,8 +145,46 @@ final class LargeReactorTest {
         level.setBlockAndUpdate(walls.getFirst(), GTBlocks.CASING_PTFE_INERT.get().defaultBlockState());
         form(h, reactor, 0, false);
         for (int i = 0; i < 500 && !logic.isIdle(); i++) tick(reactor);
+        int delivered = ports(reactor, IO.OUT).stream().map(port -> port.tank.getFluidInTank(0))
+                .filter(stack -> stack.is(GTMaterials.CarbonDioxide.getFluid())).mapToInt(FluidStack::getAmount).sum();
         h.assertTrue(logic.isIdle() && logic.getLockedRecipe() != null && products.getStackInSlot(0).getCount() == 10
-                        && gas.getFluidInTank(0).getAmount() == 5000, "Relining must resume without new inputs");
+                        && delivered == 5000, "Relining must resume without new inputs");
+    }
+
+    private static List<FluidHatchPartMachine> ports(LargeReactorMachine reactor, IO side) {
+        return reactor.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(port -> port.tank.getHandlerIO() == side).toList();
+    }
+
+    private static void bicarbonate(GameTestHelper h, LargeReactorMachine reactor, ReactorLogic logic) {
+        var in = ports(reactor, IO.IN);
+        var items = bus(reactor, IO.IN).getInventory().storage;
+        var out = bus(reactor, IO.OUT).getInventory().storage;
+        h.assertTrue(in.size() == 3, "The MV workshop needs three distinct reagents");
+        items.setStackInSlot(0, ChemicalHelper.get(TagPrefix.dust, GTMaterials.Salt, 2));
+        in.get(0).tank.setFluidInTank(0, GTMaterials.CarbonDioxide.getFluid(1000));
+        in.get(1).tank.setFluidInTank(0, GTMaterials.Ammonia.getFluid(1000));
+        in.get(2).tank.setFluidInTank(0, GTMaterials.Water.getFluid(1000));
+        logic.setTargets(350, 300);
+        logic.findAndHandleRecipe();
+        h.assertTrue(logic.isWorking() && logic.getLastRecipe().id.equals(
+                        GTCEu.id("large_chemical_reactor/sodium_bicarbonate_from_salt")) && logic.getMaxProgress() == 475
+                        && items.getStackInSlot(0).isEmpty() && in.stream().allMatch(port -> port.tank.isEmpty()),
+                "Pay for one bicarbonate batch at the steel pressure limit");
+        var power = reactor.getEnergyContainer();
+        for (int i = 0; i < 475; i++) {
+            tick(reactor);
+            h.assertTrue(power.getEnergyCapacity() - power.getEnergyStored() == 98,
+                    "The steel bicarbonate charge must draw 98 EU on every tick");
+        }
+        h.assertTrue(logic.isIdle() && ItemStack.matches(out.getStackInSlot(0),
+                        ChemicalHelper.get(TagPrefix.dust, GTMaterials.AmmoniumChloride, 2))
+                        && ItemStack.matches(out.getStackInSlot(1),
+                        ChemicalHelper.get(TagPrefix.dust, GTMaterials.SodiumBicarbonate, 6)),
+                "Recover both Solvay intermediates in order");
+        out.setStackInSlot(0, ItemStack.EMPTY);
+        out.setStackInSlot(1, ItemStack.EMPTY);
+        logic.resetRecipeLogic();
     }
 
     private static void form(GameTestHelper h, LargeReactorMachine reactor, int steelWalls, boolean steelPipe) {

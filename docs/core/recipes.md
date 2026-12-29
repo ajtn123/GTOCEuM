@@ -20,7 +20,8 @@ The [reaction catalog](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemi
 A separate [material pass](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/recipe/MaterialTreatments.java)
 builds recovery routes for the grades present on the server. It covers component splits,
 gem crystallization, hot ingot cooling, reagent baths, dirty and pure dusts, crushed ores,
-magnetic concentrates and sifting. These recipes keep their GT8 IDs. The catalog check
+magnetic concentrates and sifting. There are 2,243 material treatments in the
+pack and 888 with GT8 and Chemistry alone. These recipes keep their GT8 IDs. The catalog check
 uses the installed material registry to test the resulting charges and their machine lookup.
 See the [route audit](../progression/routes.md#verify-standalone-installations) for comparisons
 with GT8 alone.

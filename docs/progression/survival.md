@@ -66,12 +66,13 @@ Treasure chests in dungeons, igloos and shipwrecks can hold copper coins: one to
 
 ## Jobs without a route
 
-62 of core's recipes have no route, and all of them are known. A new one fails the check.
+The survival audit lists 59 Core jobs with no route. It fails on an unclassified gap.
 
 | Jobs | Reason |
 | ---: | --- |
 | 1 | The Magebloom mesh, whose carbon fiber has no source in GTOCore either. Nothing uses the mesh. |
-| 54 | Raw ore of 17 materials without a vein in GTOCore, such as Mithril, Enderium and Vibranium |
+| 36 | Three Integrated Ore Processor programs each for the block and raw forms of the six process materials listed above |
+| 15 | Three programs each for raw Alien Algae, Bloodstone, Starmetal, Uruium and Vibranium |
 | 7 | Items made from command blocks |
 
 Some routes that are easy to miss:
