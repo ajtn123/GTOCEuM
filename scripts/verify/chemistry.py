@@ -11,6 +11,7 @@ from workspace import LOGS, MODS, ROOT, SCRIPTS, gradle, logged
 
 GT = 'gtceu:'
 CHEM = 'gregtech_chemistry:'
+METAL_PREMIX = 'tetrachloroauric_acid_silver_nitrate_premix_solution'
 CONTROLLERS = {CHEM + 'process_plant': 12, CHEM + 'heated_reactor': 4, CHEM + 'electrochemical_cell': 3}
 FUELS = [('combustion_generator', 'ethanol', 1, 6), ('gas_turbine', 'methane', 2, 7)]
 # Keep one example of each builder branch so a missing family cannot make the full scan pass.
@@ -123,6 +124,13 @@ def check_profile(data, chemistry):
             or soda.get('reaction') != ('solvay/soda_ash' if chemistry else None)):
         raise ValueError('Unexpected soda ash charge or chemistry owner')
     if chemistry:
+        # Core alone supplies the silver solution and the amber gold bath. A GT-generated split
+        # would treat each bucket of dilute premix as an entire charge of precious metals.
+        forbidden = {CHEM + 'mixer/' + METAL_PREMIX, CHEM + 'chemical_bath/amber_gold_nano_fusilli',
+                     GT + 'electrolyzer/decomposition_electrolyzing_' + METAL_PREMIX,
+                     GT + 'centrifuge/decomposition_centrifuging__' + METAL_PREMIX}
+        if leaked := forbidden.intersection(jobs.keys() | data.get('inactive', {}).keys()):
+            raise ValueError(f'Unexpected standalone metal premix routes: {sorted(leaked)}')
         unhosted = sorted(path for path, row in jobs.items()
                           if row.get('reaction') and not hosts.get(row['recipe']['machine']))
         if unhosted:

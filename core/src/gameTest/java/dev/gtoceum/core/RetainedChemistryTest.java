@@ -5,6 +5,7 @@ import cc.aoii.chemistry.electrochemistry.IonMembrane;
 import cc.aoii.chemistry.item.ChemicalForms;
 import cc.aoii.chemistry.machine.water.TreatmentSupplies;
 import cc.aoii.chemistry.material.Catalysts;
+import cc.aoii.chemistry.material.InorganicCompounds;
 import cc.aoii.chemistry.material.OrganicCompounds;
 import cc.aoii.chemistry.material.Polymers;
 import cc.aoii.chemistry.material.Solutions;
@@ -13,6 +14,7 @@ import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableFluidTank;
@@ -35,6 +37,7 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.List;
+import java.util.Map;
 
 /** The pack's 33 fixed industrial charges outside ChemicalReactions and the reaction catalog. */
 final class RetainedChemistryTest {
@@ -46,6 +49,7 @@ final class RetainedChemistryTest {
 
     static void check(GameTestHelper h) {
         membranes(h);
+        metalPremix(h);
         specialistInputs(h);
         biochemicalSelection(h);
         water(h);
@@ -104,6 +108,37 @@ final class RetainedChemistryTest {
         h.assertTrue(IonMembrane.of(product) == IonMembrane.of(grade.value()) &&
                         product.getMaxDamage() == IonMembrane.maxDamage(grade.value()),
                 "Wrong membrane durability grade for " + job.id);
+    }
+
+    private static void metalPremix(GameTestHelper h) {
+        var nitrate = recipe(h, GTRecipeTypes.MIXER_RECIPES, "mixer_silver_nitrate_solution", 80, 60);
+        var silver = Solutions.SilverNitrateSolution.getFluid(1000);
+        itemInputs(h, nitrate, List.of(ChemicalHelper.get(TagPrefix.dust, InorganicCompounds.SilverNitrate, 5)));
+        fluids(h, nitrate, List.of(GTMaterials.Water.getFluid(1000)), List.of(silver));
+        var chloride = recipe(h, GTRecipeTypes.CHEMICAL_RECIPES, "chemical_silver_nitrate_solution", 100, 60);
+        itemInputs(h, chloride, List.of(ChemicalHelper.get(TagPrefix.dust, InorganicCompounds.SilverChloride, 2)));
+        fluids(h, chloride, List.of(GTMaterials.NitricAcid.getFluid(1000)),
+                List.of(silver, GTMaterials.HydrochloricAcid.getFluid(1000)));
+        var acid = recipe(h, GTRecipeTypes.CHEMICAL_RECIPES, "chloroauric_acid", 200, 120);
+        itemInputs(h, acid, List.of(new ItemStack(Items.GOLD_INGOT)));
+        fluids(h, acid, List.of(GTMaterials.AquaRegia.getFluid(4000)), List.of(
+                InorganicCompounds.ChloroauricAcid.getFluid(4000), GTMaterials.NitrogenDioxide.getFluid(1000)));
+        for (var source : List.of(nitrate, chloride, acid)) {
+            var input = source.getInputContents(ItemRecipeCapability.CAP).getFirst();
+            h.assertTrue(input.chance() == input.maxChance() && RecipeHelper.getOutputItems(source).isEmpty(),
+                    "The entire metal charge must enter the solution in " + source.id);
+        }
+        var premix = Solutions.TetrachloroauricAcidSilverNitratePremixSolution;
+        var mixer = recipe(h, GTRecipeTypes.MIXER_RECIPES, premix.getId().getPath(), 200, 30);
+        fluids(h, mixer, List.of(silver, InorganicCompounds.ChloroauricAcid.getFluid(1000)),
+                List.of(premix.getFluid(2000)));
+        h.assertTrue(premix.value().hasFlag(MaterialFlags.DISABLE_DECOMPOSITION),
+                "Eight buckets of premix contain only one gold and four silver equivalents");
+        for (var type : List.of(GTRecipeTypes.ELECTROLYZER_RECIPES, GTRecipeTypes.CENTRIFUGE_RECIPES)) {
+            var split = type.get().db().find(Map.of(FluidRecipeCapability.CAP, List.of(premix.getFluid(1000))),
+                    candidate -> true);
+            h.assertTrue(split == null, "A bucket of premix must not yield free metals in " + type.get().id);
+        }
     }
 
     private static void specialistInputs(GameTestHelper h) {
@@ -196,7 +231,7 @@ final class RetainedChemistryTest {
         }
     }
 
-    private static void items(GameTestHelper h, GTRecipe job, List<ItemStack> feeds, ItemStack product) {
+    private static void itemInputs(GameTestHelper h, GTRecipe job, List<ItemStack> feeds) {
         var slots = job.getInputContents(ItemRecipeCapability.CAP);
         h.assertTrue(slots.size() == feeds.size(), "Wrong item inputs for " + job.id);
         for (int i = 0; i < feeds.size(); i++) {
@@ -205,6 +240,10 @@ final class RetainedChemistryTest {
             h.assertTrue(!stack.isEmpty() && ingredient.count() == stack.getCount() && ingredient.test(stack),
                     "Wrong input " + i + " in " + job.id);
         }
+    }
+
+    private static void items(GameTestHelper h, GTRecipe job, List<ItemStack> feeds, ItemStack product) {
+        itemInputs(h, job, feeds);
         var outputs = RecipeHelper.getOutputItems(job);
         h.assertTrue(outputs.size() == 1 && !product.isEmpty() && ItemStack.matches(product, outputs.getFirst()),
                 "Wrong product for " + job.id);

@@ -5,7 +5,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 import dev
-from verify.chemistry import CATALYST_TICKS, CHEM, GENERATED_EXAMPLES, GT, MEMBRANES, check_profile, run_profile
+from verify.chemistry import (CATALYST_TICKS, CHEM, GENERATED_EXAMPLES, GT, MEMBRANES, METAL_PREMIX, check_profile,
+                              run_profile)
 
 
 def installation(chemistry):
@@ -146,6 +147,16 @@ class StandaloneTests(unittest.TestCase):
             del jobs[GT + 'electrolyzer/decomposition_electrolyzing_' + ('1_octene' if chemistry else 'salt')]
             with self.assertRaisesRegex(ValueError, 'Missing generated treatments'):
                 check_profile(data, chemistry)
+
+    def test_premix_requires_the_pack_and_has_no_automatic_metal_return(self):
+        for path in (CHEM + 'mixer/' + METAL_PREMIX, CHEM + 'chemical_bath/amber_gold_nano_fusilli',
+                     GT + 'electrolyzer/decomposition_electrolyzing_' + METAL_PREMIX,
+                     GT + 'centrifuge/decomposition_centrifuging__' + METAL_PREMIX):
+            data = installation(True)
+            machine = path.replace(CHEM, GT).split('/')[0]
+            data['routes'][path] = dict(recipe=dict(machine=machine), waitForOutputs=True)
+            with self.subTest(path), self.assertRaisesRegex(ValueError, 'metal premix'):
+                check_profile(data, True)
 
     def test_same_count_substitutions_fail(self):
         def failures(data):
