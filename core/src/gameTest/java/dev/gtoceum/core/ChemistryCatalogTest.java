@@ -80,6 +80,7 @@ final class ChemistryCatalogTest {
         checkExchange(h);
         checkEngraving(h);
         checkCoverage(h);
+        RetainedChemistryTest.check(h);
         if (net.neoforged.fml.ModList.get().isLoaded("stellaris")) checkDriveFuels(h);
         for (var plan : CoreChemistry.catalog().plans()) {
             checkRoute(h, plan, plan.route().equipment());

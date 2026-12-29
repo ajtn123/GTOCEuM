@@ -252,6 +252,7 @@ public final class MachinePortTest {
                     MachinePortTest::checkGreenhouse);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_processing_tanks"),
                     MachinePortTest::checkProcessingTanks);
+            tests.register(GtoceumCore.id("gto_membrane_bath"), RetainedChemistryTest::bath);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_pigment_mixer"),
                     MachinePortTest::checkPigmentMixer);
             tests.register(GtoceumCore.id("gto_harmony_bulk"), HarmonyBulkTest::run);

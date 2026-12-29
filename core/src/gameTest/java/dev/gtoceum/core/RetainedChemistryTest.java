@@ -1,0 +1,224 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core;
+
+import cc.aoii.chemistry.electrochemistry.IonMembrane;
+import cc.aoii.chemistry.item.ChemicalForms;
+import cc.aoii.chemistry.machine.water.TreatmentSupplies;
+import cc.aoii.chemistry.material.Catalysts;
+import cc.aoii.chemistry.material.OrganicCompounds;
+import cc.aoii.chemistry.material.Polymers;
+import cc.aoii.chemistry.material.Solutions;
+import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
+import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
+import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
+import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableFluidTank;
+import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeHandlerList;
+import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
+import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
+import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import com.gregtechceu.gtceu.common.recipe.condition.CleanroomCondition;
+import com.gregtechceu.gtceu.utils.DummyRecipeUtils.DummyItemHandler;
+import com.gregtechceu.gtceu.utils.DummyRecipeUtils.DummyRecipeCapabilityHolder;
+import dev.gtoceum.core.common.data.GTORecipeTypes;
+import dev.gtoceum.core.common.recipe.CoreReagents;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.fluids.FluidStack;
+
+import java.util.List;
+
+/** The pack's 33 fixed industrial charges outside ChemicalReactions and the reaction catalog. */
+final class RetainedChemistryTest {
+    private RetainedChemistryTest() {}
+
+    static void bath(GameTestHelper h) {
+        MembraneBathTest.run(h);
+    }
+
+    static void check(GameTestHelper h) {
+        membranes(h);
+        specialistInputs(h);
+        biochemicalSelection(h);
+        water(h);
+    }
+
+    private static GTRecipe recipe(GameTestHelper h, GTRecipeTypeEntry type, String path, int ticks, int power) {
+        var key = GtoceumCore.id(type.get().id.getPath() + "/" + path);
+        var job = ChemistryCatalogTest.recipe(h, type, key);
+        h.assertTrue(job.duration == ticks && job.getInputEUt().voltage() == power && job.getInputEUt().amperage() == 1,
+                "Wrong cost for " + key);
+        for (var cap : List.of(ItemRecipeCapability.CAP, FluidRecipeCapability.CAP)) {
+            h.assertTrue(job.getOutputContents(cap).stream().allMatch(c -> c.chance() == c.maxChance()),
+                    "Expected guaranteed products for " + key);
+        }
+        return job;
+    }
+
+    private static void membranes(GameTestHelper h) {
+        var sponge = Items.SPONGE;
+        var nafion = CoreReagents.INSTANCE.nafion();
+        var aerographene = CoreReagents.INSTANCE.aerographene();
+        var alloy = Catalysts.RhodiumRheniumNaquadahCatalyst;
+        membrane(h, Polymers.SDBHICResin, alloy, sponge);
+        membrane(h, Polymers.Polypyrrole, alloy, sponge);
+        membrane(h, Polymers.PolyvinylideneFluoride, GTMaterials.Silver, sponge);
+        membrane(h, GTMaterials.Polytetrafluoroethylene, GTMaterials.Nickel, sponge);
+        membrane(h, GTMaterials.Graphene, GTMaterials.Platinum, sponge);
+        membrane(h, Polymers.PolousPolyolefinSulfonate, Polymers.TitaniumDioxideNanotubes, sponge);
+        membrane(h, Polymers.PerfluorosulfonicAcidPolytetrafluoroethyleneCopolymer, alloy, sponge);
+        membrane(h, Polymers.PolyacrylicAcid, GTMaterials.Palladium, sponge);
+        membrane(h, Polymers.PolyvinylAlcohol, CoreReagents.INSTANCE.nanoScaleTungsten(), sponge);
+        membrane(h, Polymers.CeOxPolyDopamineReinforcedPolytetrafluoroethylene, GTMaterials.Hafnium, nafion);
+        membrane(h, Polymers.NanocrackRegulatedSelfHumidifyingCompositeMaterial,
+                Catalysts.RhodiumTriphenylphosphineChloride, nafion);
+        membrane(h, Polymers.SulfonatedPolyetherEtherKetone, Polymers.BisCyclopentadienylHafniumOxide, aerographene);
+        membrane(h, Polymers.Polyacrylamide, Polymers.BisCyclopentadienylHafniumOxide, aerographene);
+        membrane(h, Polymers.BoronOxygenFramework, CoreReagents.INSTANCE.nanoScaleRhenium(), nafion);
+        membrane(h, Polymers.Polyimide, GTMaterials.Copper, aerographene);
+        membrane(h, GTMaterials.Polybenzimidazole, Catalysts.CoAcAbCatalyst, aerographene);
+        membrane(h, Polymers.Polysulfone, CoreReagents.INSTANCE.amberGoldNanoFusilli(), nafion);
+        membrane(h, Polymers.PolysulfonePolyvinylpyrrolidoneBlend, Catalysts.DMAP, nafion);
+        membrane(h, Polymers.BPDCNiPPYHydrogel, Catalysts.DMAP, nafion);
+        membrane(h, Polymers.MetallochaperoneBiomaterial, CoreReagents.INSTANCE.protonPumpATPSynthase(), nafion);
+    }
+
+    private static void membrane(GameTestHelper h, MaterialRegistryEntry grade, MaterialRegistryEntry catalyst, Item base) {
+        var job = recipe(h, GTRecipeTypes.ASSEMBLER_RECIPES, grade.getId().getPath() + "_ion_membrane", 600, 8168);
+        var product = ChemicalHelper.get(ChemicalForms.ION_MEMBRANE, grade);
+        var support = ChemicalHelper.get(ChemicalForms.CATALYST, catalyst);
+        var backing = new ItemStack(base);
+        boolean cast = grade == Polymers.Polyimide;
+        items(h, job, cast ? List.of(support, backing) :
+                List.of(ChemicalHelper.get(TagPrefix.foil, grade, 16), support, backing), product);
+        var binder = base == Items.SPONGE ? GTMaterials.Polycaprolactam : Polymers.Polyimide;
+        fluids(h, job, List.of(binder.getFluid(cast ? 576 : 144)), List.of());
+        h.assertTrue(IonMembrane.of(product) == IonMembrane.of(grade.value()) &&
+                        product.getMaxDamage() == IonMembrane.maxDamage(grade.value()),
+                "Wrong membrane durability grade for " + job.id);
+    }
+
+    private static void specialistInputs(GameTestHelper h) {
+        var nafion = nafion(h);
+        items(h, nafion, List.of(membraneFeed(), amprosium()), new ItemStack(CoreReagents.INSTANCE.nafion()));
+        fluids(h, nafion, List.of(GTMaterials.SulfuricAcid.getFluid(1000), GTMaterials.DistilledWater.getFluid(1000)),
+                List.of());
+        h.assertTrue(nafion.conditions.size() == 1 && nafion.conditions.getFirst() instanceof CleanroomCondition room
+                        && room.getCleanroom() == CleanroomType.CLEANROOM,
+                "Nafion requires the ordinary cleanroom");
+
+        var amber = recipe(h, GTRecipeTypes.CHEMICAL_BATH_RECIPES, "amber_gold_nano_fusilli", 600, 7680);
+        items(h, amber, List.of(ChemicalHelper.get(TagPrefix.dust, OrganicCompounds.SodiumCitrate)),
+                ChemicalHelper.get(TagPrefix.dust, CoreReagents.INSTANCE.amberGoldNanoFusilli(), 2));
+        fluids(h, amber, List.of(Solutions.TetrachloroauricAcidSilverNitratePremixSolution.getFluid(1000),
+                OrganicCompounds.Dimethylformamide.getFluid(1000)), List.of());
+        var solvent = amber.getInputContents(FluidRecipeCapability.CAP).getLast();
+        h.assertTrue(solvent.chance() == 1000 && solvent.maxChance() == 10000, "Changed solvent consumption roll");
+
+        var pvd = recipe(h, GTORecipeTypes.PHYSICAL_VAPOR_DEPOSITION_RECIPES, "tritium_nanonet_layer_dust", 200, 30000);
+        items(h, pvd, List.of(ChemicalHelper.get(TagPrefix.wireFine, Polymers.CarbonNanotubes)),
+                ChemicalHelper.get(TagPrefix.dust, CoreReagents.INSTANCE.tritiumNanonetLayer()));
+        fluids(h, pvd, List.of(GTMaterials.Tritanium.getFluid(144)), List.of());
+        var wire = pvd.getInputContents(ItemRecipeCapability.CAP).getFirst();
+        h.assertTrue(wire.chance() == 8976 && wire.maxChance() == 10000, "Changed fine-wire consumption roll");
+    }
+
+    static GTRecipe nafion(GameTestHelper h) {
+        return recipe(h, GTRecipeTypes.CHEMICAL_BATH_RECIPES, "nafion", 1200, GTValues.VA[GTValues.UV]);
+    }
+
+    static ItemStack membraneFeed() {
+        return ChemicalHelper.get(ChemicalForms.ION_MEMBRANE, Polymers.PerfluorosulfonicAcidPolytetrafluoroethyleneCopolymer);
+    }
+
+    static ItemStack amprosium() {
+        return ChemicalHelper.get(TagPrefix.dustSmall, CoreReagents.INSTANCE.amprosium());
+    }
+
+    private static void biochemicalSelection(GameTestHelper h) {
+        var type = GTORecipeTypes.BIOCHEMICAL_REACTION_RECIPES;
+        var wet = recipe(h, type, "malic_acid", 400, 1920);
+        var dry = recipe(h, type, "succinic_acid_dust", 200, 480);
+        var tool = ChemicalHelper.get(TagPrefix.dust, CoreReagents.INSTANCE.eschericiaColi());
+        var sugar = ChemicalHelper.get(TagPrefix.dust, GTMaterials.Sugar);
+        items(h, wet, List.of(tool, sugar), ChemicalHelper.get(TagPrefix.dust, OrganicCompounds.MalicAcid));
+        fluids(h, wet, List.of(GTMaterials.Water.getFluid(1000)), List.of(GTMaterials.Hydrogen.getFluid(1000)));
+        items(h, dry, List.of(sugar.copyWithCount(24), tool),
+                ChemicalHelper.get(TagPrefix.dust, OrganicCompounds.SuccinicAcid, 14));
+        fluids(h, dry, List.of(), List.of());
+        var inputs = wet.getInputContents(ItemRecipeCapability.CAP);
+        h.assertTrue(inputs.getFirst().chance() == 0 && inputs.getLast().chance() == inputs.getLast().maxChance()
+                        && dry.getInputContents(ItemRecipeCapability.CAP).stream().allMatch(c -> c.chance() == c.maxChance()),
+                "Only the wet route retains the first dust");
+
+        // Query the loaded tree without an ID filter. Both item orders must work without a circuit.
+        for (int slot : List.of(0, 1)) {
+            var bus = new DummyItemHandler(IO.IN, 2);
+            var tank = new NotifiableFluidTank(1, 1000, IO.IN);
+            var holder = new DummyRecipeCapabilityHolder(RecipeHandlerList.of(IO.IN, bus, tank),
+                    RecipeHandlerList.of(IO.OUT, new DummyItemHandler(IO.OUT, 1), new NotifiableFluidTank(1, 1000, IO.OUT)));
+            bus.storage.setStackInSlot(slot, tool.copy());
+            bus.storage.setStackInSlot(1 - slot, sugar.copy());
+            var db = type.get().db();
+            tank.setFluidInTank(0, GTMaterials.Water.getFluid(999));
+            h.assertTrue(db.find(holder) == null, "A short wet charge cannot select either recipe");
+            tank.setFluidInTank(0, GTMaterials.Water.getFluid(1000));
+            h.assertTrue(wet.equals(db.find(holder)) && !RecipeHelper.matchRecipe(holder, dry).isSuccess(),
+                    "The wet charge must select malic acid alone");
+            tank.setFluidInTank(0, FluidStack.EMPTY);
+            bus.storage.setStackInSlot(1 - slot, sugar.copyWithCount(23));
+            h.assertTrue(db.find(holder) == null, "A short dry charge cannot select either recipe");
+            bus.storage.setStackInSlot(1 - slot, sugar.copyWithCount(24));
+            h.assertTrue(dry.equals(db.find(holder)) && !RecipeHelper.matchRecipe(holder, wet).isSuccess(),
+                    "The dry charge must select succinic acid alone");
+        }
+    }
+
+    private static void water(GameTestHelper h) {
+        var evaporation = recipe(h, GTORecipeTypes.EVAPORATION_RECIPES, "salt_water", 600, 30);
+        fluids(h, evaporation, List.of(GTMaterials.Water.getFluid(50000)), List.of(GTMaterials.SaltWater.getFluid(1000)));
+        var input = GTMaterials.Water.getFluid();
+        int tier = 0;
+        for (String path : List.of("a", "b", "c", "d", "e", "f", "g", "h")) {
+            var job = recipe(h, GTORecipeTypes.WATER_PURIFICATION_PLANT_RECIPES, path, 2400, 0);
+            var output = TreatmentSupplies.grade(++tier);
+            h.assertTrue(!job.hasTick() && job.data.getIntOr("tier", 0) == tier, "Wrong stage preview " + job.id);
+            fluids(h, job, List.of(new FluidStack(input, 1000)), List.of(new FluidStack(output, 900)));
+            input = output;
+        }
+    }
+
+    private static void items(GameTestHelper h, GTRecipe job, List<ItemStack> feeds, ItemStack product) {
+        var slots = job.getInputContents(ItemRecipeCapability.CAP);
+        h.assertTrue(slots.size() == feeds.size(), "Wrong item inputs for " + job.id);
+        for (int i = 0; i < feeds.size(); i++) {
+            var stack = feeds.get(i);
+            var ingredient = ItemRecipeCapability.CAP.of(slots.get(i).content());
+            h.assertTrue(!stack.isEmpty() && ingredient.count() == stack.getCount() && ingredient.test(stack),
+                    "Wrong input " + i + " in " + job.id);
+        }
+        var outputs = RecipeHelper.getOutputItems(job);
+        h.assertTrue(outputs.size() == 1 && !product.isEmpty() && ItemStack.matches(product, outputs.getFirst()),
+                "Wrong product for " + job.id);
+    }
+
+    private static void fluids(GameTestHelper h, GTRecipe job, List<FluidStack> feeds, List<FluidStack> products) {
+        var inputs = RecipeHelper.getInputFluids(job);
+        var outputs = RecipeHelper.getOutputFluids(job);
+        h.assertTrue(inputs.size() == feeds.size() && outputs.size() == products.size(), "Wrong tanks for " + job.id);
+        for (int i = 0; i < inputs.size(); i++) {
+            h.assertTrue(FluidStack.matches(feeds.get(i), inputs.get(i)), "Wrong tank " + i + " in " + job.id);
+        }
+        for (int i = 0; i < outputs.size(); i++) {
+            h.assertTrue(FluidStack.matches(products.get(i), outputs.get(i)), "Wrong return " + i + " in " + job.id);
+        }
+    }
+}
