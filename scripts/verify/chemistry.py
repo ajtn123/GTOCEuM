@@ -97,6 +97,15 @@ def check_profile(data, chemistry):
             raise ValueError(f'No host for {path}')
         return row
 
+    if chemistry:
+        # Core alone supplies the silver solution and the amber gold bath. A GT-generated split
+        # would treat each bucket of dilute premix as an entire charge of precious metals.
+        forbidden = {CHEM + 'mixer/' + METAL_PREMIX, CHEM + 'chemical_bath/amber_gold_nano_fusilli',
+                     GT + 'electrolyzer/decomposition_electrolyzing_' + METAL_PREMIX,
+                     GT + 'centrifuge/decomposition_centrifuging__' + METAL_PREMIX}
+        if leaked := forbidden.intersection(jobs.keys() | data.get('inactive', {}).keys()):
+            raise ValueError(f'Unexpected standalone metal premix routes: {sorted(leaked)}')
+
     def generated(paths):
         return {path for path in paths if path.startswith(GT) and GENERATED.fullmatch(path[len(GT):])}
 
@@ -113,6 +122,8 @@ def check_profile(data, chemistry):
         row = job(path)
         if row['recipe']['machine'] != path.split('/')[0] or row.get('waitForOutputs') is not True:
             raise ValueError(f'Wrong machine or missing output protection for {path}')
+        if chemistry and (row.get('reaction') != 'material/' + path[len(GT):] or row.get('direction') != 'forward'):
+            raise ValueError(f'Wrong material treatment owner or direction for {path}')
 
     # This base job is available under one GT ID in either installation, with the same material balance.
     soda = job(GT + 'electrolyzer/soda_ash_from_bicarbonate')
@@ -124,13 +135,6 @@ def check_profile(data, chemistry):
             or soda.get('reaction') != ('solvay/soda_ash' if chemistry else None)):
         raise ValueError('Unexpected soda ash charge or chemistry owner')
     if chemistry:
-        # Core alone supplies the silver solution and the amber gold bath. A GT-generated split
-        # would treat each bucket of dilute premix as an entire charge of precious metals.
-        forbidden = {CHEM + 'mixer/' + METAL_PREMIX, CHEM + 'chemical_bath/amber_gold_nano_fusilli',
-                     GT + 'electrolyzer/decomposition_electrolyzing_' + METAL_PREMIX,
-                     GT + 'centrifuge/decomposition_centrifuging__' + METAL_PREMIX}
-        if leaked := forbidden.intersection(jobs.keys() | data.get('inactive', {}).keys()):
-            raise ValueError(f'Unexpected standalone metal premix routes: {sorted(leaked)}')
         unhosted = sorted(path for path, row in jobs.items()
                           if row.get('reaction') and not hosts.get(row['recipe']['machine']))
         if unhosted:

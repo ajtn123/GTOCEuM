@@ -8,6 +8,8 @@ import cc.aoii.chemistry.item.ChemicalForms;
 import cc.aoii.chemistry.machine.ProcessMachines;
 import cc.aoii.chemistry.machine.Refinery;
 import cc.aoii.chemistry.machine.VesselCondition;
+import cc.aoii.chemistry.recipe.MaterialTreatments;
+import cc.aoii.chemistry.recipe.ReactionRecipes;
 import cc.aoii.chemistry.reaction.Batch;
 import cc.aoii.chemistry.reaction.HeatRecovery;
 import cc.aoii.chemistry.reaction.Recovery;
@@ -86,7 +88,7 @@ final class ChemistryCatalogTest {
         // A single server boot should identify every broken family, including dependent copies.
         int failures = 0;
         GameTestException first = null;
-        for (var plan : CoreChemistry.catalog().plans()) {
+        for (var plan : ReactionRecipes.plans(CoreChemistry.catalog())) {
             try {
                 checkPlan(h, plan);
             } catch (GameTestException failure) {
@@ -136,6 +138,19 @@ final class ChemistryCatalogTest {
 
     private static void checkCoverage(GameTestHelper h) {
         var catalog = CoreChemistry.catalog();
+        var materials = MaterialTreatments.catalog();
+        for (var machine : List.of(Equipment.THERMAL_CENTRIFUGE, Equipment.CENTRIFUGE, Equipment.ELECTROLYZER,
+                Equipment.ELECTROMAGNETIC_SEPARATOR, Equipment.SIFTER, Equipment.CHEMICAL_BATH,
+                Equipment.VACUUM_FREEZER, Equipment.AUTOCLAVE)) {
+            h.assertTrue(!materials.routes(machine).isEmpty(), "Missing generated treatments for " + machine);
+        }
+        for (var plan : materials.plans()) {
+            var route = plan.route();
+            String path = key(plan, route.equipment()).getPath();
+            h.assertTrue(plan.batch() instanceof Recovery && plan.reaction().equals("material/" + path)
+                            && catalog.find(route.equipment(), route.path()) == null,
+                    "Generated material job needs a unique GT8 path and explicit recovery " + path);
+        }
         boolean soul = CoreRecipes.soulShelf() != null && CoreRecipes.echoGrass() != null;
         h.assertTrue((catalog.find(Equipment.CRYSTALLIZER, "soul_crystal") != null) == soul,
                 "Soul Crystal growth requires both Echo Grass and the reusable Soul Shelf");
@@ -283,7 +298,7 @@ final class ChemistryCatalogTest {
                 h.assertTrue(reagent.chance() == 0 && ingredient.count() == tool.getCount() && ingredient.test(tool),
                         "Missing reusable electrode material in " + key);
             }
-            checkSolids(h, job, program.inputs(), program.outputs(), Map.of(), List.of(), tool.isEmpty() ? 0 : 1, 1);
+            checkSolids(h, job, program.inputs(), program.outputs(), Map.of(), List.of(), 0, tool.isEmpty() ? 0 : 1, 1);
         }
     }
 
@@ -441,12 +456,13 @@ final class ChemistryCatalogTest {
             h.assertTrue(item.chance() == 0 && !expected.isEmpty() && ingredient.test(expected)
                     && ingredient.count() == catalyst.amount(), "Wrong reusable catalyst in " + job.id);
         }
-        checkSolids(h, job, batch.inputs(), batch.outputs(), batch.inputChances(), batch.rolls(), in, factor);
+        checkSolids(h, job, batch.inputs(), batch.outputs(), batch.inputChances(), batch.rolls(),
+                batch.trailingSolids(), in, factor);
     }
 
     private static void checkSolids(GameTestHelper h, GTRecipe job, Map<Species, Integer> inputs,
                                     Map<Species, Integer> outputs, Map<Species, Integer> inputChances,
-                                    List<Recovery.Roll> rolls, int in, int factor) {
+                                    List<Recovery.Roll> rolls, int tail, int in, int factor) {
         var items = job.getInputContents(ItemRecipeCapability.CAP);
         for (var entry : inputs.entrySet()) {
             var substance = entry.getKey();
@@ -461,25 +477,30 @@ final class ChemistryCatalogTest {
                     "Wrong solid input " + substance.id() + " in " + job.id);
         }
         var solids = RecipeHelper.getOutputItems(job);
+        int firstRoll = solids.size() - rolls.size() - tail;
         int out = 0;
         for (var entry : outputs.entrySet()) {
             var substance = entry.getKey();
             if (!substance.form().solid()) continue;
-            var guaranteed = job.getOutputContents(ItemRecipeCapability.CAP).get(out);
+            int slot = out < firstRoll ? out : out + rolls.size();
+            var guaranteed = job.getOutputContents(ItemRecipeCapability.CAP).get(slot);
             h.assertTrue(guaranteed.chance() == guaranteed.maxChance(), "Unexpected chance in " + job.id);
-            var product = solids.get(out++);
+            var product = solids.get(slot);
+            out++;
             var expected = solid(substance, entry.getValue());
             h.assertTrue(!expected.isEmpty() && product.is(expected.getItem()) && product.getCount() * factor == entry.getValue(),
                     "Wrong solid output " + substance.id() + " in " + job.id);
         }
+        int slot = firstRoll;
         for (var roll : rolls) {
-            var content = job.getOutputContents(ItemRecipeCapability.CAP).get(out);
+            var content = job.getOutputContents(ItemRecipeCapability.CAP).get(slot);
             var expected = solid(roll.product(), roll.count());
-            var rolled = solids.get(out);
+            var rolled = solids.get(slot);
             h.assertTrue(!expected.isEmpty() && ItemStack.isSameItemSameComponents(rolled, expected)
                     && rolled.getCount() * factor == roll.count()
                     && content.chance() == roll.chance() && content.maxChance() == roll.maxChance(),
-                    "Wrong byproduct or roll " + out + " in " + job.id);
+                    "Wrong byproduct or roll " + slot + " in " + job.id);
+            slot++;
             out++;
         }
         h.assertTrue(in == items.size() && out == solids.size(), "Unexpected item slots in " + job.id);
@@ -508,9 +529,12 @@ final class ChemistryCatalogTest {
             case DUST -> TagPrefix.dust;
             case SMALL_DUST -> TagPrefix.dustSmall;
             case TINY_DUST -> TagPrefix.dustTiny;
+            case IMPURE_DUST -> TagPrefix.dustImpure;
+            case PURE_DUST -> TagPrefix.dustPure;
             case ORE -> TagPrefix.ore;
             case CRUSHED_ORE -> TagPrefix.crushed;
             case PURIFIED_ORE -> TagPrefix.crushedPurified;
+            case REFINED_ORE -> TagPrefix.crushedRefined;
             case ROCK -> TagPrefix.rock;
             case DYE -> TagPrefix.dye;
             case FRAME -> TagPrefix.frameGt;
@@ -518,6 +542,9 @@ final class ChemistryCatalogTest {
             case ROD -> TagPrefix.rod;
             case LONG_ROD -> TagPrefix.rodLong;
             case GEM -> TagPrefix.gem;
+            case CHIPPED_GEM -> TagPrefix.gemChipped;
+            case FLAWED_GEM -> TagPrefix.gemFlawed;
+            case FLAWLESS_GEM -> TagPrefix.gemFlawless;
             case EXQUISITE_GEM -> TagPrefix.gemExquisite;
             case CRYSTAL_SEED -> GTOTagPrefix.CRYSTAL_SEED;
             case ARTIFICIAL_GEM -> GTOTagPrefix.ARTIFICIAL_GEM;

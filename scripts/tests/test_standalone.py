@@ -25,10 +25,14 @@ def installation(chemistry):
         jobs[path] = dict(recipe=recipe, gates=gates, euPerTick=120)
         return jobs[path]
 
-    for path in GENERATED_EXAMPLES:
-        job(GT + path)['waitForOutputs'] = True
+    generated = set(GENERATED_EXAMPLES)
     if chemistry:
-        job(GT + 'electrolyzer/decomposition_electrolyzing_1_octene')['waitForOutputs'] = True
+        generated.add('electrolyzer/decomposition_electrolyzing_1_octene')
+    for path in generated:
+        treatment = job(GT + path)
+        treatment['waitForOutputs'] = True
+        if chemistry:
+            treatment.update(reaction='material/' + path, direction='forward')
     soda = job(GT + 'electrolyzer/soda_ash_from_bicarbonate', 200)
     inputs = soda['recipe']['inputs'] = [amount(GT + 'sodium_bicarbonate_dust', 12)]
     outputs = soda['recipe']['outputs'] = [amount(GT + 'soda_ash_dust', 6), amount('fluid/gtceu:carbon_dioxide', 1000),
@@ -136,7 +140,11 @@ class StandaloneTests(unittest.TestCase):
             jobs = data['routes']
             extra = GT + 'sifter/sift_emerald_purified_ore_to_gems'
             jobs[extra] = dict(jobs[GT + 'sifter/sift_diamond_purified_ore_to_gems'])
-            jobs[GT + 'sifter/other'] = dict(jobs[extra], waitForOutputs=False)
+            if chemistry:
+                with self.assertRaisesRegex(ValueError, 'material treatment owner'):
+                    check_profile(data, chemistry)
+                jobs[extra]['reaction'] = 'material/' + extra[len(GT):]
+            jobs[GT + 'sifter/other'] = dict(recipe=jobs[extra]['recipe'], waitForOutputs=False)
             check_profile(data, chemistry)
             del jobs[extra]['waitForOutputs']
             with self.assertRaisesRegex(ValueError, 'output protection.*sift_emerald'):

@@ -5,6 +5,7 @@ import cc.aoii.chemistry.reaction.Batch;
 import cc.aoii.chemistry.reaction.OperatingWindow;
 import cc.aoii.chemistry.reaction.ReactionCatalog.Equipment;
 import cc.aoii.chemistry.reaction.ReactionCatalog.Plan;
+import cc.aoii.chemistry.recipe.ReactionRecipes;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.recipe.CoreChemistry;
@@ -35,7 +36,7 @@ final class RouteAudit {
 
     private static Map<String, Design> designs() {
         var result = new TreeMap<String, Design>();
-        for (var plan : CoreChemistry.catalog().plans()) {
+        for (var plan : ReactionRecipes.plans(CoreChemistry.catalog())) {
             var route = plan.route();
             String parent = path(ChemistryCatalogTest.key(plan, route.equipment()));
             result.put(parent, design(plan, plan.batch(), null));
