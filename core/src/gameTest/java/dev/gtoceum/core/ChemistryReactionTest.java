@@ -230,15 +230,20 @@ final class ChemistryReactionTest {
                         && inlet.getFluidInTank(0).getAmount() == 2000,
                 "A cold evaporator must wait and clamp pressure to its LV rating");
         evaporator.setKelvin(390);
+        evaporator.setKpa(100);
         outlet.setFluidInTank(1, GTMaterials.Water.getFluid(1000));
         logic.findAndHandleRecipe();
         h.assertTrue(logic.isIdle() && inlet.getFluidInTank(0).getAmount() == 2000,
                 "Evaporation needs room for both the slurry and the condensate");
         outlet.setFluidInTank(1, FluidStack.EMPTY);
         logic.findAndHandleRecipe();
-        h.assertTrue(logic.isWorking(), "Start evaporation at reduced pressure");
+        h.assertTrue(logic.isWorking(), "Start evaporation at 390 K and 100 kPa");
         evaporator.setKelvin(350);
-        finish(h, evaporator);
+        outlet.setFluidInTank(1, GTMaterials.Water.getFluid(1000));
+        waitForOutlet(h, evaporator);
+        h.assertTrue(outlet.getFluidInTank(0).isEmpty() && inlet.getFluidInTank(0).isEmpty(),
+                "Do not spill the first fraction or refund the brine while the second tank is blocked");
+        releaseOutlet(h, evaporator, 1);
         int tank = outlet.getFluidInTank(0).getFluid() == slurry.getFluid() ? 0 : 1;
         var suspended = outlet.getFluidInTank(tank).copy();
         var condensate = outlet.getFluidInTank(1 - tank);
@@ -251,7 +256,11 @@ final class ChemistryReactionTest {
         charge(press);
         press.getRecipeLogic().findAndHandleRecipe();
         h.assertTrue(press.getRecipeLogic().isWorking(), "Press the actual evaporator output");
-        finish(h, press);
+        press.exportFluids.setFluidInTank(0, GTMaterials.Water.getFluid(1000));
+        waitForOutlet(h, press);
+        h.assertTrue(press.exportItems.getStackInSlot(0).isEmpty() && press.importFluids.getFluidInTank(0).isEmpty(),
+                "Hold the salt with the filtrate after consumption of the slurry");
+        releaseOutlet(h, press, 0);
         var salt = press.exportItems.getStackInSlot(0);
         var returned = press.exportFluids.getFluidInTank(0);
         h.assertTrue(salt.is(ChemicalHelper.get(TagPrefix.dust, GTMaterials.Salt).getItem()) && salt.getCount() == 2
@@ -281,6 +290,38 @@ final class ChemistryReactionTest {
         var delivered = machine.exportFluids.getFluidInTank(0);
         h.assertTrue(delivered.is(product.getFluid()) && delivered.getAmount() == product.getAmount(),
                 "Keep the gas grade and amount through compression");
+    }
+
+    private static void waitForOutlet(GameTestHelper h, SimpleTieredMachine machine) {
+        var logic = machine.getRecipeLogic();
+        int duration = logic.getMaxProgress();
+        for (int tick = 0; tick < duration; tick++) {
+            charge(machine);
+            logic.serverTick();
+        }
+        h.assertTrue(logic.isWaiting() && logic.getProgress() == duration && duration > 0,
+                "A blocked outlet must preserve the whole paid batch at full progress");
+        var lookup = h.getLevel().registryAccess();
+        var saved = logic.getSyncDataHolder().serializeNBT(lookup);
+        logic.resetRecipeLogic();
+        logic.getSyncDataHolder().deserializeNBT(lookup, saved);
+        long energy = machine.energyContainer.getEnergyStored();
+        for (int tick = 0; tick < 3; tick++) logic.serverTick();
+        h.assertTrue(logic.isWaiting() && logic.getProgress() == duration && logic.getLastRecipe() != null
+                        && machine.energyContainer.getEnergyStored() == energy,
+                "Reload and repeated attempts to deliver must not restart work");
+    }
+
+    private static void releaseOutlet(GameTestHelper h, SimpleTieredMachine machine, int tank) {
+        var blocked = machine.exportFluids.getFluidInTank(tank);
+        h.assertTrue(blocked.getFluid() == GTMaterials.Water.getFluid(1000).getFluid() && blocked.getAmount() == 1000,
+                "The blocking fluid must be untouched");
+        machine.energyContainer.setEnergyStored(0);
+        machine.exportFluids.setFluidInTank(tank, FluidStack.EMPTY);
+        var logic = machine.getRecipeLogic();
+        logic.serverTick();
+        h.assertTrue(logic.isIdle(), "A paid batch must deliver immediately even without power");
+        logic.serverTick();
     }
 
     private static void charge(SimpleTieredMachine machine) {
