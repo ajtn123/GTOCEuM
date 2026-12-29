@@ -249,6 +249,23 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertTrue(chemistry.PACK_RECIPE.findall((RECIPES / source).read_text()))
         self.assertNotIn(f'"{key[1]}"', (ADDON / 'base/ReactorRecipes.java').read_text())
 
+    def test_native_fuel_and_antidote_routes_do_not_keep_duplicate_builders(self):
+        native = GREGTECH / 'src/main/java/com/gregtechceu/gtceu/data/recipe/serialized/chemistry'
+        machines = {'REACTOR': 'CHEMICAL', 'LARGE_REACTOR': 'LARGE_CHEMICAL', 'FLUID_HEATER': 'FLUID_HEATER'}
+        for family, loader, count, retained in (
+                ('GasolineReactions', 'FuelRecipeChains', 5, 'nitrobenzene'),
+                ('AntidoteIntermediates', 'AntidoteRecipes', 9, 'prussian_blue')):
+            source = (ADDON.parent / 'reaction' / f'{family}.java').read_text()
+            routes = re.findall(r'\brun\((\w+), "(\w+)"', source)
+            self.assertEqual(count, len(set(routes)), family)
+            base = (ADDON / 'base' / f'{loader}.java').read_text()
+            self.assertIn(f'recipeBuilder("{retained}")', base)
+            original = native / f'{loader}.java'
+            for machine, key in routes:
+                self.assertNotIn(f'recipeBuilder("{key}")', base)
+                if original.is_file():
+                    self.assertIn(f'{machines[machine]}_RECIPES.recipeBuilder("{key}")', original.read_text())
+
     def test_formic_acid_uses_the_catalog_in_both_installations(self):
         key = ('CHEMICAL_RECIPES', 'formic_acid')
         self.assertIn(key, chemistry.CATALOG_REPLACEMENTS['MiscRecipe.java'])
