@@ -138,11 +138,11 @@ final class ParallelAutoclaveTest {
         level.setBlockEntity(loaded);
         h.runAfterDelay(3, () -> {
             held(h, loaded, gem, batch.duration);
-            loaded.exportItems.setStackInSlot(0, ItemStack.EMPTY);
+            loaded.exportItems.setStackInSlot(0, gem.copyWithCount(gem.getMaxStackSize() - 3));
             for (int tick = 0; tick < 3; tick++) loaded.getRecipeLogic().serverTick();
             var delivered = loaded.exportItems.getStackInSlot(0);
             h.assertTrue(loaded.getRecipeLogic().isIdle() && loaded.energyContainer.getEnergyStored() == 0
-                            && delivered.is(gem.getItem()) && delivered.getCount() == 3,
+                            && delivered.is(gem.getItem()) && delivered.getCount() == gem.getMaxStackSize(),
                     "Release exactly three paid gems without drawing power or repeating delivery");
             h.succeed();
         });
