@@ -313,6 +313,20 @@ public final class MachinePortTest {
                     dev.gtoceum.core.api.pattern.ChemistryLoadTest::check);
             tests.register(GtoceumCore.id("gto_chamber_acceptance"),
                     dev.gtoceum.core.api.pattern.ChamberAcceptanceTest::check);
+            tests.register(GtoceumCore.id("gto_chamber_links"),
+                    dev.gtoceum.core.api.pattern.FactoryLines::checkChamberLinks);
+            tests.register(GtoceumCore.id("gto_flotation_drying"),
+                    dev.gtoceum.core.api.pattern.FactoryLines::checkFlotationDrying);
+            tests.register(GtoceumCore.id("gto_vibration_drying"),
+                    dev.gtoceum.core.api.pattern.FactoryLines::checkVibrationDrying);
+            tests.register(GtoceumCore.id("gto_rare_earth_cascade"),
+                    dev.gtoceum.core.api.pattern.FactoryLines::checkRareEarths);
+            tests.register(GtoceumCore.id("gto_crystal_cooling"),
+                    dev.gtoceum.core.api.pattern.FactoryLines::checkCrystalCooling);
+            tests.register(GtoceumCore.id("gto_heat_recovery"),
+                    dev.gtoceum.core.api.pattern.FactoryLines::checkHeatRecovery);
+            tests.register(GtoceumCore.id("gto_refinery_banks"),
+                    dev.gtoceum.core.api.pattern.FactoryLines::checkRefineryBanks);
             tests.register(GtoceumCore.id("gto_steam_piston_hammer"),
                     dev.gtoceum.core.api.pattern.SteamPistonHammerTest::check);
             tests.register(GtoceumCore.id("gto_block_conversion"), MachinePortTest::checkConversion);

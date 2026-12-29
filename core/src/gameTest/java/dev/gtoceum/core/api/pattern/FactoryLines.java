@@ -3,7 +3,10 @@ package dev.gtoceum.core.api.pattern;
 
 import cc.aoii.chemistry.machine.ChamberSchedule;
 import cc.aoii.chemistry.machine.ChemicalEquipment;
+import cc.aoii.chemistry.machine.RefiningSections;
 import cc.aoii.chemistry.material.IndustrialGases;
+import cc.aoii.chemistry.material.Polymers;
+import cc.aoii.chemistry.material.Refining;
 import cc.aoii.chemistry.reaction.OperatingWindow;
 import cc.aoii.chemistry.reaction.ReactionCatalog.Direction;
 import com.gregtechceu.gtceu.api.GTValues;
@@ -26,6 +29,7 @@ import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.api.machine.multiblock.*;
 import dev.gtoceum.core.common.chemistry.ChemicalPlantMachine;
 import dev.gtoceum.core.common.chemistry.CrystallizationMachine;
+import dev.gtoceum.core.common.chemistry.FuelRefineryMachine;
 import dev.gtoceum.core.common.chemistry.ProcessFitting;
 import dev.gtoceum.core.common.chemistry.RareEarthCentrifugeMachine;
 import dev.gtoceum.core.common.chemistry.VacuumDryerMachine;
@@ -38,15 +42,17 @@ import dev.gtoceum.core.common.machine.steam.SteamVacuumPumpMachine;
 import dev.gtoceum.core.common.wireless.energy.WirelessEnergyHatch;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.fluids.FluidStack;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
-/** Exercise the full size blueprints in a disposable world, outside the GameTest room bounds. */
+/** Exercise complete blueprints in individual GameTest rooms or together in a disposable world. */
 public final class FactoryLines {
     private final ServerLevel level;
     private final UUID owner = UUID.randomUUID();
@@ -63,6 +69,17 @@ public final class FactoryLines {
         var host = (WorkableMultiblockMachine) MachinePortTest.formPlaced(level, def, pos, false);
         host.setOwnerUUID(owner);
         if (host.isFormed()) host.invalidateStructure();
+        var sockets = sockets(host, file, origin, socket);
+        for (int i = 0; i < sockets.size(); i++) {
+            level.setBlockAndUpdate(sockets.get(i), ports[Math.min(i, ports.length - 1)].defaultBlockState());
+        }
+        host.checkAndFormStructure();
+        if (!host.isFormed()) throw new IllegalStateException(file + " " + host.getDefaultPatternState().getErrors());
+        GtoceumCore.LOGGER.info("Formed full {}", file);
+        return host;
+    }
+
+    private static List<BlockPos> sockets(WorkableMultiblockMachine host, String file, char origin, char socket) {
         Piece piece = MultiBlockFileReader.piece(file).build();
         var front = host.getFrontFacing();
         var up = host.getUpwardsFacing();
@@ -82,14 +99,10 @@ public final class FactoryLines {
                 }
             }
         }
-        for (int i = 0; i < sockets.size(); i++) {
-            var target = pos.offset(sockets.get(i).subtract(anchor));
-            level.setBlockAndUpdate(target, ports[Math.min(i, ports.length - 1)].defaultBlockState());
-        }
-        host.checkAndFormStructure();
-        if (!host.isFormed()) throw new IllegalStateException(file + " " + host.getDefaultPatternState().getErrors());
-        GtoceumCore.LOGGER.info("Formed full {}", file);
-        return host;
+        if (anchor == null || sockets.isEmpty()) throw new IllegalStateException("Missing sockets in " + file);
+        var offset = host.getBlockPos().subtract(anchor);
+        sockets.replaceAll(offset::offset);
+        return sockets;
     }
 
     private GTRecipe recipe(String name) {
@@ -432,7 +445,7 @@ public final class FactoryLines {
     }
 
     /** Follow the same blue dye through both banks, using only real GT inventories for intermediate products. */
-    private void complex() {
+    private void complex(BlockPos pos) {
         var thread = GTOMachines.THREAD_HATCH[GTValues.UHV].get().getBlock();
         var casing = GTBlocks.CASING_PTFE_INERT.get();
         // Socket order follows the template from its back wall to the controller. The distinct bus tiers
@@ -448,7 +461,7 @@ public final class FactoryLines {
         ports[39] = GTMachines.ITEM_EXPORT_BUS[GTValues.IV].get().getBlock();
         ports[40] = GTMachines.FLUID_EXPORT_HATCH[GTValues.IV].get().getBlock();
         ports[41] = GTMachines.FLUID_IMPORT_HATCH_4X[GTValues.IV].get().getBlock();
-        var plant = (ChemicalPlantMachine) form(MultiBlockA.CHEMICAL_COMPLEX.get(), new BlockPos(940, 205, 800),
+        var plant = (ChemicalPlantMachine) form(MultiBlockA.CHEMICAL_COMPLEX.get(), pos,
                 "chemical_complex", 'L', 'B', ports);
         var logic = plant.chambers();
         if (logic.installed() != 16 || logic.totalParallels() < 16 || logic.color(0) != logic.color(8))
@@ -578,9 +591,8 @@ public final class FactoryLines {
     }
 
     /** Four pyrope charges across two jobs must supply exactly one dryer batch after an aerator repair. */
-    private FluidStack flotation() {
+    private FluidStack flotation(BlockPos pos) {
         var casing = GTOBlocks.HASTELLOY_N_75_CASING.get();
-        var pos = new BlockPos(730, 232, 676);
         var line = (IndustrialFlotationCellMachine) form(MultiBlockA.INDUSTRIAL_FLOTATION_CELL.get(), pos,
                 "industrial_flotation_cell", '~', 'A', GTMachines.ITEM_IMPORT_BUS[GTValues.IV].get().getBlock(),
                 GTMachines.FLUID_IMPORT_HATCH[GTValues.IV].get().getBlock(),
@@ -625,26 +637,31 @@ public final class FactoryLines {
         return take(line, froth);
     }
 
-    /** Pay for one real froth charge, then remove each of the utilities which admitted it. */
-    private void drying(FluidStack froth) {
-        var pos = new BlockPos(716, 232, 676);
-        var tray = MultiBlockB.MEGA_VACUUM_DRYING_FURNACE.get().getBlock();
-        var pump = GTOMachines.VACUUM_HATCH.get().getBlock();
-        var shell = GTOBlocks.RED_STEEL_CASING.get();
+    private VacuumDryerMachine dryer(BlockPos pos, Block service, Block fitting) {
         var dryer = (VacuumDryerMachine) form(MultiBlockA.VACUUM_DRYING_FURNACE.get(), pos,
                 "vacuum_drying_furnace", '~', 'A', GTMachines.FLUID_IMPORT_HATCH[GTValues.IV].get().getBlock(),
                 GTMachines.FLUID_EXPORT_HATCH_4X[GTValues.IV].get().getBlock(),
                 GTMachines.ITEM_EXPORT_BUS[GTValues.IV].get().getBlock(),
-                GTMachines.ENERGY_INPUT_HATCH[GTValues.IV].get().getBlock(), pump, tray, shell);
+                GTMachines.ENERGY_INPUT_HATCH[GTValues.IV].get().getBlock(), service, fitting,
+                GTOBlocks.RED_STEEL_CASING.get());
+        dryer.invalidateStructure();
+        for (var coil : sockets(dryer, "vacuum_drying_furnace", '~', 'B'))
+            level.setBlockAndUpdate(coil, GTBlocks.COIL_HSSG.get().defaultBlockState());
+        dryer.checkAndFormStructure();
+        if (!dryer.isFormed() || dryer.getTemperature() != 5400)
+            throw new IllegalStateException("Dryer coil installation " + dryer.getDefaultPatternState().getErrors());
+        return dryer;
+    }
+
+    /** Pay for one real froth charge, then remove each of the utilities which admitted it. */
+    private void drying(BlockPos pos, FluidStack froth) {
+        var tray = MultiBlockB.MEGA_VACUUM_DRYING_FURNACE.get().getBlock();
+        var pump = GTOMachines.VACUUM_HATCH.get().getBlock();
+        var shell = GTOBlocks.RED_STEEL_CASING.get();
+        var dryer = dryer(pos, pump, tray);
         var trayPos = part(dryer, ProcessFitting.class).getBlockPos();
         var pumpPos = part(dryer, VacuumHatchPartMachine.class).getBlockPos();
-        dryer.invalidateStructure();
-        for (var coil : BlockPos.betweenClosed(pos.offset(-4, -4, -4), pos.offset(4, 4, 4))) {
-            if (level.getBlockState(coil).getBlock() instanceof com.gregtechceu.gtceu.common.block.CoilBlock)
-                level.setBlockAndUpdate(coil, GTBlocks.COIL_HSSG.get().defaultBlockState());
-        }
-        dryer.checkAndFormStructure();
-        if (!dryer.isFormed() || dryer.equipment().trays() != 1 || dryer.getParallelLimit() != 64)
+        if (dryer.equipment().trays() != 1 || dryer.getParallelLimit() != 64)
             throw new IllegalStateException("The first tray bank must unlock the 5400 K coils' parallel limit");
         var batch = recipe("vacuum_drying/pyrope_front_pro");
         var compound = recipe("vacuum_drying/trinium_compound");
@@ -687,7 +704,62 @@ public final class FactoryLines {
             throw new IllegalStateException("A repaired dryer must return one full set of products, got " + dust + " dust");
     }
 
-    private void rareEarths() {
+    /** A high pressure steam pump reaches tier one at 30 seconds and tier two at 60 seconds. */
+    private void vibration(BlockPos pos) {
+        var unit = MultiBlockB.MOLECULAR_OSCILLATION_DEHYDRATOR.get().getBlock();
+        var dryer = dryer(pos, GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock(), unit);
+        var socket = part(dryer, ProcessFitting.class).getBlockPos();
+        dryer.cycleActiveRecipeType();
+        dryer.setOverclockCountLimit(0);
+        dryer.setBatchEnabled(false);
+        if (dryer.getRecipeType() != GTORecipeTypes.DEHYDRATOR_RECIPES.get() ||
+                dryer.getParallelLimit() != 128 || !dryer.equipment().vibrationUnit())
+            throw new IllegalStateException("The vibration unit must double the 64-charge dehydration limit");
+        var feed = dryer.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(h -> h.tank.getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow().tank;
+        var batch = recipe("dehydrator/polyimide");
+        var logic = dryer.getRecipeLogic();
+        int amount = 128 * 144;
+        feed.setFluidInTank(0, Polymers.Paa.getFluid(amount));
+        var face = pos.relative(dryer.getFrontFacing());
+        if (!level.isEmptyBlock(face)) throw new IllegalStateException("The dryer needs a free pump position");
+        level.setBlockAndUpdate(face, GTOMachines.STEAM_VACUUM_PUMP.second().get().getBlock().defaultBlockState());
+        try {
+            var pump = (SteamVacuumPumpMachine) MetaMachine.getMachine(level, face);
+            for (int i = 0; i < 30; i++) pump.updateVacuum(true);
+            dryer.getEnergyContainer().changeEnergy(dryer.getEnergyContainer().getEnergyCapacity());
+            if (pump.getVacuumTier() != 1 || dryer.hasVacuum(batch) || logic.checkMatchedRecipeAvailable(batch) ||
+                    feed.getFluidInTank(0).getAmount() != amount)
+                throw new IllegalStateException("Tier one vacuum must leave the entire dehydration charge in place");
+            for (int i = 0; i < 30; i++) pump.updateVacuum(true);
+            // All ticks here are driven directly. Re-form to invalidate the per-world-tick supply sample.
+            dryer.invalidateStructure();
+            dryer.checkAndFormStructure();
+            if (!dryer.isFormed() || pump.getVacuumTier() != 2 || !dryer.hasVacuum(batch) ||
+                    !logic.checkMatchedRecipeAvailable(batch) || logic.getLastRecipe().parallels != 128 ||
+                    !feed.isEmpty()) throw new IllegalStateException("Tier two dehydration " + logic.getBestFailureReason());
+            logic.serverTick();
+            int paid = logic.getProgress();
+            replacePart(dryer, socket, GTOBlocks.RED_STEEL_CASING.get());
+            logic.serverTick();
+            if (paid <= 0 || !logic.isWaiting() || logic.getProgress() != paid || dryer.getParallelLimit() != 64 ||
+                    dryer.rejectRecipe(batch) != null || dryer.rejectRecipe(logic.getLastRecipe()) == null)
+                throw new IllegalStateException("Removing vibration must hold only the previously fitted order");
+            replacePart(dryer, socket, unit);
+            for (int tick = 0; tick <= batch.duration && logic.isActive(); tick++) {
+                dryer.getEnergyContainer().changeEnergy(dryer.getEnergyContainer().getEnergyCapacity());
+                logic.serverTick();
+            }
+            if (logic.isActive() || stored(dryer, Polymers.Polyimide.getFluid(1)) != amount ||
+                    stored(dryer, GTMaterials.Water.getFluid(1)) != amount)
+                throw new IllegalStateException("Restoring vibration must deliver 128 polyimide and water charges once");
+        } finally {
+            level.removeBlock(face, false);
+        }
+    }
+
+    private void rareEarths(BlockPos pos) {
         var shell = GTBlocks.CASING_HSSE_STURDY.get();
         var glass = GTOBlocks.BOROSILICATE_GLASS.get();
         var low = GTBlocks.CASING_TEMPERED_GLASS.get();
@@ -701,7 +773,7 @@ public final class FactoryLines {
                 MultiBlockA.ADVANCED_RARE_EARTH_CENTRIFUGAL.get().getBlock(),
                 low, glass, glass, glass, glass, glass, glass, glass, shell };
         var host = (RareEarthCentrifugeMachine) form(MultiBlockA.RARE_EARTH_CENTRIFUGAL.get(),
-                new BlockPos(744, 232, 676), "rare_earth_centrifugal", 'a', 'b', ports);
+                pos, "rare_earth_centrifugal", 'a', 'b', ports);
         if (host.getParallelLimit() != 16 || host.threadLimit() != 1)
             throw new IllegalStateException("Tempered glass must limit a mixed cascade to 16 parallels");
         var upgrade = new ArrayList<BlockPos>();
@@ -747,9 +819,8 @@ public final class FactoryLines {
     }
 
     /** A hot charge retains its seeds across a cooling repair, but a cold chamber must leave them untouched. */
-    private void crystals() {
+    private void crystals(BlockPos pos) {
         var def = MultiBlockG.CRYSTALLIZATION_CHAMBER.get();
-        var pos = new BlockPos(762, 232, 676);
         level.setBlockAndUpdate(pos, def.getBlock().defaultBlockState());
         var host = (CrystallizationMachine) MachinePortTest.formPlaced(level, def, pos, false);
         host.setOwnerUUID(owner);
@@ -816,8 +887,8 @@ public final class FactoryLines {
                 GTMaterials.Ruby, 2)) || logic.isActive()) throw new IllegalStateException("Ruby growth " + gems);
     }
 
-    private void heatRecovery() {
-        var exchanger = assemble(MultiBlockD.HEAT_EXCHANGER.get(), new BlockPos(780, 232, 676),
+    private void heatRecovery(BlockPos pos) {
+        var exchanger = assemble(MultiBlockD.HEAT_EXCHANGER.get(), pos,
                 "heat_exchanger", 'S', 'A', GTMachines.FLUID_IMPORT_HATCH_4X[GTValues.IV].get().getBlock(),
                 GTMachines.FLUID_EXPORT_HATCH_4X[GTValues.IV].get().getBlock(),
                 GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock(), GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get());
@@ -857,6 +928,102 @@ public final class FactoryLines {
         }
     }
 
+    /** Four identical charges need two complete banks. Removing one cell must hold the paid job. */
+    private void refinery(BlockPos pos) {
+        var inlet = GTMachines.FLUID_IMPORT_HATCH[GTValues.IV].get().getBlock();
+        var host = (FuelRefineryMachine) form(MultiBlockB.FUEL_REFINING_COMPLEX.get(), pos,
+                "fuel_refining_complex", '`', '^', GTMachines.ITEM_IMPORT_BUS[GTValues.IV].get().getBlock(),
+                inlet, inlet, inlet, inlet, inlet, GTMachines.FLUID_EXPORT_HATCH[GTValues.IV].get().getBlock(),
+                GTMachines.ENERGY_INPUT_HATCH[GTValues.IV].get().getBlock(),
+                GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock(), GTBlocks.HIGH_POWER_CASING.get());
+        var cells = sockets(host, "fuel_refining_complex", '`', 'X');
+        if (cells.size() != RefiningSections.SLOTS) throw new IllegalStateException("Refinery cell sockets " + cells.size());
+        var cell = GCYMBlocks.ELECTROLYTIC_CELL.get();
+        var shell = GTBlocks.CASING_STAINLESS_CLEAN.get();
+        int installed = 2 * RefiningSections.BANK;
+        host.invalidateStructure();
+        for (var coil : sockets(host, "fuel_refining_complex", '`', '['))
+            level.setBlockAndUpdate(coil, GTBlocks.COIL_NICHROME.get().defaultBlockState());
+        for (int i = 0; i < cells.size(); i++)
+            level.setBlockAndUpdate(cells.get(i), (i < installed ? cell : shell).defaultBlockState());
+        host.checkAndFormStructure();
+        if (!host.isFormed() || host.getParallelLimit() != 4)
+            throw new IllegalStateException("Two refinery banks on nichrome coils must allow four parallels");
+        host.setBatchEnabled(false);
+        host.setOverclockCountLimit(0);
+        host.getEnergyContainer().changeEnergy(host.getEnergyContainer().getEnergyCapacity());
+
+        var batch = recipe("fuel_refining/cetane_boosted_diesel_b");
+        var feeds = List.of(GTMaterials.Hydrogen.getFluid(40000), GTMaterials.Oxygen.getFluid(20000),
+                GTMaterials.BioDiesel.getFluid(64000), GTMaterials.NitrationMixture.getFluid(16000),
+                Refining.Cetane.getFluid(1600));
+        var hatches = host.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(h -> h.tank.getHandlerIO() == IO.IN).toList();
+        if (hatches.size() != feeds.size()) throw new IllegalStateException("Refinery needs five separate input hatches");
+        for (int i = 0; i < feeds.size(); i++) hatches.get(i).tank.setFluidInTank(0, feeds.get(i));
+        var carbon = input(host).getInventory().storage;
+        carbon.setStackInSlot(0, ChemicalHelper.get(TagPrefix.dust, GTMaterials.Carbon, 48));
+        var logic = host.getRecipeLogic();
+        if (!logic.checkMatchedRecipeAvailable(batch) || logic.getLastRecipe().parallels != 4 ||
+                !carbon.getStackInSlot(0).isEmpty() || hatches.stream().anyMatch(h -> !h.tank.isEmpty()))
+            throw new IllegalStateException("Four refinery charges " + logic.getBestFailureReason());
+        logic.serverTick();
+        int paid = logic.getProgress();
+        var product = GTMaterials.CetaneBoostedDiesel.getFluid(56000);
+        var last = cells.get(installed - 1);
+        replacePart(host, last, shell);
+        long before = host.getEnergyContainer().getEnergyStored();
+        for (int tick = 0; tick < 3; tick++) logic.serverTick();
+        if (paid <= 0 || host.getParallelLimit() != 2 || !logic.isWaiting() || logic.getProgress() != paid ||
+                host.getEnergyContainer().getEnergyStored() != before || stored(host, product) != 0)
+            throw new IllegalStateException("An incomplete second bank must hold all four charges without drawing power");
+        replacePart(host, last, cell);
+        for (int tick = 0; tick <= batch.duration && logic.isActive(); tick++) {
+            host.getEnergyContainer().changeEnergy(host.getEnergyContainer().getEnergyCapacity());
+            logic.serverTick();
+        }
+        if (host.getParallelLimit() != 4 || logic.isActive() || stored(host, product) != product.getAmount())
+            throw new IllegalStateException("Repaired bank must deliver 56 buckets of boosted diesel exactly once");
+    }
+
+    public static void checkChamberLinks(GameTestHelper test) {
+        new FactoryLines(test.getLevel()).complex(test.absolutePos(new BlockPos(16, 3, 16)));
+        test.succeed();
+    }
+
+    public static void checkFlotationDrying(GameTestHelper test) {
+        var factory = new FactoryLines(test.getLevel());
+        var froth = factory.flotation(test.absolutePos(new BlockPos(23, 6, 16)));
+        factory.drying(test.absolutePos(new BlockPos(9, 6, 16)), froth);
+        test.succeed();
+    }
+
+    public static void checkVibrationDrying(GameTestHelper test) {
+        new FactoryLines(test.getLevel()).vibration(test.absolutePos(new BlockPos(16, 6, 16)));
+        test.succeed();
+    }
+
+    public static void checkRareEarths(GameTestHelper test) {
+        new FactoryLines(test.getLevel()).rareEarths(test.absolutePos(new BlockPos(16, 6, 16)));
+        test.succeed();
+    }
+
+    public static void checkCrystalCooling(GameTestHelper test) {
+        new FactoryLines(test.getLevel()).crystals(test.absolutePos(new BlockPos(16, 6, 16)));
+        test.succeed();
+    }
+
+    public static void checkHeatRecovery(GameTestHelper test) {
+        new FactoryLines(test.getLevel()).heatRecovery(test.absolutePos(new BlockPos(16, 6, 16)));
+        test.succeed();
+    }
+
+    public static void checkRefineryBanks(GameTestHelper test) {
+        // The 31×27×63 blueprint has its controller at (7, 2, 61), projecting left, up and north.
+        new FactoryLines(test.getLevel()).refinery(test.absolutePos(new BlockPos(29, 4, 14)));
+        test.succeed();
+    }
+
     public void check() {
         var bus = GTMachines.ITEM_IMPORT_BUS[GTValues.IV].get().getBlock();
         var output = GTMachines.ITEM_EXPORT_BUS[GTValues.IV].get().getBlock();
@@ -890,11 +1057,11 @@ public final class FactoryLines {
         if (produced != 144) throw new IllegalStateException("Packaged silica sol " + produced + " " +
                 logic.getStatus() + " progress " + logic.getProgress() + " of " + logic.getDuration());
         plantChambers(source);
-        complex();
-        drying(flotation());
-        rareEarths();
-        crystals();
-        heatRecovery();
+        complex(new BlockPos(940, 205, 800));
+        drying(new BlockPos(716, 232, 676), flotation(new BlockPos(730, 232, 676)));
+        rareEarths(new BlockPos(744, 232, 676));
+        crystals(new BlockPos(762, 232, 676));
+        heatRecovery(new BlockPos(780, 232, 676));
         GtoceumCore.LOGGER.info("Powered encapsulation, Chemical Plant and linked Chemical Complex chambers passed");
         var star = form(GeneratorMultiblock.ANNIHILATE_GENERATOR.get(), new BlockPos(1024, 196, 1024),
                 "annihilate_generator", 'N', 'K', bus, output, GTOMachines.WIRELESS_ENERGY_INTERFACE_HATCH.get().getBlock(),
