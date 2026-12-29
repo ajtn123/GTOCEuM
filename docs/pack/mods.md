@@ -69,7 +69,7 @@ All of it needs ownership or the team, and permission from every access controll
 
 It adds the Otherside. Clear the sculk veins from the portal of an ancient city and light it with Sculk Flint and Steel (four sculk, four sculk shriekers, flint and steel).
 
-GTO's progression needs two things from it: [Resonarium](../../core/src/main/java/dev/gtoceum/core/common/recipe/ResonariumSeed.java) from Resonant Quartz, and [Soul Crystals](../../core/src/main/java/dev/gtoceum/core/data/recipe/classified/Crystallization.java) from Echo Grass. Without them the Eye of Harmony is out of reach, so replace both before removing the mod.
+The Eye of Harmony needs two products from the Otherside. Make [Resonarium](../../core/src/main/java/dev/gtoceum/core/common/recipe/ResonariumSeed.java) from Resonant Quartz and grow [Soul Crystals](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/reaction/CrystalReactions.java) with Echo Grass and a reusable Soul Shelf. Replace both routes before removing the mod.
 
 Core removes the recipe of its Dimension Changer, which would lead to the End without the portal's eyes.
 

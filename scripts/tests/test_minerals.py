@@ -38,7 +38,9 @@ class OreConversionTests(unittest.TestCase):
         recipes = CORE_JAVA / 'data/recipe/classified'
         incubator = (recipes / 'Incubator.java').read_text()
         space = incubator.split('CoreRecipes.id("space_essence")', 1)[1].split('.save(', 1)[0]
-        self.assertIn('.outputItems(GTOItems.ESSENCE_SEED, 16)', (recipes / 'Mixer.java').read_text())
+        adapter = (CORE_JAVA / 'common/recipe/CoreChemistry.java').read_text()
+        self.assertIn('case ESSENCE_SEED -> GTOItems.ESSENCE_SEED.getId()', adapter)
+        self.assertFalse((recipes / 'Mixer.java').exists())
         self.assertIn('.inputItems(GTOItems.ESSENCE_SEED)', space)
         self.assertIn('.outputItems(GTOItems.SPACE_ESSENCE)', space)
         self.assertNotRegex(incubator + (CORE_JAVA / 'common/data/GTOItems.java').read_text(),
