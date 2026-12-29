@@ -76,6 +76,24 @@ class ScopeTests(unittest.TestCase):
                                                   equipment=[ADDON + 'assembler/process_plant'],
                                                   recycling=['gtceu:extractor/extract_gear']))
 
+    def test_shared_arc_and_assembler_jobs_need_a_specific_charge(self):
+        rows = {
+            'arc_furnace/anthracene': route('gtceu:arc_furnace'),
+            ADDON + 'arc_furnace/titaniumdioxide_nanotube': route('gtceu:arc_furnace'),
+            'gtceu:arc_furnace/arc_recycling_gear': route('gtceu:arc_furnace'),
+            'assembler/catalyst_base': route('gtceu:assembler'),
+            'assembler/platinum_catalyst': route('gtceu:assembler', 'gtoceum_core:catalyst_base'),
+            ADDON + 'assembler/silver_catalyst': route('gtceu:assembler', ADDON + 'catalyst_base'),
+            'assembler/other_catalyst': route('gtceu:assembler', 'gtceu:other'),
+        }
+        data = snapshot(rows)
+        scope(data, {})
+        self.assertEqual(data['scope']['groups']['core'],
+                         ['arc_furnace/anthracene', 'assembler/catalyst_base', 'assembler/platinum_catalyst'])
+        self.assertEqual(data['scope']['groups']['industrial'],
+                         [ADDON + 'arc_furnace/titaniumdioxide_nanotube', ADDON + 'assembler/silver_catalyst'])
+        self.assertEqual(data['scope']['counts']['outside'], 2)
+
     def test_live_overlaps_are_kept(self):
         data = snapshot({'chemical_reactor/lime': route(), REACTOR + '/lime': route()})
         scope(data, {})

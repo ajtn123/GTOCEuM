@@ -16,7 +16,9 @@ LOADERS = 'src/main/java/cc/aoii/chemistry/recipe/'
 CORE_LOADERS = 'core/src/main/java/dev/gtoceum/core/data/recipe/'
 COMPACT = {'retort', 'evaporator', 'filter_press', 'compact_gas_compressor'}
 # A few named chemistry jobs use ordinary equipment. Other uses are outside the automatic scope.
-SHARED = {'assembler', 'macerator', 'wiremill', 'fluid_solidifier'}
+SHARED = {'assembler', 'macerator', 'wiremill', 'fluid_solidifier', 'arc_furnace'}
+# These supplies were Core jobs before standalone Chemistry acquired the same production paths.
+SUPPLIES = {'arc_furnace/anthracene', 'arc_furnace/titaniumdioxide_nanotube', 'assembler/catalyst_base'}
 
 # Exact generated families in GT8's DecompositionRecipeHandler, MaterialRecipeHandler and OreRecipeHandler.
 GENERATED = re.compile(
@@ -116,10 +118,16 @@ def classify(path, row, installed, ids, processes, machines):
         return 'pending'
     if machine == 'electrochemical_deposition':
         return 'halfCell'
-    if namespace == ADDON and machine == 'assembler' and key not in ids['industrial']:
-        return 'equipment'
     if row.get('reaction'):
         return 'base' if namespace == GT or machine in COMPACT else 'industrial'
+    if namespace in (ADDON, CORE):
+        # Both parts handlers name each supported dust at runtime. Avoid picking up unrelated catalyst crafts.
+        catalyst = machine == 'assembler' and key.endswith('_catalyst') and any(
+            namespace + 'catalyst_base' in entry['choices'] for entry in row['recipe']['inputs'])
+        if key in SUPPLIES or catalyst:
+            return 'industrial' if namespace == ADDON else 'core'
+    if namespace == ADDON and machine == 'assembler' and key not in ids['industrial']:
+        return 'equipment'
     if namespace == GT:
         owner = 'base' if installed else 'gt8'
         if key in ids[owner]:
