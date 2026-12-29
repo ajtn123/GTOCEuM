@@ -2313,8 +2313,18 @@ public final class MachinePortTest {
                             " fuel " + fuel.getFluidInTank(0) + " medium " + medium.getFluidInTank(0));
             cell.cycleActiveRecipeType();
             helper.assertFalse(cell.isGenerator(), "Cannot change direction during a charge");
+            // One empty tank can accept a fraction of the products. Nothing may escape until all fit.
+            for (int i = 1; i < output.getTanks(); i++) output.setFluidInTank(i, GTMaterials.Chlorine.getFluid(1000));
             long before = power.getEnergyStored();
             for (int i = 0; i < 5; i++) logic.serverTick();
+            cell.cycleActiveRecipeType();
+            for (int i = 0; i < 3; i++) logic.serverTick();
+            helper.assertTrue(!cell.isGenerator() && logic.isWaiting() && logic.getProgress() == 5 &&
+                    before - power.getEnergyStored() == 5 && output.getFluidInTank(0).isEmpty() &&
+                    hatch.getInventory().getStackInSlot(0).getDamageValue() == 1,
+                    "Hold every charged product together without changing mode, consuming EU or repeating wear");
+            for (int i = 1; i < output.getTanks(); i++) output.setFluidInTank(i, FluidStack.EMPTY);
+            logic.serverTick();
             helper.assertTrue(logic.isIdle() && before - power.getEnergyStored() == 5, "Charge must consume five EU");
             int stored = 0;
             int waterOut = 0;
@@ -2342,13 +2352,21 @@ public final class MachinePortTest {
             logic.findAndHandleRecipe();
             helper.assertTrue(logic.isWorking() && logic.getMaxProgress() == 200 &&
                     medium.getFluidInTank(0).getAmount() == stored - 200, "Discharge consumes one 200 mB batch");
+            for (int i = 0; i < output.getTanks(); i++) output.setFluidInTank(i, GTMaterials.Chlorine.getFluid(1000));
             long generated = 0;
             for (int i = 0; i < 200; i++) {
                 logic.serverTick();
                 generated += dynamo.getEnergyStored();
                 dynamo.changeEnergy(-dynamo.getEnergyStored());
             }
-            helper.assertTrue(generated == 200 * density && logic.isIdle() &&
+            for (int i = 0; i < 3; i++) logic.serverTick();
+            helper.assertTrue(logic.isWaiting() && logic.getProgress() == 200 && dynamo.getEnergyStored() == 0 &&
+                    medium.getFluidInTank(0).getAmount() == stored - 200 &&
+                    hatch.getInventory().getStackInSlot(0).getDamageValue() == 2,
+                    "A blocked discharge cannot generate extra EU or consume more electrolyte or membrane");
+            for (int i = 0; i < output.getTanks(); i++) output.setFluidInTank(i, FluidStack.EMPTY);
+            logic.serverTick();
+            helper.assertTrue(generated == 200 * density && dynamo.getEnergyStored() == 0 && logic.isIdle() &&
                     output.getFluidInTank(0).is(material.getFluid(depleted)) && output.getFluidInTank(0).getAmount() == 190 &&
                     hatch.getInventory().getStackInSlot(0).getDamageValue() == 2,
                     "Discharge must return 190 mB and exactly 200 ticks of energy, got " + generated + " EU");
@@ -2665,6 +2683,7 @@ public final class MachinePortTest {
                     logic.getStatus() + " " + logic.getBestFailureReason() + " EU " + energy.getEnergyStored() +
                     " inputs " + left.getFluidInTank(0) + " / " + right.getFluidInTank(0) +
                     " wear " + inventory.getStackInSlot(0).getDamageValue());
+            output.setFluidInTank(0, GTMaterials.Chlorine.getFluid(1000));
             int duration = logic.getMaxProgress();
             long spent = 0;
             for (int tick = 0; tick < duration; tick++) {
@@ -2673,7 +2692,16 @@ public final class MachinePortTest {
                 spent += before - energy.getEnergyStored();
                 energy.changeEnergy(energy.getEnergyCapacity());
             }
-            helper.assertTrue(spent >= 30L * duration && duration > 0 && output.getFluidInTank(0).is(GTMaterials.Water.getFluid()) &&
+            long heldEnergy = energy.getEnergyStored();
+            for (int tick = 0; tick < 3; tick++) logic.serverTick();
+            helper.assertTrue(logic.isWaiting() && logic.getProgress() == duration && energy.getEnergyStored() == heldEnergy &&
+                    output.getFluidInTank(0).is(GTMaterials.Chlorine.getFluid()) && output.getFluidInTank(0).getAmount() == 1000 &&
+                    inventory.getStackInSlot(0).getDamageValue() == 1, "Hold the paid pair when the outlet fills mid-run");
+            output.setFluidInTank(0, FluidStack.EMPTY);
+            logic.serverTick();
+            logic.serverTick();
+            helper.assertTrue(energy.getEnergyStored() == heldEnergy && inventory.getStackInSlot(0).getDamageValue() == 1 &&
+                    spent >= 30L * duration && duration > 0 && output.getFluidInTank(0).is(GTMaterials.Water.getFluid()) &&
                     output.getFluidInTank(0).getAmount() == 1000 && logic.isIdle(), "Recombine one bucket of water");
             output.setFluidInTank(0, FluidStack.EMPTY);
             left.setFluidInTank(0, GTMaterials.Oxygen.getFluid(4000));
