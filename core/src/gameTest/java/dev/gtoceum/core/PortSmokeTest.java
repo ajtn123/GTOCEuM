@@ -758,6 +758,7 @@ public final class PortSmokeTest {
                 .filter(r -> r.recipeType == GTORecipeTypes.SUPRACHRONAL_ASSEMBLY_LINE_RECIPES.get())
                 .map(r -> r.id).collect(java.util.stream.Collectors.toSet());
         var patterns = dev.gtoceum.core.ae.PatternLoadTest.beforeReload(helper);
+        var paidChemistry = ChemistryOrderTest.beforeReload(helper);
         RouteAudit.write(helper, "before");
         ChemistryCatalogTest.check(helper);
         CompletableFuture<Void> reload = server.reloadResources(server.getPackRepository().getSelectedIds());
@@ -770,6 +771,7 @@ public final class PortSmokeTest {
             }
             RouteAudit.write(helper, "after");
             ChemistryCatalogTest.check(helper);
+            paidChemistry.run();
             checkLegacyData(helper, helper.getLevel());
             var motor = (GTRecipe) server.getRecipeManager().byKey(key).orElseThrow().value();
             var entries = motor.recipeType.getDataStickEntry(oldMotor.id.toString());

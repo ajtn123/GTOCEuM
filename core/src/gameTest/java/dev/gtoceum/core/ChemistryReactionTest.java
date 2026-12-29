@@ -56,6 +56,7 @@ final class ChemistryReactionTest {
         h.setBlock(large, GTMultiMachines.LARGE_CHEMICAL_REACTOR.get().getBlock());
         h.runAfterDelay(2, () -> {
             ChemistryOrderTest.cancel(h);
+            ChemistryOrderTest.missing(h);
             var small = (SimpleTieredMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(primitive));
             var multi = (WorkableElectricMultiblockMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(large));
             h.assertTrue(small.getRecipeLogic() instanceof ReactorLogic && multi instanceof LargeReactorMachine

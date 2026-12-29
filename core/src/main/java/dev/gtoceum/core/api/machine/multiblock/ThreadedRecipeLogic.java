@@ -95,8 +95,10 @@ public class ThreadedRecipeLogic extends RecoverableRecipeLogic {
     }
 
     protected boolean searchSelected() {
-        if (recipeLocked && lockedRecipe != null)
-            return lockedRecipe.recipeType == getRLMachine().getRecipeType() && checkMatchedRecipeAvailable(lockedRecipe);
+        if (recipeLocked && lockedRecipe != null) {
+            var current = resolveLockedRecipe();
+            return current != null && checkMatchedRecipeAvailable(current);
+        }
         var candidates = searchRecipe();
         while (candidates.hasNext()) {
             if (checkMatchedRecipeAvailable(candidates.next())) return true;
