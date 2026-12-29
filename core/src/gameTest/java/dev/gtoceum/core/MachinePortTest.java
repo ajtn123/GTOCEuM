@@ -2445,6 +2445,16 @@ public final class MachinePortTest {
             for (int i = 0; i < output.getTanks(); i++) output.setFluidInTank(i, GTMaterials.Chlorine.getFluid(1000));
             long generated = 0;
             for (int i = 0; i < 200; i++) {
+                if (i == 100) {
+                    dynamo.changeEnergy(dynamo.getEnergyCapacity());
+                    for (int blocked = 0; blocked < 3; blocked++) logic.serverTick();
+                    helper.assertTrue(logic.isWaiting() && logic.getProgress() == i && generated == i * density &&
+                            dynamo.getEnergyStored() == dynamo.getEnergyCapacity() &&
+                            medium.getFluidInTank(0).getAmount() == stored - 200 &&
+                            hatch.getInventory().getStackInSlot(0).getDamageValue() == 2,
+                            "A full dynamo must hold the remaining 100 ticks without replaying paid energy");
+                    dynamo.changeEnergy(-dynamo.getEnergyStored());
+                }
                 logic.serverTick();
                 generated += dynamo.getEnergyStored();
                 dynamo.changeEnergy(-dynamo.getEnergyStored());
