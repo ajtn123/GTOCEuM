@@ -1,12 +1,16 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core;
 
+import brachy.modularui.value.sync.GenericSyncValue;
+import brachy.modularui.value.sync.ModularSyncManager;
+import brachy.modularui.value.sync.PanelSyncManager;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableFluidTank;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.SteamHatchPartMachine;
+import com.gregtechceu.gtceu.common.mui.GTMultiblockTextUtil;
 import dev.gtoceum.core.common.machine.multiblock.part.HeatHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.SteamFluidHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamCracker;
@@ -45,16 +49,22 @@ final class SteamCrackerTest {
         bath.tank.setFluidInTank(0, GTMaterials.Glowstone.getFluid(1000));
         helper.assertTrue(bath.temperature() == 500 && cracker.getMaxParallels() == 1, "500 K runs one charge");
         logic.findAndHandleRecipe();
-        for (int completed = 0; completed <= 40; completed++) {
+        var panel = new PanelSyncManager(new ModularSyncManager(false), true);
+        GTMultiblockTextUtil.addOutputLines(cracker, panel);
+        var display = panel.findSyncHandler("GTRecipe", GenericSyncValue.class);
+        for (int completed = 0; completed <= 41; completed++) {
             helper.assertTrue(logic.isWorking() && logic.getMaxProgress() == 200 && logic.getProgress() == 0 &&
                     feed.getFluidInTank(0).isEmpty(), "Expected uninterrupted 200 tick batch " + (completed + 1) +
                     " after " + completed + " completions, got " + logic.getStatus() + " " + logic.getBestFailureReason());
+            helper.assertTrue(display.updateCacheFromSource(completed == 0) == (completed <= 40) &&
+                    !display.updateCacheFromSource(false),
+                    "The open panel must refresh once per changed yield and stay quiet at 950 mB, batch " + (completed + 1));
             // Stage the next charge before the current one finishes. Only GT8 may start it.
-            if (completed < 40) feed.setFluidInTank(0, GTMaterials.Naphtha.getFluid(1000));
+            if (completed < 41) feed.setFluidInTank(0, GTMaterials.Naphtha.getFluid(1000));
             steam.setFluidInTank(0, GTMaterials.Steam.getFluid(24000));
             for (int tick = 0; tick < 200; tick++) logic.serverTick();
             helper.assertTrue(steam.getFluidInTank(0).getAmount() == 12000, "A 30 EU/t batch costs 12,000 mB steam");
-            int total = 400 + 10 * (55 * completed / 40);
+            int total = Math.min(950, 400 + 10 * (55 * completed / 40));
             checkSplit(helper, outlets, total / 15, total - total / 15);
         }
         helper.assertTrue(logic.isIdle(), "Running out of naphtha must stop warmup");
@@ -62,7 +72,8 @@ final class SteamCrackerTest {
         // A hot cached recipe must not bypass the cold quote, even if the input and bath are unchanged.
         feed.setFluidInTank(0, GTMaterials.Naphtha.getFluid(1000));
         logic.findAndHandleRecipe();
-        helper.assertTrue(logic.isWorking() && feed.getFluidInTank(0).isEmpty(), "Admit one restart charge");
+        helper.assertTrue(logic.isWorking() && feed.getFluidInTank(0).isEmpty() && display.updateCacheFromSource(false),
+                "Admit and display one cold restart charge");
         outlets.getFirst().setFluidInTank(0, GTMaterials.Water.getFluid(1));
         for (int tick = 0; tick < 201; tick++) logic.serverTick();
         helper.assertTrue(logic.isWaiting() && logic.getProgress() == 200 && steam.getFluidInTank(0).isEmpty() &&
