@@ -271,14 +271,40 @@ public final class PlantPatternTest {
         logic.findAndHandleRecipe();
         h.assertTrue(logic.lock(0).isEmpty() && logic.batch(0) == null && buffer.canRefund(),
                 "Matching output keys cannot justify a short delivery");
+        // Both lanes have enough pressure and power. Stock in the shared tanks is no second order.
+        logic.setKpa(0, 100);
+        logic.setRequested(0, 2);
+        var spare = buffer.getShareTank();
+        spare.setFluidInTank(1, GTMaterials.Oxygen.getFluid(1000));
+        spare.setFluidInTank(2, GTMaterials.Ethylene.getFluid(144));
         queue(h, buffer, feed, new GenericStack(resin, 144));
         logic.findAndHandleRecipe();
         var paid = logic.batch(0);
-        h.assertTrue(paid != null && paid.id.getPath().endsWith("/polyethylene_from_oxygen") && !buffer.canRefund(),
-                "The same refunded ingredients must run at the reactor yield, got " + logic.state(0));
+        h.assertTrue(paid != null && paid.id.getPath().endsWith("/polyethylene_from_oxygen")
+                        && paid.getTotalRuns() == 1 && !buffer.canRefund()
+                        && spare.getFluidInTank(1).getAmount() == 1000 && spare.getFluidInTank(2).getAmount() == 144,
+                "One order plus spare feed must pay for only one reactor charge, got " + logic.state(0));
         run(plant, paid.duration + 1);
         h.assertTrue(logic.batch(0) == null && FactoryLines.stored(plant, GTMaterials.Polyethylene.getFluid(1)) == 144,
                 "Deliver exactly the promised reactor yield");
+
+        for (var stack : feed) {
+            long amount = stack.amount() * 2;
+            h.assertTrue(storage.insert(stack.what(), amount, Actionable.MODULATE, SOURCE) == amount,
+                    "Stock two polymer orders");
+        }
+        var pattern = buffer.getAvailablePatterns().getFirst();
+        for (int i = 0; i < 2; i++) {
+            h.assertTrue(buffer.pushPattern(pattern, withdraw(h, storage, feed)), "Dispatch polymer order " + i);
+        }
+        logic.findAndHandleRecipe();
+        var both = logic.batch(0);
+        h.assertTrue(both != null && both.parallels == 2 && !buffer.canRefund(),
+                "The same Plant must accept two genuinely dispatched orders in parallel");
+        run(plant, both.duration + 1);
+        h.assertTrue(logic.batch(0) == null && FactoryLines.stored(plant, GTMaterials.Polyethylene.getFluid(1)) == 432
+                        && spare.getFluidInTank(1).getAmount() == 1000 && spare.getFluidInTank(2).getAmount() == 144,
+                "Three dispatched charges must deliver exactly 432 mB and leave the spare untouched");
     }
 
     /** Reuse the empty front inlet of the formed Complex after its pressure and link tests. */

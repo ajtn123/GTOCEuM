@@ -11,7 +11,9 @@ import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.capability.recipe.IRecipeHandler;
 import com.gregtechceu.gtceu.api.capability.recipe.RecipeCapability;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeHandlerList;
+import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
+import com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic;
 import dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.ThreadPartMachine;
 import dev.gtoceum.core.common.recipe.condition.VacuumCondition;
@@ -20,7 +22,8 @@ import java.util.List;
 import java.util.Map;
 
 /** The pack keeps its coil and recipe modifiers. Chemistry owns the chamber jobs and port selection. */
-public final class ChemicalPlantMachine extends CoilMultiblockMachine implements ChamberPressure.VacuumSource {
+public final class ChemicalPlantMachine extends CoilMultiblockMachine
+        implements ChamberPressure.VacuumSource, ParallelLogic.OrderedInputs {
     private final ChamberRecipeLogic chambers;
 
     public ChemicalPlantMachine(BlockEntityCreationInfo info) {
@@ -69,6 +72,15 @@ public final class ChemicalPlantMachine extends CoilMultiblockMachine implements
     @Override public Map<IO, List<RecipeHandlerList>> getCapabilitiesProxy() {
         var handlers = chambers == null ? null : chambers.scopedHandlers();
         return handlers == null ? super.getCapabilitiesProxy() : handlers.getCapabilitiesProxy();
+    }
+
+    @Override public int orderedRuns(GTRecipe recipe) {
+        var handlers = chambers.scopedHandlers();
+        if (handlers == null) return 0;
+        int runs = 0;
+        // Each distinct buffer must cover the whole charge. Proxies can refer to the same order.
+        for (var list : handlers.getCapabilitiesForIO(IO.IN)) runs = Math.max(runs, list.orderedRuns(recipe));
+        return runs;
     }
 
     @Override public Map<IO, Map<RecipeCapability<?>, List<IRecipeHandler<?>>>> getCapabilitiesFlat() {
