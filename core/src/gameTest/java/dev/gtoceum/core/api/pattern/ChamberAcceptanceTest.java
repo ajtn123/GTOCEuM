@@ -46,6 +46,7 @@ public final class ChamberAcceptanceTest {
         var pos = suite.host.getBlockPos().relative(suite.host.getFrontFacing(), 8);
         factory.plantChambers(factory.startPlant(pos));
         suite.scale();
+        suite.ambiguousFeed();
         suite.sharedPower();
         suite.sustained();
         suite.retries();
@@ -156,6 +157,43 @@ public final class ChamberAcceptanceTest {
             test.assertTrue(logic.reservedNitrogen() == 0 && reservoir.tank.getFluidInTank(0).getAmount() == 255000,
                     "The working volume must be released intact after " + count + " charges");
         }
+    }
+
+    /** Circuit 2 can dimerize the gas, but the acid route accepts the same gas without any circuit. */
+    private void ambiguousFeed() {
+        forward(0, 1);
+        var tank = in[0].tank;
+        tank.setFluidInTank(0, GTMaterials.NitrogenDioxide.getFluid(3000));
+        tank.setFluidInTank(1, GTMaterials.NitricAcid.getFluid(1000));
+        long energy = host.getEnergyContainer().getEnergyStored();
+        logic.findAndHandleRecipe();
+        test.assertTrue(logic.state(0) == State.AMBIGUOUS && logic.batch(0) == null && logic.lock(0).isEmpty()
+                        && tank.getFluidInTank(0).getAmount() == 3000 && tank.getFluidInTank(1).getAmount() == 1000
+                        && host.getEnergyContainer().getEnergyStored() == energy && logic.reservedNitrogen() == 0,
+                "An ambiguous inlet must wait without reserving service, power or either liquid, got " + logic.state(0));
+        logic.selectRecipe(0, false);
+        String dimer = logic.lock(0);
+        logic.selectRecipe(0, false);
+        String acid = logic.lock(0);
+        logic.selectRecipe(0, false);
+        test.assertTrue(dimer.endsWith("/dinitrogen_tetroxide_from_dioxide") && acid.endsWith("/fuming_nitric_acid")
+                        && logic.lock(0).equals(dimer), "Expected a stable two-recipe cycle, got " + dimer + " and " + acid);
+        logic.findAndHandleRecipe();
+        var paid = logic.batch(0);
+        test.assertTrue(paid != null && paid.id.toString().equals(dimer) && logic.elapsed(0) == 0
+                        && tank.getFluidInTank(0).getAmount() == 1000 && tank.getFluidInTank(1).getAmount() == 1000,
+                "Locking dimerization must take just two buckets of gas");
+        run(1, 30);
+        logic.selectRecipe(0, false);
+        test.assertTrue(logic.lock(0).equals(acid) && logic.batch(0) == paid && logic.elapsed(0) == 1,
+                "Changing the next selection rewrote the paid batch");
+        // Remove both unpaid feeds. The current batch still owes exactly one bucket of tetroxide.
+        tank.setFluidInTank(0, FluidStack.EMPTY);
+        tank.setFluidInTank(1, FluidStack.EMPTY);
+        run(639, 30);
+        collect(0, GTMaterials.DinitrogenTetroxide.getFluid(1000));
+        test.assertTrue(logic.lock(0).equals(acid), "The new lock must survive delivery of the old batch");
+        logic.selectRecipe(0, true);
     }
 
     /** A and C have both paid. A depleted hatch can supply just one of their 30 EU ticks at a time. */
