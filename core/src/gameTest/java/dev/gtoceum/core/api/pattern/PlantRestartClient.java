@@ -11,17 +11,24 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.level.storage.PrimaryLevelData;
+import net.minecraft.world.phys.Vec3;
 
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
-/** Close the disposable gallery world and reopen its on-disk save before touching the paid orders. */
+/** Leave the Plant's chunk, return, then reopen the on-disk save before releasing either order. */
 public final class PlantRestartClient {
     public static final String SHOT = "window_plant_restart";
-    private enum Step { SAVE, CLOSE, TITLE, JOIN, CHECK, READY, RESUME, CANCELLED }
+    private enum Step { LEAVE, AWAY, RETURN, SAVE, CLOSE, TITLE, JOIN, CHECK, READY, RESUME, CANCELLED }
 
-    private Step step = Step.SAVE;
+    private Step step = Step.LEAVE;
     private CompletableFuture<Void> task;
     private int waited;
+    private ChemicalPlantMachine original;
+    private Vec3 camera;
+    private float yaw, pitch;
+    private boolean unloaded;
+    private boolean reformed;
 
     public static ChemicalPlantMachine prepare(ServerLevel level, BlockPos pos) {
         var factory = new FactoryLines(level);
@@ -38,12 +45,62 @@ public final class PlantRestartClient {
             task = null;
         }
         switch (step) {
-            case SAVE -> {
+            case LEAVE -> {
                 if (!server.getWorldPath(LevelResource.ROOT).normalize().getFileName().toString().equals("effects"))
                     throw new IllegalStateException("Expected the disposable effects save");
+                var id = mc.player.getUUID();
+                step = Step.AWAY;
+                task = server.submit(() -> {
+                    var level = server.overworld();
+                    PlantRecoveryTest.verify(level, pos, false);
+                    original = (ChemicalPlantMachine) MetaMachine.getMachine(level, pos);
+                    var player = server.getPlayerList().getPlayer(id);
+                    camera = player.position();
+                    yaw = player.getYRot();
+                    pitch = player.getXRot();
+                    player.teleportTo(level, camera.x - 1024, camera.y, camera.z, Set.of(), yaw, pitch, true);
+                });
+            }
+            case AWAY -> {
+                if (++waited > 1200) throw new IllegalStateException("Paid Plant chunk never unloaded");
+                if (!unloaded) {
+                    // Query the server without requesting a fresh chunk ticket.
+                    task = server.submit(() -> {
+                        var chunks = server.overworld().getChunkSource();
+                        unloaded = chunks.getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null;
+                    });
+                    return false;
+                }
+                var id = mc.player.getUUID();
+                step = Step.RETURN;
+                waited = 0;
+                task = server.submit(() -> {
+                    server.getPlayerList().getPlayer(id)
+                            .teleportTo(server.overworld(), camera.x, camera.y, camera.z, Set.of(), yaw, pitch, true);
+                });
+            }
+            case RETURN -> {
+                if (++waited > 1200) throw new IllegalStateException("Plant did not reform after chunk unload");
+                if (!reformed) {
+                    task = server.submit(() -> {
+                        var level = server.overworld();
+                        if (level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null) return;
+                        if (level.getBlockEntity(pos) instanceof ChemicalPlantMachine plant
+                                && plant != original && plant.isFormed()) {
+                            PlantRecoveryTest.verify(level, pos, false);
+                            original = null;
+                            reformed = true;
+                        }
+                    });
+                    return false;
+                }
+                GtoceumCore.LOGGER.info("Chemical Plant chunk unloaded and reformed with paused A and held B");
+                waited = 0;
+                step = Step.SAVE;
+            }
+            case SAVE -> {
                 step = Step.CLOSE;
                 task = server.submit(() -> {
-                    PlantRecoveryTest.verify(server.overworld(), pos, false);
                     // The generated flat test world uses the same experimental registries on both starts.
                     if (server.getWorldData() instanceof PrimaryLevelData data) data.withConfirmedWarning(true);
                     if (!server.saveEverything(true, true, true)) throw new IllegalStateException("Plant save failed");

@@ -409,7 +409,8 @@ public final class EffectGallery {
                     "time set 12800");
             var player = server.getPlayerList().getPlayer(id);
             player.setGameMode(GameType.SPECTATOR);
-            var origin = new BlockPos(at * SPACING, HEIGHT, 0);
+            // The opt-in restart must also unload when it is the only shot and spawn stays active.
+            var origin = new BlockPos((restart == null ? at : at + 1) * SPACING, HEIGHT, 0);
             player.teleportTo(level, origin.getX(), HEIGHT + 20, origin.getZ() - 20, Set.of(), 0, 0, true);
             var definition = shot.machine.get();
             MetaMachine machine;
