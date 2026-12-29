@@ -3,6 +3,7 @@
 from collections import Counter
 
 import diagnose
+from audit.chemistry import GENERATED
 from audit.routes import check_reload, delta, snapshot
 from build import jar
 from verify.gametests import check_results, checkout_revision
@@ -12,6 +13,18 @@ GT = 'gtceu:'
 CHEM = 'gregtech_chemistry:'
 CONTROLLERS = {CHEM + 'process_plant': 12, CHEM + 'heated_reactor': 4, CHEM + 'electrochemical_cell': 3}
 FUELS = [('combustion_generator', 'ethanol', 1, 6), ('gas_turbine', 'methane', 2, 7)]
+# Keep one example of each builder branch so a missing family cannot make the full scan pass.
+GENERATED_EXAMPLES = {
+    'electrolyzer/decomposition_electrolyzing_salt', 'centrifuge/decomposition_centrifuging__battery_alloy',
+    'autoclave/autoclave_dust_apatite_water', 'autoclave/autoclave_dust_apatite_distilled',
+    'vacuum_freezer/cool_hot_black_bronze_ingot', 'vacuum_freezer/cool_hot_enriched_naquadah_ingot',
+    'thermal_centrifuge/centrifuge_almandine_crushed_ore_to_refined_ore',
+    'thermal_centrifuge/centrifuge_almandine_purified_ore_to_refined_ore',
+    'chemical_bath/bathe_aluminium_crushed_ore_to_purified_ore',
+    'centrifuge/centrifuge_almandine_dirty_dust_to_dust', 'centrifuge/centrifuge_almandine_pure_dust_to_dust',
+    'electromagnetic_separator/separate_basaltic_mineral_sand_pure_dust_to_dust',
+    'sifter/sift_almandine_purified_ore_to_gems', 'sifter/sift_diamond_purified_ore_to_gems',
+}
 CATALYST_TICKS = {
     GT + 'nickel': 232, GT + 'silver': 428, GT + 'platinum': 780, GT + 'palladium': 424,
     CHEM + 'titanium_dioxide_nanotubes': 104, CHEM + 'rhodium_rhenium_naquadah': 1084,
@@ -82,6 +95,23 @@ def check_profile(data, chemistry):
         if not hosts.get(row['recipe']['machine']):
             raise ValueError(f'No host for {path}')
         return row
+
+    def generated(paths):
+        return {path for path in paths if path.startswith(GT) and GENERATED.fullmatch(path[len(GT):])}
+
+    inactive = generated(data.get('inactive', {}))
+    if inactive:
+        raise ValueError(f'Unindexed generated treatments: {sorted(inactive)[:5]}')
+    active = generated(jobs)
+    required = {GT + path for path in GENERATED_EXAMPLES}
+    if chemistry:
+        required.add(GT + 'electrolyzer/decomposition_electrolyzing_1_octene')
+    if missing := required - active:
+        raise ValueError(f'Missing generated treatments: {sorted(missing)}')
+    for path in sorted(active):
+        row = job(path)
+        if row['recipe']['machine'] != path.split('/')[0] or row.get('waitForOutputs') is not True:
+            raise ValueError(f'Wrong machine or missing output protection for {path}')
 
     # This base job is available under one GT ID in either installation, with the same material balance.
     soda = job(GT + 'electrolyzer/soda_ash_from_bicarbonate')

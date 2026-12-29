@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import dev
-from verify.chemistry import CATALYST_TICKS, CHEM, GT, MEMBRANES, check_profile, run_profile
+from verify.chemistry import CATALYST_TICKS, CHEM, GENERATED_EXAMPLES, GT, MEMBRANES, check_profile, run_profile
 
 
 def installation(chemistry):
@@ -24,6 +24,10 @@ def installation(chemistry):
         jobs[path] = dict(recipe=recipe, gates=gates, euPerTick=120)
         return jobs[path]
 
+    for path in GENERATED_EXAMPLES:
+        job(GT + path)['waitForOutputs'] = True
+    if chemistry:
+        job(GT + 'electrolyzer/decomposition_electrolyzing_1_octene')['waitForOutputs'] = True
     soda = job(GT + 'electrolyzer/soda_ash_from_bicarbonate', 200)
     inputs = soda['recipe']['inputs'] = [amount(GT + 'sodium_bicarbonate_dust', 12)]
     outputs = soda['recipe']['outputs'] = [amount(GT + 'soda_ash_dust', 6), amount('fluid/gtceu:carbon_dioxide', 1000),
@@ -115,6 +119,32 @@ class StandaloneTests(unittest.TestCase):
                 check_profile(data, not chemistry)
             data['context']['mods']['ae2'] = '26'
             with self.assertRaisesRegex(ValueError, 'mod list'):
+                check_profile(data, chemistry)
+
+    def test_generated_treatments_are_active_hosted_and_wait_for_output_space(self):
+        for chemistry in (False, True):
+            data = installation(chemistry)
+            jobs = data['routes']
+            extra = GT + 'sifter/sift_emerald_purified_ore_to_gems'
+            jobs[extra] = dict(jobs[GT + 'sifter/sift_diamond_purified_ore_to_gems'])
+            jobs[GT + 'sifter/other'] = dict(jobs[extra], waitForOutputs=False)
+            check_profile(data, chemistry)
+            del jobs[extra]['waitForOutputs']
+            with self.assertRaisesRegex(ValueError, 'output protection.*sift_emerald'):
+                check_profile(data, chemistry)
+            jobs[extra]['waitForOutputs'] = True
+            data['inactive'] = {extra: jobs.pop(extra)}
+            with self.assertRaisesRegex(ValueError, 'Unindexed.*sift_emerald'):
+                check_profile(data, chemistry)
+            del data['inactive']
+            machine = GT + 'thermal_centrifuge'
+            hosts = data['context']['hosts']
+            saved = hosts.pop(machine)
+            with self.assertRaisesRegex(ValueError, 'No host.*thermal_centrifuge'):
+                check_profile(data, chemistry)
+            hosts[machine] = saved
+            del jobs[GT + 'electrolyzer/decomposition_electrolyzing_' + ('1_octene' if chemistry else 'salt')]
+            with self.assertRaisesRegex(ValueError, 'Missing generated treatments'):
                 check_profile(data, chemistry)
 
     def test_same_count_substitutions_fail(self):

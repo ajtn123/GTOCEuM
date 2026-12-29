@@ -37,9 +37,11 @@ final class ChemistryReactionTest {
         var boiler = new BlockPos(2, 2, 5);
         var filter = new BlockPos(5, 2, 5);
         var centrifuge = new BlockPos(3, 4, 4);
+        var electrolyzer = new BlockPos(1, 4, 4);
         h.setBlock(boiler, ProcessMachines.EVAPORATORS[GTValues.LV].get().getBlock());
         h.setBlock(filter, ProcessMachines.FILTER_PRESSES[GTValues.LV].get().getBlock());
         h.setBlock(centrifuge, GTMachines.CENTRIFUGE[GTValues.MV].get().getBlock());
+        h.setBlock(electrolyzer, GTMachines.ELECTROLYZER[GTValues.LV].get().getBlock());
         var nitrogen = new BlockPos(1, 4, 2);
         var oxygen = new BlockPos(5, 4, 2);
         var hydrogen = new BlockPos(2, 4, 5);
@@ -66,6 +68,7 @@ final class ChemistryReactionTest {
             crystals(h, (VesselMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(boiler)),
                     (SimpleTieredMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(filter)));
             sludge(h, (SimpleTieredMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(centrifuge)));
+            decomposeSalt(h, (SimpleTieredMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(electrolyzer)));
             compress(h, nitrogen, GTMaterials.Nitrogen.getFluid(250), IndustrialGases.HighPressureNitrogen.getFluid(250),
                     GTMaterials.Oxygen.getFluid(250));
             compress(h, oxygen, GTMaterials.Oxygen.getFluid(250), IndustrialGases.HighPressureOxygen.getFluid(250),
@@ -280,17 +283,12 @@ final class ChemistryReactionTest {
         h.assertTrue(logic.isWorking() && centrifuge.importFluids.getFluidInTank(0).isEmpty(),
                 "Consume one MV bauxite sludge charge");
         var blocker = GTMaterials.DistilledWater.getFluid(1000);
-        var tanks = centrifuge.exportFluids;
-        for (int tank = 0; tank < tanks.getTanks(); tank++) tanks.setFluidInTank(tank, blocker.copy());
-        waitForOutlet(h, centrifuge);
-        var slots = centrifuge.exportItems;
-        for (int slot = 0; slot < slots.getSlots(); slot++) {
-            h.assertTrue(slots.getStackInSlot(slot).isEmpty(), "Do not export rutile or a rolled dust early");
-        }
+        blockFluidOutlets(h, centrifuge, blocker);
         h.assertTrue(logic.getChanceCaches().values().stream().allMatch(cache -> cache == null || cache.isEmpty()),
                 "Waiting for water storage must not advance the byproduct rolls");
         releaseOutlet(h, centrifuge, 0, blocker);
-        var water = tanks.getFluidInTank(0);
+        var water = centrifuge.exportFluids.getFluidInTank(0);
+        var slots = centrifuge.exportItems;
         int rutile = 0;
         for (int slot = 0; slot < slots.getSlots(); slot++) {
             var stack = slots.getStackInSlot(slot);
@@ -299,6 +297,25 @@ final class ChemistryReactionTest {
         h.assertTrue(rutile == 2 && water.getFluid() == GTMaterials.Water.getFluid(250).getFluid()
                         && water.getAmount() == 250 && centrifuge.importFluids.getFluidInTank(0).isEmpty(),
                 "Deliver a single charge of rutile and water after restoring the secondary outlet");
+    }
+
+    private static void decomposeSalt(GameTestHelper h, SimpleTieredMachine electrolyzer) {
+        var logic = electrolyzer.getRecipeLogic();
+        electrolyzer.importItems.setStackInSlot(0, ChemicalHelper.get(TagPrefix.dust, GTMaterials.Salt, 2));
+        charge(electrolyzer);
+        logic.findAndHandleRecipe();
+        h.assertTrue(logic.isWorking() && electrolyzer.importItems.getStackInSlot(0).isEmpty()
+                        && logic.getLastRecipe().id.toString().equals("gtceu:electrolyzer/decomposition_electrolyzing_salt"),
+                "Consume two salt dust in the generated LV electrolysis recipe");
+        var blocker = GTMaterials.Water.getFluid(1000);
+        blockFluidOutlets(h, electrolyzer, blocker);
+        releaseOutlet(h, electrolyzer, 0, blocker);
+        var sodium = electrolyzer.exportItems.getStackInSlot(0);
+        var chlorine = electrolyzer.exportFluids.getFluidInTank(0);
+        h.assertTrue(sodium.is(ChemicalHelper.get(TagPrefix.dust, GTMaterials.Sodium).getItem()) && sodium.getCount() == 1
+                        && chlorine.is(GTMaterials.Chlorine.getFluid(1000).getFluid()) && chlorine.getAmount() == 1000
+                        && electrolyzer.importItems.getStackInSlot(0).isEmpty(),
+                "Deliver one sodium dust and one bucket of chlorine exactly once after reloading");
     }
 
     private static void compress(GameTestHelper h, BlockPos pos, FluidStack feed, FluidStack product,
@@ -322,6 +339,16 @@ final class ChemistryReactionTest {
         var delivered = machine.exportFluids.getFluidInTank(0);
         h.assertTrue(delivered.is(product.getFluid()) && delivered.getAmount() == product.getAmount(),
                 "Keep the gas grade and amount through compression");
+    }
+
+    private static void blockFluidOutlets(GameTestHelper h, SimpleTieredMachine machine, FluidStack blocker) {
+        var tanks = machine.exportFluids;
+        for (int tank = 0; tank < tanks.getTanks(); tank++) tanks.setFluidInTank(tank, blocker.copy());
+        waitForOutlet(h, machine);
+        var slots = machine.exportItems;
+        for (int slot = 0; slot < slots.getSlots(); slot++) {
+            h.assertTrue(slots.getStackInSlot(slot).isEmpty(), "Hold all solids until the fluid products fit");
+        }
     }
 
     private static void waitForOutlet(GameTestHelper h, SimpleTieredMachine machine) {
