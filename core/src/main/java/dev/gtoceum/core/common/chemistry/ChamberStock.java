@@ -6,6 +6,7 @@ import cc.aoii.chemistry.machine.ChamberRecipeLogic;
 import com.gregtechceu.gtceu.api.capability.recipe.EURecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
+import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.DualHatchPartMachine;
@@ -26,6 +27,7 @@ public final class ChamberStock implements Supplier<List<Component>> {
     private final ChamberRecipeLogic logic;
     private final int slot;
     private long refresh = Long.MIN_VALUE;
+    private GTRecipe template;
     private List<Component> rows = List.of();
 
     ChamberStock(ChamberRecipeLogic logic, int slot) {
@@ -35,8 +37,11 @@ public final class ChamberStock implements Supplier<List<Component>> {
 
     @Override public List<Component> get() {
         long now = logic.getMachine().getOffsetTimer();
-        if (now >= refresh) {
-            rows = describe(logic, slot);
+        var next = logic.nextTemplate(slot);
+        // Throttle inventory scans, but retire a previous mode's quote immediately.
+        if (next == null || next != template || now >= refresh) {
+            template = next;
+            rows = describe(logic, slot, next);
             refresh = now + 5;
         }
         return rows;
@@ -54,9 +59,14 @@ public final class ChamberStock implements Supplier<List<Component>> {
 
     /** Only called by the open slot panel. Do not simulate GT I/O or inspect virtual network inventories. */
     public static List<Component> describe(ChamberRecipeLogic logic, int slot) {
-        var next = logic.nextTemplate(slot);
-        if (next == null) return List.of();
-        if (next.recipeType != logic.programType(slot)) return List.of(Component.translatable(KEY + "state.unavailable"));
+        return describe(logic, slot, logic.nextTemplate(slot));
+    }
+
+    private static List<Component> describe(ChamberRecipeLogic logic, int slot, GTRecipe next) {
+        if (next == null) {
+            if (slot < 0 || slot >= logic.installed() || logic.lock(slot).isEmpty()) return List.of();
+            return List.of(Component.translatable(KEY + "state.unavailable"));
+        }
         var ports = logic.previewInputs(slot);
         if (ports == null || next.inputs.keySet().stream().anyMatch(cap ->
                 cap != ItemRecipeCapability.CAP && cap != FluidRecipeCapability.CAP) ||

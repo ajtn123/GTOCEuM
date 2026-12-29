@@ -12,6 +12,7 @@ import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.DualHatchPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
+import dev.gtoceum.core.common.chemistry.ChamberCharge;
 import dev.gtoceum.core.common.chemistry.ChamberInformation;
 import dev.gtoceum.core.common.chemistry.ChamberStock;
 import dev.gtoceum.core.common.chemistry.ChemicalPlantMachine;
@@ -257,6 +258,7 @@ public final class ChamberAcceptanceTest {
                         && tank.getFluidInTank(0).getAmount() == 1000 && tank.getFluidInTank(1).getAmount() == 1000,
                 "Locking dimerization must take just two buckets of gas");
         run(1, 30);
+        modePreview(dimer);
         logic.setRequested(0, 2);
         logic.setKelvin(0, 340);
         logic.setKpa(0, 250);
@@ -278,6 +280,38 @@ public final class ChamberAcceptanceTest {
         collect(0, GTMaterials.DinitrogenTetroxide.getFluid(1000));
         test.assertTrue(logic.lock(0).equals(acid), "The new lock must survive delivery of the old batch");
         logic.selectRecipe(0, true);
+    }
+
+    /** A paid reactor job can finish after a mode change, but it is no polymerizer preview. */
+    private void modePreview(String dimer) {
+        var paid = logic.batch(0);
+        var charge = new ChamberCharge(logic, 0);
+        var lines = charge.get();
+        var cost = ChamberInformation.paidCost(paid);
+        long energy = host.getEnergyContainer().getEnergyStored();
+        test.assertTrue(!lines.isEmpty() && logic.preview(0) != null, "Quote the selected reactor charge");
+        logic.setMode(0, 2);
+        var stock = ChamberStock.describe(logic, 0);
+        test.assertTrue(logic.lock(0).equals(dimer) && logic.nextTemplate(0) == null && logic.preview(0) == null &&
+                        charge.get().isEmpty() && ChamberInformation.requestedCost(logic, 0) == null &&
+                        stock.size() == 1 && stock.contains(Component.translatable("gtoceum_core.chamber.state.unavailable")),
+                "Keep the reactor lock but hide its feed, yield and operating point in polymerizer mode");
+        logic.setEnabled(0, false);
+        logic.findAndHandleRecipe();
+        logic.selectRecipe(0, true);
+        test.assertTrue(logic.state(0) == State.PAUSED && logic.lock(0).isEmpty() && logic.nextTemplate(0) == null &&
+                        charge.get().isEmpty() && ChamberStock.describe(logic, 0).isEmpty() &&
+                        ChamberInformation.requestedCost(logic, 0) == null,
+                "Automatic selection must not report a missing lock or quote the old paid recipe");
+        logic.setMode(0, 1);
+        test.assertTrue(logic.lock(0).isEmpty() && lines.equals(charge.get()) && logic.preview(0) != null,
+                "Restoring reactor mode should recover the paused preview without creating a lock");
+        logic.selectRecipe(0, false);
+        logic.setEnabled(0, true);
+        test.assertTrue(logic.lock(0).equals(dimer) && logic.batch(0) == paid && logic.elapsed(0) == 1 &&
+                        cost.equals(ChamberInformation.paidCost(logic.batch(0))) &&
+                        host.getEnergyContainer().getEnergyStored() == energy,
+                "Changing modes and restoring the lock must preserve the original paid job and power");
     }
 
     /** A and C have both paid. A depleted hatch can supply just one of their 30 EU ticks at a time. */

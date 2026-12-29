@@ -78,7 +78,7 @@ public final class ChamberInformation {
     /** The next request is a base quote. Only the admitted job knows its final parallel count and overclocks. */
     public static Component requestedCost(ChamberRecipeLogic logic, int slot) {
         var recipe = logic.nextTemplate(slot);
-        if (recipe == null || recipe.recipeType != logic.programType(slot)) return null;
+        if (recipe == null) return null;
         var preview = logic.preview(slot);
         if (preview != null && preview.limit() != Limit.NONE) return null;
         int ticks = preview == null ? recipe.duration : preview.cost().ticks();
