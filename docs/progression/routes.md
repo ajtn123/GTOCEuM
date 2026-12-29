@@ -8,7 +8,7 @@ The two files are `routes-before.json` and `routes-after.json` in the staged `ga
 
 `.\dev.ps1 verify-chemistry` runs GT8 alone, then GT8 with the built Chemistry JAR. The command uses the workspace copy of ModularUI and GT8's own GameTest server. `.\dev.ps1 build-runtime` prepares the dependencies. Use `--profile gt8` or `--profile chemistry` for one installation.
 
-Each run checks the active base recipes, soda ash charge, calcite selector and large reactor copy, formic acid route, osmium tower and acid cut. The addon run checks the three standalone controllers, their 19 modes and the Retort. It compares the ethanol and methane oxidation values with the loaded generators. Running both profiles also checks that their complete combustion and gas turbine fuel tables agree.
+Each run checks the active base recipes, soda ash charge, calcite selector and large reactor copy, formic acid route, osmium tower and acid cut. The addon run checks the three standalone controllers, their 19 modes and the Retort. It also checks the Arc Furnace source for the peroxide bath, titanium and platinum foil handling, and the six catalyst assemblies required by the eight standalone membranes. It compares the ethanol and methane oxidation values with the loaded generators. Running both profiles also checks that their complete combustion and gas turbine fuel tables agree.
 
 Both installations export the same reload pair as the pack under `local/dev/standalone/gt8/` and `local/dev/standalone/chemistry/`. The common export includes the machine registry and generator tables. Core adds station requirements and catalog design details in the pack. Use `--survival` only with the staged pack.
 
