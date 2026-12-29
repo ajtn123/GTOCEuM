@@ -86,6 +86,18 @@ chamber priority on the next tick. Progress stays with the original chamber. A w
 stores each paid batch once and remembers which chamber the probe was showing. A stopped
 plant can therefore restore that display before the next redstone signal. To exercise this
 in a disposable singleplayer world, run `verify-effects --shaders off --only window_plant_restart`.
+The player leaves the Plant's chunk, returns, saves and reopens the same world. Only then
+does the test release the paused batch in A and the finished batch held in B.
+
+Circuit 2 and nitrogen dioxide can make dinitrogen tetroxide. Adding nitric acid
+to the same inlet also allows fuming nitric acid. If the chamber reports multiple
+matches, cycle the recipe lock to choose one. After the chamber has taken its feed,
+changing the lock selects the next order. With an ME pattern buffer, give each chamber
+its own input color and disable shared inputs. A queued order waits if the selected
+recipe makes the wrong product or quantity. For example, a pattern for 216 mB of
+polyethylene needs the polymerizer. The reactor would make only 144 mB with the
+same feed. Restore the matching mode or change the pattern. Removing a pattern
+returns the queued ingredients to ME storage. A paid chamber still owes the original products.
 
 The pressure check replaces the recording link with a second input hatch. It asks for four batches at 600 kPa with 1,999 mB available. Two should start. It then lowers the supply to 999 mB, reloads the controller and restores 1,000 mB. The expected result is exactly 2,000 mB of dinitrogen tetroxide, with 4,000 mB of unused feed and 1,000 mB of high-pressure nitrogen still present.
 
