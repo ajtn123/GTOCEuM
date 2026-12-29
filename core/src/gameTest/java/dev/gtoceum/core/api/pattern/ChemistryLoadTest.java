@@ -13,11 +13,15 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.io.UncheckedIOException;
 import java.lang.management.ManagementFactory;
+import java.util.Arrays;
 
 /** The same silica sol workload fits both generations of Chemical Plant. Timing is diagnostic only. */
 public final class ChemistryLoadTest {
     private static final int BATCHES = 16;
     private static final int EMPTY_SEARCHES = 256;
+    private static final int TICKS = 100;
+    private static final int EU_PER_TICK = 8000;
+    private static final int ROUNDS = 4;
 
     public static void check(GameTestHelper test) {
         var factory = new FactoryLines(test.getLevel());
@@ -55,6 +59,8 @@ public final class ChemistryLoadTest {
             ticks += tick;
         }
         start.report("silica_sol", ticks, energy);
+        test.assertTrue(ticks == BATCHES * TICKS && energy == (long) ticks * EU_PER_TICK,
+                "The silica sol workload changed time or power");
         sizes("idle", plant);
         start = Sample.now();
         // Time actual empty searches. The idle controller normally sleeps between notifications.
@@ -62,15 +68,77 @@ public final class ChemistryLoadTest {
         start.report("empty_search", EMPTY_SEARCHES, 0);
         FactoryLines.checkProducts(plant, 1 + BATCHES);
         test.assertTrue(!logic.isWorking(), "No charge may start from a stale match");
+        factoryLoad(test, factory);
         test.succeed();
     }
 
-    static void sizes(String state, WorkableElectricMultiblockMachine host) {
-        var lookup = host.getLevel().registryAccess();
+    /** Two floors of sixteen 5×5×5 Plants. Time only the server thread running the supplied controllers. */
+    private static void factoryLoad(GameTestHelper test, FactoryLines factory) {
+        var plants = new WorkableElectricMultiblockMachine[32];
+        for (int i = 0; i < plants.length; i++) {
+            var pos = new BlockPos(5 + 7 * (i % 4), 12 + 8 * (i / 16), 5 + 7 * (i / 4 % 4));
+            plants[i] = factory.startPlant(test.absolutePos(pos));
+        }
+        sizes("factory_paid", plants);
+        // The already-paid charge warms every controller. Each measured round then starts with empty feeds.
+        var wall = new long[TICKS * ROUNDS];
+        long energy = 0;
+        Sample start = null;
+        for (int round = 0; round <= ROUNDS; round++) {
+            if (round == 1) start = Sample.now();
+            if (round != 0) {
+                for (var plant : plants) {
+                    FactoryLines.supply(plant);
+                    plant.getRecipeLogic().findAndHandleRecipe();
+                }
+            }
+            for (int tick = 0; tick < TICKS; tick++) {
+                long at = System.nanoTime();
+                for (var plant : plants) {
+                    var power = plant.getEnergyContainer();
+                    power.changeEnergy(power.getEnergyCapacity());
+                    long before = power.getEnergyStored();
+                    plant.getRecipeLogic().serverTick();
+                    long spent = before - power.getEnergyStored();
+                    if (spent != EU_PER_TICK) test.fail("Plant at " + plant.getBlockPos() + " drew " + spent +
+                            " EU on tick " + tick + " of round " + round);
+                    if (round != 0) energy += spent;
+                }
+                if (round != 0) wall[(round - 1) * TICKS + tick] = System.nanoTime() - at;
+            }
+            for (var plant : plants) {
+                FactoryLines.checkProducts(plant, round + 1);
+                test.assertTrue(!plant.getRecipeLogic().isWorking(), "An empty Plant retained a finished charge");
+            }
+        }
+        start.report("factory_32", wall.length * plants.length, energy);
+        Arrays.sort(wall);
+        GtoceumCore.LOGGER.info("Chemistry 32-Plant steps={} medianNs={} p95Ns={} maxNs={}",
+                wall.length, (wall[wall.length / 2 - 1] + wall[wall.length / 2]) / 2,
+                wall[wall.length * 95 / 100 - 1], wall[wall.length - 1]);
+        sizes("factory_idle", plants);
+        start = Sample.now();
+        for (int tick = 0; tick < TICKS; tick++) {
+            for (var plant : plants) {
+                var power = plant.getEnergyContainer();
+                long before = power.getEnergyStored();
+                plant.getRecipeLogic().serverTick();
+                if (power.getEnergyStored() != before) test.fail("An idle controller drew power");
+            }
+        }
+        start.report("factory_idle", TICKS * plants.length, 0);
+        for (var plant : plants) FactoryLines.checkProducts(plant, 1 + ROUNDS);
+    }
+
+    static void sizes(String state, WorkableElectricMultiblockMachine... hosts) {
+        var lookup = hosts[0].getLevel().registryAccess();
         try (var sink = new DataOutputStream(OutputStream.nullOutputStream())) {
-            NbtIo.write(host.saveWithoutMetadata(lookup), sink);
-            var update = host.getUpdateTag(lookup).getByteArray("data").orElseThrow();
-            GtoceumCore.LOGGER.info("Chemistry {} saveBytes={} initialSyncBytes={}", state, sink.size(), update.length);
+            long sync = 0;
+            for (var host : hosts) {
+                NbtIo.write(host.saveWithoutMetadata(lookup), sink);
+                sync += host.getUpdateTag(lookup).getByteArray("data").orElseThrow().length;
+            }
+            GtoceumCore.LOGGER.info("Chemistry {} saveBytes={} initialSyncBytes={}", state, sink.size(), sync);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
