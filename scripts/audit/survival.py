@@ -230,6 +230,18 @@ def milestones(graph):
     ]
 
 
+# IntegratedOreRecipes offers block and raw variants for every ore property, including
+# materials obtained only as process outputs. Keep the exceptions narrow and visible.
+PROCESS_ORES = {
+    GT: ('enriched_naquadah', 'indium', 'rubidium', 'tellurium'),
+    CORE: ('adamantine_compounds', 'rare_earth_metal'),
+}
+UNAVAILABLE_ORES = {
+    namespace + form.format(name)
+    for namespace, names in PROCESS_ORES.items() for name in names for form in ('{}_ore', 'raw_{}')
+} | set(group(CORE, 'raw_alien_algae raw_bloodstone raw_starmetal raw_uruium raw_vibranium'))
+
+
 def unresolved_core(graph, known, done):
     """Keep residual jobs visible. Fail on a new unclassified block, including a closed conversion cycle."""
     # Classify by a specific unavailable input. These groups never satisfy an ingredient.
@@ -251,8 +263,7 @@ def unresolved_core(graph, known, done):
             continue
         absent = {k for choices in constraints(graph, edge, UNLIMITED)
                   if known.keys().isdisjoint(choices) for k in choices}
-        if path.startswith(('integrated_ore_processor/', 'isa_mill/')) and any(
-                key.startswith((GT + 'raw_', CORE + 'raw_')) for key in absent):
+        if path.startswith('integrated_ore_processor/') and len(absent) == 1 and absent <= UNAVAILABLE_ORES:
             reason = 'unsupported ore form'
         else:
             reason = next((name for name, keys in classes.items() if keys & absent), None)
@@ -369,6 +380,8 @@ def check_routes(graph, base, completed):
         require_keys(label, jobs, completed)
     check_first_chemistry(graph)
     check_amprosium(graph)
+    for namespace, minerals in PROCESS_ORES.items():
+        require_keys('Process-only ore materials', (namespace + name + '_dust' for name in minerals), base)
     jobs = {edge['path'] for edge in graph['recipes']}
     superconductors = [key.removesuffix('_superconductor_base') for key in graph['items']
                        if key.endswith('_superconductor_base')]

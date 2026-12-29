@@ -114,6 +114,20 @@ class SupplyTest(unittest.TestCase):
         self.assertEqual(groups, {'magic': ['alternative', 'blocked']})
         self.assertEqual(gaps, {gear: ['blocked'], glass: ['alternative', 'blocked']})
 
+    def test_generated_ore_variants_cannot_mask_a_missing_mine_or_host(self):
+        path = 'integrated_ore_processor/processor_1_indium'
+        inputs = [[GT + 'indium_ore']]
+        edge = dict(path=path, inputs=inputs)
+        graph = dict(recipes=[edge], requirements={})
+        self.assertEqual(unresolved_core(graph, {}, set()), ({'unsupported ore form': [path]}, {}))
+        for missing in ([[GT + 'indium_ore'], ['missing_host']], [[GT + 'raw_iron']], [[GT + 'copper_ore']]):
+            edge['inputs'] = missing
+            with self.subTest(missing=missing), self.assertRaisesRegex(ValueError, 'Unclassified'):
+                unresolved_core(graph, {}, set())
+        edge.update(path='mixer/indium', inputs=inputs)
+        with self.assertRaisesRegex(ValueError, 'Unclassified'):
+            unresolved_core(graph, {}, set())
+
     def test_batch_costs_and_coproducts(self):
         def amount(key, n, chance=10000):
             return dict(choices=[key], quantity=n, chance=chance, maxChance=10000)

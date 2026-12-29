@@ -19,6 +19,18 @@ GregTech prepares its loot tables before Minecraft loads the loot registry. If t
 
 A full `verify-pack` checks 19 builds, from a workbench to the Eye of Harmony. `.\dev.ps1 audit-survival --check` repeats that on the last export.
 
+The chemistry checks also remove alternate suppliers to prove the LV salt and nitrogen
+lines, the HV route to PTFE and the first 17,690 K coils. Six charges use Amprosium
+before any Neutronium can be recovered. The audit withholds all Neutronium dust,
+tiny dust, plates, ingots and melt for this last check.
+
+The mining report reads ore drops from the installed veins, rare pockets and deposit
+bands in the Ancient World, Saturn Ring and Solar Surface. Silk Touch is a separate
+route. The Integrated Ore Processor also offers recipes for forms that have no natural
+source. Indium, tellurium, rubidium, enriched naquadah, adamantine compounds and
+rare earth metal must still have a route to their dust. The audit lists the unused
+ore variants separately and fails on a new missing ore or a missing machine.
+
 | Stage | What to make | What the check requires |
 | --- | --- | --- |
 | Stone | Knife, axe, workbench, stone pick, furnace | Real drops up to the workbench, then loaded recipes |
