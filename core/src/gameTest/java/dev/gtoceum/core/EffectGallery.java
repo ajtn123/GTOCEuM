@@ -10,6 +10,7 @@ import com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.client.bloom.BloomShaderManager;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
+import dev.gtoceum.core.api.pattern.ChamberPanelFixture;
 import dev.gtoceum.core.api.space.ElevatorMachines;
 import dev.gtoceum.core.client.effect.GodForgeRing;
 import dev.gtoceum.core.common.data.ArcadeItems;
@@ -80,7 +81,15 @@ public final class EffectGallery {
     }
 
     /** Eye and target are blocks behind, beside and above the controller. */
-    private record Shot(String name, Supplier<? extends MachineDefinition> machine, Vec3 eye, Vec3 target, int ticks) {}
+    private record Shot(String name, Supplier<? extends MachineDefinition> machine, Vec3 eye, Vec3 target, int ticks) {
+        ChamberPanelFixture chambers() {
+            return switch (name) {
+                case "window_chemical_plant" -> ChamberPanelFixture.PLANT;
+                case "window_chemical_complex" -> ChamberPanelFixture.COMPLEX;
+                default -> null;
+            };
+        }
+    }
 
     private static Shot shot(String name, Supplier<? extends MachineDefinition> machine, int eyeBack, int eyeSide,
                              int eyeUp, int back, int side, int up) {
@@ -153,6 +162,8 @@ public final class EffectGallery {
             window("reactor_ulv", () -> GTOMachines.ULV_CHEMICAL_REACTOR[GTValues.ULV].get()),
             window("reactor_lv", () -> GTMachines.CHEMICAL_REACTOR[GTValues.LV].get()),
             window("reactor_large", GTMultiMachines.LARGE_CHEMICAL_REACTOR),
+            window("chemical_plant", MultiBlockA.CHEMICAL_PLANT),
+            window("chemical_complex", MultiBlockA.CHEMICAL_COMPLEX),
             window("slots", ArcadeMachines.SLOT_MACHINE), window("wide_slots", ArcadeMachines.WIDE_SLOT_MACHINE),
             window("just_get_10", ArcadeMachines.JUST_GET_10), window("2048", ArcadeMachines.GAME_2048),
             window("24", ArcadeMachines.GAME_24), window("number_puzzle", ArcadeMachines.NUMBER_PUZZLE),
@@ -184,6 +195,7 @@ public final class EffectGallery {
     private static long start;
     private static CompletableFuture<BlockPos> built;
     private static CompletableFuture<Void> screenshot;
+    private static ChemistryJeiClient.ChamberCheck chamberCheck;
     private static BlockPos subject;
     private static boolean done;
 
@@ -230,11 +242,11 @@ public final class EffectGallery {
                 return;
             }
             boolean reactor = shot.name.startsWith("window_reactor_");
-            if (!reactor) work(machine);
+            if (!reactor && shot.chambers() == null) work(machine);
             boolean window = shot.name.startsWith("window_");
             if (shot.name.startsWith("window_tip_")) {
                 if (settled == 20) mc.setScreen(new TipScreen(machine.getDefinition(), shot.name.endsWith("full")));
-            } else if (window) {
+            } else if (window && shot.chambers() == null) {
                 // The client has to know the bank before it opens.
                 if (shot.name.equals("window_bank") && settled == 5) hold(mc, ArcadeItems.PALM_SIZED_BANK.asStack());
                 serve(mc, settled == 20, shot.name.equals("window_bank"));
@@ -242,7 +254,7 @@ public final class EffectGallery {
                 if (shot.name.startsWith("window_popup_") && settled == 35) popup(mc.screen);
                 if (shot.name.equals("window_chemistry_jei") && settled == 35) ChemistryJeiClient.show();
                 if (reactor) ChemistryJeiClient.controls(mc, settled);
-            } else if (mc.screen != null) mc.setScreen(null);
+            } else if (!window && mc.screen != null) mc.setScreen(null);
             // Pictures wait for the terrain, which can take a while after a jump of a thousand blocks.
             if (missing(mc) > 0 || mc.levelRenderer.countRenderedSections() == 0 ||
                     !mc.levelRenderer.hasRenderedAllSections()) {
@@ -266,6 +278,14 @@ public final class EffectGallery {
             if (settled <= 40 && settled % 10 == 0)
                 mc.player.setYRot(mc.player.getYRot() + (settled % 20 == 0 ? 0.5F : -0.5F));
             if (settled < shot.ticks) return;
+            // Terrain rebuilds can restart the settling timer. Open each synced panel only once.
+            if (shot.chambers() != null) {
+                if (chamberCheck == null) {
+                    chamberCheck = new ChemistryJeiClient.ChamberCheck(shot.chambers());
+                    serve(mc, true, false);
+                }
+                if (!chamberCheck.ready(mc, subject)) return;
+            }
             if (window && mc.screen == null) throw new IllegalStateException(shot.name + " does not open");
             if (shot.name.equals("god_forge") && GodForgeRing.turning() != 1 && settled < 900) return;
             if (shot.name.equals("god_forge") && GodForgeRing.turning() != 1)
@@ -356,6 +376,7 @@ public final class EffectGallery {
         at++;
         waited = settled = 0;
         subject = null;
+        chamberCheck = null;
         if (at == SHOTS.size()) {
             GtoceumCore.LOGGER.info("Effect gallery passed");
             done = true;
@@ -374,10 +395,15 @@ public final class EffectGallery {
             var origin = new BlockPos(at * SPACING, HEIGHT, 0);
             player.teleportTo(level, origin.getX(), HEIGHT + 20, origin.getZ() - 20, Set.of(), 0, 0, true);
             var definition = shot.machine.get();
-            level.setBlockAndUpdate(origin, definition.getBlock().defaultBlockState());
-            var machine = definition instanceof MultiblockMachineDefinition multiblock ?
-                    MachinePortTest.formPlaced(level, multiblock, origin, false) :
-                    MetaMachine.getMachine(level, origin);
+            MetaMachine machine;
+            if (shot.chambers() != null) {
+                machine = shot.chambers().form(level, (MultiblockMachineDefinition) definition, origin);
+            } else {
+                level.setBlockAndUpdate(origin, definition.getBlock().defaultBlockState());
+                machine = definition instanceof MultiblockMachineDefinition multiblock ?
+                        MachinePortTest.formPlaced(level, multiblock, origin, false) :
+                        MetaMachine.getMachine(level, origin);
+            }
             if (shot.name.equals("digestion_tank")) MachinePortTest.fitDigester(level,
                     (dev.gtoceum.core.common.machine.multiblock.electric.DissolvingTankMachine) machine);
             if (machine instanceof MultiblockControllerMachine controller && !controller.isFormed())

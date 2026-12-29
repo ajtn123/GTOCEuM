@@ -146,6 +146,14 @@ Add an effect in [EffectKind](../../core/src/main/java/dev/gtoceum/core/client/e
 
 For a focused comparison, use `.\dev.ps1 verify-effects --shaders both --only "star,eye_of_harmony,black_hole,fusion,fusion_ring,vortex,assembly_beams"`. Add `--reuse` only when the current mods are already staged. Compare `local/dev/verify-effects-<name>.png` with `local/dev/verify-effects-off-<name>.png`. Check that the beam keeps its blue tint, the star has surface detail, and the ring and vortex have no seams. A passing capture cannot certify those visual details.
 
+### Chemistry windows
+
+Run `uv run scripts/dev.py verify-effects --shaders off --only window_chemical_plant,window_chemical_complex` after loading the local development environment. The gallery forms both machines in a fresh flat world. It pauses the chambers, sets circuit 2 and fills each inlet with 2,000 mB of nitrogen dioxide.
+
+The client opens chamber B on the Plant and rear chamber I on the Complex. It locks the matching reaction, clears it and locks it again. At 340 K and 250 kPa the price should change from 640 ticks at 30 EU/t to 960 ticks at 15 EU/t. The two-batch preview should request 300 mB of high-pressure nitrogen. The server checks the edited chamber, all untouched chambers and the remaining feed before the screenshot.
+
+Check the lock and preview for clipping in `local/dev/verify-effects-off-window_chemical_plant.png` and `local/dev/verify-effects-off-window_chemical_complex.png`. The Complex should show a pinned large reactor drawing from chamber A.
+
 ## Editing artwork
 
 The item converter owns the item definitions, GT shape aliases, halo layers and Cosmic models. The block converter supplies the blockstates and block models. The material converter lists custom fluid sprites that have no item model.

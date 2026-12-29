@@ -5,9 +5,11 @@ import appeng.client.integrations.jei.JEIPlugin;
 import brachy.modularui.api.IMuiScreen;
 import brachy.modularui.api.drawable.Text;
 import brachy.modularui.drawable.text.RichText;
+import brachy.modularui.screen.ModularPanel;
 import brachy.modularui.widget.WidgetTree;
 import brachy.modularui.widgets.ButtonWidget;
 import brachy.modularui.widgets.TextWidget;
+import brachy.modularui.widgets.ToggleButton;
 import brachy.modularui.widgets.textfield.TextFieldWidget;
 import cc.aoii.chemistry.Chemistry;
 import cc.aoii.chemistry.machine.ChamberProgram;
@@ -32,6 +34,7 @@ import com.gregtechceu.gtceu.common.data.machines.GTMultiMachines;
 import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
 import com.gregtechceu.gtceu.integration.recipeviewer.jei.recipe.GTRecipeJEICategory;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
+import dev.gtoceum.core.api.pattern.ChamberPanelFixture;
 import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.machines.MultiBlockA;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
@@ -40,11 +43,13 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.runtime.IRecipesGui;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.I18n;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 import static com.gregtechceu.gtceu.api.GTValues.*;
 import static mezz.jei.api.recipe.RecipeIngredientRole.*;
@@ -82,7 +87,7 @@ final class ChemistryJeiClient {
         }
     }
 
-    private static void press(brachy.modularui.screen.ModularPanel<?> panel, String label) {
+    private static void press(ModularPanel<?> panel, String label) {
         for (var child : WidgetTree.iterableBFS(panel)) {
             if (child instanceof ButtonWidget<?> button && button.getOverlay() instanceof Text text
                     && text.get().getString().equals(label)) {
@@ -90,7 +95,111 @@ final class ChemistryJeiClient {
                 return;
             }
         }
-        throw new AssertionError("Missing reactor button " + label);
+        throw new AssertionError("Missing " + panel.getName() + " button " + label);
+    }
+
+    /** Advance on synchronized rows. Client text fields alone cannot prove that the server accepted an edit. */
+    static final class ChamberCheck {
+        private enum Step { OPEN, SELECT, CLEAR, RESELECT, EDIT, PRICE, VERIFY }
+
+        private static final String KEY = "gtoceum_core.chamber.";
+        private final ChamberPanelFixture fixture;
+        private final String letter;
+        private Step step = Step.OPEN;
+        private int waited;
+        private CompletableFuture<Void> verified;
+
+        ChamberCheck(ChamberPanelFixture fixture) {
+            this.fixture = fixture;
+            this.letter = String.valueOf((char) ('A' + fixture.slot));
+        }
+
+        boolean ready(Minecraft mc, BlockPos subject) {
+            if (++waited > 400) throw new AssertionError("Timed out at " + fixture + " " + step + " in " + mc.screen);
+            if (!(mc.screen instanceof IMuiScreen screen)) return false;
+            var ui = screen.screen();
+            if (step == Step.OPEN) {
+                press(ui.getMainPanel(), letter);
+                step = Step.SELECT;
+                return false;
+            }
+            var panel = ui.getPanelManager().getOpenPanel("chemical_chamber_" + fixture.slot);
+            if (panel == null) return false;
+            var rows = WidgetTree.flatStreamBFS(panel).filter(TextWidget.class::isInstance)
+                    .map(TextWidget.class::cast).filter(TextWidget::isEnabled)
+                    .map(row -> row.getKey().getString()).toList();
+            String title = label(KEY + "title", letter, Component.translatable("color.minecraft." + fixture.color.getName()));
+            String automatic = label(KEY + "automatic");
+            String locked = label(KEY + "locked", ChamberPanelFixture.RECIPE.replace('_', ' '));
+            boolean complex = fixture == ChamberPanelFixture.COMPLEX;
+            var reactor = GTRecipeTypes.LARGE_CHEMICAL_RECIPES.get().getName();
+            if (!rows.contains(title)) return false;
+            switch (step) {
+                case SELECT, RESELECT -> {
+                    if (!rows.contains(automatic) || rows.contains(locked)) return false;
+                    if (complex && (!rows.contains(label(KEY + "follow", reactor))
+                            || !rows.contains(label(KEY + "unlinked")))) return false;
+                    press(panel, label(KEY + "select"));
+                    step = step == Step.SELECT ? Step.CLEAR : Step.EDIT;
+                }
+                case CLEAR, EDIT -> {
+                    if (!rows.contains(locked) || !rows.contains(label("gregtech_chemistry.vessel.preview", 640, 30)))
+                        return false;
+                    if (step == Step.CLEAR) {
+                        press(panel, label(KEY + "clear"));
+                        step = Step.RESELECT;
+                    } else {
+                        var fields = WidgetTree.flatStreamBFS(panel).filter(TextFieldWidget.class::isInstance)
+                                .map(TextFieldWidget.class::cast).toList();
+                        if (!fields.stream().map(TextFieldWidget::getText).toList().equals(List.of("1", "0", "0"))
+                                || !fields.stream().allMatch(TextFieldWidget::isNumbers))
+                            throw new AssertionError("Missing chamber parallel, temperature or pressure control");
+                        var targets = List.of("2", "340", "250");
+                        for (int i = 0; i < fields.size(); i++) {
+                            fields.get(i).setText(targets.get(i));
+                            fields.get(i).onRemoveFocus(ui.getContext());
+                        }
+                        // Edit opposite switches on the two machines to catch crossed bindings.
+                        toggle(panel, complex ? "output_on" : "input_on").onMousePressed(0);
+                        if (complex) {
+                            press(panel, label(KEY + "mode"));
+                            press(panel, label(KEY + "source"));
+                        }
+                        step = Step.PRICE;
+                    }
+                }
+                case PRICE -> {
+                    if (!rows.containsAll(List.of(locked, label(KEY + "next", Component.translatable(KEY + "forward"),
+                            340, 250), label("gregtech_chemistry.vessel.preview", 960, 15),
+                            label(KEY + "gas_target", 2, 300)))) return false;
+                    if (complex && (!rows.contains(label(KEY + "pinned", reactor))
+                            || !rows.contains(label(KEY + "from", "A")))) return false;
+                    toggle(panel, "run_off");
+                    toggle(panel, complex ? "output_off" : "input_off");
+                    toggle(panel, complex ? "input_on" : "output_on");
+                    var server = mc.getSingleplayerServer();
+                    verified = server.submit(() -> fixture.verify(server.overworld(), subject));
+                    step = Step.VERIFY;
+                }
+                case VERIFY -> {
+                    if (!verified.isDone()) return false;
+                    verified.join();
+                    GtoceumCore.LOGGER.info("{} chamber {} lock, ports and preview passed", fixture, letter);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static ToggleButton toggle(ModularPanel<?> panel, String key) {
+            String expected = label(KEY + key);
+            for (var child : WidgetTree.iterableBFS(panel)) {
+                if (child instanceof ToggleButton toggle && toggle.isEnabled()
+                        && toggle.getCurrentOverlay(toggle.getWidgetThemeEntry(toggle.getTheme())) instanceof Text text
+                        && expected.equals(text.get().getString())) return toggle;
+            }
+            throw new AssertionError("Missing " + panel.getName() + " switch " + expected);
+        }
     }
 
     static void show() {
