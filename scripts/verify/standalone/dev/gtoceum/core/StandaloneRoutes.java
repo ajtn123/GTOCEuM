@@ -7,6 +7,7 @@ import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
+import com.gregtechceu.gtceu.data.TransformerMaterials;
 import com.gregtechceu.gtceu.gametest.framework.GameTest;
 import com.gregtechceu.gtceu.gametest.framework.GameTestHolder;
 import com.gregtechceu.gtceu.gametest.framework.PrefixGameTestTemplate;
@@ -58,5 +59,6 @@ public final class StandaloneRoutes {
             routes.add(id.toString(), gt, recipe, gates, null);
         }
         routes.write(phase);
+        TransformerMaterials.check(helper);
     }
 }
