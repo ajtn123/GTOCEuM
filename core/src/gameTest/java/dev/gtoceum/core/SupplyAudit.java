@@ -303,10 +303,14 @@ final class SupplyAudit {
                 .getMaxInputs(FluidRecipeCapability.CAP) >= 2, "Platinum resin needs two chemical bath tanks");
         for (String key : List.of("woven_kevlar", "cerebrum", "reinforced_echo_shard", "bedrock_drill",
                 "uhv_loom", "uhv_cluster", "uhv_rolling", "uhv_unpacker", "uhv_arc_generator",
-                "amprosium_borosilicate_glass", "highly_concurrent_intensive_optical_computing_channel",
-                "sealed_exotic_singularity_platform", "platinum_sdb_resin_dust", "super_blast_smelter",
+                "highly_concurrent_intensive_optical_computing_channel",
+                "sealed_exotic_singularity_platform", "super_blast_smelter",
                 "infinite_cell_component", "eye_of_harmony")) {
             helper.assertTrue(produced.contains(GtoceumCore.ID + ":" + key), "Missing component recipe for " + key);
+        }
+        for (String key : List.of("gregtech_chemistry:amprosium_borosilicate_glass",
+                "gregtech_chemistry:platinum_sdb_resin_dust")) {
+            helper.assertTrue(produced.contains(key), "Missing component recipe for " + key);
         }
         var required = new ArrayList<>(List.of("ulv_electric_motor", "ulv_electric_piston", "ulv_conveyor_module",
                 "ulv_robot_arm", "ulv_electric_pump", "ulv_fluid_regulator", "precision_steam_mechanism"));
