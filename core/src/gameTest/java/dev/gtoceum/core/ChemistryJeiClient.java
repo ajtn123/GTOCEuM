@@ -10,6 +10,7 @@ import brachy.modularui.widget.WidgetTree;
 import brachy.modularui.widgets.ButtonWidget;
 import brachy.modularui.widgets.TextWidget;
 import brachy.modularui.widgets.ToggleButton;
+import brachy.modularui.widgets.layout.Flow;
 import brachy.modularui.widgets.textfield.TextFieldWidget;
 import cc.aoii.chemistry.Chemistry;
 import cc.aoii.chemistry.machine.ChamberProgram;
@@ -39,7 +40,9 @@ import com.gregtechceu.gtceu.integration.recipeviewer.jei.recipe.GTRecipeJEICate
 import com.gregtechceu.gtceu.utils.FormattingUtil;
 import dev.gtoceum.core.api.pattern.ChamberPanelFixture;
 import dev.gtoceum.core.common.data.GTOMachines;
+import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.data.machines.MultiBlockA;
+import dev.gtoceum.core.common.data.machines.MultiBlockH;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.RecipeIngredientRole;
@@ -271,13 +274,42 @@ final class ChemistryJeiClient {
         reactor(GTRecipeTypes.LARGE_CHEMICAL_RECIPES, false);
         reactor(GTRecipeTypes.LARGE_CHEMICAL_RECIPES, true);
         vessels();
+        electrodes();
 
         var runtime = JEIPlugin.instance();
         var type = GTRecipeJEICategory.TYPES.apply(GTRecipeTypes.CHEMICAL_RECIPES.getCategory());
         runtime.getRecipesGui().showRecipes(runtime.getRecipeManager().getRecipeCategory(type),
                 List.of(forward, reverse), List.of());
         if (!(Minecraft.getInstance().screen instanceof IRecipesGui)) throw new AssertionError("Missing reactor JEI page");
-        GtoceumCore.LOGGER.info("Chemistry JEI layouts and costs passed for six categories and nine recipes");
+        GtoceumCore.LOGGER.info("Chemistry JEI layouts and costs passed for seven categories and twelve recipes");
+    }
+
+    /** Chlorine has two valid reductions at the same feed. The electrolyte and ion columns distinguish them. */
+    private static void electrodes() {
+        var type = GTORecipeTypes.ELECTROPLATING_RECIPES;
+        catalysts(type, MultiBlockH.ELECTROPLATING_BATH, MultiBlockH.GIANT_ELECTROCHEMICAL_WORKSTATION);
+        var chlorine = GTMaterials.Chlorine.getFluid(1000);
+        var brine = page(type, "chlorine", 10, 40);
+        brine.item(CRAFTING_STATION, ChemicalHelper.get(TagPrefix.plate, GTMaterials.Platinum));
+        brine.fluid(INPUT, GTMaterials.SaltWater.getFluid(1000));
+        brine.fluid(OUTPUT, chlorine);
+        brine.fluid(OUTPUT, GTMaterials.Water.getFluid(1000));
+        brine.ions("WATER", "+1", "SODIUM", true);
+
+        var aqueous = page(type, "chlorine_reduction", 200, 30);
+        var molten = page(type, "molten_chlorine_reduction", 200, 30);
+        aqueous.fluid(INPUT, chlorine);
+        molten.fluid(INPUT, chlorine);
+        molten.item(OUTPUT, ChemicalHelper.get(TagPrefix.dust, GTMaterials.Salt, 2));
+        aqueous.ions("WATER", "-1", "CHLORIDE", true);
+        molten.ions("MOLTEN_SALT", "-1", "SODIUM", false);
+
+        var runtime = JEIPlugin.instance();
+        var focus = runtime.getJeiHelpers().getFocusFactory().createFocus(INPUT, NeoForgeTypes.FLUID_STACK, chlorine);
+        var category = GTRecipeJEICategory.TYPES.apply(type.getCategory());
+        var matches = runtime.getRecipeManager().createRecipeLookup(category).limitFocus(List.of(focus)).get().toList();
+        if (!matches.contains(aqueous.job) || !matches.contains(molten.job))
+            throw new AssertionError("Chlorine uses must show both aqueous and molten-salt reduction");
     }
 
     private static void catalysts(GTRecipeTypeEntry machine, MachineEntry<?>... expected) {
@@ -396,6 +428,29 @@ final class ChemistryJeiClient {
     }
 
     private record Page(GTRecipe job, IRecipeSlotsView slots, GTRecipeViewerWidget view) {
+        void ions(String medium, String charge, String ion, boolean produced) {
+            var rows = WidgetTree.flatStreamBFS(view).filter(TextWidget.class::isInstance)
+                    .map(child -> ((TextWidget<?>) child).getKey().getString()).toList();
+            String electrolyte = label("gregtech_chemistry.ions.electrolyte", label("gregtech_chemistry.ions." + medium));
+            String amount = label("gtoceum_core.jei.ion_amount", "1", label("gregtech_chemistry.ions." + ion));
+            String required = label("gtoceum_core.jei.ion_in");
+            String output = label("gtoceum_core.jei.ion_out");
+            if (!rows.contains(electrolyte) || !rows.contains(label("gtoceum_core.jei.charge", charge))
+                    || !rows.contains(required) || !rows.contains(output) || !rows.contains(amount))
+                throw new AssertionError("Missing electrolyte or ions for " + job.id + " in " + rows);
+            // Check the actual column. The entire panel has both captions and must never count as a match.
+            int matches = 0;
+            for (var child : WidgetTree.iterableBFS(view)) {
+                if (!(child instanceof Flow column)) continue;
+                var labels = WidgetTree.flatStreamBFS(column).filter(TextWidget.class::isInstance)
+                        .map(widget -> ((TextWidget<?>) widget).getKey().getString()).toList();
+                if (labels.contains(required) == labels.contains(output) || !labels.contains(amount)) continue;
+                if (labels.contains(output) != produced) throw new AssertionError("Swapped ion columns for " + job.id);
+                matches++;
+            }
+            if (matches == 0) throw new AssertionError("Missing ion column for " + job.id);
+        }
+
         void item(RecipeIngredientRole role, ItemStack stack) {
             if (stack.isEmpty() || slots.getSlotViews(role).stream().flatMap(s -> s.getItemStacks())
                     .noneMatch(s -> ItemStack.matches(s, stack)))
