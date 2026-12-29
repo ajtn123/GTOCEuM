@@ -3,6 +3,7 @@ package dev.gtoceum.core.api.space;
 
 import cc.aoii.mineralogy.Mineralogy;
 import cc.aoii.mineralogy.NativeLayer;
+import cc.aoii.mineralogy.Reservoirs;
 import cc.aoii.mineralogy.gto.HostMaterials;
 import com.google.gson.JsonObject;
 import com.gregtechceu.gtceu.api.block.OreBlock;
@@ -320,21 +321,27 @@ public final class SpaceProgressionTest {
             }
         }
         helper.assertValueEqual(samples, planetaryOres ? 3 : 0, "Lunar and Glacio placement samples");
-        var deposits = helper.getLevel().registryAccess().lookupOrThrow(GTRegistries.Keys.BEDROCK_FLUID);
+        var registries = helper.getLevel().registryAccess();
+        var deposits = registries.lookupOrThrow(GTRegistries.Keys.BEDROCK_FLUID);
+        // Mineralogy ships all planetary reservoirs together. The eight base fields retain GT's IDs.
         var planetary = deposits.listElements().filter(entry ->
-                entry.key().identifier().getNamespace().equals("gtoceum_core")).toList();
-        int expected = (stellaris ? 3 : 0) + (far ? 17 : 0);
+                entry.key().identifier().getNamespace().equals(Mineralogy.ID)).toList();
+        int expected = planetaryOres ? 20 : 0;
         helper.assertTrue(planetary.size() == expected, "Expected " + expected + " planetary deposits, got " + planetary.size());
         for (var entry : planetary) {
             var deposit = entry.value();
+            helper.assertTrue(deposit.dimensionFilter.size() == 1, "Expected one surface for " + entry.key());
             var dimension = deposit.dimensionFilter.iterator().next();
             var body = SpaceBody.of(dimension);
-            helper.assertTrue(body != null && body.installed() && body.surface() == dimension &&
-                    deposit.dimensionFilter.size() == 1 && deposit.getMinimumYield() > 0 &&
+            helper.assertTrue(body != null && body != SpaceBody.EARTH && body.installed() && body.surface() == dimension &&
+                    entry.key().identifier().getPath().startsWith(body.path() + "/") && deposit.getMinimumYield() > 0 &&
                     deposit.getMaximumYield() >= deposit.getMinimumYield() && deposit.getWeight() > 0,
                     "Invalid deposit " + entry.key());
+            helper.assertTrue(Reservoirs.survey(registries, dimension).stream().anyMatch(field ->
+                            field.id().equals(entry.key().identifier()) && field.fluid() == deposit.getStoredFluid()),
+                    "Drilling survey missed " + entry.key());
         }
-        if (stellaris) helper.assertTrue(planetary.stream().anyMatch(entry ->
+        if (planetaryOres) helper.assertTrue(planetary.stream().anyMatch(entry ->
                 entry.value().dimensionFilter.contains(SpaceBody.MOON.surface()) &&
                 entry.value().getStoredFluid() == GTMaterials.Helium3.getFluid() &&
                 entry.value().getMaximumYield() == 180), "Moon must supply helium-3");

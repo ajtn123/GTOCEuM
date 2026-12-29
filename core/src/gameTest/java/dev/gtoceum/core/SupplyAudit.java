@@ -75,9 +75,11 @@ final class SupplyAudit {
         for (var alga : AlgaeFarmMachine.algae()) supplied.add(item(alga.getDefaultInstance()));
         for (var entry : registry.lookupOrThrow(GTRegistries.Keys.BEDROCK_FLUID).listElements().toList()) {
             var deposit = entry.value();
-            if (!entry.key().identifier().getNamespace().equals(GtoceumCore.ID) || deposit.getWeight() <= 0 ||
-                    deposit.getMinimumYield() <= 0 || deposit.dimensionFilter.stream().map(SpaceBody::of)
-                    .noneMatch(body -> body != null && body.installed())) continue;
+            if (!entry.key().identifier().getNamespace().equals(Mineralogy.ID) || deposit.getWeight() <= 0 ||
+                    deposit.getMinimumYield() <= 0 || deposit.dimensionFilter.size() != 1) continue;
+            var dimension = deposit.dimensionFilter.iterator().next();
+            var body = SpaceBody.of(dimension);
+            if (body == null || body == SpaceBody.EARTH || !body.installed() || body.surface() != dimension) continue;
             supplied.add("fluid/" + BuiltInRegistries.FLUID.getKey(deposit.getStoredFluid()));
         }
         var mined = new HashSet<OreBlock>();
