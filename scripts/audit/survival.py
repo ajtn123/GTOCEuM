@@ -53,8 +53,8 @@ ITEMS = {
               'source_energy_catalyst_embryo source_energy_catalyst_crystal'),
     'Phantomic electrolyte chain': [
         CORE + 'colorful_mystical_flower',
-        *group('fluid/' + CORE, 'fractal_petal_solvent cycle_of_blossoms_solvent animium phantomic_electrolyte_buffer '
-                                'superconducting_ion_energy_release superconducting_ion_energy_storage')],
+        *group('fluid/' + CORE, 'fractal_petal_solvent cycle_of_blossoms_solvent animium phantomic_electrolyte_buffer'),
+        *group('fluid/gregtech_chemistry:', 'superconducting_ion_energy_release superconducting_ion_energy_storage')],
     'ME mana storage': ['source/me_mana'],
     'Fifth-tier acceleration card': [CORE + 'speed_card_v'],
     'Mana infrastructure': group(CORE, 'ulv_mana_generator lv_mana_generator lv_mana_machine_hull '
@@ -76,7 +76,8 @@ ITEMS = {
         CORE + 'nanotube_spool', *group(GT, 'uv_scanner wetware_processor_mainframe uhv_electric_motor'),
         'visit/' + CORE + 'ancient_world', 'visit/stellaris:moon'],
     'ME add-ons': [
-        *group('extendedae:', 'silicon_block assembler_matrix_frame assembler_matrix_wall assembler_matrix_glass '
+        GT + 'silicon_block',
+        *group('extendedae:', 'assembler_matrix_frame assembler_matrix_wall assembler_matrix_glass '
                               'assembler_matrix_pattern assembler_matrix_crafter assembler_matrix_speed '
                               'me_packing_tape pattern_provider_upgrade ex_pattern_provider'), 'merequester:requester'],
     'ME hatches': group(

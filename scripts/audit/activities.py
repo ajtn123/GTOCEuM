@@ -55,10 +55,11 @@ def overworld(source, vanilla):
     vanilla('wildflowers', 'allium azure_bluet blue_orchid glow_berries lilac lily_of_the_valley orange_tulip '
             'oxeye_daisy peony pink_petals pink_tulip red_tulip rose_bush spore_blossom sunflower white_tulip '
             'mangrove_propagule', OW)
-    vanilla('sniffer', 'torchflower_seeds pitcher_plant', OW, MC + 'brush')
+    vanilla('sniffer', 'torchflower_seeds pitcher_pod', OW, MC + 'brush')
+    vanilla('pitcher_crop', 'pitcher_plant', OW, MC + 'pitcher_pod')
     vanilla('beach_treasure', 'heart_of_the_sea nautilus_shell', OW, GT + 'flint_shovel')
     vanilla('warm_ocean', 'bubble_coral fire_coral brain_coral horn_coral tube_coral', OW, 'source/silk_touch')
-    vanilla('mangrove', 'mangrove_log', MC + 'mangrove_propagule', GT + 'flint_axe')
+    vanilla('mangrove', 'mangrove_log mangrove_roots', MC + 'mangrove_propagule', GT + 'flint_axe')
     vanilla('milking', 'milk_bucket', OW, MC + 'bucket')
     vanilla('wither_rose', 'wither_rose', MC + 'nether_star')
     trees = 'spruce birch jungle acacia dark_oak cherry pale_oak'.split()
