@@ -1,0 +1,202 @@
+# SPDX-License-Identifier: MIT
+import json
+import tempfile
+import unittest
+from copy import deepcopy
+from pathlib import Path
+from unittest.mock import patch
+
+import dev
+from audit.routes import LARGE, REACTOR, STILL, TOWER, group_copies, progression, review_routes, snapshot
+from verify import gametests
+
+
+def amount(key, quantity=1, chance=10000):
+    return dict(choices=[key], quantity=quantity, chance=chance, maxChance=10000)
+
+
+def route(machine=REACTOR, **cost):
+    recipe = dict(machine=machine, inputs=[amount('ore')], outputs=[amount('dust')], conditions=[],
+                  amperage=1, voltage=30, duration=100, startupEU=0)
+    recipe.update(cost)
+    return dict(recipe=recipe, gates=dict(stations=[]))
+
+
+class RouteTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.folder = Path(directory.name)
+
+    def write(self, name, obj):
+        path = self.folder / name
+        path.write_text(json.dumps(obj))
+        return path
+
+    def test_verify_pack_checks_the_run_it_launched(self):
+        folder = self.folder / 'gameTestServer'
+        folder.mkdir()
+        for phase in ('before', 'after'):
+            self.write(f'gameTestServer/routes-{phase}.json',
+                       dict(context=dict(phase=phase), routes={phase: route()}))
+        log = 'Ars Meteorites/]: Loaded 1 meteorite recipes\n' * 2
+        with patch.object(gametests, 'staged_pack', return_value=self.folder), \
+                patch.object(gametests, 'git', side_effect=['revision\n', 'modified']), \
+                patch.object(gametests, 'run_tests', return_value=(log, {})) as run, \
+                patch.object(gametests, 'METEORITES', self.folder), \
+                self.assertRaisesRegex(ValueError, 'changed across reload'):
+            gametests.verify_pack('datapack_reload')
+        self.assertIn('-Ppack_smoke_revision=revision-dirty', run.call_args.args)
+
+    def test_reload_checks_actual_data_and_normalizes_sets_only(self):
+        material = amount('ore')
+        material['choices'].append('ore_2')
+        job = route(inputs=[material, amount('tool', chance=0)], outputs=[amount('dust'), amount('trace', chance=500)],
+                    amperage=2, duration=60)
+        job['gates'].update(selector=1, stations=[['warm', 'hot'], ['pressure']])
+        job['conditions'] = [dict(type='heat', threshold=600), dict(type='gravity')]
+        job.update(steel=False, towerOnly=False, design=dict(method='RULE', losses={'dust/x': 1}))
+        before = dict(context=dict(phase='before', mods={'gtceu': '8'}, materials=['ore']), routes={'mix': job})
+        self.write('routes-before.json', before)
+        after = deepcopy(before)
+        after['context']['phase'] = 'after'
+        changed = after['routes']['mix']
+        changed['recipe']['inputs'][0]['choices'].reverse()
+        changed['gates']['stations'][0].reverse()
+        changed['gates']['stations'].reverse()
+        changed['conditions'].reverse()
+        self.write('routes-after.json', after)
+        with patch('audit.routes.staged_run', return_value=self.folder):
+            output = self.folder / 'comparison.json'
+            argv = ['audit-routes', '--check', '--output', str(output)]
+            dev.main(argv)
+            report = json.loads(output.read_text())
+            self.assertEqual(report['current']['routes']['mix']['baseEU'], 3600)
+            self.assertEqual(report['review']['summary']['counts']['unresolved'], 1)
+            self.assertEqual(report['review']['rows']['mix']['candidates'], {'mix': []})
+            dev.main(argv)
+            self.assertEqual(json.loads(output.read_text()), report)
+            changed['recipe']['outputs'].reverse()
+            changed['recipe']['inputs'][1]['chance'] = 1
+            changed['gates']['selector'] = 2
+            changed['conditions'][1]['threshold'] += 1
+            self.write('routes-after.json', after)
+            with self.assertRaisesRegex(ValueError, 'changed across reload'):
+                dev.main(argv)
+            delta = json.loads(output.read_text())['changes']
+            self.assertEqual(delta['changed']['mix'], ['conditions', 'inputs', 'outputs', 'selector'])
+            before['context']['materials'].append('other')
+            self.write('routes-after.json', before)
+            with self.assertRaisesRegex(ValueError, 'materials'):
+                dev.main(argv)
+
+    def test_memo_export_keeps_active_handlers_and_scopes_by_parent_type(self):
+        a = 'chemical_reactor/carbonate'
+        b = 'large_chemical_reactor/carbonate'
+        c = 'gtceu:mixer/handler'
+        self.write('supply-graph.json', dict(requirements={a: route()['recipe'], b: route(LARGE)['recipe']}))
+        self.write('supply-costs.json', dict(selectors={a: 1, b: 1}, temperatures={c: 1500}))
+        other = dict(requirements={c: route('gtceu:mixer')['recipe'], 'scan': route(outputs=[])['recipe']},
+                     stations={c: [['cleanroom']]})
+        self.write('supply-survival.json', other)
+        self.write('routes-context.json', dict(revision='ae752d34'))
+        with self.assertRaisesRegex(ValueError, 'separate output'):
+            dev.main(['audit-routes', '--baseline', str(self.folder), '--output', str(self.folder / 'supply-costs.json')])
+        data = snapshot(self.folder, [])
+        self.assertEqual(data['context']['revision'], 'ae752d34')
+        self.assertEqual(set(data['routes']), {a, c})
+        self.assertEqual(data['routes'][c]['gates'], dict(temperature=1500, stations=[['cleanroom']]))
+        self.assertEqual(set(snapshot(self.folder, [REACTOR])['routes'][a]['copies']), {b})
+        self.write('supply-costs.json', dict(selectors={a: 1, b: 2}, temperatures={}))
+        self.assertEqual(set(snapshot(self.folder, [])['routes']), {a, b, c})
+        other['requirements'][a] = route()['recipe']
+        self.write('supply-survival.json', other)
+        with self.assertRaisesRegex(ValueError, 'Duplicate supply'):
+            snapshot(self.folder, [])
+
+    def test_still_uses_fraction_order_feed_and_scale(self):
+        path = 'distillation_tower/oil'
+        still = 'gtceu:distillery/oil_to_residue'
+        fluid = 'fluid/gtceu:'
+        tower = route(TOWER, voltage=120, inputs=[amount(fluid + 'oil', 1000)],
+                      outputs=[amount('carbon', 2, 3333), amount(fluid + 'gas', 800), amount(fluid + 'residue', 200)])
+        cut = route(STILL, inputs=[amount('gtceu:programmed_circuit', chance=0), amount(fluid + 'oil', 500)],
+                    outputs=[amount('carbon', chance=3333), amount(fluid + 'residue', 100)])
+        cut['gates']['selector'] = 2
+        for fail in ('circuit', 'feed', 'gate', 'amount', 'solid', 'roll', 'missing', 'hold', 'tower',
+                     'ambiguity', 'override', None):
+            with self.subTest(fail):
+                jobs = deepcopy({path: tower, still: cut})
+                if fail == 'circuit':
+                    jobs[still]['gates']['selector'] = 1
+                if fail == 'feed':
+                    jobs[still]['recipe']['inputs'][1]['choices'] = [fluid + 'light_oil']
+                if fail == 'gate':
+                    jobs[still]['gates']['stations'] = [['cleanroom']]
+                if fail == 'amount':
+                    jobs[still]['recipe']['outputs'][1]['quantity'] += 5
+                if fail == 'solid':
+                    jobs[still]['recipe']['outputs'][0]['quantity'] += 1
+                if fail == 'roll':
+                    jobs[still]['recipe']['outputs'][0]['maxChance'] -= 1
+                if fail == 'missing':
+                    jobs[still]['recipe']['outputs'].pop(0)
+                if fail == 'hold':
+                    jobs[path]['waitForOutputs'] = True
+                if fail == 'tower':
+                    jobs[path]['towerOnly'] = True
+                if fail == 'ambiguity':
+                    jobs['gtceu:' + path] = deepcopy(tower)
+                if fail == 'override':
+                    jobs[still]['design'] = dict(parent=path, reaction='replaced')
+                group_copies(jobs)
+                if fail:
+                    self.assertIn(still, jobs)
+                else:
+                    self.assertEqual(jobs[path]['copies'][still], cut)
+
+    def test_candidates_are_not_decisions_and_additions_stay_outside_the_denominator(self):
+        old = {name: route() for name in 'abcdef'}
+        new = {'a': route(), 'x': route(duration=200), 'y': route(), 'retort': route('gregtech_chemistry:retort'),
+               'grade': route(inputs=[amount('purified_ore')])}
+        decisions = {'a': dict(disposition='retained', method='handwritten'),
+                     'b': dict(disposition='merged', to=['x']), 'c': dict(disposition='converted', to=['x']),
+                     'd': dict(disposition='redesigned', to=['y']), 'e': dict(disposition='retired', note='Shortcut')}
+        review = review_routes(old, new, dict(rows=decisions, additions=['retort']))
+        self.assertEqual(review['summary']['reviewProgress'], 5 / 6)
+        self.assertEqual(review['summary']['coverage'], 3 / 6)
+        self.assertEqual(review['additions'], ['retort'])
+        self.assertEqual(review['unassigned'], ['grade'])
+        self.assertEqual(review['rows']['a']['method'], 'handwritten')
+        self.assertEqual(review['rows']['f']['candidates'], {'a': [], 'x': ['duration'], 'y': []})
+        self.assertIsNone(review_routes({}, new, {})['summary']['coverage'])
+
+    def test_invalid_reviews(self):
+        for review in (dict(rows={'b': {}}), dict(rows={'a': dict(disposition='other')}),
+                       dict(rows={'a': dict(disposition='converted', to=['gone'])}),
+                       dict(rows={'a': dict(disposition='retired')}),
+                       dict(rows={'a': dict(disposition='retained')}, additions=['a'])):
+            with self.subTest(review), self.assertRaises(ValueError):
+                review_routes({'a': route()}, {'a': route()}, review)
+        source = self.folder / 'bad.json'
+        source.write_text('{"routes": {"a": {}, "a": {}}}')
+        with self.assertRaisesRegex(ValueError, 'Duplicate key'):
+            snapshot(source, [])
+
+    def test_first_supply_includes_host_research_and_direct_quest_consumers(self):
+        job = route(conditions=['research/node'])
+        blocked = route(inputs=[amount('missing')])
+        jobs = {'first': job, 'second': blocked}
+        graph = dict(requirements={path: row['recipe'] for path, row in jobs.items()},
+                     hosts={REACTOR: {'reactor': 1}}, environment=['ore', 'reactor'], temperatures={}, selectors={},
+                     research={'node': dict(parents=[], work=0)},
+                     recipes=[dict(path='first', inputs=[['ore']], outputs=['dust']),
+                              dict(path='second', inputs=[['missing']], outputs=['dust'])])
+        self.write('example.json5', dict(quests=[dict(id='quest', tasks=[dict(type='item', item={'id': 'dust'})])]))
+        result = progression(jobs, graph, self.folder)
+        self.assertEqual(result['first'], dict(tier='LV', quests=['quest'], sources={
+            'ore': 'environment', 'reactor': 'environment', 'research/node': 'unlock/node'}))
+        self.assertIsNone(result['second']['tier'])
+        graph['selectors']['first'] = 5
+        with self.assertRaisesRegex(ValueError, 'Staged supply data'):
+            progression(jobs, graph, self.folder)

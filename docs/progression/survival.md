@@ -79,6 +79,7 @@ Some routes that are easy to miss:
 | `.\dev.ps1 audit-progression --check` | A stricter look at core's own recipes. It assumes that other mods supply their items. |
 | `.\dev.ps1 audit-progression --bill 1 rocket_drive_1` | Amounts for one batch. `--expected` plans with average yields, `--exclude-machine` leaves a machine out. |
 | `.\dev.ps1 audit-supply --baseline cosmic_mainframe` | What is missing directly before an item. `--sources` names inputs that would open the route. |
+| `.\dev.ps1 audit-routes --check` | [Compare active GT recipes](routes.md) across a reload or review a migration. |
 | `.\dev.ps1 audit-cycles` | [Loops that make material](balance.md#material-loops) |
 
 Items may leave out the namespace. Fluids start with `fluid/`.

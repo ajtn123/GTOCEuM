@@ -757,6 +757,7 @@ public final class PortSmokeTest {
                 .filter(r -> r.recipeType == GTORecipeTypes.SUPRACHRONAL_ASSEMBLY_LINE_RECIPES.get())
                 .map(r -> r.id).collect(java.util.stream.Collectors.toSet());
         var patterns = dev.gtoceum.core.ae.PatternLoadTest.beforeReload(helper);
+        RouteAudit.write(helper, "before");
         CompletableFuture<Void> reload = server.reloadResources(server.getPackRepository().getSelectedIds());
         helper.startSequence().thenWaitUntil(() ->
                 helper.assertTrue(reload.isDone(), "The datapack reload is still running")).thenExecute(() -> {
@@ -765,6 +766,7 @@ public final class PortSmokeTest {
                 LOGGER.error("Datapack reload failed", failure);
                 helper.fail("The datapack reload failed: " + failure);
             }
+            RouteAudit.write(helper, "after");
             checkLegacyData(helper, helper.getLevel());
             var motor = (GTRecipe) server.getRecipeManager().byKey(key).orElseThrow().value();
             var entries = motor.recipeType.getDataStickEntry(oldMotor.id.toString());

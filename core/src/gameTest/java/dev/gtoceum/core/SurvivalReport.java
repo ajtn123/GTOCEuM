@@ -88,6 +88,21 @@ final class SurvivalReport {
         // Sampling jobs can have no physical output. Their beam, vacuum and other gates still apply.
         if (!baseline && edge.outputs().isEmpty()) return;
         String path = edge.path();
+        describe(path, recipe, edge.inputs().size());
+        if (baseline) return;
+        if (recipe instanceof GTRecipe gt) requirements.put(path, requirements(gt));
+        recipes.add(edge);
+        if (yield > 0 && edge.outputs().size() == 1) yields.put(path, yield);
+    }
+
+    record Gates(Integer selector, Integer temperature, List<Set<String>> stations) {}
+
+    Gates gates(String path, GTRecipe recipe) {
+        describe(path, recipe, 0);
+        return new Gates(selectors.get(path), temperatures.get(path), stations.get(path));
+    }
+
+    private void describe(String path, Recipe<?> recipe, int slots) {
         if (recipe instanceof GTRecipe gt) {
             var dimensions = new TreeSet<String>();
             for (var input : gt.getInputContents(ItemRecipeCapability.CAP)) {
@@ -277,7 +292,6 @@ final class SurvivalReport {
                 require(path, "elevator/" + Math.max(1, tier));
             }
             if (!dimensions.isEmpty()) stations.computeIfAbsent(path, ignored -> new ArrayList<>()).add(dimensions);
-            if (!baseline) requirements.put(path, requirements(gt));
         } else if (recipe instanceof SingleItemRecipe) {
             var type = recipe.getType();
             if (type == RecipeType.SMELTING) require(path, "minecraft:furnace");
@@ -292,11 +306,8 @@ final class SurvivalReport {
             }
         } else {
             if (recipe instanceof ShapedRecipe shaped ? shaped.getWidth() > 2 || shaped.getHeight() > 2
-                    : edge.inputs().size() > 4) require(path, "minecraft:crafting_table");
+                    : slots > 4) require(path, "minecraft:crafting_table");
         }
-        if (baseline) return;
-        recipes.add(edge);
-        if (yield > 0 && edge.outputs().size() == 1) yields.put(path, yield);
     }
 
     private static Set<String> choices(Ingredient ingredient) {

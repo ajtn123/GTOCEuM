@@ -5,10 +5,10 @@ import xml.etree.ElementTree as ET
 from contextlib import redirect_stdout
 
 import diagnose
-from audit import survival
+from audit import routes, survival
 from build import check_core_jar
 from verify.instances import staged_pack
-from workspace import CORE, LOGS, ROOT, gradle, logged
+from workspace import CORE, LOGS, ROOT, git, gradle, logged
 
 TESTS = CORE / 'src/gameTest/resources/data/gtoceum_core/test_instance'
 METEORITES = CORE / 'src/main/resources/data/gtoceum_core/meteorite_recipes'
@@ -61,13 +61,20 @@ def verify_core(test=None):
 def verify_pack(test=None, reuse=False, build_local=False):
     run = staged_pack(reuse, build_local)
     reload = test in (None, RELOAD)
-    text, report = run_tests('verify-pack', run, test, f'-Pgame_run_root={run}', '-Ppack_smoke_reload=true',
-                             reload=reload)
+    options = [f'-Pgame_run_root={run}', '-Ppack_smoke_reload=true']
+    if reload:
+        revision = git('rev-parse', 'HEAD').strip()
+        if git('status', '--porcelain'):
+            revision += '-dirty'
+        options.append(f'-Ppack_smoke_revision={revision}')
+    text, report = run_tests('verify-pack', run, test, *options, reload=reload)
     if reload:
         counts = [int(count) for count in re.findall(r'Ars Meteorites/\]: Loaded (\d+) meteorite recipes', text)]
         expected = len(list(METEORITES.glob('*.json'))) + 1  # Ars Meteorites brings one.
         if len(counts) < 2 or set(counts) != {expected}:
             raise ValueError(f'Expected {expected} meteorites before and after the reload, got {counts}')
+        folder = run / 'gameTestServer'
+        routes.audit_routes(folder / 'routes-before.json', folder / 'routes-after.json', check=True)
     if not test:
         log = LOGS / 'survival.log'
         with log.open('w') as out, redirect_stdout(out):
