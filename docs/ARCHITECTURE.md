@@ -44,6 +44,13 @@ Without Core, Chemistry provides a process plant, heated reactor and electrochem
 With Core, specialized controllers use Chemistry's plant definitions and shared equipment.
 GT8 chooses default deposits and atmospheric collection separately when Mineralogy is absent.
 
+On each recipe reload GT8 also opens a [material handler](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/api/addon/MaterialChemistry.java).
+It selects the eligible materials and offers their decomposition, ore grades, crystallization
+and hot ingots to [Chemistry](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/recipe/MaterialTreatments.java).
+Chemistry validates the grade-specific recoveries before registering them under the existing
+GT8 recipe IDs. Each declined operation uses its native handler. Alloy blast recipes remain
+independent of cooling. The catalog keeps no live inventories or recipe output between reloads.
+
 During machine recipe registration, the same provider hands single-block and large Chemical Reactor crafts
 to [ReactorCrafts](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/recipe/ReactorCrafts.java).
 The [Core converter](../scripts/port/recipe_rewrites.py) passes its ULV machine and motor to that

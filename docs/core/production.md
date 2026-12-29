@@ -85,6 +85,12 @@ The pressure check replaces the recording link with a second input hatch. It ask
 
 The same fixture sets circuit 2 on D, restores a paused lock and checks that an excessive temperature leaves the gas untouched. It changes the targets during a paid job and returns the collected dinitrogen tetroxide on circuit 22. The final output must be exactly 2,000 mB of nitrogen dioxide.
 
+The [batch list](../../core/src/main/java/dev/gtoceum/core/common/chemistry/ChamberCharge.java)
+in each chamber separates spent ingredients, retained selectors, catalyst hatch wear and products.
+For coal on circuit 2 the gas is guaranteed and the ash has its own 1/9 return. The next batch
+still shows that fraction while the current batch shows only the products already rolled.
+Changing the lock replaces the list without changing what the current job is owed.
+
 ## Chemical Complex
 
 The Assembly Line craft still requires laser reaction adjuster research, UEV circuits, 1,966,080 EU/t and 800 ticks. Its item inputs include eight inert PTFE casings, four UEV circuits and UHV pumps and regulators. The craft no longer consumes sixteen Large Chemical Reactors.

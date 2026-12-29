@@ -10,6 +10,11 @@ The two files are `routes-before.json` and `routes-after.json` in the staged `ga
 
 Each run checks the active base recipes, soda ash charge, calcite selector and large reactor copy, formic acid route, osmium tower and acid cut. The addon run checks the three standalone controllers, their 19 modes and the Retort. It also checks the Arc Furnace source for the peroxide bath, titanium and platinum foil handling, and the six catalyst assemblies required by the eight standalone membranes. It compares the ethanol and methane oxidation values with the loaded generators. Running both profiles also checks that their complete combustion and gas turbine fuel tables agree.
 
+The verifier also checks every generated material treatment for an active machine and output
+protection. Chemistry assigns each one a `material/<machine>/<path>` reaction key and a forward
+direction. GT8 alone keeps native ownership. Running both profiles compares every Alloy Blast
+Smelter recipe, including the gas alternatives, to catch cooling hooks that skip later producers.
+
 Both installations export the same reload pair as the pack under `local/dev/standalone/gt8/` and `local/dev/standalone/chemistry/`. The common export includes the machine registry and generator tables. Core adds station requirements and catalog design details in the pack. Use `--survival` only with the staged pack.
 
 The standalone Chemistry check compares each of the five electrolyte charging templates with the discharge power and the 190 mB return from 200 mB of stored fluid. The pack also exports rocket engine fuel values. In the snapshots, `convertedEnergy` is the energy of a charging or oxidation recipe and `outputEUPerTick` is the actual power produced. The separate `euPerTick` and `baseEU` fields measure inputs. Earlier exports can lack output power or Core conversion values. A missing measurement cannot establish zero output.
