@@ -3,10 +3,12 @@ package dev.gtoceum.core.api.pattern;
 
 import cc.aoii.chemistry.machine.CatalystHatchPartMachine;
 import cc.aoii.chemistry.machine.ChamberRecipeLogic;
+import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
@@ -96,6 +98,19 @@ public final class ChamberProductsTest {
         logic.selectRecipe(1, false);
         catalystUses(0, silver, 1);
         catalystUses(1, silver, 1);
+        // A distinct bus prevents pooling. The separate tray remains visible only to its assigned chamber.
+        var bus = FactoryLines.bus(plant, IV, IO.IN);
+        var hatch = FactoryLines.part(plant, CatalystHatchPartMachine.class);
+        int shared = hatch.getPaintingColor();
+        bus.setDistinct(true);
+        hatch.setPaintingColor(logic.color(0).getMapColor().col);
+        var unknown = Component.translatable("gtoceum_core.chamber.stock_unknown");
+        test.assertTrue(ChamberStock.describe(logic, 0).contains(unknown)
+                        && ChamberStock.describe(logic, 1).equals(List.of(unknown)),
+                "Distinct stock must not be pooled or disclose another chamber's catalyst");
+        catalystUses(0, silver, 1);
+        hatch.setPaintingColor(shared);
+        bus.setDistinct(false);
         var panel = quote.get();
         test.assertTrue(panel.size() == 3 && row(panel, "feed").getSiblings().size() == 3
                         && row(panel, "catalysts").getSiblings().equals(List.of(silver.getHoverName()))
@@ -135,8 +150,20 @@ public final class ChamberProductsTest {
     private void catalystUses(int slot, ItemStack catalyst, long remaining) {
         var stock = ChamberStock.describe(logic, slot);
         var life = Component.translatable("gtoceum_core.chamber.catalyst_life", catalyst.getHoverName(), remaining);
-        test.assertTrue(stock.contains(Component.empty().append(life)),
-                "Expected " + remaining + " tray uses on " + slot + ", got " + stock);
+        if (stock.contains(Component.empty().append(life))) return;
+        var ports = logic.previewInputs(slot);
+        var recipe = logic.nextTemplate(slot);
+        String routes = ports == null ? "unpooled " + plant.getParts().stream()
+                .flatMap(part -> part.getRecipeHandlers().stream().map(list ->
+                        part.getClass().getSimpleName() + "/" + list.getHandlerIO() + "/" + list.isDistinct())).toList()
+                : ports.stream().map(part -> part.getClass().getSimpleName()).toList().toString();
+        String ingredients = recipe == null ? "no recipe" : recipe.id + " " + recipe.inputs.keySet() + " " +
+                recipe.tickInputs.keySet() + " item choices " + recipe.getInputContents(ItemRecipeCapability.CAP).stream()
+                .map(row -> SizedIngredientExtensions.getItems(ItemRecipeCapability.CAP.of(row.content())).length).toList()
+                + " fluid choices " + recipe.getInputContents(FluidRecipeCapability.CAP).stream()
+                .map(row -> SizedIngredientExtensions.getFluids(FluidRecipeCapability.CAP.of(row.content())).length).toList();
+        test.fail("Expected " + remaining + " tray uses on " + slot + ", got " + stock + " from " + routes +
+                " for " + ingredients + ", tray " + tray.getStackInSlot(0));
     }
 
     @SuppressWarnings("unchecked")

@@ -6,6 +6,7 @@ import cc.aoii.chemistry.machine.ChamberRecipeLogic;
 import com.gregtechceu.gtceu.api.capability.recipe.EURecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
+import com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
@@ -68,6 +69,41 @@ public final class ChamberStock implements Supplier<List<Component>> {
             return List.of(Component.translatable(KEY + "state.unavailable"));
         }
         var ports = logic.previewInputs(slot);
+        var feed = feeds(next, ports, logic.requested(slot));
+        var wear = Component.empty();
+        // An ME or distinct feed prevents a pooled stock quote, but the physical trays are still readable.
+        for (var entry : next.getInputContents(ItemRecipeCapability.CAP)) {
+            if (entry.chance() != entry.maxChance() || RecipeHelper.isRanged(entry).left()) continue;
+            var input = ItemRecipeCapability.CAP.of(entry.content());
+            var options = SizedIngredientExtensions.getItems(input);
+            if (options.length != 1 || !CatalystHatchPartMachine.isCatalyst(options[0])) continue;
+            long uses = 0;
+            boolean found = false;
+            if (!(logic.getMachine() instanceof ChemicalPlantMachine plant)) continue;
+            for (var part : plant.getParts()) {
+                if (!(part instanceof CatalystHatchPartMachine tray) || !logic.routesInput(slot, tray)) continue;
+                var inv = tray.getInventory();
+                if (!inv.isRecipeHandlingActive()) continue;
+                found = true;
+                for (int i = 0; i < inv.getSlots(); i++) {
+                    var stack = inv.getStackInSlot(i);
+                    if (stack.isDamageableItem() && input.ingredient().test(stack)) {
+                        uses += stack.getMaxDamage() - stack.getDamageValue();
+                    }
+                }
+            }
+            if (!found) continue;
+            if (!wear.getSiblings().isEmpty()) wear.append(", ");
+            wear.append(Component.translatable(KEY + "catalyst_life", options[0].getHoverName(), uses));
+        }
+        if (wear.getSiblings().isEmpty()) return feed;
+        var rows = new ArrayList<Component>(LINES);
+        rows.addAll(feed);
+        rows.add(wear);
+        return rows;
+    }
+
+    private static List<Component> feeds(GTRecipe next, List<MultiblockPartMachine> ports, int requested) {
         if (ports == null || next.inputs.keySet().stream().anyMatch(cap ->
                 cap != ItemRecipeCapability.CAP && cap != FluidRecipeCapability.CAP) ||
                 next.tickInputs.keySet().stream().anyMatch(cap -> cap != EURecipeCapability.CAP)) return unknown();
@@ -80,7 +116,6 @@ public final class ChamberStock implements Supplier<List<Component>> {
         // Count only unambiguous, fixed withdrawals. Retained tools and selectors do not scale with the feed.
         var seen = new HashSet<>();
         Feed limit = null;
-        var wear = Component.empty();
         for (var entry : next.getInputContents(ItemRecipeCapability.CAP)) {
             if (entry.isChanced() || RecipeHelper.isRanged(entry).left()) return unknown();
             var input = ItemRecipeCapability.CAP.of(entry.content());
@@ -98,18 +133,12 @@ public final class ChamberStock implements Supplier<List<Component>> {
                     if (stack.isEmpty() || !input.ingredient().test(stack)) continue;
                     if (catalyst) {
                         if (!(bus instanceof CatalystHatchPartMachine) || !stack.isDamageableItem()) return unknown();
-                        available += stack.getMaxDamage() - stack.getDamageValue();
                     } else available += stack.getCount();
                 }
             }
-            var name = options[0].getHoverName();
-            if (catalyst) {
-                if (!wear.getSiblings().isEmpty()) wear.append(", ");
-                wear.append(Component.translatable(KEY + "catalyst_life", name, available));
-            } else {
-                var feed = new Feed(name, false, input.count(), available);
-                if (limit == null || feed.capacity() < limit.capacity()) limit = feed;
-            }
+            if (catalyst) continue;
+            var feed = new Feed(options[0].getHoverName(), false, input.count(), available);
+            if (limit == null || feed.capacity() < limit.capacity()) limit = feed;
         }
         for (var entry : next.getInputContents(FluidRecipeCapability.CAP)) {
             if (entry.isChanced() || RecipeHelper.isRanged(entry).left()) return unknown();
@@ -133,9 +162,8 @@ public final class ChamberStock implements Supplier<List<Component>> {
         var rows = new ArrayList<Component>(LINES);
         if (limit != null) {
             rows.add(Component.translatable(KEY + "feed_limit", limit.name(), limit.capacity()));
-            if (limit.capacity() > 0) rows.add(limit.left(logic.requested(slot)));
+            if (limit.capacity() > 0) rows.add(limit.left(requested));
         }
-        if (!wear.getSiblings().isEmpty()) rows.add(wear);
         return rows;
     }
 
