@@ -350,6 +350,7 @@ PACK_RECIPE = re.compile(r'(?m)^        ([A-Z_0-9]+_RECIPES)\.recipeBuilder\(Cor
 # Source identities retired by catalog rules. The circuit choices from Core are already part
 # of the native plans. These IDs also cover GT8's automatic copies into the large reactor.
 CATALOG_REPLACEMENTS = {
+    'classified/ArcFurnace.java': {('ARC_FURNACE_RECIPES', 'anthracene')},
     'MiscRecipe.java': {
         ('CHEMICAL_RECIPES', 'calcium_hydroxide'),
         ('CHEMICAL_RECIPES', 'calcite_from_quicklime'),

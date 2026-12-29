@@ -39,14 +39,6 @@ final class ArcFurnace {
                 .duration(200)
                 .save(CoreRecipes.output());
 
-        ARC_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("anthracene"))
-                .inputItems(TagPrefix.gem, GTMaterials.Coke)
-                .inputFluids(Oxygen, 400)
-                .outputFluids(GTOMaterials.Anthracene.getFluid(100))
-                .EUt(120)
-                .duration(400)
-                .save(CoreRecipes.output());
-
         ARC_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("germanium_ash_dust"))
                 .inputItems(TagPrefix.dust, GTOMaterials.GermaniumContainingPrecipitate, 2)
                 .inputFluids(Oxygen, 120)

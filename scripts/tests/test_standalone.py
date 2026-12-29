@@ -36,6 +36,12 @@ def installation(chemistry):
             for i in range(count):
                 hosts[f'{name}_{i}'] = {CHEM + name: -1}
         soda['reaction'] = 'solvay/soda_ash'
+        bath = 'fluid/' + CHEM + 'anthracene'
+        source = job(CHEM + 'arc_furnace/anthracene', 400)
+        source['reaction'] = 'peroxide/bath'
+        source['recipe'].update(inputs=[amount(GT + 'coke_gem', 1), amount('fluid/' + GT + 'oxygen', 400)],
+                                outputs=[amount(bath, 100)])
+        job(CHEM + 'chemical_reactor/hydrogen_peroxide')['recipe']['inputs'] = [dict(amount(bath, 1000), chance=0)]
         job(CHEM + 'electrochemical_deposition/titanium_nanotube_precursor')['recipe']['inputs'] = [
             amount(GT + 'titanium_foil', 16), dict(amount(GT + 'platinum_foil', 16), chance=0)]
         job(CHEM + 'retort/soda_ash_from_bicarbonate', 120)['recipe'].update(inputs=inputs, outputs=outputs)
@@ -103,6 +109,8 @@ class StandaloneTests(unittest.TestCase):
             yield jobs[GT + 'electrolyzer/soda_ash_from_bicarbonate']['recipe']['inputs'][0], 'quantity', 11
             yield jobs[GT + 'chemical_reactor/calcite_from_quicklime'], 'copies', {}
             yield jobs[CHEM + 'chemical_reactor/formic_acid']['gates'], 'selector', 2
+            yield jobs[CHEM + 'arc_furnace/anthracene']['recipe']['outputs'][0], 'quantity', 1000
+            yield jobs[CHEM + 'chemical_reactor/hydrogen_peroxide']['recipe']['inputs'][0], 'chance', 10000
             electrode = jobs[CHEM + 'electrochemical_deposition/titanium_nanotube_precursor']
             yield electrode['recipe']['inputs'][1], 'chance', 10000
             yield electrode['recipe']['inputs'][0], 'choices', []

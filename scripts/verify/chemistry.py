@@ -55,6 +55,14 @@ def check_profile(data, chemistry):
             raise ValueError(f'Catalog jobs without a registered machine: {unhosted[:5]}')
         for controller in CONTROLLERS:
             job(CHEM + 'assembler/' + controller.split(':')[1])
+        source = job(CHEM + 'arc_furnace/anthracene')
+        bath = 'fluid/' + CHEM + 'anthracene'
+        held = job(CHEM + 'chemical_reactor/hydrogen_peroxide')['recipe']['inputs'][:1]
+        if (source.get('reaction') != 'peroxide/bath' or source['recipe']['duration'] != 400 or source['euPerTick'] != 120
+                or amounts(source['recipe']['inputs']) != [(GT + 'coke_gem', 1), ('fluid/' + GT + 'oxygen', 400)]
+                or amounts(source['recipe']['outputs']) != [(bath, 100)] or not held
+                or held[0]['choices'] != [bath] or held[0]['quantity'] != 1000 or held[0]['chance']):
+            raise ValueError('Ten coke charges must prime the reusable peroxide bath')
         electrode = job(CHEM + 'electrochemical_deposition/titanium_nanotube_precursor')
         foils = electrode['recipe']['inputs'][:2]
         if (amounts(foils[:1]) != [(GT + 'titanium_foil', 16)] or len(foils) != 2
