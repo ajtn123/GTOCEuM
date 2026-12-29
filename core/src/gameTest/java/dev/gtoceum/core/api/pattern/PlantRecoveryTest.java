@@ -8,6 +8,8 @@ import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
+import com.gregtechceu.gtceu.api.sync_system.ClassSyncData;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
@@ -23,6 +25,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
+import java.util.List;
 import java.util.function.Consumer;
 
 import static com.gregtechceu.gtceu.api.GTValues.*;
@@ -194,6 +197,17 @@ public final class PlantRecoveryTest {
                         && logic.lock(0).endsWith("/dinitrogen_tetroxide_from_dioxide") && logic.elapsed(0) == 2
                         && !logic.enabled(0) && logic.requested(0) == 1 && logic.kpa(0) == 100
                         && logic.requiredNitrogen(0) == 1000, "A lost its paused charge, pressure or next request");
+        var mirrors = List.of("lastRecipe", "lastUnrolledRecipe", "lastOriginRecipe");
+        var saved = logic.getSyncDataHolder().serializeNBT(level.registryAccess());
+        require(saved.contains("paid") && mirrors.stream().noneMatch(saved::contains),
+                "Chamber probes duplicated paid recipes in the world save");
+        require(ClassSyncData.getClassData(RecipeLogic.class).getServerSaveFields().keySet().containsAll(mirrors)
+                        && ClassSyncData.getClassData(ChamberRecipeLogic.class).getClientSyncFields()
+                        .containsKey("lastUnrolledRecipe"), "Plant persistence changed ordinary GT saves or probe sync");
+        require(logic.getLastRecipe() == order && logic.getLastUnrolledRecipe() == order
+                        && logic.getLastOriginRecipe() != null && logic.getLastOriginRecipe().id.equals(order.id)
+                        && logic.getProgress() == logic.elapsed(0) && logic.getMaxProgress() == order.duration,
+                "The stopped controller must display A's paid job before the first resumed tick");
         var power = plant.getEnergyContainer();
         long before = power.getEnergyStored();
         for (int i = 0; i < 3; i++) logic.serverTick();
