@@ -34,6 +34,7 @@ import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachin
 import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import com.gregtechceu.gtceu.integration.ae2.machine.MEPatternBufferPartMachine;
+import com.gregtechceu.gtceu.integration.ae2.machine.MEPatternBufferProxyPartMachine;
 import dev.gtoceum.core.MachinePortTest;
 import dev.gtoceum.core.api.pattern.PlantPatternTest;
 import dev.gtoceum.core.common.data.GTOBlocks;
@@ -425,7 +426,7 @@ final class MEHatchesTest {
                 .setValue(BlockStateProperties.FACING, Direction.SOUTH));
         var old = (MEPatternBufferPartMachine) entity(h, pos);
         h.setBlock(pos.above(), GTAEMachines.ME_PATTERN_BUFFER_PROXY.getBlock());
-        var proxy = (com.gregtechceu.gtceu.integration.ae2.machine.MEPatternBufferProxyPartMachine) entity(h, pos.above());
+        var proxy = (MEPatternBufferProxyPartMachine) entity(h, pos.above());
         proxy.setBuffer(h.absolutePos(pos));
         old.getTerminalPatternInventory().setItemDirect(26, processing(List.of(stack(IRON, 1)), stack(GOLD, 1)));
         old.getShareInventory().storage.setStackInSlot(3, new ItemStack(Items.STICK, 5));
@@ -469,17 +470,36 @@ final class MEHatchesTest {
         var machine = (MultiblockControllerMachine) entity(h, controller);
         var buffer = (MEPatternBufferPartMachine) entity(h, pos);
         buffer.addedToController(machine, MultiblockControllerMachine.DEFAULT_STRUCTURE);
+        h.setBlock(pos.above(), GTAEMachines.ME_PATTERN_BUFFER_PROXY.getBlock());
+        var proxy = (MEPatternBufferProxyPartMachine) entity(h, pos.above());
+        proxy.setBuffer(buffer.getBlockPos());
+        // Controllers keep the original handler list for the entire time the proxy remains formed.
+        var proxyHandler = proxy.getRecipeHandlers().getFirst();
+        var recipe = GTRecipeBuilder.ofRaw().inputItems(IRON.toStack(4)).inputFluids(WATER.toStack(250))
+                .outputItems(GOLD.toStack(1)).duration(1).build();
+        var needs = new HashMap<RecipeCapability<?>, List<Object>>();
+        recipe.inputs.forEach((cap, rows) -> needs.put(cap, rows.stream().map(Content::content).toList()));
         var encoded = processing(List.of(stack(IRON, 4), stack(WATER, 250)), stack(GOLD, 1));
         buffer.getTerminalPatternInventory().setItemDirect(26, encoded.copy());
         h.runAfterDelay(40, () -> {
             h.assertTrue(pushIronAndWater(buffer) && takeIronAndWater(buffer, true), "Queue one mixed processing order");
+            h.assertTrue(proxyHandler.orderedRuns(recipe) == 1, "A live proxy sees its buffer's order");
             var loaded = reloadBuffer(h, buffer);
+            h.assertTrue(!takeIronAndWater(buffer, false) && !buffer.getProxies().contains(proxy),
+                    "A removed buffer must lose its proxies and cannot spend the saved order");
             h.runAfterDelay(40, () -> {
                 loaded.addedToController(machine, MultiblockControllerMachine.DEFAULT_STRUCTURE);
-                h.assertTrue(takeIronAndWater(loaded, true) && pushIronAndWater(loaded),
+                h.assertTrue(proxy.getBuffer() == loaded && loaded.getProxies().contains(proxy) &&
+                                takeIronAndWater(loaded, true) && pushIronAndWater(loaded) && proxyHandler.orderedRuns(recipe) == 2,
                         "A restored request must retain its pattern and accept a second matching order");
-                h.assertTrue(takeIronAndWater(loaded, false) && takeIronAndWater(loaded, true),
-                        "Pay for one request and leave the second intact");
+                h.assertTrue(proxyHandler.handleOrderedInput(recipe, needs, false).isEmpty() && proxyHandler.orderedRuns(recipe) == 1 &&
+                                loaded.mergeInternalSlots().fluids().getLong(WATER.toStack(1)) == 250,
+                        "The original proxy handler must charge the restored buffer exactly once");
+                proxy.setBuffer(null);
+                h.assertTrue(proxy.getBufferPos() == null && loaded.getProxies().isEmpty() &&
+                                proxyHandler.orderedRuns(recipe) == 0 && !proxyHandler.handleOrderedInput(recipe, needs, false).isEmpty() &&
+                                takeIronAndWater(loaded, true),
+                        "Unlinking a proxy must leave the remaining order in its buffer");
                 var terminal = loaded.getTerminalPatternInventory();
                 terminal.setItemDirect(26, ItemStack.EMPTY);
                 terminal.setItemDirect(26, encoded.copy());
