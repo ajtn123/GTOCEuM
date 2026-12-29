@@ -868,6 +868,9 @@ class ChemistryIntegrationTests(unittest.TestCase):
         expected = {'state.' + state.strip().lower() for state in states}
         panel = (CORE_JAVA / 'common/chemistry/ChamberPanel.java').read_text()
         panel += (CORE_JAVA / 'common/chemistry/ChamberInformation.java').read_text()
+        charge = (CORE_JAVA / 'common/chemistry/ChamberCharge.java').read_text()
+        panel += charge
+        expected.update(re.findall(r'line\(result, "(\w+)",', charge))
         expected.update(key for key in re.findall(r'KEY \+ "([\w.]+)"', panel) if not key.endswith('.'))
         expected.update({'install', 'forward', 'reverse'})
         for kind, name in re.findall(r'\b(action|number|toggle)\((?:sync, )?"(\w+)"', panel):
