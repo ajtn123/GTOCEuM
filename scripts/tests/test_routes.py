@@ -33,6 +33,32 @@ class RouteTests(unittest.TestCase):
         path.write_text(json.dumps(obj))
         return path
 
+    def test_power_output_is_independent_of_input_and_stored_energy(self):
+        release = 'fuel_cell_energy_release/iron_chromium_release'
+        charge = 'fuel_cell_energy_absorption/iron_chromium_charge'
+        rows = {charge: route(voltage=1, duration=20), release: route(voltage=0, duration=200)}
+
+        def capture():
+            return snapshot(self.write('cells.json', dict(context={}, routes=rows)), ())
+
+        legacy = capture()
+        rows[charge]['convertedEnergy'] = 167772
+        rows[release]['outputEUPerTick'] = 167772
+        active = capture()
+        self.assertEqual(delta(legacy, active)['changed'],
+                         {charge: ['convertedEnergy'], release: ['outputEUPerTick']})
+        self.assertEqual(active['routes'][release]['baseEU'], 0)
+        self.assertNotIn('outputEUPerTick', legacy['routes'][release])
+        rows[release]['outputEUPerTick'] += 1
+        with self.assertRaisesRegex(ValueError, 'changed across reload'):
+            check_reload(delta(active, capture()))
+        for field, path in (('convertedEnergy', charge), ('outputEUPerTick', release)):
+            for invalid in (0, -1, None, True, '1'):
+                with self.subTest(field=field, invalid=invalid), self.assertRaisesRegex(ValueError, field):
+                    rows[path][field] = invalid
+                    capture()
+            rows[path][field] = 167772
+
     def test_rejected_parent_does_not_hide_a_surviving_large_reactor_job(self):
         small, large = REACTOR + '/cold', LARGE + '/cold'
         rows = {small: dict(route(), indexed=False), large: dict(route(LARGE), indexed=True)}
@@ -141,7 +167,7 @@ class RouteTests(unittest.TestCase):
         cut = route(STILL, inputs=[amount('gtceu:programmed_circuit', chance=0), amount(fluid + 'oil', 500)],
                     outputs=[amount('carbon', chance=3333), amount(fluid + 'residue', 100)])
         cut['gates']['selector'] = 2
-        for fail in ('circuit', 'feed', 'gate', 'amount', 'solid', 'roll', 'missing', 'hold', 'tower',
+        for fail in ('circuit', 'feed', 'gate', 'amount', 'solid', 'roll', 'missing', 'hold', 'power', 'tower',
                      'ambiguity', 'override', None):
             with self.subTest(fail):
                 jobs = deepcopy({path: tower, still: cut})
@@ -161,6 +187,8 @@ class RouteTests(unittest.TestCase):
                     jobs[still]['recipe']['outputs'].pop(0)
                 if fail == 'hold':
                     jobs[path]['waitForOutputs'] = True
+                if fail == 'power':
+                    jobs[still]['outputEUPerTick'] = 42
                 if fail == 'tower':
                     jobs[path]['towerOnly'] = True
                 if fail == 'ambiguity':

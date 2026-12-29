@@ -61,6 +61,10 @@ def normalize(row):
     for key in ('conditions', 'reaction', 'direction', 'steel', 'towerOnly', 'waitForOutputs'):
         if not row.get(key):
             row.pop(key, None)
+    # Older exports did not observe Core charge energy or discharge power. Never infer one from the other.
+    for key in ('convertedEnergy', 'outputEUPerTick'):
+        if key in row and (type(row[key]) is not int or row[key] <= 0):
+            raise ValueError(f'Invalid {key} for {recipe["machine"]}')
     row['euPerTick'] = recipe['voltage'] * recipe['amperage']
     row['baseEU'] = row['euPerTick'] * recipe['duration']
 
@@ -83,7 +87,7 @@ def native_cut(tower, cut, output, circuit):
         return False
     ratio, remainder = divmod(feeds[0]['quantity'], charges[0]['quantity'])
     if (ratio not in (1, 2, 5, 10, 25, 50) or remainder
-            or tower.get('waitForOutputs') != cut.get('waitForOutputs')):
+            or any(tower.get(key) != cut.get(key) for key in ('waitForOutputs', 'convertedEnergy', 'outputEUPerTick'))):
         return False
 
     def scaled(amount):
@@ -110,7 +114,8 @@ def group_copies(routes):
             large = routes.get(child)
             if (large and large['recipe'] == dict(recipe, machine=LARGE) and large['gates'] == row['gates']
                     and all(large.get(k) == row.get(k)
-                            for k in ('conditions', 'reaction', 'direction', 'steel', 'waitForOutputs'))):
+                            for k in ('conditions', 'reaction', 'direction', 'steel', 'waitForOutputs',
+                                      'convertedEnergy', 'outputEUPerTick'))):
                 parents[child].append(path)
         elif recipe['machine'] == TOWER and kind == 'distillation_tower' and not row.get('towerOnly'):
             for circuit, product in enumerate(fluids(recipe['outputs']), 1):

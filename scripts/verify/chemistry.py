@@ -155,6 +155,17 @@ def check_profile(data, chemistry):
         if (retort['recipe']['duration'] != 120 or retort['euPerTick'] != 120
                 or any(recipe[key] != retort['recipe'][key] for key in ('inputs', 'outputs'))):
             raise ValueError('The Retort must process the same soda ash charge in 120 ticks')
+        for electrolyte in ('iron_chromium', 'all_vanadium', 'zinc_iodide', 'organic_molecule', 'superconducting_ion'):
+            charge = job(CHEM + 'fuel_cell_energy_absorption/' + electrolyte + '_charge')
+            release = job(CHEM + 'fuel_cell_energy_release/' + electrolyte + '_release')
+            fluid = 'fluid/' + CHEM + electrolyte + '_energy_'
+            if (charge.get('convertedEnergy', 0) <= 0 or release.get('outputEUPerTick') != charge['convertedEnergy']
+                    or release['recipe']['duration'] != 200 or not release.get('waitForOutputs')
+                    or amounts(charge['recipe']['inputs']) != [(fluid + 'release', 1)]
+                    or amounts(charge['recipe']['outputs']) != [(fluid + 'storage', 1)]
+                    or amounts(release['recipe']['inputs']) != [(fluid + 'storage', 200)]
+                    or amounts(release['recipe']['outputs']) != [(fluid + 'release', 190)]):
+                raise ValueError(f'Flow-cell charge, discharge power or electrolyte return changed for {electrolyte}')
     elif any(path.startswith(CHEM) or 'reaction' in row for path, row in jobs.items()):
         raise ValueError('Addon recipes leaked into GT8 alone')
 

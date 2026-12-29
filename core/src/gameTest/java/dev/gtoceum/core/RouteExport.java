@@ -29,7 +29,8 @@ final class RouteExport<D> {
     private record Generator(List<Amount> inputs, long euPerTick, int duration) {}
     private record Route<D>(Requirements recipe, Gates gates, List<JsonObject> conditions,
                             String reaction, String direction, boolean steel, boolean towerOnly,
-                            boolean waitForOutputs, boolean indexed, Long convertedEnergy, D design) {}
+                            boolean waitForOutputs, boolean indexed, Long convertedEnergy, Long outputEUPerTick,
+                            D design) {}
 
     private final HolderLookup.Provider registries;
     private final Map<String, Route<D>> routes = new TreeMap<>();
@@ -106,24 +107,27 @@ final class RouteExport<D> {
     }
 
     void add(String path, GTRecipe gt, Requirements recipe, Gates gates, D design) {
+        long generated = gt.getOutputEUt().getTotalEU();
         // Core also derives fuel oxidation from its rocket engines. This file is compiled without Core too.
         if (gt.getType() == GTRecipeTypes.COMBUSTION_GENERATOR_FUELS.get() ||
                 gt.getType() == GTRecipeTypes.GAS_TURBINE_FUELS.get() ||
                 recipe.machine().equals("gtoceum_core:rocket_engine"))
-            generators.put(path, new Generator(recipe.inputs(), gt.getOutputEUt().getTotalEU(), gt.duration));
+            generators.put(path, new Generator(recipe.inputs(), generated, gt.duration));
         if (recipe.outputs().isEmpty()) return;
         var conditions = gt.conditions.stream().map(c -> c.serialize(registries)).toList();
         // Standalone Chemistry and Core pass different energy keys to the shared fuel and flow-cell builders.
         long converted = gt.data.getLongOr("converted_energy", gt.data.getLongOr("convertedEnergy", 0L));
         if (gt.getType().id.getPath().equals("fuel_cell_energy_absorption") && converted <= 0)
             throw new IllegalStateException("Missing positive fuel-cell energy for " + path);
+        if (gt.getType().id.getPath().equals("fuel_cell_energy_release") && generated <= 0)
+            throw new IllegalStateException("Missing positive flow-cell output for " + path);
         // The recipe manager also holds recipes rejected by GT's ingredient tree. RecipeDB.add
         // publishes the category entry only after successful insertion.
         boolean indexed = gt.getType().getRecipesInCategory(gt.recipeCategory).contains(gt);
         routes.put(path, new Route<>(recipe, gates, conditions, gt.data.getStringOr("chemistry_reaction", ""),
                 gt.data.getStringOr("chemistry_direction", ""), gt.data.getBooleanOr("chemistry_steel", false),
                 gt.data.getBooleanOr("disable_distillery", false), gt.data.getBooleanOr(GTRecipe.WAIT_FOR_OUTPUTS, false),
-                indexed, converted == 0 ? null : converted, design));
+                indexed, converted == 0 ? null : converted, generated == 0 ? null : generated, design));
     }
 
     void write(String phase) {

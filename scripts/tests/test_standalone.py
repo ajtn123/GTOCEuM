@@ -66,6 +66,14 @@ def installation(chemistry):
         job(CHEM + 'electrochemical_deposition/titanium_nanotube_precursor')['recipe']['inputs'] = [
             amount(GT + 'titanium_foil', 16), dict(amount(GT + 'platinum_foil', 16), chance=0)]
         job(CHEM + 'retort/soda_ash_from_bicarbonate', 120)['recipe'].update(inputs=inputs, outputs=outputs)
+        for electrolyte in ('iron_chromium', 'all_vanadium', 'zinc_iodide', 'organic_molecule', 'superconducting_ion'):
+            fluid = 'fluid/' + CHEM + electrolyte + '_energy_'
+            charge = job(CHEM + 'fuel_cell_energy_absorption/' + electrolyte + '_charge', 20)
+            charge['convertedEnergy'] = 167772
+            charge['recipe'].update(inputs=[amount(fluid + 'release', 1)], outputs=[amount(fluid + 'storage', 1)])
+            release = job(CHEM + 'fuel_cell_energy_release/' + electrolyte + '_release', 200)
+            release.update(outputEUPerTick=167772, waitForOutputs=True)
+            release['recipe'].update(inputs=[amount(fluid + 'storage', 200)], outputs=[amount(fluid + 'release', 190)])
     selector = dict(selector=1) if chemistry else {}
     calcite = job(GT + 'chemical_reactor/calcite_from_quicklime', **selector)
     calcite['copies'] = {GT + 'large_chemical_reactor/calcite_from_quicklime': {}}
@@ -164,6 +172,12 @@ class StandaloneTests(unittest.TestCase):
             yield context['hosts']['process_plant_0'], CHEM + 'process_plant', None
             yield context['generators']['gtceu:gas_turbine/methane'], 'duration', 8
             yield jobs[CHEM + 'fuel_cell_energy_absorption/gtceu_ethanol'], 'convertedEnergy', 0
+            release = jobs[CHEM + 'fuel_cell_energy_release/iron_chromium_release']
+            yield release, 'outputEUPerTick', 167773
+            yield release, 'outputEUPerTick', None
+            yield release, 'waitForOutputs', False
+            yield release['recipe']['outputs'][0], 'quantity', 200
+            yield release['recipe']['inputs'][0], 'choices', ['fluid/' + CHEM + 'all_vanadium_energy_storage']
             yield jobs[GT + 'electrolyzer/soda_ash_from_bicarbonate']['recipe']['inputs'][0], 'quantity', 11
             yield jobs[GT + 'chemical_reactor/calcite_from_quicklime'], 'copies', {}
             yield jobs[CHEM + 'chemical_reactor/formic_acid']['gates'], 'selector', 2
