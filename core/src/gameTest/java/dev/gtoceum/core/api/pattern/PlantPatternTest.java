@@ -12,6 +12,7 @@ import appeng.api.storage.MEStorage;
 import appeng.blockentity.storage.DriveBlockEntity;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
+import cc.aoii.chemistry.material.InorganicCompounds;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
@@ -88,10 +89,10 @@ public final class PlantPatternTest {
                 .findFirst().orElseThrow();
     }
 
-    private static KeyCounter[] withdraw(GameTestHelper h, MEStorage storage) {
-        var inputs = new KeyCounter[FEED.size()];
+    private static KeyCounter[] withdraw(GameTestHelper h, MEStorage storage, List<GenericStack> feed) {
+        var inputs = new KeyCounter[feed.size()];
         for (int i = 0; i < inputs.length; i++) {
-            var stack = FEED.get(i);
+            var stack = feed.get(i);
             long taken = storage.extract(stack.what(), stack.amount(), Actionable.MODULATE, SOURCE);
             h.assertTrue(taken == stack.amount(), "Missing pattern feed " + stack);
             inputs[i] = new KeyCounter();
@@ -125,7 +126,7 @@ public final class PlantPatternTest {
                     "Stock two silica sol orders in the drive");
         }
         for (int i = 0; i < 2; i++) {
-            h.assertTrue(buffer.pushPattern(original, withdraw(h, storage)), "Queue silica sol order " + i);
+            h.assertTrue(buffer.pushPattern(original, withdraw(h, storage, FEED)), "Queue silica sol order " + i);
         }
         stock(h, storage, 0);
 
@@ -152,7 +153,7 @@ public final class PlantPatternTest {
         // Changing only the batch size retires the old request while its predecessor is still paid.
         buffer.getTerminalPatternInventory().setItemDirect(0, pattern(2));
         stock(h, storage, 1);
-        var stale = withdraw(h, storage);
+        var stale = withdraw(h, storage, FEED);
         h.assertTrue(!buffer.canRefund() && !buffer.pushPattern(original, stale),
                 "The changed buffer cannot accept the old request");
         for (int i = 0; i < stale.length; i++) {
@@ -189,5 +190,83 @@ public final class PlantPatternTest {
         FactoryLines.checkProducts(plant, 2);
         buffer.refundAll();
         stock(h, buffer.getGrid().getStorageService().getInventory(), 1);
+        logic.setEnabled(1, false);
+        changeLock(h, plant, buffer);
+        checkYield(h, plant, buffer);
+    }
+
+    private static void queue(GameTestHelper h, MEPatternBufferPartMachine buffer, List<GenericStack> feed,
+                              GenericStack product) {
+        buffer.getTerminalPatternInventory().setItemDirect(0,
+                PatternDetailsHelper.encodeProcessingPattern(feed, List.of(product)));
+        var inventory = buffer.getGrid().getStorageService().getInventory();
+        h.assertTrue(buffer.pushPattern(buffer.getAvailablePatterns().getFirst(), withdraw(h, inventory, feed)),
+                "Dispatch " + product + " from the drive");
+    }
+
+    /** A real lock must not take the two buckets of gas from a different, doubled processing order. */
+    private static void changeLock(GameTestHelper h, ChemicalPlantMachine plant, MEPatternBufferPartMachine buffer) {
+        var logic = plant.chambers();
+        logic.setEnabled(0, false);
+        logic.selectRecipe(0, true);
+        buffer.getCircuitSlot().setCurrentCircuit(2);
+        var storage = buffer.getGrid().getStorageService().getInventory();
+        var gas = new GenericStack(AEFluidKey.of(GTMaterials.NitrogenDioxide.getFluid()), 2000);
+        var acid = new GenericStack(AEFluidKey.of(GTMaterials.NitricAcid.getFluid()), 2000);
+        for (var stack : List.of(gas, acid)) {
+            h.assertTrue(storage.insert(stack.what(), stack.amount(), Actionable.MODULATE, SOURCE) == stack.amount(),
+                    "Stock " + stack + " for the acid order");
+        }
+        queue(h, buffer, List.of(gas), new GenericStack(AEFluidKey.of(GTMaterials.DinitrogenTetroxide.getFluid()), 1000));
+        logic.selectRecipe(0, false);
+        var lock = logic.lock(0);
+        h.assertTrue(lock.endsWith("/dinitrogen_tetroxide_from_dioxide"), "Select the gas-only order, got " + lock);
+
+        // Replacing the pattern returns the original gas to the drive. No additional stock is supplied.
+        var product = InorganicCompounds.FumingNitricAcid.getFluid(1);
+        queue(h, buffer, List.of(gas, acid), new GenericStack(AEFluidKey.of(product), 2000));
+        logic.setEnabled(0, true);
+        long energy = plant.getEnergyContainer().getEnergyStored();
+        logic.findAndHandleRecipe();
+        h.assertTrue(logic.batch(0) == null && buffer.canRefund() && logic.lock(0).equals(lock)
+                        && plant.getEnergyContainer().getEnergyStored() == energy,
+                "The old gas lock must leave the queued acid ingredients untouched");
+        logic.selectRecipe(0, false);
+        logic.findAndHandleRecipe();
+        var paid = logic.batch(0);
+        h.assertTrue(paid != null && paid.parallels == 1 && logic.lock(0).endsWith("/fuming_nitric_acid")
+                        && buffer.canRefund(), "Restoring the matching lock must start half of the doubled acid order");
+        run(plant, 2 * paid.duration + 2);
+        h.assertTrue(logic.batch(0) == null && !buffer.canRefund() && FactoryLines.stored(plant, product) == 2000
+                        && FactoryLines.stored(plant, GTMaterials.DinitrogenTetroxide.getFluid(1)) == 0,
+                "Both acid batches must finish without a second dispatch");
+    }
+
+    /** The polymerizer promises 216 mB for the same feed that circuit 4 converts to 144 mB in this reactor. */
+    private static void checkYield(GameTestHelper h, ChemicalPlantMachine plant, MEPatternBufferPartMachine buffer) {
+        var logic = plant.chambers();
+        logic.selectRecipe(0, true);
+        buffer.getCircuitSlot().setCurrentCircuit(4);
+        var storage = buffer.getGrid().getStorageService().getInventory();
+        var feed = List.of(new GenericStack(AEFluidKey.of(GTMaterials.Oxygen.getFluid()), 1000),
+                new GenericStack(AEFluidKey.of(GTMaterials.Ethylene.getFluid()), 144));
+        for (var stack : feed) {
+            h.assertTrue(storage.insert(stack.what(), stack.amount(), Actionable.MODULATE, SOURCE) == stack.amount(),
+                    "Stock " + stack + " for one polymer order");
+        }
+        var resin = AEFluidKey.of(GTMaterials.Polyethylene.getFluid());
+        queue(h, buffer, feed, new GenericStack(resin, 216));
+        logic.selectRecipe(0, false);
+        logic.findAndHandleRecipe();
+        h.assertTrue(logic.lock(0).isEmpty() && logic.batch(0) == null && buffer.canRefund(),
+                "Matching output keys cannot justify a short delivery");
+        queue(h, buffer, feed, new GenericStack(resin, 144));
+        logic.findAndHandleRecipe();
+        var paid = logic.batch(0);
+        h.assertTrue(paid != null && paid.id.getPath().endsWith("/polyethylene_from_oxygen") && !buffer.canRefund(),
+                "The same refunded ingredients must run at the reactor yield, got " + logic.state(0));
+        run(plant, paid.duration + 1);
+        h.assertTrue(logic.batch(0) == null && FactoryLines.stored(plant, GTMaterials.Polyethylene.getFluid(1)) == 144,
+                "Deliver exactly the promised reactor yield");
     }
 }
