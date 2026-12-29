@@ -106,7 +106,7 @@ public final class FactoryLines {
                 .filter(bus -> bus.getInventory().getHandlerIO() == IO.IN).findFirst().orElseThrow();
     }
 
-    private static void supply(WorkableElectricMultiblockMachine host) {
+    static void supply(WorkableElectricMultiblockMachine host) {
         var inv = input(host).getInventory().storage;
         inv.insertItem(0, ChemicalHelper.get(TagPrefix.dust, GTMaterials.SodiumHydroxide, 2), false);
         inv.insertItem(1, ChemicalHelper.get(TagPrefix.dust, GTMaterials.Silicon), false);
@@ -130,7 +130,7 @@ public final class FactoryLines {
         return amount;
     }
 
-    private static void checkProducts(ChemicalPlantMachine plant, int batches) {
+    static void checkProducts(WorkableElectricMultiblockMachine plant, int batches) {
         if (stored(plant, GTOMaterials.SilicaSol.getFluid(10000)) != 144 * batches ||
                 stored(plant, GTMaterials.Hydrogen.getFluid(10000)) != 288 * batches)
             throw new IllegalStateException("Expected products of exactly " + batches + " silica sol batches");

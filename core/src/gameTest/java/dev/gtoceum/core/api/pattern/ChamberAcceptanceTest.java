@@ -184,6 +184,8 @@ public final class ChamberAcceptanceTest {
                     "Dedicated mode and parallel count for " + (char) ('A' + slot) + " in state " + logic.state(slot));
         }
         // 68 reactor charges across eight regulators and 68 simultaneous polymer charges.
+        ChemistryLoadTest.sizes("mixed_16", host);
+        var start = ChemistryLoadTest.Sample.now();
         for (int cycle = 1; cycle <= 4; cycle++) {
             test.assertTrue(logic.reservedNitrogen() == 60000, "Active pressure demand before cycle " + cycle);
             run(160, 4080);
@@ -193,6 +195,7 @@ public final class ChamberAcceptanceTest {
                         "Output of " + (char) ('A' + slot) + " after cycle " + cycle);
             }
         }
+        start.report("mixed_16", 640, 640L * 4080);
         for (int slot = 0; slot < 16; slot++) {
             collect(slot, polymer(slot) ? GTMaterials.Polyethylene.getFluid(864 * (slot + 1))
                     : GTMaterials.DinitrogenTetroxide.getFluid(1000 * (slot + 1)));
