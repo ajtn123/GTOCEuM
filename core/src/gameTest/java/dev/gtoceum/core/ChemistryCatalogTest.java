@@ -34,6 +34,7 @@ import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
 import com.gregtechceu.gtceu.common.recipe.condition.CleanroomCondition;
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
+import dev.gtoceum.core.api.space.SpaceTravel;
 import dev.gtoceum.core.common.chemistry.ChamberInformation;
 import dev.gtoceum.core.common.recipe.condition.DryingCondition;
 import dev.gtoceum.core.common.recipe.condition.GravityCondition;
@@ -79,6 +80,7 @@ final class ChemistryCatalogTest {
         checkExchange(h);
         checkEngraving(h);
         checkCoverage(h);
+        if (net.neoforged.fml.ModList.get().isLoaded("stellaris")) checkDriveFuels(h);
         for (var plan : CoreChemistry.catalog().plans()) {
             checkRoute(h, plan, plan.route().equipment());
             if (plan.route().equipment() == Equipment.REACTOR) checkRoute(h, plan, Equipment.LARGE_REACTOR);
@@ -128,6 +130,27 @@ final class ChemistryCatalogTest {
         h.assertTrue(catalog.routes(Equipment.REACTOR).size() == 418
                         && catalog.plans().stream().mapToInt(p -> p.distilleryCuts().size()).sum() == 265,
                 "Unexpected number of native large reactor copies or distillery cuts");
+    }
+
+    private static void checkDriveFuels(GameTestHelper h) {
+        var catalog = CoreChemistry.catalog();
+        var paths = List.of("rocket_fuel", "rocket_fuel_rp_1", "dense_hydrazine_fuel_mixture", "rocket_fuel_cn3h7o3",
+                "rocket_fuel_h8n4c2o4", "cryo_fuel", "stellar_energy_rocket_fuel", "stellar_energy_rocket_fuel");
+        for (int tier = 1; tier <= paths.size(); tier++) {
+            var path = paths.get(tier - 1);
+            var expected = SpaceTravel.fuelFluid(tier);
+            var refinery = catalog.find(Equipment.FUEL_REFINERY, path);
+            var bulk = recipe(h, type(Equipment.FUEL_REFINERY), key(refinery, Equipment.FUEL_REFINERY));
+            var product = RecipeHelper.getOutputFluids(bulk).getFirst();
+            h.assertTrue(product.getFluid() == expected && product.getAmount() >= SpaceTravel.launchCost(tier),
+                    "A refinery batch must supply the correct grade for drive " + tier);
+            if (tier > 6) continue;
+            var blend = catalog.find(Equipment.MIXER, tier == 1 ? "rocket_fuel_from_oxygen" : path);
+            var mixer = recipe(h, type(Equipment.MIXER), key(blend, Equipment.MIXER));
+            var small = RecipeHelper.getOutputFluids(mixer).getFirst();
+            h.assertTrue(small.getFluid() == expected && product.getAmount() % small.getAmount() == 0,
+                    "Mixer and refinery batches must fill the same rocket tank at tier " + tier);
+        }
     }
 
     private static void checkExchange(GameTestHelper h) {
