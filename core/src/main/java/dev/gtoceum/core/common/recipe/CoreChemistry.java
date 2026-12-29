@@ -148,6 +148,14 @@ public final class CoreChemistry {
             case SPACE_ESSENCE -> GTOItems.SPACE_ESSENCE.getId();
             case ESSENCE_MEDIUM_RAW -> GTOMaterials.EssenceMediumRaw.getId();
             case BACTERIAL_GROWTH_MEDIUM -> GTOMaterials.BacterialGrowthMedium.getId();
+            case B27_SUPPLEMENT -> GTOMaterials.B27Supplement.getId();
+            case BIFIDOBACTERIUM_BREVE -> GTOMaterials.BifidobacteriumBreve.getId();
+            case BREVIBACTERIUM_FLAVIUM -> GTOMaterials.BrevibacteriumFlavium.getId();
+            case CUPRIAVIDUS_NECATOR -> GTOMaterials.CupriavidusNecator.getId();
+            case ESCHERICIA_COLI -> GTOMaterials.EschericiaColi.getId();
+            case PROTON_PUMP_ATP_SYNTHASE -> GTOMaterials.ProtonPumpATPSynthase.getId();
+            case UNKNOWN_WATER -> GTOMaterials.UnknowWater.getId();
+            case YEAST -> GTOMaterials.Yeast.getId();
             case BLOOD -> GTOMaterials.Blood.getId();
             case BLOOD_CELLS -> GTOMaterials.BloodCells.getId();
             case BLOOD_PLASMA -> GTOMaterials.BloodPlasma.getId();

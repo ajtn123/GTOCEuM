@@ -131,7 +131,7 @@ public final class $ClassifiedRecipe {
         ElectricCooking.init();
         cc.aoii.chemistry.recipe.CrystalGrowth.register(CoreChemistry.book());
         BiochemicalExtraction.init();
-        cc.aoii.chemistry.recipe.BiochemicalReactions.register(CoreChemistry.book(), CoreReagents.INSTANCE);
+        cc.aoii.chemistry.recipe.BiochemicalReactions.register(CoreChemistry.book());
         BiochemicaReaction.init();
         Laminator.init();
         Cluster.init();

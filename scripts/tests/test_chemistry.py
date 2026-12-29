@@ -313,6 +313,27 @@ class ChemistryIntegrationTests(unittest.TestCase):
             self.assertIn((machine, retained), chemistry.PACK_RECIPE.findall(neighbors))
             self.assertEqual(chemistry.pack_recipes(source, original + neighbors), neighbors)
 
+    def test_biochemical_batches_preserve_pack_only_neighbors_and_optional_items(self):
+        source = 'classified/BiochemicaReaction.java'
+        self.assertNotIn(source, chemistry.RETIRED_LOADERS)
+        self.assertFalse(chemistry.needs_inputs('BiochemicalReactions'))
+        module = (ADDON / 'BiochemicalReactions.java').read_text()
+        self.assertEqual(module.count('ReactionRecipes.industrial(book, Group.BIOCHEMICAL_REACTIONS)'), 1)
+        self.assertNotIn('book.recipe(', module)
+        paths = {
+            'rawgrowthmedium', 'succinic_acid_dust', 'succinic_anhydride', 'linoleic_acid', 'chitosan',
+            'biotin', 'clear_ammonia_solution', 'raw_growth_medium', 'unknownnutrientagar', 'alpha_lipoic_acid',
+        }
+        self.assertEqual(chemistry.CATALOG_REPLACEMENTS[source],
+                         {('BIOCHEMICAL_REACTION_RECIPES', path) for path in paths})
+        original = ''.join(f'        BIOCHEMICAL_REACTION_RECIPES.recipeBuilder(CoreRecipes.id("{path}"))\n'
+                           '                .duration(20).EUt(7).save(CoreRecipes.output());\n'
+                           for path in sorted(paths))
+        neighbors = (RECIPES / source).read_text()
+        self.assertIn(('BIOCHEMICAL_REACTION_RECIPES', 'pygro_sample'), chemistry.PACK_RECIPE.findall(neighbors))
+        self.assertIn('CoreRecipes.optionalItem("farmersdelight:rich_soil")', neighbors)
+        self.assertEqual(chemistry.pack_recipes(source, original + neighbors), neighbors)
+
     def test_autoclave_retains_pack_neighbors_and_both_vacuum_conditions(self):
         source = 'classified/Autoclave.java'
         self.assertNotIn(source, chemistry.RETIRED_LOADERS)
@@ -363,8 +384,15 @@ class ChemistryIntegrationTests(unittest.TestCase):
         module = (ADDON / 'MembraneProcessing.java').read_text()
         self.assertEqual(Counter(machine for machine, _ in chemistry.PROCESS_CALL.findall(module)), {
             'ASSEMBLER_RECIPES': 20, 'CHEMICAL_BATH_RECIPES': 2,
-            'BIOCHEMICAL_REACTION_RECIPES': 5, 'PHYSICAL_VAPOR_DEPOSITION_RECIPES': 1,
+            'BIOCHEMICAL_REACTION_RECIPES': 1, 'PHYSICAL_VAPOR_DEPOSITION_RECIPES': 1,
         })
+        # The dry succinic acid charge accepts the same two dust types. Preserve the wet tool and selector.
+        wet = module.split('book.recipe(BIOCHEMICAL_REACTION_RECIPES, "malic_acid")', 1)[1].split('.save(', 1)[0]
+        self.assertIn('.notConsumable(dust, inputs.eschericiaColi())', wet)
+        self.assertIn('.inputItems(dust, Sugar)', wet)
+        self.assertIn('.inputFluids(Water, 1000)', wet)
+        self.assertIn('.duration(400).EUt(VA[EV])', wet)
+        self.assertNotIn('.circuitMeta(', wet)
         registry = (chemistry.JAVA / 'electrochemistry/IonMembrane.java').read_text()
         grades = re.findall(r'add\((?:GTMaterials|Polymers)\.(\w+),', registry)
         workpieces = re.findall(r'outputItems\(ChemicalForms\.ION_MEMBRANE, (?:GTMaterials\.)?(\w+)\)', module)

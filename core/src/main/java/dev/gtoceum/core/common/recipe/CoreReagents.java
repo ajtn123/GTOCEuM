@@ -14,7 +14,6 @@ import net.minecraft.world.item.Item;
 
 /** Resolve on recipe reload, after registration. No registry-name lookup or early access to the pack's holders. */
 public enum CoreReagents implements
-        BiochemicalReactions.Inputs,
         ChemicalReactions.Inputs,
         Electroplating.Inputs,
         MembraneProcessing.Inputs,
@@ -34,23 +33,14 @@ public enum CoreReagents implements
     }
     @Override public MaterialRegistryEntry amberGoldNanoFusilli() { return GTOMaterials.AmberGoldNanoFusilli; }
     @Override public MaterialRegistryEntry amprosium() { return GTOMaterials.Amprosium; }
-    @Override public MaterialRegistryEntry animalCells() { return GTOMaterials.AnimalCells; }
     @Override public MaterialRegistryEntry attunedTengam() { return GTOMaterials.AttunedTengam; }
     @Override public MaterialRegistryEntry b27Supplement() { return GTOMaterials.B27Supplement; }
-    @Override public MaterialRegistryEntry bacterialGrowthMedium() { return GTOMaterials.BacterialGrowthMedium; }
-    @Override public MaterialRegistryEntry basicFibroblastGrowthFactor() {
-        return GTOMaterials.BasicFibroblastGrowthFactor;
-    }
-    @Override public MaterialRegistryEntry bifidobacteriumBreve() { return GTOMaterials.BifidobacteriumBreve; }
-    @Override public MaterialRegistryEntry brevibacteriumFlavium() { return GTOMaterials.BrevibacteriumFlavium; }
     @Override public MaterialRegistryEntry chargedCaesiumCeriumCobaltIndium() {
         return GTOMaterials.ChargedCaesiumCeriumCobaltIndium;
     }
     @Override public MaterialRegistryEntry cosmicComputingMixture() { return GTOMaterials.CosmicComputingMixture; }
     @Override public MaterialRegistryEntry cosmicSuperconductor() { return GTOMaterials.CosmicSuperconductor; }
     @Override public MaterialRegistryEntry cryolite() { return GTOMaterials.Cryolite; }
-    @Override public MaterialRegistryEntry cupriavidusNecator() { return GTOMaterials.CupriavidusNecator; }
-    @Override public MaterialRegistryEntry epidermalGrowthFactor() { return GTOMaterials.EpidermalGrowthFactor; }
     @Override public MaterialRegistryEntry eschericiaColi() { return GTOMaterials.EschericiaColi; }
     @Override public MaterialRegistryEntry etchedCarbonNanotube() { return GTOMaterials.EtchedCarbonNanotube; }
     @Override public MaterialRegistryEntry etrium() { return GTOMaterials.Etrium; }
@@ -63,7 +53,6 @@ public enum CoreReagents implements
         return GTOMaterials.InterfaceSupramolecularSelfAssemblyMFPC;
     }
     @Override public MaterialRegistryEntry lightQuarks() { return GTOMaterials.LightQuarks; }
-    @Override public MaterialRegistryEntry metallochaperoneProtein() { return GTOMaterials.MetallochaperoneProtein; }
     @Override public MaterialRegistryEntry nanoAluminum() { return GTOMaterials.NanoAluminum; }
     @Override public MaterialRegistryEntry nanoGoldDepositedCarbonNanotube() {
         return GTOMaterials.NanoGoldDepositedCarbonNanotube;
@@ -74,7 +63,6 @@ public enum CoreReagents implements
     @Override public MaterialRegistryEntry nanoScaleRhenium() { return GTOMaterials.NanoScaleRhenium; }
     @Override public MaterialRegistryEntry nanoScaleTungsten() { return GTOMaterials.NanoScaleTungsten; }
     @Override public MaterialRegistryEntry nickel64Source() { return GTOMaterials.Nickel64Source; }
-    @Override public MaterialRegistryEntry osmoticPumpProtein() { return GTOMaterials.OsmoticPumpProtein; }
     @Override public MaterialRegistryEntry phantomicElectrolyteBuffer() {
         return GTOMaterials.PhantomicElectrolyteBuffer;
     }
@@ -86,9 +74,7 @@ public enum CoreReagents implements
     }
     @Override public MaterialRegistryEntry sunnarium() { return GTOMaterials.Sunnarium; }
     @Override public MaterialRegistryEntry tritiumNanonetLayer() { return GTOMaterials.TritiumNanonetLayer; }
-    @Override public MaterialRegistryEntry unknowWater() { return GTOMaterials.UnknowWater; }
     @Override public MaterialRegistryEntry vibranium() { return GTOMaterials.Vibranium; }
-    @Override public MaterialRegistryEntry yeast() { return GTOMaterials.Yeast; }
 
     @Override public Item aerographene() { return GTOItems.AEROGRAPHENE.asItem(); }
     @Override public Item highlyReflectiveMirror() { return GTOItems.HIGHLY_REFLECTIVE_MIRROR.asItem(); }

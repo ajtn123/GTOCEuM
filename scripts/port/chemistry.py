@@ -433,6 +433,12 @@ CATALOG_REPLACEMENTS = {
         ('ELECTROLYZER_RECIPES', 'xenoauric_fluoroantimonic_acid'),
         ('ELECTROLYZER_RECIPES', 'gold_chloride'),
     },
+    'classified/BiochemicaReaction.java': {
+        ('BIOCHEMICAL_REACTION_RECIPES', path) for path in (
+            'rawgrowthmedium', 'succinic_acid_dust', 'succinic_anhydride', 'linoleic_acid', 'chitosan',
+            'biotin', 'clear_ammonia_solution', 'raw_growth_medium', 'unknownnutrientagar', 'alpha_lipoic_acid',
+        )
+    },
     'classified/Autoclave.java': {
         ('AUTOCLAVE_RECIPES', path) for path in (
             'dry_graphene_gel_dust', 'sterilized_petri_dish', 'hassium_seed_crystal',
