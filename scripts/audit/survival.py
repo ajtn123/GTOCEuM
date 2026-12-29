@@ -5,7 +5,7 @@ from collections import defaultdict
 
 from audit.activities import build
 from audit.graph import (
-    COLORS, CORE, GT, MC, UNLIMITED, bill, constraints, group, resolve, tier_voltage, without_sources)
+    COLORS, CORE, GT, MC, UNLIMITED, bill, constraints, group, resolve, tier_voltage, without_recipes, without_sources)
 
 MAGIC = [CORE + 'unstable_gaia_soul', 'fluid/' + CORE + 'the_water_from_the_well_of_wisdom', CORE + 'laureril_ingot',
          'botania:life_essence', 'botania:terrasteel_ingot', 'extrabotany:photonium_ingot',
@@ -310,12 +310,40 @@ def require_keys(label, required, available):
         raise ValueError(f'{label} missing {len(missing)} routes, including {missing[:6]}')
 
 
+def check_first_chemistry(graph):
+    """Prove the entry routes without letting an industrial alternative provide the first batch."""
+    def first(tier, hosts, products):
+        alternatives = {edge['path'] for edge in graph['recipes']
+                        if edge['path'] not in products.values() and not products.keys().isdisjoint(edge['outputs'])}
+        known, done = solve(without_recipes(graph, alternatives), tier)
+        require_keys(tier + ' chemistry equipment', hosts, known)
+        for product, path in products.items():
+            if known.get(product) != path:
+                raise ValueError(f'{tier} chemistry needs {product} from {path}, got {known.get(product)}')
+        return done
+
+    chem = 'gregtech_chemistry:'
+    compact = first('LV', group(chem, 'lv_evaporator lv_filter_press lv_compact_gas_compressor'), {
+        'fluid/' + chem + 'salt_crystal_slurry': chem + 'evaporator/salt_crystals',
+        'fluid/' + chem + 'high_pressure_nitrogen': chem + 'compact_gas_compressor/high_pressure_nitrogen',
+    })
+    # Salt and brine have other early sources. The actual press job still has to run.
+    require_keys('LV salt recovery', [chem + 'filter_press/salt_crystals'], compact)
+    first('HV', [GT + 'hv_chemical_reactor'], {
+        'fluid/' + GT + 'chloroform': GT + 'chemical_reactor/chloroform',
+        'fluid/' + GT + 'tetrafluoroethylene': GT + 'chemical_reactor/tetrafluoroethylene_from_chloroform',
+        'fluid/' + GT + 'polytetrafluoroethylene': GT + 'chemical_reactor/ptfe_from_oxygen',
+        GT + 'polytetrafluoroethylene_ingot': GT + 'fluid_solidifier/solidify_polytetrafluoroethylene_to_ingot',
+    })
+
+
 def check_routes(graph, base, completed):
     """Checks what must be reachable without any gifts, and that some things need the way meant for them."""
     for label, keys in ITEMS.items():
         require_keys(label, keys, base)
     for label, jobs in JOBS.items():
         require_keys(label, jobs, completed)
+    check_first_chemistry(graph)
     jobs = {edge['path'] for edge in graph['recipes']}
     superconductors = [key.removesuffix('_superconductor_base') for key in graph['items']
                        if key.endswith('_superconductor_base')]

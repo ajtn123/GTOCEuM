@@ -3,10 +3,52 @@ import unittest
 
 from audit.graph import CORE, bill, resolve
 from audit.supply import source_sets
-from audit.survival import check_inputs, unresolved_core
+from audit.survival import check_first_chemistry, check_inputs, solve, unresolved_core
 
 
 class SupplyTest(unittest.TestCase):
+    def test_chemistry_starts_before_bulk_machines_or_recycling_can_supply_the_feed(self):
+        chem = 'gregtech_chemistry:'
+        gas = 'fluid/' + chem + 'high_pressure_nitrogen'
+        slurry = 'fluid/' + chem + 'salt_crystal_slurry'
+        ingot = 'gtceu:polytetrafluoroethylene_ingot'
+        chloroform = 'fluid/gtceu:chloroform'
+        monomer = 'fluid/gtceu:tetrafluoroethylene'
+        resin = 'fluid/gtceu:polytetrafluoroethylene'
+        graph = dict(environment=['feed'], recipes=[], requirements={}, research={}, hosts={})
+
+        def recipe(path, host, voltage, feed, product):
+            machine = path.split('/')[0]
+            graph['hosts'][machine] = {host: 3 if host.startswith('gtceu:hv_') else 1}
+            graph['requirements'][path] = dict(machine=machine, voltage=voltage, conditions=[])
+            graph['recipes'].append(dict(path=path, inputs=[[feed]], outputs=[product]))
+            graph['environment'].append(host)
+            return graph['recipes'][-1]
+
+        recipe(chem + 'evaporator/salt_crystals', chem + 'lv_evaporator', 30, 'feed', slurry)
+        press = recipe(chem + 'filter_press/salt_crystals', chem + 'lv_filter_press', 16, slurry, 'salt')
+        compressor = recipe(chem + 'compact_gas_compressor/high_pressure_nitrogen',
+                            chem + 'lv_compact_gas_compressor', 30, 'feed', gas)
+        reactor = 'gtceu:hv_chemical_reactor'
+        recipe('gtceu:chemical_reactor/chloroform', reactor, 30, 'feed', chloroform)
+        make = recipe('gtceu:chemical_reactor/tetrafluoroethylene_from_chloroform', reactor, 240, chloroform, monomer)
+        recipe('gtceu:chemical_reactor/ptfe_from_oxygen', reactor, 30, monomer, resin)
+        recipe('gtceu:fluid_solidifier/solidify_polytetrafluoroethylene_to_ingot',
+               'gtceu:lv_fluid_solidifier', 7, resin, ingot)
+        graph['recipes'].extend([dict(path='bulk', inputs=[['feed']], outputs=[gas]),
+                                 dict(path='recycling', inputs=[['feed']], outputs=[ingot])])
+        check_first_chemistry(graph)
+        for edge, missing in ((compressor, gas), (make, ingot), (press, 'unobtainable')):
+            edge['inputs'].append([missing])
+            with self.subTest(edge['path']), self.assertRaises(ValueError):
+                check_first_chemistry(graph)
+            if edge is not press:
+                self.assertIn(edge['path'], solve(graph, 'HV')[1])
+            edge['inputs'].pop()
+        graph['requirements'][make['path']]['voltage'] = 1920
+        with self.assertRaisesRegex(ValueError, 'HV chemistry'):
+            check_first_chemistry(graph)
+
     def test_magic_gaps_group_only_unsatisfied_inputs(self):
         gear = CORE + 'gaiasteel_gear'
         glass = 'fluid/' + CORE + 'elf_glass'

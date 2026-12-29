@@ -13,6 +13,7 @@ import cc.aoii.chemistry.Chemistry;
 import cc.aoii.chemistry.machine.ChamberProgram;
 import cc.aoii.chemistry.machine.ChamberRecipeLogic;
 import cc.aoii.chemistry.machine.ProcessMachines;
+import cc.aoii.chemistry.material.IndustrialGases;
 import cc.aoii.chemistry.reaction.OperatingWindow.Cost;
 import cc.aoii.chemistry.reaction.OperatingWindow.Limit;
 import cc.aoii.chemistry.reaction.OperatingWindow.Point;
@@ -99,6 +100,9 @@ final class ChemistryJeiClient {
         catalysts(ProcessMachines.RETORT, ProcessMachines.RETORTS[LV], ProcessMachines.RETORTS[MV]);
         catalysts(ProcessMachines.EVAPORATOR, ProcessMachines.EVAPORATORS[LV], ProcessMachines.EVAPORATORS[MV],
                 ProcessMachines.EVAPORATORS[HV]);
+        catalysts(ProcessMachines.FILTER_PRESS, ProcessMachines.FILTER_PRESSES[LV], ProcessMachines.FILTER_PRESSES[MV]);
+        catalysts(ProcessMachines.COMPACT_GAS_COMPRESSOR, ProcessMachines.COMPACT_GAS_COMPRESSORS[LV],
+                ProcessMachines.COMPACT_GAS_COMPRESSORS[MV], ProcessMachines.COMPACT_GAS_COMPRESSORS[HV]);
 
         var forward = reactor(GTRecipeTypes.CHEMICAL_RECIPES, false);
         var reverse = reactor(GTRecipeTypes.CHEMICAL_RECIPES, true);
@@ -111,7 +115,7 @@ final class ChemistryJeiClient {
         runtime.getRecipesGui().showRecipes(runtime.getRecipeManager().getRecipeCategory(type),
                 List.of(forward, reverse), List.of());
         if (!(Minecraft.getInstance().screen instanceof IRecipesGui)) throw new AssertionError("Missing reactor JEI page");
-        GtoceumCore.LOGGER.info("Chemistry JEI layouts and costs passed for four categories and seven recipes");
+        GtoceumCore.LOGGER.info("Chemistry JEI layouts and costs passed for six categories and nine recipes");
     }
 
     private static void catalysts(GTRecipeTypeEntry machine, MachineEntry<?>... expected) {
@@ -127,7 +131,7 @@ final class ChemistryJeiClient {
         String path = reverse ? "nitrogen_dioxide_from_tetroxide" : "dinitrogen_tetroxide_from_dioxide";
         var dioxide = GTMaterials.NitrogenDioxide.getFluid(2000);
         var tetroxide = GTMaterials.DinitrogenTetroxide.getFluid(1000);
-        var page = page(machine, path, reverse ? 120 : 640);
+        var page = page(machine, path, reverse ? 120 : 640, 30);
         page.item(CRAFTING_STATION, IntCircuitBehaviour.stack(reverse ? 22 : 2));
         page.fluid(INPUT, reverse ? tetroxide : dioxide);
         page.fluid(OUTPUT, reverse ? dioxide : tetroxide);
@@ -166,26 +170,36 @@ final class ChemistryJeiClient {
         var calcite = ChemicalHelper.get(TagPrefix.dust, GTMaterials.Calcite, 5);
         var lime = ChemicalHelper.get(TagPrefix.dust, GTMaterials.Quicklime, 2);
         var gas = GTMaterials.CarbonDioxide.getFluid(1000);
-        var hot = page(ProcessMachines.RETORT, "quicklime_from_calcite", 100);
+        var hot = page(ProcessMachines.RETORT, "quicklime_from_calcite", 100, 30);
         hot.item(INPUT, calcite);
         hot.item(OUTPUT, lime);
         hot.fluid(OUTPUT, gas);
         hot.tooltip(label("gregtech_chemistry.vessel.window", 1050, 1600, 100, 200),
                 fastest(LV, 1350, 100), fastest(MV, 1600, 100));
 
-        var cold = page(ProcessMachines.RETORT, "calcite_from_quicklime", 50);
+        var cold = page(ProcessMachines.RETORT, "calcite_from_quicklime", 50, 30);
         cold.item(INPUT, lime);
         cold.fluid(INPUT, gas);
         cold.item(OUTPUT, calcite);
         cold.tooltip(label("gregtech_chemistry.vessel.window", 350, 650, 200, 600),
                 fastest(LV, 650, 300), fastest(MV, 650, 600));
 
-        var salt = page(ProcessMachines.EVAPORATOR, "salt_crystals", 140);
+        var salt = page(ProcessMachines.EVAPORATOR, "salt_crystals", 140, 30);
+        var slurry = GTRegistries.MATERIALS.getValue(Chemistry.id("salt_crystal_slurry")).getFluid(1000);
         salt.fluid(INPUT, GTMaterials.SaltWater.getFluid(2000));
         salt.fluid(OUTPUT, GTMaterials.DistilledWater.getFluid(1000));
-        salt.fluid(OUTPUT, GTRegistries.MATERIALS.getValue(Chemistry.id("salt_crystal_slurry")).getFluid(1000));
+        salt.fluid(OUTPUT, slurry);
         salt.tooltip(label("gregtech_chemistry.vessel.window", 365, 450, 60, 140),
                 fastest(LV, 450, 60), fastest(MV, 450, 60), fastest(HV, 450, 60));
+
+        var press = page(ProcessMachines.FILTER_PRESS, "salt_crystals", 40, 16);
+        press.fluid(INPUT, slurry);
+        press.item(OUTPUT, ChemicalHelper.get(TagPrefix.dust, GTMaterials.Salt, 2));
+        press.fluid(OUTPUT, GTMaterials.SaltWater.getFluid(1000));
+
+        var nitrogen = page(ProcessMachines.COMPACT_GAS_COMPRESSOR, "high_pressure_nitrogen", 300, 30);
+        nitrogen.fluid(INPUT, GTMaterials.Nitrogen.getFluid(250));
+        nitrogen.fluid(OUTPUT, IndustrialGases.HighPressureNitrogen.getFluid(250));
     }
 
     private static String fastest(int tier, int kelvin, int kpa) {
@@ -197,7 +211,7 @@ final class ChemistryJeiClient {
         return Component.translatable(key, args).getString();
     }
 
-    private static Page page(GTRecipeTypeEntry machine, String path, int ticks) {
+    private static Page page(GTRecipeTypeEntry machine, String path, int ticks, long euPerTick) {
         var runtime = JEIPlugin.instance();
         var manager = runtime.getRecipeManager();
         var type = GTRecipeJEICategory.TYPES.apply(machine.getCategory());
@@ -205,14 +219,14 @@ final class ChemistryJeiClient {
         var matches = manager.createRecipeLookup(type).get().filter(job -> id.equals(job.id)).toList();
         if (matches.size() != 1) throw new AssertionError("JEI has " + matches.size() + " entries for " + id);
         var job = matches.getFirst();
-        if (job.recipeCategory != machine.getCategory() || job.duration != ticks || job.getInputEUt().getTotalEU() != 30)
+        if (job.recipeCategory != machine.getCategory() || job.duration != ticks || job.getInputEUt().getTotalEU() != euPerTick)
             throw new AssertionError("Incorrect JEI category or rated cost for " + id);
         var layout = manager.createRecipeLayoutDrawable(manager.getRecipeCategory(type), job,
                 runtime.getJeiHelpers().getFocusFactory().getEmptyFocusGroup())
                 .orElseThrow(() -> new AssertionError("JEI could not lay out " + id));
         var view = new GTRecipeViewerWidget(job);
         var total = WidgetTree.findFirstWithNameNullable(view, "max_eu");
-        long energy = RecipeHelper.applyDurationMultiplier(job).duration * 30L;
+        long energy = RecipeHelper.applyDurationMultiplier(job).duration * euPerTick;
         if (!(total instanceof TextWidget<?> text)
                 || !text.getKey().getString().equals(label("gtceu.recipe.total", FormattingUtil.formatNumbers(energy))))
             throw new AssertionError("Incorrect displayed total EU for " + id);
