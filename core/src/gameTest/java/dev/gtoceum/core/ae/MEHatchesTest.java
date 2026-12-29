@@ -35,6 +35,7 @@ import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import com.gregtechceu.gtceu.integration.ae2.machine.MEPatternBufferPartMachine;
 import dev.gtoceum.core.MachinePortTest;
+import dev.gtoceum.core.api.pattern.PlantPatternTest;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOItems;
 import net.minecraft.core.BlockPos;
@@ -501,7 +502,7 @@ final class MEHatchesTest {
                             "Return only the unpaid request, exactly once");
                     h.assertTrue(pushIronAndWater(held) && takeIronAndWater(held, false) && !held.canRefund(),
                             "A fully refunded slot accepts a new request");
-                    h.succeed();
+                    PlantPatternTest.check(h);
                 });
             });
         });

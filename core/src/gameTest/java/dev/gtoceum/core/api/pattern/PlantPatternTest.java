@@ -1,0 +1,193 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core.api.pattern;
+
+import appeng.api.config.Actionable;
+import appeng.api.crafting.PatternDetailsHelper;
+import appeng.api.networking.security.IActionSource;
+import appeng.api.stacks.AEFluidKey;
+import appeng.api.stacks.AEItemKey;
+import appeng.api.stacks.GenericStack;
+import appeng.api.stacks.KeyCounter;
+import appeng.api.storage.MEStorage;
+import appeng.blockentity.storage.DriveBlockEntity;
+import appeng.core.definitions.AEBlocks;
+import appeng.core.definitions.AEItems;
+import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.common.data.GTBlocks;
+import com.gregtechceu.gtceu.common.data.GTMachines;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.data.machines.GTAEMachines;
+import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
+import com.gregtechceu.gtceu.integration.ae2.machine.MEPatternBufferPartMachine;
+import dev.gtoceum.core.common.chemistry.ChemicalPlantMachine;
+import dev.gtoceum.core.common.data.GTOMaterials;
+import dev.gtoceum.core.common.data.machines.MultiBlockA;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.List;
+
+import static com.gregtechceu.gtceu.api.GTValues.IV;
+import static com.gregtechceu.gtceu.api.GTValues.MV;
+
+/** A blue ME order and the orange bus supply the same recipe, but pay for independent charges. */
+public final class PlantPatternTest {
+    private static final IActionSource SOURCE = IActionSource.empty();
+    private static final List<GenericStack> FEED = List.of(
+            new GenericStack(AEItemKey.of(ChemicalHelper.get(TagPrefix.dust, GTMaterials.SodiumHydroxide)), 2),
+            new GenericStack(AEItemKey.of(ChemicalHelper.get(TagPrefix.dust, GTMaterials.Silicon)), 1),
+            new GenericStack(AEFluidKey.of(GTMaterials.Water.getFluid()), 288));
+
+    private static ItemStack pattern(int runs) {
+        return PatternDetailsHelper.encodeProcessingPattern(
+                FEED.stream().map(stack -> new GenericStack(stack.what(), runs * stack.amount())).toList(),
+                List.of(new GenericStack(AEFluidKey.of(GTOMaterials.SilicaSol.getFluid(1)), 144L * runs),
+                        new GenericStack(AEFluidKey.of(GTMaterials.Hydrogen.getFluid()), 288L * runs)));
+    }
+
+    public static void check(GameTestHelper h) {
+        var level = h.getLevel();
+        var plant = (ChemicalPlantMachine) new FactoryLines(level).form(MultiBlockA.CHEMICAL_PLANT.get(),
+                h.absolutePos(new BlockPos(22, 7, 22)), "chemical_plant", 'a', 'b',
+                GTAEMachines.ME_PATTERN_BUFFER.getBlock(), GTMachines.ITEM_IMPORT_BUS[MV].get().getBlock(),
+                GTMachines.FLUID_IMPORT_HATCH[MV].get().getBlock(), GTMachines.ITEM_EXPORT_BUS[IV].get().getBlock(),
+                GTMachines.FLUID_EXPORT_HATCH_4X[IV].get().getBlock(), GTMachines.ENERGY_INPUT_HATCH[IV].get().getBlock(),
+                GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock(), GTBlocks.CASING_PTFE_INERT.get());
+        plant.setBatchEnabled(false);
+        plant.setOverclockCountLimit(0);
+        var logic = plant.chambers();
+        logic.setEnabled(0, false);
+        logic.setEnabled(1, false);
+        logic.setSharedInputs(0, false);
+        logic.setSharedInputs(1, false);
+        var buffer = FactoryLines.part(plant, MEPatternBufferPartMachine.class);
+        buffer.setPaintingColor(DyeColor.BLUE.getMapColor().col);
+        FactoryLines.bus(plant, MV, IO.IN).setPaintingColor(DyeColor.ORANGE.getMapColor().col);
+        water(plant).setPaintingColor(DyeColor.ORANGE.getMapColor().col);
+
+        // The first socket is on the back wall. Keep this grid separate from the assembler's.
+        buffer.setFrontFacing(plant.getFrontFacing().getOpposite());
+        var cell = buffer.getBlockPos().relative(buffer.getFrontFacing());
+        h.assertTrue(level.isEmptyBlock(cell) && level.isEmptyBlock(cell.below()), "Free face for the Plant's ME grid");
+        level.setBlockAndUpdate(cell, AEBlocks.CREATIVE_ENERGY_CELL.block().defaultBlockState());
+        level.setBlockAndUpdate(cell.below(), AEBlocks.DRIVE.block().defaultBlockState());
+        var drive = (DriveBlockEntity) level.getBlockEntity(cell.below());
+        drive.getInternalInventory().setItemDirect(0, AEItems.ITEM_CELL_1K.stack());
+        drive.getInternalInventory().setItemDirect(1, AEItems.FLUID_CELL_1K.stack());
+        buffer.getTerminalPatternInventory().setItemDirect(0, pattern(1));
+        h.runAfterDelay(40, () -> queue(h, plant, buffer));
+    }
+
+    private static FluidHatchPartMachine water(ChemicalPlantMachine plant) {
+        return plant.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(p -> p.tank.getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow();
+    }
+
+    private static KeyCounter[] withdraw(GameTestHelper h, MEStorage storage) {
+        var inputs = new KeyCounter[FEED.size()];
+        for (int i = 0; i < inputs.length; i++) {
+            var stack = FEED.get(i);
+            long taken = storage.extract(stack.what(), stack.amount(), Actionable.MODULATE, SOURCE);
+            h.assertTrue(taken == stack.amount(), "Missing pattern feed " + stack);
+            inputs[i] = new KeyCounter();
+            inputs[i].add(stack.what(), taken);
+        }
+        return inputs;
+    }
+
+    private static void stock(GameTestHelper h, MEStorage storage, int orders) {
+        for (var stack : FEED) {
+            long stored = storage.extract(stack.what(), Long.MAX_VALUE, Actionable.SIMULATE, SOURCE);
+            h.assertTrue(stored == stack.amount() * orders, "Expected " + orders + " orders in ME storage for " + stack);
+        }
+    }
+
+    private static void run(ChemicalPlantMachine plant, int ticks) {
+        var power = plant.getEnergyContainer();
+        for (int i = 0; i < ticks; i++) {
+            power.changeEnergy(power.getEnergyCapacity());
+            plant.chambers().serverTick();
+        }
+    }
+
+    private static void queue(GameTestHelper h, ChemicalPlantMachine plant, MEPatternBufferPartMachine buffer) {
+        h.assertTrue(plant.isFormed() && buffer.getMainNode().isActive(), "The Plant's ME pattern buffer is online");
+        var storage = buffer.getGrid().getStorageService().getInventory();
+        var original = buffer.getAvailablePatterns().getFirst();
+        for (var stack : FEED) {
+            long quantity = stack.amount() * 2;
+            h.assertTrue(storage.insert(stack.what(), quantity, Actionable.MODULATE, SOURCE) == quantity,
+                    "Stock two silica sol orders in the drive");
+        }
+        for (int i = 0; i < 2; i++) {
+            h.assertTrue(buffer.pushPattern(original, withdraw(h, storage)), "Queue silica sol order " + i);
+        }
+        stock(h, storage, 0);
+
+        var logic = plant.chambers();
+        var dust = FactoryLines.bus(plant, MV, IO.IN).getInventory().storage;
+        dust.insertItem(0, ChemicalHelper.get(TagPrefix.dust, GTMaterials.Silicon), false);
+        water(plant).tank.setFluidInTank(0, GTMaterials.Water.getFluid(288));
+        plant.getEnergyContainer().changeEnergy(plant.getEnergyContainer().getEnergyCapacity());
+        logic.setEnabled(1, true);
+        logic.findAndHandleRecipe();
+        h.assertTrue(logic.batch(1) == null && buffer.canRefund(), "B cannot take A's queued ingredients");
+        logic.setEnabled(1, false);
+        logic.setEnabled(0, true);
+        logic.selectRecipe(0, false);
+        logic.findAndHandleRecipe();
+        var paid = logic.batch(0);
+        h.assertTrue(paid != null && paid.parallels == 1 && logic.lock(0).endsWith("/silicasol") && buffer.canRefund(),
+                "A must consume exactly one of its two queued silica sol orders");
+        logic.setSharedOutputs(0, false);
+        run(plant, paid.duration + 1);
+        h.assertTrue(logic.finished(0) && logic.usedPower() == 0, "Hold the completed order behind a closed outlet");
+        FactoryLines.checkProducts(plant, 0);
+
+        // Changing only the batch size retires the old request while its predecessor is still paid.
+        buffer.getTerminalPatternInventory().setItemDirect(0, pattern(2));
+        stock(h, storage, 1);
+        var stale = withdraw(h, storage);
+        h.assertTrue(!buffer.canRefund() && !buffer.pushPattern(original, stale),
+                "The changed buffer cannot accept the old request");
+        for (int i = 0; i < stale.length; i++) {
+            var stack = FEED.get(i);
+            long retained = stale[i].get(stack.what());
+            h.assertTrue(retained == stack.amount()
+                    && storage.insert(stack.what(), retained, Actionable.MODULATE, SOURCE) == retained,
+                    "The rejected request stays with the provider");
+        }
+        dust.insertItem(1, ChemicalHelper.get(TagPrefix.dust, GTMaterials.SodiumHydroxide, 2), false);
+        PlantRecoveryTest.reload(h, plant, loaded -> release(h, loaded));
+    }
+
+    private static void release(GameTestHelper h, ChemicalPlantMachine plant) {
+        var buffer = FactoryLines.part(plant, MEPatternBufferPartMachine.class);
+        var logic = plant.chambers();
+        h.assertTrue(logic.finished(0) && !logic.sharedOutputs(0) && !logic.enabled(1) &&
+                ItemStack.isSameItemSameComponents(buffer.getAvailablePatterns().getFirst().getDefinition().toStack(), pattern(2)),
+                "The replacement pattern and the held order must survive controller reload independently");
+        FactoryLines.checkProducts(plant, 0);
+        logic.setSharedOutputs(0, true);
+        run(plant, 2);
+        logic.findAndHandleRecipe();
+        var dust = FactoryLines.bus(plant, MV, IO.IN).getInventory().storage;
+        h.assertTrue(logic.batch(0) == null && logic.usedPower() == 0 && dust.getStackInSlot(0).getCount() == 1 &&
+                dust.getStackInSlot(1).getCount() == 2 && water(plant).tank.getFluidInTank(0).getAmount() == 288,
+                "Releasing A must not charge the complete orange order");
+        FactoryLines.checkProducts(plant, 1);
+        logic.setEnabled(1, true);
+        logic.findAndHandleRecipe();
+        h.assertTrue(logic.batch(1) != null && dust.getStackInSlot(0).isEmpty() && dust.getStackInSlot(1).isEmpty()
+                && water(plant).tank.isEmpty(), "B must own the remaining charge");
+        run(plant, logic.batch(1).duration + 2);
+        FactoryLines.checkProducts(plant, 2);
+        buffer.refundAll();
+        stock(h, buffer.getGrid().getStorageService().getInventory(), 1);
+    }
+}
