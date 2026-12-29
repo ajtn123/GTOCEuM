@@ -13,6 +13,7 @@ import appeng.blockentity.storage.DriveBlockEntity;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import cc.aoii.chemistry.material.InorganicCompounds;
+import com.gregtechceu.gtceu.api.blockentity.IPaintable;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
@@ -22,10 +23,12 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.machines.GTAEMachines;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import com.gregtechceu.gtceu.integration.ae2.machine.MEPatternBufferPartMachine;
+import dev.gtoceum.core.ae.CoreAE;
 import dev.gtoceum.core.common.chemistry.ChemicalPlantMachine;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.machines.MultiBlockA;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
@@ -139,12 +142,20 @@ public final class PlantPatternTest {
         logic.findAndHandleRecipe();
         h.assertTrue(logic.batch(1) == null && buffer.canRefund(), "B cannot take A's queued ingredients");
         logic.setEnabled(1, false);
+        // A matching spare charge in the buffer's shared slots must not leave the same dispatch payable twice.
+        var spare = buffer.getShareInventory().storage;
+        spare.insertItem(0, ChemicalHelper.get(TagPrefix.dust, GTMaterials.Silicon), false);
+        spare.insertItem(1, ChemicalHelper.get(TagPrefix.dust, GTMaterials.SodiumHydroxide, 2), false);
+        buffer.getShareTank().setFluidInTank(0, GTMaterials.Water.getFluid(288));
         logic.setEnabled(0, true);
         logic.selectRecipe(0, false);
         logic.findAndHandleRecipe();
         var paid = logic.batch(0);
         h.assertTrue(paid != null && paid.parallels == 1 && logic.lock(0).endsWith("/silicasol") && buffer.canRefund(),
                 "A must consume exactly one of its two queued silica sol orders");
+        h.assertTrue(spare.getStackInSlot(0).getCount() == 1 && spare.getStackInSlot(1).getCount() == 2
+                        && buffer.getShareTank().getFluidInTank(0).getAmount() == 288,
+                "Dispatch must spend its own feed before touching matching shared items or fluids");
         logic.setSharedOutputs(0, false);
         run(plant, paid.duration + 1);
         h.assertTrue(logic.finished(0) && logic.usedPower() == 0, "Hold the completed order behind a closed outlet");
@@ -268,5 +279,47 @@ public final class PlantPatternTest {
         run(plant, paid.duration + 1);
         h.assertTrue(logic.batch(0) == null && FactoryLines.stored(plant, GTMaterials.Polyethylene.getFluid(1)) == 144,
                 "Deliver exactly the promised reactor yield");
+    }
+
+    /** Reuse the empty front inlet of the formed Complex after its pressure and link tests. */
+    static void wildcard(GameTestHelper h, ChemicalPlantMachine plant, BlockPos inlet) {
+        plant.invalidateStructure();
+        var block = BuiltInRegistries.BLOCK.getOptional(CoreAE.id("me_wildcard_pattern_buffer_v2")).orElseThrow();
+        h.getLevel().setBlockAndUpdate(inlet, block.defaultBlockState());
+        plant.checkAndFormStructure();
+        h.assertTrue(plant.isFormed(), "The Complex accepts a wildcard pattern buffer");
+        var buffer = FactoryLines.part(plant, MEPatternBufferPartMachine.class);
+        var logic = plant.chambers();
+        logic.setEnabled(0, false);
+        logic.setMode(0, 2);
+        logic.setMode(1, 1);
+        logic.setMode(8, 1);
+        buffer.setPaintingColor(DyeColor.BLUE.getMapColor().col);
+        var feed = List.of(new GenericStack(AEFluidKey.of(GTMaterials.Oxygen.getFluid()), 1000),
+                new GenericStack(AEFluidKey.of(GTMaterials.Ethylene.getFluid()), 144));
+        var wildcard = List.of(new GenericStack(AEItemKey.of(CoreAE.WILDCARD.get()), 1));
+        buffer.getTerminalPatternInventory().setItemDirect(0, PatternDetailsHelper.encodeProcessingPattern(feed, wildcard));
+        yields(h, buffer, List.of(216L));
+        logic.setMode(0, 1);
+        yields(h, buffer, List.of(144L));
+        logic.setMode(0, 2);
+        buffer.setPaintingColor(DyeColor.ORANGE.getMapColor().col);
+        yields(h, buffer, List.of(144L));
+        buffer.setPaintingColor(IPaintable.UNPAINTED_COLOR);
+        yields(h, buffer, List.of());
+        logic.setSharedInputs(0, true);
+        logic.setSharedInputs(1, true);
+        yields(h, buffer, List.of(144L, 216L));
+        logic.setSharedInputs(1, false);
+        yields(h, buffer, List.of(216L));
+    }
+
+    private static void yields(GameTestHelper h, MEPatternBufferPartMachine buffer, List<Long> expected) {
+        var patterns = buffer.getAvailablePatterns();
+        var resin = AEFluidKey.of(GTMaterials.Polyethylene.getFluid());
+        var amounts = patterns.stream().flatMap(pattern -> pattern.getOutputs().stream())
+                .filter(stack -> stack.what().equals(resin)).map(GenericStack::amount).sorted().toList();
+        h.assertTrue(amounts.equals(expected) && patterns == buffer.getAvailablePatterns(),
+                "Expected cached polymer yields " + expected + " from connected chambers, got " + amounts);
     }
 }

@@ -51,6 +51,9 @@ public final class ChamberAcceptanceTest {
         suite.sustained();
         suite.retries();
         suite.externalExtraction();
+        if (net.neoforged.fml.ModList.get().isLoaded("ae2")) {
+            PlantPatternTest.wildcard(test, suite.host, suite.in[0].getBlockPos());
+        }
         test.succeed();
     }
 

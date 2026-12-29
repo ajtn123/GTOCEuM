@@ -10,6 +10,7 @@ import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import dev.gtoceum.core.api.pattern.PlantRecoveryTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 
@@ -50,11 +51,27 @@ final class ChemistryOrderTest {
     /** Keep the real recipe and both copies of the input across a datapack reload. */
     static Runnable beforeReload(GameTestHelper h, SimpleTieredMachine cell) {
         startLocked(h, cell);
+        // The Plant occupies the upper five layers, clear of the wildcard hatch and electrolyzer below.
+        var chambers = PlantRecoveryTest.prepare(h.getLevel(), h.absolutePos(new BlockPos(5, 6, 1))).chambers();
+        chambers.selectRecipe(1, true);
+        var paused = chambers.batch(0);
+        var completed = chambers.batch(1);
+        var locked = chambers.nextTemplate(0);
+        var unlocked = chambers.nextTemplate(1);
+        h.assertTrue(locked != null && unlocked != null && !chambers.lock(0).isEmpty() && chambers.lock(1).isEmpty(),
+                "Prepare both locked and automatic charge previews before reload");
         var logic = cell.getRecipeLogic();
         var held = logic.getLockedRecipe();
         var job = logic.getLastRecipe();
         logic.setStatus(RecipeLogic.Status.SUSPEND);
         return () -> {
+            var dimer = ChemistryCatalogTest.recipe(h, GTRecipeTypes.LARGE_CHEMICAL_RECIPES, locked.id);
+            var silica = ChemistryCatalogTest.recipe(h, GTRecipeTypes.LARGE_CHEMICAL_RECIPES, unlocked.id);
+            h.assertTrue(locked != dimer && unlocked != silica && chambers.nextTemplate(0) == dimer
+                            && chambers.nextTemplate(1) == silica, "Suspended charge previews must follow the live registry");
+            h.assertTrue(chambers.isSuspend() && chambers.batch(0) == paused && chambers.elapsed(0) == 2
+                            && chambers.batch(1) == completed && chambers.finished(1),
+                    "Reading reloaded offers must preserve the paused job and held products");
             var current = ChemistryCatalogTest.recipe(h, GTRecipeTypes.ELECTROLYZER_RECIPES, held.id);
             h.assertTrue(current != held && logic.getLastRecipe() == job && logic.getProgress() == 1,
                     "Reload must change only the offered template, never a paid batch");

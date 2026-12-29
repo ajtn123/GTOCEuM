@@ -14,6 +14,7 @@ import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
 import appeng.crafting.pattern.AEProcessingPattern;
+import cc.aoii.chemistry.machine.ChamberRecipeLogic;
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
@@ -88,7 +89,7 @@ final class PatternHatches {
         private final boolean wildcard;
         private final Map<IPatternDetails, IPatternDetails> sources = new LinkedHashMap<>();
         private List<IPatternDetails> advertised = List.of();
-        private GTRecipeType lastType;
+        private List<GTRecipeType> lastTypes = List.of();
         private Object lastRecipes;
         private boolean modified = true;
         @SaveField private CompoundTag excluded = new CompoundTag();
@@ -131,18 +132,28 @@ final class PatternHatches {
             modified = true;
         }
 
-        private GTRecipeType recipeType() {
+        private List<GTRecipeType> recipeTypes() {
             for (var controller : getControllers()) {
-                if (controller instanceof IRecipeLogicMachine machine) return machine.getRecipeType();
+                if (!(controller instanceof IRecipeLogicMachine machine)) continue;
+                if (wildcard && machine.getRecipeLogic() instanceof ChamberRecipeLogic chambers) {
+                    var types = chambers.inputTypes(this);
+                    for (var proxy : getProxies()) {
+                        if (proxy.getBuffer() != this || !proxy.hasController(controller.getBlockPos())) continue;
+                        for (var type : chambers.inputTypes(proxy)) if (!types.contains(type)) types.add(type);
+                    }
+                    return types;
+                }
+                var type = machine.getRecipeType();
+                return type == null ? List.of() : List.of(type);
             }
-            return null;
+            return List.of();
         }
 
         @Override
         protected void update() {
             super.update();
             if (getLevel() instanceof ServerLevel level && level.getGameTime() % 20 == 0
-                    && (lastType != recipeType() || lastRecipes != level.getServer().getRecipeManager().recipeMap())) {
+                    && (!lastTypes.equals(recipeTypes()) || lastRecipes != level.getServer().getRecipeManager().recipeMap())) {
                 ICraftingProvider.requestUpdate(getMainNode());
             }
         }
@@ -150,11 +161,11 @@ final class PatternHatches {
         @Override
         public List<IPatternDetails> getAvailablePatterns() {
             if (!(getLevel() instanceof ServerLevel level)) return List.of();
-            var type = recipeType();
+            var types = recipeTypes();
             var recipes = level.getServer().getRecipeManager().recipeMap();
-            if (modified || type != lastType || lastRecipes != recipes) {
+            if (modified || !types.equals(lastTypes) || lastRecipes != recipes) {
                 modified = false;
-                lastType = type;
+                lastTypes = types;
                 lastRecipes = recipes;
                 sources.clear();
                 // A full hatch can hold 27 copies of the same wildcard. Scan the recipe type once per template.
@@ -164,8 +175,7 @@ final class PatternHatches {
                     var inputs = compact(processing.getSparseInputs());
                     var outputs = compact(processing.getSparseOutputs());
                     if (wildcard && (startsWildcard(inputs) || isWildcard(outputs))) {
-                        if (type == null) continue;
-                        for (var holder : recipes.byType(type)) {
+                        for (var type : types) for (var holder : recipes.byType(type)) {
                             var expanded = expand(holder.value(), inputs, outputs, excluded);
                             if (expanded == null) continue;
                             var details = PatternDetailsHelper.decodePattern(expanded, level);
