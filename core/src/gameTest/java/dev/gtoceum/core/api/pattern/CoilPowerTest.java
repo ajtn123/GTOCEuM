@@ -13,6 +13,7 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.machines.GTMultiMachines;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.MufflerPartMachine;
+import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.MachinePortTest;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.machines.MultiBlockA;
@@ -32,8 +33,10 @@ public final class CoilPowerTest {
     private CoilPowerTest() {}
 
     public static void check(GameTestHelper test) {
+        GtoceumCore.LOGGER.info("Testing coil power on the GT cracker");
         crack(test, (CoilWorkableElectricMultiblockMachine) MachinePortTest.form(test,
                 GTMultiMachines.CRACKER.get(), new BlockPos(16, 3, 16)));
+        GtoceumCore.LOGGER.info("Testing coil power on the Large Cracker");
         var large = new FactoryLines(test.getLevel()).form(MultiBlockA.LARGE_CRACKER.get(),
                 test.absolutePos(new BlockPos(44, 4, 16)), "large_cracker", '~', 'a',
                 GTMachines.ITEM_IMPORT_BUS[HV].get().getBlock(), GTMachines.FLUID_IMPORT_HATCH_4X[IV].get().getBlock(),
@@ -41,6 +44,7 @@ public final class CoilPowerTest {
                 GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock(), GTBlocks.CASING_STAINLESS_CLEAN.get());
         crack(test, (CoilWorkableElectricMultiblockMachine) large);
 
+        GtoceumCore.LOGGER.info("Testing coil power on the Electric Blast Furnace");
         var blast = (CoilWorkableElectricMultiblockMachine) MachinePortTest.form(test,
                 GTMultiMachines.ELECTRIC_BLAST_FURNACE.get(), new BlockPos(26, 3, 16));
         fit(test, blast);
@@ -91,8 +95,11 @@ public final class CoilPowerTest {
         host.checkAndFormStructure();
         test.assertTrue(host.isFormed() && host.getCoilTier() > 8 && host.getCoilType().getCoilTemperature() == 96000,
                 "Eternity coils must exceed the cracker discount cap and reach the blast floor");
-        for (var part : host.getParts()) {
-            if (!(part instanceof MufflerPartMachine vent)) continue;
+        // Rotating a vent immediately rechecks the structure and sorts the controller's live parts list.
+        var vents = host.getParts().stream().filter(MufflerPartMachine.class::isInstance)
+                .map(MufflerPartMachine.class::cast).toList();
+        for (var vent : vents) {
+            if (vent.isFrontFaceFree()) continue;
             for (var side : Direction.values()) {
                 if (!level.isEmptyBlock(vent.getBlockPos().relative(side))) continue;
                 vent.setFrontFacing(side);
@@ -100,6 +107,7 @@ public final class CoilPowerTest {
             }
             test.assertTrue(vent.isFrontFaceFree(), "The muffler requires open air");
         }
+        test.assertTrue(host.isFormed(), "Opening the muffler broke " + host.getDefinition().getId());
         host.setOverclockCountLimit(0);
         host.setBatchEnabled(false);
         FactoryLines.input(host).getCircuitSlot().setCurrentCircuit(1);

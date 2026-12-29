@@ -1747,11 +1747,21 @@ public final class MachinePortTest {
                 .map(IndicatorHatchPartMachine.class::cast).findFirst().orElseThrow();
     }
 
-    /**
-     * The Vacuum Drying Furnace's temperature is its coils', and its dehydrator parallel doubles every 900 K; the
-     * checked temperature machines refuse recipes hotter than they are.
-     */
     private static void checkCoilTemperature(GameTestHelper helper) {
+        try {
+            checkCoilModifiers(helper);
+            dev.gtoceum.core.api.pattern.CoilPowerTest.check(helper);
+            helper.succeed();
+        } catch (RuntimeException failure) {
+            // A message-less exception also crashes the GameTest server's final failure summary.
+            GtoceumCore.LOGGER.error("gto_coil_temperature failed", failure);
+            if (failure.getMessage() != null) throw failure;
+            throw new IllegalStateException("gto_coil_temperature failed with " + failure, failure);
+        }
+    }
+
+    /** Check the discount limits, coil temperature and the dryer's heat and parallel gates. */
+    private static void checkCoilModifiers(GameTestHelper helper) {
         for (int voltage : new int[] {1, 30, 47, 120, 480, 1920}) {
             var job = GTRecipeTypes.CRACKING_RECIPES.get().recipeBuilder(GtoceumCore.id("test_cracker"))
                     .duration(100).EUt(voltage).build();
@@ -1812,8 +1822,6 @@ public final class MachinePortTest {
         int bonus = 100 * Math.max(0, furnace.getTier() - GTValues.MV);
         helper.assertTrue(furnace.getTemperature() == coil + bonus,
                 "The voltage bonus adds 100 K per tier above MV, read " + furnace.getTemperature());
-        dev.gtoceum.core.api.pattern.CoilPowerTest.check(helper);
-        helper.succeed();
     }
 
     private static void checkResearch(GameTestHelper helper) {
