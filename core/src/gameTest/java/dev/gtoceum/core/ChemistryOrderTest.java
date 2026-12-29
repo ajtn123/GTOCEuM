@@ -17,9 +17,13 @@ import net.minecraft.gametest.framework.GameTestHelper;
 final class ChemistryOrderTest {
     private ChemistryOrderTest() {}
 
-    private static SimpleTieredMachine startLocked(GameTestHelper h, BlockPos pos) {
+    /** Place before the test delay. GT attaches the recipe handlers in onLoad. */
+    static SimpleTieredMachine place(GameTestHelper h, BlockPos pos) {
         h.setBlock(pos, GTMachines.ELECTROLYZER[GTValues.LV].get().getBlock());
-        var cell = (SimpleTieredMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(pos));
+        return (SimpleTieredMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(pos));
+    }
+
+    private static void startLocked(GameTestHelper h, SimpleTieredMachine cell) {
         cell.energyContainer.changeEnergy(cell.energyContainer.getEnergyCapacity());
         cell.importItems.setStackInSlot(0, ChemicalHelper.get(TagPrefix.dust, GTMaterials.Salt, 4));
         var logic = cell.getRecipeLogic();
@@ -28,7 +32,6 @@ final class ChemistryOrderTest {
         h.assertTrue(logic.isWorking() && logic.getLockedRecipe() != null
                         && cell.importItems.getStackInSlot(0).getCount() == 2, "Pay only for the first salt charge");
         logic.serverTick();
-        return cell;
     }
 
     private static void finishPaid(GameTestHelper h, SimpleTieredMachine cell) {
@@ -45,8 +48,8 @@ final class ChemistryOrderTest {
     }
 
     /** Keep the real recipe and both copies of the input across a datapack reload. */
-    static Runnable beforeReload(GameTestHelper h) {
-        var cell = startLocked(h, new BlockPos(1, 2, 1));
+    static Runnable beforeReload(GameTestHelper h, SimpleTieredMachine cell) {
+        startLocked(h, cell);
         var logic = cell.getRecipeLogic();
         var held = logic.getLockedRecipe();
         var job = logic.getLastRecipe();
@@ -65,8 +68,8 @@ final class ChemistryOrderTest {
     }
 
     /** Simulate a saved order whose ID is gone. Never mutate the live registry recipe. */
-    static void missing(GameTestHelper h) {
-        var cell = startLocked(h, new BlockPos(4, 2, 3));
+    static void missing(GameTestHelper h, SimpleTieredMachine cell) {
+        startLocked(h, cell);
         var logic = cell.getRecipeLogic();
         var held = logic.getLockedRecipe();
         var registry = h.getLevel().registryAccess();
@@ -99,10 +102,7 @@ final class ChemistryOrderTest {
         }
     }
 
-    static void cancel(GameTestHelper h) {
-        var pos = new BlockPos(1, 2, 3);
-        h.setBlock(pos, GTMachines.ELECTROLYZER[GTValues.LV].get().getBlock());
-        var cell = (SimpleTieredMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(pos));
+    static void cancel(GameTestHelper h, SimpleTieredMachine cell) {
         var probe = new StopDuringWork();
         probe.setMachine(cell);
         probe.onTraitAttached();

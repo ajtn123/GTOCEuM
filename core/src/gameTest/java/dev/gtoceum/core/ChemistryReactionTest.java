@@ -54,9 +54,11 @@ final class ChemistryReactionTest {
         h.setBlock(ordinary, GTMachines.CHEMICAL_REACTOR[GTValues.LV].get().getBlock());
         h.setBlock(primitive, GTOMachines.ULV_CHEMICAL_REACTOR[0].get().getBlock());
         h.setBlock(large, GTMultiMachines.LARGE_CHEMICAL_REACTOR.get().getBlock());
+        var cancelled = ChemistryOrderTest.place(h, new BlockPos(1, 2, 3));
+        var missing = ChemistryOrderTest.place(h, new BlockPos(4, 2, 3));
         h.runAfterDelay(2, () -> {
-            ChemistryOrderTest.cancel(h);
-            ChemistryOrderTest.missing(h);
+            ChemistryOrderTest.cancel(h, cancelled);
+            ChemistryOrderTest.missing(h, missing);
             var small = (SimpleTieredMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(primitive));
             var multi = (WorkableElectricMultiblockMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(large));
             h.assertTrue(small.getRecipeLogic() instanceof ReactorLogic && multi instanceof LargeReactorMachine

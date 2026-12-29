@@ -99,7 +99,7 @@ JOBS = {
             'wide_bandgap_semiconductor_grade_diamond', 'boron_doped_diamond', 'silicon_doped_diamond',
             'phosphorus_doped_diamond')),
         'bender/beryllium_aluminium_alloy_curved_plate', 'shaped/curved_plate_beryllium_aluminium_alloy',
-        'reaction_furnace/hyplatinum_sdb_resin_catalystdrogen', 'biochemical_reaction/wandering_trader_spawn_egg',
+        'reaction_furnace/hydrogen_deuterium_separation', 'biochemical_reaction/wandering_trader_spawn_egg',
         'packer/zero_point_module'],
     'Industrial Altar batches': group('industrial_altar/', 'gilded_potato photonium_ingot shadowium_ingot'),
     'Mana Condenser jobs': group(

@@ -70,7 +70,7 @@ routes use the existing GT8 copies. No extra recipes are registered for the alte
 
 ## Recipe types
 
-GTOCore's 149 own recipe types register under `gtoceum_core`, in GTOCore's groups. They keep slots, EU direction, sounds, defaults, recipe viewer visibility and research slots. 104 recipe types use 101 original progress bars. The other visible types keep GregTech Modern 8's specialised bars, including its circular mixer and bath.
+Core registers 150 recipe types under `gtoceum_core`. These include 147 ported processes and three internal jobs for encapsulation, extraction and data export. They keep slots, EU direction, sounds, defaults, recipe viewer visibility and research slots. 104 recipe types use 101 original progress bars. The other visible types keep GregTech Modern 8's specialised bars, including its circular mixer and bath.
 
 The header of `GTORecipeTypes` lists upstream options the converter still omits. `RecipeTypeModify` sets the slot limits that matter and the crystal scanner. The wiremill keeps its second input for the circuit selector. Cutter and circuit assembler work as in GregTech Modern 8.
 

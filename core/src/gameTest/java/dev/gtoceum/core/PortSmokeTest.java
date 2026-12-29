@@ -22,6 +22,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.machine.SimpleTieredMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.common.recipe.condition.CleanroomCondition;
@@ -584,10 +585,11 @@ public final class PortSmokeTest {
         long registered = BuiltInRegistries.RECIPE_TYPE.keySet().stream()
             .filter(id -> id.getNamespace().equals(GtoceumCore.ID))
             .count();
-        helper.assertTrue(registered == 152 && BuiltInRegistries.RECIPE_TYPE.containsKey(core("data_export"))
+        // GTORecipeTypes includes both internal job types. DataExportMachine registers the third.
+        helper.assertTrue(registered == 150 && BuiltInRegistries.RECIPE_TYPE.containsKey(core("data_export"))
                 && BuiltInRegistries.RECIPE_TYPE.containsKey(core("encapsulated_job"))
                 && BuiltInRegistries.RECIPE_TYPE.containsKey(core("extraction_job")),
-            "Expected 149 ported types and three internal job types, found " + registered);
+            "Expected 147 ported types and three internal job types, found " + registered);
         helper.assertTrue(GTORecipeTypes.WORLD_DATA_SCANNER_RECIPES.get().getMaxInputs(ItemRecipeCapability.CAP) == 3
                 && GTORecipeTypes.EXTRACTION_JOB.get().getMaxOutputs(ItemRecipeCapability.CAP) == 4,
             "Allow the survey selector and four ore rolls");
@@ -715,7 +717,8 @@ public final class PortSmokeTest {
 
     private static JsonObject readLang(String modId, String lang) {
         var path = "/assets/" + modId + "/lang/" + lang + ".json";
-        try (var stream = PortSmokeTest.class.getResourceAsStream(path)) {
+        var owner = modId.equals(Chemistry.ID) ? Chemistry.class : GtoceumCore.class;
+        try (var stream = owner.getResourceAsStream(path)) {
             if (stream == null) {
                 throw new IllegalStateException("Missing " + path);
             }
@@ -751,6 +754,11 @@ public final class PortSmokeTest {
             helper.succeed();
             return;
         }
+        var cell = ChemistryOrderTest.place(helper, new BlockPos(1, 2, 1));
+        helper.runAfterDelay(2, () -> reloadWithPaidOrder(helper, cell));
+    }
+
+    private static void reloadWithPaidOrder(GameTestHelper helper, SimpleTieredMachine cell) {
         var server = helper.getLevel().getServer();
         var key = ResourceKey.create(Registries.RECIPE, core("assembly_line/electric_motor_luv"));
         var beforeSalvage = GeneratedRecipeTest.salvageIds(server.getRecipeManager().recipeMap());
@@ -759,7 +767,7 @@ public final class PortSmokeTest {
                 .filter(r -> r.recipeType == GTORecipeTypes.SUPRACHRONAL_ASSEMBLY_LINE_RECIPES.get())
                 .map(r -> r.id).collect(java.util.stream.Collectors.toSet());
         var patterns = dev.gtoceum.core.ae.PatternLoadTest.beforeReload(helper);
-        var paidChemistry = ChemistryOrderTest.beforeReload(helper);
+        var paidChemistry = ChemistryOrderTest.beforeReload(helper, cell);
         RouteAudit.write(helper, "before");
         ChemistryCatalogTest.check(helper);
         CompletableFuture<Void> reload = server.reloadResources(server.getPackRepository().getSelectedIds());

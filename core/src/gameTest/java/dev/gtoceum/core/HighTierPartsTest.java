@@ -49,17 +49,20 @@ final class HighTierPartsTest {
         h.assertTrue(named > 1000, "Expected the recipes of UEV to MAX, found " + named);
         h.assertTrue(cheap.isEmpty(), cheap.size() + " UEV to MAX recipes take low-tier parts, such as " +
                 cheap.stream().limit(5).toList());
-        for (var part : List.of("shaped/uxv_machine_hull zylon_plate", "shaped/opv_cutter crystal_matrix_single_cable",
-                "shaped/uev_chemical_reactor quantanium_rotor", "assembler/uhv_transformer mithril_single_cable",
-                "assembler/uhv_power_transformer mithril_spring", "assembler/uiv_power_transformer small_amprosium_spring",
-                "assembler/uxv_transformer crystal_matrix_single_cable",
-                "assembler/opv_transformer cosmic_neutronium_single_cable")) {
+        for (var part : List.of("shaped/uxv_machine_hull gregtech_chemistry:zylon_plate",
+                "shaped/opv_cutter gtoceum_core:crystal_matrix_single_cable",
+                "shaped/uev_chemical_reactor gtoceum_core:quantanium_rotor",
+                "assembler/uhv_transformer gtoceum_core:mithril_single_cable",
+                "assembler/uhv_power_transformer gtoceum_core:mithril_spring",
+                "assembler/uiv_power_transformer gtoceum_core:small_amprosium_spring",
+                "assembler/uxv_transformer gtoceum_core:crystal_matrix_single_cable",
+                "assembler/opv_transformer gtoceum_core:cosmic_neutronium_single_cable")) {
             var names = part.split(" ");
             var key = ResourceKey.<Recipe<?>>create(Registries.RECIPE,
                     Identifier.fromNamespaceAndPath("gtceu", names[0]));
             var recipe = recipes.byKey(key);
             h.assertTrue(recipe != null, "Missing recipe " + key.identifier());
-            h.assertTrue(inputs(recipe.value()).stream().anyMatch(i -> i.contains("gtoceum_core:" + names[1])),
+            h.assertTrue(inputs(recipe.value()).stream().anyMatch(i -> i.contains(names[1])),
                     names[0] + " must take " + names[1]);
         }
         h.succeed();
