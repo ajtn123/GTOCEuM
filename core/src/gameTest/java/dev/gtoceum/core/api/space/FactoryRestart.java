@@ -10,6 +10,7 @@ import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import dev.gtoceum.core.MachinePortTest;
 import dev.gtoceum.core.VaultTest;
+import dev.gtoceum.core.api.pattern.PlantRecoveryTest;
 import dev.gtoceum.core.common.data.machines.MultiBlockG;
 import dev.gtoceum.core.common.machine.multiblock.part.MEStorageHatch;
 import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
@@ -25,16 +26,20 @@ final class FactoryRestart {
     private static final UUID OWNER = UUID.fromString("f2151889-3ff4-4f66-b008-811c45f86ddb");
     private static final BlockPos TOWER = new BlockPos(517, 260, 518);
     private static final BlockPos VAULT = new BlockPos(524, 260, 518);
+    private static final BlockPos PLANT = new BlockPos(616, 264, 616);
 
     static void load(ServerLevel level) {
         dev.gtoceum.core.ae.AssemblerTest.load(level);
         level.setChunkForced(32, 32, true);
         level.getChunk(32, 32);
+        level.setChunkForced(38, 38, true);
+        level.getChunk(38, 38);
     }
 
     static void place(ServerLevel level) {
         load(level);
         dev.gtoceum.core.ae.AssemblerTest.place(level);
+        PlantRecoveryTest.prepare(level, PLANT);
         if (!MachinePortTest.buildTower(level, TOWER, OWNER).isFormed() ||
                 !VaultTest.build(level, VAULT, MultiBlockG.GENERAL_VAULT.get()).isFormed())
             throw new IllegalStateException("Restart fixtures did not form");
@@ -46,6 +51,8 @@ final class FactoryRestart {
         dev.gtoceum.core.integration.ftb.QuestPersistence.verify(level, restart);
         dev.gtoceum.core.ae.AssemblerTest.restart(level, restart);
         dev.gtoceum.core.ArrayTest.restart(level, restart);
+        PlantRecoveryTest.verify(level, PLANT, restart);
+        if (restart) level.setChunkForced(38, 38, false);
         var sphere = DysonSphere.get(level);
         var expectedSphere = new DysonSphere.State(257, 72);
         if (restart) {

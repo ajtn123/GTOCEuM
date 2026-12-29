@@ -311,6 +311,8 @@ public final class MachinePortTest {
                     dev.gtoceum.core.api.pattern.PatternHelpersTest::check);
             tests.register(GtoceumCore.id("gto_plant_throughput"),
                     dev.gtoceum.core.api.pattern.ChemistryLoadTest::check);
+            tests.register(GtoceumCore.id("gto_plant_recovery"),
+                    dev.gtoceum.core.api.pattern.PlantRecoveryTest::check);
             tests.register(GtoceumCore.id("gto_chamber_acceptance"),
                     dev.gtoceum.core.api.pattern.ChamberAcceptanceTest::check);
             tests.register(GtoceumCore.id("gto_chamber_links"),

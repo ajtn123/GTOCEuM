@@ -110,11 +110,11 @@ public final class FactoryLines {
                 Registries.RECIPE, GtoceumCore.id(name))).orElseThrow(() -> new IllegalStateException(name)).value();
     }
 
-    private static <T> T part(WorkableElectricMultiblockMachine host, Class<T> type) {
+    static <T> T part(WorkableElectricMultiblockMachine host, Class<T> type) {
         return host.getParts().stream().filter(type::isInstance).map(type::cast).findFirst().orElseThrow();
     }
 
-    private static ItemBusPartMachine input(WorkableElectricMultiblockMachine host) {
+    static ItemBusPartMachine input(WorkableElectricMultiblockMachine host) {
         return host.getParts().stream().filter(ItemBusPartMachine.class::isInstance).map(ItemBusPartMachine.class::cast)
                 .filter(bus -> bus.getInventory().getHandlerIO() == IO.IN).findFirst().orElseThrow();
     }
@@ -130,7 +130,7 @@ public final class FactoryLines {
         host.getEnergyContainer().changeEnergy(host.getEnergyContainer().getEnergyCapacity());
     }
 
-    private static int stored(WorkableMultiblockMachine plant, FluidStack fluid) {
+    static int stored(WorkableMultiblockMachine plant, FluidStack fluid) {
         int amount = 0;
         for (var part : plant.getParts()) {
             if (part instanceof FluidHatchPartMachine hatch && hatch.tank.getHandlerIO() == IO.OUT) {
