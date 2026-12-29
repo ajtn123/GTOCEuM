@@ -433,6 +433,13 @@ CATALOG_REPLACEMENTS = {
         ('ELECTROLYZER_RECIPES', 'xenoauric_fluoroantimonic_acid'),
         ('ELECTROLYZER_RECIPES', 'gold_chloride'),
     },
+    'classified/Autoclave.java': {
+        ('AUTOCLAVE_RECIPES', path) for path in (
+            'dry_graphene_gel_dust', 'sterilized_petri_dish', 'hassium_seed_crystal',
+            'impregnated_alkane_filled_mfpc_dust', 'impregnated_alkane_filled_recycled_mfpc_dust',
+            'etched_carbon_nanotube_dust',
+        )
+    },
     'classified/Centrifuge.java': {
         *(('CENTRIFUGE_RECIPES', path) for path in (
             'actinium_radium_nitrate_solution', 'blood', 'blood_plasma', 'clean_bedrock_solution', 'glacial_air',

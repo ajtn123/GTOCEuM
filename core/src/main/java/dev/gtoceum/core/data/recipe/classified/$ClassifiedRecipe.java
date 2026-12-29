@@ -47,7 +47,7 @@ public final class $ClassifiedRecipe {
         DrillingModule.init();
         MinerModule.init();
         ArcFurnace.init();
-        cc.aoii.chemistry.recipe.Autoclaving.register(CoreChemistry.book(), CoreReagents.INSTANCE);
+        cc.aoii.chemistry.recipe.Autoclaving.register(CoreChemistry.book());
         Autoclave.init();
         Macerator.init();
         Canner.init();

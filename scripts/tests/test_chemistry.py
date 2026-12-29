@@ -307,6 +307,26 @@ class ChemistryIntegrationTests(unittest.TestCase):
             self.assertIn((machine, retained), chemistry.PACK_RECIPE.findall(neighbors))
             self.assertEqual(chemistry.pack_recipes(source, original + neighbors), neighbors)
 
+    def test_autoclave_retains_pack_neighbors_and_both_vacuum_conditions(self):
+        source = 'classified/Autoclave.java'
+        self.assertNotIn(source, chemistry.RETIRED_LOADERS)
+        self.assertFalse(chemistry.needs_inputs('Autoclaving'))
+        self.assertNotIn('book.recipe(', (ADDON / 'Autoclaving.java').read_text())
+        vacuum = {'impregnated_alkane_filled_mfpc_dust', 'impregnated_alkane_filled_recycled_mfpc_dust'}
+        paths = vacuum | {'dry_graphene_gel_dust', 'sterilized_petri_dish',
+                          'hassium_seed_crystal', 'etched_carbon_nanotube_dust'}
+        self.assertEqual(chemistry.CATALOG_REPLACEMENTS[source], {('AUTOCLAVE_RECIPES', path) for path in paths})
+        original = ''.join(f'        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("{path}"))\n'
+                           '                .duration(20).EUt(7).save(CoreRecipes.output());\n'
+                           for path in sorted(paths))
+        neighbors = (RECIPES / source).read_text()
+        self.assertIn(('AUTOCLAVE_RECIPES', 'ender_crystal'), chemistry.PACK_RECIPE.findall(neighbors))
+        self.assertEqual(chemistry.pack_recipes(source, original + neighbors), neighbors)
+        bridge = (CORE_JAVA / 'common/recipe/CoreChemistry.java').read_text()
+        gated = bridge.split('if (type == AUTOCLAVE_RECIPES', 1)[1].split('}', 1)[0]
+        self.assertEqual(set(re.findall(r'id\.equals\("(\w+)"\)', gated)), vacuum)
+        self.assertIn('recipe.addCondition(new VacuumCondition(4))', gated)
+
     def test_industrial_baths_keep_all_six_pack_exceptions(self):
         source = 'classified/ChemicalBath.java'
         self.assertNotIn(source, chemistry.RETIRED_LOADERS)

@@ -87,6 +87,11 @@ public final class CoreChemistry {
             case TRITIUM_NANONET_LAYER -> GTOMaterials.TritiumNanonetLayer.getId();
             case LIQUID_STARLIGHT -> GTOMaterials.LiquidStarlight.getId();
             case CONTAMINATED_PETRI_DISH -> GTOItems.CONTAMINATED_PETRI_DISH.getId();
+            case STERILIZED_PETRI_DISH -> GTOItems.STERILIZED_PETRI_DISH.getId();
+            case HASSIUM_SEED_CRYSTAL -> GTOItems.HASSIUM_SEED_CRYSTAL.getId();
+            case ETCHED_CARBON_NANOTUBE -> GTOMaterials.EtchedCarbonNanotube.getId();
+            case BASIC_MFPC -> GTOMaterials.BasicMFPC.getId();
+            case IMPREGNATED_ALKANE_FILLED_MFPC -> GTOMaterials.ImpregnatedAlkaneFilledMFPC.getId();
             case WOVEN_KEVLAR -> GTOItems.WOVEN_KEVLAR.getId();
             case RAW_PHOTON_CARRYING_WAFER -> GTOItems.RAW_PHOTON_CARRYING_WAFER.getId();
             case PHOTON_CARRYING_WAFER -> GTOItems.PHOTON_CARRYING_WAFER.getId();
