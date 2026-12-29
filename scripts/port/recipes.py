@@ -196,6 +196,8 @@ def finish(file):
         changes.append('Build chemical controllers from components and keep the earlier research requirements.')
     if file.source == 'MiscRecipe.java':
         changes.append('GregTech Chemistry supplies the carbonate, lime and formic acid routes.')
+    if file.source == 'magic/ArsNouveauRecipes.java':
+        changes.append('Count pedestal ingredients by identity in first appearance order across reloads.')
     if what := file.left_out({'recipe': 'recipe', 'other': 'other statement'}):
         changes.append(f'Left out until what they use is ported: {what}. docs/generated/left-out-recipes.md lists '
                        'them.')

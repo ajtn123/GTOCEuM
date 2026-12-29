@@ -191,11 +191,13 @@ def botania(text):
 
 @adapted('magic/ArsNouveauRecipes.java')
 def ars_nouveau(text):
-    # The shared helpers count equal pedestal ingredients by identity. Items and tags are already unique.
+    # Keep identity counts and first appearance order. New ItemStack identities otherwise reorder slots on reload.
     text = text[:text.index('    private static void ImbuementRecipe(')] + \
         text[text.index('    private static void MultiblockImbuementRecipe('):]
-    return replace(text, {'IMBUEMENT_CHAMBER_RECIPES).builder(id);\n        if (!model)':
-                          'IMBUEMENT_CHAMBER_RECIPES).recipeBuilder(CoreRecipes.id(id));\n        if (!model)'})
+    return replace(text, {
+        'Reference2IntOpenHashMap': 'Reference2IntLinkedOpenHashMap',
+        'IMBUEMENT_CHAMBER_RECIPES).builder(id);\n        if (!model)':
+            'IMBUEMENT_CHAMBER_RECIPES).recipeBuilder(CoreRecipes.id(id));\n        if (!model)'})
 
 
 @adapted('magic/BotaniaRecipes.java', 'magic/ArsNouveauRecipes.java')
