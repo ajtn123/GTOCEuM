@@ -144,6 +144,11 @@ Multipliers, flows, peaks and plasma are GTOCore's. The heat curve, warm-up time
 | 7 | Degasser | The one fluid that the control hatch's signal names |
 | 8 | Baryonic perfection | The pair of catalysts that the controller's signal names |
 
+At the end of a full cycle, each unit holds any product that cannot fit in its outlet.
+Empty the affected hatch to let that unit deliver the rest. The saved result survives a
+restart. A blocked unit cannot take another charge or roll the same yield again. The other
+units can keep treating water.
+
 **Optical paths.** The Beam Access Hatch follows straight paths of up to 64 blocks. Use a hand on a redirector or semi-reflector to pick its side, and sneak-use the reflector to move 5% of the beam. A powered exciter beside a crystal doubles the beam for 2,048 EU per unit. The polarizer turns it by 45 degrees with circuit 1 and a bucket of chloroethoxyethane.
 
 ## Utilities

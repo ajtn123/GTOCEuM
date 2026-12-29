@@ -14,6 +14,12 @@ The verifier also checks every generated material treatment for an active machin
 protection. Chemistry assigns each one a `material/<machine>/<path>` reaction key and a forward
 direction. GT8 alone keeps native ownership. Running both profiles compares every Alloy Blast
 Smelter recipe, including the gas alternatives, to catch cooling hooks that skip later producers.
+It also compares the inputs, ordered products, rolls and costs of shared grade treatments
+and recycling recipes across the two server launches. A tie for the last recycling slot
+is resolved by material ID before applying the machine's output limit. Reactor hardware
+has different recycling yields, so the verifier checks the machine being recycled and
+one mB of oxygen per arc furnace tick. It checks cooperite and ammonium chloride against
+the components in each installation. Only GT8 alone offers direct monazite and bastnäsite splits.
 
 Both installations export the same reload pair as the pack under `local/dev/standalone/gt8/` and `local/dev/standalone/chemistry/`. The common export includes the machine registry and generator tables. Core adds station requirements and catalog design details in the pack. Use `--survival` only with the staged pack.
 

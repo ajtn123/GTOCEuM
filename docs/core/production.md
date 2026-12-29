@@ -81,6 +81,12 @@ In JEI, hover **Reactor settings** on either reactor recipe to see a supported d
 
 The access link records the first active recipe shown by GT. Pause the other chambers when choosing a step for encapsulation. The full-world [FactoryLines check](../../core/src/gameTest/java/dev/gtoceum/core/api/pattern/FactoryLines.java) uses a real plant, records silica sol, locks a paused batch, blocks a second chamber, saves and restores the controller logic, and removes and reinstalls D's pipe. It counts both exported fluids after each delivery.
 
+When two paid chambers share enough power for just one, the controller gives the waiting
+chamber priority on the next tick. Progress stays with the original chamber. A world save
+stores each paid batch once and remembers which chamber the probe was showing. A stopped
+plant can therefore restore that display before the next redstone signal. To exercise this
+in a disposable singleplayer world, run `verify-effects --shaders off --only window_plant_restart`.
+
 The pressure check replaces the recording link with a second input hatch. It asks for four batches at 600 kPa with 1,999 mB available. Two should start. It then lowers the supply to 999 mB, reloads the controller and restores 1,000 mB. The expected result is exactly 2,000 mB of dinitrogen tetroxide, with 4,000 mB of unused feed and 1,000 mB of high-pressure nitrogen still present.
 
 The same fixture sets circuit 2 on D, restores a paused lock and checks that an excessive temperature leaves the gas untouched. It changes the targets during a paid job and returns the collected dinitrogen tetroxide on circuit 22. The final output must be exactly 2,000 mB of nitrogen dioxide.
