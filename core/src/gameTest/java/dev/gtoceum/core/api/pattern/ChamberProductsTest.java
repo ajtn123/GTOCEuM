@@ -241,5 +241,57 @@ public final class ChamberProductsTest {
         test.assertTrue(logic.batch(winner) == null && logic.usedPower() == 0 && itemChances().size() == 1
                         && itemChances().containsValue(rolls.cached()), "Export retried a completed roll or charged power");
         products(2000, 1);
+        parallelTools();
+    }
+
+    /** The last use in a tray serves both lanes. An ordinary input bus must still spend one tool per lane. */
+    private void parallelTools() {
+        var bus = FactoryLines.bus(plant, IV, IO.IN);
+        bus.getCircuitSlot().setCurrentCircuit(0);
+        logic.setEnabled(1, false);
+        logic.setRequested(0, 2);
+        var worn = tray.getStackInSlot(0).copy();
+        worn.setDamageValue(worn.getMaxDamage() - 1);
+        tray.setStackInSlot(0, worn);
+        feed.tank.setFluidInTank(0, GTMaterials.Methanol.getFluid(2000));
+        feed.tank.setFluidInTank(1, GTMaterials.Oxygen.getFluid(2000));
+        logic.selectRecipe(0, true);
+        logic.selectRecipe(0, false);
+        var one = logic.nextTemplate(0);
+        test.assertTrue(one != null && logic.lock(0).endsWith("/formaldehyde"), "Expected the silver catalyst route");
+        var cap = ItemRecipeCapability.CAP;
+        var two = one.copy();
+        var rows = two.getInputContents(cap);
+        rows.add(rows.getFirst());
+        test.assertTrue(cap.getMaxParallelByInput(plant, two, 16, false) == 0,
+                "One catalyst slot cannot satisfy two independent rows");
+        var silver = ChemicalHelper.get(GTOTagPrefix.CATALYST.get(), GTMaterials.Silver.get());
+        test.assertTrue(tray.insertItem(1, silver.copy(), false).isEmpty() &&
+                        cap.getMaxParallelByInput(plant, two, Integer.MAX_VALUE, false) == Integer.MAX_VALUE &&
+                        tray.getStackInSlot(0).getDamageValue() == worn.getMaxDamage() - 1 &&
+                        ItemStack.matches(tray.extractItemInternal(1, 1, false), silver),
+                "Two physical tools satisfy both rows without overflow or simulated wear");
+        catalystUses(0, silver, 1);
+        logic.findAndHandleRecipe();
+        var parallel = logic.batch(0);
+        test.assertTrue(parallel != null && parallel.parallels == 2 && tray.getStackInSlot(0).isEmpty() &&
+                        feed.tank.isEmpty(), "One wear point must pay for a full two-lane batch");
+        run(parallel.duration + 1);
+        var product = GTMaterials.Formaldehyde.getFluid(1);
+        test.assertTrue(logic.batch(0) == null && FactoryLines.stored(plant, product) == 4000,
+                "The final tray use must deliver two additional buckets");
+
+        test.assertTrue(bus.getInventory().storage.insertItem(0, silver.copy(), false).isEmpty(),
+                "Put one catalyst in the ordinary bus");
+        feed.tank.setFluidInTank(0, GTMaterials.Methanol.getFluid(2000));
+        feed.tank.setFluidInTank(1, GTMaterials.Oxygen.getFluid(2000));
+        logic.findAndHandleRecipe();
+        var ordinary = logic.batch(0);
+        test.assertTrue(ordinary != null && ordinary.parallels == 1 && bus.getInventory().storage.getStackInSlot(0).isEmpty()
+                        && feed.tank.getFluidInTank(0).getAmount() == 1000 && feed.tank.getFluidInTank(1).getAmount() == 1000,
+                "The ordinary bus must buy just one lane and consume the catalyst");
+        run(ordinary.duration + 1);
+        test.assertTrue(logic.batch(0) == null && FactoryLines.stored(plant, product) == 5000,
+                "Excess feed cannot repeat an ordinary bus order without another catalyst");
     }
 }
