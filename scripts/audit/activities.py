@@ -438,7 +438,7 @@ def research(graph, source, folder=None):
            'hpca_computation_component hpca_heat_sink_component hpca_empty_component '
            'computation_receiver_hatch computation_transmitter_hatch normal_optical_pipe'))
     source('computation', ['source/computation'], 'source/hpca', CORE + 'data_center',
-           CORE + 'hsss_borosilicate_glass', 'fluid/gtceu:pcb_coolant')
+           'gregtech_chemistry:hsss_borosilicate_glass', 'fluid/gtceu:pcb_coolant')
     source('upload', ['source/upload'], 'source/hpca', CORE + 'research_holder',
            [CORE + 'dataunit_scanning_station', CORE + 'analysis_and_research_center'])
     for level, tier in graph['destinations'].items():
@@ -484,8 +484,8 @@ def research(graph, source, folder=None):
            activity('data_form_density_testing/tier1'))
     holder('thermodynamics', 'thermodynamic', 128, CORE + 'thermodynamic_analysis_platform',
            CORE + 'heat_hatch', 'fluid/minecraft:water', 'fluid/minecraft:lava')
-    holder('catalysis', 'catalysis', 256, CORE + 'catalyst_hatch', CORE + 'catalyst_base',
-           CORE + 'chemical_plant')
+    holder('catalysis', 'catalysis', 256, 'gregtech_chemistry:catalyst_hatch',
+           'gregtech_chemistry:catalyst_base', CORE + 'chemical_plant')
     holder('interstellar_engineering', 'interstellar_engineering', 512, CORE + 'space_elevator',
            CORE + 'engineered_data_module', 'visit/stellaris:moon')
     holder('optics', 'optical', 65536, CORE + 'beam_access_hatch',

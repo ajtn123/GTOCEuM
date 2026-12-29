@@ -1,12 +1,45 @@
 # SPDX-License-Identifier: MIT
 import unittest
+from unittest.mock import patch
 
+from audit.activities import research
 from audit.graph import CORE, bill, resolve
 from audit.supply import source_sets
 from audit.survival import check_first_chemistry, check_inputs, solve, unresolved_core
 
 
+def research_graph():
+    graph = dict(environment=[], recipes=[], requirements={}, sources={}, research={}, records={},
+                 stations={}, destinations={})
+
+    def source(name, outputs, *gates):
+        graph['sources'][name] = dict(inputs=[[g] if isinstance(g, str) else g for g in gates], outputs=outputs)
+
+    scans = dict(crystals={'small_1': 128, 'large_2': 256}, scans={})
+    with patch('audit.activities.exported', return_value=scans):
+        research(graph, source)
+    return graph
+
+
 class SupplyTest(unittest.TestCase):
+    def test_computation_requires_chemistry_glass(self):
+        graph = research_graph()
+        parts = ['source/hpca', CORE + 'data_center', 'fluid/gtceu:pcb_coolant']
+        for namespace, expected in [('gregtech_chemistry:', True), (CORE, False)]:
+            known, _ = resolve(graph, 8, [*parts, namespace + 'hsss_borosilicate_glass'], external=False)
+            self.assertEqual('source/computation' in known, expected)
+
+    def test_catalysis_sampling_needs_chemistry_parts_and_a_core_plant(self):
+        graph = research_graph()
+        graph['research']['sample'] = dict(parents=[], work=0, points={'catalysis': 1})
+        parts = {'gregtech_chemistry:catalyst_hatch', 'gregtech_chemistry:catalyst_base',
+                 CORE + 'chemical_plant', CORE + 'catalysis_data_holder', 'activity/crystal_scan/crystal_2'}
+        self.assertIn('research/sample', resolve(graph, 8, parts, external=False)[0])
+        for missing in parts:
+            with self.subTest(missing=missing):
+                wrong = {CORE + 'catalyst_hatch', CORE + 'catalyst_base', 'activity/crystal_scan/crystal_1'}
+                self.assertNotIn('research/sample', resolve(graph, 8, (parts - {missing}) | wrong, external=False)[0])
+
     def test_chemistry_starts_before_bulk_machines_or_recycling_can_supply_the_feed(self):
         chem = 'gregtech_chemistry:'
         gas = 'fluid/' + chem + 'high_pressure_nitrogen'
