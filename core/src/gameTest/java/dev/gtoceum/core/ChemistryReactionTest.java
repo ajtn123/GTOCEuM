@@ -36,8 +36,10 @@ final class ChemistryReactionTest {
         h.setBlock(medium, ProcessMachines.RETORTS[GTValues.MV].get().getBlock());
         var boiler = new BlockPos(2, 2, 5);
         var filter = new BlockPos(5, 2, 5);
+        var centrifuge = new BlockPos(3, 4, 4);
         h.setBlock(boiler, ProcessMachines.EVAPORATORS[GTValues.LV].get().getBlock());
         h.setBlock(filter, ProcessMachines.FILTER_PRESSES[GTValues.LV].get().getBlock());
+        h.setBlock(centrifuge, GTMachines.CENTRIFUGE[GTValues.MV].get().getBlock());
         var nitrogen = new BlockPos(1, 4, 2);
         var oxygen = new BlockPos(5, 4, 2);
         var hydrogen = new BlockPos(2, 4, 5);
@@ -63,6 +65,7 @@ final class ChemistryReactionTest {
             bicarbonate(h, lv, mv);
             crystals(h, (VesselMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(boiler)),
                     (SimpleTieredMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(filter)));
+            sludge(h, (SimpleTieredMachine) MetaMachine.getMachine(h.getLevel(), h.absolutePos(centrifuge)));
             compress(h, nitrogen, GTMaterials.Nitrogen.getFluid(250), IndustrialGases.HighPressureNitrogen.getFluid(250),
                     GTMaterials.Oxygen.getFluid(250));
             compress(h, oxygen, GTMaterials.Oxygen.getFluid(250), IndustrialGases.HighPressureOxygen.getFluid(250),
@@ -243,7 +246,7 @@ final class ChemistryReactionTest {
         waitForOutlet(h, evaporator);
         h.assertTrue(outlet.getFluidInTank(0).isEmpty() && inlet.getFluidInTank(0).isEmpty(),
                 "Do not spill the first fraction or refund the brine while the second tank is blocked");
-        releaseOutlet(h, evaporator, 1);
+        releaseOutlet(h, evaporator, 1, GTMaterials.Water.getFluid(1000));
         int tank = outlet.getFluidInTank(0).getFluid() == slurry.getFluid() ? 0 : 1;
         var suspended = outlet.getFluidInTank(tank).copy();
         var condensate = outlet.getFluidInTank(1 - tank);
@@ -260,13 +263,42 @@ final class ChemistryReactionTest {
         waitForOutlet(h, press);
         h.assertTrue(press.exportItems.getStackInSlot(0).isEmpty() && press.importFluids.getFluidInTank(0).isEmpty(),
                 "Hold the salt with the filtrate after consumption of the slurry");
-        releaseOutlet(h, press, 0);
+        releaseOutlet(h, press, 0, GTMaterials.Water.getFluid(1000));
         var salt = press.exportItems.getStackInSlot(0);
         var returned = press.exportFluids.getFluidInTank(0);
         h.assertTrue(salt.is(ChemicalHelper.get(TagPrefix.dust, GTMaterials.Salt).getItem()) && salt.getCount() == 2
                         && returned.getFluid() == brine.getFluid() && returned.getAmount() == 1000
                         && press.importFluids.getFluidInTank(0).isEmpty(),
                 "Recover two salt dust and exactly one reusable bucket of salt water");
+    }
+
+    private static void sludge(GameTestHelper h, SimpleTieredMachine centrifuge) {
+        var logic = centrifuge.getRecipeLogic();
+        centrifuge.importFluids.setFluidInTank(0, GTMaterials.DecalcifiedBauxiteSludge.getFluid(250));
+        charge(centrifuge);
+        logic.findAndHandleRecipe();
+        h.assertTrue(logic.isWorking() && centrifuge.importFluids.getFluidInTank(0).isEmpty(),
+                "Consume one MV bauxite sludge charge");
+        var blocker = GTMaterials.DistilledWater.getFluid(1000);
+        var tanks = centrifuge.exportFluids;
+        for (int tank = 0; tank < tanks.getTanks(); tank++) tanks.setFluidInTank(tank, blocker.copy());
+        waitForOutlet(h, centrifuge);
+        var slots = centrifuge.exportItems;
+        for (int slot = 0; slot < slots.getSlots(); slot++) {
+            h.assertTrue(slots.getStackInSlot(slot).isEmpty(), "Do not export rutile or a rolled dust early");
+        }
+        h.assertTrue(logic.getChanceCaches().values().stream().allMatch(cache -> cache == null || cache.isEmpty()),
+                "Waiting for water storage must not advance the byproduct rolls");
+        releaseOutlet(h, centrifuge, 0, blocker);
+        var water = tanks.getFluidInTank(0);
+        int rutile = 0;
+        for (int slot = 0; slot < slots.getSlots(); slot++) {
+            var stack = slots.getStackInSlot(slot);
+            if (stack.is(ChemicalHelper.get(TagPrefix.dust, GTMaterials.Rutile).getItem())) rutile += stack.getCount();
+        }
+        h.assertTrue(rutile == 2 && water.getFluid() == GTMaterials.Water.getFluid(250).getFluid()
+                        && water.getAmount() == 250 && centrifuge.importFluids.getFluidInTank(0).isEmpty(),
+                "Deliver a single charge of rutile and water after restoring the secondary outlet");
     }
 
     private static void compress(GameTestHelper h, BlockPos pos, FluidStack feed, FluidStack product,
@@ -312,9 +344,9 @@ final class ChemistryReactionTest {
                 "Reload and repeated attempts to deliver must not restart work");
     }
 
-    private static void releaseOutlet(GameTestHelper h, SimpleTieredMachine machine, int tank) {
+    private static void releaseOutlet(GameTestHelper h, SimpleTieredMachine machine, int tank, FluidStack blocker) {
         var blocked = machine.exportFluids.getFluidInTank(tank);
-        h.assertTrue(blocked.getFluid() == GTMaterials.Water.getFluid(1000).getFluid() && blocked.getAmount() == 1000,
+        h.assertTrue(blocked.getFluid() == blocker.getFluid() && blocked.getAmount() == blocker.getAmount(),
                 "The blocking fluid must be untouched");
         machine.energyContainer.setEnergyStored(0);
         machine.exportFluids.setFluidInTank(tank, FluidStack.EMPTY);

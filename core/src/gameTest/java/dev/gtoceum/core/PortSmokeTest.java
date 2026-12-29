@@ -758,6 +758,7 @@ public final class PortSmokeTest {
                 .map(r -> r.id).collect(java.util.stream.Collectors.toSet());
         var patterns = dev.gtoceum.core.ae.PatternLoadTest.beforeReload(helper);
         RouteAudit.write(helper, "before");
+        ChemistryCatalogTest.check(helper);
         CompletableFuture<Void> reload = server.reloadResources(server.getPackRepository().getSelectedIds());
         helper.startSequence().thenWaitUntil(() ->
                 helper.assertTrue(reload.isDone(), "The datapack reload is still running")).thenExecute(() -> {
@@ -767,6 +768,7 @@ public final class PortSmokeTest {
                 helper.fail("The datapack reload failed: " + failure);
             }
             RouteAudit.write(helper, "after");
+            ChemistryCatalogTest.check(helper);
             checkLegacyData(helper, helper.getLevel());
             var motor = (GTRecipe) server.getRecipeManager().byKey(key).orElseThrow().value();
             var entries = motor.recipeType.getDataStickEntry(oldMotor.id.toString());
