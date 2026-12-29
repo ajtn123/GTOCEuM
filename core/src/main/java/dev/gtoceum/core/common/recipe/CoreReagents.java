@@ -18,8 +18,7 @@ public enum CoreReagents implements
         ChemicalReactions.Inputs,
         Electroplating.Inputs,
         MembraneProcessing.Inputs,
-        RareEarthProcessing.Inputs,
-        VaporDeposition.Inputs {
+        RareEarthProcessing.Inputs {
     INSTANCE;
 
     @Override public GTRecipeTypeEntry engravingArray() {
@@ -55,16 +54,10 @@ public enum CoreReagents implements
     @Override public MaterialRegistryEntry eschericiaColi() { return GTOMaterials.EschericiaColi; }
     @Override public MaterialRegistryEntry etchedCarbonNanotube() { return GTOMaterials.EtchedCarbonNanotube; }
     @Override public MaterialRegistryEntry etrium() { return GTOMaterials.Etrium; }
-    @Override public MaterialRegistryEntry extremeTemperatureInterfaceStabilizedMFPC() {
-        return GTOMaterials.ExtremeTemperatureInterfaceStabilizedMFPC;
-    }
     @Override public MaterialRegistryEntry freeAlphaGas() { return GTOMaterials.FreeAlphaGas; }
     @Override public MaterialRegistryEntry gluons() { return GTOMaterials.Gluons; }
     @Override public MaterialRegistryEntry heavyLeptonMixture() { return GTOMaterials.HeavyLeptonMixture; }
     @Override public MaterialRegistryEntry heavyQuarks() { return GTOMaterials.HeavyQuarks; }
-    @Override public MaterialRegistryEntry highPressureStaticAdsorptionMFPC() {
-        return GTOMaterials.HighPressureStaticAdsorptionMFPC;
-    }
     @Override public MaterialRegistryEntry infuscolium() { return GTOMaterials.Infuscolium; }
     @Override public MaterialRegistryEntry interfaceSupramolecularSelfAssemblyMFPC() {
         return GTOMaterials.InterfaceSupramolecularSelfAssemblyMFPC;

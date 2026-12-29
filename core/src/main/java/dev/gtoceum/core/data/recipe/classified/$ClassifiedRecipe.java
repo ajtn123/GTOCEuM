@@ -126,7 +126,7 @@ public final class $ClassifiedRecipe {
         Unpacker.init();
         cc.aoii.chemistry.recipe.WaterPurification.register(CoreChemistry.book());
         PhysicalVaporDeposition.init();
-        cc.aoii.chemistry.recipe.VaporDeposition.register(CoreChemistry.book(), CoreReagents.INSTANCE);
+        cc.aoii.chemistry.recipe.VaporDeposition.register(CoreChemistry.book());
         SuperMaterialForge.init();
         ElectricCooking.init();
         cc.aoii.chemistry.recipe.CrystalGrowth.register(CoreChemistry.book());

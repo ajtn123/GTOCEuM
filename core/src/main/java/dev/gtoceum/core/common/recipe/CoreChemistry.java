@@ -92,6 +92,12 @@ public final class CoreChemistry {
             case ETCHED_CARBON_NANOTUBE -> GTOMaterials.EtchedCarbonNanotube.getId();
             case BASIC_MFPC -> GTOMaterials.BasicMFPC.getId();
             case IMPREGNATED_ALKANE_FILLED_MFPC -> GTOMaterials.ImpregnatedAlkaneFilledMFPC.getId();
+            case NANO_GOLD_MODIFIED_QDOT -> GTOMaterials.NanoGoldDepositedCarbonNanotubeModifiedNHSLipoicEsterQDot.getId();
+            case HIGH_PRESSURE_STATIC_ADSORPTION_MFPC -> GTOMaterials.HighPressureStaticAdsorptionMFPC.getId();
+            case SOL_GEL_QD_INTERFACE_MODIFIED_MFPC -> GTOMaterials.SolGelQDInterfaceModifiedMFPC.getId();
+            case INTERFACE_SUPRAMOLECULAR_SELF_ASSEMBLY_MFPC -> GTOMaterials.InterfaceSupramolecularSelfAssemblyMFPC.getId();
+            case EXTREME_TEMPERATURE_INTERFACE_STABILIZED_MFPC ->
+                    GTOMaterials.ExtremeTemperatureInterfaceStabilizedMFPC.getId();
             case WOVEN_KEVLAR -> GTOItems.WOVEN_KEVLAR.getId();
             case RAW_PHOTON_CARRYING_WAFER -> GTOItems.RAW_PHOTON_CARRYING_WAFER.getId();
             case PHOTON_CARRYING_WAFER -> GTOItems.PHOTON_CARRYING_WAFER.getId();

@@ -368,6 +368,23 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertIn('.chancedInput(new ItemStack(ChemicalHelper.getItem(TagPrefix.wireFine, CarbonNanotubes)), 8976)',
                       module)
 
+    def test_deposition_and_water_treatment_keep_their_different_machine_requirements(self):
+        self.assertIn('classified/ChemicalVaporDepositio.java', chemistry.RETIRED_LOADERS)
+        self.assertFalse(chemistry.needs_inputs('VaporDeposition'))
+        deposition = (ADDON / 'VaporDeposition.java').read_text()
+        self.assertNotIn('book.recipe(', deposition)
+        self.assertEqual(deposition.count('ReactionRecipes.industrial(book, Group.VAPOR_DEPOSITION)'), 1)
+        self.assertIn('case CHEMICAL_VAPOR_DEPOSITION -> book.machine(ChemicalProcess.CHEMICAL_VAPOR_DEPOSITION)',
+                      (ADDON / 'ReactionRecipes.java').read_text())
+        water = (ADDON / 'WaterPurification.java').read_text()
+        stages = re.findall(r'book\.recipe\(WATER_PURIFICATION_PLANT_RECIPES, "(\w+)"\)'
+                            r'\s+\.inputFluids\((?:GTMaterials\.)?(\w+), 1000\)'
+                            r'\s+\.outputFluids\((\w+)\.getFluid\(900\)\)'
+                            r'\s+\.duration\(2400\)\s+\.addData\("tier", (\d+)\)', water)
+        grades = ('Water', 'FilteredSater', 'OzoneWater', 'FlocculentWater', 'PHNeutralWater',
+                  'ExtremeTemperatureWater', 'ElectricEquilibriumWater', 'DegassedWater', 'BaryonicPerfectionWater')
+        self.assertEqual(stages, [(key, grades[i], grades[i + 1], str(i + 1)) for i, key in enumerate('abcdefgh')])
+
     def test_reaction_furnace_and_its_wet_intermediates_have_one_owner(self):
         self.assertIn('classified/ReactionFurnace.java', chemistry.RETIRED_LOADERS)
         self.assertFalse(chemistry.needs_inputs('ReactionFurnace'))
