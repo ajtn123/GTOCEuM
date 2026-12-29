@@ -16,7 +16,7 @@ gradle.beforeProject { project ->
         sources.srcDir(new File(root, 'core/src/gameTest/java'))
         sources.srcDir(new File(root, 'scripts/verify/standalone'))
         sources.include('com/gregtechceu/gtceu/gametest/framework/*.java',
-                'com/gregtechceu/gtceu/data/TransformerMaterials.java',
+                'com/gregtechceu/gtceu/data/RecyclingMaterials.java',
                 'dev/gtoceum/core/RouteExport.java', 'dev/gtoceum/core/StandaloneRoutes.java')
 
         // Instrumenting Minecraft's Blocks initializer pushes it over the JVM method size limit.
