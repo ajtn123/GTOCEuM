@@ -269,7 +269,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
         machines = {'REACTOR': 'CHEMICAL', 'LARGE_REACTOR': 'LARGE_CHEMICAL'}
         for family, loader, count, retained in (
                 ('GasolineReactions', 'FuelRecipeChains', 5, 'nitrobenzene'),
-                ('AntidoteIntermediates', 'AntidoteRecipes', 9, 'prussian_blue'),
+                ('AntidoteIntermediates', 'AntidoteRecipes', 10, 'prussian_blue'),
                 ('GrowthMediumReactions', 'GrowthMediumRecipes', 10, 'bio_chaff')):
             source = (ADDON.parent / 'reaction' / f'{family}.java').read_text()
             routes = re.findall(r'\brun\((\w+), "(\w+)"', source)
@@ -1091,6 +1091,28 @@ class ChemistryIntegrationTests(unittest.TestCase):
         fluids += ['gregtech_chemistry:blue_liquid', 'gregtech_chemistry:astrum_liquidus']
         self.assertEqual(tags['values'], [])
         self.assertCountEqual(tags['remove'], fluids + [key.replace(':', ':flowing_') for key in fluids])
+
+    def test_native_reactor_items_keep_gt8_fallback_and_apple_material_data(self):
+        base = (ADDON / 'base/ReactorRecipes.java').read_text()
+        source = (ADDON.parent / 'reaction/ReactorItems.java').read_text()
+        recipes = ['glistening_melon_slice', 'golden_carrot', 'magma_cream', 'ghast_tear_separation',
+                   'gelled_toluene', 'tnt_from_toluene', 'itnt_from_toluene', 'dynamite']
+        self.assertCountEqual(recipes, re.findall(r'run\(REACTOR, "(\w+)"', source))
+        for key in recipes:
+            self.assertNotIn(f'recipeBuilder("{key}")', base)
+        for key in ('golden_apple', 'notch_apple'):
+            body = base.split(f'recipeBuilder("{key}")', 1)[1].split('.save(', 1)[0]
+            self.assertIn('.addMaterialInfo(true)', body)
+        self.assertIn('.inputItems(color.getTag())', base)
+        native = GREGTECH / 'src/main/java/com/gregtechceu/gtceu/data/recipe'
+        if native.is_dir():
+            fallback = (native / 'serialized/chemistry/ReactorRecipes.java').read_text()
+            for key in recipes:
+                self.assertIn(f'CHEMICAL_RECIPES.recipeBuilder("{key}")', fallback)
+            canner = (native / 'misc/MachineRecipeLoader.java').read_text()
+            dose = canner.split('recipeBuilder("pack_paracetamol")', 1)[1].split('.save(', 1)[0]
+            self.assertIn('.inputItems(dust, Paracetamol, 16)', dose)
+            self.assertIn('.outputItems(GTItems.PARACETAMOL_PILL.asStack(16))', dose)
 
 
 @unittest.skipUnless(mineralogy.RESOURCES.is_dir() and (GREGTECH / 'src').is_dir(), 'Requires Mineralogy and GT8')
