@@ -13,9 +13,7 @@ import com.gregtechceu.gtceu.api.data.worldgen.ores.OreGenerationProvider;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.common.data.item.GTDataComponents;
-import com.gregtechceu.gtceu.api.recipe.ingredient.IntCircuitIngredient;
 import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
-import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.recipe.condition.DimensionCondition;
 import dev.gtoceum.core.ae.AncientWorld;
@@ -59,6 +57,10 @@ import velrondevs.botania.api.recipe.TerrestrialAgglomerationRecipe;
 
 import java.util.*;
 
+import dev.gtoceum.core.RouteExport.Gates;
+import dev.gtoceum.core.RouteExport.Requirements;
+
+import static dev.gtoceum.core.RouteExport.writeReport;
 import static dev.gtoceum.core.SupplyAudit.*;
 
 /** Supplement the core-only regression report with actual native producers and world-specific gates. */
@@ -95,8 +97,6 @@ final class SurvivalReport {
         if (yield > 0 && edge.outputs().size() == 1) yields.put(path, yield);
     }
 
-    record Gates(Integer selector, Integer temperature, List<Set<String>> stations) {}
-
     Gates gates(String path, GTRecipe recipe) {
         describe(path, recipe, 0);
         return new Gates(selectors.get(path), temperatures.get(path), stations.get(path));
@@ -105,11 +105,8 @@ final class SurvivalReport {
     private void describe(String path, Recipe<?> recipe, int slots) {
         if (recipe instanceof GTRecipe gt) {
             var dimensions = new TreeSet<String>();
-            for (var input : gt.getInputContents(ItemRecipeCapability.CAP)) {
-                var ingredient = ItemRecipeCapability.CAP.of(input.content());
-                if (SizedIngredientExtensions.getContainedCustom(ingredient) instanceof IntCircuitIngredient)
-                    selectors.put(path, IntCircuitBehaviour.getCircuitConfiguration(SizedIngredientExtensions.getItems(ingredient)[0]));
-            }
+            Integer circuit = RouteExport.selector(gt);
+            if (circuit != null) selectors.put(path, circuit);
             if (path.startsWith("gtceu:scanner/") || path.startsWith("gtceu:research_station/")) {
                 for (var output : RecipeHelper.getOutputItems(gt)) {
                     var record = output.get(GTDataComponents.RESEARCH_ITEM);

@@ -40,6 +40,11 @@ import net.minecraft.world.item.crafting.SingleItemRecipe;
 
 import java.util.*;
 
+import dev.gtoceum.core.RouteExport.Requirements;
+
+import static dev.gtoceum.core.RouteExport.fluids;
+import static dev.gtoceum.core.RouteExport.writeReport;
+
 /** Material reachability. This does not prove that the required machines or destinations are unlocked. */
 final class SupplyAudit {
     record Edge(String path, List<Set<String>> inputs, Set<String> outputs) {}
@@ -55,25 +60,11 @@ final class SupplyAudit {
                 }
             }
         }
-        return stack.isEmpty() || stack.is(Items.BARRIER) ? "" : BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+        return RouteExport.item(stack);
     }
 
     static Set<String> items(ItemStack[] stacks) {
-        var result = new TreeSet<String>();
-        for (var stack : stacks) if (!stack.isEmpty() && !stack.is(Items.BARRIER)) result.add(item(stack));
-        return result;
-    }
-
-    private static Set<String> fluids(Object content) {
-        var result = new TreeSet<String>();
-        for (var stack : SizedIngredientExtensions.getFluids(FluidRecipeCapability.CAP.of(content))) {
-            if (stack.isEmpty()) continue;
-            var fluid = stack.getFluid();
-            // A flowing variant in a tag cannot bootstrap its still fluid from an external source.
-            if (fluid instanceof net.minecraft.world.level.material.FlowingFluid flowing) fluid = flowing.getSource();
-            result.add("fluid/" + BuiltInRegistries.FLUID.getKey(fluid));
-        }
-        return result;
+        return RouteExport.items(stacks, SupplyAudit::item);
     }
 
     private static void sources(GameTestHelper helper, Set<String> supplied) {
@@ -360,15 +351,10 @@ final class SupplyAudit {
                 .forEach(g -> GtoceumCore.LOGGER.info("Assembly supply: {}", g));
         if (Boolean.getBoolean("gtoceum.smoke.reload")) writePending("supply-unresolved.json", pending, supplied);
         if (Boolean.getBoolean("gtoceum.smoke.reload")) {
-            var hosts = new TreeMap<String, Map<String, Integer>>();
-            GTRegistries.MACHINES.stream().forEach(machine -> {
-                for (var type : machine.getRecipeTypes())
-                    hosts.computeIfAbsent(type.id.toString(), ignored -> new TreeMap<>())
-                            .put(machine.getId().toString(), machine.getTier());
-            });
+            var hosts = RouteExport.hosts();
             var unhosted = new TreeSet<String>();
             for (var requirement : requirements.values())
-                if (!hosts.containsKey(requirement.machine)) unhosted.add(requirement.machine);
+                if (!hosts.containsKey(requirement.machine())) unhosted.add(requirement.machine());
             helper.assertTrue(unhosted.isEmpty(), "Loaded GT recipes with no registered host " + unhosted);
             for (String machine : List.of("primitive_blast_furnace_hatch", "brick_kiln", "electric_cooking",
                     "stellar_forge", "fishing_ground", "neutron_irradiation_chamber",
@@ -496,39 +482,9 @@ final class SupplyAudit {
         return gates;
     }
 
-    private record Amount(Set<String> choices, int quantity, int chance, int maxChance) {}
-
-    record Requirements(String machine, long voltage, long amperage, int duration, long startupEU,
-                                List<String> conditions, List<Amount> inputs, List<Amount> outputs) {}
-
     static Requirements requirements(GTRecipe recipe) {
-        var input = new ArrayList<Amount>();
-        var output = new ArrayList<Amount>();
-        for (var entry : recipe.getInputContents(ItemRecipeCapability.CAP))
-            input.add(new Amount(items(SizedIngredientExtensions.getItems(ItemRecipeCapability.CAP.of(entry.content()))),
-                    ItemRecipeCapability.CAP.of(entry.content()).count(), entry.chance(), entry.maxChance()));
-        for (var entry : recipe.getInputContents(FluidRecipeCapability.CAP))
-            input.add(new Amount(fluids(entry.content()), FluidRecipeCapability.CAP.of(entry.content()).amount(),
-                    entry.chance(), entry.maxChance()));
-        for (var entry : recipe.getOutputContents(ItemRecipeCapability.CAP))
-            output.add(new Amount(items(SizedIngredientExtensions.getItems(ItemRecipeCapability.CAP.of(entry.content()))),
-                    ItemRecipeCapability.CAP.of(entry.content()).count(), entry.chance(), entry.maxChance()));
-        for (var entry : recipe.getOutputContents(FluidRecipeCapability.CAP))
-            output.add(new Amount(fluids(entry.content()), FluidRecipeCapability.CAP.of(entry.content()).amount(),
-                    entry.chance(), entry.maxChance()));
-        var energy = recipe.getInputEUt();
-        var conditions = recipe.conditions.stream().map(condition -> condition instanceof
+        return RouteExport.requirements(recipe, SupplyAudit::item, condition -> condition instanceof
                 dev.gtoceum.core.common.recipe.condition.ResearchCondition research
-                ? "research/" + research.node().getSerializedName() : condition.getClass().getSimpleName()).toList();
-        return new Requirements(recipe.getType().id.toString(), energy.voltage(), energy.amperage(),
-                recipe.duration, recipe.data.getLongOr("eu_to_start", 0), conditions, input, output);
-    }
-
-    static void writeReport(String file, Object report) {
-        try (var writer = java.nio.file.Files.newBufferedWriter(java.nio.file.Path.of(file))) {
-            new com.google.gson.Gson().toJson(report, writer);
-        } catch (java.io.IOException failure) {
-            throw new java.io.UncheckedIOException(failure);
-        }
+                ? "research/" + research.node().getSerializedName() : condition.getClass().getSimpleName());
     }
 }

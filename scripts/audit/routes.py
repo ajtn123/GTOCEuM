@@ -257,6 +257,12 @@ def progression(routes, graph, chapters):
     return result
 
 
+def check_reload(diff):
+    if any(diff.values()):
+        sample = {key: sorted(value)[:5] for key, value in diff.items() if value}
+        raise ValueError(f'Production changed across reload: {sample}')
+
+
 def audit_routes(baseline=None, current=None, machines=(), review=None, output=None, survival=False, check=False):
     folder = staged_run('gameTestServer')
     baseline = baseline or folder / 'routes-before.json'
@@ -292,6 +298,5 @@ def audit_routes(baseline=None, current=None, machines=(), review=None, output=N
             with replacing(output) as pending, pending.open('w', newline='\n') as stream:
                 json.dump(report, stream, sort_keys=True, indent=2)
                 stream.write('\n')
-    if check and any(diff.values()):
-        sample = {key: sorted(value)[:5] for key, value in diff.items() if value}
-        raise ValueError(f'Production changed across reload: {sample}')
+    if check:
+        check_reload(diff)

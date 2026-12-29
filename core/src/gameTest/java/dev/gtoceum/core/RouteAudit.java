@@ -5,28 +5,20 @@ import cc.aoii.chemistry.reaction.Batch;
 import cc.aoii.chemistry.reaction.OperatingWindow;
 import cc.aoii.chemistry.reaction.ReactionCatalog.Equipment;
 import cc.aoii.chemistry.reaction.ReactionCatalog.Plan;
-import com.google.gson.JsonObject;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
-import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.recipe.CoreChemistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
-import net.neoforged.fml.ModList;
 
-import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
 /** Record active production on each side of /reload. Only the live recipe manager contributes rows. */
 final class RouteAudit {
-    private record Context(String revision, String phase, Map<String, String> mods, List<String> materials) {}
     private record Design(String reaction, String method, OperatingWindow window, Map<String, Integer> losses,
                           String parent) {}
-    private record Route(SupplyAudit.Requirements recipe, SurvivalReport.Gates gates, List<JsonObject> conditions,
-                         String reaction, String direction, boolean steel, boolean towerOnly, boolean waitForOutputs,
-                         Design design) {}
 
     private static String path(Identifier id) {
         return id.getNamespace().equals(GtoceumCore.ID) ? id.getPath() : id.toString();
@@ -61,19 +53,14 @@ final class RouteAudit {
     }
 
     static void write(GameTestHelper helper, String phase) {
-        var mods = new TreeMap<String, String>();
-        for (var mod : ModList.get().getMods()) mods.put(mod.getModId(), mod.getVersion().toString());
-        var materials = GTRegistries.MATERIALS.stream().map(m -> m.getResourceLocation().toString()).sorted().toList();
-        var context = new Context(System.getProperty("gtoceum.smoke.revision", "unknown"), phase, mods, materials);
         var catalog = designs();
         var report = new SurvivalReport();
-        var routes = new TreeMap<String, Route>();
         var level = helper.getLevel();
+        var routes = new RouteExport<Design>(level.registryAccess());
         for (var holder : level.getServer().getRecipeManager().getRecipes()) {
             if (!(holder.value() instanceof GTRecipe gt) || gt.getType() == GTORecipeTypes.DISASSEMBLY_RECIPES.get())
                 continue;
             var recipe = SupplyAudit.requirements(gt);
-            if (recipe.outputs().isEmpty()) continue;
             String path = path(holder.id().identifier());
             String reaction = gt.data.getStringOr("chemistry_reaction", "");
             var design = catalog.get(path);
@@ -82,12 +69,8 @@ final class RouteAudit {
                     !(design.parent() != null && path.startsWith("gtceu:distillery/") && reaction.isEmpty())) {
                 design = null;
             }
-            var conditions = gt.conditions.stream().map(c -> c.serialize(level.registryAccess())).toList();
-            routes.put(path, new Route(recipe, report.gates(path, gt), conditions, reaction,
-                    gt.data.getStringOr("chemistry_direction", ""), gt.data.getBooleanOr("chemistry_steel", false),
-                    gt.data.getBooleanOr("disable_distillery", false),
-                    gt.data.getBooleanOr(GTRecipe.WAIT_FOR_OUTPUTS, false), design));
+            routes.add(path, gt, recipe, recipe.outputs().isEmpty() ? null : report.gates(path, gt), design);
         }
-        SupplyAudit.writeReport("routes-" + phase + ".json", Map.of("context", context, "routes", routes));
+        routes.write(phase);
     }
 }

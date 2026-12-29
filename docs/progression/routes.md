@@ -4,10 +4,19 @@ Run `.\dev.ps1 verify-pack datapack_reload` to export and compare the GT recipes
 
 The two files are `routes-before.json` and `routes-after.json` in the staged `gameTestServer` directory under `local/pack-runs/`. Keep copies outside the run directory for historical comparisons. Each has the checkout revision, loaded mods and versions, registered material IDs and reload phase. A dirty checkout carries a `-dirty` suffix. Archive the working changes and confirm the staged JARs match them when comparing revisions.
 
+## Verify standalone installations
+
+`.\dev.ps1 verify-chemistry` runs GT8 alone, then GT8 with the built Chemistry JAR. The command uses the workspace copy of ModularUI and GT8's own GameTest server. `.\dev.ps1 build-runtime` prepares the dependencies. Use `--profile gt8` or `--profile chemistry` for one installation.
+
+Each run checks the active base recipes, soda ash charge, calcite selector and large reactor copy, formic acid route, osmium tower and acid cut. The addon run checks the three standalone controllers, their 19 modes and the Retort. It compares the ethanol and methane oxidation values with the loaded generators. Running both profiles also checks that their complete combustion and gas turbine fuel tables agree.
+
+Both installations export the same reload pair as the pack under `local/dev/standalone/gt8/` and `local/dev/standalone/chemistry/`. The common export includes the machine registry and generator tables. Core adds station requirements and catalog design details in the pack. Use `--survival` only with the staged pack.
+
 ## Compare two runs
 
 ```powershell
 .\dev.ps1 audit-routes --check
+.\dev.ps1 audit-routes --baseline local/dev/standalone/gt8/routes-after.json --current local/dev/standalone/chemistry/routes-after.json --machine gtceu:chemical_reactor --output local/standalone.json
 .\dev.ps1 audit-routes --baseline local/old/routes-after.json --machine gtceu:chemical_reactor --machine gtceu:large_chemical_reactor --output local/reactors.json
 .\dev.ps1 audit-routes --baseline local/old --review local/decisions.json --survival --output local/review.json
 ```

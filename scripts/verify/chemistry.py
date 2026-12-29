@@ -1,0 +1,126 @@
+# SPDX-License-Identifier: MIT
+"""Run GT8's own GameTest server without the pack, with and without the optional chemistry provider."""
+from collections import Counter
+
+import diagnose
+from audit.routes import check_reload, delta, snapshot
+from build import jar
+from verify.gametests import check_results, checkout_revision
+from workspace import LOGS, MODS, ROOT, SCRIPTS, gradle, logged
+
+GT = 'gtceu:'
+CHEM = 'gregtech_chemistry:'
+CONTROLLERS = {CHEM + 'process_plant': 12, CHEM + 'heated_reactor': 4, CHEM + 'electrochemical_cell': 3}
+FUELS = [('combustion_generator', 'ethanol', 1, 6), ('gas_turbine', 'methane', 2, 7)]
+
+
+def amounts(entries):
+    return [(a['choices'][0], a['quantity']) if len(a['choices']) == 1 and a['chance'] == a['maxChance']
+            else None for a in entries]
+
+
+def check_profile(data, chemistry):
+    context, jobs = data['context'], data['routes']
+    mods, hosts = context['mods'], context['hosts']
+    extra = mods.keys() - {'gtceu', 'minecraft', 'neoforge', 'modularui', 'registrate', 'gregtech_chemistry'}
+    if extra or 'gtceu' not in mods or ('gregtech_chemistry' in mods) != chemistry:
+        raise ValueError(f'Wrong standalone mod list: {sorted(mods)}')
+    if any(key.startswith(CHEM) for key in context['materials']) != chemistry:
+        raise ValueError('Unexpected Chemistry materials in the GT registry')
+    modes = Counter(host for machines in hosts.values() for host in machines if host in CONTROLLERS)
+    if modes != (CONTROLLERS if chemistry else {}):
+        raise ValueError(f'Unexpected standalone controller modes: {modes}')
+
+    def job(path):
+        if path not in jobs:
+            raise ValueError(f'Missing {path}')
+        row = jobs[path]
+        if not hosts.get(row['recipe']['machine']):
+            raise ValueError(f'No host for {path}')
+        return row
+
+    # This base job is available under one GT ID in either installation, with the same material balance.
+    soda = job(GT + 'electrolyzer/soda_ash_from_bicarbonate')
+    recipe = soda['recipe']
+    if (amounts(recipe['inputs']) != [('gtceu:sodium_bicarbonate_dust', 12)]
+            or amounts(recipe['outputs']) != [('gtceu:soda_ash_dust', 6), ('fluid/gtceu:carbon_dioxide', 1000),
+                                               ('fluid/minecraft:water', 1000)]
+            or recipe['duration'] != 200 or soda['euPerTick'] != 120
+            or soda.get('reaction') != ('solvay/soda_ash' if chemistry else None)):
+        raise ValueError('Unexpected soda ash charge or chemistry owner')
+    if chemistry:
+        unhosted = sorted(path for path, row in jobs.items()
+                          if row.get('reaction') and not hosts.get(row['recipe']['machine']))
+        if unhosted:
+            raise ValueError(f'Catalog jobs without a registered machine: {unhosted[:5]}')
+        for controller in CONTROLLERS:
+            job(CHEM + 'assembler/' + controller.split(':')[1])
+        retort = job(CHEM + 'retort/soda_ash_from_bicarbonate')
+        if (retort['recipe']['duration'] != 120 or retort['euPerTick'] != 120
+                or any(recipe[key] != retort['recipe'][key] for key in ('inputs', 'outputs'))):
+            raise ValueError('The Retort must process the same soda ash charge in 120 ticks')
+    elif any(path.startswith(CHEM) or 'reaction' in row for path, row in jobs.items()):
+        raise ValueError('Addon recipes leaked into GT8 alone')
+
+    calcite = job(GT + 'chemical_reactor/calcite_from_quicklime')
+    if (calcite['gates'].get('selector') != (1 if chemistry else None)
+            or GT + 'large_chemical_reactor/calcite_from_quicklime' not in calcite.get('copies', {})):
+        raise ValueError('Incorrect calcite selector or large reactor copy')
+    owner = CHEM if chemistry else GT
+    acid = job(owner + 'chemical_reactor/formic_acid')
+    if ((GT if chemistry else CHEM) + 'chemical_reactor/formic_acid' in jobs
+            or acid['gates'].get('selector') != (1 if chemistry else None)
+            or acid['recipe']['duration'] != (15 if chemistry else 100)):
+        raise ValueError('Wrong formic acid route')
+    tower = job(owner + 'distillation_tower/acidic_osmium_solution_separation')
+    cut = tower.get('copies', {}).get(GT + 'distillery/acidic_osmium_solution_separation_to_hydrochloric_acid')
+    if not cut or cut['gates'].get('selector') != (2 if chemistry else 1):
+        raise ValueError('Wrong osmium tower or derived acid cut')
+
+    for machine, name, quantity, duration in FUELS:
+        fuel = context['generators'].get(f'{GT}{machine}/{name}')
+        if (not fuel or fuel['duration'] != duration or fuel['euPerTick'] != 32
+                or amounts(fuel['inputs']) != [('fluid/' + GT + name, quantity)]):
+            raise ValueError(f'Unexpected generator value for {name}')
+        if chemistry:
+            oxidation = job(CHEM + 'fuel_cell_energy_absorption/gtceu_' + name)
+            expected = fuel['euPerTick'] * duration * 1000 // quantity
+            if (oxidation.get('convertedEnergy') != expected
+                    or amounts(oxidation['recipe']['inputs'])[:1] != [('fluid/' + GT + name, 1000)]):
+                raise ValueError(f'Oxidation energy disagrees with the current {name} generator')
+
+
+def run_profile(profile, revision):
+    folder = LOGS / 'standalone' / profile
+    folder.mkdir(parents=True, exist_ok=True)
+    if any((folder / 'mods').glob('*.jar')):
+        raise ValueError(f'Unexpected mods in {folder / "mods"}')
+    args = ['-I', str(SCRIPTS / 'workspace-maven.init.gradle'), '-I', str(SCRIPTS / 'verify/standalone.init.gradle'),
+            f'-Proute_run={folder}', f'-Proute_revision={revision}']
+    if profile == 'chemistry':
+        chemistry = next(mod for mod in MODS if mod.path == 'mods/gregtech-chemistry')
+        args.append(f'-Proute_chemistry={jar(chemistry)}')
+    xml = folder / 'gametest-report.xml'
+    first, second = folder / 'routes-before.json', folder / 'routes-after.json'
+    for path in (xml, first, second):
+        path.unlink(missing_ok=True)
+    text = logged(gradle(*args, 'runGameTestServer', project=ROOT / 'mods/gregtech-modern'),
+                  'verify-chemistry-' + profile)
+    report = diagnose.analyze(text, 0)
+    diagnose.display(report)
+    check_results(report, xml, 'standaloneroutes.reload', namespace='gtceu')
+    before, after = snapshot(first, ()), snapshot(second, ())
+    if (before['context']['phase'], after['context']['phase']) != ('before', 'after'):
+        raise ValueError(f'Missing one side of the reload in {folder}')
+    check_reload(delta(before, after))
+    check_profile(after, profile == 'chemistry')
+    print(f'{profile}: {len(after["routes"])} stable routes in {folder}')
+    return after['context']['generators']
+
+
+def verify_chemistry(profile=None):
+    revision = checkout_revision()
+    if profile:
+        run_profile(profile, revision)
+    elif run_profile('gt8', revision) != run_profile('chemistry', revision):
+        raise ValueError('Chemistry changed the native combustion or gas turbine recipes')

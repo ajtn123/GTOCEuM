@@ -31,14 +31,14 @@ def run_tests(name, run, test, *tasks, reload=False):
     return text, report
 
 
-def check_results(report, results, test=None, reload=False):
+def check_results(report, results, test=None, reload=False, namespace='gtoceum_core'):
     """All requested tests, and no others, must pass without new problems in the log."""
     try:
         cases = list(ET.parse(results).iter('testcase'))
     except ET.ParseError as error:
         raise ValueError(f'{results} is not complete: {error}') from error
     tests = [test] if test else [path.stem for path in TESTS.glob('*.json')]
-    expected = {f'gtoceum_core:{name}' for name in tests}
+    expected = {f'{namespace}:{name}' for name in tests}
     names = {case.get('name') for case in cases}
     failed = [case.get('name') for case in cases
               if any(case.find(kind) is not None for kind in ('failure', 'error', 'skipped'))]
@@ -58,15 +58,17 @@ def verify_core(test=None):
     diagnose.display(report)
 
 
+def checkout_revision():
+    revision = git('rev-parse', 'HEAD').strip()
+    return revision + ('-dirty' if git('status', '--porcelain') else '')
+
+
 def verify_pack(test=None, reuse=False, build_local=False):
     run = staged_pack(reuse, build_local)
     reload = test in (None, RELOAD)
     options = [f'-Pgame_run_root={run}', '-Ppack_smoke_reload=true']
     if reload:
-        revision = git('rev-parse', 'HEAD').strip()
-        if git('status', '--porcelain'):
-            revision += '-dirty'
-        options.append(f'-Ppack_smoke_revision={revision}')
+        options.append(f'-Ppack_smoke_revision={checkout_revision()}')
     text, report = run_tests('verify-pack', run, test, *options, reload=reload)
     if reload:
         counts = [int(count) for count in re.findall(r'Ars Meteorites/\]: Loaded (\d+) meteorite recipes', text)]

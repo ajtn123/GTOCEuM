@@ -1,0 +1,32 @@
+// SPDX-License-Identifier: MIT
+// Opt in for one GT8 GameTest invocation. Nothing here enters the mod's main source set or JAR.
+def root = initscript.sourceFile.toPath().resolveSibling('../..').normalize().toFile()
+
+gradle.beforeProject { project ->
+    if (project.projectDir.name != 'gregtech-modern') return
+    project.afterEvaluate {
+        // GT's normal development runs include several optional mods. Keep only its own runtime dependencies.
+        project.configurations.localRuntime.dependencies.clear()
+        project.configurations.testImplementation.dependencies.removeAll { it.name == 'testframework' }
+        def chemistry = project.providers.gradleProperty('route_chemistry').orNull
+        if (chemistry) project.dependencies.add('testRuntimeOnly', project.files(chemistry))
+
+        // GT registers annotated tests and supplies the empty structure in src/test/resources.
+        def sources = project.sourceSets.test.java
+        sources.srcDir(new File(root, 'core/src/gameTest/java'))
+        sources.srcDir(new File(root, 'scripts/verify/standalone'))
+        sources.include('com/gregtechceu/gtceu/gametest/framework/*.java',
+                'dev/gtoceum/core/RouteExport.java', 'dev/gtoceum/core/StandaloneRoutes.java')
+
+        // Instrumenting Minecraft's Blocks initializer pushes it over the JVM method size limit.
+        project.tasks.named('runGameTestServer') { task ->
+            task.extensions.getByName('jacoco').enabled = false
+        }
+        project.neoForge.runs.named('gameTestServer') { run ->
+            run.gameDirectory = project.file(project.providers.gradleProperty('route_run').get())
+            run.systemProperty 'gtoceum.smoke.revision', project.providers.gradleProperty('route_revision').get()
+            run.systemProperty 'gtoceum.smoke.chemistry', Boolean.toString(chemistry != null)
+            run.programArguments.addAll '--tests', 'gtceu:standaloneroutes.reload', '--report', 'gametest-report.xml'
+        }
+    }
+}
