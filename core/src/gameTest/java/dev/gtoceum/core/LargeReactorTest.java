@@ -27,31 +27,45 @@ import java.util.List;
 final class LargeReactorTest {
     private LargeReactorTest() {}
 
-    static void check(GameTestHelper h, LargeReactorMachine reactor) {
+    /** A second pair of fluid ports lets the lined vessel return both synthesis gas components. */
+    static List<BlockPos> assemble(GameTestHelper h, LargeReactorMachine reactor, int tier, boolean lined) {
         var level = h.getLevel();
         reactor.setFrontFacing(Direction.NORTH);
         var front = reactor.getBlockPos();
         var pipe = front.south();
-        var ports = List.of(GTMachines.ITEM_IMPORT_BUS[GTValues.MV], GTMachines.ITEM_EXPORT_BUS[GTValues.MV],
-                GTMachines.FLUID_IMPORT_HATCH[GTValues.MV], GTMachines.FLUID_EXPORT_HATCH[GTValues.MV],
-                GTMachines.ENERGY_INPUT_HATCH[GTValues.MV], GTMachines.AUTO_MAINTENANCE_HATCH);
+        var ports = new ArrayList<>(List.of(GTMachines.ITEM_IMPORT_BUS[tier], GTMachines.ITEM_EXPORT_BUS[tier],
+                GTMachines.FLUID_IMPORT_HATCH[tier], GTMachines.FLUID_EXPORT_HATCH[tier],
+                GTMachines.ENERGY_INPUT_HATCH[tier], GTMachines.AUTO_MAINTENANCE_HATCH));
+        if (lined) {
+            ports.add(GTMachines.FLUID_IMPORT_HATCH[tier]);
+            ports.add(GTMachines.FLUID_EXPORT_HATCH[tier]);
+        }
         var walls = new ArrayList<BlockPos>();
         int next = 0;
         for (var mutable : BlockPos.betweenClosed(front.offset(-1, -1, 0), front.offset(1, 1, 2))) {
             var pos = mutable.immutable();
             if (pos.equals(front)) continue;
             if (pos.equals(pipe)) {
-                level.setBlockAndUpdate(pos, GTBlocks.CASING_STEEL_PIPE.get().defaultBlockState());
+                var material = lined ? GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE : GTBlocks.CASING_STEEL_PIPE;
+                level.setBlockAndUpdate(pos, material.get().defaultBlockState());
             } else if (pos.equals(pipe.above())) {
                 level.setBlockAndUpdate(pos, GTBlocks.COIL_CUPRONICKEL.get().defaultBlockState());
             } else if (next < ports.size()) {
                 level.setBlockAndUpdate(pos, ports.get(next++).get().getBlock().defaultBlockState());
             } else {
-                level.setBlockAndUpdate(pos, GTBlocks.CASING_STEEL_SOLID.get().defaultBlockState());
+                var material = lined ? GTBlocks.CASING_PTFE_INERT : GTBlocks.CASING_STEEL_SOLID;
+                level.setBlockAndUpdate(pos, material.get().defaultBlockState());
                 walls.add(pos);
             }
         }
-        form(h, reactor, walls.size(), true);
+        form(h, reactor, lined ? 0 : walls.size(), !lined);
+        return walls;
+    }
+
+    static void check(GameTestHelper h, LargeReactorMachine reactor) {
+        var level = h.getLevel();
+        var pipe = reactor.getBlockPos().south();
+        var walls = assemble(h, reactor, GTValues.MV, false);
         var logic = (ReactorLogic) reactor.getRecipeLogic();
         var poly = ChemistryCatalogTest.recipe(h, GTRecipeTypes.LARGE_CHEMICAL_RECIPES,
                 GtoceumCore.id("large_chemical_reactor/polyethylene_from_oxygen"));
@@ -128,7 +142,7 @@ final class LargeReactorTest {
         reactor.getEnergyContainer().changeEnergy(reactor.getEnergyContainer().getEnergyCapacity());
     }
 
-    private static ItemBusPartMachine bus(LargeReactorMachine reactor, IO io) {
+    static ItemBusPartMachine bus(LargeReactorMachine reactor, IO io) {
         return reactor.getParts().stream().filter(ItemBusPartMachine.class::isInstance)
                 .map(ItemBusPartMachine.class::cast).filter(bus -> bus.getInventory().getHandlerIO() == io)
                 .findFirst().orElseThrow();

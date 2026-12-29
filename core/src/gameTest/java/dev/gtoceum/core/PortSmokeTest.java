@@ -106,6 +106,7 @@ public final class PortSmokeTest {
             tests.register(GtoceumCore.id("gregtech_fork"), GregTechForkTest::check);
             tests.register(GtoceumCore.id("mineralogy"), MineralogyTest::check);
             tests.register(GtoceumCore.id("chemistry_reactions"), ChemistryReactionTest::check);
+            tests.register(GtoceumCore.id("chemistry_cycles"), ReactorCyclesTest::check);
             tests.register(GtoceumCore.id("ars_fork"), helper -> {
                 if (ModList.get().isLoaded("ars_nouveau")) ArsForkTest.check(helper);
                 else helper.succeed();
