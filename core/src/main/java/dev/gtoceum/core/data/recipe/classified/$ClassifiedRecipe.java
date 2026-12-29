@@ -53,7 +53,7 @@ public final class $ClassifiedRecipe {
         Canner.init();
         cc.aoii.chemistry.recipe.Centrifugation.register(CoreChemistry.book());
         Centrifuge.init();
-        cc.aoii.chemistry.recipe.ChemicalBaths.register(CoreChemistry.book(), CoreReagents.INSTANCE);
+        cc.aoii.chemistry.recipe.ChemicalBaths.register(CoreChemistry.book());
         ChemicalBath.init();
         cc.aoii.chemistry.recipe.ChemicalReactions.register(CoreChemistry.book(), CoreReagents.INSTANCE);
         ChemicaRreactor.init();

@@ -16,7 +16,6 @@ import net.minecraft.world.item.Item;
 public enum CoreReagents implements
         Autoclaving.Inputs,
         BiochemicalReactions.Inputs,
-        ChemicalBaths.Inputs,
         ChemicalReactions.Inputs,
         Electroplating.Inputs,
         MembraneProcessing.Inputs,
@@ -51,10 +50,6 @@ public enum CoreReagents implements
         return GTOMaterials.ChargedCaesiumCeriumCobaltIndium;
     }
     @Override public MaterialRegistryEntry cosmicComputingMixture() { return GTOMaterials.CosmicComputingMixture; }
-    @Override public MaterialRegistryEntry cosmicCopperIKPBANanotubes() {
-        return GTOMaterials.CosmicCopperIKPBANanotubes;
-    }
-    @Override public MaterialRegistryEntry cosmicDustDispersant() { return GTOMaterials.CosmicDustDispersant; }
     @Override public MaterialRegistryEntry cosmicSuperconductor() { return GTOMaterials.CosmicSuperconductor; }
     @Override public MaterialRegistryEntry cryolite() { return GTOMaterials.Cryolite; }
     @Override public MaterialRegistryEntry cupriavidusNecator() { return GTOMaterials.CupriavidusNecator; }
@@ -80,7 +75,6 @@ public enum CoreReagents implements
         return GTOMaterials.InterfaceSupramolecularSelfAssemblyMFPC;
     }
     @Override public MaterialRegistryEntry lightQuarks() { return GTOMaterials.LightQuarks; }
-    @Override public MaterialRegistryEntry liquidStarlight() { return GTOMaterials.LiquidStarlight; }
     @Override public MaterialRegistryEntry metallochaperoneProtein() { return GTOMaterials.MetallochaperoneProtein; }
     @Override public MaterialRegistryEntry nanoAluminum() { return GTOMaterials.NanoAluminum; }
     @Override public MaterialRegistryEntry nanoGoldDepositedCarbonNanotube() {
@@ -100,7 +94,6 @@ public enum CoreReagents implements
     @Override public MaterialRegistryEntry protonPumpATPSynthase() { return GTOMaterials.ProtonPumpATPSynthase; }
     @Override public MaterialRegistryEntry quantanium() { return GTOMaterials.Quantanium; }
     @Override public MaterialRegistryEntry recycleBasicMFPC() { return GTOMaterials.RecycleBasicMFPC; }
-    @Override public MaterialRegistryEntry resonarium() { return GTOMaterials.Resonarium; }
     @Override public MaterialRegistryEntry solGelQDInterfaceModifiedMFPC() {
         return GTOMaterials.SolGelQDInterfaceModifiedMFPC;
     }
@@ -111,22 +104,10 @@ public enum CoreReagents implements
     @Override public MaterialRegistryEntry yeast() { return GTOMaterials.Yeast; }
 
     @Override public Item aerographene() { return GTOItems.AEROGRAPHENE.asItem(); }
-    @Override public Item blackDyeMasterbatch() { return GTOItems.BLACK_DYE_MASTERBATCH.asItem(); }
-    @Override public Item contaminatedPetriDish() { return GTOItems.CONTAMINATED_PETRI_DISH.asItem(); }
-    @Override public Item cyanDyeMasterbatch() { return GTOItems.CYAN_DYE_MASTERBATCH.asItem(); }
     @Override public Item hassiumSeedCrystal() { return GTOItems.HASSIUM_SEED_CRYSTAL.asItem(); }
-    @Override public Item highStrengthConcrete() { return GTOBlocks.HIGH_STRENGTH_CONCRETE.asItem(); }
     @Override public Item highlyReflectiveMirror() { return GTOItems.HIGHLY_REFLECTIVE_MIRROR.asItem(); }
-    @Override public Item magentaDyeMasterbatch() { return GTOItems.MAGENTA_DYE_MASTERBATCH.asItem(); }
     @Override public Item nafion() { return GTOItems.NAFION.asItem(); }
     @Override public Item opticalWafer() { return GTOItems.OPTICAL_WAFER.asItem(); }
     @Override public Item photonCarryingWafer() { return GTOItems.PHOTON_CARRYING_WAFER.asItem(); }
-    @Override public Item rawPhotonCarryingWafer() { return GTOItems.RAW_PHOTON_CARRYING_WAFER.asItem(); }
-    @Override public Item resonatingGem() { return GTOItems.RESONATING_GEM.asItem(); }
     @Override public Item sterilizedPetriDish() { return GTOItems.STERILIZED_PETRI_DISH.asItem(); }
-    @Override public Item whiteDyeMasterbatch() { return GTOItems.WHITE_DYE_MASTERBATCH.asItem(); }
-    @Override public Item wovenKevlar() { return GTOItems.WOVEN_KEVLAR.asItem(); }
-    @Override public Item xRayMirrorPlate() { return GTOItems.X_RAY_MIRROR_PLATE.asItem(); }
-    @Override public Item xRayWaveguide() { return GTOItems.X_RAY_WAVEGUIDE.asItem(); }
-    @Override public Item yellowDyeMasterbatch() { return GTOItems.YELLOW_DYE_MASTERBATCH.asItem(); }
 }

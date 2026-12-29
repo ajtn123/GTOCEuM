@@ -122,10 +122,10 @@ final class ChemistryCatalogTest {
         // authoring method shared by multiple batch types, so counting methods masks some regressions.
         var counts = catalog.plans().stream().collect(Collectors.groupingBy(
                 p -> p.batch().getClass().getSimpleName(), Collectors.counting()));
-        h.assertTrue(counts.equals(Map.of("Equation", 597L, "Recovery", 533L,
-                        "Formulation", soul ? 240L : 239L, "IsotopeSelection", 5L)),
+        h.assertTrue(counts.equals(Map.of("Equation", 616L, "Recovery", 536L,
+                        "Formulation", soul ? 261L : 260L, "IsotopeSelection", 5L)),
                 "Unexpected pack reaction batches " + counts);
-        h.assertTrue(catalog.routes(Equipment.REACTOR).size() == 361
+        h.assertTrue(catalog.routes(Equipment.REACTOR).size() == 380
                         && catalog.plans().stream().mapToInt(p -> p.distilleryCuts().size()).sum() == 265,
                 "Unexpected number of native large reactor copies or distillery cuts");
     }
@@ -464,6 +464,9 @@ final class ChemistryCatalogTest {
             case ORE -> TagPrefix.ore;
             case CRUSHED_ORE -> TagPrefix.crushed;
             case PURIFIED_ORE -> TagPrefix.crushedPurified;
+            case ROCK -> TagPrefix.rock;
+            case DYE -> TagPrefix.dye;
+            case FRAME -> TagPrefix.frameGt;
             case CATALYST -> ChemicalForms.CATALYST;
             case ROD -> TagPrefix.rod;
             case LONG_ROD -> TagPrefix.rodLong;

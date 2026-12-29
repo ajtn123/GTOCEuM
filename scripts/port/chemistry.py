@@ -457,10 +457,24 @@ CATALOG_REPLACEMENTS = {
         )
     },
     'classified/ChemicalBath.java': {
-        ('CHEMICAL_BATH_RECIPES', 'metal_residue_dust'),
-        ('CHEMICAL_BATH_RECIPES', 'naquadria_sulfate_dust'),
+        ('CHEMICAL_BATH_RECIPES', path) for path in (
+            'metal_residue_dust', 'naquadria_sulfate_dust', 'caesium_hydroxide_dust', 'glucose', 'end_stone',
+            'leached_turpentine', 'sculk_vein', 'netherrack', 'black_candle', 'ash_leaching_solution',
+            'fullerene_polymer_matrix_pulp_dust', 'platinum_sdb_resin_dust', 'petri_dish', 'kevlar_plate',
+            'photon_carrying_wafer', 'high_strength_concrete', 'resonating_gem', 'x_ray_waveguide', 'x_ray_mirror_plate',
+            'yellow_dye_masterbatch', 'blue_dye_masterbatch', 'red_dye_masterbatch', 'black_dye_masterbatch',
+            'white_dye_masterbatch', 'xenotime_copper_i_kpba_nanotubes_dust',
+        )
     },
     'classified/ChemicaRreactor.java': {
+        *(('CHEMICAL_RECIPES', path) for path in (
+            'butyl_lithium', 'propargyl_alcohol', 'propargyl_chloride', 'phosgene', 'carbon_tetrachloride',
+            'isochloropropane', 'benzyl_chloride', 'trimethylsilane', 'chlorosulfonic_acid', 'benzenesulfonic_acid',
+            'dibromomethylbenzene', 'hexadecyl_bromide', 'ctab_dust', 'sodium_tetrafluoroborate_dust',
+            'silver_tetrafluoroborate', 'nitronium_tetrafluoroborate_dust', 'benzenediazonium_tetrafluoroborate',
+            'phenylsodium', 'perfluorobenzene',
+        )),
+        ('LARGE_CHEMICAL_RECIPES', 'ethyl_trifluoroacetate'),
         ('CHEMICAL_RECIPES', 'nitrated_triniite_compound_solution'),
         ('CHEMICAL_RECIPES', 'actinium_oxalate_dust'),
         *(('CHEMICAL_RECIPES', path) for path in (

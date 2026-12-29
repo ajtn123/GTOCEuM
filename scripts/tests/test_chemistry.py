@@ -150,7 +150,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
     def test_catalog_groups_replace_their_old_fixed_builders_on_regeneration(self):
         groups = {
             'IndustrialCentrifuges': {'CENTRIFUGE': ('Centrifuge', 'CENTRIFUGE_RECIPES')},
-            'CeramicFeedstocks': {}, 'CeramicReactions': {}, 'BoardReactions': {},
+            'CeramicFeedstocks': {}, 'CeramicReactions': {}, 'BoardReactions': {}, 'HalogenIntermediates': {},
         }
         ceramic = {
             'REACTOR': ('ChemicaRreactor', 'CHEMICAL_RECIPES'),
@@ -176,6 +176,23 @@ class ChemistryIntegrationTests(unittest.TestCase):
             self.assertIn(('LARGE_CHEMICAL_RECIPES', 'bioware_printed_circuit_board' + suffix), reactor)
         for metal in ('sodium', 'potassium'):
             self.assertIn(('CHEMICAL_RECIPES', f'{metal}_ethylxanthate_dust'), reactor)
+
+    def test_mixed_reactor_loader_keeps_pack_neighbors_after_halogen_migration(self):
+        source = 'classified/ChemicaRreactor.java'
+        catalog = chemistry.CATALOG_REPLACEMENTS[source]
+        module = (ADDON / 'ChemicalReactions.java').read_text()
+        builders = set(chemistry.PROCESS_CALL.findall(module))
+        self.assertIn(('CHEMICAL_RECIPES', 'benzyl_chloride'), catalog)
+        self.assertIn(('LARGE_CHEMICAL_RECIPES', 'ethyl_trifluoroacetate'), catalog)
+        self.assertIn(('LARGE_CHEMICAL_RECIPES', 'optical_wafer'), builders)
+        self.assertIn(('CHEMICAL_RECIPES', 'acetylene'), builders)
+        self.assertIn('.outputItems(TagPrefix.dust, GTMaterials.CalciumHydroxide, 5)', module)
+        original = ''.join(f'        {kind}.recipeBuilder(CoreRecipes.id("{key}"))\n'
+                           '                .duration(20).EUt(7).save(CoreRecipes.output());\n'
+                           for kind, key in sorted(catalog | builders))
+        neighbors = (RECIPES / source).read_text()
+        self.assertIn(('CHEMICAL_RECIPES', 'titanium_50_tetrachloride'), chemistry.PACK_RECIPE.findall(neighbors))
+        self.assertEqual(chemistry.pack_recipes(source, original + neighbors), neighbors)
 
     def test_organic_families_do_not_keep_legacy_feed_ratios(self):
         source = 'classified/ChemicaRreactor.java'
@@ -280,6 +297,26 @@ class ChemistryIntegrationTests(unittest.TestCase):
             neighbors = (RECIPES / source).read_text()
             self.assertIn((machine, retained), chemistry.PACK_RECIPE.findall(neighbors))
             self.assertEqual(chemistry.pack_recipes(source, original + neighbors), neighbors)
+
+    def test_industrial_baths_keep_all_six_pack_exceptions(self):
+        source = 'classified/ChemicalBath.java'
+        self.assertNotIn(source, chemistry.RETIRED_LOADERS)
+        self.assertFalse(chemistry.needs_inputs('ChemicalBaths'))
+        self.assertNotIn('book.recipe(', (ADDON / 'ChemicalBaths.java').read_text())
+        baths = (ADDON.parent / 'reaction/IndustrialBaths.java').read_text()
+        paths = set(re.findall(r'CHEMICAL_BATHS\.run\(CHEMICAL_BATH, "(\w+)"', baths))
+        paths.update(f'{color}_dye_masterbatch' for color in ('yellow', 'blue', 'red', 'black', 'white'))
+        self.assertEqual(len(paths), 23)
+        paths.update(('metal_residue_dust', 'naquadria_sulfate_dust'))
+        self.assertEqual(chemistry.CATALOG_REPLACEMENTS[source], {('CHEMICAL_BATH_RECIPES', path) for path in paths})
+        original = ''.join(f'        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("{key}"))\n'
+                           '                .duration(20).EUt(7).save(CoreRecipes.output());\n'
+                           for key in sorted(paths))
+        neighbors = (RECIPES / source).read_text()
+        self.assertCountEqual([path for _, path in chemistry.PACK_RECIPE.findall(neighbors)],
+                              ('damascus_steel_dust', 'ender_obsidian', 'flawless_budding_quartz', 'eternity_catalyst',
+                               'scorching_cosmic_dust_dust', 'scorching_cosmic_duwst_dust'))
+        self.assertEqual(chemistry.pack_recipes(source, original + neighbors), neighbors)
 
     def test_reaction_furnace_and_its_wet_intermediates_have_one_owner(self):
         self.assertIn('classified/ReactionFurnace.java', chemistry.RETIRED_LOADERS)
