@@ -3,6 +3,7 @@ package dev.gtoceum.core;
 
 import cc.aoii.mineralogy.Mineralogy;
 import cc.aoii.mineralogy.NativeLayer;
+import com.gregtechceu.gtceu.api.block.OreBlock;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
@@ -18,6 +19,7 @@ import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.HarmonyMachine;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -78,21 +80,36 @@ final class SupplyAudit {
                     .noneMatch(body -> body != null && body.installed())) continue;
             supplied.add("fluid/" + BuiltInRegistries.FLUID.getKey(deposit.getStoredFluid()));
         }
+        var mined = new HashSet<OreBlock>();
         for (var entry : registry.lookupOrThrow(GTRegistries.Keys.ORE_VEIN).listElements().toList()) {
             var vein = entry.value();
             if (!entry.key().identifier().getNamespace().equals(Mineralogy.ID) ||
-                    vein.layer() instanceof NativeLayer) continue;
+                    vein.layer() instanceof NativeLayer || vein.weight() <= 0 || vein.density() <= 0 ||
+                    vein.veinGenerator() == null) continue;
             for (var dimension : vein.dimensionFilter()) {
                 var body = SpaceBody.of(dimension);
-                if (body == null || body == SpaceBody.EARTH || !body.installed()) continue;
+                boolean overworld = dimension.equals(Level.OVERWORLD);
+                if (!overworld && (body == null || body == SpaceBody.EARTH || !body.installed())) continue;
                 for (var part : vein.veinGenerator().getAllEntries()) {
-                    part.vein().right().stream().flatMap(mat -> OreGenerationProvider.get().oreBlocks(vein, mat))
-                            .forEach(block -> supplied.add(item(new ItemStack(block))));
+                    if (part.chance() <= 0) continue;
+                    var blocks = part.vein().right().stream()
+                            .flatMap(mat -> OreGenerationProvider.get().oreBlocks(vein, mat));
+                    if (overworld) {
+                        // Core minerals such as jasper also occur in ordinary Overworld veins.
+                        // Only count their actual primary drop, without Silk Touch or bonus dust.
+                        blocks.filter(OreBlock.class::isInstance).map(OreBlock.class::cast)
+                                .filter(ore -> ore.material.getResourceLocation().getNamespace().equals(GtoceumCore.ID))
+                                .filter(mined::add).forEach(ore -> supplied.add(BuiltInRegistries.ITEM.getKey(
+                                        MaterialLootTest.primaryDrop(helper.getLevel(), helper.absolutePos(BlockPos.ZERO),
+                                                ore)).toString()));
+                    } else {
+                        blocks.forEach(block -> supplied.add(item(new ItemStack(block))));
+                    }
                 }
             }
         }
         supplied.remove("");
-        GtoceumCore.LOGGER.info("Supply audit farm and planetary sources: {}", supplied.size());
+        GtoceumCore.LOGGER.info("Supply audit farm and mining sources: {}", supplied.size());
     }
 
     private static void resolve(List<Edge> pending, Set<String> supplied) {
