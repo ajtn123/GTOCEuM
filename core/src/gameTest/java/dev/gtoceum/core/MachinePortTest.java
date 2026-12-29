@@ -1481,13 +1481,6 @@ public final class MachinePortTest {
         unit.setChlorideTaken(250000);
         helper.assertTrue(Math.abs(unit.getSuccessChance() - 0.625) < 1e-9,
                 "A half level of extra chloride halves 20% five times, gave " + unit.getSuccessChance());
-        unit.setChlorideTaken(1000);
-        unit.afterWorking();
-        long waste = unit.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
-                .map(FluidHatchPartMachine.class::cast).filter(part -> part.tank.getHandlerIO() == IO.OUT)
-                .mapToLong(part -> part.tank.getFluidInTank(0).is(GTOMaterials.FlocculationWasteSolution.getFluid())
-                        ? part.tank.getFluidInTank(0).getAmount() : 0).sum();
-        helper.assertTrue(waste == 1000, "Flocculation must return the chloride dose as waste, got " + waste);
         helper.assertTrue(OzonationPurificationUnitMachine.ozoneChance(1020000) == 80,
                 "1,020,000 mB of ozone gives 80%");
         helper.assertTrue(OzonationPurificationUnitMachine.ozoneChance(0) == 0, "No ozone gives 0%");
@@ -1523,11 +1516,53 @@ public final class MachinePortTest {
             helper.assertTrue(plantWork.isWorking() && unitWork.isWorking(),
                     "Water that arrives in a unit starts the plant, " + plantWork.getBestFailureReason());
             power.changeEnergy(power.getEnergyCapacity());
-            // A plant that was just loaded has no units.
-            plant.getUnits().clear();
-        }).thenIdle(25).thenExecute(() -> helper.assertTrue(plantWork.getProgress() > 25 &&
-                Math.abs(plantWork.getProgress() - unitWork.getProgress()) <= 1, "A running unit follows its plant again, at " +
-                        unitWork.getProgress() + " of " + plantWork.getProgress())).thenSucceed();
+            // Drop the live link while preserving the saved plant address on the working unit.
+            unit.setOwnerUUID(UUID.randomUUID());
+            plant.linkUnits();
+            helper.assertTrue(!plant.getUnits().contains(unit), "A foreign unit must leave the active set");
+            unit.setOwnerUUID(owner);
+        }).thenIdle(25).thenExecute(() -> {
+            helper.assertTrue(plantWork.getProgress() > 25 && plantWork.getProgress() == unitWork.getProgress(),
+                    "The linked unit follows its plant again at " + unitWork.getProgress() + " of " + plantWork.getProgress());
+            var outputs = fluidHatches(unit, IO.OUT);
+            helper.assertTrue(outputs.size() == 1 && outputs.getFirst().tank.getTanks() == 1,
+                    "The previewed flocculator must support a single outlet");
+            var out = outputs.getFirst().tank;
+            unit.setChlorideTaken(1000);
+            plantWork.interruptRecipe();
+            helper.assertTrue(plantWork.isIdle() && unitWork.isIdle() && !unit.hasPendingOutputs()
+                            && out.getFluidInTank(0).isEmpty(), "Interrupting the plant must not finish a partial charge");
+
+            var water = WaterPurificationPlantMachine.grade(2);
+            hatch.tank.setFluidInTank(0, new FluidStack(water, 200));
+            helper.assertTrue(unit.prepare(512) == 400, "Prepare a detached charge");
+            unitWork.setupRecipe(unit.getPreparedRecipe());
+            unitWork.setProgress(1);
+            unit.setChlorideTaken(1000);
+            helper.assertTrue(plant.createCustomRecipe() == null && unitWork.isIdle() && !unit.hasPendingOutputs()
+                            && out.getFluidInTank(0).isEmpty(), "A new cycle must not settle an abandoned one-tick charge");
+
+            // A small chloride dose gives exactly zero chance of upgrading this 200 mB charge.
+            hatch.tank.setFluidInTank(0, new FluidStack(water, 200));
+            plantWork.findAndHandleRecipe();
+            helper.assertTrue(plantWork.isWorking() && unitWork.isWorking() && hatch.tank.getFluidInTank(0).isEmpty(),
+                    "A fresh plant cycle must pay for 200 mB");
+            unit.setChlorideTaken(1000);
+            plantWork.setProgress(plantWork.getMaxProgress() - 1);
+            plantWork.serverTick();
+            var waste = GTOMaterials.FlocculationWasteSolution.getFluid();
+            helper.assertTrue(plantWork.isIdle() && unitWork.isWaiting() && unit.hasPendingOutputs()
+                            && amount(outputs, waste) == 1000, "The single outlet takes waste and retains the water");
+            long energy = power.getEnergyStored();
+            unitWork.serverTick();
+            unitWork.onRecipeFinish();
+            helper.assertTrue(amount(outputs, waste) == 1000 && unit.hasPendingOutputs(), "Waste was paid out only once");
+            out.setFluidInTank(0, FluidStack.EMPTY);
+            unitWork.serverTick();
+            unitWork.serverTick();
+            helper.assertTrue(amount(outputs, water) == 180 && unitWork.isIdle() && !unit.hasPendingOutputs()
+                            && power.getEnergyStored() == energy, "Drain the exact remaining water without another charge");
+        }).thenSucceed();
     }
 
     private static List<FluidHatchPartMachine> fluidHatches(MultiblockControllerMachine machine, IO io) {
@@ -1563,17 +1598,21 @@ public final class MachinePortTest {
 
     /** The first two units take their boosting water only when the cycle starts. */
     private static void checkPurificationBoost(GameTestHelper helper) {
-        checkBoost(helper, (ClarifierPurificationUnitMachine) form(helper, MultiBlockB.CLARIFIER_PURIFICATION_UNIT.get(),
+        var clarifier = checkBoost(helper, (ClarifierPurificationUnitMachine) form(helper, MultiBlockB.CLARIFIER_PURIFICATION_UNIT.get(),
                 new BlockPos(16, 2, 1)), Fluids.WATER, 4, 900 / 16, 70, 100);
         int ozone = OzonationPurificationUnitMachine.ozoneChance(20000);
-        checkBoost(helper, (OzonationPurificationUnitMachine) form(helper, MultiBlockB.OZONATION_PURIFICATION_UNIT.get(),
+        var ozonation = checkBoost(helper, (OzonationPurificationUnitMachine) form(helper, MultiBlockB.OZONATION_PURIFICATION_UNIT.get(),
                 new BlockPos(16, 2, 16)), WaterPurificationPlantMachine.grade(1), 3, 900 / 4, ozone, ozone + 20);
-        helper.succeed();
+        helper.runAfterDelay(6, () -> {
+            clarifier.run();
+            ozonation.run();
+            helper.succeed();
+        });
     }
 
     /** A cycle of 10,000 mB of water, which gives 9,000 mB, with and without water of a higher grade. */
-    private static void checkBoost(GameTestHelper helper, WaterPurificationUnitMachine unit, Fluid water, int grade,
-                                   int boost, int plain, int boosted) {
+    private static Runnable checkBoost(GameTestHelper helper, WaterPurificationUnitMachine unit, Fluid water, int grade,
+                                       int boost, int plain, int boosted) {
         var name = unit.getClass().getSimpleName();
         helper.assertTrue(unit.isFormed(), name + " must form from its previewed blocks");
         var input = addHatch(unit, GTMachines.FLUID_IMPORT_HATCH_4X[GTValues.IV].get().getBlock());
@@ -1603,9 +1642,34 @@ public final class MachinePortTest {
         helper.assertTrue(unit.getRecipeLogic().isWorking() && amount(inputs, water) == 0 &&
                 amount(inputs, better) == 1000 - boost, name + " takes " + boost + " mB of boosting water at the start, left " +
                 amount(inputs, better));
-        unit.getRecipeLogic().onRecipeFinish();
-        helper.assertTrue(amount(outputs, water) + amount(outputs, WaterPurificationPlantMachine.grade(
-                water == Fluids.WATER ? 1 : 2)) == 9000, name + " gives 9,000 mB");
+        var work = unit.getRecipeLogic();
+        var rolled = com.gregtechceu.gtceu.api.recipe.RecipeHelper.getOutputFluids(work.getLastRecipe()).getFirst().copy();
+        fill(outputs, new FluidStack(Fluids.LAVA, 1));
+        work.setProgress(work.getMaxProgress());
+        work.onRecipeFinish();
+        work.serverTick();
+        helper.assertTrue(work.isWaiting() && unit.hasPendingOutputs() && rolled.getAmount() == 9000
+                        && amount(outputs, rolled.getFluid()) == 0, name + " holds the exact pre-rolled water");
+        var level = helper.getLevel();
+        var pos = unit.getBlockPos();
+        var state = unit.getBlockState();
+        var tag = unit.saveWithFullMetadata(level.registryAccess());
+        level.removeBlockEntity(pos);
+        var loaded = (WaterPurificationUnitMachine) net.minecraft.world.level.block.entity.BlockEntity.loadStatic(
+                pos, state, tag, level.registryAccess());
+        helper.assertTrue(loaded != null && loaded != unit, name + " restores a fresh unit from the paid save");
+        level.setBlockEntity(loaded);
+        return () -> {
+            helper.assertTrue(loaded.isFormed() && loaded.hasPendingOutputs() && loaded.prepare(eut) == 0,
+                    name + " keeps a blocked outlet after reload and refuses a second charge");
+            var drains = fluidHatches(loaded, IO.OUT);
+            var feeds = fluidHatches(loaded, IO.IN);
+            fill(drains, FluidStack.EMPTY);
+            for (int i = 0; i < 3; i++) loaded.getRecipeLogic().serverTick();
+            helper.assertTrue(loaded.getRecipeLogic().isIdle() && !loaded.hasPendingOutputs()
+                            && amount(drains, rolled.getFluid()) == 9000 && amount(feeds, better) == 1000 - boost
+                            && amount(feeds, water) == 0, name + " releases the original roll exactly once without a refill");
+        };
     }
 
     /**

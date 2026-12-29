@@ -7,6 +7,7 @@
 //   logic. GTOLib's wireless interactor is replaced by a search of the formed units within 32 blocks whose owner is
 //   the plant's or in its team. As there, a unit belongs to one plant.
 // - The link range shows as a sphere around the plant until it is switched off.
+// - Only a completed plant cycle settles its units. Interrupted work cannot release water.
 package dev.gtoceum.core.common.machine.multiblock.water;
 
 import cc.aoii.chemistry.machine.water.Purification;
@@ -170,6 +171,7 @@ public final class WaterPurificationPlantMachine extends ElectricMultiblockMachi
 
     @Override
     public @Nullable GTRecipe createCustomRecipe() {
+        if (!getRecipeLogic().isIdle()) return null;
         if (getEnergyContainer().getEnergyStored() < 1000) {
             idle(Component.translatable(INSUFFICIENT_ENERGY_BUFFER));
             return null;
@@ -192,9 +194,13 @@ public final class WaterPurificationPlantMachine extends ElectricMultiblockMachi
 
     @Override
     public boolean onWorking() {
-        if (getOffsetTimer() % 20 == 0) linkUnits();
-        treatment.tick(getRecipeLogic().getProgress());
-        return super.onWorking();
+        if (!super.onWorking()) return false;
+        // GT debits the tick before this callback and increments its counter immediately afterwards.
+        var logic = getRecipeLogic();
+        int paid = logic.getProgress() + 1;
+        if (getOffsetTimer() % 20 == 0 || paid == logic.getMaxProgress()) linkUnits();
+        treatment.tick(paid);
+        return true;
     }
 
     @Override
@@ -205,8 +211,12 @@ public final class WaterPurificationPlantMachine extends ElectricMultiblockMachi
 
     @Override
     public void afterWorking() {
+        var logic = getRecipeLogic();
+        boolean complete = logic.getLastRecipe() != null && logic.getMaxProgress() > 0 &&
+                logic.getProgress() >= logic.getMaxProgress();
         super.afterWorking();
-        treatment.finish();
+        if (complete) treatment.finish();
+        else treatment.abort();
     }
 
     @Override
