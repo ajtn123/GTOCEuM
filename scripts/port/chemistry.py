@@ -568,6 +568,7 @@ CATALOG_REPLACEMENTS = {
         )),
         *(('LARGE_CHEMICAL_RECIPES', path) for path in (
             'iridium_chloride_dust', 'trimethyltin_chloride', 'difluorobenzophenone_dust',
+            'well_mixed_ybcoxides',
             'phenylenedioxydiacetic_acid', 'diethylthiourea', 'dicarboxy_biphenyl_dust', 'acetylating_reagent',
             'benzophenanthrenylacetonitrile_dust', 'dihydroiodotetracene', 'tetracene_dust',
         )),

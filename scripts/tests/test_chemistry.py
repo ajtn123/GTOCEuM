@@ -201,6 +201,9 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertIn(('LARGE_CHEMICAL_RECIPES', 'lithium_niobate_nanoparticles_dust'), builders)
         self.assertIn(('LARGE_CHEMICAL_RECIPES', 'dichlorodicyanobenzoquinone'), builders)
         self.assertIn(('CHEMICAL_RECIPES', 'dichlorodicyanobenzoquinone_1'), catalog)
+        self.assertIn(('LARGE_CHEMICAL_RECIPES', 'well_mixed_ybcoxides'), catalog)
+        arc = (RECIPES / 'classified/ArcFurnace.java').read_text()
+        self.assertIn('.inputItems(TagPrefix.dust, GTOMaterials.WellMixedYbcOxides, 12)', arc)
         self.assertIn('.outputItems(TagPrefix.dust, GTMaterials.CalciumHydroxide, 5)', module)
         original = ''.join(f'        {kind}.recipeBuilder(CoreRecipes.id("{key}"))\n'
                            '                .duration(20).EUt(7).save(CoreRecipes.output());\n'
