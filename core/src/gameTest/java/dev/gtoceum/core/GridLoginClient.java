@@ -158,7 +158,9 @@ public final class GridLoginClient {
                         .toList());
             }
             if (skinIndex == 5 && skinTicks == 70) capture(mc, "jei-nanites");
-            if (skinTicks == (skinIndex == 5 ? 75 : 40)) mc.screen.onClose();
+            if (skinIndex == 5 && skinTicks == 75) ChemistryJeiClient.show();
+            if (skinIndex == 5 && skinTicks == 95) capture(mc, "jei-chemistry");
+            if (skinTicks == (skinIndex == 5 ? 100 : 40)) mc.screen.onClose();
             return true;
         }
         var pos = SkinFixture.position(mc.getUser().getName().equals("GridEast") ? 48 : 64, skinIndex);

@@ -28,6 +28,7 @@ SERVER_RESULTS = (
 # Each client logs these.
 SCREEN_RESULTS = (
     'Survival and creative inventory screens passed', 'ModularUI macerator passed', 'Three JEI nanite tabs passed',
+    'Chemistry JEI layouts and costs passed',
     'Survival HUD with extra health, armor, toughness and absorption passed',
     'BetterF3, global resources and bilingual Jade and fluid names passed',
     'Patchouli JEI recipe and usage shortcuts passed', 'Ars guidebook search passed',
@@ -44,7 +45,8 @@ SORT_KEYS = ('key_key.inventoryessentials.sort_inventory:key.keyboard.unknown',
              'key_key.invtweaks_sort_either.desc:key.mouse.middle')
 SCREENSHOTS = (
     'main-menu', 'pause-menu', 'issue-terminal', 'jei-search', 'jei-crafting', 'jei-brewing', 'jei-research',
-    'jei-nanites', 'grid-map', 'item-effects', 'item-effects-next', 'survival-hud', 'gt-macerator', 'village-trading',
+    'jei-nanites', 'jei-chemistry', 'grid-map', 'item-effects', 'item-effects-next', 'survival-hud', 'gt-macerator',
+    'village-trading',
     'xp-obelisk', 'inventory', 'creative-inventory', 'pattern-content', 'pattern-filtered', 'cable-interface',
     'cable-amount', 'tag-storage', 'tag-export', 'tag-browser', 'exchange-monitor', 'mana-export', 'mana-interface',
     'mana-processing', 'mana-encoded', 'better-p2p', *(f'skin-{index}' for index in range(6)))

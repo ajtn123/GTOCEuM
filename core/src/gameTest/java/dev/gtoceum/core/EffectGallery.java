@@ -35,6 +35,7 @@ import dev.gtoceum.core.common.machine.multiblock.part.maintenance.ModularHatchP
 import dev.gtoceum.core.common.machine.multiblock.water.WaterPurificationPlantMachine;
 import dev.gtoceum.core.common.machine.multiblock.water.WaterPurificationUnitMachine;
 import com.gregtechceu.gtceu.common.data.GTMachines;
+import com.gregtechceu.gtceu.common.data.machines.GTMultiMachines;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.Minecraft;
@@ -148,6 +149,10 @@ public final class EffectGallery {
             shot("window_unit", MultiBlockB.HIGH_ENERGY_LASER_PURIFICATION_UNIT, -4, 0, 1, 0, 0, 0),
             shot("window_clarifier", MultiBlockB.CLARIFIER_PURIFICATION_UNIT, -4, 0, 1, 0, 0, 0),
             shot("window_hatch", GTOMachines.MODULAR_CONFIGURATION_MAINTENANCE_HATCH, -4, 0, 1, 0, 0, 0),
+            window("chemistry_jei", () -> GTMachines.CHEMICAL_REACTOR[GTValues.LV].get()),
+            window("reactor_ulv", () -> GTOMachines.ULV_CHEMICAL_REACTOR[GTValues.ULV].get()),
+            window("reactor_lv", () -> GTMachines.CHEMICAL_REACTOR[GTValues.LV].get()),
+            window("reactor_large", GTMultiMachines.LARGE_CHEMICAL_REACTOR),
             window("slots", ArcadeMachines.SLOT_MACHINE), window("wide_slots", ArcadeMachines.WIDE_SLOT_MACHINE),
             window("just_get_10", ArcadeMachines.JUST_GET_10), window("2048", ArcadeMachines.GAME_2048),
             window("24", ArcadeMachines.GAME_24), window("number_puzzle", ArcadeMachines.NUMBER_PUZZLE),
@@ -224,7 +229,8 @@ public final class EffectGallery {
                 if (++waited > 600) throw new IllegalStateException(shot.name + " never reached the client " + machine);
                 return;
             }
-            work(machine);
+            boolean reactor = shot.name.startsWith("window_reactor_");
+            if (!reactor) work(machine);
             boolean window = shot.name.startsWith("window_");
             if (shot.name.startsWith("window_tip_")) {
                 if (settled == 20) mc.setScreen(new TipScreen(machine.getDefinition(), shot.name.endsWith("full")));
@@ -234,6 +240,8 @@ public final class EffectGallery {
                 serve(mc, settled == 20, shot.name.equals("window_bank"));
                 if (shot.name.equals("window_station_goods") && settled == 35) window(mc.screen).selectTab(3);
                 if (shot.name.startsWith("window_popup_") && settled == 35) popup(mc.screen);
+                if (shot.name.equals("window_chemistry_jei") && settled == 35) ChemistryJeiClient.show();
+                if (reactor) ChemistryJeiClient.controls(mc, settled);
             } else if (mc.screen != null) mc.setScreen(null);
             // Pictures wait for the terrain, which can take a while after a jump of a thousand blocks.
             if (missing(mc) > 0 || mc.levelRenderer.countRenderedSections() == 0 ||

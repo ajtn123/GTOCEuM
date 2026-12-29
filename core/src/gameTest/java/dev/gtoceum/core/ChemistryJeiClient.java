@@ -1,0 +1,246 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core;
+
+import appeng.client.integrations.jei.JEIPlugin;
+import brachy.modularui.api.IMuiScreen;
+import brachy.modularui.api.drawable.Text;
+import brachy.modularui.drawable.text.RichText;
+import brachy.modularui.widget.WidgetTree;
+import brachy.modularui.widgets.ButtonWidget;
+import brachy.modularui.widgets.TextWidget;
+import brachy.modularui.widgets.textfield.TextFieldWidget;
+import cc.aoii.chemistry.Chemistry;
+import cc.aoii.chemistry.machine.ChamberProgram;
+import cc.aoii.chemistry.machine.ChamberRecipeLogic;
+import cc.aoii.chemistry.machine.ProcessMachines;
+import cc.aoii.chemistry.reaction.OperatingWindow.Cost;
+import cc.aoii.chemistry.reaction.OperatingWindow.Limit;
+import cc.aoii.chemistry.reaction.OperatingWindow.Point;
+import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
+import com.gregtechceu.gtceu.api.recipe.gui.GTRecipeViewerWidget;
+import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
+import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
+import com.gregtechceu.gtceu.common.data.GTMachines;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import com.gregtechceu.gtceu.common.data.machines.GTMultiMachines;
+import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
+import com.gregtechceu.gtceu.integration.recipeviewer.jei.recipe.GTRecipeJEICategory;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
+import dev.gtoceum.core.common.data.GTOMachines;
+import dev.gtoceum.core.common.data.machines.MultiBlockA;
+import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import mezz.jei.api.neoforge.NeoForgeTypes;
+import mezz.jei.api.recipe.RecipeIngredientRole;
+import mezz.jei.api.runtime.IRecipesGui;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.fluids.FluidStack;
+
+import java.util.List;
+
+import static com.gregtechceu.gtceu.api.GTValues.*;
+import static mezz.jei.api.recipe.RecipeIngredientRole.*;
+
+/** Read the synchronized JEI recipes and build the same ModularUI layouts a player opens. */
+final class ChemistryJeiClient {
+    private ChemistryJeiClient() {}
+
+    /** Open the existing synced panel, enter custom targets and exercise its server-backed reset. */
+    static void controls(Minecraft mc, int ticks) {
+        if (ticks != 35 && ticks != 43 && ticks != 51 && ticks != 59) return;
+        if (!(mc.screen instanceof IMuiScreen wrapper)) throw new AssertionError("Missing reactor window " + mc.screen);
+        var ui = wrapper.screen();
+        var panel = ui.getPanelManager().getOpenPanel("reactor_settings");
+        if (ticks == 35) {
+            if (panel == null) press(ui.getMainPanel(), "K");
+            return;
+        }
+        if (panel == null) throw new AssertionError("Reactor K button did not open the settings");
+        var fields = WidgetTree.flatStreamBFS(panel).filter(TextFieldWidget.class::isInstance)
+                .map(TextFieldWidget.class::cast).toList();
+        if (fields.size() != 2 || !fields.stream().allMatch(TextFieldWidget::isNumbers))
+            throw new AssertionError("Expected two numeric temperature and pressure fields");
+        var targets = List.of("320", "300");
+        var actual = fields.stream().map(TextFieldWidget::getText).toList();
+        if (!actual.equals(ticks == 51 ? targets : List.of("0", "0")))
+            throw new AssertionError("Unexpected reactor targets " + actual + " at tick " + ticks);
+        if (ticks == 43) {
+            for (int i = 0; i < fields.size(); i++) {
+                fields.get(i).setText(targets.get(i));
+                fields.get(i).onRemoveFocus(ui.getContext());
+            }
+        } else if (ticks == 51) {
+            press(panel, label("gregtech_chemistry.reactor.defaults"));
+        }
+    }
+
+    private static void press(brachy.modularui.screen.ModularPanel<?> panel, String label) {
+        for (var child : WidgetTree.iterableBFS(panel)) {
+            if (child instanceof ButtonWidget<?> button && button.getOverlay() instanceof Text text
+                    && text.get().getString().equals(label)) {
+                button.onMousePressed(0);
+                return;
+            }
+        }
+        throw new AssertionError("Missing reactor button " + label);
+    }
+
+    static void show() {
+        catalysts(GTRecipeTypes.CHEMICAL_RECIPES, GTOMachines.ULV_CHEMICAL_REACTOR[ULV], GTMachines.CHEMICAL_REACTOR[LV]);
+        catalysts(GTRecipeTypes.LARGE_CHEMICAL_RECIPES, GTMultiMachines.LARGE_CHEMICAL_REACTOR,
+                MultiBlockA.CHEMICAL_PLANT, MultiBlockA.CHEMICAL_COMPLEX);
+        catalysts(ProcessMachines.RETORT, ProcessMachines.RETORTS[LV], ProcessMachines.RETORTS[MV]);
+        catalysts(ProcessMachines.EVAPORATOR, ProcessMachines.EVAPORATORS[LV], ProcessMachines.EVAPORATORS[MV],
+                ProcessMachines.EVAPORATORS[HV]);
+
+        var forward = reactor(GTRecipeTypes.CHEMICAL_RECIPES, false);
+        var reverse = reactor(GTRecipeTypes.CHEMICAL_RECIPES, true);
+        reactor(GTRecipeTypes.LARGE_CHEMICAL_RECIPES, false);
+        reactor(GTRecipeTypes.LARGE_CHEMICAL_RECIPES, true);
+        vessels();
+
+        var runtime = JEIPlugin.instance();
+        var type = GTRecipeJEICategory.TYPES.apply(GTRecipeTypes.CHEMICAL_RECIPES.getCategory());
+        runtime.getRecipesGui().showRecipes(runtime.getRecipeManager().getRecipeCategory(type),
+                List.of(forward, reverse), List.of());
+        if (!(Minecraft.getInstance().screen instanceof IRecipesGui)) throw new AssertionError("Missing reactor JEI page");
+        GtoceumCore.LOGGER.info("Chemistry JEI layouts and costs passed for four categories and seven recipes");
+    }
+
+    private static void catalysts(GTRecipeTypeEntry machine, MachineEntry<?>... expected) {
+        var type = GTRecipeJEICategory.TYPES.apply(machine.getCategory());
+        var catalysts = JEIPlugin.instance().getRecipeManager().createCraftingStationLookup(type)
+                .getItemStack().map(ItemStack::getItem).toList();
+        for (var entry : expected) {
+            if (!catalysts.contains(entry.asItem())) throw new AssertionError("Missing " + entry.getId() + " in " + type);
+        }
+    }
+
+    private static GTRecipe reactor(GTRecipeTypeEntry machine, boolean reverse) {
+        String path = reverse ? "nitrogen_dioxide_from_tetroxide" : "dinitrogen_tetroxide_from_dioxide";
+        var dioxide = GTMaterials.NitrogenDioxide.getFluid(2000);
+        var tetroxide = GTMaterials.DinitrogenTetroxide.getFluid(1000);
+        var page = page(machine, path, reverse ? 120 : 640);
+        page.item(CRAFTING_STATION, IntCircuitBehaviour.stack(reverse ? 22 : 2));
+        page.fluid(INPUT, reverse ? tetroxide : dioxide);
+        page.fluid(OUTPUT, reverse ? dioxide : tetroxide);
+
+        // Test recipes and uses of the same gas, independent of the unfiltered category lookup.
+        var runtime = JEIPlugin.instance();
+        var focus = runtime.getJeiHelpers().getFocusFactory().createFocus(reverse ? OUTPUT : INPUT,
+                NeoForgeTypes.FLUID_STACK, dioxide);
+        var type = GTRecipeJEICategory.TYPES.apply(machine.getCategory());
+        if (runtime.getRecipeManager().createRecipeLookup(type).limitFocus(List.of(focus)).get().noneMatch(page.job::equals))
+            throw new AssertionError("JEI focus cannot find " + page.job.id);
+
+        var automatic = reverse ? new Point(510, 100) : new Point(293, 600);
+        var direction = Component.translatable("gtoceum_core.chamber." + (reverse ? "reverse" : "forward"));
+        var title = label("gtoceum_core.chamber.plant", direction);
+        var window = reverse ? label("gregtech_chemistry.vessel.window", 360, 510, 100, 200)
+                : label("gregtech_chemistry.vessel.window", 293, 340, 250, 600);
+        var summary = machine == GTRecipeTypes.LARGE_CHEMICAL_RECIPES ? label("gregtech_chemistry.reactor.ptfe") : title;
+        page.tooltip(summary, title, window, label("gtoceum_core.chamber.standard", automatic.kelvin(), automatic.kpa()));
+
+        var program = ChamberRecipeLogic.program(page.job);
+        var rating = ChamberProgram.plantRating(1600);
+        var rated = new Cost(page.job.duration, Math.toIntExact(page.job.getInputEUt().getTotalEU()));
+        var best = program.preview(rating, 0, 0, V[LV], rated);
+        var changed = reverse ? program.preview(rating, 510, 80, V[LV], rated)
+                : program.preview(rating, 340, 250, V[LV], rated);
+        var blocked = program.preview(rating, 0, 0, V[ULV], rated);
+        if (!automatic.equals(best.point()) || !rated.equals(best.cost())
+                || !(reverse ? new Cost(114, 30) : new Cost(960, 15)).equals(changed.cost())
+                || blocked.limit() != Limit.VOLTAGE || blocked.cost() != null)
+            throw new AssertionError("Incorrect automatic, modified or blocked quote for " + page.job.id);
+        return page.job;
+    }
+
+    private static void vessels() {
+        var calcite = ChemicalHelper.get(TagPrefix.dust, GTMaterials.Calcite, 5);
+        var lime = ChemicalHelper.get(TagPrefix.dust, GTMaterials.Quicklime, 2);
+        var gas = GTMaterials.CarbonDioxide.getFluid(1000);
+        var hot = page(ProcessMachines.RETORT, "quicklime_from_calcite", 100);
+        hot.item(INPUT, calcite);
+        hot.item(OUTPUT, lime);
+        hot.fluid(OUTPUT, gas);
+        hot.tooltip(label("gregtech_chemistry.vessel.window", 1050, 1600, 100, 200),
+                fastest(LV, 1350, 100), fastest(MV, 1600, 100));
+
+        var cold = page(ProcessMachines.RETORT, "calcite_from_quicklime", 50);
+        cold.item(INPUT, lime);
+        cold.fluid(INPUT, gas);
+        cold.item(OUTPUT, calcite);
+        cold.tooltip(label("gregtech_chemistry.vessel.window", 350, 650, 200, 600),
+                fastest(LV, 650, 300), fastest(MV, 650, 600));
+
+        var salt = page(ProcessMachines.EVAPORATOR, "salt_crystals", 140);
+        salt.fluid(INPUT, GTMaterials.SaltWater.getFluid(2000));
+        salt.fluid(OUTPUT, GTMaterials.DistilledWater.getFluid(1000));
+        salt.fluid(OUTPUT, GTRegistries.MATERIALS.getValue(Chemistry.id("salt_crystal_slurry")).getFluid(1000));
+        salt.tooltip(label("gregtech_chemistry.vessel.window", 365, 450, 60, 140),
+                fastest(LV, 450, 60), fastest(MV, 450, 60), fastest(HV, 450, 60));
+    }
+
+    private static String fastest(int tier, int kelvin, int kpa) {
+        return label("gregtech_chemistry.vessel.fastest", VNF[tier], kelvin, kpa);
+    }
+
+    private static String label(String key, Object... args) {
+        if (!I18n.exists(key)) throw new AssertionError("Missing translation for " + key);
+        return Component.translatable(key, args).getString();
+    }
+
+    private static Page page(GTRecipeTypeEntry machine, String path, int ticks) {
+        var runtime = JEIPlugin.instance();
+        var manager = runtime.getRecipeManager();
+        var type = GTRecipeJEICategory.TYPES.apply(machine.getCategory());
+        var id = machine.get().id.withSuffix("/" + path);
+        var matches = manager.createRecipeLookup(type).get().filter(job -> id.equals(job.id)).toList();
+        if (matches.size() != 1) throw new AssertionError("JEI has " + matches.size() + " entries for " + id);
+        var job = matches.getFirst();
+        if (job.recipeCategory != machine.getCategory() || job.duration != ticks || job.getInputEUt().getTotalEU() != 30)
+            throw new AssertionError("Incorrect JEI category or rated cost for " + id);
+        var layout = manager.createRecipeLayoutDrawable(manager.getRecipeCategory(type), job,
+                runtime.getJeiHelpers().getFocusFactory().getEmptyFocusGroup())
+                .orElseThrow(() -> new AssertionError("JEI could not lay out " + id));
+        var view = new GTRecipeViewerWidget(job);
+        var total = WidgetTree.findFirstWithNameNullable(view, "max_eu");
+        long energy = RecipeHelper.applyDurationMultiplier(job).duration * 30L;
+        if (!(total instanceof TextWidget<?> text)
+                || !text.getKey().getString().equals(label("gtceu.recipe.total", FormattingUtil.formatNumbers(energy))))
+            throw new AssertionError("Incorrect displayed total EU for " + id);
+        return new Page(job, layout.getRecipeSlotsView(), view);
+    }
+
+    private record Page(GTRecipe job, IRecipeSlotsView slots, GTRecipeViewerWidget view) {
+        void item(RecipeIngredientRole role, ItemStack stack) {
+            if (stack.isEmpty() || slots.getSlotViews(role).stream().flatMap(s -> s.getItemStacks())
+                    .noneMatch(s -> ItemStack.matches(s, stack)))
+                throw new AssertionError("Missing " + role + " " + stack + " in " + job.id);
+        }
+
+        void fluid(RecipeIngredientRole role, FluidStack fluid) {
+            if (fluid.isEmpty() || slots.getSlotViews(role).stream().flatMap(s -> s.getIngredients(NeoForgeTypes.FLUID_STACK))
+                    .noneMatch(s -> FluidStack.matches(s, fluid)))
+                throw new AssertionError("Missing " + role + " " + fluid + " in " + job.id);
+        }
+
+        void tooltip(String summary, String... lines) {
+            for (var child : view.textComponents.getChildren()) {
+                if (!(child instanceof TextWidget<?> row) || !row.getKey().getString().equals(summary)
+                        || !row.hasTooltip() || !(row.getTooltip().getRichText() instanceof RichText rich)) continue;
+                var actual = rich.getAsText().stream().flatMap(line -> line.left().stream()).map(Component::getString).toList();
+                if (actual.containsAll(List.of(lines))) return;
+                throw new AssertionError("Incorrect JEI hints for " + job.id + " " + actual);
+            }
+            throw new AssertionError("Missing JEI settings for " + job.id + " " + summary);
+        }
+    }
+}
