@@ -147,6 +147,7 @@ final class ChemistryJeiClient {
         var rows = chamberRows(panel);
         return rows.contains(label("gtoceum_core.chamber.locked", ChamberPanelFixture.RECIPE.replace('_', ' ')))
                 && rows.contains(label("gtoceum_core.chamber.gas_needed", 1000))
+                && rows.contains(label("gtoceum_core.chamber.job_cost", 2, 640, "38400"))
                 && rows.stream().anyMatch(row -> row.endsWith(label("gtoceum_core.chamber.point", 293, 600)));
     }
 
@@ -189,18 +190,22 @@ final class ChemistryJeiClient {
             String locked = label(KEY + "locked", ChamberPanelFixture.RECIPE.replace('_', ' '));
             boolean complex = fixture == ChamberPanelFixture.COMPLEX;
             var reactor = GTRecipeTypes.LARGE_CHEMICAL_RECIPES.get().getName();
+            var gas = GTMaterials.NitrogenDioxide.getFluid(1).getHoverName();
+            String limit = label(KEY + "feed_limit", gas, 1);
+            String residue = label(KEY + "residual", 1, Component.translatable(KEY + "fluid", 500, gas));
             if (!rows.contains(title)) return false;
             switch (step) {
                 case SELECT, RESELECT -> {
-                    if (!rows.contains(automatic) || rows.contains(locked)) return false;
+                    if (!rows.contains(automatic) || rows.contains(locked) || rows.contains(residue)) return false;
                     if (complex && (!rows.contains(label(KEY + "follow", reactor))
                             || !rows.contains(label(KEY + "unlinked")))) return false;
                     press(panel, label(KEY + "select"));
                     step = step == Step.SELECT ? Step.CLEAR : Step.EDIT;
                 }
                 case CLEAR, EDIT -> {
-                    if (!rows.contains(locked) || !rows.contains(label("gregtech_chemistry.vessel.preview", 640, 30)))
-                        return false;
+                    if (!rows.containsAll(List.of(locked, limit, residue,
+                            label("gregtech_chemistry.vessel.preview", 640, 30),
+                            label(KEY + "requested_cost", 1, 640, "30", "19200")))) return false;
                     if (step == Step.CLEAR) {
                         press(panel, label(KEY + "clear"));
                         step = Step.RESELECT;
@@ -227,7 +232,10 @@ final class ChemistryJeiClient {
                 case PRICE -> {
                     if (!rows.containsAll(List.of(locked, label(KEY + "next", Component.translatable(KEY + "forward"),
                             340, 250), label("gregtech_chemistry.vessel.preview", 960, 15),
+                            label(KEY + "requested_cost", 2, 960, "30", "28800"),
                             label(KEY + "gas_target", 2, 300)))) return false;
+                    if (rows.contains(limit) || rows.contains(residue) || !rows.contains(complex
+                            ? label(KEY + "stock_unknown") : label(KEY + "feed_limit", gas, 0))) return false;
                     if (complex && (!rows.contains(label(KEY + "pinned", reactor))
                             || !rows.contains(label(KEY + "from", "A")))) return false;
                     toggle(panel, "run_off");

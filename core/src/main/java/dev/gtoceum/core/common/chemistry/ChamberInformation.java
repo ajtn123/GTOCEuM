@@ -15,6 +15,7 @@ import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import net.minecraft.network.chat.Component;
 
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -72,6 +73,27 @@ public final class ChamberInformation {
         if (!supported) rows.add(Component.translatable(KEY + "coil", logic.heatLimit(), range.minKelvin()));
         else if (!best.equals(next.point())) rows.add(automatic(best));
         return rows;
+    }
+
+    /** The next request is a base quote. Only the admitted job knows its final parallel count and overclocks. */
+    public static Component requestedCost(ChamberRecipeLogic logic, int slot) {
+        var recipe = logic.nextTemplate(slot);
+        if (recipe == null || recipe.recipeType != logic.programType(slot)) return null;
+        var preview = logic.preview(slot);
+        if (preview != null && preview.limit() != Limit.NONE) return null;
+        int ticks = preview == null ? recipe.duration : preview.cost().ticks();
+        int count = logic.requested(slot);
+        var charge = recipe.getInputEUt();
+        if (preview != null) charge = charge.withVoltage(preview.cost().euPerTick());
+        var draw = BigInteger.valueOf(charge.getTotalEU()).multiply(BigInteger.valueOf(count));
+        return Component.translatable(KEY + "requested_cost", count, ticks, draw.toString(),
+                draw.multiply(BigInteger.valueOf(ticks)).toString());
+    }
+
+    public static Component paidCost(GTRecipe job) {
+        if (job == null) return null;
+        var total = BigInteger.valueOf(job.getInputEUt().getTotalEU()).multiply(BigInteger.valueOf(job.duration));
+        return Component.translatable(KEY + "job_cost", job.parallels, job.duration, total.toString());
     }
 
     static Component outputs(GTRecipe job) {

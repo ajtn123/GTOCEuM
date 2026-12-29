@@ -13,6 +13,7 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.chemistry.ChamberCharge;
+import dev.gtoceum.core.common.chemistry.ChamberStock;
 import dev.gtoceum.core.common.chemistry.ChemicalPlantMachine;
 import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.machines.MultiBlockA;
@@ -93,6 +94,8 @@ public final class ChamberProductsTest {
         plant.getEnergyContainer().changeEnergy(plant.getEnergyContainer().getEnergyCapacity());
         logic.selectRecipe(0, false);
         logic.selectRecipe(1, false);
+        catalystUses(0, silver, 1);
+        catalystUses(1, silver, 1);
         var panel = quote.get();
         test.assertTrue(panel.size() == 3 && row(panel, "feed").getSiblings().size() == 3
                         && row(panel, "catalysts").getSiblings().equals(List.of(silver.getHoverName()))
@@ -106,12 +109,15 @@ public final class ChamberProductsTest {
         int waiting = 1 - first;
         run(3);
         logic.findAndHandleRecipe();
+        catalystUses(waiting, silver, 0);
         test.assertTrue(logic.elapsed(first) == 3 && logic.batch(waiting) == null && tray.getStackInSlot(0).isEmpty()
                         && feed.tank.getFluidInTank(0).getAmount() == 1000 && feed.tank.getFluidInTank(1).getAmount() == 1000,
                 "A single remaining catalyst use must pay exactly one chamber and leave the other feeds intact");
         logic.setSharedOutputs(first, false);
         test.assertTrue(tray.insertItem(0, silver, false).isEmpty(), "Could not replace the spent catalyst");
+        catalystUses(waiting, silver, silver.getMaxDamage());
         logic.findAndHandleRecipe();
+        catalystUses(waiting, silver, silver.getMaxDamage() - 1);
         test.assertTrue(logic.batch(waiting) != null && feed.tank.isEmpty() && tray.getStackInSlot(0).getDamageValue() == 1,
                 "Only the waiting chamber may use the replacement");
         run(logic.batch(waiting).duration + 2);
@@ -124,6 +130,13 @@ public final class ChamberProductsTest {
         test.assertTrue(logic.batch(first) == null && tray.getStackInSlot(0).getDamageValue() == 1
                         && FactoryLines.stored(plant, GTMaterials.Formaldehyde.getFluid(1)) == 2000,
                 "Retrying a held product spent the catalyst again or lost the charge");
+    }
+
+    private void catalystUses(int slot, ItemStack catalyst, long remaining) {
+        var stock = ChamberStock.describe(logic, slot);
+        var life = Component.translatable("gtoceum_core.chamber.catalyst_life", catalyst.getHoverName(), remaining);
+        test.assertTrue(stock.contains(Component.empty().append(life)),
+                "Expected " + remaining + " tray uses on " + slot + ", got " + stock);
     }
 
     @SuppressWarnings("unchecked")
@@ -157,6 +170,12 @@ public final class ChamberProductsTest {
         // Start at the boundary of GT's fractional chance accumulator. The next two charges must
         // produce a hit and a miss in scheduler order, independently of the server's random seed.
         itemChances().put(ItemRecipeCapability.CAP.of(ash.content()), ash.maxChance() - ash.chance());
+        var preview = ChamberStock.describe(logic, 0);
+        test.assertTrue(preview.equals(ChamberStock.describe(logic, 1)) && itemChances().size() == 1
+                        && itemChances().containsValue(ash.maxChance() - ash.chance())
+                        && feed.tank.getFluidInTank(0).getAmount() == 4000
+                        && bus.getInventory().storage.getStackInSlot(0).getCount() == 2,
+                "Reading two stock panels must not spend the same stock or advance the shared ash counter");
         logic.findAndHandleRecipe();
         test.assertTrue(logic.batch(0) != null && logic.batch(1) != null && feed.tank.isEmpty()
                         && bus.getInventory().storage.getStackInSlot(0).isEmpty(), "Both coal orders must be paid");

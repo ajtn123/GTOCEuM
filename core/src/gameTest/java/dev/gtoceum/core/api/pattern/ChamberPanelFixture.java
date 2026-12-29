@@ -46,7 +46,9 @@ public enum ChamberPanelFixture {
         // Pause before supplying a shared feed so no other chamber can take the first charge.
         for (int i = 0; i < logic.installed(); i++) logic.setEnabled(i, false);
         FactoryLines.bus(plant, IV, IO.IN).getCircuitSlot().setCurrentCircuit(2);
-        inlet(plant).tank.setFluidInTank(0, GTMaterials.NitrogenDioxide.getFluid(2000));
+        // An incomplete second charge makes the capacity and the predicted residue observable.
+        inlet(plant).tank.setFluidInTank(0, GTMaterials.NitrogenDioxide.getFluid(2500));
+        plant.getEnergyContainer().changeEnergy(10000);
         return plant;
     }
 
@@ -69,7 +71,8 @@ public enum ChamberPanelFixture {
                     || logic.sharedOutputs(i) == (edited && this == COMPLEX) || logic.mode(i) != link || logic.source(i) != link)
                 throw new AssertionError("Unexpected server settings on " + this + " chamber " + (char) ('A' + i));
         }
-        if (!FluidStack.matches(inlet(plant).tank.getFluidInTank(0), GTMaterials.NitrogenDioxide.getFluid(2000)))
-            throw new AssertionError("Editing a paused chamber consumed its feed");
+        if (!FluidStack.matches(inlet(plant).tank.getFluidInTank(0), GTMaterials.NitrogenDioxide.getFluid(2500))
+                || plant.getEnergyContainer().getEnergyStored() != 10000 || logic.reservedNitrogen() != 0)
+            throw new AssertionError("Editing a paused chamber changed feed, power or reserved nitrogen");
     }
 }

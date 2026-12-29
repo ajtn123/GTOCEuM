@@ -315,6 +315,12 @@ gtoceum_core:
     feed: One batch takes %s
     retain: Keep in place · %s
     catalysts: One use each in the catalyst hatch · %s
+    feed_limit: "Feed limit · %s · ×%s"
+    residual: "Left after ×%s · %s"
+    catalyst_life: "%s · %s uses left in tray"
+    stock_unknown: Exact feed count unavailable
+    requested_cost: "Base at ×%s · %s t · %s EU/t · %s EU"
+    job_cost: "Job total ×%s · %s t · %s EU"
     circuit: Circuit %s
     rolls: Possible returns per batch · %s
     rate: "%s (%s/%s)"
@@ -344,7 +350,7 @@ gtoceum_core:
     temperature_hint: 293–1600 K within the installed coil limit. Enter 0 for automatic heat.
     pressure: Pressure (kPa)
     pressure_hint: 100–600 kPa absolute. Vacuum recipes also accept 20–99 kPa. Each extra batch reserves 2 mB of high-pressure nitrogen per kPa above 100.
-    settings: Set either control to 0 for its fastest standard setting without a vacuum pump. Base cost is for one batch before coil discounts, overclocking and parallel work. Changes apply to the next batch.
+    settings: Set either control to 0 for the fastest setting without a pump. Feed counts use shared stock where enabled. Other jobs can use it first. Base costs exclude discounts and overclocks. Changes apply to the next batch.
     state:
       missing: Pipe required
       paused: Paused

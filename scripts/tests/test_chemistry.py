@@ -868,6 +868,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
         expected = {'state.' + state.strip().lower() for state in states}
         panel = (CORE_JAVA / 'common/chemistry/ChamberPanel.java').read_text()
         panel += (CORE_JAVA / 'common/chemistry/ChamberInformation.java').read_text()
+        panel += (CORE_JAVA / 'common/chemistry/ChamberStock.java').read_text()
         charge = (CORE_JAVA / 'common/chemistry/ChamberCharge.java').read_text()
         panel += charge
         expected.update(re.findall(r'line\(result, "(\w+)",', charge))

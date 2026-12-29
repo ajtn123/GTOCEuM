@@ -80,6 +80,7 @@ final class ChamberPanel {
                     })));
         }
         list.child(SyncedText.line(sync, "batch", () -> current(logic.batch(slot))));
+        list.child(SyncedText.line(sync, "job_cost", () -> ChamberInformation.paidCost(logic.batch(slot))));
         list.child(SyncedText.line(sync, "reservoir", () -> reservoir(logic)));
         list.child(SyncedText.line(sync, "gas_needed", () -> logic.requiredNitrogen(slot) == 0 ? null
                 : Component.translatable(KEY + "gas_needed", logic.requiredNitrogen(slot))));
@@ -97,6 +98,10 @@ final class ChamberPanel {
                 .child(action(sync, "clear", () -> logic.selectRecipe(slot, true))));
         list.child(SyncedText.line(sync, "limit", () -> reason(logic, slot)));
         for (var line : SyncedText.lines(sync, "preview", 6, () -> ChamberInformation.preview(logic, slot))) {
+            list.child(line);
+        }
+        list.child(SyncedText.line(sync, "requested_cost", () -> ChamberInformation.requestedCost(logic, slot)));
+        for (var line : SyncedText.lines(sync, "stock", ChamberStock.LINES, new ChamberStock(logic, slot))) {
             list.child(line);
         }
         for (var line : SyncedText.lines(sync, "charge", ChamberCharge.LINES, new ChamberCharge(logic, slot))) {

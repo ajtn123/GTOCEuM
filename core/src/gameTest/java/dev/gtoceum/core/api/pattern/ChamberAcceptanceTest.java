@@ -12,12 +12,15 @@ import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.DualHatchPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
+import dev.gtoceum.core.common.chemistry.ChamberInformation;
+import dev.gtoceum.core.common.chemistry.ChamberStock;
 import dev.gtoceum.core.common.chemistry.ChemicalPlantMachine;
 import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.machines.MultiBlockA;
 import dev.gtoceum.core.common.machine.steam.SteamVacuumPumpMachine;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -238,12 +241,33 @@ public final class ChamberAcceptanceTest {
         logic.selectRecipe(0, false);
         test.assertTrue(dimer.endsWith("/dinitrogen_tetroxide_from_dioxide") && acid.endsWith("/fuming_nitric_acid")
                         && logic.lock(0).equals(dimer), "Expected a stable two-recipe cycle, got " + dimer + " and " + acid);
+        var gas = GTMaterials.NitrogenDioxide.getFluid(1).getHoverName();
+        var residue = Component.translatable("gtoceum_core.chamber.fluid", 1000L, gas);
+        test.assertTrue(ChamberStock.describe(logic, 0).contains(
+                        Component.translatable("gtoceum_core.chamber.residual", 1L, residue)),
+                "The locked reaction must leave one bucket of its limiting feed");
+        in[0].setPaintingColor(logic.color(1).getMapColor().col);
+        test.assertTrue(ChamberStock.describe(logic, 0).contains(
+                        Component.translatable("gtoceum_core.chamber.feed_limit", gas, 0L)),
+                "A repaint must immediately remove another chamber's feed from the quote");
+        in[0].setPaintingColor(logic.color(0).getMapColor().col);
         logic.findAndHandleRecipe();
         var paid = logic.batch(0);
         test.assertTrue(paid != null && paid.id.toString().equals(dimer) && logic.elapsed(0) == 0
                         && tank.getFluidInTank(0).getAmount() == 1000 && tank.getFluidInTank(1).getAmount() == 1000,
                 "Locking dimerization must take just two buckets of gas");
         run(1, 30);
+        logic.setRequested(0, 2);
+        logic.setKelvin(0, 340);
+        logic.setKpa(0, 250);
+        test.assertTrue(Component.translatable("gtoceum_core.chamber.requested_cost", 2, 960, "30", "28800")
+                        .equals(ChamberInformation.requestedCost(logic, 0)) &&
+                        Component.translatable("gtoceum_core.chamber.job_cost", 1, 640, "19200")
+                                .equals(ChamberInformation.paidCost(logic.batch(0))) && logic.reservedNitrogen() == 0,
+                "Editing the next setpoint must not reprice the paid charge or reserve service gas");
+        logic.setRequested(0, 1);
+        logic.setKelvin(0, 293);
+        logic.setKpa(0, 600);
         logic.selectRecipe(0, false);
         test.assertTrue(logic.lock(0).equals(acid) && logic.batch(0) == paid && logic.elapsed(0) == 1,
                 "Changing the next selection rewrote the paid batch");
@@ -421,7 +445,14 @@ public final class ChamberAcceptanceTest {
         logic.setRequested(1, 2);
         logic.selectRecipe(1, false);
         test.assertTrue(logic.lock(1).endsWith("/nitrogen_dioxide_from_tetroxide"), "Link B to A's paid product");
+        var feed = GTMaterials.DinitrogenTetroxide.getFluid(1).getHoverName();
+        test.assertTrue(ChamberStock.describe(logic, 1).contains(
+                        Component.translatable("gtoceum_core.chamber.feed_limit", feed, 2L)),
+                "B must count A's linked product exactly once");
         collect(0, GTMaterials.DinitrogenTetroxide.getFluid(2000));
+        test.assertTrue(ChamberStock.describe(logic, 1).contains(
+                        Component.translatable("gtoceum_core.chamber.feed_limit", feed, 0L)),
+                "B must no longer see the product withdrawn by the pipe");
         logic.findAndHandleRecipe();
         test.assertTrue(logic.batch(1) == null && out[1].tank.isEmpty(), "The pipe already owns the first batch");
         forward(0, 2);

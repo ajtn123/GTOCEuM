@@ -316,6 +316,12 @@ gtoceum_core:
     feed: 每批消耗%s
     retain: 保留不消耗 · %s
     catalysts: 催化剂仓中各消耗一次耐久 · %s
+    feed_limit: "原料上限 · %s · ×%s"
+    residual: "×%s 后剩余 · %s"
+    catalyst_life: "%s · 仓内还可使用 %s 次"
+    stock_unknown: 无法精确统计原料
+    requested_cost: "×%s 基础能耗 · %s 刻 · %s EU/t · %s EU"
+    job_cost: "当前任务合计 ×%s · %s 刻 · %s EU"
     circuit: 电路配置 %s
     rolls: 每批可能产出 · %s
     rate: "%s（%s/%s）"
@@ -344,7 +350,7 @@ gtoceum_core:
     temperature_hint: 293–1600 K，受线圈温度限制。输入 0 自动调温。
     pressure: 压强（kPa）
     pressure_hint: 绝对压强 100–600 kPa。支持抽真空的配方还可设为 20–99 kPa。超过 100 kPa 的部分，每升高 1 kPa，每多并行一批需预留 2 mB 高压氮气。
-    settings: 温度或压强设为 0 时，该项自动取无需真空泵的最快设置。基础耗时和功率按单批计算，未计入线圈节能、超频和并行。更改从下一批起生效。
+    settings: 温度或压强设为 0 时，该项自动取无需真空泵的最快设置。开启共用输入时，统计的原料可能被其他任务先用掉。基础能耗未计入节能和超频。更改从下一批起生效。
     state:
       missing: 需要高压管道
       paused: 已暂停
