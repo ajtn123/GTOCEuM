@@ -6,14 +6,19 @@ import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.addon.ChemistryProvider;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
+import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.CoilWorkableElectricMultiblockMachine;
+import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
+import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableItemStackHandler;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
+import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
 import com.gregtechceu.gtceu.data.RecyclingMaterials;
 import com.gregtechceu.gtceu.gametest.framework.GameTest;
 import com.gregtechceu.gtceu.gametest.framework.GameTestHolder;
@@ -25,7 +30,9 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.fluids.FluidStack;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -42,8 +49,123 @@ public final class StandaloneRoutes {
                 .thenExecute(() -> {
                     reload.join();
                     export(helper, "after");
-                    if (Boolean.getBoolean("gtoceum.smoke.chemistry")) heatedReactor(helper);
+                    if (Boolean.getBoolean("gtoceum.smoke.chemistry")) {
+                        heatedReactor(helper);
+                        processPlant(helper);
+                        cell(helper);
+                    }
                 }).thenSucceed();
+    }
+
+    /** Replace the previous build in the same 3x3x3 footprint, retaining no controller or inventory. */
+    private static WorkableElectricMultiblockMachine lined(GameTestHelper test, BlockPos pos, boolean cell) {
+        var level = test.getLevel();
+        for (var at : BlockPos.betweenClosed(pos.offset(-1, -1, 0), pos.offset(1, 1, 2))) {
+            level.setBlockAndUpdate(at, Blocks.AIR.defaultBlockState());
+        }
+        String id = cell ? "electrochemical_cell" : "process_plant";
+        var block = BuiltInRegistries.BLOCK.getValue(Identifier.parse("gregtech_chemistry:" + id));
+        level.setBlockAndUpdate(pos, block.defaultBlockState());
+        var host = (WorkableElectricMultiblockMachine) MetaMachine.getMachine(level, pos);
+        host.setFrontFacing(Direction.NORTH);
+        var ports = new ArrayList<>(List.of(GTMachines.FLUID_IMPORT_HATCH[GTValues.HV].get().getBlock(),
+                GTMachines.FLUID_EXPORT_HATCH[GTValues.HV].get().getBlock(),
+                GTMachines.ITEM_EXPORT_BUS[GTValues.HV].get().getBlock(),
+                GTMachines.ITEM_IMPORT_BUS[GTValues.HV].get().getBlock(),
+                GTMachines.ENERGY_INPUT_HATCH[GTValues.LV].get().getBlock(),
+                GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock()));
+        if (cell) ports.add(GTMachines.ENERGY_OUTPUT_HATCH[GTValues.UV].get().getBlock());
+        for (int z = 0; z < 3; z++) {
+            for (int x = -1; x <= 1; x++) {
+                var mid = pos.offset(x, 0, z);
+                level.setBlockAndUpdate(mid.below(), GTBlocks.CASING_PTFE_INERT.get().defaultBlockState());
+                if (!mid.equals(pos)) {
+                    var part = GTBlocks.CASING_PTFE_INERT.get().defaultBlockState();
+                    if (x == 0 && z == 1) part = GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get().defaultBlockState();
+                    if (x == 0 && z == 2 && cell) part = BuiltInRegistries.BLOCK.getValue(
+                            Identifier.parse("gregtech_chemistry:semipermeable_membrane_hatch")).defaultBlockState();
+                    level.setBlockAndUpdate(mid, part);
+                }
+                int index = z * 3 + x + 1;
+                var top = index < ports.size() ? ports.get(index) : GTBlocks.CASING_PTFE_INERT.get();
+                level.setBlockAndUpdate(mid.above(), top.defaultBlockState());
+            }
+        }
+        host.checkAndFormStructure();
+        test.assertTrue(host.isFormed(), "Failed to form standalone " + id + " " + host.getDefaultPatternState().getErrors());
+        host.setOverclockCountLimit(0);
+        host.setBatchEnabled(false);
+        return host;
+    }
+
+    private static void processPlant(GameTestHelper test) {
+        var pos = test.absolutePos(new BlockPos(2, 2, 1));
+        var plant = lined(test, pos, false);
+        for (int i = 0; i < 6; i++) plant.cycleActiveRecipeType();
+        var input = ((FluidHatchPartMachine) MetaMachine.getMachine(test.getLevel(), pos.above().west())).tank;
+        var output = ((FluidHatchPartMachine) MetaMachine.getMachine(test.getLevel(), pos.above())).tank;
+        var solids = ((ItemBusPartMachine) MetaMachine.getMachine(test.getLevel(), pos.above().east())).getInventory();
+        var logic = plant.getRecipeLogic();
+        var power = plant.getEnergyContainer();
+        power.changeEnergy(power.getEnergyCapacity());
+        input.setFluidInTank(0, GTMaterials.SulfuricNaphtha.getFluid(11999));
+        logic.findAndHandleRecipe();
+        test.assertTrue(logic.isIdle() && input.getFluidInTank(0).getAmount() == 11999,
+                "A short feed cannot pay for a desulfurizer batch");
+        input.setFluidInTank(0, GTMaterials.SulfuricNaphtha.getFluid(12000));
+        logic.findAndHandleRecipe();
+        test.assertTrue(logic.isWorking() && logic.getDuration() == 120 && input.isEmpty(),
+                "The Process Plant must admit a full charge without hydrogen");
+        long consumed = 0;
+        for (int i = 0; i < 120; i++) {
+            power.changeEnergy(power.getEnergyCapacity());
+            long before = power.getEnergyStored();
+            logic.serverTick();
+            consumed += before - power.getEnergyStored();
+        }
+        var sulfur = solids.getStackInSlot(0);
+        test.assertTrue(logic.isIdle() && consumed == 3600 &&
+                        sulfur.is(ChemicalHelper.getItem(TagPrefix.dust, GTMaterials.Sulfur)) && sulfur.getCount() == 1 &&
+                        output.getFluidInTank(0).is(GTMaterials.Naphtha.getFluid()) && output.getFluidInTank(0).getAmount() == 12000,
+                "Recover one sulfur dust and 12,000 mB of clean naphtha for 3,600 EU");
+    }
+
+    private static void cell(GameTestHelper test) {
+        var pos = test.absolutePos(new BlockPos(2, 2, 1));
+        var cell = lined(test, pos, true);
+        cell.cycleActiveRecipeType();
+        cell.cycleActiveRecipeType();
+        var input = ((FluidHatchPartMachine) MetaMachine.getMachine(test.getLevel(), pos.above().west())).tank;
+        var output = ((FluidHatchPartMachine) MetaMachine.getMachine(test.getLevel(), pos.above())).tank;
+        var tray = MetaMachine.getMachine(test.getLevel(), pos.south(2)).getTrait(NotifiableItemStackHandler.class);
+        var logic = cell.getRecipeLogic();
+        var dynamo = cell.getEnergyContainer();
+        var charged = BuiltInRegistries.FLUID.getValue(Identifier.parse("gregtech_chemistry:iron_chromium_energy_storage"));
+        input.setFluidInTank(0, new FluidStack(charged, 200));
+        logic.findAndHandleRecipe();
+        test.assertTrue(logic.isIdle() && input.getFluidInTank(0).getAmount() == 200, "Require a membrane before discharge");
+        tray.setStackInSlot(0, BuiltInRegistries.ITEM.getValue(Identifier.parse("gtceu:graphene_ion_membrane")).getDefaultInstance());
+        logic.findAndHandleRecipe();
+        test.assertTrue(logic.isWorking() && logic.getDuration() == 200 && input.isEmpty(),
+                "A charged electrolyte must start one standalone discharge");
+        long rate = GTValues.V[GTValues.UEV] / 50;
+        long generated = 0;
+        for (int i = 0; i < 200; i++) {
+            if (i == 100) {
+                dynamo.changeEnergy(dynamo.getEnergyCapacity());
+                for (int stalled = 0; stalled < 3; stalled++) logic.serverTick();
+                test.assertTrue(logic.isWaiting() && logic.getProgress() == i && generated == rate * i,
+                        "A full dynamo must hold the unpaid half of the discharge");
+                dynamo.changeEnergy(-dynamo.getEnergyStored());
+            }
+            logic.serverTick();
+            generated += dynamo.getEnergyStored();
+            dynamo.changeEnergy(-dynamo.getEnergyStored());
+        }
+        var spent = BuiltInRegistries.FLUID.getValue(Identifier.parse("gregtech_chemistry:iron_chromium_energy_release"));
+        test.assertTrue(logic.isIdle() && generated == rate * 200 && tray.getStackInSlot(0).getDamageValue() == 1 &&
+                        output.getFluidInTank(0).is(spent) && output.getFluidInTank(0).getAmount() == 190,
+                "Discharge must return 190 mB, wear the membrane once and generate exactly " + rate * 200 + " EU");
     }
 
     /** The standalone steam cracker uses electric power and the eight coils of a Heated Reactor. */
