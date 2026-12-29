@@ -542,6 +542,12 @@ CATALOG_REPLACEMENTS = {
             'zinc_iodide_energy_release_anode', 'organic_molecule_energy_storage_anode',
         )),
         *(('CHEMICAL_RECIPES', path) for path in (
+            'durene_dust', 'pyromellitic_dianhydride_dust', 'dimethylnaphthalene', 'propadiene', 'cyclooctadiene',
+            'sodium_cyanide', 'sodium_thiocyanate', 'gold_cyanide', 'gold_depleted_molybdenite_dust',
+            'molybdenum_concentrate_dust', 'potassium_hydroxylaminedisulfonate_dust', 'hydroxylammonium_sulfate_dust',
+        )),
+        ('LARGE_CHEMICAL_RECIPES', 'cyclopentadienyl_titanium_trichloride_dust'),
+        *(('CHEMICAL_RECIPES', path) for path in (
             'dimethylether', 'formaldehyde', 'formaldehyde_a', 'acetaldehyde', 'terephthalicacid',
             'ethylanthraquinone', 'ethylanthrahydroquinone', 'hydrogen_peroxide',
             'methylamine', 'sodium_hypochlorite_dust', 'dichloromethane',

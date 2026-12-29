@@ -152,6 +152,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
             'IndustrialCentrifuges': {'CENTRIFUGE': ('Centrifuge', 'CENTRIFUGE_RECIPES')},
             'CeramicFeedstocks': {}, 'CeramicReactions': {}, 'BoardReactions': {}, 'HalogenIntermediates': {},
             'FlowElectrolytes': {}, 'SoapReactions': {}, 'HydrideReactions': {},
+            'DieneReactions': {}, 'CyanideReactions': {}, 'HydroxylamineSalts': {}, 'AromaticFeedstocks': {},
         }
         ceramic = {
             'REACTOR': ('ChemicaRreactor', 'CHEMICAL_RECIPES'),
@@ -192,6 +193,8 @@ class ChemistryIntegrationTests(unittest.TestCase):
             self.assertIn(('LARGE_CHEMICAL_RECIPES', path), builders)
         self.assertIn('.notConsumable(inputs.nanites(), Copper)', module)
         self.assertIn(('CHEMICAL_RECIPES', 'acetylene'), builders)
+        self.assertIn(('LARGE_CHEMICAL_RECIPES', 'hydroxylamine_hydrochloride'), builders)
+        self.assertIn(('LARGE_CHEMICAL_RECIPES', 'dichlorocyclooctadieneplatinium_dust'), builders)
         self.assertIn('.outputItems(TagPrefix.dust, GTMaterials.CalciumHydroxide, 5)', module)
         original = ''.join(f'        {kind}.recipeBuilder(CoreRecipes.id("{key}"))\n'
                            '                .duration(20).EUt(7).save(CoreRecipes.output());\n'
@@ -323,6 +326,27 @@ class ChemistryIntegrationTests(unittest.TestCase):
                               ('damascus_steel_dust', 'ender_obsidian', 'flawless_budding_quartz', 'eternity_catalyst',
                                'scorching_cosmic_dust_dust', 'scorching_cosmic_duwst_dust'))
         self.assertEqual(chemistry.pack_recipes(source, original + neighbors), neighbors)
+
+    def test_membrane_assembly_keeps_every_durability_grade_and_specialist_input(self):
+        source = 'processing/MembraneMaterialRecipes.java'
+        self.assertIn(source, chemistry.RETIRED_LOADERS)
+        self.assertFalse((RECIPES / source).exists())
+        self.assertEqual((ADDON / 'RecipeBook.java').read_text().count('MembraneProcessing.register(book);'), 1)
+        loader = (RECIPES / 'CoreRecipeLoader.java').read_text()
+        self.assertEqual(loader.count('MembraneProcessing.register(CoreChemistry.book(), CoreReagents.INSTANCE);'), 1)
+        module = (ADDON / 'MembraneProcessing.java').read_text()
+        self.assertEqual(Counter(machine for machine, _ in chemistry.PROCESS_CALL.findall(module)), {
+            'ASSEMBLER_RECIPES': 20, 'CHEMICAL_BATH_RECIPES': 2,
+            'BIOCHEMICAL_REACTION_RECIPES': 5, 'PHYSICAL_VAPOR_DEPOSITION_RECIPES': 1,
+        })
+        registry = (chemistry.JAVA / 'electrochemistry/IonMembrane.java').read_text()
+        grades = re.findall(r'add\((?:GTMaterials|Polymers)\.(\w+),', registry)
+        workpieces = re.findall(r'outputItems\(ChemicalForms\.ION_MEMBRANE, (?:GTMaterials\.)?(\w+)\)', module)
+        self.assertEqual(len(set(grades)), 20)
+        self.assertCountEqual(workpieces, grades)
+        self.assertIn('.chancedInput(Dimethylformamide.getFluid(1000), 1000)', module)
+        self.assertIn('.chancedInput(new ItemStack(ChemicalHelper.getItem(TagPrefix.wireFine, CarbonNanotubes)), 8976)',
+                      module)
 
     def test_reaction_furnace_and_its_wet_intermediates_have_one_owner(self):
         self.assertIn('classified/ReactionFurnace.java', chemistry.RETIRED_LOADERS)
