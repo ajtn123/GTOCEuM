@@ -5,7 +5,7 @@ from unittest.mock import patch
 from audit.activities import research
 from audit.graph import CORE, bill, resolve
 from audit.supply import source_sets
-from audit.survival import check_first_chemistry, check_inputs, solve, unresolved_core
+from audit.survival import check_first_chemistry, check_inputs, milestones, solve, unresolved_core
 
 
 def research_graph():
@@ -24,8 +24,11 @@ def research_graph():
 class SupplyTest(unittest.TestCase):
     def test_computation_requires_chemistry_glass(self):
         graph = research_graph()
+        graph['drives'] = {'1': dict(fuel='fuel', launchCost=1000)}
+        zpm = next(goals for name, _, _, goals in milestones(graph) if name == 'ZPM')
         parts = ['source/hpca', CORE + 'data_center', 'fluid/gtceu:pcb_coolant']
         for namespace, expected in [('gregtech_chemistry:', True), (CORE, False)]:
+            self.assertEqual(namespace + 'hsss_borosilicate_glass' in zpm, expected)
             known, _ = resolve(graph, 8, [*parts, namespace + 'hsss_borosilicate_glass'], external=False)
             self.assertEqual('source/computation' in known, expected)
 

@@ -208,8 +208,9 @@ def milestones(graph):
                                           'hpca_computation_component hpca_heat_sink_component '
                                           'computation_receiver_hatch computation_transmitter_hatch '
                                           'normal_optical_pipe'),
+                                  'gregtech_chemistry:hsss_borosilicate_glass',
                                   *group(CORE, 'data_crystal_mk2 dataunit_scanning_station data_center research_holder '
-                                         'hsss_borosilicate_glass speed_card_iv me_interface_iv_part'))),
+                                         'speed_card_iv me_interface_iv_part'))),
         ('UV', 'UV', False, one(GT + 'uv_electric_motor', CORE + 'space_elevator',
                                 CORE + 'orbital_fine_materials_factory')),
         ('Lift', 'UHV', False, {GT + 'uhv_electric_motor': 1, CORE + 'nanotube_spool': 256,
