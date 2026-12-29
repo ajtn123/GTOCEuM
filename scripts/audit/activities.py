@@ -292,6 +292,11 @@ def mines(data, source):
         drops = {key for values in blocks.values() for key in values}
         source('mine/' + level, drops, 'visit/' + level, MC + 'iron_pickaxe')
         source('silk/' + level, blocks, 'visit/' + level, 'source/silk_touch')
+    # A pocket or feature fringe can be found by exploration even when absent from miner targets.
+    for level, blocks in data.get('specialOres', {}).items():
+        for block, ore in blocks.items():
+            source(f'mine/{level}/{block}', [ore['drop']], 'visit/' + level, ore['tool'])
+        source(f'silk/{level}/special', blocks, 'visit/' + level, 'source/silk_touch')
     for level, drops in data['fluids'].items():
         source('drill/' + level, drops, 'visit/' + level, GT + 'mv_fluid_drilling_rig', 'source/power')
 

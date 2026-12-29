@@ -5,16 +5,23 @@ import appeng.recipes.handlers.ChargerRecipe;
 import appeng.recipes.handlers.InscriberProcessType;
 import appeng.recipes.handlers.InscriberRecipe;
 import appeng.recipes.transform.TransformRecipe;
+import cc.aoii.mineralogy.MineralCatalog;
+import cc.aoii.mineralogy.Mineralogy;
 import cc.aoii.mineralogy.NativeLayer;
+import cc.aoii.mineralogy.gto.DepositConfig;
 import com.gregtechceu.gtceu.api.GTCEuAPI;
+import com.gregtechceu.gtceu.api.block.OreBlock;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
+import com.gregtechceu.gtceu.api.data.chemical.material.Material;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.data.worldgen.ores.OreGenerationProvider;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.common.data.item.GTDataComponents;
 import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import com.gregtechceu.gtceu.common.data.GTMaterialBlocks;
 import com.gregtechceu.gtceu.common.recipe.condition.DimensionCondition;
 import dev.gtoceum.core.ae.AncientWorld;
 import dev.gtoceum.core.common.machine.mana.ManaCondenserMachine;
@@ -34,15 +41,18 @@ import com.gregtechceu.gtceu.common.recipe.condition.AdjacentFluidCondition;
 import com.gregtechceu.gtceu.common.recipe.condition.CleanroomCondition;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.fml.ModList;
 import velrondevs.botania.api.recipe.BotaniaRecipe;
 import velrondevs.botania.api.recipe.ElvenTradeRecipe;
@@ -80,6 +90,7 @@ final class SurvivalReport {
     private final Map<String, Long> assemblerEnergy = new TreeMap<>();
     private final Map<String, Integer> selectors = new TreeMap<>();
     private final Map<String, Set<String>> records = new TreeMap<>();
+    private final Map<String, Map<String, SpecialOre>> specialOres = new TreeMap<>();
     private final Map<String, Integer> temperatures = new TreeMap<>();
 
     private void require(String path, String key) {
@@ -487,6 +498,47 @@ final class SurvivalReport {
         return helper.getLevel().getServer().getLevel(dimension) != null || body != null && body.installed();
     }
 
+    private static ItemStack miningTool(GameTestHelper helper, BlockState state) {
+        var tool = new ItemStack(Items.IRON_PICKAXE);
+        if (!tool.isCorrectToolForDrops(state)) tool = new ItemStack(Items.DIAMOND_PICKAXE);
+        helper.assertTrue(tool.isCorrectToolForDrops(state), "Cannot mine ore " + state);
+        return tool;
+    }
+
+    // These hand-mined finds are absent from the ordinary vein palette and its machine targets.
+    private record SpecialOre(String tool, String drop) {}
+
+    private void specialOre(GameTestHelper helper, ResourceKey<Level> dimension, Block block) {
+        if (!(block instanceof OreBlock ore)) throw new AssertionError("Missing special ore " + block);
+        var level = helper.getLevel();
+        var pos = helper.absolutePos(net.minecraft.core.BlockPos.ZERO);
+        var tool = miningTool(helper, ore.defaultBlockState());
+        var primary = MaterialLootTest.primaryDrop(level, pos, ore);
+        var silk = new ItemStack(Items.DIAMOND_PICKAXE);
+        silk.enchant(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH), 1);
+        var drops = Block.getDrops(ore.defaultBlockState(), level, pos, null, null, silk);
+        helper.assertTrue(drops.stream().anyMatch(stack -> stack.is(ore.asItem())), "Cannot silk touch " + ore);
+        specialOres.computeIfAbsent(dimension.identifier().toString(), ignored -> new TreeMap<>())
+                .put(item(new ItemStack(ore)), new SpecialOre(item(tool), BuiltInRegistries.ITEM.getKey(primary).toString()));
+    }
+
+    private void fringes(GameTestHelper helper, ResourceKey<Level> dimension, String biomeId) {
+        if (!installed(helper, dimension)) return;
+        var biome = helper.getLevel().registryAccess().lookupOrThrow(Registries.BIOME).getValue(Identifier.parse(biomeId));
+        if (biome == null) return;
+        for (var step : biome.getGenerationSettings().features()) {
+            for (var placed : step) {
+                if (!(placed.value().feature().value().config() instanceof DepositConfig deposit)) continue;
+                // DepositConfig.sample always places the stone ore, even against deepslate or in open space.
+                for (var part : deposit.fringe()) {
+                    if (part.weight() <= 0) continue;
+                    var block = GTMaterialBlocks.MATERIAL_BLOCKS.get(TagPrefix.ore.value(), part.block());
+                    specialOre(helper, dimension, Objects.requireNonNull(block).get());
+                }
+            }
+        }
+    }
+
     private record Scan(Set<String> samples, long bytes, Map<String, Long> first, Map<String, Long> repeat) {}
 
     private static void scan(Map<String, Scan> scans, DataScanningManager.Sample sample) {
@@ -534,20 +586,31 @@ final class SurvivalReport {
                         .add("fluid/" + BuiltInRegistries.FLUID.getKey(deposit.getStoredFluid()));
             }
         }
+        fringes(helper, AncientWorld.DIMENSION, "gtoceum_core:ancient_world_biome");
+        fringes(helper, SpaceBody.SATURN_RING.surface(), "stellaris_far_orbits:saturn_ring_biome");
+        var pockets = new HashMap<Identifier, List<Material>>();
+        for (var material : GTRegistries.MATERIALS) {
+            for (var site : MineralCatalog.pockets(material)) {
+                var id = Identifier.fromNamespaceAndPath(Mineralogy.ID, site.vein());
+                pockets.computeIfAbsent(id, ignored -> new ArrayList<>()).add(material);
+            }
+        }
         for (var entry : level.registryAccess().lookupOrThrow(GTRegistries.Keys.ORE_VEIN).listElements().toList()) {
             var vein = entry.value();
             if (vein.weight() <= 0 || vein.density() <= 0 || vein.veinGenerator() == null) continue;
             for (var dimension : vein.dimensionFilter()) {
                 if (!installed(helper, dimension)) continue;
+                for (var material : pockets.getOrDefault(entry.getKey().identifier(), List.of())) {
+                    OreGenerationProvider.get().oreBlocks(vein, material)
+                            .forEach(block -> specialOre(helper, dimension, block));
+                }
                 // Native blocks and host-specific GT ores can share one deposit in the Otherside.
                 if (vein.layer() instanceof NativeLayer) {
                     var byTool = nativeOreDrops.computeIfAbsent(dimension.identifier().toString(), ignored -> new TreeMap<>());
                     for (var part : vein.veinGenerator().getAllEntries()) {
                         var state = part.vein().left().orElse(null);
                         if (state == null) continue;
-                        var tool = new ItemStack(Items.IRON_PICKAXE);
-                        if (!tool.isCorrectToolForDrops(state)) tool = new ItemStack(Items.DIAMOND_PICKAXE);
-                        helper.assertTrue(tool.isCorrectToolForDrops(state), "Cannot mine native ore " + state);
+                        var tool = miningTool(helper, state);
                         var drops = Block.getDrops(state, level, helper.absolutePos(net.minecraft.core.BlockPos.ZERO),
                                 null, null, tool);
                         var result = byTool.computeIfAbsent(item(tool), ignored -> new TreeSet<>());
@@ -562,7 +625,7 @@ final class SurvivalReport {
                     if (block == Blocks.AIR) continue;
                     var id = item(new ItemStack(block));
                     if (id.isEmpty() || blocks.containsKey(id)) continue;
-                    if (block instanceof com.gregtechceu.gtceu.api.block.OreBlock ore) {
+                    if (block instanceof OreBlock ore) {
                         var primary = MaterialLootTest.primaryDrop(level, helper.absolutePos(net.minecraft.core.BlockPos.ZERO), ore);
                         blocks.put(id, Set.of(BuiltInRegistries.ITEM.getKey(primary).toString()));
                     } else if (id.equals("gregtech_mineralogy:cheese_block")) {
@@ -611,6 +674,7 @@ final class SurvivalReport {
                 Map.entry("recipes", recipes.stream().sorted(Comparator.comparing(Edge::path)).toList()),
                 Map.entry("requirements", requirements), Map.entry("craftingYields", yields), Map.entry("stations", stations),
                 Map.entry("tools", tools), Map.entry("omitted", omitted), Map.entry("ores", ores), Map.entry("fluids", fluids),
-                Map.entry("nativeOreDrops", nativeOreDrops), Map.entry("bodies", bodies), Map.entry("items", registry)));
+                Map.entry("nativeOreDrops", nativeOreDrops), Map.entry("specialOres", specialOres),
+                Map.entry("bodies", bodies), Map.entry("items", registry)));
     }
 }
