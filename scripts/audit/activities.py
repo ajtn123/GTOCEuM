@@ -292,7 +292,7 @@ def mines(data, source):
         drops = {key for values in blocks.values() for key in values}
         source('mine/' + level, drops, 'visit/' + level, MC + 'iron_pickaxe')
         source('silk/' + level, blocks, 'visit/' + level, 'source/silk_touch')
-    # A pocket or feature fringe can be found by exploration even when absent from miner targets.
+    # Pockets, feature bands and fringes are hand-mined even when absent from miner targets.
     for level, blocks in data.get('specialOres', {}).items():
         for block, ore in blocks.items():
             source(f'mine/{level}/{block}', [ore['drop']], 'visit/' + level, ore['tool'])
@@ -324,9 +324,14 @@ def flights(graph, data, source):
         stone = level + '_stone'
         if stone in graph['items']:
             source('terrain/' + level, [stone], 'visit/' + level)
+        # The terrain drops Far Orbits' selector. The similarly named Core dust is a different item.
+        if level == 'stellaris_far_orbits:saturn_ring' and level + '_grunt' in graph['items']:
+            source('ring_surface', [level + '_grunt'], 'visit/' + level)
     source('barnarda_forest', ['stellaris_far_orbits:barnarda_c_log'],
            'visit/stellaris_far_orbits:barnarda_c', GT + 'flint_axe')
-    source('solar_ore', [CORE + 'tartarite_ore'], 'visit/stellaris_far_orbits:solar_surface', 'source/silk_touch')
+    # Reports predating specialOres only checked the Tartarite feature's Silk Touch route.
+    if 'specialOres' not in data and 'stellaris_far_orbits:solar_surface' in data['bodies']:
+        source('solar_ore', [CORE + 'tartarite_ore'], 'visit/stellaris_far_orbits:solar_surface', 'source/silk_touch')
 
 
 def stations(graph, source):

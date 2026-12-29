@@ -522,18 +522,21 @@ final class SurvivalReport {
                 .put(item(new ItemStack(ore)), new SpecialOre(item(tool), BuiltInRegistries.ITEM.getKey(primary).toString()));
     }
 
-    private void fringes(GameTestHelper helper, ResourceKey<Level> dimension, String biomeId) {
+    private void featureOres(GameTestHelper helper, ResourceKey<Level> dimension, String biomeId) {
         if (!installed(helper, dimension)) return;
         var biome = helper.getLevel().registryAccess().lookupOrThrow(Registries.BIOME).getValue(Identifier.parse(biomeId));
         if (biome == null) return;
         for (var step : biome.getGenerationSettings().features()) {
             for (var placed : step) {
                 if (!(placed.value().feature().value().config() instanceof DepositConfig deposit)) continue;
-                // DepositConfig.sample always places the stone ore, even against deepslate or in open space.
+                // DepositConfig.band and sample both place the stone ore, even in deepslate or lava.
+                var materials = new ArrayList<>(deposit.core());
                 for (var part : deposit.fringe()) {
-                    if (part.weight() <= 0) continue;
-                    var block = GTMaterialBlocks.MATERIAL_BLOCKS.get(TagPrefix.ore.value(), part.block());
-                    specialOre(helper, dimension, Objects.requireNonNull(block).get());
+                    if (part.weight() > 0) materials.add(part.block());
+                }
+                for (var material : materials) {
+                    var block = GTMaterialBlocks.MATERIAL_BLOCKS.get(TagPrefix.ore.value(), material);
+                    specialOre(helper, dimension, Objects.requireNonNull(block, "Missing stone ore for " + material).get());
                 }
             }
         }
@@ -586,8 +589,9 @@ final class SurvivalReport {
                         .add("fluid/" + BuiltInRegistries.FLUID.getKey(deposit.getStoredFluid()));
             }
         }
-        fringes(helper, AncientWorld.DIMENSION, "gtoceum_core:ancient_world_biome");
-        fringes(helper, SpaceBody.SATURN_RING.surface(), "stellaris_far_orbits:saturn_ring_biome");
+        featureOres(helper, AncientWorld.DIMENSION, "gtoceum_core:ancient_world_biome");
+        featureOres(helper, SpaceBody.SATURN_RING.surface(), "stellaris_far_orbits:saturn_ring_biome");
+        featureOres(helper, SpaceBody.SOLAR_SURFACE.surface(), "stellaris_far_orbits:solar_surface_tartarite_biome");
         var pockets = new HashMap<Identifier, List<Material>>();
         for (var material : GTRegistries.MATERIALS) {
             for (var site : MineralCatalog.pockets(material)) {

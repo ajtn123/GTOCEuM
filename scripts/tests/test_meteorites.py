@@ -6,6 +6,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 from math import ceil
 
+from audit.activities import flights
 from audit.meteorites import grounded_changes, requirements
 from audit.vein_origins import ore_id, pairs, specimens
 from port import meteorites
@@ -17,6 +18,27 @@ def recipes():
 
 
 class MeteoriteTests(unittest.TestCase):
+    def test_ring_selector_is_a_distant_surface_drop(self):
+        recipe = recipes()['saturn_ring_grunt']
+        ring = recipe['survey']
+        selector = ring + '_grunt'
+        self.assertIn(selector, (recipe['input'], recipe['catalysts']))
+        graph = dict(items={'gtoceum_core:saturn_ring_grunt'},
+                     drives={'1': dict(fuel='fuel1'), '6': dict(fuel='fuel6')})
+        found = {}
+
+        def collect(name, outputs, *inputs):
+            if selector in outputs:
+                found[name] = inputs
+
+        flights(graph, dict(bodies={ring: 6}), collect)
+        self.assertFalse(found)
+        graph['items'].add(selector)
+        flights(graph, dict(bodies={}), collect)
+        self.assertFalse(found)
+        flights(graph, dict(bodies={ring: 6}), collect)
+        self.assertEqual(found, {'ring_surface': ('visit/' + ring,)})
+
     def test_default_needs_neither_selector_nor_survey(self):
         default = recipes()['stone']
         self.assertEqual(default['input'], 'minecraft:air')
