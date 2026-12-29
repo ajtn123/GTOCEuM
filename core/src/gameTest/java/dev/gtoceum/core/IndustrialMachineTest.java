@@ -52,6 +52,10 @@ final class IndustrialMachineTest {
         helper.assertTrue(mild.size() == 1 && mild.getFirst().getAmount() == 400 && severe.size() == 1 &&
                 severe.getFirst().getAmount() == 950 && mild.getFirst().getFluid() != severe.getFirst().getFluid(),
                 "Heat changes cracking severity and continuous operation raises yield");
+        var mixed = RecipeHelper.getOutputFluids(LargeSteamCracker.split(feed, 835, 0));
+        helper.assertTrue(mixed.size() == 2 && mixed.getFirst().is(severe.getFirst().getFluid()) &&
+                mixed.getFirst().getAmount() == 205 && mixed.getLast().is(mild.getFirst().getFluid()) &&
+                mixed.getLast().getAmount() == 195, "An 835 K split must preserve all 205 severe and 195 light mB");
         var circuit = GTRecipeBuilder.ofRaw().duration(20).outputItems(new ItemStack(Items.REDSTONE)).build();
         var pattern = new ItemStack(Items.REDSTONE, 16);
         var doubled = LargeSteamCircuitAssemblerMachine.prepare(circuit, pattern, true);
@@ -101,7 +105,7 @@ final class IndustrialMachineTest {
         var tower = (PrimitiveDistillationTowerMachine) MachinePortTest.form(helper,
                 MultiBlockC.PRIMITIVE_DISTILLATION_TOWER.get(), new BlockPos(5, 2, 13));
         helper.assertTrue(tower.isFormed(), "Primitive tower forms with separate heat hatches");
-        var cracker = MachinePortTest.form(helper, MultiBlockC.STEAM_CRACKER.get(),
+        var cracker = (LargeSteamCracker) MachinePortTest.form(helper, MultiBlockC.STEAM_CRACKER.get(),
                 new BlockPos(14, 5, 17));
         helper.assertTrue(cracker.isFormed(), "Steam cracker forms with a thermal bath");
         var assembler = MachinePortTest.form(helper, MultiBlockA.LARGE_STEAM_CIRCUIT_ASSEMBLER.get(), new BlockPos(26, 3, 10));
@@ -114,7 +118,10 @@ final class IndustrialMachineTest {
         helper.assertTrue(processor.isFormed() && processor.threadLimit() == 1, "Base integrated processor");
         var farm = MachinePortTest.form(helper, MultiBlockI.LARGE_ALGAE_FARM.get(), new BlockPos(45, 5, 45));
         helper.assertTrue(farm.isFormed(), "Algae farm preview");
-        helper.runAfterDelay(3, () -> checkThermalBaths(helper, tower));
+        helper.runAfterDelay(3, () -> {
+            SteamCrackerTest.check(helper, cracker);
+            checkThermalBaths(helper, tower);
+        });
     }
 
     private static void checkThermalBaths(GameTestHelper helper, PrimitiveDistillationTowerMachine tower) {

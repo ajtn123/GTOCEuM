@@ -2,12 +2,13 @@
 // Source: src/main/java/com/gtocore/common/machine/multiblock/steam/LargeSteamCracker.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Apply SteamCrackingPerformance normal settings to fresh Modern fluid outputs before parallel checks.
+// Changes: Quote fresh fluid outputs before parallel checks and warm up across uninterrupted paid batches.
 package dev.gtoceum.core.common.machine.multiblock.steam;
 
 import cc.aoii.chemistry.machine.CrackerController;
 import cc.aoii.chemistry.machine.Refinery;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
+import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 import dev.gtoceum.core.common.machine.multiblock.part.HeatHatchPartMachine;
@@ -43,8 +44,13 @@ public final class LargeSteamCracker extends BaseSteamMultiblockMachine {
 
     @Override public void afterWorking() {
         super.afterWorking();
-        controller.finish();
-        getRecipeLogic().markLastRecipeDirty();
+        controller.finish(getRecipeLogic());
+    }
+
+    @Override public void recipeLogicStatusChanged(RecipeLogic.Status oldStatus, RecipeLogic.Status newStatus) {
+        super.recipeLogicStatusChanged(oldStatus, newStatus);
+        // GT8 requotes uninterrupted jobs itself. Dirtying each completion would force an idle tick.
+        if (oldStatus == RecipeLogic.Status.WORKING) controller.stop(getRecipeLogic());
     }
 
     @Override public void invalidateStructure(String name) {
