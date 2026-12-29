@@ -12,6 +12,9 @@ from workspace import LOGS, MODS, ROOT, SCRIPTS, gradle, logged
 GT = 'gtceu:'
 CHEM = 'gregtech_chemistry:'
 ALLOYS = GT + 'alloy_blast_smelter/'
+RECYCLERS = (GT + 'macerator/macerate_', GT + 'arc_furnace/arc_')
+SPLIT = GT + 'electrolyzer/decomposition_electrolyzing_'
+REFINED_ORES = {SPLIT + 'monazite', SPLIT + 'bastnasite'}
 METAL_PREMIX = 'tetrachloroauric_acid_silver_nitrate_premix_solution'
 CONTROLLERS = {CHEM + 'process_plant': 12, CHEM + 'heated_reactor': 4, CHEM + 'electrochemical_cell': 3}
 FUELS = [('combustion_generator', 'ethanol', 1, 6), ('gas_turbine', 'methane', 2, 7)]
@@ -46,6 +49,26 @@ MEMBRANES = {
 def amounts(entries):
     return [(a['choices'][0], a['quantity']) if len(a['choices']) == 1 and a['chance'] == a['maxChance']
             else None for a in entries]
+
+
+def check_composition(job, chemistry):
+    """Check the two materials with different component lists in ChemicalExtensions."""
+    platinum, palladium = ((CHEM + 'platinum_metal_dust', CHEM + 'palladium_metal_dust') if chemistry
+                           else (GT + 'platinum_dust', GT + 'palladium_dust'))
+    cooperite = job(SPLIT + 'cooperite')
+    if (cooperite['euPerTick'] != 60 or cooperite['recipe']['duration'] != 648
+            or amounts(cooperite['recipe']['inputs']) != [(GT + 'cooperite_dust', 6)]
+            or amounts(cooperite['recipe']['outputs']) != [
+                (platinum, 3), (GT + 'nickel_dust', 1), (GT + 'sulfur_dust', 1), (palladium, 1)]):
+        raise ValueError('Wrong cooperite grades')
+    charge, ticks, power, products = (
+        (6, 48, 60, [('nitrogen', 1000), ('hydrogen', 4000), ('chlorine', 1000)]) if chemistry
+        else (2, 20, 30, [('ammonia', 1000), ('hydrochloric_acid', 1000)]))
+    chloride = job(SPLIT + 'ammonium_chloride')
+    if (chloride['euPerTick'] != power or chloride['recipe']['duration'] != ticks
+            or amounts(chloride['recipe']['inputs']) != [(GT + 'ammonium_chloride_dust', charge)]
+            or amounts(chloride['recipe']['outputs']) != [('fluid/' + GT + key, n) for key, n in products]):
+        raise ValueError('Wrong ammonium chloride decomposition')
 
 
 def check_catalysts(job):
@@ -116,7 +139,11 @@ def check_profile(data, chemistry):
     active = generated(jobs)
     required = {GT + path for path in GENERATED_EXAMPLES}
     if chemistry:
+        if leaked := active & REFINED_ORES:
+            raise ValueError(f'Unexpected rare earth shortcuts: {sorted(leaked)}')
         required.add(GT + 'electrolyzer/decomposition_electrolyzing_1_octene')
+    else:
+        required.update(REFINED_ORES)
     if missing := required - active:
         raise ValueError(f'Missing generated treatments: {sorted(missing)}')
     for path in sorted(active):
@@ -125,6 +152,7 @@ def check_profile(data, chemistry):
             raise ValueError(f'Wrong machine or missing output protection for {path}')
         if chemistry and (row.get('reaction') != 'material/' + path[len(GT):] or row.get('direction') != 'forward'):
             raise ValueError(f'Wrong material treatment owner or direction for {path}')
+    check_composition(job, chemistry)
 
     # GT emits alloy recipes after offering the hot ingot to the cooling provider.
     for suffix in ('black_bronze', 'black_bronze_gas'):
@@ -206,6 +234,40 @@ def check_profile(data, chemistry):
                 raise ValueError(f'Oxidation energy disagrees with the current {name} generator')
 
 
+def shared_charges(jobs):
+    """Keep only native production that should survive the change of provider."""
+    shared = {}
+    for path, row in jobs.items():
+        if path.startswith(ALLOYS):
+            shared[path] = row
+        elif path.startswith(RECYCLERS):
+            if not path.endswith('_chemical_reactor'):
+                shared[path] = row
+                continue
+            # Reactor hardware changes both the metals recovered and time spent melting them.
+            # The arc furnace still consumes one mB of oxygen per tick.
+            recipe = row['recipe']
+            expected = [('fluid/gtceu:oxygen', recipe['duration'])] if path.startswith(GT + 'arc_furnace/') else []
+            if amounts(recipe['inputs'][1:]) != expected:
+                raise ValueError(f'Wrong reactor recycling feed for {path}')
+            shared[path] = recipe['inputs'][0]
+        elif path.startswith(GT) and GENERATED.fullmatch(path[len(GT):]):
+            # ChemicalExtensions disables two shortcuts and replaces two sets of components.
+            if path in REFINED_ORES or path in (SPLIT + 'cooperite', SPLIT + 'ammonium_chloride'):
+                continue
+            shared[path] = {k: v for k, v in row.items() if k not in ('reaction', 'direction')}
+    return shared
+
+
+def check_shared_charges(native, provided):
+    # Chemistry introduces more materials, each with their own treatments and recyclers.
+    # Both installations must still offer the exact same set of alloy blast charges.
+    compared = native.keys() | {k for k in provided if k.startswith(ALLOYS)}
+    changed = sorted(k for k in compared if native.get(k) != provided.get(k))
+    if changed:
+        raise ValueError(f'Changed native charges ({len(changed)}): {changed[:5]}')
+
+
 def run_profile(profile, revision):
     folder = LOGS / 'standalone' / profile
     folder.mkdir(parents=True, exist_ok=True)
@@ -231,7 +293,7 @@ def run_profile(profile, revision):
     check_reload(delta(before, after))
     check_profile(after, profile == 'chemistry')
     print(f'{profile}: {len(after["routes"])} stable routes in {folder}')
-    return after['context']['generators'], {k: v for k, v in after['routes'].items() if k.startswith(ALLOYS)}
+    return after['context']['generators'], shared_charges(after['routes'])
 
 
 def verify_chemistry(profile=None):
@@ -239,10 +301,8 @@ def verify_chemistry(profile=None):
     if profile:
         run_profile(profile, revision)
         return
-    native, alloys = run_profile('gt8', revision)
-    provided, cooled = run_profile('chemistry', revision)
+    native, original = run_profile('gt8', revision)
+    provided, delegated = run_profile('chemistry', revision)
     if native != provided:
         raise ValueError('Chemistry changed the native combustion or gas turbine recipes')
-    if alloys != cooled:
-        changed = sorted(k for k in alloys.keys() | cooled.keys() if alloys.get(k) != cooled.get(k))
-        raise ValueError(f'Cooling changed {len(changed)} alloy blast charges: {changed[:5]}')
+    check_shared_charges(original, delegated)

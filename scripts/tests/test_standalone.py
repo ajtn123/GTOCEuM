@@ -5,8 +5,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 import dev
-from verify.chemistry import (CATALYST_TICKS, CHEM, GENERATED_EXAMPLES, GT, MEMBRANES, METAL_PREMIX, check_profile,
-                              run_profile)
+from verify.chemistry import (ALLOYS, CATALYST_TICKS, CHEM, GENERATED_EXAMPLES, GT, MEMBRANES, METAL_PREMIX,
+                              SPLIT, check_profile, check_shared_charges, run_profile, shared_charges)
 
 
 def installation(chemistry):
@@ -28,13 +28,29 @@ def installation(chemistry):
     for name in ('black_bronze', 'black_bronze_gas'):
         job(GT + 'alloy_blast_smelter/' + name)
     generated = set(GENERATED_EXAMPLES)
+    generated.update('electrolyzer/decomposition_electrolyzing_' + s for s in ('ammonium_chloride', 'cooperite'))
     if chemistry:
         generated.add('electrolyzer/decomposition_electrolyzing_1_octene')
+    else:
+        generated.update('electrolyzer/decomposition_electrolyzing_' + s for s in ('monazite', 'bastnasite'))
     for path in generated:
         treatment = job(GT + path)
         treatment['waitForOutputs'] = True
         if chemistry:
             treatment.update(reaction='material/' + path, direction='forward')
+    cooperite = jobs[SPLIT + 'cooperite']
+    cooperite['euPerTick'] = 60
+    cooperite['recipe'].update(duration=648, inputs=[amount(GT + 'cooperite_dust', 6)], outputs=[
+        amount(CHEM + 'platinum_metal_dust' if chemistry else GT + 'platinum_dust', 3),
+        amount(GT + 'nickel_dust', 1), amount(GT + 'sulfur_dust', 1),
+        amount(CHEM + 'palladium_metal_dust' if chemistry else GT + 'palladium_dust', 1)])
+    chloride = jobs[SPLIT + 'ammonium_chloride']
+    chloride['euPerTick'] = 60 if chemistry else 30
+    products = [('nitrogen', 1000), ('hydrogen', 4000), ('chlorine', 1000)] if chemistry else [
+        ('ammonia', 1000), ('hydrochloric_acid', 1000)]
+    chloride['recipe'].update(duration=48 if chemistry else 20,
+                              inputs=[amount(GT + 'ammonium_chloride_dust', 6 if chemistry else 2)],
+                              outputs=[amount('fluid/gtceu:' + k, n) for k, n in products])
     soda = job(GT + 'electrolyzer/soda_ash_from_bicarbonate', 200)
     inputs = soda['recipe']['inputs'] = [amount(GT + 'sodium_bicarbonate_dust', 12)]
     outputs = soda['recipe']['outputs'] = [amount(GT + 'soda_ash_dust', 6), amount('fluid/gtceu:carbon_dioxide', 1000),
@@ -122,10 +138,11 @@ class StandaloneTests(unittest.TestCase):
                         patch('verify.chemistry.jar', return_value='chemistry.jar') as jar, \
                         patch('verify.chemistry.logged', side_effect=launch), \
                         patch('verify.chemistry.snapshot', side_effect=export):
-                    fuels, alloys = run_profile(profile, 'version')
+                    fuels, shared = run_profile(profile, 'version')
                     self.assertEqual(len(fuels), 2)
-                    self.assertEqual(set(alloys), {GT + 'alloy_blast_smelter/' + name
-                                                   for name in ('black_bronze', 'black_bronze_gas')})
+                    self.assertEqual({k for k in shared if k.startswith(ALLOYS)},
+                                     {ALLOYS + name for name in ('black_bronze', 'black_bronze_gas')})
+                    self.assertIn(GT + 'autoclave/autoclave_dust_apatite_water', shared)
                     self.assertEqual(jar.called, addon)
 
     def test_expected_owners_and_stray_mods(self):
@@ -177,8 +194,44 @@ class StandaloneTests(unittest.TestCase):
                 check_profile(data, chemistry)
         with patch('verify.chemistry.checkout_revision', return_value='revision'), \
                 patch('verify.chemistry.run_profile', side_effect=[({}, {'steel': 1}), ({}, {'steel': 2})]):
-            with self.assertRaisesRegex(ValueError, '1 alloy blast charges'):
+            with self.assertRaisesRegex(ValueError, r'Changed native charges \(1\)'):
                 dev.main(['verify-chemistry'])
+
+    def test_native_output_order_and_grades_survive_the_new_provider(self):
+        native, addon = [installation(flag)['routes'] for flag in (False, True)]
+        scrap = GT + 'macerator/macerate_ev_extruder'
+        reactor = GT + 'arc_furnace/arc_lv_chemical_reactor'
+        grade = GT + 'autoclave/autoclave_dust_apatite_water'
+        for jobs in native, addon:
+            jobs[scrap] = dict(recipe=dict(outputs=['aluminium', 'kanthal']))
+            ticks = 10 if jobs is native else 20
+            oxygen = dict(choices=['fluid/gtceu:oxygen'], quantity=ticks, chance=10000, maxChance=10000)
+            jobs[reactor] = dict(recipe=dict(inputs=['reactor', oxygen], duration=ticks, outputs=[ticks]))
+        before, after = shared_charges(native), shared_charges(addon)
+        check_shared_charges(before, after)
+        for changed in (after | {scrap: dict(recipe=dict(outputs=['kanthal', 'aluminium']))},
+                        {k: v for k, v in after.items() if k != grade},
+                        after | {grade: dict(after[grade], euPerTick=512)},
+                        after | {reactor: ['wrong machine']},
+                        after | {ALLOYS + 'extra': 1}):
+            with self.assertRaisesRegex(ValueError, r'Changed native charges \(1\)'):
+                check_shared_charges(before, changed)
+        addon[reactor]['recipe']['duration'] += 1
+        with self.assertRaisesRegex(ValueError, 'reactor recycling feed'):
+            shared_charges(addon)
+
+    def test_deliberate_changes_to_material_decomposition(self):
+        for chemistry in (False, True):
+            for key in ('ammonium_chloride', 'cooperite'):
+                data = installation(chemistry)
+                data['routes'][SPLIT + key]['recipe']['outputs'].reverse()
+                with self.subTest(key), self.assertRaisesRegex(ValueError, key.split('_')[0]):
+                    check_profile(data, chemistry)
+        for ore in ('monazite', 'bastnasite'):
+            data = installation(True)
+            data['routes'][SPLIT + ore] = installation(False)['routes'][SPLIT + ore]
+            with self.assertRaisesRegex(ValueError, 'rare earth shortcuts'):
+                check_profile(data, True)
 
     def test_premix_requires_the_pack_and_has_no_automatic_metal_return(self):
         for path in (CHEM + 'mixer/' + METAL_PREMIX, CHEM + 'chemical_bath/amber_gold_nano_fusilli',
