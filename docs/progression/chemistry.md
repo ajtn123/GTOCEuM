@@ -1,0 +1,115 @@
+# Choosing a chemical production line
+
+Count complete charges and keep any remainder for the next run. The tables use recipe EU and
+the sum of the machines’ working ticks before overclocking, discounts and parallel execution.
+A pipeline can finish sooner by running different machines at the same time. The totals omit
+machine construction, idle power and production of the listed starting materials.
+
+The [line tests][line], [bauxite test][bauxite] and [factory comparisons][choices] use the actual
+catalog batches. They debit inputs before crediting outputs, track the stock needed to start
+and give no credit for chance products. The [route audit][audit] covers the recipes that are
+actually installed, their conditions and their automatic copies.
+
+## Soda ash and bauxite
+
+The two soda ash routes spend five calcite and four salt dust to make six soda ash and three
+calcium chloride dust. The split line needs a starting stock of 2,000 mB each of ammonia and
+water plus 1,000 mB carbon dioxide. Recycle them through the line. The furnace requires
+1,500 K and combines the work.
+
+| Scope | Retorts and reactors, ticks | EU | Blast furnace route, ticks | EU |
+| --- | ---: | ---: | ---: | ---: |
+| One soda ash cycle | 1,220 | 137,400 | 120 | 14,400 |
+| One 16,000 mB bauxite cracker charge through recovery | 22,500 | 4,175,680 | 13,700 | 3,191,680 |
+
+For the second row, eight cycles supply four slurry mixes. Either 128 crushed bauxite or
+128 washed bauxite gives 96 aluminium dust, 80 rutile dust and a net return of 2,000 mB
+water. The line requires all 40 calcite dust up front. Keep space for their return. The
+three gallium rolls per sludge charge remain independent. The integrated route saves
+984,000 EU on this comparison. The split route also makes its intermediate products
+available to other machines.
+
+## Brine and distilled water
+
+Each option produces two salt dust per 1,000 mB of fresh salt water. Start the evaporator
+with 2,000 mB. The press returns 1,000 mB of salt water for the next charge.
+
+| Route | Water collected | Ticks | EU |
+| --- | --- | ---: | ---: |
+| LV Compact Evaporator at 390 K and 100 kPa, then Filter Press | 1,000 mB distilled | 223 | 4,483 |
+| Dehydrator | None | 160 | 4,800 |
+| Centrifuge | 1,000 mB ordinary | 51 | 1,530 |
+
+If the feed is already ordinary water, a still processes 2,880 mB in 576 charges, returning
+all 2,880 mB distilled for 92,160 EU in 9,216 ticks. Five tower charges take 800 ticks and
+96,000 EU, returning 2,600 mB distilled. The other 280 mB are lost.
+
+## First PTFE lining
+
+Use two ordinary reactor charges of chloroform followed by one tetrafluoroethylene charge.
+The highest requirement is 240 EU/t, within HV. This part uses 120,000 EU in 640 ticks
+and returns 12,000 mB hydrochloric acid. The direct large-reactor route produces the same
+net amounts in 540 ticks at 7,680 EU/t. It requires a lining.
+
+In the ordinary reactor, use circuit 1 and 700 K at 600 kPa for the polymer step. Each
+144 mB charge consumes 1,000 mB of process gas. From a 1,000 mB batch of monomer, six
+complete charges leave 136 mB. Keep that remainder. Both lines cost 148,800 EU in 1,600
+ticks including monomer production.
+
+| Gas | PTFE from the first six charges | PTFE from 18,000 mB monomer, 125 charges |
+| --- | ---: | ---: |
+| Air | 864 mB | 18,000 mB |
+| Oxygen | 1,296 mB | 27,000 mB |
+
+## Rare earths
+
+Start with 1,000 mB concentrated rare-earth chloride solution and one bucket of the first
+resin. Strip each loaded resin in the Electrolyzer and return it before the next capture.
+The first stage leaves enriched liquor, then diluted liquor. Engraving the initial resin
+is a separate up-front cost.
+
+| Choice | Guaranteed outputs besides returned resin | Ticks | EU |
+| --- | --- | ---: | ---: |
+| Same target at all three stages | Three target metal dust, 9,000 mB chlorine | 720 | 243,302,400 |
+| Three targets, one resin stock per target | One dust of each metal, 9,000 mB chlorine | 720 | 243,302,400 |
+| One capture, then two centrifuge charges | One target dust, 3,000 mB chlorine, two small dusts of each of 17 oxides and 1,000 mB red mud | 160 | 41,779,200 |
+
+The centrifuge needs room for all 17 solids at once. Converting oxides to metal costs extra.
+
+## Trinium
+
+At 28 trinium compound dust, two direct Electrolyzer charges return six trinium, six actinium,
+eight selenium and eight astatine dust for 35,232,153,600 EU in 1,120 ticks.
+The 9,400 K furnace route supplies two 2,000 mB wet charges. Combine the hydroxides on
+one matrix and run both Mixer charges. At that point the line has a saturated matrix,
+6,000 mB of feed for drying, eight astatine, 24 selenium oxide and 24 sodium sulfide dust.
+It has spent 87,427,200 EU in 2,455 ticks. Include the later separation and drying steps
+before comparing the price of finished metal.
+
+## Rocket fuels
+
+Each row compares the final mixing or refining step at the same finished volume. The Mixer
+starts with processed intermediates, while the Refinery consumes a different set of feeds.
+The [space guide][space] lists tank sizes and launch costs. The [catalog GameTest][live]
+checks the actual fluid accepted by each drive when Stellaris is installed.
+
+| Drive | Grade | mB | Mixer charges | Mixer ticks | Mixer EU | Refinery K | Refinery ticks | Refinery EU |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | Rocket Fuel | 36,000 | 12 | 720 | 11,520 | 5,200 | 1,600 | 3,072,000 |
+| 2 | RP-1 | 4,000 | 4 | 64 | 122,880 | 6,300 | 1,200 | 2,304,000 |
+| 3 | Dense Hydrazine Fuel Mixture | 8,000 | 8 | 2,560 | 614,400 | 7,400 | 800 | 1,536,000 |
+| 4 | CN3H7O3 | 4,000 | 4 | 800 | 1,536,000 | 8,200 | 1,200 | 9,216,000 |
+| 5 | H8N4C2O4 | 12,000 | 12 | 5,760 | 11,059,200 | 9,000 | 2,000 | 15,360,000 |
+| 6 | Cryogenic | 8,000 | 8 | 2,560 | 19,660,800 | 11,800 | 6,400 | 196,608,000 |
+
+Drives 7 and 8 use Stellar Energy Rocket Fuel. The 14,400 K Refinery charge takes
+8,000 mB of CN3H7O3, 12,000 mB of Dense Hydrazine Fuel Mixture and 4,000 mB of
+RP-1 alongside the other required ingredients. Including the 24 Mixer charges for
+those grades, 40,000 mB costs 59,412,480 EU in 12,704 ticks.
+
+[line]: ../../mods/gregtech-chemistry/src/test/java/cc/aoii/chemistry/reaction/ProductionLineTest.java
+[bauxite]: ../../mods/gregtech-chemistry/src/test/java/cc/aoii/chemistry/reaction/BauxiteReactionsTest.java
+[choices]: ../../mods/gregtech-chemistry/src/test/java/cc/aoii/chemistry/reaction/FactoryChoicesTest.java
+[audit]: routes.md
+[space]: ../core/space.md#rocket-fuel
+[live]: ../../core/src/gameTest/java/dev/gtoceum/core/ChemistryCatalogTest.java

@@ -4,6 +4,9 @@ Core has GTOCore's recipes at its normal difficulty. `.\dev.ps1 port-recipe-type
 
 ## Chemical reactions
 
+See [Choosing a chemical production line](../progression/chemistry.md) for measured batch costs,
+starting stock, material returns and comparisons at equal production volumes.
+
 [GregTech Chemistry](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/recipe) supplies 27 process types to the pack's controllers. Its 36 industrial groups contain 252 fixed recipe builders, 869 complete catalog routes, 21 electrode templates and two heat recovery cycles. Storage cells and other computed recipes are counted separately. [CoreChemistry](../../core/src/main/java/dev/gtoceum/core/common/recipe/CoreChemistry.java) supplies the pack namespace, gates and current reload's recipe output.
 
 The [reaction catalog](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/reaction/Reactions.java) covers **1,371 transformations on 1,418 equipment routes**. Each direction or equipment choice has its own route. The base pass writes 549 of them. The industrial groups write the other 869. Without either Echo Grass or the Soul Shelf, omit one formulation and one recipe from the totals.
