@@ -51,7 +51,7 @@ quests:
       title: Superconductors
       quest_desc:
         - Field generators are wound with superconducting wire. Smelt a mix of manganese and phosphorus dust and draw the superconductor base on circuit 5 in a wiremill. An assembler turns 16 of them into wire with 1,000 mB of high pressure nitrogen.
-        - The gas compressor makes that nitrogen. It is a multiblock of steel and heatproof casings with invar frames. Every tier has a superconductor of its own.
+        - The LV Compact Gas Compressor handles 250 mB of nitrogen per batch. For this quest, build the Gas Compressor with steel casings, heatproof casings and invar frames. It compresses all 1,000 mB in one run.
     A4100B:
       quest_desc:
         - The furnace melts 64 silicon dust, eight phosphorus dust and two small piles of gallium arsenide under 8,000 mB of nitrogen. That takes ten minutes at 480 EU/t.
@@ -59,7 +59,8 @@ quests:
     A4100C:
       title: A tougher plastic
       quest_desc:
-        - Methane and 6,000 mB of chlorine make chloroform on circuit 1. In an HV reactor two parts of chloroform and four of hydrofluoric acid make tetrafluoroethylene, and oxygen turns every 144 mB of that into 216 mB of plastic.
+        - On circuit 1, combine 1,000 mB of methane and 6,000 mB of chlorine for 1,000 mB of chloroform. In an HV reactor, 2,000 mB of chloroform and 4,000 mB of hydrofluoric acid give 1,000 mB of tetrafluoroethylene.
+        - Make two batches of tetrafluoroethylene. On circuit 1, the ordinary reactor turns 144 mB of it and 1,000 mB of oxygen into 216 mB of liquid PTFE. Eight runs give enough for 12 ingots.
         - Electrolyze lepidolite or fluorite dust for fluorine. Look for fluorite near galena. PTFE pipes carry acids that would eat steel.
     A4100D:
       quest_desc:
@@ -67,7 +68,7 @@ quests:
         - On circuit 3, feed 2,160 mB of ethylene, 7,500 mB of oxygen and 100 mB of titanium tetrachloride for 4,320 mB of polyethylene, enough for 30 ingots.
     A4100E:
       quest_desc:
-        - Titanium and every harder metal leaves the furnace too hot to touch. The freezer cools an ingot in a few seconds at 480 EU/t, so give it two energy hatches or an HV one.
+        - Titanium leaves the blast furnace as a hot ingot. The vacuum freezer cools it in 144 ticks at 480 EU/t. Use two MV energy hatches or one HV hatch.
     A4101B:
       quest_desc:
         - Diodes need fine platinum wire. Dissolve purified cooperite or bornite ore in nitric acid for platinum group sludge, then refine the sludge.
@@ -78,7 +79,7 @@ quests:
         - Build it as tall as the recipe with the most fluids needs.
     A41010:
       quest_desc:
-        - Smelt five ilmenite dust with a carbon dust for three rutile. A reactor turns rutile, two carbon and 4,000 mB of chlorine into titanium tetrachloride.
+        - Smelt five ilmenite dust with one carbon dust to get three rutile dust. Feed all three to a reactor with two carbon dust and 4,000 mB of chlorine for 1,000 mB of titanium tetrachloride. Both steps release carbon monoxide.
         - In a furnace with kanthal coils, two magnesium dust and 1,000 mB of the tetrachloride give a hot titanium ingot. Electrolyze the magnesium chloride to get magnesium and chlorine back.
     A41011:
       quest_desc:

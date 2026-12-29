@@ -44,12 +44,13 @@
   ],
   "quest.0000000000A31009.title": "Hot chemistry",
   "quest.0000000000A31009.quest_desc": [
-    "Plastics form only in a hot reactor. Put a heater beside or below it and feed the heater solid fuel. It climbs to 800 K.",
+    "To make polyethylene, put a heater beside or below the reactor. Feed it solid fuel and let it reach at least 600 K.",
     "The front and bottom of the heater give no heat, and the block in front of it must stay empty."
   ],
   "quest.0000000000A3100A.quest_desc": [
-    "Brew plants or bio chaff into biomass and distill it on circuit 1 for ethanol. With an equal amount of sulfuric acid, the reactor turns ethanol into ethylene.",
-    "On circuit 4 at 600 K, 144 mB of ethylene and 1,000 mB of oxygen make 144 mB of liquid polyethylene. Cast it in a solidifier.",
+    "Brew plants or bio chaff into biomass. On circuit 1, the distillery turns 1,000 mB of biomass into 600 mB of ethanol.",
+    "Set the MV reactor to circuit 1. Supply 1,000 mB of ethanol and 2,000 mB of sulfuric acid. Leave room for 1,000 mB of ethylene and 3,000 mB of diluted sulfuric acid.",
+    "Switch to circuit 4. With the heater at 600 K or hotter, 144 mB of ethylene and 1,000 mB of oxygen make 144 mB of liquid polyethylene. Cast it in a solidifier.",
     "For more throughput, build a Large Chemical Reactor with Solid Machine Casings, a Steel Pipe Casing in the center and one heating coil against the pipe. With enough power it handles up to four batches together. Check the large reactor recipes in JEI for steel compatibility."
   ],
   "quest.0000000000A3100B.title": "Small parts",
