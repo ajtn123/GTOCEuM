@@ -1,0 +1,195 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core.api.pattern;
+
+import cc.aoii.chemistry.machine.CatalystHatchPartMachine;
+import cc.aoii.chemistry.machine.ChamberRecipeLogic;
+import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
+import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.common.data.GTBlocks;
+import com.gregtechceu.gtceu.common.data.GTMachines;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
+import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
+import dev.gtoceum.core.common.chemistry.ChemicalPlantMachine;
+import dev.gtoceum.core.common.data.GTOMachines;
+import dev.gtoceum.core.common.data.machines.MultiBlockA;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.common.crafting.SizedIngredient;
+
+import static com.gregtechceu.gtceu.api.GTValues.*;
+
+/** Two chambers share the last catalyst use and then carry opposite ash rolls through a controller reload. */
+public final class ChamberProductsTest {
+    private final GameTestHelper test;
+    private final ChemicalPlantMachine plant;
+    private final ChamberRecipeLogic logic;
+    private final CatalystHatchPartMachine.CatalystHandler tray;
+    private final FluidHatchPartMachine feed;
+
+    public static void check(GameTestHelper test) {
+        var plant = (ChemicalPlantMachine) new FactoryLines(test.getLevel()).form(MultiBlockA.CHEMICAL_PLANT.get(),
+                test.absolutePos(new BlockPos(8, 4, 8)), "chemical_plant", 'a', 'b',
+                GTOMachines.CATALYST_HATCH.get().getBlock(),
+                GTMachines.ITEM_IMPORT_BUS[IV].get().getBlock(), GTMachines.ITEM_EXPORT_BUS[IV].get().getBlock(),
+                GTMachines.FLUID_IMPORT_HATCH_4X[IV].get().getBlock(), GTMachines.FLUID_EXPORT_HATCH_4X[IV].get().getBlock(),
+                GTMachines.ENERGY_INPUT_HATCH[IV].get().getBlock(), GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock(),
+                GTBlocks.CASING_PTFE_INERT.get());
+        plant.setOverclockCountLimit(0);
+        plant.setBatchEnabled(false);
+        var suite = new ChamberProductsTest(test, plant);
+        suite.lastUse();
+        var rolls = suite.holdProducts();
+        PlantRecoveryTest.reload(test, plant, loaded -> new ChamberProductsTest(test, loaded).release(rolls));
+    }
+
+    private ChamberProductsTest(GameTestHelper test, ChemicalPlantMachine plant) {
+        this.test = test;
+        this.plant = plant;
+        test.assertTrue(plant.isFormed() && plant.chambers().installed() == 2, "Two active plant chambers required");
+        logic = plant.chambers();
+        tray = FactoryLines.part(plant, CatalystHatchPartMachine.class).getTrait(CatalystHatchPartMachine.CatalystHandler.class);
+        feed = plant.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(p -> p.tank.getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow();
+    }
+
+    private void run(int ticks) {
+        var power = plant.getEnergyContainer();
+        for (int i = 0; i < ticks; i++) {
+            power.changeEnergy(power.getEnergyCapacity());
+            logic.serverTick();
+        }
+    }
+
+    private void lastUse() {
+        var silver = ChemicalHelper.get(GTOTagPrefix.CATALYST.get(), GTMaterials.Silver.get());
+        var worn = silver.copy();
+        worn.setDamageValue(silver.getMaxDamage() - 1);
+        test.assertTrue(worn.isDamageableItem() && tray.insertItem(0, worn, false).isEmpty(),
+                "Expected a silver catalyst with one use left");
+        feed.tank.setFluidInTank(0, GTMaterials.Methanol.getFluid(2000));
+        feed.tank.setFluidInTank(1, GTMaterials.Oxygen.getFluid(2000));
+        plant.getEnergyContainer().changeEnergy(plant.getEnergyContainer().getEnergyCapacity());
+        logic.selectRecipe(0, false);
+        logic.selectRecipe(1, false);
+        test.assertTrue(logic.lock(0).endsWith("/formaldehyde") && logic.lock(0).equals(logic.lock(1))
+                        && tray.getStackInSlot(0).getDamageValue() == silver.getMaxDamage() - 1,
+                "Both simulated matches must see the same final use without spending it");
+        logic.findAndHandleRecipe();
+        int first = logic.batch(0) != null ? 0 : 1;
+        int waiting = 1 - first;
+        run(3);
+        logic.findAndHandleRecipe();
+        test.assertTrue(logic.elapsed(first) == 3 && logic.batch(waiting) == null && tray.getStackInSlot(0).isEmpty()
+                        && feed.tank.getFluidInTank(0).getAmount() == 1000 && feed.tank.getFluidInTank(1).getAmount() == 1000,
+                "A single remaining catalyst use must pay exactly one chamber and leave the other feeds intact");
+        logic.setSharedOutputs(first, false);
+        test.assertTrue(tray.insertItem(0, silver, false).isEmpty(), "Could not replace the spent catalyst");
+        logic.findAndHandleRecipe();
+        test.assertTrue(logic.batch(waiting) != null && feed.tank.isEmpty() && tray.getStackInSlot(0).getDamageValue() == 1,
+                "Only the waiting chamber may use the replacement");
+        run(logic.batch(waiting).duration + 2);
+        test.assertTrue(logic.finished(first) && logic.batch(waiting) == null
+                        && FactoryLines.stored(plant, GTMaterials.Formaldehyde.getFluid(1)) == 1000,
+                "One blocked outlet must leave the other chamber free to deliver");
+        logic.setSharedOutputs(first, true);
+        logic.markLastRecipeDirty();
+        run(2);
+        test.assertTrue(logic.batch(first) == null && tray.getStackInSlot(0).getDamageValue() == 1
+                        && FactoryLines.stored(plant, GTMaterials.Formaldehyde.getFluid(1)) == 2000,
+                "Retrying a held product spent the catalyst again or lost the charge");
+    }
+
+    @SuppressWarnings("unchecked")
+    private Object2IntMap<SizedIngredient> itemChances() {
+        return (Object2IntMap<SizedIngredient>) logic.getChanceCaches().get(ItemRecipeCapability.CAP);
+    }
+
+    private record Rolls(int winner, int cached) {}
+
+    private Rolls holdProducts() {
+        var bus = FactoryLines.bus(plant, IV, IO.IN);
+        bus.getCircuitSlot().setCurrentCircuit(2);
+        bus.getInventory().storage.insertItem(0, new ItemStack(Items.COAL, 2), false);
+        feed.tank.setFluidInTank(0, GTMaterials.Oxygen.getFluid(4000));
+        for (int slot = 0; slot < 2; slot++) {
+            logic.selectRecipe(slot, true);
+            logic.selectRecipe(slot, false);
+            test.assertTrue(logic.lock(slot).endsWith("/carbon_dioxide_from_coal_gem"), "Wrong coal reaction");
+        }
+        var ash = logic.nextTemplate(0).getOutputContents(ItemRecipeCapability.CAP).getFirst();
+        test.assertTrue(ash.isChanced() && ash.chance() * 9 == ash.maxChance(), "Expected the real 1/9 ash byproduct");
+        // Start at the boundary of GT's fractional chance accumulator. The next two charges must
+        // produce a hit and a miss in scheduler order, independently of the server's random seed.
+        itemChances().put(ItemRecipeCapability.CAP.of(ash.content()), ash.maxChance() - ash.chance());
+        logic.findAndHandleRecipe();
+        test.assertTrue(logic.batch(0) != null && logic.batch(1) != null && feed.tank.isEmpty()
+                        && bus.getInventory().storage.getStackInSlot(0).isEmpty(), "Both coal orders must be paid");
+        test.assertTrue(itemChances().size() == 1, "Both chambers must use the same ash counter");
+        var rolls = new Rolls(ashCount(0) == 1 ? 0 : 1, itemChances().values().iterator().nextInt());
+        logic.setSharedOutputs(0, false);
+        logic.setSharedOutputs(1, false);
+        run(logic.batch(0).duration + 4);
+        held(rolls);
+        return rolls;
+    }
+
+    private int ashCount(int slot) {
+        int total = 0;
+        for (var product : logic.batch(slot).getOutputContents(ItemRecipeCapability.CAP)) {
+            var stack = ItemRecipeCapability.CAP.of(product.content());
+            test.assertTrue(product.chance() == product.maxChance()
+                            && stack.ingredient().test(ChemicalHelper.get(TagPrefix.dust, GTMaterials.Ash)),
+                    "A paid chamber must contain only the resolved ash output");
+            total += stack.count();
+        }
+        return total;
+    }
+
+    private void held(Rolls rolls) {
+        int winner = rolls.winner();
+        test.assertTrue(itemChances().size() == 1 && itemChances().containsValue(rolls.cached()),
+                "Reload or blocked output changed the saved ash counter");
+        test.assertTrue(logic.finished(0) && logic.finished(1) && ashCount(winner) == 1 && ashCount(1 - winner) == 0
+                        && !logic.sharedOutputs(0) && !logic.sharedOutputs(1), "Reload or retry changed a paid ash roll");
+        products(0, 0);
+    }
+
+    private void products(int gas, int ash) {
+        var out = FactoryLines.bus(plant, IV, IO.OUT).getInventory().storage;
+        int delivered = 0;
+        for (int slot = 0; slot < out.getSlots(); slot++) {
+            var stack = out.getStackInSlot(slot);
+            if (stack.isEmpty()) continue;
+            test.assertTrue(stack.is(ChemicalHelper.get(TagPrefix.dust, GTMaterials.Ash).getItem()), "Unexpected solid");
+            delivered += stack.getCount();
+        }
+        test.assertTrue(delivered == ash && FactoryLines.stored(plant, GTMaterials.CarbonDioxide.getFluid(1)) == gas
+                        && FactoryLines.stored(plant, GTMaterials.Formaldehyde.getFluid(1)) == 2000
+                        && tray.getStackInSlot(0).getDamageValue() == 1,
+                "Expected exactly " + gas + " mB carbon dioxide and " + ash + " ash with no extra wear");
+    }
+
+    private void release(Rolls rolls) {
+        held(rolls);
+        int winner = rolls.winner();
+        logic.setSharedOutputs(1 - winner, true);
+        logic.markLastRecipeDirty();
+        run(3);
+        test.assertTrue(logic.batch(1 - winner) == null && logic.finished(winner) && ashCount(winner) == 1,
+                "The miss delivered the other chamber's ash");
+        products(1000, 0);
+        logic.setSharedOutputs(winner, true);
+        logic.markLastRecipeDirty();
+        run(3);
+        test.assertTrue(logic.batch(winner) == null && logic.usedPower() == 0 && itemChances().size() == 1
+                        && itemChances().containsValue(rolls.cached()), "Export retried a completed roll or charged power");
+        products(2000, 1);
+    }
+}

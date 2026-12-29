@@ -438,7 +438,7 @@ public final class FactoryLines {
             throw new IllegalStateException("Pressure recovery repeated, dropped or consumed part of the charge");
     }
 
-    private static ItemBusPartMachine bus(WorkableElectricMultiblockMachine plant, int tier, IO io) {
+    static ItemBusPartMachine bus(WorkableElectricMultiblockMachine plant, int tier, IO io) {
         return plant.getParts().stream().filter(ItemBusPartMachine.class::isInstance).map(ItemBusPartMachine.class::cast)
                 .filter(part -> part.getTier() == tier && part.getInventory().getHandlerIO() == io)
                 .findFirst().orElseThrow();

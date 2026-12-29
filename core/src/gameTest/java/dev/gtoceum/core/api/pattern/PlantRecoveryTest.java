@@ -23,6 +23,8 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
+import java.util.function.Consumer;
+
 import static com.gregtechceu.gtceu.api.GTValues.*;
 
 /** The same two paid orders must survive a fresh controller and a full server restart. */
@@ -37,17 +39,22 @@ public final class PlantRecoveryTest {
     public static void check(GameTestHelper test) {
         var level = test.getLevel();
         var pos = test.absolutePos(new BlockPos(8, 4, 8));
-        var old = prepare(level, pos);
+        reload(test, prepare(level, pos), loaded -> verify(level, pos, true));
+    }
+
+    static void reload(GameTestHelper test, ChemicalPlantMachine old, Consumer<ChemicalPlantMachine> check) {
+        var level = test.getLevel();
+        var pos = old.getBlockPos();
         var saved = old.saveWithFullMetadata(level.registryAccess());
         var state = old.getBlockState();
         level.removeBlockEntity(pos);
-        var loaded = BlockEntity.loadStatic(pos, state, saved, level.registryAccess());
-        require(loaded instanceof ChemicalPlantMachine && loaded != old, "Could not restore the Chemical Plant");
+        var loaded = (ChemicalPlantMachine) BlockEntity.loadStatic(pos, state, saved, level.registryAccess());
+        require(loaded != null && loaded != old, "Could not restore the Chemical Plant");
         level.setBlockEntity(loaded);
         // Let normal onLoad and the delayed multiblock check rebuild the live port views.
         test.runAfterDelay(6, () -> {
             require(MetaMachine.getMachine(level, pos) == loaded, "Replaced controller disappeared");
-            verify(level, pos, true);
+            check.accept(loaded);
             test.succeed();
         });
     }
