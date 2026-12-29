@@ -36,6 +36,8 @@ def installation(chemistry):
             for i in range(count):
                 hosts[f'{name}_{i}'] = {CHEM + name: -1}
         soda['reaction'] = 'solvay/soda_ash'
+        job(CHEM + 'electrochemical_deposition/titanium_nanotube_precursor')['recipe']['inputs'] = [
+            amount(GT + 'titanium_foil', 16), dict(amount(GT + 'platinum_foil', 16), chance=0)]
         job(CHEM + 'retort/soda_ash_from_bicarbonate', 120)['recipe'].update(inputs=inputs, outputs=outputs)
     selector = dict(selector=1) if chemistry else {}
     calcite = job(GT + 'chemical_reactor/calcite_from_quicklime', **selector)
@@ -101,6 +103,9 @@ class StandaloneTests(unittest.TestCase):
             yield jobs[GT + 'electrolyzer/soda_ash_from_bicarbonate']['recipe']['inputs'][0], 'quantity', 11
             yield jobs[GT + 'chemical_reactor/calcite_from_quicklime'], 'copies', {}
             yield jobs[CHEM + 'chemical_reactor/formic_acid']['gates'], 'selector', 2
+            electrode = jobs[CHEM + 'electrochemical_deposition/titanium_nanotube_precursor']
+            yield electrode['recipe']['inputs'][1], 'chance', 10000
+            yield electrode['recipe']['inputs'][0], 'choices', []
 
         data = installation(True)
         for obj, key, replacement in failures(data):

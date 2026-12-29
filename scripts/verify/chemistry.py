@@ -55,6 +55,11 @@ def check_profile(data, chemistry):
             raise ValueError(f'Catalog jobs without a registered machine: {unhosted[:5]}')
         for controller in CONTROLLERS:
             job(CHEM + 'assembler/' + controller.split(':')[1])
+        electrode = job(CHEM + 'electrochemical_deposition/titanium_nanotube_precursor')
+        foils = electrode['recipe']['inputs'][:2]
+        if (amounts(foils[:1]) != [(GT + 'titanium_foil', 16)] or len(foils) != 2
+                or foils[1]['choices'] != [GT + 'platinum_foil'] or foils[1]['quantity'] != 16 or foils[1]['chance']):
+            raise ValueError('The nanotube charge needs titanium foil and reusable platinum foil')
         retort = job(CHEM + 'retort/soda_ash_from_bicarbonate')
         if (retort['recipe']['duration'] != 120 or retort['euPerTick'] != 120
                 or any(recipe[key] != retort['recipe'][key] for key in ('inputs', 'outputs'))):
