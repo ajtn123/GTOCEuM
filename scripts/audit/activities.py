@@ -5,6 +5,7 @@ An activity is repeatable. Raw drops are counted at this boundary.
 """
 from collections import defaultdict
 
+from audit.electrochemistry import electrochemistry
 from audit.graph import COLORS, CORE, GT, MC, TIERS, exported, group, load
 
 OW = 'visit/minecraft:overworld'
@@ -39,6 +40,7 @@ def build(folder=None):
     storage(graph, source)
     mines(data, source)
     flights(graph, data, source)
+    electrochemistry(graph, data.get('electrochemistry'))
     stations(graph, source)
     environment(graph, source)
     hosts(graph, source)

@@ -24,6 +24,18 @@ lines, the HV route to PTFE and the first 17,690 K coils. Six charges use Ampros
 before any Neutronium can be recovered. The audit withholds all Neutronium dust,
 tiny dust, plates, ingots and melt for this last check.
 
+Electroplating and flow-cell charging require two compatible electrodes. The export
+asks the controller's pairing code for the scaled inputs, joint products, voltage and
+duration of each valid membrane choice. A half recipe can satisfy a milestone only
+when that pair runs. Rotor coatings also require an assembler that produces the
+undamaged base accepted by the coating recipe. A generic rotor cannot substitute.
+
+Flow-cell discharge needs a charged electrolyte, a membrane hatch with a usable
+membrane and an output hatch rated for the full EU/t. The graph checks access to
+these parts. The machine tests cover separate input banks, component matching,
+blocked outlets and parallel wear. Refresh older exports with `verify-pack` before
+checking these routes.
+
 The mining report reads ore drops from the installed veins, rare pockets and deposit
 bands in the Ancient World, Saturn Ring and Solar Surface. Silk Touch is a separate
 route. The Integrated Ore Processor also offers recipes for forms that have no natural

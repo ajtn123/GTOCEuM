@@ -4,6 +4,13 @@
 
 `--eu-per-tick 32` compares each operation with a fixed supply, `--output FILE` writes elsewhere.
 
+For [paired electrodes](survival.md#stages), the factory pays for both feeds once,
+reserves reusable parts and credits the joint products. Each serial run spends one
+point of membrane durability, including flow-cell discharge. Installing a membrane
+adds its full durability to that grade's stock. Unused points carry over to later
+stages. The plan takes no parallel wear discount and gives no credit against the
+factory's power bill for discharge.
+
 ## Stages
 
 | Stages | Contents |

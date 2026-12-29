@@ -49,6 +49,9 @@ def constraints(graph, edge, voltage):
     if req['voltage'] > voltage:
         yield []
         return
+    if rate := req.get('outputEUPerTick'):
+        # Limit the installed outlet tier. A high-current dynamo can carry more than one tier's EU/t.
+        yield [key for key, tier in graph['cellOutlets'][rate].items() if tier <= voltage]
 
     def accepts(tier):
         if tier >= 0 and 8 * 4 ** tier < req['voltage']:
@@ -127,6 +130,7 @@ def resolve(graph, voltage, seeds=(), external=True, research=True, witnesses=No
     ready = deque(known)
     delayed = {}
     completed = set()
+    participants = graph.get('cellParticipants', {})
 
     def release(key, path):
         if key not in known:
@@ -137,6 +141,13 @@ def resolve(graph, voltage, seeds=(), external=True, research=True, witnesses=No
         if witnesses is not None:
             witnesses[path] = chosen.pop(path)
         completed.add(path)
+        # Count the registered electrode IDs for the first valid joint run only. An isolated
+        # electrode has no edge, so it cannot release a product or satisfy a milestone.
+        for member in participants.get(path, ()):
+            if member not in completed:
+                completed.add(member)
+                if witnesses is not None:
+                    witnesses[member] = witnesses[path]
         for key in produced[path]:
             if defer and key in defer.get(path, ()) and key not in known:
                 delayed.setdefault(key, path)
@@ -194,7 +205,9 @@ def without_machines(graph, excluded):
 
 
 def without_recipes(graph, excluded):
-    return dict(graph, recipes=[edge for edge in graph['recipes'] if edge['path'] not in excluded])
+    participants = graph.get('cellParticipants', {})
+    return dict(graph, recipes=[edge for edge in graph['recipes'] if edge['path'] not in excluded
+                                and not any(key in excluded for key in participants.get(edge['path'], ()))])
 
 
 def without_sources(graph, *names):

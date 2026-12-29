@@ -686,6 +686,7 @@ final class SurvivalReport {
                 Map.entry("tools", tools), Map.entry("omitted", omitted), Map.entry("ores", ores), Map.entry("fluids", fluids),
                 Map.entry("nativeOreDrops", nativeOreDrops), Map.entry("specialOres", specialOres),
                 Map.entry("steelReactorJobs", steelReactorJobs),
+                Map.entry("electrochemistry", ElectrodeReport.collect(helper)),
                 Map.entry("bodies", bodies), Map.entry("items", registry)));
     }
 }
