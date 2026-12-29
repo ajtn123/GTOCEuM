@@ -4,6 +4,7 @@ from contextlib import redirect_stderr
 from importlib import import_module
 from inspect import signature
 from io import StringIO
+from pathlib import Path
 from unittest.mock import patch
 
 import dev
@@ -27,6 +28,11 @@ class CommandTests(unittest.TestCase):
         with redirect_stderr(StringIO()) as errors, self.assertRaises(SystemExit):
             dev.main(['verfy-core'])
         self.assertIn("maybe you meant 'verify-core'", errors.getvalue())
+
+    def test_output_path_is_not_an_exit_status(self):
+        with patch('pack.staging.stage', return_value=Path('local/pack-runs/example')) as stage:
+            self.assertIsNone(dev.main(['stage', '--published']))
+        self.assertFalse(stage.call_args.kwargs['forks'])
 
     def test_only_given_options_reach_the_function(self):
         with patch('audit.survival.audit_survival') as audit:

@@ -162,7 +162,10 @@ def main(argv):
         return subprocess.call(gradle(*(argv or ['build'])))
     arguments = {name: value for name, value in vars(cli.parser.parse_args(argv)).items() if value is not None}
     module, function = arguments.pop('function').split(':')
-    return getattr(import_module(module), function)(**arguments)
+    result = getattr(import_module(module), function)(**arguments)
+    # Commands such as stage also return their output path to Python callers. Passing that path
+    # to sys.exit prints it a second time on stderr and reports an otherwise successful run as failed.
+    return None if isinstance(result, Path) else result
 
 
 if __name__ == '__main__':
