@@ -25,6 +25,8 @@ def installation(chemistry):
         jobs[path] = dict(recipe=recipe, gates=gates, euPerTick=120)
         return jobs[path]
 
+    for name in ('black_bronze', 'black_bronze_gas'):
+        job(GT + 'alloy_blast_smelter/' + name)
     generated = set(GENERATED_EXAMPLES)
     if chemistry:
         generated.add('electrolyzer/decomposition_electrolyzing_1_octene')
@@ -120,7 +122,10 @@ class StandaloneTests(unittest.TestCase):
                         patch('verify.chemistry.jar', return_value='chemistry.jar') as jar, \
                         patch('verify.chemistry.logged', side_effect=launch), \
                         patch('verify.chemistry.snapshot', side_effect=export):
-                    self.assertEqual(len(run_profile(profile, 'version')), 2)
+                    fuels, alloys = run_profile(profile, 'version')
+                    self.assertEqual(len(fuels), 2)
+                    self.assertEqual(set(alloys), {GT + 'alloy_blast_smelter/' + name
+                                                   for name in ('black_bronze', 'black_bronze_gas')})
                     self.assertEqual(jar.called, addon)
 
     def test_expected_owners_and_stray_mods(self):
@@ -163,6 +168,17 @@ class StandaloneTests(unittest.TestCase):
             del jobs[GT + 'electrolyzer/decomposition_electrolyzing_' + ('1_octene' if chemistry else 'salt')]
             with self.assertRaisesRegex(ValueError, 'Missing generated treatments'):
                 check_profile(data, chemistry)
+
+    def test_cooling_must_preserve_blast_furnace_neighbors(self):
+        for chemistry in (False, True):
+            data = installation(chemistry)
+            del data['routes'][GT + 'alloy_blast_smelter/black_bronze_gas']
+            with self.subTest(chemistry), self.assertRaisesRegex(ValueError, 'black_bronze_gas'):
+                check_profile(data, chemistry)
+        with patch('verify.chemistry.checkout_revision', return_value='revision'), \
+                patch('verify.chemistry.run_profile', side_effect=[({}, {'steel': 1}), ({}, {'steel': 2})]):
+            with self.assertRaisesRegex(ValueError, '1 alloy blast charges'):
+                dev.main(['verify-chemistry'])
 
     def test_premix_requires_the_pack_and_has_no_automatic_metal_return(self):
         for path in (CHEM + 'mixer/' + METAL_PREMIX, CHEM + 'chemical_bath/amber_gold_nano_fusilli',
@@ -212,7 +228,7 @@ class StandaloneTests(unittest.TestCase):
 
     def test_command_compares_native_fuels_and_supports_a_single_profile(self):
         with patch('verify.chemistry.checkout_revision', return_value='revision'), \
-                patch('verify.chemistry.run_profile', side_effect=[{}, {'changed': 1}, {}]) as run:
+                patch('verify.chemistry.run_profile', side_effect=[({}, {}), ({'changed': 1}, {}), ({}, {})]) as run:
             with self.assertRaisesRegex(ValueError, 'native combustion'):
                 dev.main(['verify-chemistry'])
             self.assertEqual([c.args[0] for c in run.call_args_list], ['gt8', 'chemistry'])

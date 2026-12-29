@@ -31,6 +31,7 @@ import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.data.GCYMRecipeTypes;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
 import com.gregtechceu.gtceu.common.recipe.condition.CleanroomCondition;
@@ -73,6 +74,12 @@ final class ChemistryCatalogTest {
                     "Unexpected CO2 and water shortcut in a Solvay reactor " + shortcut);
         }
         checkNaquadah(h);
+        var alloy = GCYMRecipeTypes.ALLOY_BLAST_RECIPES;
+        for (var path : List.of("/black_bronze", "/black_bronze_gas")) {
+            var cast = recipe(h, alloy, alloy.get().id.withSuffix(path));
+            h.assertTrue(RecipeHelper.getOutputFluids(cast).getFirst().getAmount() == 720,
+                    "Cooling must leave the five-ingot alloy blast charge intact " + path);
+        }
         for (var shortcut : List.of(GTRecipeTypes.MIXER_RECIPES.get().id.withSuffix("/tin_alloy"),
                 Chemistry.id("mixer/tin_alloy_from_dust"), GtoceumCore.id("mixer/tin_alloy_from_dust"))) {
             h.assertTrue(h.getLevel().recipeAccess().recipeMap().byKey(ResourceKey.create(Registries.RECIPE, shortcut)) == null,

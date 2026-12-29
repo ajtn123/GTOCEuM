@@ -11,6 +11,7 @@ from workspace import LOGS, MODS, ROOT, SCRIPTS, gradle, logged
 
 GT = 'gtceu:'
 CHEM = 'gregtech_chemistry:'
+ALLOYS = GT + 'alloy_blast_smelter/'
 METAL_PREMIX = 'tetrachloroauric_acid_silver_nitrate_premix_solution'
 CONTROLLERS = {CHEM + 'process_plant': 12, CHEM + 'heated_reactor': 4, CHEM + 'electrochemical_cell': 3}
 FUELS = [('combustion_generator', 'ethanol', 1, 6), ('gas_turbine', 'methane', 2, 7)]
@@ -125,6 +126,10 @@ def check_profile(data, chemistry):
         if chemistry and (row.get('reaction') != 'material/' + path[len(GT):] or row.get('direction') != 'forward'):
             raise ValueError(f'Wrong material treatment owner or direction for {path}')
 
+    # GT emits alloy recipes after offering the hot ingot to the cooling provider.
+    for suffix in ('black_bronze', 'black_bronze_gas'):
+        job(ALLOYS + suffix)
+
     # This base job is available under one GT ID in either installation, with the same material balance.
     soda = job(GT + 'electrolyzer/soda_ash_from_bicarbonate')
     recipe = soda['recipe']
@@ -226,12 +231,18 @@ def run_profile(profile, revision):
     check_reload(delta(before, after))
     check_profile(after, profile == 'chemistry')
     print(f'{profile}: {len(after["routes"])} stable routes in {folder}')
-    return after['context']['generators']
+    return after['context']['generators'], {k: v for k, v in after['routes'].items() if k.startswith(ALLOYS)}
 
 
 def verify_chemistry(profile=None):
     revision = checkout_revision()
     if profile:
         run_profile(profile, revision)
-    elif run_profile('gt8', revision) != run_profile('chemistry', revision):
+        return
+    native, alloys = run_profile('gt8', revision)
+    provided, cooled = run_profile('chemistry', revision)
+    if native != provided:
         raise ValueError('Chemistry changed the native combustion or gas turbine recipes')
+    if alloys != cooled:
+        changed = sorted(k for k in alloys.keys() | cooled.keys() if alloys.get(k) != cooled.get(k))
+        raise ValueError(f'Cooling changed {len(changed)} alloy blast charges: {changed[:5]}')
