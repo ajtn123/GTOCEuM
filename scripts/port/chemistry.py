@@ -555,6 +555,17 @@ CATALOG_REPLACEMENTS = {
         )),
         ('LARGE_CHEMICAL_RECIPES', 'cyclopentadienyl_titanium_trichloride_dust'),
         *(('CHEMICAL_RECIPES', path) for path in (
+            'bismuth_tellurite_dust', 'dibismuthhydroborat_dust', 'francium_carbide_dust',
+            'boron_francium_carbide_dust', 'lithium_thiinediselenide_dust',
+            'sodium_perchlorate_dust', 'nitrogen_pentoxide', 'krypton_difluoride',
+            'n_difluorophenylpyrrole', 'ditertbutyl_dicarbonate_dust', 'dichlorodicyanobenzoquinone_1',
+        )),
+        *(('LARGE_CHEMICAL_RECIPES', path) for path in (
+            'iridium_chloride_dust', 'trimethyltin_chloride', 'difluorobenzophenone_dust',
+            'phenylenedioxydiacetic_acid', 'diethylthiourea', 'dicarboxy_biphenyl_dust', 'acetylating_reagent',
+            'benzophenanthrenylacetonitrile_dust', 'dihydroiodotetracene', 'tetracene_dust',
+        )),
+        *(('CHEMICAL_RECIPES', path) for path in (
             'dimethylether', 'formaldehyde', 'formaldehyde_a', 'acetaldehyde', 'terephthalicacid',
             'ethylanthraquinone', 'ethylanthrahydroquinone', 'hydrogen_peroxide',
             'methylamine', 'sodium_hypochlorite_dust', 'dichloromethane',

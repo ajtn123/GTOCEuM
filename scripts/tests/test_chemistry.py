@@ -153,6 +153,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
             'CeramicFeedstocks': {}, 'CeramicReactions': {}, 'BoardReactions': {}, 'HalogenIntermediates': {},
             'FlowElectrolytes': {}, 'SoapReactions': {}, 'HydrideReactions': {},
             'DieneReactions': {}, 'CyanideReactions': {}, 'HydroxylamineSalts': {}, 'AromaticFeedstocks': {},
+            'MetalFeedstocks': {}, 'OxidationReactions': {}, 'OrganicCondensations': {}, 'TetraceneReactions': {},
         }
         ceramic = {
             'REACTOR': ('ChemicaRreactor', 'CHEMICAL_RECIPES'),
@@ -195,6 +196,11 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertIn(('CHEMICAL_RECIPES', 'acetylene'), builders)
         self.assertIn(('LARGE_CHEMICAL_RECIPES', 'hydroxylamine_hydrochloride'), builders)
         self.assertIn(('LARGE_CHEMICAL_RECIPES', 'dichlorocyclooctadieneplatinium_dust'), builders)
+        self.assertIn(('CHEMICAL_RECIPES', 'ethylene_sulfide'), builders)
+        self.assertIn(('LARGE_CHEMICAL_RECIPES', 'vinyl_2_bipyridine'), builders)
+        self.assertIn(('LARGE_CHEMICAL_RECIPES', 'lithium_niobate_nanoparticles_dust'), builders)
+        self.assertIn(('LARGE_CHEMICAL_RECIPES', 'dichlorodicyanobenzoquinone'), builders)
+        self.assertIn(('CHEMICAL_RECIPES', 'dichlorodicyanobenzoquinone_1'), catalog)
         self.assertIn('.outputItems(TagPrefix.dust, GTMaterials.CalciumHydroxide, 5)', module)
         original = ''.join(f'        {kind}.recipeBuilder(CoreRecipes.id("{key}"))\n'
                            '                .duration(20).EUt(7).save(CoreRecipes.output());\n'
