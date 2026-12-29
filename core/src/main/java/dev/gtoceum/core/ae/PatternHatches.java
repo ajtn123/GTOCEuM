@@ -2,9 +2,7 @@
 package dev.gtoceum.core.ae;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 import appeng.api.crafting.IPatternDetails;
 import appeng.api.crafting.PatternDetailsHelper;
@@ -39,6 +37,7 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.recipe.content.Content;
 import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
 import com.gregtechceu.gtceu.integration.ae2.machine.MEPatternBufferPartMachine;
+import com.google.common.collect.LinkedHashMultimap;
 import dev.gtoceum.core.CoreRegistration;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -87,7 +86,8 @@ final class PatternHatches {
 
     public static final class Buffer extends MEPatternBufferPartMachine {
         private final boolean wildcard;
-        private final Map<IPatternDetails, IPatternDetails> sources = new LinkedHashMap<>();
+        // Advertise a concrete order once but retain every template that can legitimately own it.
+        private final LinkedHashMultimap<IPatternDetails, IPatternDetails> sources = LinkedHashMultimap.create();
         private List<IPatternDetails> advertised = List.of();
         private List<GTRecipeType> lastTypes = List.of();
         private Object lastRecipes;
@@ -179,7 +179,7 @@ final class PatternHatches {
                             var expanded = expand(holder.value(), inputs, outputs, excluded);
                             if (expanded == null) continue;
                             var details = PatternDetailsHelper.decodePattern(expanded, level);
-                            if (details != null) sources.putIfAbsent(details, pattern);
+                            if (details != null) sources.put(details, pattern);
                         }
                     } else {
                         sources.put(pattern, pattern);
@@ -192,7 +192,8 @@ final class PatternHatches {
 
         @Override
         protected boolean matchesPattern(IPatternDetails installed, IPatternDetails requested) {
-            return installed.equals(sources.get(requested));
+            if (modified) getAvailablePatterns();
+            return sources.containsEntry(requested, installed);
         }
 
         @Override

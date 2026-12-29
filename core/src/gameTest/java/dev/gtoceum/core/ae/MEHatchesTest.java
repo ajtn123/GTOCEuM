@@ -28,7 +28,9 @@ import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.recipe.content.Content;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.data.GTMachines;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.machines.GTAEMachines;
+import com.gregtechceu.gtceu.common.data.machines.GTMultiMachines;
 import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
@@ -470,6 +472,11 @@ final class MEHatchesTest {
         var machine = (MultiblockControllerMachine) entity(h, controller);
         var buffer = (MEPatternBufferPartMachine) entity(h, pos);
         buffer.addedToController(machine, MultiblockControllerMachine.DEFAULT_STRUCTURE);
+        h.setBlock(controller.west(), GTMultiMachines.LARGE_CHEMICAL_REACTOR.getBlock());
+        var reactor = (MultiblockControllerMachine) entity(h, controller.west());
+        var wildcardBlock = BuiltInRegistries.BLOCK.getOptional(CoreAE.id("me_wildcard_pattern_buffer_v2")).orElseThrow();
+        h.setBlock(CELL.south(), wildcardBlock.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.NORTH));
+        var wildcard = (MEPatternBufferPartMachine) entity(h, CELL.south());
         h.setBlock(pos.above(), GTAEMachines.ME_PATTERN_BUFFER_PROXY.getBlock());
         var proxy = (MEPatternBufferProxyPartMachine) entity(h, pos.above());
         proxy.setBuffer(buffer.getBlockPos());
@@ -482,6 +489,8 @@ final class MEHatchesTest {
         var encoded = processing(List.of(stack(IRON, 4), stack(WATER, 250)), stack(GOLD, 1));
         buffer.getTerminalPatternInventory().setItemDirect(26, encoded.copy());
         h.runAfterDelay(40, () -> {
+            hideWildcardOrder(h, wildcard, reactor);
+            var hidden = reloadBuffer(h, wildcard);
             h.assertTrue(pushIronAndWater(buffer) && takeIronAndWater(buffer, true), "Queue one mixed processing order");
             h.assertTrue(proxyHandler.orderedRuns(recipe) == 1, "A live proxy sees its buffer's order");
             var loaded = reloadBuffer(h, buffer);
@@ -522,10 +531,58 @@ final class MEHatchesTest {
                             "Return only the unpaid request, exactly once");
                     h.assertTrue(pushIronAndWater(held) && takeIronAndWater(held, false) && !held.canRefund(),
                             "A fully refunded slot accepts a new request");
+                    refundWildcardOrder(h, hidden, drive, 1);
+                    hideWildcardOrder(h, hidden, reactor);
+                    refundWildcardOrder(h, hidden, drive, 2);
                     PlantPatternTest.check(h);
                 });
             });
         });
+    }
+
+    private static void hideWildcardOrder(GameTestHelper h, MEPatternBufferPartMachine buffer,
+            MultiblockControllerMachine reactor) {
+        buffer.addedToController(reactor, MultiblockControllerMachine.DEFAULT_STRUCTURE);
+        var oxygen = AEFluidKey.of(GTMaterials.Oxygen.getFluid());
+        var ethylene = AEFluidKey.of(GTMaterials.Ethylene.getFluid());
+        var feed = List.of(stack(oxygen, 1000), stack(ethylene, 144));
+        var template = processing(feed, stack(AEItemKey.of(CoreAE.WILDCARD.get()), 1));
+        var terminal = buffer.getTerminalPatternInventory();
+        terminal.setItemDirect(1, template.copy());
+        terminal.setItemDirect(2, template.copy());
+        var resin = stack(AEFluidKey.of(GTMaterials.Polyethylene.getFluid()), 144);
+        var order = buffer.getAvailablePatterns().stream().filter(p -> p.getOutputs().contains(resin)).findFirst().orElseThrow();
+        var gas = new KeyCounter();
+        gas.add(oxygen, 1000);
+        var monomer = new KeyCounter();
+        monomer.add(ethylene, 144);
+        h.assertTrue(buffer.pushPattern(order, new KeyCounter[]{gas, monomer}), "Queue an expanded polymer order");
+        var recipe = GTRecipeBuilder.ofRaw().inputFluids(oxygen.toStack(1000)).inputFluids(ethylene.toStack(144))
+                .outputFluids(GTMaterials.Polyethylene.getFluid(144)).duration(1).build();
+        var handler = buffer.getRecipeHandlers().getFirst();
+        // A second source of the same order sorts first. Its addition or removal cannot change ownership.
+        terminal.setItemDirect(0, order.getDefinition().toStack());
+        h.assertTrue(buffer.getAvailablePatterns().stream().filter(order::equals).count() == 1 &&
+                        handler.orderedRuns(recipe) == 1,
+                "A direct pattern must not shadow an earlier wildcard request");
+        terminal.setItemDirect(0, ItemStack.EMPTY);
+        h.assertTrue(handler.orderedRuns(recipe) == 1, "Removing the direct pattern must leave the wildcard order queued");
+        buffer.removedFromController(reactor);
+        h.assertTrue(buffer.getAvailablePatterns().isEmpty() && handler.orderedRuns(recipe) == 0 && buffer.canRefund(),
+                "An unavailable wildcard expansion must hold its ingredients without supplying a recipe");
+    }
+
+    private static void refundWildcardOrder(GameTestHelper h, MEPatternBufferPartMachine buffer, DiskBay drive, int orders) {
+        var terminal = buffer.getTerminalPatternInventory();
+        h.assertTrue(buffer.getAvailablePatterns().isEmpty() && buffer.canRefund(), "The hidden order must remain refundable");
+        terminal.setItemDirect(1, ItemStack.EMPTY);
+        h.assertTrue(buffer.canRefund(), "One installed copy of a template must retain the order");
+        terminal.setItemDirect(2, ItemStack.EMPTY);
+        h.assertTrue(!buffer.canRefund(), "Removing the last template must refund the hidden order");
+        buffer.refundAll();
+        h.assertTrue(drive.stored(AEFluidKey.of(GTMaterials.Oxygen.getFluid())) == 1000L * orders &&
+                        drive.stored(AEFluidKey.of(GTMaterials.Ethylene.getFluid())) == 144L * orders,
+                "Return the two feed fluids exactly once per cancelled wildcard order");
     }
 
     private static MEPatternBufferPartMachine reloadBuffer(GameTestHelper h, MEPatternBufferPartMachine old) {
