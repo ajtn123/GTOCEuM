@@ -87,6 +87,13 @@ and occupy a real input slot. Their quantity stays fixed when the route scales i
 [Resin columns](core/production.md#rare-earth-recovery) generate the shared stages and define
 their engraving costs. The recipe adapter binds the carrier and the available engraving machines.
 
+Catalog recipes set `GTRecipe.WAIT_FOR_OUTPUTS`. GT8 carries the flag into large reactor copies
+and single distillery cuts. At full progress [recipe logic](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/api/machine/trait/recipe/RecipeLogic.java)
+simulates all outputs before finish callbacks or chance rolls. A blocked destination keeps the
+paid job at full progress. Delivery retries use no additional feed or energy. Reactor repairs use
+this check for every recipe. The independent chambers have their own buffered delivery path.
+The [route audit](progression/routes.md) compares the live registry on both sides of a reload.
+
 [Electrolyzers](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/recipe/Electrolysis.java)
 run complete recipes. A [bath or cell](core/production.md#electrochemistry) instead finds two
 electrodes through GT8's [inventory index](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/api/recipe/lookup/RecipeDB.java).
