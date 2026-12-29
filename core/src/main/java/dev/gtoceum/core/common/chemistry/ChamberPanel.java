@@ -99,6 +99,9 @@ final class ChamberPanel {
         for (var line : SyncedText.lines(sync, "preview", 6, () -> ChamberInformation.preview(logic, slot))) {
             list.child(line);
         }
+        for (var line : SyncedText.lines(sync, "charge", ChamberCharge.LINES, new ChamberCharge(logic, slot))) {
+            list.child(line);
+        }
         list.child(number("parallels", 1, ChamberRecipeLogic.MAX_PARALLELS,
                 new IntSyncValue(() -> logic.requested(slot), v -> logic.setRequested(slot, v))));
         list.child(number("temperature", 0, ChamberProgram.MAX_KELVIN,

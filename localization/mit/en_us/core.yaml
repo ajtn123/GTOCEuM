@@ -312,6 +312,14 @@ gtoceum_core:
     reverse: Reverse
     next: "Next · %s · %s K · %s kPa"
     yield: One batch gives %s
+    feed: One batch takes %s
+    retain: Keep in place · %s
+    catalysts: One use each in the catalyst hatch · %s
+    circuit: Circuit %s
+    rolls: Possible returns per batch · %s
+    rate: "%s (%s/%s)"
+    example: "%s or equivalent"
+    see_viewer: Check the recipe viewer for variable amounts.
     standard: "Automatic · %s K · %s kPa"
     steel: "Automatic in steel · %s K · %s kPa"
     coil: Coils reach %s K. Need %s K.

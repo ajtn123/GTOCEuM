@@ -12,15 +12,20 @@ import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
+import dev.gtoceum.core.common.chemistry.ChamberCharge;
 import dev.gtoceum.core.common.chemistry.ChemicalPlantMachine;
 import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.machines.MultiBlockA;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
+
+import java.util.List;
 
 import static com.gregtechceu.gtceu.api.GTValues.*;
 
@@ -31,6 +36,7 @@ public final class ChamberProductsTest {
     private final ChamberRecipeLogic logic;
     private final CatalystHatchPartMachine.CatalystHandler tray;
     private final FluidHatchPartMachine feed;
+    private final ChamberCharge quote;
 
     public static void check(GameTestHelper test) {
         var plant = (ChemicalPlantMachine) new FactoryLines(test.getLevel()).form(MultiBlockA.CHEMICAL_PLANT.get(),
@@ -53,6 +59,7 @@ public final class ChamberProductsTest {
         this.plant = plant;
         test.assertTrue(plant.isFormed() && plant.chambers().installed() == 2, "Two active plant chambers required");
         logic = plant.chambers();
+        quote = new ChamberCharge(logic, 0);
         tray = FactoryLines.part(plant, CatalystHatchPartMachine.class).getTrait(CatalystHatchPartMachine.CatalystHandler.class);
         feed = plant.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
                 .map(FluidHatchPartMachine.class::cast).filter(p -> p.tank.getHandlerIO() == IO.IN)
@@ -67,6 +74,14 @@ public final class ChamberProductsTest {
         }
     }
 
+    private static Component row(List<Component> rows, String name) {
+        for (var row : rows) {
+            if (row.getContents() instanceof TranslatableContents text
+                    && text.getKey().equals("gtoceum_core.chamber." + name)) return (Component) text.getArgs()[0];
+        }
+        throw new IllegalStateException("Missing chamber quote " + name + " in " + rows);
+    }
+
     private void lastUse() {
         var silver = ChemicalHelper.get(GTOTagPrefix.CATALYST.get(), GTMaterials.Silver.get());
         var worn = silver.copy();
@@ -78,6 +93,11 @@ public final class ChamberProductsTest {
         plant.getEnergyContainer().changeEnergy(plant.getEnergyContainer().getEnergyCapacity());
         logic.selectRecipe(0, false);
         logic.selectRecipe(1, false);
+        var panel = quote.get();
+        test.assertTrue(panel.size() == 3 && row(panel, "feed").getSiblings().size() == 3
+                        && row(panel, "catalysts").getSiblings().equals(List.of(silver.getHoverName()))
+                        && row(panel, "yield").getSiblings().size() == 1 && panel == quote.get(),
+                "The panel must distinguish catalyst wear, two spent reagents and a guaranteed product");
         test.assertTrue(logic.lock(0).endsWith("/formaldehyde") && logic.lock(0).equals(logic.lock(1))
                         && tray.getStackInSlot(0).getDamageValue() == silver.getMaxDamage() - 1,
                 "Both simulated matches must see the same final use without spending it");
@@ -125,6 +145,15 @@ public final class ChamberProductsTest {
         }
         var ash = logic.nextTemplate(0).getOutputContents(ItemRecipeCapability.CAP).getFirst();
         test.assertTrue(ash.isChanced() && ash.chance() * 9 == ash.maxChance(), "Expected the real 1/9 ash byproduct");
+        var panel = quote.get();
+        var selector = row(panel, "retain").getSiblings().getFirst();
+        var chance = row(panel, "rolls").getSiblings().getFirst();
+        test.assertTrue(panel.size() == 4 && selector.equals(Component.translatable("gtoceum_core.chamber.circuit", 2))
+                        && chance.getContents() instanceof TranslatableContents rate
+                        && rate.getKey().equals("gtoceum_core.chamber.rate")
+                        && rate.getArgs()[1].equals(ash.chance()) && rate.getArgs()[2].equals(ash.maxChance())
+                        && row(panel, "yield").getSiblings().size() == 1,
+                "A new lock must replace the catalyst quote with the retained selector, gas and exact ash chance");
         // Start at the boundary of GT's fractional chance accumulator. The next two charges must
         // produce a hit and a miss in scheduler order, independently of the server's random seed.
         itemChances().put(ItemRecipeCapability.CAP.of(ash.content()), ash.maxChance() - ash.chance());
@@ -132,6 +161,8 @@ public final class ChamberProductsTest {
         test.assertTrue(logic.batch(0) != null && logic.batch(1) != null && feed.tank.isEmpty()
                         && bus.getInventory().storage.getStackInSlot(0).isEmpty(), "Both coal orders must be paid");
         test.assertTrue(itemChances().size() == 1, "Both chambers must use the same ash counter");
+        test.assertTrue(panel.equals(quote.get()) && panel.equals(new ChamberCharge(logic, 1).get()),
+                "The two next-charge quotes must agree even when paid rolls differ");
         var rolls = new Rolls(ashCount(0) == 1 ? 0 : 1, itemChances().values().iterator().nextInt());
         logic.setSharedOutputs(0, false);
         logic.setSharedOutputs(1, false);

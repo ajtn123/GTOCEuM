@@ -71,12 +71,6 @@ public final class ChamberInformation {
         }
         if (!supported) rows.add(Component.translatable(KEY + "coil", logic.heatLimit(), range.minKelvin()));
         else if (!best.equals(next.point())) rows.add(automatic(best));
-        var source = logic.nextTemplate(slot);
-        // Never imply a random yield is guaranteed or expose a future roll.
-        if (source.outputs.values().stream().noneMatch(group -> group.stream().anyMatch(c -> c.isChanced()))) {
-            var products = outputs(source);
-            if (products != null) rows.add(Component.translatable(KEY + "yield", products));
-        }
         return rows;
     }
 
