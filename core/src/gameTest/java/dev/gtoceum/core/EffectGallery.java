@@ -200,6 +200,7 @@ public final class EffectGallery {
     private static CompletableFuture<BlockPos> built;
     private static CompletableFuture<Void> screenshot;
     private static ChemistryJeiClient.ChamberCheck chamberCheck;
+    private static ChemistryJeiClient.ReactorCheck reactorCheck;
     private static PlantRestartClient restart;
     private static BlockPos subject;
     private static boolean done;
@@ -253,14 +254,13 @@ public final class EffectGallery {
             boolean window = shot.name.startsWith("window_");
             if (shot.name.startsWith("window_tip_")) {
                 if (settled == 20) mc.setScreen(new TipScreen(machine.getDefinition(), shot.name.endsWith("full")));
-            } else if (window && shot.chambers() == null) {
+            } else if (window && !reactor && shot.chambers() == null) {
                 // The client has to know the bank before it opens.
                 if (shot.name.equals("window_bank") && settled == 5) hold(mc, ArcadeItems.PALM_SIZED_BANK.asStack());
                 serve(mc, settled == 20, shot.name.equals("window_bank"));
                 if (shot.name.equals("window_station_goods") && settled == 35) window(mc.screen).selectTab(3);
                 if (shot.name.startsWith("window_popup_") && settled == 35) popup(mc.screen);
                 if (shot.name.equals("window_chemistry_jei") && settled == 35) ChemistryJeiClient.show();
-                if (reactor) ChemistryJeiClient.controls(mc, settled);
             } else if (!window && mc.screen != null) mc.setScreen(null);
             // Pictures wait for the terrain, which can take a while after a jump of a thousand blocks.
             if (missing(mc) > 0 || mc.levelRenderer.countRenderedSections() == 0 ||
@@ -287,6 +287,13 @@ public final class EffectGallery {
             if (settled < shot.ticks) return;
             if (restart != null && !ChemistryJeiClient.paidPlant(mc, settled - shot.ticks)) return;
             // Terrain rebuilds can restart the settling timer. Open each synced panel only once.
+            if (reactor) {
+                if (reactorCheck == null) {
+                    reactorCheck = new ChemistryJeiClient.ReactorCheck();
+                    serve(mc, true, false);
+                }
+                if (!reactorCheck.ready(mc, subject)) return;
+            }
             if (shot.chambers() != null) {
                 if (chamberCheck == null) {
                     chamberCheck = new ChemistryJeiClient.ChamberCheck(shot.chambers());
@@ -385,6 +392,7 @@ public final class EffectGallery {
         waited = settled = 0;
         subject = null;
         chamberCheck = null;
+        reactorCheck = null;
         if (at == SHOTS.size()) {
             GtoceumCore.LOGGER.info("Effect gallery passed");
             done = true;

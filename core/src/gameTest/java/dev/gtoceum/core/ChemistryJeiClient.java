@@ -15,12 +15,15 @@ import cc.aoii.chemistry.Chemistry;
 import cc.aoii.chemistry.machine.ChamberProgram;
 import cc.aoii.chemistry.machine.ChamberRecipeLogic;
 import cc.aoii.chemistry.machine.ProcessMachines;
+import cc.aoii.chemistry.machine.ReactorLogic;
 import cc.aoii.chemistry.material.IndustrialGases;
 import cc.aoii.chemistry.reaction.OperatingWindow.Cost;
 import cc.aoii.chemistry.reaction.OperatingWindow.Limit;
 import cc.aoii.chemistry.reaction.OperatingWindow.Point;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.machine.feature.IRecipeLogicMachine;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.recipe.gui.GTRecipeViewerWidget;
@@ -58,32 +61,62 @@ import static mezz.jei.api.recipe.RecipeIngredientRole.*;
 final class ChemistryJeiClient {
     private ChemistryJeiClient() {}
 
-    /** Open the existing synced panel, enter custom targets and exercise its server-backed reset. */
-    static void controls(Minecraft mc, int ticks) {
-        if (ticks != 35 && ticks != 43 && ticks != 51 && ticks != 59) return;
-        if (!(mc.screen instanceof IMuiScreen wrapper)) throw new AssertionError("Missing reactor window " + mc.screen);
-        var ui = wrapper.screen();
-        var panel = ui.getPanelManager().getOpenPanel("reactor_settings");
-        if (ticks == 35) {
-            if (panel == null) press(ui.getMainPanel(), "K");
-            return;
-        }
-        if (panel == null) throw new AssertionError("Reactor K button did not open the settings");
-        var fields = WidgetTree.flatStreamBFS(panel).filter(TextFieldWidget.class::isInstance)
-                .map(TextFieldWidget.class::cast).toList();
-        if (fields.size() != 2 || !fields.stream().allMatch(TextFieldWidget::isNumbers))
-            throw new AssertionError("Expected two numeric temperature and pressure fields");
-        var targets = List.of("320", "300");
-        var actual = fields.stream().map(TextFieldWidget::getText).toList();
-        if (!actual.equals(ticks == 51 ? targets : List.of("0", "0")))
-            throw new AssertionError("Unexpected reactor targets " + actual + " at tick " + ticks);
-        if (ticks == 43) {
-            for (int i = 0; i < fields.size(); i++) {
-                fields.get(i).setText(targets.get(i));
-                fields.get(i).onRemoveFocus(ui.getContext());
+    /** Wait for the actual reactor and both text fields to agree at each step. */
+    static final class ReactorCheck {
+        private enum Step { OPEN, INITIAL, EDITED, RESET }
+
+        private static final List<String> DEFAULTS = List.of("0", "0");
+        private static final List<String> TARGETS = List.of("320", "300");
+        private Step step = Step.OPEN;
+        private int waited;
+        private CompletableFuture<List<String>> read;
+        private List<String> serverValues, clientValues;
+
+        boolean ready(Minecraft mc, BlockPos subject) {
+            if (++waited > 400) throw new AssertionError("Reactor settings stalled at " + step +
+                    ", server " + serverValues + ", fields " + clientValues + " in " + mc.screen);
+            if (!(mc.screen instanceof IMuiScreen wrapper)) return false;
+            var ui = wrapper.screen();
+            var panel = ui.getPanelManager().getOpenPanel("reactor_settings");
+            if (step == Step.OPEN) {
+                if (panel == null) press(ui.getMainPanel(), "K");
+                step = Step.INITIAL;
+                return false;
             }
-        } else if (ticks == 51) {
-            press(panel, label("gregtech_chemistry.reactor.defaults"));
+            if (panel == null) return false;
+            var fields = WidgetTree.flatStreamBFS(panel).filter(TextFieldWidget.class::isInstance)
+                    .map(TextFieldWidget.class::cast).toList();
+            if (fields.size() != 2 || !fields.stream().allMatch(TextFieldWidget::isNumbers))
+                throw new AssertionError("Expected two numeric temperature and pressure fields");
+            clientValues = fields.stream().map(TextFieldWidget::getText).toList();
+            if (read == null) {
+                var server = mc.getSingleplayerServer();
+                read = server.submit(() -> {
+                    var machine = MetaMachine.getMachine(server.overworld(), subject);
+                    if (!(machine instanceof IRecipeLogicMachine host) || !(host.getRecipeLogic() instanceof ReactorLogic logic))
+                        throw new AssertionError("Missing server reactor at " + subject);
+                    return List.of(Integer.toString(logic.kelvin()), Integer.toString(logic.kpa()));
+                });
+            }
+            if (!read.isDone()) return false;
+            serverValues = read.join();
+            read = null;
+            var expected = step == Step.EDITED ? TARGETS : DEFAULTS;
+            if (!serverValues.equals(expected) || !clientValues.equals(expected)) return false;
+            if (step == Step.INITIAL) {
+                for (int i = 0; i < fields.size(); i++) {
+                    fields.get(i).setText(TARGETS.get(i));
+                    fields.get(i).onRemoveFocus(ui.getContext());
+                }
+                step = Step.EDITED;
+            } else if (step == Step.EDITED) {
+                press(panel, label("gregtech_chemistry.reactor.defaults"));
+                step = Step.RESET;
+            } else {
+                GtoceumCore.LOGGER.info("Reactor at {} applied 320 K, 300 kPa and reset on both sides", subject);
+                return true;
+            }
+            return false;
         }
     }
 
