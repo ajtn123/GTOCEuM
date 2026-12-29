@@ -30,6 +30,7 @@ def electrochemistry(graph, data):
     """Keep raw registrations for snapshot checks, but publish only real, jointly paid work."""
     jobs, stations = graph['requirements'], graph['stations']
     cells = {path for path, req in jobs.items() if req['machine'] in (PLATING, CHARGE, DISCHARGE)}
+    graph['cellRegistrations'] = cells
     if not cells:
         return
     if not data or not data['uses']:
@@ -104,3 +105,15 @@ def electrochemistry(graph, data):
         graph.setdefault('cellOutlets', {})[rate] = dict(output_hatches(graph, rate))
         for grade in wear:
             run((path,), grade, req, req['inputs'])
+
+
+def check_cells(graph, completed):
+    """Every installed electrode or discharge needs at least one reachable complete operation."""
+    cells = graph['cellRegistrations']
+    missing = cells.difference(completed)
+    if missing:
+        raise ValueError(f'No payable electrode pair or discharge for {len(missing)} jobs: {sorted(missing)[:6]}')
+    members = graph.get('cellParticipants', {})
+    pairs = {group for path, group in members.items() if len(group) == 2 and path in completed}
+    variants = sum(len(group) == 2 and path in completed for path, group in members.items())
+    return dict(registrations=len(cells), pairs=len(pairs), membraneVariants=variants)

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 import unittest
 
-from audit.electrochemistry import CHARGE, CHEM, DISCHARGE, HATCHES, PLATING, ROTOR, electrochemistry
+from audit.electrochemistry import CHARGE, CHEM, DISCHARGE, HATCHES, PLATING, ROTOR, check_cells, electrochemistry
 from audit.factory import Factory, route
 from audit.graph import GT, bill, resolve, without_recipes
 
@@ -59,6 +59,16 @@ class ElectrodeTest(unittest.TestCase):
         self.assertEqual(known['workpiece'], known['salt'])
         self.assertEqual(known['salt'], known['waste'])
 
+    def test_unmatched_electrode_cannot_fall_out_of_the_audit_with_its_half_recipe(self):
+        graph, data = fixture()
+        graph['requirements']['orphan'] = graph['requirements']['b']
+        graph['recipes'].append(dict(path='orphan', inputs=[['counter']], outputs=['waste']))
+        electrochemistry(graph, data)
+        known, done = resolve(graph, 128, external=False)
+        self.assertIn('waste', known)
+        with self.assertRaisesRegex(ValueError, 'orphan'):
+            check_cells(graph, done)
+
     def test_scaled_bank_costs_and_serial_wear_are_paid_once_per_joint_run(self):
         graph, data = fixture()
         electrochemistry(graph, data)
@@ -108,6 +118,7 @@ class ElectrodeTest(unittest.TestCase):
         self.assertNotIn('release', resolve(graph, 255, external=False)[1])
         known, done = resolve(graph, 512, external=False)
         self.assertTrue({'a', 'b', 'release'} <= done)
+        self.assertEqual(check_cells(graph, done), dict(registrations=3, pairs=1, membraneVariants=1))
         costs = bill(graph, known, dict(released=2))
         self.assertEqual(costs['baseEU'], 2 * 100 * 20)
         self.assertEqual(costs['materials'][GRADE]['quantity'], 2)

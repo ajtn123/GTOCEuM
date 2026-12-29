@@ -4,6 +4,7 @@ import json
 from collections import defaultdict
 
 from audit.activities import build
+from audit.electrochemistry import check_cells
 from audit.graph import (
     COLORS, CORE, GT, MC, UNLIMITED, bill, constraints, group, resolve, tier_voltage, without_machines, without_recipes,
     without_sources)
@@ -441,6 +442,7 @@ def verify(graph):
     check_routes(graph, base, completed)
     require_keys('MAX creative crafting', creative, completed)
     record = {'loaded': len(jobs), 'survival': coverage(graph, base, completed), 'magicInputs': MAGIC,
+              'electrochemistry': check_cells(graph, completed),
               'missingMagicInputs': [key for key in MAGIC if key not in base], 'milestones': []}
     previous = None
     for name, tier, magic, items in milestones(graph):
@@ -500,6 +502,9 @@ def display(report):
               f"{row['baseTicks']:22} machine ticks, {row['expectedYields']:3} mean yields"
               + (' (magic scenario)' if row['magic'] else ''))
     print('Remaining core recipes', {name: len(paths) for name, paths in report['unresolvedCore'].items()})
+    cells = report['electrochemistry']
+    print(f"Cells: {cells['registrations']} registrations covered, {cells['pairs']} payable pairs, "
+          f"{cells['membraneVariants']} pair and membrane combinations")
     for label in ('survival', 'withMagic'):
         result = report[label]
         print(f"{label} {result['recipes']}/{report['loaded']} recipes, {result['assemblies']} assemblies, "
@@ -520,7 +525,8 @@ def audit_survival(targets=(), tier=None, count=None, magic=False, check=False, 
     if count:
         print(json.dumps(bill(graph, known, dict.fromkeys(targets, count), expected=True), indent=2))
         return
-    print(len(known), 'available,', len(completed), 'completed;', len(graph['recipes']), 'loaded recipes')
+    reached = coverage(graph, known, completed)['recipes']
+    print(len(known), 'available,', reached, 'completed;', len(graph['recipes']), 'loaded recipes')
     for target in targets:
         print(target, known.get(target, 'BLOCKED'))
         if target not in known:

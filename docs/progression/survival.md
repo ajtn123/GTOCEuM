@@ -27,7 +27,9 @@ tiny dust, plates, ingots and melt for this last check.
 Electroplating and flow-cell charging require two compatible electrodes. The export
 asks the controller's pairing code for the scaled inputs, joint products, voltage and
 duration of each valid membrane choice. A half recipe can satisfy a milestone only
-when that pair runs. Rotor coatings also require an assembler that produces the
+when that pair runs. The audit checks every registered electrode and discharge
+even when another source supplies the same product. It reports distinct pairs
+separately from their usable membrane grades. Rotor coatings also require an assembler that produces the
 undamaged base accepted by the coating recipe. A generic rotor cannot substitute.
 
 Flow-cell discharge needs a charged electrolyte, a membrane hatch with a usable
