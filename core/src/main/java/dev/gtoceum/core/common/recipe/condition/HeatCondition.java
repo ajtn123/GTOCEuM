@@ -5,6 +5,7 @@
 // Changes: Use Modern coil temperatures and fluid-conditioned thermal contacts. The Large Alchemical Device always
 // has the heat it needs, as in GTOCore. Large boilers give their own temperature, as GTOCore's boiler mixin did.
 // Use the large reactor's internal coil at the paid batch temperature, limited by the installed shell.
+// Check Steam Cracker heat against its own bath, excluding unrelated neighboring heat sources.
 package dev.gtoceum.core.common.recipe.condition;
 
 import cc.aoii.chemistry.machine.LargeReactorMachine;
@@ -24,6 +25,7 @@ import dev.gtoceum.core.common.machine.mana.LargeAlchemicalDeviceMachine;
 import dev.gtoceum.core.common.data.GTORecipeConditions;
 import dev.gtoceum.core.common.cover.HeatInterfaceCover;
 import dev.gtoceum.core.common.machine.multiblock.part.HeatHatchPartMachine;
+import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamCracker;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 
@@ -50,6 +52,7 @@ public final class HeatCondition extends RecipeCondition<HeatCondition> {
     @Override
     protected boolean testCondition(GTRecipe recipe, RecipeLogic logic) {
         var machine = logic.getMachine();
+        if (machine instanceof LargeSteamCracker cracker) return cracker.temperature() >= threshold;
         if (machine instanceof LargeAlchemicalDeviceMachine) return true; // It heats itself.
         if (machine instanceof LargeReactorMachine reactor && reactor.shell() != null) {
             int limit = reactor.shell().maxKelvin();

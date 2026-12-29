@@ -3,6 +3,7 @@
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes: Quote fresh fluid outputs before parallel checks and warm up across uninterrupted paid batches.
+// Hold the paid split and progress if the installed thermal bath falls below its quoted temperature.
 package dev.gtoceum.core.common.machine.multiblock.steam;
 
 import cc.aoii.chemistry.machine.CrackerController;
@@ -12,6 +13,7 @@ import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 import dev.gtoceum.core.common.machine.multiblock.part.HeatHatchPartMachine;
+import dev.gtoceum.core.common.recipe.condition.HeatCondition;
 
 public final class LargeSteamCracker extends BaseSteamMultiblockMachine {
     private final CrackerController controller = new CrackerController();
@@ -20,7 +22,12 @@ public final class LargeSteamCracker extends BaseSteamMultiblockMachine {
 
     @Override protected boolean canOverclock() { return true; }
 
-    private int temperature() {
+    @Override public void formStructure(String name) {
+        super.formStructure(name);
+        if (isFormed()) getRecipeLogic().setRegressWhenWaiting(false);
+    }
+
+    public int temperature() {
         for (var part : getParts()) if (part instanceof HeatHatchPartMachine heat) return heat.temperature();
         return 0;
     }
@@ -37,8 +44,12 @@ public final class LargeSteamCracker extends BaseSteamMultiblockMachine {
 
     @Override public ModifierFunction getOwnModifier(GTRecipe recipe) {
         return source -> {
-            var job = controller.prepare(source, temperature(), getRecipeLogic().getTotalContinuousRunningTime());
-            return job == null ? null : super.getOwnModifier(job).apply(job);
+            int kelvin = temperature();
+            var job = controller.prepare(source, kelvin, getRecipeLogic().getTotalContinuousRunningTime());
+            if (job == null) return null;
+            // The curve saturates here. A different bath above the cap still supports the same split.
+            job.conditions.add(new HeatCondition(false, Math.min(kelvin, CrackerController.CURVE.maximum())));
+            return super.getOwnModifier(job).apply(job);
         };
     }
 

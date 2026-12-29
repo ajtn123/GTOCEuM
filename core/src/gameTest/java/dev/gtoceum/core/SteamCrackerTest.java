@@ -7,10 +7,12 @@ import brachy.modularui.value.sync.PanelSyncManager;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableFluidTank;
+import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.SteamHatchPartMachine;
 import com.gregtechceu.gtceu.common.mui.GTMultiblockTextUtil;
+import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.machine.multiblock.part.HeatHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.SteamFluidHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamCracker;
@@ -31,8 +33,7 @@ final class SteamCrackerTest {
         helper.assertTrue(cracker.isFormed(), "Steam cracker must accept a standard steam hatch");
         var steam = cracker.getParts().stream().filter(SteamHatchPartMachine.class::isInstance)
                 .map(SteamHatchPartMachine.class::cast).findFirst().orElseThrow().tank;
-        var bath = cracker.getParts().stream().filter(HeatHatchPartMachine.class::isInstance)
-                .map(HeatHatchPartMachine.class::cast).findFirst().orElseThrow();
+        var bath = bath(cracker);
         var ports = cracker.getParts().stream().filter(SteamFluidHatchPartMachine.class::isInstance)
                 .map(SteamFluidHatchPartMachine.class::cast).map(hatch -> hatch.tank).toList();
         var feed = ports.stream().filter(tank -> tank.getHandlerIO() == IO.IN).findFirst().orElseThrow();
@@ -79,8 +80,14 @@ final class SteamCrackerTest {
         helper.assertTrue(logic.isWaiting() && logic.getProgress() == 200 && steam.getFluidInTank(0).isEmpty() &&
                 outlets.getLast().getFluidInTank(0).isEmpty(),
                 "One blocked grade must hold both products without another steam charge");
+        restore(helper, logic);
+        bath.tank.setFluidInTank(0, FluidStack.EMPTY);
+        logic.serverTick();
+        helper.assertTrue(logic.isWaiting() && logic.getProgress() == 200 && outlets.getLast().getFluidInTank(0).isEmpty(),
+                "An outlet blocked across a save must still hold both grades");
         outlets.getFirst().setFluidInTank(0, FluidStack.EMPTY);
         logic.serverTick();
+        // A fully paid batch only needs outlet space, even if the bath has since been drained.
         checkSplit(helper, outlets, 26, 374);
 
         bath.tank.setFluidInTank(0, GTMaterials.Zinc.getFluid(1000));
@@ -90,9 +97,59 @@ final class SteamCrackerTest {
         helper.assertTrue(bath.temperature() == 693 && cracker.getMaxParallels() == 2 && logic.isWorking() &&
                 logic.getLastRecipe().parallels == 2 && feed.getFluidInTank(0).getAmount() == 1000,
                 "The hotter contact must admit exactly two of the three charges");
-        for (int tick = 0; tick < 200; tick++) logic.serverTick();
-        helper.assertTrue(steam.getFluidInTank(0).isEmpty(), "Two charges require 24,000 mB of steam");
+        for (int tick = 0; tick < 20; tick++) logic.serverTick();
+        bath.tank.setFluidInTank(0, GTMaterials.Zinc.getFluid(999));
+        for (int tick = 0; tick < 3; tick++) logic.serverTick();
+        helper.assertTrue(logic.isWaiting() && logic.getProgress() == 20 && steam.getFluidInTank(0).getAmount() == 21600,
+                "A partial bath must pause both charges without spending steam or losing progress");
+        restore(helper, logic);
+        bath.tank.setFluidInTank(0, GTMaterials.Glowstone.getFluid(1000));
+        logic.serverTick();
+        helper.assertTrue(logic.isWaiting() && logic.getProgress() == 20 && logic.getMaxProgress() == 200 &&
+                steam.getFluidInTank(0).getAmount() == 21600 && feed.getFluidInTank(0).getAmount() == 1000 &&
+                outlets.stream().allMatch(tank -> tank.getFluidInTank(0).isEmpty()),
+                "500 K could start a new charge but cannot sustain the saved 693 K split");
+        bath.tank.setFluidInTank(0, GTMaterials.Aluminium.getFluid(1000));
+        for (int tick = 20; tick < 200; tick++) logic.serverTick();
+        helper.assertTrue(logic.isIdle() && steam.getFluidInTank(0).isEmpty() && feed.getFluidInTank(0).getAmount() == 1000,
+                "A hotter refill must finish the original two charges for exactly 24,000 mB of steam");
         checkSplit(helper, outlets, 258, 542);
+
+        // Above 1,200 K both parallel capacity and the severe fraction are saturated.
+        if (bath.maxTemperature() < 1200) {
+            cracker.invalidateStructure();
+            helper.getLevel().setBlockAndUpdate(bath.getBlockPos(), GTOMachines.ADVANCED_HEAT_HATCH.getBlock().defaultBlockState());
+            cracker.checkAndFormStructure();
+            helper.assertTrue(cracker.isFormed(), "Steam cracker must accept an advanced heat hatch");
+            bath = bath(cracker);
+        }
+        steam.setFluidInTank(0, GTMaterials.Steam.getFluid(12000));
+        bath.tank.setFluidInTank(0, GTMaterials.Iron.getFluid(1000));
+        logic.findAndHandleRecipe();
+        helper.assertTrue(logic.isWorking() && feed.getFluidInTank(0).isEmpty() && bath.temperature() == 1811,
+                "Use the last charge with a bath hotter than the curve maximum");
+        bath.tank.setFluidInTank(0, GTMaterials.Gold.getFluid(1000));
+        for (int tick = 0; tick < 200; tick++) logic.serverTick();
+        var products = outlets.stream().map(tank -> tank.getFluidInTank(0)).filter(fluid -> !fluid.isEmpty()).toList();
+        helper.assertTrue(logic.isIdle() && steam.getFluidInTank(0).isEmpty() && bath.temperature() == 1337 &&
+                products.size() == 1 && products.getFirst().is(GTMaterials.SeverelySteamCrackedNaphtha.getFluid()) &&
+                products.getFirst().getAmount() == 400,
+                "Cooling to another saturated bath must still deliver exactly one all-severe batch");
+    }
+
+    private static HeatHatchPartMachine bath(LargeSteamCracker cracker) {
+        return cracker.getParts().stream().filter(HeatHatchPartMachine.class::isInstance)
+                .map(HeatHatchPartMachine.class::cast).findFirst().orElseThrow();
+    }
+
+    private static void restore(GameTestHelper helper, RecipeLogic logic) {
+        var paid = logic.getLastRecipe();
+        var registry = helper.getLevel().registryAccess();
+        var saved = logic.getSyncDataHolder().serializeNBT(registry);
+        logic.resetRecipeLogic();
+        logic.getSyncDataHolder().deserializeNBT(registry, saved);
+        helper.assertTrue(logic.isWaiting() && logic.getLastRecipe() != null && logic.getLastRecipe() != paid,
+                "Restore the paid batch from its stored recipe");
     }
 
     private static void checkSplit(GameTestHelper helper, List<NotifiableFluidTank> outlets, int severe, int light) {
