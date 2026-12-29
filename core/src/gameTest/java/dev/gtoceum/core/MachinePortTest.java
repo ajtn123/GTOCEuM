@@ -2865,6 +2865,7 @@ public final class MachinePortTest {
                             output.getFluidInTank(0).is(GTOMaterials.ChromicAcidWaste.getFluid()) &&
                             output.getFluidInTank(0).getAmount() == 1000,
                     "Expected one bronze-coated steel rotor and 1 B chromic acid waste");
+            SplitBathTest.check(helper, bath);
             helper.succeed();
         });
     }

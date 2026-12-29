@@ -3,12 +3,14 @@
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes: Match the bath's separate inputs and the workstation's shared inputs with Modern recipe handlers.
+// Bound parallel, subtick and serial batches by the same electrode and membrane budget.
 package dev.gtoceum.core.common.machine.multiblock.electric;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.recipe.ActionResult;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic;
 import cc.aoii.chemistry.electrochemistry.ReactionController;
 import dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
@@ -58,12 +60,18 @@ public class ElectrochemicalMachine extends ElectricMultiblockMachine {
         super.onPartUnload();
     }
 
-    static class ReactionLogic extends dev.gtoceum.core.api.machine.multiblock.ThreadedRecipeLogic {
+    static class ReactionLogic extends dev.gtoceum.core.api.machine.multiblock.ThreadedRecipeLogic
+            implements ParallelLogic.IsolatedInputs {
         @Override public boolean threaded() { return false; }
         private final ReactionController reactions = new ReactionController();
 
         long parallelLimit(SemipermeableMembraneHatch hatch, long coilLimit) {
             return reactions.parallelLimit(hatch, coilLimit);
+        }
+
+        @Override
+        public int isolatedRuns(GTRecipe recipe) {
+            return reactions.isolatedRuns(recipe);
         }
 
         @Override
