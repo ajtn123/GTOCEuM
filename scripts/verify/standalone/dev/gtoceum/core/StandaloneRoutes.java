@@ -118,11 +118,29 @@ public final class StandaloneRoutes {
                 "The Process Plant must admit a full charge without hydrogen");
         long consumed = 0;
         for (int i = 0; i < 120; i++) {
+            if (i == 60) {
+                plant.invalidateStructure();
+                test.getLevel().setBlockAndUpdate(pos.above(), Blocks.AIR.defaultBlockState());
+                test.assertTrue(!plant.isFormed() && logic.getProgress() == i && input.isEmpty(),
+                        "Removing an outlet cannot clear a paid separation");
+                test.getLevel().setBlockAndUpdate(pos.above(),
+                        GTMachines.FLUID_EXPORT_HATCH[GTValues.HV].get().getBlock().defaultBlockState());
+                plant.checkAndFormStructure();
+                test.assertTrue(plant.isFormed(), "Re-form the plant with a replacement outlet");
+                output = ((FluidHatchPartMachine) MetaMachine.getMachine(test.getLevel(), pos.above())).tank;
+                output.setFluidInTank(0, GTMaterials.Water.getFluid(1));
+            }
             power.changeEnergy(power.getEnergyCapacity());
             long before = power.getEnergyStored();
             logic.serverTick();
             consumed += before - power.getEnergyStored();
         }
+        test.assertTrue(logic.isWaiting() && logic.getProgress() == 120 && solids.getStackInSlot(0).isEmpty(),
+                "The replacement outlet must fit the entire charge before the plant can release even the sulfur");
+        output.setFluidInTank(0, FluidStack.EMPTY);
+        long beforeDelivery = power.getEnergyStored();
+        logic.serverTick();
+        test.assertTrue(power.getEnergyStored() == beforeDelivery, "Unblocking a paid charge must not repeat its last tick");
         var sulfur = solids.getStackInSlot(0);
         test.assertTrue(logic.isIdle() && consumed == 3600 &&
                         sulfur.is(ChemicalHelper.getItem(TagPrefix.dust, GTMaterials.Sulfur)) && sulfur.getCount() == 1 &&
@@ -157,6 +175,24 @@ public final class StandaloneRoutes {
                 test.assertTrue(logic.isWaiting() && logic.getProgress() == i && generated == rate * i,
                         "A full dynamo must hold the unpaid half of the discharge");
                 dynamo.changeEnergy(-dynamo.getEnergyStored());
+                var socket = pos.above().west().south(2);
+                cell.invalidateStructure();
+                cell.cycleActiveRecipeType();
+                test.assertTrue(cell.isGenerator() && logic.isActive() && logic.getProgress() == i,
+                        "An interrupted discharge keeps its mode and the number of ticks already delivered");
+                test.getLevel().setBlockAndUpdate(socket,
+                        GTMachines.ENERGY_OUTPUT_HATCH[GTValues.HV].get().getBlock().defaultBlockState());
+                cell.checkAndFormStructure();
+                test.assertTrue(cell.isFormed() && cell.getMaxVoltage() < rate, "Refit with an undersized dynamo");
+                logic.serverTick();
+                test.assertTrue(logic.isWaiting() && logic.getProgress() == i && cell.getEnergyContainer().getEnergyStored() == 0,
+                        "An undersized dynamo cannot take a partial energy tick");
+                cell.invalidateStructure();
+                test.getLevel().setBlockAndUpdate(socket,
+                        GTMachines.ENERGY_OUTPUT_HATCH[GTValues.UV].get().getBlock().defaultBlockState());
+                cell.checkAndFormStructure();
+                test.assertTrue(cell.isFormed() && cell.getMaxVoltage() >= rate, "Restore the discharge rating");
+                dynamo = cell.getEnergyContainer();
             }
             logic.serverTick();
             generated += dynamo.getEnergyStored();
@@ -210,6 +246,15 @@ public final class StandaloneRoutes {
             test.assertTrue(logic.isWorking() && logic.getDuration() == 200,
                     "The reactor must admit a 200 tick steam cracking job");
             for (int tick = 0; tick < 200; tick++) {
+                if (total == 1630 && tick == 80) {
+                    host.invalidateStructure();
+                    level.setBlockAndUpdate(pos.above().east(), Blocks.AIR.defaultBlockState());
+                    test.assertTrue(!host.isFormed() && logic.getProgress() == 80 && input.isEmpty(),
+                            "Removing a coil cannot clear the cold restart charge");
+                    level.setBlockAndUpdate(pos.above().east(), GTBlocks.COIL_CUPRONICKEL.get().defaultBlockState());
+                    host.checkAndFormStructure();
+                    test.assertTrue(host.isFormed(), "The Heated Reactor must resume after a coil repair");
+                }
                 power.changeEnergy(power.getEnergyCapacity());
                 long before = power.getEnergyStored();
                 logic.serverTick();

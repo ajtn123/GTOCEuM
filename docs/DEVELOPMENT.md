@@ -93,6 +93,13 @@ run `verify-effects --reuse --shaders off --only window_plant_restart` on a stag
 The [factory guide](progression/factory.md#measuring-chemical-plants) describes the
 32-controller workload and its timing counters.
 
+Use `gto_electrochemistry` for the separate electrode banks. Its high-voltage bath
+checks the combined cost of parallel, serial and sub-tick batches against the limiting
+electrode, membrane and outlet. `gto_flow_fuel_cell` checks a rejected antimatter
+charge, a complete ethanol charge and discharge stalls at both the dynamo and the fluid
+outlet. The [standalone checks](progression/routes.md#verify-standalone-installations)
+exercise all three Chemistry structures after reload.
+
 ### Space
 
 `verify-space` makes a new server that only listens on this computer, with seed 271828 or `--seed N`. It crafts the first tools and the first ME cell from what the world gives, looks for ore and fluids on every world, mines on the Moon, and moves a player with the elevator. Then it restarts the server and checks that machines, storage and paid jobs survive.

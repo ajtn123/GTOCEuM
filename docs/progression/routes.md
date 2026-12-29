@@ -10,6 +10,15 @@ The two files are `routes-before.json` and `routes-after.json` in the staged `ga
 
 Each run checks the active base recipes, soda ash charge, calcite selector and large reactor copy, formic acid route, osmium tower and acid cut. The addon run checks the three standalone controllers, their 19 modes and the Retort. It also checks the Arc Furnace source for the peroxide bath, titanium and platinum foil handling, and the six catalyst assemblies required by the eight standalone membranes. It compares the ethanol and methane oxidation values with the loaded generators. Running both profiles also checks that their complete combustion and gas turbine fuel tables agree.
 
+After the reload the [standalone test](../../scripts/verify/standalone/dev/gtoceum/core/StandaloneRoutes.java)
+forms the three controllers in the same space. The Heated Reactor cracks naphtha,
+the Process Plant separates sulfur from 12,000 mB of sour naphtha, and the
+Electrochemical Cell discharges 200 mB of iron-chromium electrolyte. The test
+measures the actual EU transfer, including a stop with a full dynamo. It removes
+a coil, replaces a blocked outlet and swaps the dynamo for a lower tier during
+paid work. After the repairs the cell must return 190 mB of spent electrolyte
+and exactly 200 ticks of energy for one membrane use.
+
 The verifier also checks every generated material treatment for an active machine and output
 protection. Chemistry assigns each one a `material/<machine>/<path>` reaction key and a forward
 direction. GT8 alone keeps native ownership. Running both profiles compares every Alloy Blast
