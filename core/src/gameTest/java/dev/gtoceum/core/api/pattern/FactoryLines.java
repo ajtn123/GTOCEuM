@@ -52,7 +52,7 @@ public final class FactoryLines {
     private final UUID owner = UUID.randomUUID();
     public FactoryLines(ServerLevel level) { this.level = level; }
 
-    private WorkableElectricMultiblockMachine form(MultiblockMachineDefinition def, BlockPos pos,
+    WorkableElectricMultiblockMachine form(MultiblockMachineDefinition def, BlockPos pos,
             String file, char origin, char socket, Block... ports) {
         return (WorkableElectricMultiblockMachine) assemble(def, pos, file, origin, socket, ports);
     }
@@ -143,7 +143,28 @@ public final class FactoryLines {
         }
     }
 
-    /** The access link just recorded a real, paid batch in A. Exercise the same controller with its full pattern. */
+    ChemicalPlantMachine startPlant(BlockPos pos) {
+        var source = (ChemicalPlantMachine) form(MultiBlockA.CHEMICAL_PLANT.get(), pos, "chemical_plant", 'a', 'b',
+                GTMachines.ITEM_IMPORT_BUS[GTValues.IV].get().getBlock(),
+                GTMachines.ITEM_EXPORT_BUS[GTValues.IV].get().getBlock(),
+                GTMachines.FLUID_IMPORT_HATCH[GTValues.IV].get().getBlock(),
+                GTMachines.FLUID_EXPORT_HATCH_4X[GTValues.IV].get().getBlock(),
+                GTMachines.ENERGY_INPUT_HATCH[GTValues.IV].get().getBlock(),
+                GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock(),
+                GTOMachines.MACHINE_ACCESS_LINK.get().getBlock(), GTBlocks.CASING_PTFE_INERT.get());
+        supply(source);
+        if (!source.chambers().checkMatchedRecipeAvailable(recipe("large_chemical_reactor/silicasol")))
+            throw new IllegalStateException("The Chemical Plant could not start its first silica sol charge");
+        return source;
+    }
+
+    /** The access link can record the running plant before these checks change its routing. */
+    void plantChambers(ChemicalPlantMachine plant) {
+        chambers(plant);
+        directions(plant);
+        pressure(plant);
+    }
+
     private void chambers(ChemicalPlantMachine plant) {
         var logic = plant.chambers();
         var silica = recipe("large_chemical_reactor/silicasol");
@@ -843,20 +864,16 @@ public final class FactoryLines {
         var fluids = GTMachines.FLUID_EXPORT_HATCH_4X[GTValues.IV].get().getBlock();
         var power = GTMachines.ENERGY_INPUT_HATCH[GTValues.IV].get().getBlock();
         var service = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock();
-        var source = form(MultiBlockA.CHEMICAL_PLANT.get(), new BlockPos(680, 232, 680), "chemical_plant", 'a', 'b',
-                bus, output, water, fluids, power, service, GTOMachines.MACHINE_ACCESS_LINK.get().getBlock(),
-                GTBlocks.CASING_PTFE_INERT.get());
+        var source = startPlant(new BlockPos(680, 232, 680));
         var center = (ProcessingEncapsulatorMachine) form(MultiBlockH.PROCESSING_ENCAPSULATOR.get(),
                 new BlockPos(800, 210, 800), "processing_encapsulator", 'Y', 'T',
                 GTOMachines.MACHINE_ACCESS_TERMINAL.get().getBlock(), service, power, GCYMBlocks.CASING_ATOMIC.get());
         var module = (EncapsulatorExecutionModuleMachine) form(MultiBlockH.ENCAPSULATOR_EXECUTION_MODULE.get(),
                 new BlockPos(695, 232, 680), "encapsulator_execution_module", 'C', 'B',
                 bus, output, water, fluids, power, GTOBlocks.NAQUADAH_REINFORCED_PLANT_CASING.get());
-        supply(source);
         supply(module);
         var stick = GTItems.TOOL_DATA_STICK.asStack();
-        if (!source.getRecipeLogic().checkMatchedRecipeAvailable(recipe("large_chemical_reactor/silicasol")) ||
-                !part(source, MachineAccessPort.class).configure(stick) ||
+        if (!part(source, MachineAccessPort.class).configure(stick) ||
                 !part(center, MachineAccessPort.class).configure(stick) || module.bind(center))
             throw new IllegalStateException("Recording a running plant or unpowered binding");
         center.getEnergyContainer().changeEnergy(center.getEnergyContainer().getEnergyCapacity());
@@ -872,9 +889,7 @@ public final class FactoryLines {
         int produced = stored(module, GTOMaterials.SilicaSol.getFluid(1));
         if (produced != 144) throw new IllegalStateException("Packaged silica sol " + produced + " " +
                 logic.getStatus() + " progress " + logic.getProgress() + " of " + logic.getDuration());
-        chambers((ChemicalPlantMachine) source);
-        directions((ChemicalPlantMachine) source);
-        pressure((ChemicalPlantMachine) source);
+        plantChambers(source);
         complex();
         drying(flotation());
         rareEarths();
