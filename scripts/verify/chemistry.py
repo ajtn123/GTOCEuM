@@ -12,11 +12,55 @@ GT = 'gtceu:'
 CHEM = 'gregtech_chemistry:'
 CONTROLLERS = {CHEM + 'process_plant': 12, CHEM + 'heated_reactor': 4, CHEM + 'electrochemical_cell': 3}
 FUELS = [('combustion_generator', 'ethanol', 1, 6), ('gas_turbine', 'methane', 2, 7)]
+CATALYST_TICKS = {
+    GT + 'nickel': 232, GT + 'silver': 428, GT + 'platinum': 780, GT + 'palladium': 424,
+    CHEM + 'titanium_dioxide_nanotubes': 104, CHEM + 'rhodium_rhenium_naquadah': 1084,
+}
+MEMBRANES = {
+    'graphene': GT + 'platinum',
+    'polyacrylic_acid': GT + 'palladium',
+    'polytetrafluoroethylene': GT + 'nickel',
+    'polyvinylidene_fluoride': GT + 'silver',
+    'polous_polyolefin_sulfonate': CHEM + 'titanium_dioxide_nanotubes',
+    'polypyrrole': CHEM + 'rhodium_rhenium_naquadah',
+    'sdbhic_resin': CHEM + 'rhodium_rhenium_naquadah',
+    'perfluorosulfonic_acid_polytetrafluoroethylene_copolymer': CHEM + 'rhodium_rhenium_naquadah',
+}
 
 
 def amounts(entries):
     return [(a['choices'][0], a['quantity']) if len(a['choices']) == 1 and a['chance'] == a['maxChance']
             else None for a in entries]
+
+
+def check_catalysts(job):
+    """The standalone cell needs a first proton membrane before it can produce nanotube precursors."""
+    base = CHEM + 'catalyst_base'
+    assembler = CHEM + 'assembler/'
+    frame = job(assembler + 'catalyst_base')
+    if (frame['euPerTick'] != 120 or frame['recipe']['duration'] != 400
+            or amounts(frame['recipe']['inputs']) != [(GT + 'dense_steel_plate', 1), (GT + 'steel_bolt', 16),
+                                                      (GT + 'steel_foil', 8), ('fluid/' + GT + 'stainless_steel', 576)]
+            or amounts(frame['recipe']['outputs']) != [(base, 1)]):
+        raise ValueError('Wrong standalone catalyst base charge')
+    tubes = job(CHEM + 'arc_furnace/titaniumdioxide_nanotube')
+    if (tubes['euPerTick'] != 7680 or tubes['recipe']['duration'] != 1440
+            or amounts(tubes['recipe']['inputs']) != [(CHEM + 'titanium_nanotube_precursor_dust', 1),
+                                                      ('fluid/' + GT + 'oxygen', 576)]
+            or amounts(tubes['recipe']['outputs']) != [(CHEM + 'titanium_dioxide_nanotubes_dust', 1)]):
+        raise ValueError('Wrong standalone nanotube charge')
+    for material, ticks in CATALYST_TICKS.items():
+        assembly = job(assembler + material.split(':')[1] + '_catalyst')
+        recipe = assembly['recipe']
+        if (assembly['euPerTick'] != 120 or recipe['duration'] != ticks
+                or recipe['conditions'] != ['CleanroomCondition']
+                or amounts(recipe['inputs']) != [(base, 1), (material + '_dust', 16)]
+                or amounts(recipe['outputs']) != [(material + '_catalyst', 1)]):
+            raise ValueError(f'Wrong standalone catalyst assembly for {material}')
+    for membrane, material in MEMBRANES.items():
+        recipe = job(assembler + membrane + '_ion_membrane')['recipe']
+        if (material + '_catalyst', 1) not in amounts(recipe['inputs']):
+            raise ValueError(f'Wrong catalyst for the {membrane} membrane')
 
 
 def check_profile(data, chemistry):
@@ -55,6 +99,7 @@ def check_profile(data, chemistry):
             raise ValueError(f'Catalog jobs without a registered machine: {unhosted[:5]}')
         for controller in CONTROLLERS:
             job(CHEM + 'assembler/' + controller.split(':')[1])
+        check_catalysts(job)
         source = job(CHEM + 'arc_furnace/anthracene')
         bath = 'fluid/' + CHEM + 'anthracene'
         held = job(CHEM + 'chemical_reactor/hydrogen_peroxide')['recipe']['inputs'][:1]

@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import dev
-from verify.chemistry import CHEM, GT, check_profile, run_profile
+from verify.chemistry import CATALYST_TICKS, CHEM, GT, MEMBRANES, check_profile, run_profile
 
 
 def installation(chemistry):
@@ -36,6 +36,22 @@ def installation(chemistry):
             for i in range(count):
                 hosts[f'{name}_{i}'] = {CHEM + name: -1}
         soda['reaction'] = 'solvay/soda_ash'
+        base = CHEM + 'catalyst_base'
+        assembler = CHEM + 'assembler/'
+        job(assembler + 'catalyst_base', 400)['recipe'].update(
+            inputs=[amount(GT + 'dense_steel_plate', 1), amount(GT + 'steel_bolt', 16), amount(GT + 'steel_foil', 8),
+                    amount('fluid/' + GT + 'stainless_steel', 576)], outputs=[amount(base, 1)])
+        tube = job(CHEM + 'arc_furnace/titaniumdioxide_nanotube', 1440)
+        tube['euPerTick'] = 7680
+        tube['recipe'].update(inputs=[amount(CHEM + 'titanium_nanotube_precursor_dust', 1),
+                                      amount('fluid/' + GT + 'oxygen', 576)],
+                              outputs=[amount(CHEM + 'titanium_dioxide_nanotubes_dust', 1)])
+        for material, ticks in CATALYST_TICKS.items():
+            job(assembler + material.split(':')[1] + '_catalyst', ticks)['recipe'].update(
+                inputs=[amount(base, 1), amount(material + '_dust', 16)], outputs=[amount(material + '_catalyst', 1)],
+                conditions=['CleanroomCondition'])
+        for membrane, material in MEMBRANES.items():
+            job(assembler + membrane + '_ion_membrane')['recipe']['inputs'] = [amount(material + '_catalyst', 1)]
         bath = 'fluid/' + CHEM + 'anthracene'
         source = job(CHEM + 'arc_furnace/anthracene', 400)
         source['reaction'] = 'peroxide/bath'
@@ -91,6 +107,7 @@ class StandaloneTests(unittest.TestCase):
                     self.assertEqual(jar.called, addon)
 
     def test_expected_owners_and_stray_mods(self):
+        self.assertEqual(set(CATALYST_TICKS), set(MEMBRANES.values()))
         for chemistry in (False, True):
             data = installation(chemistry)
             check_profile(data, chemistry)
@@ -111,6 +128,12 @@ class StandaloneTests(unittest.TestCase):
             yield jobs[CHEM + 'chemical_reactor/formic_acid']['gates'], 'selector', 2
             yield jobs[CHEM + 'arc_furnace/anthracene']['recipe']['outputs'][0], 'quantity', 1000
             yield jobs[CHEM + 'chemical_reactor/hydrogen_peroxide']['recipe']['inputs'][0], 'chance', 10000
+            yield jobs[CHEM + 'assembler/catalyst_base']['recipe']['outputs'][0], 'quantity', 2
+            yield jobs[CHEM + 'arc_furnace/titaniumdioxide_nanotube'], 'euPerTick', 1920
+            yield jobs[CHEM + 'assembler/silver_catalyst']['recipe'], 'conditions', []
+            yield jobs[CHEM + 'assembler/platinum_catalyst']['recipe'], 'duration', 779
+            yield jobs[CHEM + 'assembler/palladium_catalyst']['recipe']['inputs'][1], 'quantity', 15
+            yield jobs[CHEM + 'assembler/polyacrylic_acid_ion_membrane']['recipe'], 'inputs', []
             electrode = jobs[CHEM + 'electrochemical_deposition/titanium_nanotube_precursor']
             yield electrode['recipe']['inputs'][1], 'chance', 10000
             yield electrode['recipe']['inputs'][0], 'choices', []
