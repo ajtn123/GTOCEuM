@@ -53,6 +53,24 @@ pauses both without spending more steam, even when the bath could run a new, coo
 Restoring the temperature completes the original split for a total of 24,000 mB of steam.
 Once the job is fully paid, only the outlets need to clear.
 
+With one overclock on a large steam hatch, one charge takes 100 ticks at 120 EU/t.
+Replacing the hatch after ten ticks leaves 21,600 mB of steam to pay. A standard
+hatch can hold that much steam, but it cannot run the overclock. Fit a large hatch
+to resume. Lowering the overclock setting applies to the next charge.
+
+## Distillation outlets
+
+Install one fluid output per cut, in recipe order from the floor above the
+controller. In the primitive tower, give each heat hatch at least 1,000 mB and
+keep the lower bath at 400 K or hotter. Distilling 576 mB of water this way
+returns 520 mB of distilled water. The tower needs no EU.
+
+Acetone needs two floors. Each bucket yields 1,000 mB of ethenone on the first
+and 1,000 mB of methane on the second. With fluid voiding off, removing the
+methane hatch holds both products. Empty space elsewhere in the tower cannot
+collect the methane. Restore the outlet and clear any incompatible fluid to
+release both products once.
+
 ## Brine and distilled water
 
 Each option produces two salt dust per 1,000 mB of fresh salt water. Start the evaporator

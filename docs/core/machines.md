@@ -64,8 +64,8 @@ Levels 1 and 2 are GregTech's cleanroom and sterile cleanroom. Level 3, the law 
 | Large Steam Solar Boiler | Five blocks wide with 3 to 29 rows. Each open panel makes 15 mB of steam per tick in bright weather. |
 | Leap Forward One Blast Furnace | Each of 2 to 32 layers adds two parallels. Heat builds up during work and shortens recipes above 400 K. It doubles, triples and quadruples the parallels at 1,000, 1,500 and 2,000 K. The chamber burns whoever is inside. |
 | Large Steam Circuit Assembler | Put 16 equal circuits in a bus and sneak-use it to engrave. Sneak-use it with an item for double output at four times the time and steam. |
-| Primitive Distillation Tower | Heat hatches at both ends, a bucket in each bath and 400 K in the lower one. Products leave in the order of the layers. |
-| Steam Cracker | Fit two fluid outlets. The return goes from all mild at 450 K to all severe at 1,200 K. Yield climbs from 400 to 950 mB per bucket over 40 uninterrupted batches. |
+| Primitive Distillation Tower | Put a bucket in each heat hatch and keep the lower bath at 400 K or hotter. Fit an outlet on each product’s own floor, starting just above the controller. A blocked floor holds the whole batch unless you enable fluid voiding. |
+| Steam Cracker | Fit two outlets and keep at least 1,000 mB in the heat hatch. The split ranges from all mild at 450 K to all severe at 1,200 K. Yield climbs from 400 to 950 mB per bucket over 40 uninterrupted batches. A replacement steam hatch must support the overclock already in use. |
 | Steam multiblocks | 8 parallels at 1.5 times the duration, large ones 32 at 1.2. A large steam hatch allows recipes of 4, 16 or 64 times the usual EU/t, and up to 2, 4 or 6 overclocks on large machines. |
 | Thermal Generator | ULV to MV. Burns furnace fuel, lava or creosote at 8 EU/t each, as many at once as its voltage allows. It takes no buckets. |
 | Huge Item Import Bus | One kind of item. Recipes see the eight working slots, which refill from the reserve. |

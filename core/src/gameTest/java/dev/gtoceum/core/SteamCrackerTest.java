@@ -14,9 +14,13 @@ import com.gregtechceu.gtceu.common.machine.multiblock.part.SteamHatchPartMachin
 import com.gregtechceu.gtceu.common.mui.GTMultiblockTextUtil;
 import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.machine.multiblock.part.HeatHatchPartMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.LargeSteamHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.SteamFluidHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamCracker;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.List;
@@ -45,8 +49,9 @@ final class SteamCrackerTest {
         feed.setFluidInTank(0, GTMaterials.Naphtha.getFluid(1000));
         bath.tank.setFluidInTank(0, GTMaterials.Glowstone.getFluid(999));
         logic.findAndHandleRecipe();
-        helper.assertTrue(logic.isIdle() && feed.getFluidInTank(0).getAmount() == 1000,
-                "A partial thermal bath cannot charge the cracker");
+        helper.assertTrue(logic.isIdle() && feed.getFluidInTank(0).getAmount() == 1000 &&
+                        Component.translatable("gtoceum_core.heat.cracker", 450).equals(logic.getBestFailureReason()),
+                "A partial bath must report its volume and temperature limits, got " + logic.getBestFailureReason());
         bath.tank.setFluidInTank(0, GTMaterials.Glowstone.getFluid(1000));
         helper.assertTrue(bath.temperature() == 500 && cracker.getMaxParallels() == 1, "500 K runs one charge");
         logic.findAndHandleRecipe();
@@ -102,7 +107,17 @@ final class SteamCrackerTest {
         for (int tick = 0; tick < 3; tick++) logic.serverTick();
         helper.assertTrue(logic.isWaiting() && logic.getProgress() == 20 && steam.getFluidInTank(0).getAmount() == 21600,
                 "A partial bath must pause both charges without spending steam or losing progress");
+        var position = bath.getBlockPos();
+        var original = helper.getLevel().getBlockState(position);
+        cracker.invalidateStructure();
+        helper.getLevel().setBlockAndUpdate(position, Blocks.AIR.defaultBlockState());
+        helper.assertTrue(!cracker.isFormed() && logic.isWaiting() && logic.getProgress() == 20,
+                "Removing the thermal contact must retain both paid charges");
         restore(helper, logic);
+        helper.getLevel().setBlockAndUpdate(position, original);
+        cracker.checkAndFormStructure();
+        helper.assertTrue(cracker.isFormed(), "Restore the contact after loading with an open shell");
+        bath = bath(cracker);
         bath.tank.setFluidInTank(0, GTMaterials.Glowstone.getFluid(1000));
         logic.serverTick();
         helper.assertTrue(logic.isWaiting() && logic.getProgress() == 20 && logic.getMaxProgress() == 200 &&
@@ -135,6 +150,53 @@ final class SteamCrackerTest {
                 products.size() == 1 && products.getFirst().is(GTMaterials.SeverelySteamCrackedNaphtha.getFluid()) &&
                 products.getFirst().getAmount() == 400,
                 "Cooling to another saturated bath must still deliver exactly one all-severe batch");
+        for (var tank : outlets) tank.setFluidInTank(0, FluidStack.EMPTY);
+        bath.tank.setFluidInTank(0, GTMaterials.Glowstone.getFluid(1000));
+        repairSteam(helper, cracker, power.getBlockPos(), feed, outlets);
+    }
+
+    private static void repairSteam(GameTestHelper helper, LargeSteamCracker cracker, BlockPos at,
+                                    NotifiableFluidTank feed, List<NotifiableFluidTank> outlets) {
+        var logic = cracker.getRecipeLogic();
+        var large = GTOMachines.LARGE_STEAM_HATCH.getBlock().defaultBlockState();
+        cracker.invalidateStructure();
+        helper.getLevel().setBlockAndUpdate(at, large);
+        cracker.checkAndFormStructure();
+        cracker.setOverclocks(1);
+        var steam = largeSteam(cracker);
+        steam.setFluidInTank(0, GTMaterials.Steam.getFluid(2400));
+        feed.setFluidInTank(0, GTMaterials.Naphtha.getFluid(1000));
+        logic.findAndHandleRecipe();
+        for (int tick = 0; tick < 10; tick++) logic.serverTick();
+        helper.assertTrue(logic.isWorking() && logic.getProgress() == 10 && logic.getMaxProgress() == 100 &&
+                        feed.getFluidInTank(0).isEmpty() && steam.getFluidInTank(0).isEmpty(),
+                "Start a 120 EU/t overclock on the large hatch");
+        cracker.invalidateStructure();
+        helper.getLevel().setBlockAndUpdate(at, GTMachines.STEAM_HATCH.get().getBlock().defaultBlockState());
+        cracker.checkAndFormStructure();
+        var weak = cracker.getParts().stream().filter(SteamHatchPartMachine.class::isInstance)
+                .map(SteamHatchPartMachine.class::cast).findFirst().orElseThrow().tank;
+        weak.setFluidInTank(0, GTMaterials.Steam.getFluid(24000));
+        logic.serverTick();
+        restore(helper, logic);
+        logic.serverTick();
+        helper.assertTrue(logic.isWaiting() && logic.getProgress() == 10 && weak.getFluidInTank(0).getAmount() == 24000,
+                "A standard hatch cannot finish a saved overclock even with enough steam");
+        cracker.invalidateStructure();
+        helper.getLevel().setBlockAndUpdate(at, large);
+        cracker.checkAndFormStructure();
+        cracker.setOverclocks(0);
+        steam = largeSteam(cracker);
+        steam.setFluidInTank(0, GTMaterials.Steam.getFluid(21600));
+        for (int tick = 10; tick < 100; tick++) logic.serverTick();
+        helper.assertTrue(logic.isIdle() && steam.getFluidInTank(0).isEmpty(),
+                "Restoring capacity finishes the paid overclock even with zero overclocks requested next");
+        checkSplit(helper, outlets, 26, 374);
+    }
+
+    private static NotifiableFluidTank largeSteam(LargeSteamCracker cracker) {
+        return cracker.getParts().stream().filter(LargeSteamHatchPartMachine.class::isInstance)
+                .map(LargeSteamHatchPartMachine.class::cast).findFirst().orElseThrow().tank;
     }
 
     private static HeatHatchPartMachine bath(LargeSteamCracker cracker) {

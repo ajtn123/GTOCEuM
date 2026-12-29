@@ -2234,6 +2234,7 @@
   "gtoceum_core.gui.turbine.high_speed_mode.enabled": "高速模式: 打开",
   "gtoceum_core.hatch.duration": "配方耗时 %s%%",
   "gtoceum_core.heat.below": "导热仓温度低于 %s K",
+  "gtoceum_core.heat.cracker": "导热仓内需要至少 1,000 mB 温度不低于 %s K 的流体。",
   "gtoceum_core.heat.minimum": "导热仓或线圈温度至少为 %s K",
   "gtoceum_core.idle_reason.block_tier_not_satisfies": "方块等级未达到要求",
   "gtoceum_core.idle_reason.grindball": "缺少研磨球",

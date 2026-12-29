@@ -3,8 +3,10 @@ package dev.gtoceum.core;
 
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableFluidTank;
 import com.gregtechceu.gtceu.api.recipe.RecipeCondition;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
+import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
@@ -27,9 +29,11 @@ import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamCracker;
 import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamSolarBoilerMachine;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.Comparator;
 
@@ -139,8 +143,9 @@ final class IndustrialMachineTest {
         cold.setFluidInTank(0, GTMaterials.Nitrogen.getFluid(1000));
         hot.setFluidInTank(0, GTMaterials.Lava.getFluid(999));
         logic.findAndHandleRecipe();
-        helper.assertTrue(logic.isIdle() && feed.getFluidInTank(0).getAmount() == 576,
-                "An underfilled reboiler must preserve the feed");
+        helper.assertTrue(logic.isIdle() && feed.getFluidInTank(0).getAmount() == 576 &&
+                        Component.translatable("gregtech_chemistry.thermal_tower.baths").equals(logic.getBestFailureReason()),
+                "An underfilled reboiler must preserve the feed and show bath limits, got " + logic.getBestFailureReason());
         hot.setFluidInTank(0, GTMaterials.Lava.getFluid(1000));
         logic.findAndHandleRecipe();
         helper.assertTrue(logic.isWorking() && feed.getFluidInTank(0).isEmpty() && logic.getMaxProgress() > 5 &&
@@ -160,6 +165,16 @@ final class IndustrialMachineTest {
                     "Losing either contact must hold the same paid batch without early output");
             bath.tank.setFluidInTank(0, full);
         }
+        var pos = contacts.getFirst().getBlockPos();
+        var state = helper.getLevel().getBlockState(pos);
+        tower.invalidateStructure();
+        helper.getLevel().setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+        helper.assertTrue(!tower.isFormed() && logic.isWaiting() && logic.getProgress() == 4,
+                "Retain the 576 mB charge while replacing the reboiler");
+        helper.getLevel().setBlockAndUpdate(pos, state);
+        tower.checkAndFormStructure();
+        helper.assertTrue(tower.isFormed(), "Restore the reboiler");
+        hot = ((HeatHatchPartMachine) MetaMachine.getMachine(helper.getLevel(), pos)).tank;
         hot.setFluidInTank(0, GTMaterials.Nitrogen.getFluid(1000));
         logic.serverTick();
         helper.assertTrue(logic.isWaiting() && logic.getProgress() == 4, "A full but cold reboiler cannot resume");
@@ -173,6 +188,65 @@ final class IndustrialMachineTest {
         var product = outlet.getFluidInTank(0);
         helper.assertTrue(logic.isIdle() && product.is(GTMaterials.DistilledWater.getFluid()) && product.getAmount() == 520,
                 "Restored heat delivers one 520 mB distillate from the original 576 mB charge");
+        checkDistillationCuts(helper, tower, feed);
         helper.succeed();
+    }
+
+    /** Blocking or removing a single outlet must hold every other cut at its own floor. */
+    private static void checkDistillationCuts(GameTestHelper helper, PrimitiveDistillationTowerMachine tower,
+                                               NotifiableFluidTank feed) {
+        var level = helper.getLevel();
+        var logic = tower.getRecipeLogic();
+        var bottom = tower.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(p -> p.tank == tower.getFirstValid())
+                .findFirst().orElseThrow();
+        var first = bottom.tank;
+        first.setFluidInTank(0, FluidStack.EMPTY);
+        var second = tower.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(p -> p.tank.getHandlerIO() == IO.OUT)
+                .map(FluidHatchPartMachine::getBlockPos).filter(p -> p.getY() == bottom.getBlockPos().getY() + 1)
+                .findFirst().orElse(bottom.getBlockPos().above());
+        var hatch = bottom.getBlockState();
+        tower.invalidateStructure();
+        level.setBlockAndUpdate(second, GTBlocks.STEEL_HULL.get().defaultBlockState());
+        tower.checkAndFormStructure();
+        helper.assertTrue(tower.isFormed(), "A short collection column still accepts single-cut recipes");
+        feed.setFluidInTank(0, GTMaterials.Acetone.getFluid(1000));
+        logic.findAndHandleRecipe();
+        helper.assertTrue(logic.isIdle() && feed.getFluidInTank(0).getAmount() == 1000,
+                "Do not take acetone without an outlet for methane");
+        tower.invalidateStructure();
+        level.setBlockAndUpdate(second, hatch);
+        tower.checkAndFormStructure();
+        logic.findAndHandleRecipe();
+        helper.assertTrue(tower.isFormed() && logic.isWorking() && feed.getFluidInTank(0).isEmpty() &&
+                        logic.getLastRecipe().id.getPath().endsWith("distill_acetone"), "Admit both cuts together");
+        int duration = logic.getMaxProgress();
+        for (int tick = 0; tick < duration - 1; tick++) logic.serverTick();
+        tower.invalidateStructure();
+        level.setBlockAndUpdate(second, GTBlocks.STEEL_HULL.get().defaultBlockState());
+        tower.checkAndFormStructure();
+        logic.serverTick();
+        helper.assertTrue(tower.isFormed() && logic.isWaiting() && logic.getProgress() == duration &&
+                        first.getFluidInTank(0).isEmpty(), "A missing methane outlet cannot silently discard the second cut");
+        tower.invalidateStructure();
+        level.setBlockAndUpdate(second, hatch);
+        tower.checkAndFormStructure();
+        var upper = ((FluidHatchPartMachine) MetaMachine.getMachine(level, second)).tank;
+        upper.setFluidInTank(0, GTMaterials.Water.getFluid(1));
+        var saved = logic.getSyncDataHolder().serializeNBT(level.registryAccess());
+        logic.resetRecipeLogic();
+        logic.getSyncDataHolder().deserializeNBT(level.registryAccess(), saved);
+        logic.serverTick();
+        helper.assertTrue(logic.isWaiting() && logic.getProgress() == duration && first.getFluidInTank(0).isEmpty() &&
+                        upper.getFluidInTank(0).is(GTMaterials.Water.getFluid()),
+                "A blocked upper hatch must hold both saved fractions");
+        upper.setFluidInTank(0, FluidStack.EMPTY);
+        logic.serverTick();
+        logic.serverTick();
+        helper.assertTrue(logic.isIdle() && first.getFluidInTank(0).is(GTMaterials.Ethenone.getFluid()) &&
+                        first.getFluidInTank(0).getAmount() == 1000 && upper.getFluidInTank(0).is(GTMaterials.Methane.getFluid()) &&
+                        upper.getFluidInTank(0).getAmount() == 1000,
+                "Release exactly 1,000 mB each of ethenone and methane on the right floors");
     }
 }

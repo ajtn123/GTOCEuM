@@ -532,6 +532,7 @@ gtoceum_core:
       desc: 数值越大，越先接收多方块的产出
   heat:
     below: 导热仓温度低于 %s K
+    cracker: 导热仓内需要至少 1,000 mB 温度不低于 %s K 的流体。
     minimum: 导热仓或线圈温度至少为 %s K
   line:
     center: 已保存产线封装者地址

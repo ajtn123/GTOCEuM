@@ -2234,6 +2234,7 @@
   "gtoceum_core.gui.turbine.high_speed_mode.enabled": "High Speed Mode: On",
   "gtoceum_core.hatch.duration": "Recipe duration %s%%",
   "gtoceum_core.heat.below": "Thermal contact below %s K",
+  "gtoceum_core.heat.cracker": "Keep at least 1,000 mB at %s K or hotter in the thermal contact.",
   "gtoceum_core.heat.minimum": "Thermal contact or coil at least %s K",
   "gtoceum_core.idle_reason.block_tier_not_satisfies": "Block Tier Not Satisfies",
   "gtoceum_core.idle_reason.grindball": "No Grinding Ball",

@@ -9,12 +9,14 @@
 //   its limit, with the duration multiplier of GTOCore's rules.
 // - The overclock count is a field in the machine's window. It is held to what the hatch allows where it is used, so a
 //   weaker hatch lowers it.
+// - Let the Steam Cracker retain paid batches through hatch replacement.
 package dev.gtoceum.core.common.machine.multiblock.steam;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine;
 import com.gregtechceu.gtceu.api.machine.steam.SteamEnergyRecipeHandler;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableFluidTank;
+import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.content.ContentModifier;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
@@ -56,7 +58,12 @@ public class BaseSteamMultiblockMachine extends SteamParallelMultiblockMachine i
 
     public BaseSteamMultiblockMachine(BlockEntityCreationInfo info, int maxParallels, int eut,
                                       double durationMultiplier) {
-        super(info, maxParallels);
+        this(info, maxParallels, eut, durationMultiplier, new RecipeLogic());
+    }
+
+    protected BaseSteamMultiblockMachine(BlockEntityCreationInfo info, int maxParallels, int eut,
+                                         double durationMultiplier, RecipeLogic logic) {
+        super(info, maxParallels, logic);
         this.eut = eut;
         this.durationMultiplier = durationMultiplier;
     }
