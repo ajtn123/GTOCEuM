@@ -21,6 +21,7 @@ import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.machines.GTAEMachines;
+import com.gregtechceu.gtceu.common.fluid.potion.PotionFluidHelper;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import com.gregtechceu.gtceu.integration.ae2.machine.MEPatternBufferPartMachine;
 import dev.gtoceum.core.ae.CoreAE;
@@ -32,6 +33,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.alchemy.Potions;
 
 import java.util.List;
 
@@ -204,6 +206,34 @@ public final class PlantPatternTest {
         logic.setEnabled(1, false);
         changeLock(h, plant, buffer);
         checkYield(h, plant, buffer);
+        logic.setEnabled(0, false);
+        fluidOrders(h, buffer);
+    }
+
+    /** Distinct AE keys can carry the same fluid. Repeated pushes must merge only matching components. */
+    private static void fluidOrders(GameTestHelper h, MEPatternBufferPartMachine buffer) {
+        var brief = PotionFluidHelper.getFluidFromPotion(Potions.SWIFTNESS, 125);
+        var lasting = PotionFluidHelper.getFluidFromPotion(Potions.LONG_SWIFTNESS, 250);
+        var feed = List.of(new GenericStack(AEFluidKey.of(brief), 125), new GenericStack(AEFluidKey.of(lasting), 250));
+        var storage = buffer.getGrid().getStorageService().getInventory();
+        for (var stack : feed) {
+            long amount = 2 * stack.amount();
+            h.assertTrue(storage.insert(stack.what(), amount, Actionable.MODULATE, SOURCE) == amount,
+                    "Stock two orders of " + stack);
+        }
+        queue(h, buffer, feed, new GenericStack(AEFluidKey.of(GTMaterials.Water.getFluid()), 375));
+        h.assertTrue(buffer.pushPattern(buffer.getAvailablePatterns().getFirst(), withdraw(h, storage, feed)),
+                "Queue a second pair of potion variants");
+        var fluids = buffer.mergeInternalSlots().fluids();
+        h.assertTrue(brief.getFluid() == lasting.getFluid() && fluids.size() == 2 &&
+                        fluids.getLong(brief.copyWithAmount(1)) == 250 && fluids.getLong(lasting.copyWithAmount(1)) == 500,
+                "Each paired order must retain its potion components and full quantity");
+        buffer.refundAll();
+        buffer.refundAll();
+        for (var stack : feed) {
+            h.assertTrue(storage.extract(stack.what(), Long.MAX_VALUE, Actionable.SIMULATE, SOURCE) == 2 * stack.amount(),
+                    "Refund " + stack + " exactly once");
+        }
     }
 
     private static void queue(GameTestHelper h, MEPatternBufferPartMachine buffer, List<GenericStack> feed,
