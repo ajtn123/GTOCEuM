@@ -1,8 +1,12 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core;
 
+import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.recipe.RecipeCondition;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMachines;
@@ -16,6 +20,7 @@ import dev.gtoceum.core.common.machine.generator.WindMillTurbineMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.LargeAlgaeFarm;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.AdvancedPrimitiveBlastFurnaceMachine;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.PrimitiveDistillationTowerMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.HeatHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.HugeBusPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamCircuitAssemblerMachine;
 import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamCracker;
@@ -25,6 +30,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+
+import java.util.Comparator;
 
 final class IndustrialMachineTest {
     static void check(GameTestHelper helper) {
@@ -91,8 +98,8 @@ final class IndustrialMachineTest {
                 "Minimum solar collector and steam yield");
         helper.assertTrue(((LargeSteamSolarBoilerMachine) solar).getRecipeLogic().isKeepSubscribing(),
                 "The solar boiler looks for the sun without a change in its hatches");
-        var tower = MachinePortTest.form(helper, MultiBlockC.PRIMITIVE_DISTILLATION_TOWER.get(),
-                new BlockPos(5, 2, 13));
+        var tower = (PrimitiveDistillationTowerMachine) MachinePortTest.form(helper,
+                MultiBlockC.PRIMITIVE_DISTILLATION_TOWER.get(), new BlockPos(5, 2, 13));
         helper.assertTrue(tower.isFormed(), "Primitive tower forms with separate heat hatches");
         var cracker = MachinePortTest.form(helper, MultiBlockC.STEAM_CRACKER.get(),
                 new BlockPos(14, 5, 17));
@@ -107,6 +114,58 @@ final class IndustrialMachineTest {
         helper.assertTrue(processor.isFormed() && processor.threadLimit() == 1, "Base integrated processor");
         var farm = MachinePortTest.form(helper, MultiBlockI.LARGE_ALGAE_FARM.get(), new BlockPos(45, 5, 45));
         helper.assertTrue(farm.isFormed(), "Algae farm preview");
+        helper.runAfterDelay(3, () -> checkThermalBaths(helper, tower));
+    }
+
+    private static void checkThermalBaths(GameTestHelper helper, PrimitiveDistillationTowerMachine tower) {
+        var contacts = tower.getParts().stream().filter(HeatHatchPartMachine.class::isInstance)
+                .map(HeatHatchPartMachine.class::cast).sorted(Comparator.comparingInt(p -> p.getBlockPos().getY())).toList();
+        var feed = tower.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
+                .map(FluidHatchPartMachine.class::cast).filter(p -> p.tank.getHandlerIO() == IO.IN)
+                .findFirst().orElseThrow().tank;
+        var outlet = tower.getFirstValid();
+        helper.assertTrue(contacts.size() == 2 && outlet != null, "Thermal tower needs two baths and a usable outlet");
+        var hot = contacts.getFirst().tank;
+        var cold = contacts.getLast().tank;
+        var logic = tower.getRecipeLogic();
+        feed.setFluidInTank(0, GTMaterials.Water.getFluid(576));
+        cold.setFluidInTank(0, GTMaterials.Nitrogen.getFluid(1000));
+        hot.setFluidInTank(0, GTMaterials.Lava.getFluid(999));
+        logic.findAndHandleRecipe();
+        helper.assertTrue(logic.isIdle() && feed.getFluidInTank(0).getAmount() == 576,
+                "An underfilled reboiler must preserve the feed");
+        hot.setFluidInTank(0, GTMaterials.Lava.getFluid(1000));
+        logic.findAndHandleRecipe();
+        helper.assertTrue(logic.isWorking() && feed.getFluidInTank(0).isEmpty() && logic.getMaxProgress() > 5 &&
+                logic.getLastRecipe().id.getPath().endsWith("distill_water_large") &&
+                logic.getLastRecipe().getInputEUt().getTotalEU() == 0, "Distill one water charge with heat alone");
+        var paid = logic.getLastRecipe();
+        var registry = helper.getLevel().registryAccess();
+        var condition = RecipeCondition.deserialize(registry, paid.conditions.getLast().serialize(registry));
+        int duration = logic.getMaxProgress();
+        for (int i = 0; i < 4; i++) logic.serverTick();
+        for (var bath : contacts) {
+            var full = bath.tank.getFluidInTank(0).copy();
+            bath.tank.setFluidInTank(0, full.copyWithAmount(999));
+            for (int i = 0; i < 3; i++) logic.serverTick();
+            helper.assertTrue(logic.isWaiting() && logic.getProgress() == 4 && logic.getLastRecipe() == paid &&
+                    !condition.check(paid, logic) && outlet.getFluidInTank(0).isEmpty(),
+                    "Losing either contact must hold the same paid batch without early output");
+            bath.tank.setFluidInTank(0, full);
+        }
+        hot.setFluidInTank(0, GTMaterials.Nitrogen.getFluid(1000));
+        logic.serverTick();
+        helper.assertTrue(logic.isWaiting() && logic.getProgress() == 4, "A full but cold reboiler cannot resume");
+        hot.setFluidInTank(0, GTMaterials.Lava.getFluid(1000));
+        helper.assertTrue(condition.check(paid, logic), "A saved thermal condition must see restored heat");
+        for (int i = 4; i < duration - 1; i++) logic.serverTick();
+        helper.assertTrue(logic.isWorking() && logic.getProgress() == duration - 1 && outlet.getFluidInTank(0).isEmpty(),
+                "The original batch must complete every remaining tick");
+        logic.serverTick();
+        logic.serverTick();
+        var product = outlet.getFluidInTank(0);
+        helper.assertTrue(logic.isIdle() && product.is(GTMaterials.DistilledWater.getFluid()) && product.getAmount() == 520,
+                "Restored heat delivers one 520 mB distillate from the original 576 mB charge");
         helper.succeed();
     }
 }
