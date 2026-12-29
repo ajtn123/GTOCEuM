@@ -19,6 +19,30 @@
 
 Each new world costs one trip: two launches at its drive tier and 1,200 mB of oxygen. Together that is 104,000 mB of fuel for 26 round trips. Saturn Ring needs a powered NanoMuscle or QuarkTech chestplate on the first visit, the Sun and its orbit QuarkTech.
 
+### Commissioning the Chemical Plant
+
+The LuV stage builds the researched controller, the shell from the pack's
+[plant pattern](../../core/src/main/resources/gtoceum_core/pattern/chemical_plant.mbs) and
+the seven ports used by the [pressure test](../../core/src/gameTest/java/dev/gtoceum/core/api/pattern/FactoryLines.java).
+It keeps 66 inert casings and 15 cupronickel coils in the plant. The blast furnace keeps its
+own 16 coils and MV inlet. One cyan MV inlet supplies regulated nitrogen to the plant.
+
+The `chemicalPlant.steps` entries price the initial build and each upgrade. Each upgrade
+returns a PTFE pipe casing to stock and spends 576 mB of high-pressure nitrogen in the
+Assembler. The service reservoir holds its nitrogen for reuse.
+
+| Installed chambers | PTFE pipes | High-pressure pipes | NO₂ for one parallel order | Nitrogen held at 600 kPa |
+| --- | ---: | ---: | ---: | ---: |
+| A and B | 12 | 0 | 4,000 mB | 1,000 mB |
+| Add C | 11 | 1 | 6,000 mB | 2,000 mB |
+| Add D | 10 | 2 | 8,000 mB | 3,000 mB |
+
+In this example a single chamber uses all the plant's available parallels at 293 K.
+Each job has a regulator for its first charge. Spreading the same work across separate
+single-charge jobs takes no extra nitrogen. The ledger stocks feed for the NO₂ order
+and a silica sol batch. See `chemicalPlant.firstRuns` for their separate power and time
+requirements. The audit leaves their products out of the available stock.
+
 ## Reading the result
 
 | Field | Meaning |

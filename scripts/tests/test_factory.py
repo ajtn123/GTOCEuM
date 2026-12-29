@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: MIT
 import unittest
 
-from audit.factory import Factory, route, supply_profile
+from audit.factory import (DIMER, NITROGEN, PLANT, PLANT_RESEARCH, PRESSURE_PIPE, SILICA, STRUCTURES,
+                           Factory, checkpoint, plant_shell, route, supply_profile)
+from audit.graph import CORE, GT
 
 
 def fixture():
@@ -17,7 +19,109 @@ def fixture():
                     dict(path='pack', inputs=[['plate'], ['plate'], ['plate']], outputs=['box'])])
 
 
+def plant_graph():
+    """Small graph with real controller gates, pipe swaps and discrete 1,000 mB compressor runs."""
+    raw = set(plant_shell()) | set(STRUCTURES['MV']) | {
+        GT + 'assembly_line', GT + 'data_stick', CORE + 'data_export_machine', GT + 'cyan_dye_spray_can',
+        GT + 'programmed_circuit', GT + 'silicon_dust', GT + 'sodium_hydroxide_dust', 'compressor', 'assembler',
+        'fluid/minecraft:water', 'fluid/gtceu:nitrogen', 'fluid/gtceu:nitrogen_dioxide'}
+    raw.remove(PLANT)
+    graph = dict(environment=['world'], recipes=[], requirements={}, handTools=set(), furnaceTicks={},
+                 assemblerEnergy={}, research={PLANT_RESEARCH[9:]: dict(tier=0, work=0, parents=[], points={})},
+                 sources={'gather': dict(inputs=[['world']], outputs=[*sorted(raw), 'power/5'])},
+                 items=raw | {PLANT, PRESSURE_PIPE}, hosts={})
+
+    def amount(key, count, chance=10000):
+        return dict(choices=[key], quantity=count, chance=chance, maxChance=10000)
+
+    def recipe(path, host, voltage, inputs, output, conditions=()):
+        machine = path.split('/')[0]
+        graph['hosts'][machine] = {host: -1}
+        graph['requirements'][path] = dict(machine=machine, voltage=voltage, amperage=1, duration=100,
+                                           startupEU=0, inputs=inputs, outputs=[output], conditions=conditions)
+        graph['recipes'].append(dict(path=path, inputs=[i['choices'] for i in inputs], outputs=output['choices']))
+
+    recipe('assembly_line/chemical_plant', GT + 'assembly_line', 30720,
+           [amount(GT + 'ptfe_pipe_casing', 2), amount(GT + 'inert_machine_casing', 2)],
+           amount(PLANT, 1), [PLANT_RESEARCH])
+    recipe('compress', 'compressor', 30, [amount('fluid/gtceu:nitrogen', 1000)], amount(NITROGEN, 1000))
+    recipe('assembler/high_pressure_pipe_casing', 'assembler', 480,
+           [amount(NITROGEN, 576)], amount(PRESSURE_PIPE, 1))
+    recipe(SILICA, PLANT, 8000, [amount(GT + 'sodium_hydroxide_dust', 2), amount(GT + 'silicon_dust', 1),
+                                amount('fluid/minecraft:water', 288)], amount('fluid/gtceu:hydrogen', 288))
+    recipe(DIMER, PLANT, 30, [amount(GT + 'programmed_circuit', 1, 0), amount('fluid/gtceu:nitrogen_dioxide', 2000)],
+           amount('fluid/gtceu:dinitrogen_tetroxide', 1000))
+    return graph
+
+
 class FactoryTest(unittest.TestCase):
+    def test_working_chemical_plant_and_pipe_swaps(self):
+        graph = plant_graph()
+        plan = route(graph, 'LuV')
+        factory = Factory(graph)
+        factory.stage('MV', plan, STRUCTURES['MV'])
+        row, _ = checkpoint(factory, 'LuV', plan, {PLANT: 1})
+        bill = row['chemicalPlant']
+        ab, c, d = bill['steps']
+        self.assertEqual([s['chambers'] for s in bill['steps']], [2, 3, 4])
+        self.assertEqual(ab['parts'].total(), 101)
+        self.assertEqual(ab['parts'][GT + 'inert_machine_casing'], 66)
+        self.assertEqual(ab['parts'][GT + 'cupronickel_coil_block'], 15)
+        self.assertEqual(ab['parts'][GT + 'ptfe_pipe_casing'], 12)
+        self.assertEqual(ab['parts'][GT + 'iv_output_hatch_4x'], 1)
+        self.assertEqual(row['reserved'][GT + 'cupronickel_coil_block'], 31)
+        self.assertEqual(row['reserved'][GT + 'mv_input_hatch'], 2)
+        self.assertEqual(row['reserved'][GT + 'ptfe_pipe_casing'], 10)
+        self.assertEqual(row['carried'][GT + 'ptfe_pipe_casing'], 12)
+        self.assertEqual(row['sources'][GT + 'ptfe_pipe_casing'], 14)
+        self.assertEqual(row['reserved'][PRESSURE_PIPE], 2)
+        for step in (c, d):
+            self.assertEqual(step['returned'], {GT + 'ptfe_pipe_casing': 1})
+            self.assertEqual(step['nitrogenSpentMb'], 576)
+            self.assertEqual(step['crafts']['assembler/high_pressure_pipe_casing']['inputs'], {NITROGEN: 576})
+        self.assertEqual(ab['crafts']['assembly_line/chemical_plant']['inputs'][GT + 'ptfe_pipe_casing'], 2)
+        self.assertEqual(row['research'], [PLANT_RESEARCH[9:]])
+        self.assertEqual(row['batches']['assembly_line/chemical_plant'], 1)
+        self.assertEqual(row['batches']['assembler/high_pressure_pipe_casing'], 2)
+        self.assertEqual(row['batches']['compress'], 5)
+        self.assertEqual(row['eu'], sum(s['eu'] for s in bill['steps']))
+        self.assertEqual([s['reservoirMb'] for s in bill['steps']], [1000, 2000, 3000])
+        self.assertEqual([s['pressureEUt'] for s in bill['steps']], [60, 90, 120])
+        self.assertEqual(row['reserved'][NITROGEN], 3000)
+        self.assertEqual(row['carried'][NITROGEN], 5000 - 2 * 576)
+        self.assertEqual(row['reserved'][GT + 'cyan_dye_spray_can'], 1)
+        self.assertEqual(row['reserved'][GT + 'programmed_circuit'], 1)
+        self.assertEqual(d['firstFeed'], {GT + 'sodium_hydroxide_dust': 2, GT + 'silicon_dust': 1,
+                                          'fluid/minecraft:water': 288, 'fluid/gtceu:nitrogen_dioxide': 8000})
+        self.assertFalse(d['firstFeed'] - row['carried'])
+        self.assertNotIn(SILICA, row['batches'])
+        self.assertNotIn(DIMER, row['batches'])
+
+    def test_plant_needs_research_pressure_supply_and_compatible_ports(self):
+        for item in ('compressor', GT + 'iv_output_hatch_4x', GT + 'data_stick', GT + 'cyan_dye_spray_can'):
+            graph = plant_graph()
+            graph['sources']['gather']['outputs'].remove(item)
+            with self.subTest(item=item), self.assertRaises(ValueError):
+                checkpoint(Factory(graph), 'LuV', route(graph, 'LuV'), {PLANT: 1})
+        graph = plant_graph()
+        with self.assertRaisesRegex(ValueError, 'researched'):
+            checkpoint(Factory(graph), 'LuV', route(graph, 'IV'), {PLANT: 1})
+        graph['requirements']['assembly_line/chemical_plant']['conditions'].clear()
+        with self.assertRaisesRegex(ValueError, 'researched'):
+            checkpoint(Factory(graph), 'LuV', route(graph, 'LuV'), {PLANT: 1})
+
+    def test_plant_quotes_follow_the_loaded_recipe_and_check_its_gates(self):
+        graph = plant_graph()
+        graph['requirements'][DIMER]['inputs'][1]['quantity'] = 3000
+        row, _ = checkpoint(Factory(graph), 'LuV', route(graph, 'LuV'), {PLANT: 1})
+        self.assertEqual(row['carried']['fluid/gtceu:nitrogen_dioxide'], 12000)
+        graph['stations'] = {DIMER: [['missing']]}
+        with self.assertRaisesRegex(ValueError, 'prerequisite'):
+            checkpoint(Factory(graph), 'LuV', route(graph, 'LuV'), {PLANT: 1})
+        graph['requirements'][DIMER]['voltage'] = 4096
+        with self.assertRaisesRegex(ValueError, 'IV amp'):
+            checkpoint(Factory(graph), 'LuV', route(graph, 'LuV'), {PLANT: 1})
+
     def test_carry_and_reservation(self):
         graph = fixture()
         factory = Factory(graph)

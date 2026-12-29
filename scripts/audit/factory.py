@@ -9,7 +9,8 @@ from pathlib import Path
 from audit.activities import build
 from audit.graph import CORE, GT, MC, constraints, quantities, resolve, tier_voltage, without_sources
 from audit.survival import milestones, require_keys
-from workspace import LOGS
+from port import mbs
+from workspace import LOGS, ROOT
 
 COPPER_LINES = {
     'gtceu:shaped/plate_copper': 'gtceu:bender/bend_copper_to_plate',
@@ -22,6 +23,28 @@ STRUCTURES = {
            GT + 'mv_energy_input_hatch': 1, GT + 'mv_input_bus': 1, GT + 'mv_output_bus': 1,
            GT + 'mv_input_hatch': 1, GT + 'mv_muffler_hatch': 1},
 }
+
+PLANT = CORE + 'chemical_plant'
+PLANT_ASSEMBLY = 'assembly_line/chemical_plant'
+PIPE_ASSEMBLY = 'assembler/high_pressure_pipe_casing'
+PLANT_RESEARCH = 'research/chemical_plant_environment_control'
+PRESSURE_PIPE = 'gregtech_chemistry:high_pressure_pipe_casing'
+NITROGEN = 'fluid/gregtech_chemistry:high_pressure_nitrogen'
+SILICA = 'large_chemical_reactor/silicasol'
+DIMER = GT + 'large_chemical_reactor/dinitrogen_tetroxide_from_dioxide'
+
+
+def plant_shell():
+    """FactoryLines.pressure uses the former access link socket for a dedicated cyan MV inlet."""
+    layout = mbs.read(ROOT / 'core/src/main/resources/gtoceum_core/pattern/chemical_plant.mbs')
+    cells = Counter(symbol for aisle in layout.aisles for row in aisle for symbol in row if symbol != ' ')
+    ports = Counter(GT + part for part in ('iv_input_bus', 'iv_output_bus', 'iv_input_hatch', 'iv_output_hatch_4x',
+                                           'iv_energy_input_hatch', 'auto_maintenance_hatch', 'mv_input_hatch'))
+    inert = cells['b'] - ports.total()
+    if set(cells) != set('abcd') or cells['a'] != 1 or inert < 60 or cells['d'] < 2:
+        raise ValueError(f'Invalid Chemical Plant layout {cells}')
+    return ports + Counter({PLANT: 1, GT + 'inert_machine_casing': inert,
+                            GT + 'cupronickel_coil_block': cells['c'], GT + 'ptfe_pipe_casing': cells['d']})
 
 
 def route(graph, tier, preflight=False):
@@ -49,6 +72,75 @@ def ingredients(graph, path, inputs, order, before, installed):
         tool = not entry['chance'] or (path not in graph['requirements'] and key in graph['handTools'])
         (held if tool else used)[key] += entry['quantity']
     return used, held
+
+
+def plant_charges(graph, plan):
+    """Quote two separate first runs on the installed IV inlet and energy hatch, without claiming their outputs."""
+    order = {key: i for i, key in enumerate(plan[0])}
+    charges = {}
+    require_keys('Chemical Plant charges', (SILICA, DIMER), graph['requirements'])
+    for path, parallels in ((SILICA, 1), (DIMER, 4)):
+        req = graph['requirements'][path]
+        power = req['voltage'] * req['amperage']
+        if PLANT not in graph['hosts'].get(req['machine'], {}) or power * parallels > tier_voltage('IV'):
+            raise ValueError(f'Chemical Plant cannot run {path} on one IV amp')
+        feed, tools = ingredients(graph, path, req['inputs'], order, len(order), Counter())
+        charges[path] = dict(feed=feed, tools=tools, ticks=req['duration'], euPerTick=power)
+    charges[DIMER].update(kelvin=293, kPa=600, circuit=2)
+    return charges
+
+
+def build_plant(factory, plan):
+    """Use the LuV production plan for the basic plant and then each inner pipe replacement."""
+    graph = factory.graph
+    controller = graph['requirements'].get(PLANT_ASSEMBLY)
+    if plan[0].get(PLANT) != PLANT_ASSEMBLY or not controller or PLANT_RESEARCH not in controller['conditions']:
+        raise ValueError('Chemical Plant needs the researched Assembly Line controller')
+    if plan[0].get(PRESSURE_PIPE) != PIPE_ASSEMBLY:
+        raise ValueError('Chemical Plant upgrades need the High-Pressure Pipe Casing assembler job')
+    shell = plant_shell()
+    charges = plant_charges(graph, plan)
+    tools = charges[SILICA]['tools'] | charges[DIMER]['tools'] | Counter({GT + 'cyan_dye_spray_can': 1})
+    actions, steps = [], []
+    previous = Counter()
+    for lanes, label in enumerate(('AB', 'C', 'D'), start=2):
+        # ChamberPressure.required gives the first parallel of each *job* a free regulator.
+        # One chamber uses all lanes here. Separate one-charge jobs need no service gas.
+        reservoir = 2 * (charges[DIMER]['kPa'] - 100) * (lanes - 1)
+        if lanes > 2:
+            shell[GT + 'ptfe_pipe_casing'] -= 1
+            shell[PRESSURE_PIPE] += 1
+        installed = shell + tools + Counter({NITROGEN: reservoir})
+        added, returned = installed - previous, previous - installed
+        # A part in an earlier machine cannot serve twice. In particular, the blast furnace
+        # still needs its own 16 coils and MV inlet. Released PTFE pipes remain in inventory.
+        reserve = Counter({k: factory.reserved[k] + count for k, count in added.items()})
+        feed = charges[SILICA]['feed'].copy()
+        for key, count in charges[DIMER]['feed'].items():
+            feed[key] += count * lanes
+        goals = reserve | Counter({k: factory.reserved[k] + count for k, count in feed.items()})
+        goals[PLANT_RESEARCH] = goals['power/5'] = 1
+        before, opened = factory.stock, factory.unlocked
+        jobs = factory.stage('Chemical Plant ' + label, plan, goals)
+        factory.reserved = (factory.reserved | reserve) - returned
+        if lanes == 2:
+            available = factory.unlocked.union(factory.reserved)
+            for path in charges:
+                edge = factory.edges[path]
+                groups = list(constraints(graph, edge, tier_voltage('IV')))
+                for group in groups[len(edge['inputs']):]:
+                    if available.isdisjoint(group):
+                        raise ValueError(f'Chemical Plant lacks a prerequisite of {path}: {group[:3]}')
+        cost = summarize(factory, jobs, before, opened)
+        crafts = {path: dict(batches=n, inputs=paid, held=held) for path, n, paid, held, *_ in jobs
+                  if path in (PLANT_ASSEMBLY, PIPE_ASSEMBLY)}
+        steps.append(dict(stage=label, chambers=lanes, parts=shell.copy(), returned=returned,
+                          pressureParallels=lanes, pressureEUt=lanes * charges[DIMER]['euPerTick'],
+                          reservoirMb=reservoir, firstFeed=feed, crafts=crafts, eu=cost['eu'], ticks=cost['ticks'],
+                          nitrogenSpentMb=cost['fluidInputs'][NITROGEN]))
+        actions[:0] = jobs
+        previous = installed
+    return actions, dict(steps=steps, firstRuns=charges, tools=tools)
 
 
 class Factory:
@@ -222,8 +314,8 @@ def supply_profile(loads, supply):
 
 def summarize(factory, actions, start, opened, supply=None):
     graph = factory.graph
-    jobs, sources, fluids, lanes, hand = (Counter() for _ in range(5))
-    trips, odds, origins, loads = {}, {}, {}, []
+    jobs, sources, fluids, lanes, hand, odds = (Counter() for _ in range(6))
+    trips, origins, loads = {}, {}, []
     mining = Counter()
     peak_job = None
     energy = ticks = peak = ignition = burn = ae = steam = 0
@@ -237,18 +329,17 @@ def summarize(factory, actions, start, opened, supply=None):
             if path.startswith('source/fly/') or path == 'source/earth_orbit':
                 trips[path] = dict(used)
             continue
-        jobs[path] = batches
+        jobs[path] += batches
         fluids.update({k: n for k, n in used.items() if k.startswith('fluid/')})
         burn += batches * graph['furnaceTicks'].get(path, 0)
         ae += batches * graph['assemblerEnergy'].get(path, 0)
         req = graph['requirements'].get(path)
         if not req:
             if MC + 'crafting_table' in gates or ':shaped/' in path or path.startswith(('shaped/', 'shapeless/')):
-                hand[path] = batches
+                hand[path] += batches
             continue
-        for out in req['outputs']:
-            if 0 < out['chance'] < out['maxChance']:
-                odds[path] = batches
+        if any(0 < out['chance'] < out['maxChance'] for out in req['outputs']):
+            odds[path] += batches
         duration = batches * req['duration']
         power = req['voltage'] * req['amperage']
         if any(key.startswith('steam/') for key in gates):
@@ -280,6 +371,22 @@ def summarize(factory, actions, start, opened, supply=None):
                 consumedStock=start - factory.stock, carried=factory.stock, reserved=factory.reserved)
 
 
+def checkpoint(factory, name, plan, goals, supply=None):
+    start, opened = factory.stock, factory.unlocked
+    actions = []
+    if name == 'LuV':
+        actions, plant = build_plant(factory, plan)
+        feed = plant['steps'][-1]['firstFeed']
+        goals = Counter(goals) | Counter({k: factory.reserved[k] + count for k, count in feed.items()})
+    # The replay log is stored in reverse order. Price the commissioned plant once
+    # within LuV, retaining its installed parts while building the rest of that stage.
+    actions[:0] = factory.stage(name, plan, goals)
+    row = summarize(factory, actions, start, opened, supply)
+    if name == 'LuV':
+        row['chemicalPlant'] = plant
+    return row, len(actions)
+
+
 def simulate(graph, supply=None):
     # Keep the graph unchanged for the independent reachability audit.
     graph = dict(graph, activities=graph['activities'] | {'gtceu:assembler/electric_motor_lv_iron', 'dyson_sphere/a'})
@@ -305,16 +412,15 @@ def simulate(graph, supply=None):
         if name == 'LV tooling':
             manual = Factory(graph)
             manual.stock, manual.reserved, manual.unlocked = normal.stock, normal.reserved, normal.unlocked
-        start, opened = normal.stock, normal.unlocked
+        opened = normal.unlocked
         if name == 'Moon' and 'visit/stellaris:moon' in opened:
             raise ValueError('Moon reached before launch')
         if name == 'Lift' and 'elevator/1' in opened:
             raise ValueError('Used elevator before construction')
-        actions = normal.stage(name, plan, goals)
         # One nominal amp at this ceiling unless a user supplies a different generation budget.
         rated = tier_voltage('LV' if tier == 'steam' else tier or 'MAX')
-        row = summarize(normal, actions, start, opened, supply or rated)
-        adverse = summarize(low, low.stage(name, plan, goals), Counter(), set())
+        row, step_count = checkpoint(normal, name, plan, goals, supply or rated)
+        adverse, _ = checkpoint(low, name, plan, goals)
         row['halfYieldEU'] = adverse['eu']
         row['halfYieldTicks'] = adverse['ticks']
         row.update(name=name, tier=tier, targets=goals)
@@ -335,7 +441,7 @@ def simulate(graph, supply=None):
                                   (k in graph['items'] or k.startswith(('visit/', 'research/', 'elevator/'))))
         reachable.update(plan[0])
         rows.append(row)
-        print(f"{name:14} {row['eu']:22} EU {row['ticks']:18} ticks {len(actions):5} steps", flush=True)
+        print(f"{name:14} {row['eu']:22} EU {row['ticks']:18} ticks {step_count:5} steps", flush=True)
     require_keys('All research and scans', [prefix + node for prefix in ('research/', 'discovery/')
                                             for node in graph['research']], normal.unlocked)
     require_keys('All destinations', ['visit/' + key for key in graph['destinations']], normal.unlocked)
