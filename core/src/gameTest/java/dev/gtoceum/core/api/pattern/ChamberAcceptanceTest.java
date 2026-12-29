@@ -45,6 +45,7 @@ public final class ChamberAcceptanceTest {
         // The 29×23×13 Complex occupies the back of the room. The 5³ Plant fits in front of it.
         var pos = suite.host.getBlockPos().relative(suite.host.getFrontFacing(), 8);
         factory.plantChambers(factory.startPlant(pos));
+        suite.hatchLimit();
         suite.scale();
         suite.ambiguousFeed();
         suite.sharedPower();
@@ -67,7 +68,7 @@ public final class ChamberAcceptanceTest {
         Arrays.fill(ports, 0, 8, GTMachines.DUAL_IMPORT_HATCH[UV].get().getBlock());
         Arrays.fill(ports, 8, 16, GTMachines.FLUID_EXPORT_HATCH[ZPM].get().getBlock());
         ports[16] = GTMachines.FLUID_IMPORT_HATCH[LuV].get().getBlock();
-        ports[17] = GTMachines.ENERGY_INPUT_HATCH[IV].get().getBlock();
+        ports[17] = GTMachines.ENERGY_INPUT_HATCH[LV].get().getBlock();
         ports[18] = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock();
         ports[19] = GTOMachines.THREAD_HATCH[UHV].get().getBlock();
         ports[20] = GTMachines.ITEM_EXPORT_BUS[IV].get().getBlock();
@@ -142,6 +143,62 @@ public final class ChamberAcceptanceTest {
         test.assertTrue(actual.is(expected.getFluid()) && actual.getAmount() == expected.getAmount() &&
                         out[slot].tank.isEmpty() && in[slot].tank.isEmpty() && logic.batch(slot) == null,
                 "Chamber " + (char) ('A' + slot) + " expected " + expected + " once, received " + actual);
+    }
+
+    /** A full LV hatch can fund two 30 EU/t chambers, even with enough energy stored for many ticks. */
+    private void hatchLimit() {
+        var power = host.getEnergyContainer();
+        long full = power.getEnergyStored();
+        test.assertTrue(power.getInputVoltage() == 32 && power.getInputAmperage() == 2 &&
+                        full == power.getEnergyCapacity() && full > 90,
+                "One full LV hatch must supply 64 EU/t");
+        forward(0, 1);
+        forward(2, 1);
+        forward(4, 1);
+        logic.findAndHandleRecipe();
+        var a = logic.batch(0);
+        var c = logic.batch(2);
+        test.assertTrue(a != null && c != null && in[0].tank.isEmpty() && in[2].tank.isEmpty() &&
+                        logic.state(4) == State.POWER && logic.batch(4) == null && power.getEnergyStored() == full,
+                "A and C may pay, but E must wait for nominal power, got " + logic.state(4));
+        run(20, 60);
+        logic.findAndHandleRecipe();
+        test.assertTrue(logic.elapsed(0) == 20 && logic.elapsed(2) == 20 && logic.batch(4) == null &&
+                        logic.state(4) == State.POWER && in[4].tank.getFluidInTank(0).getAmount() == 2000 &&
+                        out[4].tank.isEmpty(), "A fresh lookup cannot spend E's feed against a 4 EU/t remainder");
+
+        logic.setEnabled(0, false);
+        long before = power.getEnergyStored();
+        logic.findAndHandleRecipe();
+        var e = logic.batch(4);
+        test.assertTrue(logic.state(0) == State.PAUSED && logic.batch(0) == a && logic.batch(2) == c &&
+                        e != null && logic.elapsed(4) == 0 && in[4].tank.isEmpty() && power.getEnergyStored() == before,
+                "Pausing A must admit E once without advancing a job or drawing power");
+        run(620, 60);
+        collect(2, GTMaterials.DinitrogenTetroxide.getFluid(1000));
+        test.assertTrue(logic.batch(0) == a && logic.elapsed(0) == 20 && out[0].tank.isEmpty() &&
+                        logic.batch(4) == e && logic.elapsed(4) == 620 && out[4].tank.isEmpty(),
+                "Only C should have finished while A was paused");
+        logic.setEnabled(0, true);
+        run(20, 60);
+        collect(4, GTMaterials.DinitrogenTetroxide.getFluid(1000));
+        run(600, 30);
+        collect(0, GTMaterials.DinitrogenTetroxide.getFluid(1000));
+        run(2, 0);
+        for (int slot : new int[]{0, 2, 4}) {
+            test.assertTrue(out[slot].tank.isEmpty() && logic.batch(slot) == null, "No duplicate delivery after recovery");
+            logic.setEnabled(slot, false);
+        }
+
+        // The later 256-parallel run requires the normal IV supply.
+        var socket = host.getParts().stream().filter(p -> p.getDefinition() == GTMachines.ENERGY_INPUT_HATCH[LV].get())
+                .findFirst().orElseThrow().getBlockPos();
+        host.invalidateStructure();
+        test.getLevel().setBlockAndUpdate(socket, GTMachines.ENERGY_INPUT_HATCH[IV].get().getBlock().defaultBlockState());
+        host.checkAndFormStructure();
+        test.assertTrue(host.isFormed() && host.getMaxVoltage() == V[IV], "Restore the IV supply for the mixed loads");
+        power = host.getEnergyContainer();
+        power.changeEnergy(power.getEnergyCapacity());
     }
 
     private void scale() {

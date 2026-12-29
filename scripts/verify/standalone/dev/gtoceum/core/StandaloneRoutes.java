@@ -78,15 +78,21 @@ public final class StandaloneRoutes {
         var output = ((FluidHatchPartMachine) MetaMachine.getMachine(level, pos.above(2))).tank;
         var logic = host.getRecipeLogic();
         var power = host.getEnergyContainer();
-        power.changeEnergy(power.getEnergyCapacity());
         input.setFluidInTank(0, GTMaterials.Naphtha.getFluid(3000));
+        logic.findAndHandleRecipe();
+        test.assertTrue(power.getEnergyStored() == 0 && logic.isIdle() && input.getFluidInTank(0).getAmount() == 3000,
+                "The standalone cracker needs power before taking feed");
+        power.changeEnergy(power.getEnergyCapacity());
         logic.findAndHandleRecipe();
         for (int total : new int[]{400, 810, 1230, 1630}) {
             test.assertTrue(logic.isWorking() && logic.getDuration() == 200,
                     "The reactor must admit a 200 tick steam cracking job");
             for (int tick = 0; tick < 200; tick++) {
                 power.changeEnergy(power.getEnergyCapacity());
+                long before = power.getEnergyStored();
                 logic.serverTick();
+                test.assertTrue(before - power.getEnergyStored() == 30,
+                        "The Heated Reactor must spend 30 EU per tick with overclocking off");
             }
             var product = output.getFluidInTank(0);
             test.assertTrue(product.is(GTMaterials.SeverelySteamCrackedNaphtha.getFluid()) && product.getAmount() == total,
