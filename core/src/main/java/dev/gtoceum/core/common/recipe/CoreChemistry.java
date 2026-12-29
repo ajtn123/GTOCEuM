@@ -81,6 +81,10 @@ public final class CoreChemistry {
             case CIRCUIT_COMPOUND -> GTOMaterials.CircuitCompound.getId();
             case RESONATING_GEM -> GTOItems.RESONATING_GEM.getId();
             case RESONARIUM -> GTOMaterials.Resonarium.getId();
+            case CRYOLITE -> GTOMaterials.Cryolite.getId();
+            case METALLOCHAPERONE_PROTEIN -> GTOMaterials.MetallochaperoneProtein.getId();
+            case OSMOTIC_PUMP_PROTEIN -> GTOMaterials.OsmoticPumpProtein.getId();
+            case TRITIUM_NANONET_LAYER -> GTOMaterials.TritiumNanonetLayer.getId();
             case LIQUID_STARLIGHT -> GTOMaterials.LiquidStarlight.getId();
             case CONTAMINATED_PETRI_DISH -> GTOItems.CONTAMINATED_PETRI_DISH.getId();
             case WOVEN_KEVLAR -> GTOItems.WOVEN_KEVLAR.getId();
