@@ -100,6 +100,7 @@ public final class NetworkTest {
             tests.register(CoreAE.id("ae_hatch_input_buffer"), MEHatchesTest::inputBuffer);
             tests.register(CoreAE.id("ae_hatch_outputs"), MEHatchesTest::outputs);
             tests.register(CoreAE.id("ae_hatch_patterns"), MEHatchesTest::patterns);
+            tests.register(CoreAE.id("ae_pattern_recovery"), MEHatchesTest::patternRecovery);
             tests.register(CoreAE.id("ae_hatch_void"), MEHatchesTest::voidBox);
             tests.register(CoreAE.id("ae_hatch_provider"), helper -> {
                 if (net.neoforged.fml.ModList.get().isLoaded("extendedae")) MEHatchesTest.Provider.check(helper);

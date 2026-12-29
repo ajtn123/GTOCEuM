@@ -2,6 +2,7 @@
 package dev.gtoceum.core.ae;
 
 import java.math.BigInteger;
+import java.util.HashMap;
 import java.util.List;
 
 import appeng.api.config.Actionable;
@@ -13,20 +14,25 @@ import appeng.api.stacks.AEFluidKey;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.AEKey;
 import appeng.api.stacks.GenericStack;
+import appeng.api.stacks.KeyCounter;
 import appeng.api.storage.MEStorage;
 import appeng.blockentity.crafting.PatternProviderBlockEntity;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.capability.recipe.RecipeCapability;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
+import com.gregtechceu.gtceu.api.recipe.content.Content;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.machines.GTAEMachines;
 import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
+import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import com.gregtechceu.gtceu.integration.ae2.machine.MEPatternBufferPartMachine;
 import dev.gtoceum.core.MachinePortTest;
 import dev.gtoceum.core.common.data.GTOBlocks;
@@ -43,6 +49,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
@@ -63,6 +70,10 @@ final class MEHatchesTest {
     /** A powered network with a drive for items and fluids below the power cell. */
     private static DiskBay network(GameTestHelper h) {
         h.setBlock(CELL, AEBlocks.CREATIVE_ENERGY_CELL.block());
+        return attachDrive(h);
+    }
+
+    private static DiskBay attachDrive(GameTestHelper h) {
         h.setBlock(CELL.below(), CoreAE.DISK.get());
         var disk = ((NetworkMachine) entity(h, CELL.below())).disk;
         disk.use(FakePlayerFactory.getMinecraft(h.getLevel()), AEItems.CELL_COMPONENT_256K.stack(64));
@@ -443,6 +454,85 @@ final class MEHatchesTest {
                 });
             });
         });
+    }
+
+    /** An accepted processing request belongs to its encoded pattern until payment or refund. */
+    static void patternRecovery(GameTestHelper h) {
+        // Start with power but no storage. The first refund must fail without destroying either input.
+        h.setBlock(CELL, AEBlocks.CREATIVE_ENERGY_CELL.block());
+        var pos = CELL.north();
+        h.setBlock(pos, GTAEMachines.ME_PATTERN_BUFFER.getBlock().defaultBlockState()
+                .setValue(BlockStateProperties.FACING, Direction.SOUTH));
+        var controller = new BlockPos(14, 4, 14);
+        h.setBlock(controller, dev.gtoceum.core.common.data.machines.MultiBlockA.INTEGRATED_ASSEMBLER.get().getBlock());
+        var machine = (MultiblockControllerMachine) entity(h, controller);
+        var buffer = (MEPatternBufferPartMachine) entity(h, pos);
+        buffer.addedToController(machine, MultiblockControllerMachine.DEFAULT_STRUCTURE);
+        var encoded = processing(List.of(stack(IRON, 4), stack(WATER, 250)), stack(GOLD, 1));
+        buffer.getTerminalPatternInventory().setItemDirect(26, encoded.copy());
+        h.runAfterDelay(40, () -> {
+            h.assertTrue(pushIronAndWater(buffer) && takeIronAndWater(buffer, true), "Queue one mixed processing order");
+            var loaded = reloadBuffer(h, buffer);
+            h.runAfterDelay(40, () -> {
+                loaded.addedToController(machine, MultiblockControllerMachine.DEFAULT_STRUCTURE);
+                h.assertTrue(takeIronAndWater(loaded, true) && pushIronAndWater(loaded),
+                        "A restored request must retain its pattern and accept a second matching order");
+                h.assertTrue(takeIronAndWater(loaded, false) && takeIronAndWater(loaded, true),
+                        "Pay for one request and leave the second intact");
+                var terminal = loaded.getTerminalPatternInventory();
+                terminal.setItemDirect(26, ItemStack.EMPTY);
+                terminal.setItemDirect(26, encoded.copy());
+                h.assertTrue(loaded.canRefund() && !pushIronAndWater(loaded) && !takeIronAndWater(loaded, false),
+                        "Reinstalling the pattern cannot spend or enlarge an unsuccessful refund");
+                var held = reloadBuffer(h, loaded);
+                var drive = attachDrive(h);
+                h.runAfterDelay(40, () -> {
+                    held.addedToController(machine, MultiblockControllerMachine.DEFAULT_STRUCTURE);
+                    h.assertTrue(held.canRefund() && !takeIronAndWater(held, true) &&
+                            held.getRecipeHandlers().getFirst().getHandlersFlat().stream()
+                                    .flatMap(handler -> handler.getContents().stream())
+                                    .noneMatch(value -> value instanceof ItemStack item && item.is(Items.IRON_INGOT)
+                                            || value instanceof net.neoforged.neoforge.fluids.FluidStack fluid &&
+                                                    fluid.is(Fluids.WATER)),
+                            "Refund-only ingredients must stay out of recipe searches after a second save");
+                    held.refundAll();
+                    held.refundAll();
+                    h.assertTrue(!held.canRefund() && drive.stored(IRON) == 4 && drive.stored(WATER) == 250,
+                            "Return only the unpaid request, exactly once");
+                    h.assertTrue(pushIronAndWater(held) && takeIronAndWater(held, false) && !held.canRefund(),
+                            "A fully refunded slot accepts a new request");
+                    h.succeed();
+                });
+            });
+        });
+    }
+
+    private static MEPatternBufferPartMachine reloadBuffer(GameTestHelper h, MEPatternBufferPartMachine old) {
+        var level = h.getLevel();
+        var pos = old.getBlockPos();
+        var saved = old.saveWithFullMetadata(level.registryAccess());
+        var state = old.getBlockState();
+        level.removeBlockEntity(pos);
+        var loaded = (MEPatternBufferPartMachine) BlockEntity.loadStatic(pos, state, saved, level.registryAccess());
+        h.assertTrue(loaded != null && loaded != old, "Restore a fresh pattern buffer from saved data");
+        level.setBlockEntity(loaded);
+        return loaded;
+    }
+
+    private static boolean pushIronAndWater(MEPatternBufferPartMachine buffer) {
+        var items = new KeyCounter();
+        items.add(IRON, 4);
+        var fluids = new KeyCounter();
+        fluids.add(WATER, 250);
+        return buffer.pushPattern(buffer.getAvailablePatterns().getFirst(), new KeyCounter[]{items, fluids});
+    }
+
+    private static boolean takeIronAndWater(MEPatternBufferPartMachine buffer, boolean simulate) {
+        var recipe = GTRecipeBuilder.ofRaw().inputItems(IRON.toStack(4)).inputFluids(WATER.toStack(250))
+                .duration(1).build();
+        var needs = new HashMap<RecipeCapability<?>, List<Object>>();
+        recipe.inputs.forEach((cap, rows) -> needs.put(cap, rows.stream().map(Content::content).toList()));
+        return buffer.getRecipeHandlers().getFirst().handleRecipe(IO.IN, recipe, needs, simulate).isEmpty();
     }
 
     static void voidBox(GameTestHelper h) {
