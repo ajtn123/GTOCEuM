@@ -6,6 +6,7 @@
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes: Use Modern builders, numbered water grades and empty storage components for the integrator.
+//          GregTech Chemistry supplies the circuit-selected acetic acid reaction and its large copy.
 package dev.gtoceum.core.common.recipe;
 
 import com.gregtechceu.gtceu.api.GTValues;
@@ -61,12 +62,5 @@ public final class GregTechOverrides {
                 'P', new MaterialEntry(TagPrefix.plateDouble, GTMaterials.Steel),
                 'D', DataComponentIngredient.of(true, GTMachines.SUPER_CHEST[GTValues.ULV].asStack()),
                 'C', DataComponentIngredient.of(true, GTMachines.BRONZE_CRATE.asStack()));
-        // A fluid-only recipe would shadow longer inputs in the large reactor lookup.
-        GTRecipeTypes.CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("acetic_acid_from_methanol"))
-                .circuitMeta(5)
-                .inputFluids(GTMaterials.CarbonMonoxide, 1000)
-                .inputFluids(GTMaterials.Methanol, 1000)
-                .outputFluids(GTMaterials.AceticAcid.getFluid(1000))
-                .duration(300).EUt(GTValues.VA[GTValues.LV]).save(CoreRecipes.output());
     }
 }

@@ -47,6 +47,7 @@ import dev.gtoceum.core.common.recipe.CoreReagents;
 import dev.gtoceum.core.common.recipe.condition.HeatCondition;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -82,37 +83,54 @@ final class ChemistryCatalogTest {
         checkCoverage(h);
         RetainedChemistryTest.check(h);
         if (net.neoforged.fml.ModList.get().isLoaded("stellaris")) checkDriveFuels(h);
+        // A single server boot should identify every broken family, including dependent copies.
+        int failures = 0;
+        GameTestException first = null;
         for (var plan : CoreChemistry.catalog().plans()) {
-            checkRoute(h, plan, plan.route().equipment());
-            if (plan.route().equipment() == Equipment.REACTOR) checkRoute(h, plan, Equipment.LARGE_REACTOR);
-            if (plan.route().conditions().towerOnly()) {
-                for (var product : plan.batch().outputs().keySet()) {
-                    if (product.form().solid()) continue;
-                    var id = BuiltInRegistries.FLUID.getKey(fluid(product).getFluid());
-                    var key = GTRecipeTypes.DISTILLERY_RECIPES.get().id
-                            .withSuffix("/" + plan.route().path() + "_to_" + id.getPath());
-                    h.assertTrue(h.getLevel().recipeAccess().recipeMap().byKey(ResourceKey.create(Registries.RECIPE, key)) == null,
-                            "A tower-only recipe leaked into the distillery " + key);
-                }
+            try {
+                checkPlan(h, plan);
+            } catch (GameTestException failure) {
+                if (first == null) first = failure;
+                failures++;
+                GtoceumCore.LOGGER.error("Chemistry route {} failed: {}", plan.route().path(), failure.getMessage());
             }
-            for (var cut : plan.distilleryCuts()) {
-                var still = GTRecipeTypes.DISTILLERY_RECIPES;
-                var product = BuiltInRegistries.FLUID.getKey(fluid(cut.fluid()).getFluid());
-                var key = still.get().id.withSuffix("/" + plan.route().path() + "_to_" + product.getPath());
-                var job = recipe(h, still, key);
-                var inlet = RecipeHelper.getInputFluids(job);
-                int full = cut.batch().inputs().values().iterator().next();
-                h.assertTrue(inlet.size() == 1 && inlet.getFirst().getAmount() > 0
-                                && full % inlet.getFirst().getAmount() == 0, "Invalid distillery feed " + key);
-                // GT chooses a different scale for each cut. Compare like volumes, including solid recovery.
-                int scale = full / inlet.getFirst().getAmount();
-                var cost = plan.route().cost();
-                h.assertTrue(job.duration == Math.max(1, 2L * cost.ticks() / scale)
-                                && job.getInputEUt().voltage() == Math.max(1, cost.euPerTick() / 4)
-                                && job.data.getBooleanOr(GTRecipe.WAIT_FOR_OUTPUTS, false),
-                        "Wrong time, power or output handling on distillery cut " + key);
-                checkBatch(h, job, cut.batch(), cut.circuit(), List.of(), scale);
+        }
+        if (first != null) {
+            GtoceumCore.LOGGER.error("{} Chemistry plans failed verification", failures);
+            throw first;
+        }
+    }
+
+    private static void checkPlan(GameTestHelper h, Plan plan) {
+        checkRoute(h, plan, plan.route().equipment());
+        if (plan.route().equipment() == Equipment.REACTOR) checkRoute(h, plan, Equipment.LARGE_REACTOR);
+        if (plan.route().conditions().towerOnly()) {
+            for (var product : plan.batch().outputs().keySet()) {
+                if (product.form().solid()) continue;
+                var id = BuiltInRegistries.FLUID.getKey(fluid(product).getFluid());
+                var key = GTRecipeTypes.DISTILLERY_RECIPES.get().id
+                        .withSuffix("/" + plan.route().path() + "_to_" + id.getPath());
+                h.assertTrue(h.getLevel().recipeAccess().recipeMap().byKey(ResourceKey.create(Registries.RECIPE, key)) == null,
+                        "A tower-only recipe leaked into the distillery " + key);
             }
+        }
+        for (var cut : plan.distilleryCuts()) {
+            var still = GTRecipeTypes.DISTILLERY_RECIPES;
+            var product = BuiltInRegistries.FLUID.getKey(fluid(cut.fluid()).getFluid());
+            var key = still.get().id.withSuffix("/" + plan.route().path() + "_to_" + product.getPath());
+            var job = recipe(h, still, key);
+            var inlet = RecipeHelper.getInputFluids(job);
+            int full = cut.batch().inputs().values().iterator().next();
+            h.assertTrue(inlet.size() == 1 && inlet.getFirst().getAmount() > 0
+                            && full % inlet.getFirst().getAmount() == 0, "Invalid distillery feed " + key);
+            // GT chooses a different scale for each cut. Compare like volumes, including solid recovery.
+            int scale = full / inlet.getFirst().getAmount();
+            var cost = plan.route().cost();
+            h.assertTrue(job.duration == Math.max(1, 2L * cost.ticks() / scale)
+                            && job.getInputEUt().voltage() == Math.max(1, cost.euPerTick() / 4)
+                            && job.data.getBooleanOr(GTRecipe.WAIT_FOR_OUTPUTS, false),
+                    "Wrong time, power or output handling on distillery cut " + key);
+            checkBatch(h, job, cut.batch(), cut.circuit(), List.of(), scale);
         }
     }
 

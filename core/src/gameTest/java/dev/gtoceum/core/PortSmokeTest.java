@@ -443,15 +443,16 @@ public final class PortSmokeTest {
         }
         for (String type : List.of("chemical_reactor", "large_chemical_reactor")) {
             String path = type + "/acetic_acid_from_methanol";
-            var recipe = (GTRecipe) recipes.byKey(ResourceKey.create(Registries.RECIPE, GtoceumCore.id(path)))
+            var recipe = (GTRecipe) recipes.byKey(ResourceKey.create(Registries.RECIPE, GTCEu.id(path)))
                     .orElseThrow().value();
             var selector = recipe.getInputContents(ItemRecipeCapability.CAP).getFirst();
             var circuit = ItemRecipeCapability.CAP.of(selector.content());
-            helper.assertTrue(selector.chance() == 0 &&
-                    circuit.test(com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour.stack(5)) &&
+            helper.assertTrue("acetate/carbonylation".equals(recipe.data.getStringOr("chemistry_reaction", "")) &&
+                    selector.chance() == 0 &&
+                    circuit.test(com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour.stack(3)) &&
                     !circuit.test(com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour.stack(1)) &&
-                    recipes.byKey(ResourceKey.create(Registries.RECIPE, Identifier.parse("gtceu:" + path))).isEmpty(),
-                    "Both reactors require reusable circuit 5 for " + path);
+                    recipes.byKey(ResourceKey.create(Registries.RECIPE, GtoceumCore.id(path))).isEmpty(),
+                    "Both reactors require the shared acetic acid charge on reusable circuit 3 for " + path);
         }
         for (var mapping : java.util.Map.of(
                 "active_transformer", "laser_foundations",
