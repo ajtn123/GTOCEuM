@@ -22,8 +22,10 @@ import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.machines.GTAEMachines;
 import com.gregtechceu.gtceu.common.fluid.potion.PotionFluidHelper;
+import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import com.gregtechceu.gtceu.integration.ae2.machine.MEPatternBufferPartMachine;
+import com.gregtechceu.gtceu.integration.ae2.machine.MEPatternBufferProxyPartMachine;
 import dev.gtoceum.core.ae.CoreAE;
 import dev.gtoceum.core.common.chemistry.ChemicalPlantMachine;
 import dev.gtoceum.core.common.data.GTOMaterials;
@@ -34,6 +36,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.alchemy.Potions;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.List;
 
@@ -238,10 +241,15 @@ public final class PlantPatternTest {
 
     private static void queue(GameTestHelper h, MEPatternBufferPartMachine buffer, List<GenericStack> feed,
                               GenericStack product) {
-        buffer.getTerminalPatternInventory().setItemDirect(0,
+        queue(h, buffer, 0, feed, product);
+    }
+
+    private static void queue(GameTestHelper h, MEPatternBufferPartMachine buffer, int slot, List<GenericStack> feed,
+                              GenericStack product) {
+        buffer.getTerminalPatternInventory().setItemDirect(slot,
                 PatternDetailsHelper.encodeProcessingPattern(feed, List.of(product)));
         var inventory = buffer.getGrid().getStorageService().getInventory();
-        h.assertTrue(buffer.pushPattern(buffer.getAvailablePatterns().getFirst(), withdraw(h, inventory, feed)),
+        h.assertTrue(buffer.pushPattern(buffer.getAvailablePatterns().get(slot), withdraw(h, inventory, feed)),
                 "Dispatch " + product + " from the drive");
     }
 
@@ -335,6 +343,67 @@ public final class PlantPatternTest {
         h.assertTrue(logic.batch(0) == null && FactoryLines.stored(plant, GTMaterials.Polyethylene.getFluid(1)) == 432
                         && spare.getFluidInTank(1).getAmount() == 1000 && spare.getFluidInTank(2).getAmount() == 144,
                 "Three dispatched charges must deliver exactly 432 mB and leave the spare untouched");
+        workers(h, plant, buffer, feed, resin);
+    }
+
+    /** A proxy gives the same powered buffer a second, independently dispatched worker. */
+    private static void workers(GameTestHelper h, ChemicalPlantMachine plant, MEPatternBufferPartMachine buffer,
+                                List<GenericStack> feed, AEFluidKey resin) {
+        var pos = new BlockPos(8, 4, 8);
+        h.setBlock(pos, GTAEMachines.ME_PATTERN_BUFFER_PROXY.getBlock());
+        var proxy = (MEPatternBufferProxyPartMachine) h.getLevel().getBlockEntity(h.absolutePos(pos));
+        proxy.setBuffer(buffer.getBlockPos());
+        var logic = plant.chambers();
+        var storage = buffer.getGrid().getStorageService().getInventory();
+        var product = new GenericStack(resin, 144);
+        var oxygen = feed.getFirst();
+        var ethylene = feed.getLast();
+        // Both workers together advertise two charges. Only the first can spend the shared ethylene.
+        var spare = buffer.getShareTank();
+        spare.setFluidInTank(1, FluidStack.EMPTY);
+        h.assertTrue(storage.insert(oxygen.what(), 2000, Actionable.MODULATE, SOURCE) == 2000 &&
+                        storage.insert(ethylene.what(), 144, Actionable.MODULATE, SOURCE) == 144,
+                "Stock complementary partial orders");
+        queue(h, buffer, 0, List.of(new GenericStack(oxygen.what(), 2000)), new GenericStack(resin, 288));
+        queue(h, buffer, 1, List.of(ethylene), product);
+        logic.findAndHandleRecipe();
+        var partial = logic.batch(0);
+        h.assertTrue(partial != null && partial.getTotalRuns() == 1 && spare.getFluidInTank(2).isEmpty(),
+                "The one payable order must run despite a second worker's incompatible stock, got " + logic.state(0));
+        run(plant, partial.duration + 1);
+        h.assertTrue(logic.batch(0) == null && FactoryLines.stored(plant, GTMaterials.Polyethylene.getFluid(1)) == 576,
+                "Two incomplete workers cannot pay each other's remaining order");
+        buffer.refundAll();
+
+        // Neither the circuit slot nor the first worker has circuit 4. Only the second order can start.
+        logic.setRequested(0, 1);
+        buffer.getCircuitSlot().setCurrentCircuit(0);
+        var circuit = AEItemKey.of(IntCircuitBehaviour.stack(4));
+        for (var stack : feed) {
+            h.assertTrue(storage.extract(stack.what(), Long.MAX_VALUE, Actionable.SIMULATE, SOURCE) == stack.amount() &&
+                            storage.insert(stack.what(), stack.amount(), Actionable.MODULATE, SOURCE) == stack.amount(),
+                    "Recover one unused charge and add a second for " + stack);
+        }
+        h.assertTrue(storage.insert(circuit, 1, Actionable.MODULATE, SOURCE) == 1, "Stock the reusable selector");
+        queue(h, buffer, 0, feed, product);
+        queue(h, buffer, 1, List.of(oxygen, ethylene, new GenericStack(circuit, 1)), product);
+        logic.findAndHandleRecipe();
+        var selected = logic.batch(0);
+        h.assertTrue(selected != null && selected.getTotalRuns() == 1, "Only the order carrying circuit 4 can start");
+        buffer.getTerminalPatternInventory().setItemDirect(1, ItemStack.EMPTY);
+        h.assertTrue(storage.extract(circuit, Long.MAX_VALUE, Actionable.SIMULATE, SOURCE) == 1 &&
+                        feed.stream().allMatch(s -> storage.extract(s.what(), Long.MAX_VALUE, Actionable.SIMULATE, SOURCE) == 0),
+                "Removing the paid order must return its circuit alone and leave the other worker's feeds untouched");
+        run(plant, selected.duration + 1);
+        h.assertTrue(logic.batch(0) == null && buffer.canRefund(), "The first worker still lacks its selector");
+        buffer.getCircuitSlot().setCurrentCircuit(4);
+        logic.findAndHandleRecipe();
+        var remaining = logic.batch(0);
+        h.assertTrue(remaining != null && !buffer.canRefund(), "The shared circuit releases the unpaid order");
+        run(plant, remaining.duration + 1);
+        h.assertTrue(logic.batch(0) == null && FactoryLines.stored(plant, GTMaterials.Polyethylene.getFluid(1)) == 864,
+                "Exactly six polymer charges must have finished");
+        proxy.setBuffer(null);
     }
 
     /** Reuse the empty front inlet of the formed Complex after its pressure and link tests. */
