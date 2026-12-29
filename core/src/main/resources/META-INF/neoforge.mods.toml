@@ -94,6 +94,14 @@ type = "optional"
 ordering = "AFTER"
 side = "BOTH"
 
+# WirelessPages contributes the facility terminal during item registration.
+# AE2WTLib closes its list of terminal handlers during the same registry event.
+[[dependencies.gtoceum_core]]
+modId = "ae2wtlib"
+type = "optional"
+ordering = "BEFORE"
+side = "BOTH"
+
 [[dependencies.gtoceum_core]]
 modId = "gtceu"
 type = "required"
