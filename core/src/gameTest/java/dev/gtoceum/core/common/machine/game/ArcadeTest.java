@@ -14,6 +14,7 @@ import io.netty.channel.ChannelFutureListener;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.contents.TranslatableContents;
@@ -417,12 +418,24 @@ public final class ArcadeTest {
         SlideyMachine bars = place(helper, ArcadeMachines.SLIDEY, new BlockPos(5, 2, 1));
         view = open(bars, player);
         open(bars, other);
+        // A single bar above the bottom row drops into its last gap when moved right.
+        // Restore just the position. The machine tracks the players, combo, score and payout.
+        var position = new CompoundTag();
+        position.putInt("count", 3);
+        position.putIntArray("blocks", Arrays.copyOf(new int[] {
+                9, 0, 4, 0,  9, 4, 4, 1,  8, 7, 1, 2
+        }, SlideyRules.MAX_BLOCKS * SlideyRules.STRIDE));
         for (int game = 0; game < 2; game++) {
-            for (int i = 0; i < 3000; i++) {
-                bars.play(view, new int[] {random.nextInt(SlideyRules.ROWS), random.nextInt(SlideyRules.COLS), random.nextInt(-4, 5)});
+            long before = bars.balance();
+            for (int i = 0; i < 5; i++) {
+                bars.getSyncDataHolder().deserializeNBT(helper.getLevel().registryAccess(), position.copy());
+                bars.play(view, new int[] {8, 7, 1});
             }
-            side(bars, view, "restart");
-            helper.assertTrue((record(helper, "slidey", player.getUUID()) != null) == (game == 1), "Record of game " + game);
+            helper.assertTrue(side(bars, view, "restart") && bars.balance() > before, "Slidey payout for round " + game);
+            var result = record(helper, "slidey", player.getUUID());
+            helper.assertTrue(game == 0 ? result == null : result != null && result[0] >= 1500 && result[2] >= 5,
+                    "Only a solo Slidey round should set a record");
+            helper.assertTrue(record(helper, "slidey", other.getUUID()) == null, "Second player got a shared record");
         }
 
         // Higher levels lean toward fewer empty cells, but all amounts stay possible.
