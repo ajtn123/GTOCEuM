@@ -1812,6 +1812,7 @@ public final class MachinePortTest {
         int bonus = 100 * Math.max(0, furnace.getTier() - GTValues.MV);
         helper.assertTrue(furnace.getTemperature() == coil + bonus,
                 "The voltage bonus adds 100 K per tier above MV, read " + furnace.getTemperature());
+        dev.gtoceum.core.api.pattern.CoilPowerTest.check(helper);
         helper.succeed();
     }
 
