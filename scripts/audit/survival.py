@@ -339,6 +339,28 @@ def check_first_chemistry(graph):
     })
 
 
+AMPROSIUM_JOBS = (
+    'gtceu:mixer/ruthenium_trinium_americium_neutronate',
+    'chemical_vapor_deposition/ce_ox_poly_dopamine_reinforced_polytetrafluoroethylene_foil',
+    'chemical_bath/xenotime_copper_i_kpba_nanotubes_dust',
+    'dissolution_treatment/cosmic_dust_dispersant',
+    'crystallization/neutronium_boule',
+    'reaction_furnace/fissioned_uranium_235_dust',
+)
+
+
+def check_amprosium(graph):
+    """Prove the first hot coils and all six charges without importing or recycling the later metal."""
+    metal = {'fluid/' + GT + 'neutronium',
+             *group(GT, 'neutronium_ingot neutronium_dust tiny_neutronium_dust neutronium_plate')}
+    producers = {edge['path'] for edge in graph['recipes'] if not metal.isdisjoint(edge['outputs'])}
+    known, done = solve(without_recipes(graph, producers))
+    if supplied := metal.intersection(known):
+        raise ValueError(f'Unexpected neutronium source in the Amprosium check: {sorted(supplied)}')
+    require_keys('Amprosium charges before neutronium', AMPROSIUM_JOBS, done)
+    require_keys('Coils before neutronium', ['heat/17690'], known)
+
+
 def check_routes(graph, base, completed):
     """Checks what must be reachable without any gifts, and that some things need the way meant for them."""
     for label, keys in ITEMS.items():
@@ -346,6 +368,7 @@ def check_routes(graph, base, completed):
     for label, jobs in JOBS.items():
         require_keys(label, jobs, completed)
     check_first_chemistry(graph)
+    check_amprosium(graph)
     jobs = {edge['path'] for edge in graph['recipes']}
     superconductors = [key.removesuffix('_superconductor_base') for key in graph['items']
                        if key.endswith('_superconductor_base')]

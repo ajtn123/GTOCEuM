@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core;
 
+import cc.aoii.chemistry.recipe.ReactionRecipes;
 import com.gregtechceu.gtceu.api.data.chemical.material.event.PostMaterialEvent;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.common.machine.multiblock.electric.FusionReactorMachine;
@@ -27,6 +28,7 @@ import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.material.GTMaterialExtend;
 import dev.gtoceum.core.common.data.material.MaterialIgnored;
+import dev.gtoceum.core.common.recipe.CoreChemistry;
 import dev.gtoceum.core.common.recipe.RecipeTypeModify;
 import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
 import dev.gtoceum.core.common.wireless.energy.WirelessReceivers;
@@ -42,6 +44,7 @@ public final class GtoceumCore {
     }
 
     public GtoceumCore(IEventBus modBus) {
+        ReactionRecipes.useCatalog(CoreChemistry::catalog);
         dev.gtoceum.core.api.mining.PhysicalMining.register(modBus);
         WirelessGrid.register(modBus);
         dev.gtoceum.core.common.GrassFiber.register(modBus);

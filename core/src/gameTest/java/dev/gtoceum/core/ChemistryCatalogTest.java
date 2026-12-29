@@ -278,6 +278,15 @@ final class ChemistryCatalogTest {
         h.assertTrue(aluminum != null && aluminum.equation().outputs().getOrDefault(
                         Species.item(GTOItems.RAW_ALUMINUM.getId().toString(), "Al"), 0) == 4,
                 "The alumina cell must produce four smeltable raw aluminum items");
+        // Core historically assigns the GT Neutronium field to Amprosium. The neutronium registry
+        // entry still exists, but its blast temperature would lock the first late-game coils.
+        var metal = GTOMaterials.Amprosium.getId().toString();
+        var charges = catalog.plans().stream().filter(plan -> plan.requirements().stream()
+                .anyMatch(s -> s.id().equals(metal))).map(p -> p.route().path()).collect(Collectors.toSet());
+        h.assertTrue(charges.equals(java.util.Set.of("cosmic_dust_dispersant", "xenotime_copper_i_kpba_nanotubes_dust",
+                        "ce_ox_poly_dopamine_reinforced_polytetrafluoroethylene_foil", "neutronium_boule",
+                        "ruthenium_trinium_americium_neutronate", "fissioned_uranium_235_dust")),
+                "Expected all six Amprosium recipes before neutronium processing, got " + charges);
     }
 
     private static void checkElectrodes(GameTestHelper h) {

@@ -47,6 +47,7 @@ public final class CoreChemistry {
             case DUST_BLIZZ -> GTOItems.DUST_BLIZZ.getId();
             case DUST_CRYOTHEUM -> GTOItems.DUST_CRYOTHEUM.getId();
             case ENDERIUM -> GTOMaterials.Enderium.getId();
+            case AMPROSIUM -> GTOMaterials.Amprosium.getId();
             case HOT_OGANESSON -> GTOMaterials.HotOganesson.getId();
             case METASTABLE_OGANESSON -> GTOMaterials.MetastableOganesson.getId();
             case FROZEN_PEARL -> CoreItems.FROZEN_PEARL.getId();

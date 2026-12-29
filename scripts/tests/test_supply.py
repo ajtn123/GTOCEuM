@@ -3,9 +3,10 @@ import unittest
 from unittest.mock import patch
 
 from audit.activities import research
-from audit.graph import CORE, bill, resolve
+from audit.graph import CORE, GT, bill, resolve
 from audit.supply import source_sets
-from audit.survival import check_first_chemistry, check_inputs, milestones, solve, unresolved_core
+from audit.survival import (
+    AMPROSIUM_JOBS, check_amprosium, check_first_chemistry, check_inputs, milestones, solve, unresolved_core)
 
 
 def research_graph():
@@ -84,6 +85,24 @@ class SupplyTest(unittest.TestCase):
         graph['requirements'][make['path']]['voltage'] = 1920
         with self.assertRaisesRegex(ValueError, 'HV chemistry'):
             check_first_chemistry(graph)
+
+    def test_amprosium_jobs_and_hot_coils_cannot_depend_on_recycled_neutronium(self):
+        early = CORE + 'amprosium_dust'
+        late = GT + 'neutronium_dust'
+        charges = [dict(path=name, inputs=[[early]], outputs=['part/' + name]) for name in AMPROSIUM_JOBS]
+        coils = dict(path='coils', inputs=[edge['outputs'] for edge in charges], outputs=['heat/17690'])
+        recovery = dict(path='recycle', inputs=[[early]], outputs=[late])
+        graph = dict(recipes=[*charges, coils, recovery], environment=[early], requirements={}, research={})
+        check_amprosium(graph)
+        for edge in [*charges, coils]:
+            edge['inputs'].append([late])
+            with self.subTest(edge['path']), self.assertRaisesRegex(ValueError, 'before neutronium'):
+                check_amprosium(graph)
+            self.assertIn(edge['path'], solve(graph)[1])
+            edge['inputs'].pop()
+        graph['environment'].append(late)
+        with self.assertRaisesRegex(ValueError, 'Unexpected neutronium source'):
+            check_amprosium(graph)
 
     def test_magic_gaps_group_only_unsatisfied_inputs(self):
         gear = CORE + 'gaiasteel_gear'
