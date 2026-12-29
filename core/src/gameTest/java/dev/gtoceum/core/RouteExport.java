@@ -29,7 +29,7 @@ final class RouteExport<D> {
     private record Generator(List<Amount> inputs, long euPerTick, int duration) {}
     private record Route<D>(Requirements recipe, Gates gates, List<JsonObject> conditions,
                             String reaction, String direction, boolean steel, boolean towerOnly,
-                            boolean waitForOutputs, Long convertedEnergy, D design) {}
+                            boolean waitForOutputs, boolean indexed, Long convertedEnergy, D design) {}
 
     private final HolderLookup.Provider registries;
     private final Map<String, Route<D>> routes = new TreeMap<>();
@@ -112,10 +112,13 @@ final class RouteExport<D> {
         if (recipe.outputs().isEmpty()) return;
         var conditions = gt.conditions.stream().map(c -> c.serialize(registries)).toList();
         long converted = gt.data.getLongOr("converted_energy", 0);
+        // The recipe manager also holds recipes rejected by GT's ingredient tree. RecipeDB.add
+        // publishes the category entry only after successful insertion.
+        boolean indexed = gt.getType().getRecipesInCategory(gt.recipeCategory).contains(gt);
         routes.put(path, new Route<>(recipe, gates, conditions, gt.data.getStringOr("chemistry_reaction", ""),
                 gt.data.getStringOr("chemistry_direction", ""), gt.data.getBooleanOr("chemistry_steel", false),
                 gt.data.getBooleanOr("disable_distillery", false), gt.data.getBooleanOr(GTRecipe.WAIT_FOR_OUTPUTS, false),
-                converted == 0 ? null : converted, design));
+                indexed, converted == 0 ? null : converted, design));
     }
 
     void write(String phase) {

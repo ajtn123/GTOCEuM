@@ -136,8 +136,18 @@ def snapshot(source, machines):
         routes = data['routes']
         if not isinstance(data['context'], dict) or not isinstance(routes, dict):
             raise ValueError(f'Invalid route snapshot {source}')
-        for row in routes.values():
+        inactive = {}
+        for path, row in list(routes.items()):
             normalize(row)
+            indexed = row.pop('indexed', True)
+            if not isinstance(indexed, bool):
+                raise ValueError(f'Invalid lookup status for {path} in {source}')
+            if not indexed:
+                inactive[path] = routes.pop(path)
+        # If only the small reactor failed insertion, its surviving large sibling is a real parent.
+        if inactive:
+            data['inactive'] = {key: row for key, row in inactive.items()
+                                if not machines or row['recipe']['machine'] in machines}
         group_copies(routes)
     except (KeyError, TypeError, AttributeError) as error:
         raise ValueError(f'Invalid route snapshot {source}: {error}') from error
@@ -161,7 +171,10 @@ def delta(before, after):
     old, new = before['routes'], after['routes']
     context = sorted(set(differences(before['context'], after['context'])) - {'phase'})
     changed = {p: changes(old[p], new[p]) for p in sorted(old.keys() & new.keys()) if old[p] != new[p]}
-    return dict(context=context, changed=changed, added=sorted(new.keys() - old), removed=sorted(old.keys() - new))
+    result = dict(context=context, changed=changed, added=sorted(new.keys() - old), removed=sorted(old.keys() - new))
+    if inactive := differences(before.get('inactive', {}), after.get('inactive', {})):
+        result['inactive'] = inactive
+    return result
 
 
 def signature(row):

@@ -14,6 +14,13 @@ Both installations export the same reload pair as the pack under `local/dev/stan
 
 ## Compare two runs
 
+The export marks a recipe as `indexed` when GT8 accepted it into the machine lookup tree
+and added it to the recipe category. Rejected recipes can still be present in Minecraft's
+recipe manager. The report keeps them under `inactive` and excludes them before grouping
+copies. A large reactor job whose small counterpart was rejected therefore counts as a
+parent. The reload check also reports changes to the inactive rows. For older snapshots
+without this flag, check the server's lookup warnings before counting active recipes.
+
 ```powershell
 .\dev.ps1 audit-routes --check
 .\dev.ps1 audit-routes --baseline local/dev/standalone/gt8/routes-after.json --current local/dev/standalone/chemistry/routes-after.json --machine gtceu:chemical_reactor --output local/standalone.json

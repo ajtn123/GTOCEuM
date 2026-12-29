@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import dev
-from audit.routes import LARGE, REACTOR, STILL, TOWER, group_copies, progression, review_routes, snapshot
+from audit.routes import LARGE, REACTOR, STILL, TOWER, check_reload, delta, group_copies, progression, review_routes, snapshot
 from verify import gametests
 
 
@@ -32,6 +32,24 @@ class RouteTests(unittest.TestCase):
         path = self.folder / name
         path.write_text(json.dumps(obj))
         return path
+
+    def test_rejected_parent_does_not_hide_a_surviving_large_reactor_job(self):
+        small, large = REACTOR + '/cold', LARGE + '/cold'
+        rows = {small: dict(route(), indexed=False), large: dict(route(LARGE), indexed=True)}
+        before = snapshot(self.write('before.json', dict(context={}, routes=rows)), ())
+        self.assertEqual(set(before['routes']), {large})
+        self.assertEqual(set(before['inactive']), {small})
+        rows[small]['recipe']['duration'] += 1
+        changed = snapshot(self.write('changed.json', dict(context={}, routes=rows)), ())
+        with self.assertRaisesRegex(ValueError, 'inactive'):
+            check_reload(delta(before, changed))
+        rows[small] = route()  # Older active snapshots have no lookup flag.
+        after = snapshot(self.write('after.json', dict(context={}, routes=rows)), ())
+        self.assertEqual(set(after['routes'][small]['copies']), {large})
+        self.assertEqual(delta(before, after)['added'], [small])
+        rows[small]['indexed'] = 'false'
+        with self.assertRaisesRegex(ValueError, 'lookup status'):
+            snapshot(self.write('bad.json', dict(context={}, routes=rows)), ())
 
     def test_verify_pack_checks_the_run_it_launched(self):
         folder = self.folder / 'gameTestServer'
