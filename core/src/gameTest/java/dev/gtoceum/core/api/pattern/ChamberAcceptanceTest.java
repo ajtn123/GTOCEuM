@@ -46,6 +46,7 @@ public final class ChamberAcceptanceTest {
         var pos = suite.host.getBlockPos().relative(suite.host.getFrontFacing(), 8);
         factory.plantChambers(factory.startPlant(pos));
         suite.scale();
+        suite.sharedPower();
         suite.sustained();
         suite.retries();
         suite.externalExtraction();
@@ -155,6 +156,35 @@ public final class ChamberAcceptanceTest {
             test.assertTrue(logic.reservedNitrogen() == 0 && reservoir.tank.getFluidInTank(0).getAmount() == 255000,
                     "The working volume must be released intact after " + count + " charges");
         }
+    }
+
+    /** A and C have both paid. A depleted hatch can supply just one of their 30 EU ticks at a time. */
+    private void sharedPower() {
+        forward(0, 1);
+        forward(2, 1);
+        logic.findAndHandleRecipe();
+        test.assertTrue(logic.batch(0) != null && logic.batch(2) != null &&
+                        in[0].tank.isEmpty() && in[2].tank.isEmpty(),
+                "Both charges must be paid before the power cut");
+        var power = host.getEnergyContainer();
+        power.changeEnergy(-power.getEnergyStored());
+        int last = -1;
+        for (int tick = 1; tick <= 8; tick++) {
+            int a = logic.elapsed(0), c = logic.elapsed(2);
+            power.changeEnergy(30);
+            logic.serverTick();
+            int winner = logic.elapsed(0) == a + 1 ? 0 : 2;
+            test.assertTrue(power.getEnergyStored() == 0 && logic.usedPower() == 30 &&
+                            logic.elapsed(0) == a + (winner == 0 ? 1 : 0) &&
+                            logic.elapsed(2) == c + (winner == 2 ? 1 : 0) &&
+                            logic.state(winner) == State.RUNNING && logic.state(2 - winner) == State.POWER &&
+                            winner != last, "One paid chamber must advance in turn on shared power tick " + tick);
+            last = winner;
+        }
+        run(636, 60);
+        collect(0, GTMaterials.DinitrogenTetroxide.getFluid(1000));
+        collect(2, GTMaterials.DinitrogenTetroxide.getFluid(1000));
+        run(1, 0);
     }
 
     private static boolean polymer(int slot) {
