@@ -27,15 +27,10 @@ public class CoilMultiblockMachine extends CoilWorkableElectricMultiblockMachine
     /** Require the recipe's declared furnace temperature from the coils alone. */
     public static final String REQUIRE_COIL_HEAT = "require_coil_heat";
 
-    // GTO adds tiers 8 through 15. Its cracker discount stops at tier 8.
-    public static double crackerEnergyFactor(int tier) {
-        return Math.max(0.2, 1.0 - tier * 0.1);
-    }
-
     public static final RecipeModifier CRACKER_OVERCLOCK = (machine, recipe) -> {
         if (!(machine instanceof CoilMultiblockMachine coil)) return ModifierFunction.NULL;
         var oc = GTRecipeModifiers.OC_NON_PERFECT_SUBTICK.getModifier(machine, recipe);
-        return oc.andThen(ModifierFunction.builder().eutMultiplier(crackerEnergyFactor(coil.getCoilTier())).build());
+        return oc.andThen(GTRecipeModifiers.crackerCoilDiscount(coil.getCoilTier()));
     };
 
     private final ToLongFunction<? super CoilMultiblockMachine> parallelLimit;

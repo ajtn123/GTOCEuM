@@ -64,6 +64,7 @@ import com.gregtechceu.gtceu.api.mui.MultiblockSchemaInfo;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.data.item.GTDataComponents;
 import com.gregtechceu.gtceu.utils.ResearchManager;
@@ -1664,10 +1665,31 @@ public final class MachinePortTest {
      * checked temperature machines refuse recipes hotter than they are.
      */
     private static void checkCoilTemperature(GameTestHelper helper) {
-        for (int tier = 0; tier <= 15; tier++) {
-            double factor = dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine.crackerEnergyFactor(tier);
-            helper.assertTrue(Math.abs(factor - (10 - Math.min(tier, 8)) / 10.0) < 1e-9,
-                    "Large cracker energy multiplier at coil tier " + tier + " was " + factor);
+        for (int voltage : new int[] {1, 30, 47, 120, 480, 1920}) {
+            var job = GTRecipeTypes.CRACKING_RECIPES.get().recipeBuilder(GtoceumCore.id("test_cracker"))
+                    .duration(100).EUt(voltage).build();
+            for (int tier = 0; tier <= 15; tier++) {
+                var discounted = GTRecipeModifiers.crackerCoilDiscount(tier).apply(job);
+                int expected = Math.max(1, voltage * (10 - Math.min(tier, 8)) / 10);
+                helper.assertTrue(GTRecipeModifiers.crackerEnergyPercent(tier) == Math.max(20, 100 - 10 * tier)
+                                && discounted != null && discounted.getInputEUt().getTotalEU() == expected
+                                && discounted.duration == 100 && job.getInputEUt().getTotalEU() == voltage,
+                        "Cracker at coil tier " + tier + " must use " + expected + " EU/t for the " + voltage + " EU/t job");
+            }
+        }
+        var parallel = GTRecipeTypes.CRACKING_RECIPES.get().recipeBuilder(GtoceumCore.id("test_parallel_discount"))
+                .duration(100).EUt(120, 4).build();
+        var charged = GTRecipeModifiers.crackerCoilDiscount(15).apply(parallel);
+        helper.assertTrue(charged != null && charged.getInputEUt().amperage() == 4
+                        && charged.getInputEUt().getTotalEU() == 96,
+                "Cracker coils reduce voltage and keep the four-amp load");
+        var steel = GTRecipeTypes.BLAST_RECIPES.get().recipeBuilder(GtoceumCore.id("test_blast_discount"))
+                .duration(100).EUt(120).build();
+        for (int[] point : new int[][] {{2428, 120}, {3328, 114}, {96000, 1}}) {
+            var discounted = GTRecipeModifiers.blastFurnaceCoilDiscount(2428, point[0]).apply(steel);
+            helper.assertTrue(discounted != null && discounted.getInputEUt().getTotalEU() == point[1]
+                            && steel.getInputEUt().getTotalEU() == 120,
+                    "Blast furnace coils at " + point[0] + " K must charge " + point[1] + " EU/t");
         }
         var furnace = (dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine) form(helper,
                 MultiBlockA.VACUUM_DRYING_FURNACE.get());
