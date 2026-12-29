@@ -861,7 +861,7 @@ public final class MachinePortTest {
                 GtoceumCore.id("transcending_crafting/wyvern_infusion_solvent"))).orElseThrow().value();
         helper.assertTrue(recipe.getInputContents(ItemRecipeCapability.CAP).stream().anyMatch(c -> c.chance() == 1000),
                 "The wyvern infusion solvent uses its draconium nanites at a 10% chance");
-        helper.succeed();
+        ParallelAutoclaveTest.check(helper);
     }
 
     /**
