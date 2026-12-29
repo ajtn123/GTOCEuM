@@ -98,6 +98,28 @@ final class ChemistryJeiClient {
         throw new AssertionError("Missing " + panel.getName() + " button " + label);
     }
 
+    /** Inspect the restored order without replacing its saved next-batch controls. */
+    static boolean paidPlant(Minecraft mc, int ticks) {
+        if (ticks > 400) throw new AssertionError("Missing saved chamber A settings in " + mc.screen);
+        if (!(mc.screen instanceof IMuiScreen screen)) return false;
+        var ui = screen.screen();
+        var panel = ui.getPanelManager().getOpenPanel("chemical_chamber_0");
+        if (panel == null) {
+            if (ticks % 20 == 0) press(ui.getMainPanel(), "A");
+            return false;
+        }
+        var rows = chamberRows(panel);
+        return rows.contains(label("gtoceum_core.chamber.locked", ChamberPanelFixture.RECIPE.replace('_', ' ')))
+                && rows.contains(label("gtoceum_core.chamber.gas_needed", 1000))
+                && rows.stream().anyMatch(row -> row.endsWith(label("gtoceum_core.chamber.point", 293, 600)));
+    }
+
+    private static List<String> chamberRows(ModularPanel<?> panel) {
+        return WidgetTree.flatStreamBFS(panel).filter(TextWidget.class::isInstance)
+                .map(TextWidget.class::cast).filter(TextWidget::isEnabled)
+                .map(row -> row.getKey().getString()).toList();
+    }
+
     /** Advance on synchronized rows. Client text fields alone cannot prove that the server accepted an edit. */
     static final class ChamberCheck {
         private enum Step { OPEN, SELECT, CLEAR, RESELECT, EDIT, PRICE, VERIFY }
@@ -125,9 +147,7 @@ final class ChemistryJeiClient {
             }
             var panel = ui.getPanelManager().getOpenPanel("chemical_chamber_" + fixture.slot);
             if (panel == null) return false;
-            var rows = WidgetTree.flatStreamBFS(panel).filter(TextWidget.class::isInstance)
-                    .map(TextWidget.class::cast).filter(TextWidget::isEnabled)
-                    .map(row -> row.getKey().getString()).toList();
+            var rows = chamberRows(panel);
             String title = label(KEY + "title", letter, Component.translatable("color.minecraft." + fixture.color.getName()));
             String automatic = label(KEY + "automatic");
             String locked = label(KEY + "locked", ChamberPanelFixture.RECIPE.replace('_', ' '));

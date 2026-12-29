@@ -11,6 +11,7 @@ import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.client.bloom.BloomShaderManager;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import dev.gtoceum.core.api.pattern.ChamberPanelFixture;
+import dev.gtoceum.core.api.pattern.PlantRestartClient;
 import dev.gtoceum.core.api.space.ElevatorMachines;
 import dev.gtoceum.core.client.effect.GodForgeRing;
 import dev.gtoceum.core.common.data.ArcadeItems;
@@ -187,8 +188,11 @@ public final class EffectGallery {
             hatch("tip_full", "data_center"),
             hatch("popup_pattern", "me_input_buffer_part_machine_v2"), hatch("infinite_resource_provider"),
             shot("wind_mill", () -> GTOMachines.WIND_MILL_TURBINE[GTValues.LV].get(), 4, 2, 1, 0, 0, 0),
-            shot("grind_balls", MultiBlockD.ISA_MILL, 0, 0, 0, 0, 0, 0))
-            .filter(shot -> CHOICE.equals("true") || List.of(CHOICE.split(",")).contains(shot.name)).toList();
+            shot("grind_balls", MultiBlockD.ISA_MILL, 0, 0, 0, 0, 0, 0),
+            window("plant_restart", MultiBlockA.CHEMICAL_PLANT))
+            // Closing the world is opt-in, even when photographing the full gallery.
+            .filter(shot -> CHOICE.equals("true") ? !shot.name.equals(PlantRestartClient.SHOT)
+                    : List.of(CHOICE.split(",")).contains(shot.name)).toList();
 
     private static final int SPACING = 1024, HEIGHT = 60;
     private static int at = -1, waited, settled;
@@ -196,6 +200,7 @@ public final class EffectGallery {
     private static CompletableFuture<BlockPos> built;
     private static CompletableFuture<Void> screenshot;
     private static ChemistryJeiClient.ChamberCheck chamberCheck;
+    private static PlantRestartClient restart;
     private static BlockPos subject;
     private static boolean done;
 
@@ -210,6 +215,7 @@ public final class EffectGallery {
             if (screenshot != null) {
                 // The screenshot writer runs asynchronously. Keep the last frame alive until it finishes.
                 if (!screenshot.isDone()) return;
+                if (restart != null && !restart.resume(mc, subject)) return;
                 screenshot = null;
                 if (SHOTS.get(at).name.startsWith("window_")) mc.player.closeContainer();
                 next(mc);
@@ -235,6 +241,7 @@ public final class EffectGallery {
             }
             if (!built.isDone()) return;
             if (subject == null) subject = built.join();
+            if (restart != null && !restart.rejoined(mc, subject)) return;
             var shot = SHOTS.get(at);
             var machine = MetaMachine.getMachine(mc.level, subject);
             if (machine == null || machine instanceof MultiblockControllerMachine controller && !controller.isFormed()) {
@@ -242,7 +249,7 @@ public final class EffectGallery {
                 return;
             }
             boolean reactor = shot.name.startsWith("window_reactor_");
-            if (!reactor && shot.chambers() == null) work(machine);
+            if (!reactor && shot.chambers() == null && restart == null) work(machine);
             boolean window = shot.name.startsWith("window_");
             if (shot.name.startsWith("window_tip_")) {
                 if (settled == 20) mc.setScreen(new TipScreen(machine.getDefinition(), shot.name.endsWith("full")));
@@ -278,6 +285,7 @@ public final class EffectGallery {
             if (settled <= 40 && settled % 10 == 0)
                 mc.player.setYRot(mc.player.getYRot() + (settled % 20 == 0 ? 0.5F : -0.5F));
             if (settled < shot.ticks) return;
+            if (restart != null && !ChemistryJeiClient.paidPlant(mc, settled - shot.ticks)) return;
             // Terrain rebuilds can restart the settling timer. Open each synced panel only once.
             if (shot.chambers() != null) {
                 if (chamberCheck == null) {
@@ -384,6 +392,7 @@ public final class EffectGallery {
             return;
         }
         var shot = SHOTS.get(at);
+        restart = shot.name.equals(PlantRestartClient.SHOT) ? new PlantRestartClient() : null;
         var server = mc.getSingleplayerServer();
         var id = mc.player.getUUID();
         built = server.submit(() -> {
@@ -396,7 +405,9 @@ public final class EffectGallery {
             player.teleportTo(level, origin.getX(), HEIGHT + 20, origin.getZ() - 20, Set.of(), 0, 0, true);
             var definition = shot.machine.get();
             MetaMachine machine;
-            if (shot.chambers() != null) {
+            if (restart != null) {
+                machine = PlantRestartClient.prepare(level, origin);
+            } else if (shot.chambers() != null) {
                 machine = shot.chambers().form(level, (MultiblockMachineDefinition) definition, origin);
             } else {
                 level.setBlockAndUpdate(origin, definition.getBlock().defaultBlockState());
