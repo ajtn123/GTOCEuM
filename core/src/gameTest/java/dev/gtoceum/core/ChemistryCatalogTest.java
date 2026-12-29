@@ -125,7 +125,7 @@ final class ChemistryCatalogTest {
         var counts = catalog.plans().stream().collect(Collectors.groupingBy(
                 p -> p.batch().getClass().getSimpleName(), Collectors.counting()));
         h.assertTrue(counts.equals(Map.of("Equation", 669L, "Recovery", 544L,
-                        "Formulation", soul ? 326L : 325L, "IsotopeSelection", 5L)),
+                        "Formulation", soul ? 346L : 345L, "IsotopeSelection", 5L)),
                 "Unexpected pack reaction batches " + counts);
         h.assertTrue(catalog.routes(Equipment.REACTOR).size() == 433
                         && catalog.plans().stream().mapToInt(p -> p.distilleryCuts().size()).sum() == 265,
@@ -294,6 +294,7 @@ final class ChemistryCatalogTest {
             case LARGE_REACTOR -> GTRecipeTypes.LARGE_CHEMICAL_RECIPES;
             case MIXER -> GTRecipeTypes.MIXER_RECIPES;
             case FERMENTER -> GTRecipeTypes.FERMENTING_RECIPES;
+            case BREWER -> GTRecipeTypes.BREWING_RECIPES;
             case CENTRIFUGE -> GTRecipeTypes.CENTRIFUGE_RECIPES;
             case EXTRACTOR -> GTRecipeTypes.EXTRACTOR_RECIPES;
             case SIFTER -> GTRecipeTypes.SIFTER_RECIPES;

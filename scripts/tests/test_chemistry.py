@@ -272,6 +272,29 @@ class ChemistryIntegrationTests(unittest.TestCase):
                 if fallback is not None:
                     self.assertIn(f'{machines.get(machine, machine)}_RECIPES.recipeBuilder("{key}")', fallback)
 
+    def test_native_brewing_keeps_the_tag_and_material_loops(self):
+        base = ADDON / 'base'
+        brews = (base / 'BrewingRecipes.java').read_text()
+        growth = (base / 'GrowthMediumRecipes.java').read_text()
+        self.assertIn('inputItems(ItemTags.SAPLINGS)', brews)
+        self.assertEqual(3, brews.count(' + material.getName()'))
+        self.assertEqual(['biomass_from_sapling'], re.findall(r'BREWING_RECIPES.recipeBuilder\("(\w+)"\)', brews))
+        self.assertNotIn('BREWING_RECIPES.recipeBuilder(', growth)
+        self.assertIn('case BREWER -> BREWING_RECIPES;', (ADDON / 'ReactionRecipes.java').read_text())
+
+        native = GREGTECH / 'src/main/java/com/gregtechceu/gtceu/data/recipe/serialized/chemistry'
+        if native.is_dir():
+            names = set()
+            for loader in ('BrewingRecipes.java', 'GrowthMediumRecipes.java'):
+                names.update(re.findall(r'BREWING_RECIPES.recipeBuilder\("(\w+)"\)', (native / loader).read_text()))
+            names.remove('biomass_from_sapling')
+            self.assertEqual(20, len(names))
+            source = (ADDON.parent / 'reaction' / 'BreweryReactions.java').read_text()
+            recipes = set(re.findall(r'run\(BREWER, "(\w+)",', source))
+            plants = re.search(r'for \(String name : List\.of\((.*?)\)\)', source, re.S).group(1)
+            recipes.update('biomass_from_' + name for name in re.findall(r'"(\w+)"', plants))
+            self.assertEqual(names, recipes)
+
     def test_formic_acid_uses_the_catalog_in_both_installations(self):
         key = ('CHEMICAL_RECIPES', 'formic_acid')
         self.assertIn(key, chemistry.CATALOG_REPLACEMENTS['MiscRecipe.java'])
