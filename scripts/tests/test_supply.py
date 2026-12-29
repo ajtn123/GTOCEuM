@@ -2,7 +2,7 @@
 import unittest
 from unittest.mock import patch
 
-from audit.activities import research
+from audit.activities import reactor_ports, reactor_vessels, research
 from audit.graph import CORE, GT, bill, resolve
 from audit.supply import source_sets
 from audit.survival import (
@@ -66,16 +66,25 @@ class SupplyTest(unittest.TestCase):
         press = recipe(chem + 'filter_press/salt_crystals', chem + 'lv_filter_press', 16, slurry, 'salt')
         compressor = recipe(chem + 'compact_gas_compressor/high_pressure_nitrogen',
                             chem + 'lv_compact_gas_compressor', 30, 'feed', gas)
-        reactor = 'gtceu:hv_chemical_reactor'
-        recipe('gtceu:chemical_reactor/chloroform', reactor, 30, 'feed', chloroform)
+        reactor = 'gtceu:hv_alternative_reactor'
+        start = recipe('gtceu:chemical_reactor/chloroform', reactor, 30, 'feed', chloroform)
         make = recipe('gtceu:chemical_reactor/tetrafluoroethylene_from_chloroform', reactor, 240, chloroform, monomer)
         recipe('gtceu:chemical_reactor/ptfe_from_oxygen', reactor, 30, monomer, resin)
         recipe('gtceu:fluid_solidifier/solidify_polytetrafluoroethylene_to_ingot',
                'gtceu:lv_fluid_solidifier', 7, resin, ingot)
+        recipe('recycling/ingot', 'gtceu:hv_recycler', 240, 'feed', ingot)
+        recipe('gtceu:large_chemical_reactor/precursor', 'gtceu:hv_large', 30, 'feed', 'precursor')
+        casing, pipe = 'gtceu:inert_machine_casing', 'gtceu:ptfe_pipe_casing'
         graph['recipes'].extend([dict(path='bulk', inputs=[['feed']], outputs=[gas]),
-                                 dict(path='recycling', inputs=[['feed']], outputs=[ingot])])
+                                 dict(path='casing', inputs=[[resin]], outputs=[casing]),
+                                 dict(path='pipe', inputs=[[ingot]], outputs=[pipe])])
         check_first_chemistry(graph)
-        for edge, missing in ((compressor, gas), (make, ingot), (press, 'unobtainable')):
+        for early in (monomer, resin, ingot, casing, pipe):
+            graph['recipes'].append(dict(path='shortcut', inputs=[['feed']], outputs=[early]))
+            with self.subTest(shortcut=early), self.assertRaisesRegex(ValueError, 'PTFE before HV'):
+                check_first_chemistry(graph)
+            graph['recipes'].pop()
+        for edge, missing in ((compressor, gas), (make, ingot), (start, 'precursor'), (press, 'unobtainable')):
             edge['inputs'].append([missing])
             with self.subTest(edge['path']), self.assertRaises(ValueError):
                 check_first_chemistry(graph)
@@ -223,6 +232,41 @@ class SupplyTest(unittest.TestCase):
         self.assertIn('research/free', known)
         self.assertNotIn('research/paid', known)
         self.assertIn('research/paid', resolve(graph, 8, ['source/computation'], external=False)[0])
+
+    def test_large_reactor_needs_a_complete_shell_or_a_separate_controller(self):
+        reactor = GT + 'large_chemical_reactor'
+        plant = CORE + 'chemical_plant'
+        coil = GT + 'cupronickel_coil_block'
+        test_block = GT + 'connected_texture_test'
+        steel = [GT + 'solid_machine_casing', GT + 'steel_pipe_casing']
+        ptfe = [GT + 'inert_machine_casing', GT + 'ptfe_pipe_casing']
+        jobs = ('magnesia', 'bulk')
+        graph = dict(environment=[test_block], sources={}, research={}, coils={coil: 1800},
+                     hosts={reactor: {reactor: -1, plant: -1, test_block: -1}},
+                     recipes=[dict(path=k, inputs=[], outputs=[k]) for k in jobs],
+                     requirements={k: dict(machine=reactor, voltage=30, conditions=[]) for k in jobs})
+
+        def source(name, outputs, *inputs):
+            graph['sources'][name] = dict(inputs=[g if isinstance(g, list) else [g] for g in inputs], outputs=outputs)
+
+        def completed(*stock):
+            return resolve(graph, 512, stock, external=False)[1].intersection(jobs)
+
+        reactor_vessels(graph, source, ['magnesia'])
+        mv = [*reactor_ports(False), 'power/2']
+        hv = [*reactor_ports(True), 'power/3']
+        self.assertFalse(completed(reactor, coil, *steel, *ptfe))
+        self.assertFalse(completed(reactor, *steel, *ptfe, *mv, *hv))
+        self.assertFalse(completed(coil, *steel, *ptfe, *mv, *hv))
+        for missing in mv:
+            self.assertFalse(completed(reactor, coil, *steel, *(set(mv) - {missing})))
+        for wall, pipe in ((steel[0], ptfe[1]), (ptfe[0], steel[1])):
+            self.assertEqual(completed(reactor, coil, wall, pipe, *mv), {'magnesia'})
+        self.assertEqual(completed(reactor, coil, *steel, *mv), {'magnesia'})
+        self.assertEqual(completed(reactor, coil, *ptfe, *hv), set(jobs))
+        self.assertEqual(completed(plant), set(jobs))
+        with self.assertRaisesRegex(ValueError, 'Unknown steel reactor'):
+            reactor_vessels(graph, source, ['ordinary_reactor'])
 
     def test_host_and_its_fuel_must_both_be_available(self):
         graph = dict(environment=['steam', 'electric_press'], sources={

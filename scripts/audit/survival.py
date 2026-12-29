@@ -5,7 +5,8 @@ from collections import defaultdict
 
 from audit.activities import build
 from audit.graph import (
-    COLORS, CORE, GT, MC, UNLIMITED, bill, constraints, group, resolve, tier_voltage, without_recipes, without_sources)
+    COLORS, CORE, GT, MC, UNLIMITED, bill, constraints, group, resolve, tier_voltage, without_machines, without_recipes,
+    without_sources)
 
 MAGIC = [CORE + 'unstable_gaia_soul', 'fluid/' + CORE + 'the_water_from_the_well_of_wisdom', CORE + 'laureril_ingot',
          'botania:life_essence', 'botania:terrasteel_ingot', 'extrabotany:photonium_ingot',
@@ -325,28 +326,36 @@ def require_keys(label, required, available):
 
 def check_first_chemistry(graph):
     """Prove the entry routes without letting an industrial alternative provide the first batch."""
-    def first(tier, hosts, products):
-        alternatives = {edge['path'] for edge in graph['recipes']
+    def first(stage, tier, equipment, products):
+        alternatives = {edge['path'] for edge in stage['recipes']
                         if edge['path'] not in products.values() and not products.keys().isdisjoint(edge['outputs'])}
-        known, done = solve(without_recipes(graph, alternatives), tier)
-        require_keys(tier + ' chemistry equipment', hosts, known)
+        known, done = solve(without_recipes(stage, alternatives), tier)
+        require_keys(tier + ' chemistry equipment', equipment, known)
         for product, path in products.items():
             if known.get(product) != path:
                 raise ValueError(f'{tier} chemistry needs {product} from {path}, got {known.get(product)}')
         return done
 
     chem = 'gregtech_chemistry:'
-    compact = first('LV', group(chem, 'lv_evaporator lv_filter_press lv_compact_gas_compressor'), {
+    compact = first(graph, 'LV', group(chem, 'lv_evaporator lv_filter_press lv_compact_gas_compressor'), {
         'fluid/' + chem + 'salt_crystal_slurry': chem + 'evaporator/salt_crystals',
         'fluid/' + chem + 'high_pressure_nitrogen': chem + 'compact_gas_compressor/high_pressure_nitrogen',
     })
     # Salt and brine have other early sources. The actual press job still has to run.
     require_keys('LV salt recovery', [chem + 'filter_press/salt_crystals'], compact)
-    first('HV', [GT + 'hv_chemical_reactor'], {
-        'fluid/' + GT + 'chloroform': GT + 'chemical_reactor/chloroform',
+    # Keep every alternative enabled at MV, including recycling and the steel reactor.
+    lining = group(GT, 'inert_machine_casing ptfe_pipe_casing')
+    ptfe = {
         'fluid/' + GT + 'tetrafluoroethylene': GT + 'chemical_reactor/tetrafluoroethylene_from_chloroform',
         'fluid/' + GT + 'polytetrafluoroethylene': GT + 'chemical_reactor/ptfe_from_oxygen',
         GT + 'polytetrafluoroethylene_ingot': GT + 'fluid_solidifier/solidify_polytetrafluoroethylene_to_ingot',
+    }
+    early, _ = solve(graph, 'MV')
+    if shortcut := set(ptfe).union(lining).intersection(early):
+        raise ValueError(f'PTFE before HV: {sorted(shortcut)}')
+    # No intermediate, including the first chloroform and its feeds, may require a large reactor job.
+    first(without_machines(graph, {GT + 'large_chemical_reactor'}), 'HV', lining, {
+        'fluid/' + GT + 'chloroform': GT + 'chemical_reactor/chloroform', **ptfe,
     })
 
 

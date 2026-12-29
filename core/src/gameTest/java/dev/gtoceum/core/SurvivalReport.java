@@ -22,6 +22,7 @@ import com.gregtechceu.gtceu.common.data.item.GTDataComponents;
 import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.data.GTMaterialBlocks;
+import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.recipe.condition.DimensionCondition;
 import dev.gtoceum.core.ae.AncientWorld;
 import dev.gtoceum.core.common.machine.mana.ManaCondenserMachine;
@@ -92,6 +93,7 @@ final class SurvivalReport {
     private final Map<String, Set<String>> records = new TreeMap<>();
     private final Map<String, Map<String, SpecialOre>> specialOres = new TreeMap<>();
     private final Map<String, Integer> temperatures = new TreeMap<>();
+    private final Set<String> steelReactorJobs = new TreeSet<>();
 
     private void require(String path, String key) {
         stations.computeIfAbsent(path, ignored -> new ArrayList<>()).add(Set.of(key));
@@ -203,6 +205,10 @@ final class SurvivalReport {
                 require(path, "gtoceum_core:component_assembly_line_casing_" + tier);
             }
             var type = gt.getType();
+            // A single controller can be built with either shell. Only the large copy has this gate.
+            if (type == GTRecipeTypes.LARGE_CHEMICAL_RECIPES.get() && gt.data.getBooleanOr("chemistry_steel", false)) {
+                steelReactorJobs.add(path);
+            }
             if (type == dev.gtoceum.core.common.data.GTORecipeTypes.WOOD_DISTILLATION_RECIPES.get() &&
                     gt.id.getPath().contains("_archwood_distillation_with_")) {
                 require(path, "gtceu:iv_output_hatch_9x");
@@ -679,6 +685,7 @@ final class SurvivalReport {
                 Map.entry("requirements", requirements), Map.entry("craftingYields", yields), Map.entry("stations", stations),
                 Map.entry("tools", tools), Map.entry("omitted", omitted), Map.entry("ores", ores), Map.entry("fluids", fluids),
                 Map.entry("nativeOreDrops", nativeOreDrops), Map.entry("specialOres", specialOres),
+                Map.entry("steelReactorJobs", steelReactorJobs),
                 Map.entry("bodies", bodies), Map.entry("items", registry)));
     }
 }

@@ -42,6 +42,7 @@ def build(folder=None):
     stations(graph, source)
     environment(graph, source)
     hosts(graph, source)
+    reactor_vessels(graph, source, data.get('steelReactorJobs', ()))
     research(graph, source, folder)
     controllers(graph)
     power(graph, source)
@@ -414,6 +415,44 @@ def hosts(graph, source):
         gates = graph['stations'].setdefault(path, [])
         if req['voltage'] > 0 and req['machine'] not in graph['poweredHosts']:
             gates.append(['source/power'])
+
+
+def reactor_ports(lined):
+    """One reproducible layout per tier. A separate 1x hatch carries each fluid in a single charge."""
+    ports = dict.fromkeys(group(GT, 'maintenance_hatch mv_input_bus mv_output_bus'), 1)
+    ports[GT + 'mv_input_hatch'] = 3
+    ports[GT + 'mv_output_hatch'] = 2
+    if lined:
+        ports[GT + 'hv_energy_input_hatch'] = 1
+        ports[GT + 'hv_input_hatch'] = 2
+        ports[GT + 'hv_output_hatch'] = 1
+    else:
+        ports[GT + 'mv_energy_input_hatch'] = 1
+    return ports
+
+
+def reactor_vessels(graph, source, steel_jobs):
+    """Only a completed vessel can run a large reactor recipe. Older exports predate the steel shell."""
+    machine = GT + 'large_chemical_reactor'
+    hosts = graph['hosts'].get(machine, {})
+    if machine not in hosts:
+        return
+    jobs = {path for path, job in graph['requirements'].items() if job['machine'] == machine}
+    steel = set(steel_jobs)
+    if unknown := steel - jobs:
+        raise ValueError(f'Unknown steel reactor jobs: {sorted(unknown)[:5]}')
+    coils = sorted(graph['coils'])
+    source('reactor/lined', ['reactor/lined'], machine, GT + 'inert_machine_casing', GT + 'ptfe_pipe_casing',
+           coils, *reactor_ports(True), 'power/3')
+    if steel:
+        # Partially relined reactors keep their steel rating until the last exposed part is replaced.
+        source('reactor/steel', ['reactor/steel'], machine, group(GT, 'solid_machine_casing inert_machine_casing'),
+               group(GT, 'steel_pipe_casing ptfe_pipe_casing'), coils, *reactor_ports(False), 'power/2')
+    # Leave the Plant and Complex as independent hosts. A steel-capable job also accepts a full lining.
+    lined = {host: tier for host, tier in hosts.items() if host not in (machine, GT + 'connected_texture_test')}
+    lined['reactor/lined'] = hosts[machine]
+    either = {**lined, 'reactor/steel': hosts[machine]}
+    graph['jobHosts'] = {path: either if path in steel else lined for path in jobs}
 
 
 def research(graph, source, folder=None):

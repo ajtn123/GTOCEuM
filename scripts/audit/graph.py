@@ -61,6 +61,7 @@ def constraints(graph, edge, voltage):
     hosts = graph['hosts'].get(req['machine'], {})
     if req['voltage'] > 0:
         hosts = graph.get('poweredHosts', {}).get(req['machine'], hosts)
+    hosts = graph.get('jobHosts', {}).get(edge['path'], hosts)
     yield [host for host, tier in hosts.items() if accepts(tier)]
     if req['machine'] == CORE + 'neutron_irradiation':
         yield [CORE + 'neutron_irradiation_chamber']
