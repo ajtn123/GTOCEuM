@@ -4,7 +4,7 @@ import re
 import tempfile
 from pathlib import Path
 
-from verify.instances import copy_client, reject, require, staged_pack
+from verify.instances import MODEL_PROBLEMS, copy_client, reject, require, staged_pack
 from workspace import LOGS, gradle, logged
 
 SCREENSHOTS = ('earth-research', 'earth-grid', 'earth-stock', 'earth-warning', 'orbit-elevator', 'earth-ascent',
@@ -16,7 +16,7 @@ def check_flight(text, log):
     if failure := re.search(r'Survival flight failed in [^\r\n]+(?:\r?\n[^\r\n]+)?', text):
         raise ValueError(f'{failure[0][:340]}. See {log}')
     reject(text, log, 'Caught error loading resourcepacks', 'Received passengers for unknown entity',
-           'Failed to load model gtoceum_core:')
+           *MODEL_PROBLEMS)
     require(text, log, 'Saturn Ring shelter and roof breach verified',
             "Survival grid map showed the pilot's powered storage array", 'Survival flight passed')
 

@@ -5,7 +5,7 @@ import tempfile
 import tomllib
 from pathlib import Path
 
-from verify.instances import copy_client, staged_pack
+from verify.instances import MODEL_PROBLEMS, copy_client, reject, require, staged_pack
 from workspace import LOGS, PACK, digest, gradle, logged
 
 
@@ -34,14 +34,31 @@ def check_effects(text, screenshots, only, mode, log):
         raise ValueError(f'The effect gallery did not finish. See {log}')
     if 'Error executing task on Server' in text:
         raise ValueError(f'An integrated server task failed. See {log}')
-    if 'Failed to load model gtoceum_core:' in text:
-        raise ValueError(f'A model did not load. See {log}')
+    reject(text, log, *MODEL_PROBLEMS)
     if any((active == 'true') != (mode == 'photon') for _, active in captures):
         raise ValueError(f'Iris did not stay in {mode} mode for every effect. See {log}')
     if names != set(screenshots) or len(names) != len(captures):
         raise ValueError(f'Screenshots are missing or were taken twice. See {log}')
     if only and names != set(only.split(',')):
         raise ValueError(f'Unknown or missing effects: {sorted(names ^ set(only.split(",")))}')
+    # A picture of an open panel alone cannot prove that the server applied its changes.
+    if 'window_chemistry_jei' in names:
+        require(text, log, 'Chemistry JEI layouts and costs passed for seven categories and twelve recipes')
+    reactors = names & {'window_reactor_ulv', 'window_reactor_lv', 'window_reactor_large'}
+    if reactors:
+        positions = re.findall(r'Reactor at (.+?) applied 320 K, 300 kPa and reset on both sides', text)
+        if len(positions) != len(reactors) or len(set(positions)) != len(reactors):
+            raise ValueError(f'Expected one synchronized edit and reset for each of {sorted(reactors)}. See {log}')
+    if 'window_chemical_plant' in names:
+        require(text, log, 'PLANT chamber B lock, ports and preview passed')
+    if 'window_chemical_complex' in names:
+        require(text, log, 'COMPLEX chamber I lock, ports and preview passed')
+    if 'window_plant_restart' in names:
+        require(text, log, 'Plant pressure, vacuum and chamber routing passed',
+                'Chemical Plant chunk unloaded and reformed with paused A and held B',
+                'Saved paid Chemical Plant and closed the integrated server',
+                'Reopened Chemical Plant with paused A and held B',
+                'Saved Chemical Plant resumed and delivered both paid orders exactly once')
 
 
 def capture(run, only, mode):

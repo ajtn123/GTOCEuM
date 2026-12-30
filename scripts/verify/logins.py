@@ -11,7 +11,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from verify import fixtures
-from verify.instances import copy_client, copy_server, reject, require, staged_pack
+from verify.instances import MODEL_PROBLEMS, copy_client, copy_server, reject, require, staged_pack
 from workspace import LOGS, PACK, ROOT, gradle
 
 PLAYERS = ('GridEast', 'GridWest')
@@ -39,9 +39,7 @@ SCREEN_RESULTS = (
 SCREEN_PROBLEMS = (
     'Caught error loading resourcepacks', 'Cannot prepare CozyUI Modern', 'Invalid CozyUI Modern SVG',
     'LockObtainFailedException', 'Failed to build the guidebook search index',
-    'Missing block model: world_of_silence:item/sculk_slime_', 'Missing textures in model gtoceum_core:',
-    'Missing block model: gtoceum_core:', 'Missing item model for location gtoceum_core:',
-    "Missing model for variant: 'Block{gtoceum_core:", 'GenericPacketSplitter.handle(')
+    'Missing block model: world_of_silence:item/sculk_slime_', *MODEL_PROBLEMS, 'GenericPacketSplitter.handle(')
 SORT_KEYS = ('key_key.inventoryessentials.sort_inventory:key.keyboard.unknown',
              'key_key.invtweaks_sort_either.desc:key.mouse.middle')
 SCREENSHOTS = (

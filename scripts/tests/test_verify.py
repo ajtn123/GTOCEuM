@@ -32,6 +32,29 @@ class LoginTests(unittest.TestCase):
 
 
 class EffectTests(unittest.TestCase):
+    def test_chemistry_screens_require_the_interactions(self):
+        names = ['window_chemistry_jei', 'window_reactor_ulv', 'window_reactor_lv', 'window_reactor_large',
+                 'window_chemical_plant', 'window_chemical_complex', 'window_plant_restart']
+        captures = [f'Effect capture {name} shaders=false' for name in names] + ['Effect gallery passed']
+        actions = ['Chemistry JEI layouts and costs passed for seven categories and twelve recipes',
+                   *(f'Reactor at {pos} applied 320 K, 300 kPa and reset on both sides' for pos in range(3)),
+                   'PLANT chamber B lock, ports and preview passed',
+                   'COMPLEX chamber I lock, ports and preview passed',
+                   'Plant pressure, vacuum and chamber routing passed',
+                   'Chemical Plant chunk unloaded and reformed with paused A and held B',
+                   'Saved paid Chemical Plant and closed the integrated server',
+                   'Reopened Chemical Plant with paused A and held B',
+                   'Saved Chemical Plant resumed and delivered both paid orders exactly once']
+        text = '\n'.join(captures + actions)
+        effects.check_effects(text, names, ','.join(names), 'off', 'test.log')
+        for action in actions:
+            with self.subTest(missing=action), self.assertRaises(ValueError):
+                effects.check_effects(text.replace(action, ''), names, None, 'off', 'test.log')
+        with self.assertRaisesRegex(ValueError, 'synchronized'):
+            effects.check_effects(text.replace(actions[1], actions[2]), names, None, 'off', 'test.log')
+        # A filtered run needs only the one action it was asked to exercise.
+        effects.check_effects('\n'.join([captures[1], actions[1], captures[-1]]), names[1:2], names[1], 'off', 'test.log')
+
     def test_screenshots(self):
         log = 'Effect capture star shaders=true\nEffect capture fusion shaders=true\nEffect gallery passed'
         names = ['star', 'fusion']
@@ -46,6 +69,8 @@ class EffectTests(unittest.TestCase):
             (log + '\nError executing task on Server', names, None),
             (log + '\nEffect capture star shaders=true', names, None),
             (log + '\nFailed to load model gtoceum_core:broken', names, None),
+            (log + '\nFailed to load model gregtech_chemistry:models/block/machine/heated_reactor.json', names, None),
+            (log + '\nMissing block model: gregtech_chemistry:block/machine/electrochemical_cell', names, None),
         ]:
             with self.subTest(bad=bad, images=images, only=only), self.assertRaises(ValueError):
                 effects.check_effects(bad, images, only, 'photon', 'test.log')
@@ -90,6 +115,7 @@ class FlightTests(unittest.TestCase):
         success = "Survival grid map showed the pilot's powered storage array\n" + trip
         check_flight(success, 'flight')
         for warning in ['Failed to load model gtoceum_core:models/item/unit.json',
+                        'Failed to load model gregtech_chemistry:models/block/machine/process_plant.json',
                         'Received passengers for unknown entity', 'Caught error loading resourcepacks']:
             with self.subTest(warning=warning), self.assertRaises(ValueError):
                 check_flight(warning + '\n' + success, 'flight')

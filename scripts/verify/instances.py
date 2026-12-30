@@ -7,6 +7,9 @@ from pack import staging
 from workspace import PACK, ROOT, staged_run
 
 EULA = ROOT / 'mods/stellaris-far-orbits/run/server/eula.txt'
+MODEL_PROBLEMS = tuple(marker + owner + ':' for owner in ('gtoceum_core', 'gregtech_chemistry')
+                       for marker in ('Failed to load model ', 'Missing block model: ', 'Missing textures in model ',
+                                      'Missing item model for location ', "Missing model for variant: 'Block{"))
 
 
 def staged_pack(reuse, build_local):
