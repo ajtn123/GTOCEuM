@@ -30,6 +30,9 @@ final class ControllerModels {
     static void checkEquipmentTab(boolean standalone) {
         var tab = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(Identifier.fromNamespaceAndPath("gregtech_chemistry", "equipment"));
         if (tab == null) throw new AssertionError("Missing Chemistry equipment tab");
+        var machines = GTRegistries.MACHINES.keySet().stream()
+                .filter(id -> id.getNamespace().equals("gregtech_chemistry")).map(Identifier::getPath).toList();
+        if (!machines.contains("catalyst_hatch")) throw new AssertionError("Missing Chemistry hatch registration");
         for (var page : List.of(tab, CreativeModeTabs.searchTab())) {
             var entries = new HashMap<String, Integer>();
             for (ItemStack stack : page.getDisplayItems()) {
@@ -37,16 +40,21 @@ final class ControllerModels {
                 if (id.getNamespace().equals("gregtech_chemistry")) entries.merge(id.getPath(), 1, Integer::sum);
             }
             for (var name : List.of("calcium_oxide_ceramic_anti_metal_corrosion_mechanical_block",
-                    "chemical_grade_glass", "catalyst_base", "catalyst_hatch")) {
+                    "chemical_grade_glass", "catalyst_base")) {
                 if (entries.getOrDefault(name, 0) != 1)
                     throw new AssertionError("Expected one " + name + " in " + page.getDisplayName());
+            }
+            for (var machine : machines) {
+                if (entries.getOrDefault(machine, 0) != 1)
+                    throw new AssertionError("Expected one " + machine + " in " + page.getDisplayName());
             }
             for (var name : List.of("process_plant", "heated_reactor", "electrochemical_cell")) {
                 if (entries.getOrDefault(name, 0) != (standalone ? 1 : 0))
                     throw new AssertionError("Unexpected " + name + " in " + page.getDisplayName());
             }
         }
-        GTCEu.LOGGER.info("Chemistry equipment and creative search passed, standalone={}", standalone);
+        GTCEu.LOGGER.info("Chemistry equipment and creative search passed, standalone={}, machines={}",
+                standalone, machines.size());
     }
 
     /** Resolve each source and each flowing variant from the current atlas. Never keep an old sprite alive. */
