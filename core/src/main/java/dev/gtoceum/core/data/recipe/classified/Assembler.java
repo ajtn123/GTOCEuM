@@ -3417,16 +3417,6 @@ final class Assembler {
                 .duration(100).EUt(4)
                 .save(CoreRecipes.output());
 
-        ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("catalyst_base"))
-                .inputItems(TagPrefix.plateDense, GTMaterials.Steel)
-                .inputItems(TagPrefix.bolt, GTMaterials.Steel, 16)
-                .inputItems(TagPrefix.foil, GTMaterials.Steel, 8)
-                .outputItems(GTOItems.CATALYST_BASE)
-                .inputFluids(GTMaterials.StainlessSteel, 576)
-                .EUt(120)
-                .duration(400)
-                .save(CoreRecipes.output());
-
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("manganese_phosphide"))
                 .inputItems(GTOTagPrefix.SUPERCONDUCTOR_BASE, GTMaterials.ManganesePhosphide, 16)
                 .inputItems(TagPrefix.pipeTinyFluid, GTMaterials.Steel)

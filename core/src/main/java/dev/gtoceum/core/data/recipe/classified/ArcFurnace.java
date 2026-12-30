@@ -73,12 +73,5 @@ final class ArcFurnace {
                 .EUt(GTValues.VA[GTValues.MV])
                 .duration(200)
                 .save(CoreRecipes.output());
-        ARC_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("titaniumdioxide_nanotube"))
-                .inputItems(TagPrefix.dust, GTOMaterials.TitaniumNanotubePrecursor)
-                .inputFluids(Oxygen, 576)
-                .outputItems(TagPrefix.dust, GTOMaterials.TitaniumDioxideNanotubes)
-                .EUt(GTValues.VA[GTValues.IV])
-                .duration(1440)
-                .save(CoreRecipes.output());
     }
 }

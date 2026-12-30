@@ -15,7 +15,7 @@ import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachin
 import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
 import com.gregtechceu.gtceu.common.machine.trait.CleanroomProviderTrait;
 import com.gregtechceu.gtceu.config.ConfigHolder;
-import dev.gtoceum.core.common.recipe.CoreReagents;
+import dev.gtoceum.core.common.data.GTOItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
@@ -93,7 +93,7 @@ final class MembraneBathTest {
             logic.serverTick();
         }
         var result = product.getStackInSlot(0);
-        h.assertTrue(logic.isIdle() && result.is(CoreReagents.INSTANCE.nafion()) && result.getCount() == 1,
+        h.assertTrue(logic.isIdle() && result.is(GTOItems.NAFION.asItem()) && result.getCount() == 1,
                 "The export bus must receive one Nafion item");
         h.succeed();
     }

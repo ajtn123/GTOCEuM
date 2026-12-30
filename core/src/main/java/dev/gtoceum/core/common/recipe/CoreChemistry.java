@@ -6,6 +6,7 @@ import cc.aoii.chemistry.reaction.Reactions;
 import cc.aoii.chemistry.recipe.ChemicalProcess;
 import cc.aoii.chemistry.recipe.FuelCellFuel;
 import cc.aoii.chemistry.recipe.FuelOxidation;
+import cc.aoii.chemistry.recipe.InstalledCatalysts;
 import cc.aoii.chemistry.recipe.ReactionRecipes;
 import cc.aoii.chemistry.recipe.RecipeBook;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
@@ -43,7 +44,7 @@ public final class CoreChemistry {
             return item == null ? null : BuiltInRegistries.ITEM.getKey(item);
         }
 
-        static final ReactionCatalog CATALOG = Reactions.withPackMaterials(key -> java.util.Objects.toString(switch (key) {
+        static final ReactionCatalog NAMED = Reactions.withPackMaterials(key -> java.util.Objects.toString(switch (key) {
             case DUST_BLIZZ -> GTOItems.DUST_BLIZZ.getId();
             case DUST_CRYOTHEUM -> GTOItems.DUST_CRYOTHEUM.getId();
             case ENDERIUM -> GTOMaterials.Enderium.getId();
@@ -254,6 +255,7 @@ public final class CoreChemistry {
             case PROTONATED_FULLERENE_SIEVING_MATRIX -> GTOItems.PROTONATED_FULLERENE_SIEVING_MATRIX.getId();
             case SATURATED_FULLERENE_SIEVING_MATRIX -> GTOItems.SATURATED_FULLERENE_SIEVING_MATRIX.getId();
         }, null), FlotationReagents::register);
+        static final ReactionCatalog CATALOG = InstalledCatalysts.pack(NAMED);
     }
 
     public static ReactionCatalog catalog() {

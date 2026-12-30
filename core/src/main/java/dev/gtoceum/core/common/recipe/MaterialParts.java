@@ -8,6 +8,7 @@
 // Changes: Resolve registered parts on reload. Reserve circuit 5 for bases before superconductor finishing.
 // Lathe gem-less lens materials, as GTO does, since Modern only lathes gems.
 // Declare unused rotor ions in the existing spent bath without adding a separate output.
+// Catalyst assembly now belongs to the shared Chemistry catalog.
 package dev.gtoceum.core.common.recipe;
 
 import com.gregtechceu.gtceu.api.GTValues;
@@ -96,11 +97,6 @@ public final class MaterialParts {
                         .EUt(GTValues.VA[material.getBlastTemperature() >= 2800 ? GTValues.LV : GTValues.ULV])
                         .save(CoreRecipes.output());
             }
-            var catalyst = ChemicalHelper.get(CATALYST, material);
-            if (!catalyst.isEmpty()) ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id(name + "_catalyst"))
-                    .inputItems(GTOItems.CATALYST_BASE).inputItems(TagPrefix.dust, material, 16)
-                    .outputItems(catalyst).duration(mass * 4).EUt(120).cleanroom(CleanroomType.CLEANROOM)
-                    .save(CoreRecipes.output());
             if (!material.hasProperty(PropertyKey.GEM)) lens(material);
             if (!ChemicalHelper.get(BRICK, material).isEmpty()) ceramic(material);
             if (material.hasFlag(GTOMaterialFlags.GENERATE_FIBER)) fiber(material, mass);

@@ -29,7 +29,8 @@ import com.gregtechceu.gtceu.common.recipe.condition.CleanroomCondition;
 import com.gregtechceu.gtceu.utils.DummyRecipeUtils.DummyItemHandler;
 import com.gregtechceu.gtceu.utils.DummyRecipeUtils.DummyRecipeCapabilityHolder;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
-import dev.gtoceum.core.common.recipe.CoreReagents;
+import dev.gtoceum.core.common.data.GTOItems;
+import dev.gtoceum.core.common.data.GTOMaterials;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -69,8 +70,8 @@ final class RetainedChemistryTest {
 
     private static void membranes(GameTestHelper h) {
         var sponge = Items.SPONGE;
-        var nafion = CoreReagents.INSTANCE.nafion();
-        var aerographene = CoreReagents.INSTANCE.aerographene();
+        var nafion = GTOItems.NAFION.asItem();
+        var aerographene = GTOItems.AEROGRAPHENE.asItem();
         var alloy = Catalysts.RhodiumRheniumNaquadahCatalyst;
         membrane(h, Polymers.SDBHICResin, alloy, sponge);
         membrane(h, Polymers.Polypyrrole, alloy, sponge);
@@ -80,19 +81,19 @@ final class RetainedChemistryTest {
         membrane(h, Polymers.PolousPolyolefinSulfonate, Polymers.TitaniumDioxideNanotubes, sponge);
         membrane(h, Polymers.PerfluorosulfonicAcidPolytetrafluoroethyleneCopolymer, alloy, sponge);
         membrane(h, Polymers.PolyacrylicAcid, GTMaterials.Palladium, sponge);
-        membrane(h, Polymers.PolyvinylAlcohol, CoreReagents.INSTANCE.nanoScaleTungsten(), sponge);
+        membrane(h, Polymers.PolyvinylAlcohol, GTOMaterials.NanoScaleTungsten, sponge);
         membrane(h, Polymers.CeOxPolyDopamineReinforcedPolytetrafluoroethylene, GTMaterials.Hafnium, nafion);
         membrane(h, Polymers.NanocrackRegulatedSelfHumidifyingCompositeMaterial,
                 Catalysts.RhodiumTriphenylphosphineChloride, nafion);
         membrane(h, Polymers.SulfonatedPolyetherEtherKetone, Polymers.BisCyclopentadienylHafniumOxide, aerographene);
         membrane(h, Polymers.Polyacrylamide, Polymers.BisCyclopentadienylHafniumOxide, aerographene);
-        membrane(h, Polymers.BoronOxygenFramework, CoreReagents.INSTANCE.nanoScaleRhenium(), nafion);
+        membrane(h, Polymers.BoronOxygenFramework, GTOMaterials.NanoScaleRhenium, nafion);
         membrane(h, Polymers.Polyimide, GTMaterials.Copper, aerographene);
         membrane(h, GTMaterials.Polybenzimidazole, Catalysts.CoAcAbCatalyst, aerographene);
-        membrane(h, Polymers.Polysulfone, CoreReagents.INSTANCE.amberGoldNanoFusilli(), nafion);
+        membrane(h, Polymers.Polysulfone, GTOMaterials.AmberGoldNanoFusilli, nafion);
         membrane(h, Polymers.PolysulfonePolyvinylpyrrolidoneBlend, Catalysts.DMAP, nafion);
         membrane(h, Polymers.BPDCNiPPYHydrogel, Catalysts.DMAP, nafion);
-        membrane(h, Polymers.MetallochaperoneBiomaterial, CoreReagents.INSTANCE.protonPumpATPSynthase(), nafion);
+        membrane(h, Polymers.MetallochaperoneBiomaterial, GTOMaterials.ProtonPumpATPSynthase, nafion);
     }
 
     private static void membrane(GameTestHelper h, MaterialRegistryEntry grade, MaterialRegistryEntry catalyst, Item base) {
@@ -143,7 +144,7 @@ final class RetainedChemistryTest {
 
     private static void specialistInputs(GameTestHelper h) {
         var nafion = nafion(h);
-        items(h, nafion, List.of(membraneFeed(), amprosium()), new ItemStack(CoreReagents.INSTANCE.nafion()));
+        items(h, nafion, List.of(membraneFeed(), amprosium()), new ItemStack(GTOItems.NAFION.asItem()));
         fluids(h, nafion, List.of(GTMaterials.SulfuricAcid.getFluid(1000), GTMaterials.DistilledWater.getFluid(1000)),
                 List.of());
         h.assertTrue(nafion.conditions.size() == 1 && nafion.conditions.getFirst() instanceof CleanroomCondition room
@@ -152,7 +153,7 @@ final class RetainedChemistryTest {
 
         var amber = recipe(h, GTRecipeTypes.CHEMICAL_BATH_RECIPES, "amber_gold_nano_fusilli", 600, 7680);
         items(h, amber, List.of(ChemicalHelper.get(TagPrefix.dust, OrganicCompounds.SodiumCitrate)),
-                ChemicalHelper.get(TagPrefix.dust, CoreReagents.INSTANCE.amberGoldNanoFusilli(), 2));
+                ChemicalHelper.get(TagPrefix.dust, GTOMaterials.AmberGoldNanoFusilli, 2));
         fluids(h, amber, List.of(Solutions.TetrachloroauricAcidSilverNitratePremixSolution.getFluid(1000),
                 OrganicCompounds.Dimethylformamide.getFluid(1000)), List.of());
         var solvent = amber.getInputContents(FluidRecipeCapability.CAP).getLast();
@@ -160,7 +161,7 @@ final class RetainedChemistryTest {
 
         var pvd = recipe(h, GTORecipeTypes.PHYSICAL_VAPOR_DEPOSITION_RECIPES, "tritium_nanonet_layer_dust", 200, 30000);
         items(h, pvd, List.of(ChemicalHelper.get(TagPrefix.wireFine, Polymers.CarbonNanotubes)),
-                ChemicalHelper.get(TagPrefix.dust, CoreReagents.INSTANCE.tritiumNanonetLayer()));
+                ChemicalHelper.get(TagPrefix.dust, GTOMaterials.TritiumNanonetLayer));
         fluids(h, pvd, List.of(GTMaterials.Tritanium.getFluid(144)), List.of());
         var wire = pvd.getInputContents(ItemRecipeCapability.CAP).getFirst();
         h.assertTrue(wire.chance() == 8976 && wire.maxChance() == 10000, "Changed fine-wire consumption roll");
@@ -175,14 +176,14 @@ final class RetainedChemistryTest {
     }
 
     static ItemStack amprosium() {
-        return ChemicalHelper.get(TagPrefix.dustSmall, CoreReagents.INSTANCE.amprosium());
+        return ChemicalHelper.get(TagPrefix.dustSmall, GTOMaterials.Amprosium);
     }
 
     private static void biochemicalSelection(GameTestHelper h) {
         var type = GTORecipeTypes.BIOCHEMICAL_REACTION_RECIPES;
         var wet = recipe(h, type, "malic_acid", 400, 1920);
         var dry = recipe(h, type, "succinic_acid_dust", 200, 480);
-        var tool = ChemicalHelper.get(TagPrefix.dust, CoreReagents.INSTANCE.eschericiaColi());
+        var tool = ChemicalHelper.get(TagPrefix.dust, GTOMaterials.EschericiaColi);
         var sugar = ChemicalHelper.get(TagPrefix.dust, GTMaterials.Sugar);
         items(h, wet, List.of(tool, sugar), ChemicalHelper.get(TagPrefix.dust, OrganicCompounds.MalicAcid));
         fluids(h, wet, List.of(GTMaterials.Water.getFluid(1000)), List.of(GTMaterials.Hydrogen.getFluid(1000)));

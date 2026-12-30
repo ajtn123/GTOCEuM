@@ -139,17 +139,19 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertTrue(calls)
         self.assertFalse([recipe for recipe, count in calls.items() if count > 1])
 
-    def test_peroxide_bath_is_shared_without_replacing_neighboring_arc_jobs(self):
-        source = 'classified/ArcFurnace.java'
-        key = ('ARC_FURNACE_RECIPES', 'anthracene')
-        self.assertEqual({key}, chemistry.CATALOG_REPLACEMENTS[source])
-        neighbors = (RECIPES / source).read_text()
-        self.assertNotIn(key, chemistry.PACK_RECIPE.findall(neighbors))
-        self.assertIn(('ARC_FURNACE_RECIPES', 'warped_ender_pearl'), chemistry.PACK_RECIPE.findall(neighbors))
-        self.assertIn(('ARC_FURNACE_RECIPES', 'germanium_ash_dust'), chemistry.PACK_RECIPE.findall(neighbors))
-        charge = ('        ARC_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("anthracene"))\n'
-                  '                .duration(400).EUt(120).save(CoreRecipes.output());\n')
-        self.assertEqual(chemistry.pack_recipes(source, charge + neighbors), neighbors)
+    def test_arc_and_catalyst_jobs_are_shared_without_replacing_neighboring_charges(self):
+        for name, machine, migrated, neighbors in (
+                ('ArcFurnace', 'ARC_FURNACE_RECIPES', ['anthracene', 'titaniumdioxide_nanotube'],
+                 ['warped_ender_pearl', 'germanium_ash_dust']),
+                ('Assembler', 'ASSEMBLER_RECIPES', ['catalyst_base'], ['manganese_phosphide'])):
+            source = f'classified/{name}.java'
+            self.assertEqual({(machine, key) for key in migrated}, chemistry.CATALOG_REPLACEMENTS[source])
+            generated = (RECIPES / source).read_text()
+            for path in neighbors:
+                self.assertIn((machine, path), chemistry.PACK_RECIPE.findall(generated))
+            charges = ''.join(f'        {machine}.recipeBuilder(CoreRecipes.id("{key}"))\n'
+                              '                .duration(400).EUt(120).save(CoreRecipes.output());\n' for key in migrated)
+            self.assertEqual(chemistry.pack_recipes(source, charges + generated), generated)
 
     def test_catalog_replacements_are_unique_and_leave_other_machines_alone(self):
         for source, ids in chemistry.CATALOG_REPLACEMENTS.items():

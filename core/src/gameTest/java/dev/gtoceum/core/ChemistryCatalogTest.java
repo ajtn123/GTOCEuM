@@ -46,7 +46,6 @@ import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.recipe.CoreChemistry;
-import dev.gtoceum.core.common.recipe.CoreReagents;
 import dev.gtoceum.core.common.recipe.condition.HeatCondition;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -166,7 +165,7 @@ final class ChemistryCatalogTest {
         var counts = catalog.plans().stream().collect(Collectors.groupingBy(
                 p -> p.batch().getClass().getSimpleName(), Collectors.counting()));
         h.assertTrue(counts.equals(Map.of("Equation", 670L, "Recovery", 548L,
-                        "Formulation", soul ? 374L : 373L, "IsotopeSelection", 5L)),
+                        "Formulation", soul ? 415L : 414L, "IsotopeSelection", 5L)),
                 "Unexpected pack reaction batches " + counts);
         h.assertTrue(catalog.routes(Equipment.REACTOR).size() == 442
                         && catalog.plans().stream().mapToInt(p -> p.distilleryCuts().size()).sum() == 265,
@@ -217,11 +216,11 @@ final class ChemistryCatalogTest {
 
     private static void checkEngraving(GameTestHelper h) {
         var laser = GTRecipeTypes.LASER_ENGRAVER_RECIPES;
-        var nanites = ChemicalHelper.get(CoreReagents.INSTANCE.nanites(), GTMaterials.Carbon);
+        var nanites = ChemicalHelper.get(GTOTagPrefix.NANITES, GTMaterials.Carbon);
         var lens = ChemicalHelper.get(TagPrefix.lens, GTMaterials.NetherStar);
         h.assertTrue(!nanites.isEmpty() && !lens.isEmpty(), "Resin carrier and lens must exist");
         for (var column : CoreChemistry.catalog().resins()) {
-            for (var type : List.of(laser, CoreReagents.INSTANCE.engravingArray())) {
+            for (var type : List.of(laser, GTORecipeTypes.DIMENSIONAL_FOCUS_ENGRAVING_ARRAY_RECIPES)) {
                 var key = GtoceumCore.id(type.get().id.getPath() + "/" + column.engravingPath());
                 var job = recipe(h, type, key);
                 var items = job.getInputContents(ItemRecipeCapability.CAP);
@@ -571,6 +570,8 @@ final class ChemistryCatalogTest {
             case NUGGET -> TagPrefix.nugget;
             case HOT_INGOT -> TagPrefix.ingotHot;
             case PLATE -> TagPrefix.plate;
+            case DENSE_PLATE -> TagPrefix.plateDense;
+            case BOLT -> TagPrefix.bolt;
             case FOIL -> TagPrefix.foil;
             case FLAKE -> GTOTagPrefix.FLAKES;
             case MILLED -> GTOTagPrefix.MILLED;
