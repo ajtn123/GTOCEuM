@@ -56,3 +56,22 @@ The 21 space recipes require Dimension Data recorded locally with a World Data S
 A second search solves for pairs of jobs with several inputs and side products. It finds the same mana recipes in their other machines, the echo shard, and four recipes that fill honey bottles and Gjallar Horns with magic and return the empty container with 250 mB.
 
 Neither search counts energy, mana, experience or tool wear, and longer mixed loops are not covered.
+
+### Comparing recipe changes
+
+Equal totals can hide a new loop if another path disappears. Save the earlier
+report after a full `verify-pack`. Refresh that export on the new revision
+before running the second command.
+
+```bash
+uv run scripts/dev.py audit-balance --output local/dev/balance-before.json
+uv run scripts/dev.py audit-balance --compare-loops local/dev/balance-before.json
+```
+
+The comparison checks every deterministic path and multiplier, the jobs and
+surplus from each mixed batch, and both directions of each profitable exchange.
+It ignores report order. If anything changes, the command fails and prints
+the first added or removed result in each group. Review the two reports before
+changing a recipe. A renamed job can appear as a removal and an addition.
+The new report defaults to `local/dev/balance.json`. Choose a separate
+`--output` if that file holds the earlier report.

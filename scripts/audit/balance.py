@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Removes one prerequisite at a time from the full survival graph and traces the routes that are left."""
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 from fractions import Fraction
 
 from audit.activities import build
@@ -170,14 +170,39 @@ def balance(graph):
                 recipes=recipe_checks(graph), research=research, space=space, gains=exchanges(graph, completed))
 
 
-def audit_balance(replay=False):
+def check_loops(previous, report):
+    """Compare complete paths, batch ratios and surpluses, independent of report order."""
+    def rows(data, key):
+        if not isinstance(data, dict) or not isinstance(data.get(key), list):
+            raise ValueError(f'Expected a balance report with a list of {key}')
+        # JSON also normalizes the tuples from cycles() to lists in an archived report.
+        return Counter(json.dumps(row, sort_keys=True) for row in data[key])
+
+    changes = []
+    for key in ('loops', 'materialGains', 'gains'):
+        before, after = rows(previous, key), rows(report, key)
+        for action, delta in [('added', after - before), ('removed', before - after)]:
+            if delta:
+                changes.append(f'{key}: {delta.total()} {action}, first {min(delta)}')
+    if changes:
+        raise ValueError('Material gain searches changed\n' + '\n'.join(changes))
+
+
+def audit_balance(replay=False, compare_loops=None, output=None):
+    output = output or LOGS / 'balance.json'
+    if compare_loops is not None:
+        if output.exists() and output.samefile(compare_loops):
+            raise ValueError('Use a different --output to preserve the earlier balance report')
+        previous = json.loads(compare_loops.read_bytes())
     graph = build()
     report = balance(graph)
-    LOGS.mkdir(parents=True, exist_ok=True)
-    output = LOGS / 'balance.json'
+    output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2) + '\n')
     print(output)
     print('Positive two-recipe exchanges:', len(report['gains']))
     print('Positive cycles:', len(report['loops']), 'material gain candidates:', len(report['materialGains']))
+    if compare_loops is not None:
+        check_loops(previous, report)
+        print('Material gain searches matched', compare_loops)
     if replay:
         print('Factory replay passed', len(simulate(graph)), 'checkpoints')

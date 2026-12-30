@@ -160,6 +160,9 @@ def commands():
     cli.add('audit-cycles', 'audit.cycles:audit_cycles', 'look for recipes that multiply materials')
     command = cli.add('audit-balance', 'audit.balance:audit_balance', 'check the rules of docs/progression/balance.md')
     command.add_argument('--replay', action='store_true', help='also play the reference factory again')
+    command.add_argument('--output', type=Path, metavar='FILE', help='defaults to local/dev/balance.json')
+    command.add_argument('--compare-loops', type=Path, metavar='FILE',
+                         help='fail if material cycles, surpluses or exchanges differ from an earlier balance report')
     command = cli.add('audit-factory', 'audit.factory:audit_factory', 'plan a factory from the start to the end')
     command.add_argument('--output', type=Path, metavar='FILE',
                          help='defaults to local/dev/factory.json or factory-alternative.json with exclusions')
