@@ -196,6 +196,8 @@ public final class EffectGallery {
 
     private static final int SPACING = 1024, HEIGHT = 60;
     private static int at = -1, waited, settled;
+    private static final long SESSION_TIMEOUT = TimeUnit.MINUTES.toNanos(
+            15L * Integer.getInteger("gtoceum.verify.clientTimeoutScale", 1));
     private static long start;
     private static CompletableFuture<BlockPos> built;
     private static CompletableFuture<Void> screenshot;
@@ -211,7 +213,7 @@ public final class EffectGallery {
         var mc = Minecraft.getInstance();
         try {
             if (start == 0) start = System.nanoTime();
-            if (System.nanoTime() - start > TimeUnit.MINUTES.toNanos(15))
+            if (System.nanoTime() - start > SESSION_TIMEOUT)
                 throw new IllegalStateException("Timed out at " + at + " screen " + mc.screen);
             if (screenshot != null) {
                 // The screenshot writer runs asynchronously. Keep the last frame alive until it finishes.

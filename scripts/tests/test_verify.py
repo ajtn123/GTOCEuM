@@ -5,9 +5,29 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from verify import effects, logins
+import dev
+from verify import effects, flight, logins
 from verify.flight import check_flight
 from verify.gametests import check_results
+
+
+class ClientTimeoutTests(unittest.TestCase):
+    def test_limit_reaches_the_selected_client(self):
+        for module in (effects, flight):
+            command = 'verify-' + module.__name__.split('.')[-1]
+            with (self.subTest(command=command), tempfile.TemporaryDirectory() as folder,
+                  patch.object(module, 'staged_pack', return_value=Path(folder)),
+                  patch.object(module, 'copy_client'), patch.object(effects, 'set_shader'),
+                  patch.object(module, 'gradle', side_effect=lambda *args: args),
+                  patch.object(module, 'logged', side_effect=InterruptedError) as launched):
+                for options, expected in (([], 1), (['--timeout-scale', '4'], 4)):
+                    with self.assertRaises(InterruptedError):
+                        dev.main([command, '--reuse', *options])
+                    args = launched.call_args.args[0]
+                    self.assertEqual(args[0], 'runClient')
+                    self.assertIn(f'-Pverify_clientTimeoutScale={expected}', args)
+                with patch('sys.stderr'), self.assertRaises(SystemExit):
+                    dev.main([command, '--timeout-scale', '0'])
 
 
 class LoginTests(unittest.TestCase):

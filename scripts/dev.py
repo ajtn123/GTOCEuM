@@ -57,6 +57,12 @@ def with_staging(command):
     return command
 
 
+def with_timeout(command):
+    command.add_argument('--timeout-scale', type=number, default=1, metavar='N',
+                         help='multiply the session or phase timeout by N on slower machines')
+    return command
+
+
 def with_targets(command):
     command.add_argument('targets', nargs='*', metavar='ID', help='show how to get these items or fluids')
     command.add_argument('--tier', type=voltage_tier, help='only use machines up to this one, for example HV')
@@ -108,15 +114,15 @@ def commands():
     scope = command.add_mutually_exclusive_group()
     scope.add_argument('--start-only', action='store_true', help='only check the start in the Overworld')
     scope.add_argument('--restore-backup', action='store_true', help='restore a backup of a factory on another server')
-    with_staging(cli.add('verify-flight', 'verify.flight:verify_flight', 'fly and land a rocket in a client'))
+    with_timeout(with_staging(cli.add('verify-flight', 'verify.flight:verify_flight', 'fly and land a rocket in a client')))
     command = with_staging(cli.add('verify-effects', 'verify.effects:verify_effects', 'capture the visual effects'))
+    with_timeout(command)
     command.add_argument('--only', metavar='NAMES', help='of these effects in EffectGallery, separated by commas')
     command.add_argument('--shaders', choices=('photon', 'off', 'both'), default='photon')
     command = cli.add('verify-logins', 'verify.logins:verify_logins', 'log two clients in on a server')
     command.add_argument('--1080p', dest='full_hd', action='store_true', help='with Full HD windows')
     command.add_argument('--shader', type=Path, metavar='ZIP', help='with this shader pack')
-    command.add_argument('--timeout-scale', type=number, default=1, metavar='N',
-                         help='multiply the startup and session timeouts by N on slower machines')
+    with_timeout(command)
 
     port = 'port.pipeline:port'
     cli.add('port-lang', port, 'convert the texts in localization/')

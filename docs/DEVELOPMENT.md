@@ -115,7 +115,7 @@ exercise all three Chemistry structures after reload.
 
 `verify-logins` uses a server that only listens on this computer. One player reconnects while the other goes on. Nothing touches your own profile. Do not build core meanwhile.
 
-If launching two clients takes several minutes, `verify-logins --timeout-scale 4` gives the server and both clients four times as long to start and finish the session. The checks for individual actions, the factory workload and the required results stay the same.
+When startup takes several minutes, add `--timeout-scale 4` to give `verify-logins` four times as long to start the server and clients and finish the session. The same option extends the three-minute limit per phase of `verify-flight` and the fifteen-minute limit for the whole `verify-effects` gallery. All three default to a scale of one. The checks for individual actions, the factory workload and the required results stay the same.
 
 - `--1080p` takes larger screenshots, at GUI scales 4 and 3.
 - `--shader <ZIP>` turns on a shader pack for one client, for example the staged `client/shaderpacks/photon_v1.4.zip`.

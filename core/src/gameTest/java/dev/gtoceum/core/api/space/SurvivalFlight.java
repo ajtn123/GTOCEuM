@@ -85,6 +85,8 @@ public final class SurvivalFlight {
     public static void powerLift(net.neoforged.neoforge.event.tick.ServerTickEvent.Pre event) {
         if (phase == Phase.ORBIT || phase == Phase.HOME) StationTest.maintainLift(event.getServer().overworld());
     }
+    private static final long PHASE_TIMEOUT = TimeUnit.MINUTES.toNanos(
+            3L * Integer.getInteger("gtoceum.verify.clientTimeoutScale", 1));
     private static long start;
     private static Object lastScreen;
     private static CompletableFuture<Void> setup;
@@ -124,7 +126,7 @@ public final class SurvivalFlight {
                 lastScreen = mc.screen;
                 GtoceumCore.LOGGER.info("Survival flight screen {}", mc.screen);
             }
-            if (System.nanoTime() - start > TimeUnit.MINUTES.toNanos(3))
+            if (System.nanoTime() - start > PHASE_TIMEOUT)
                 throw new IllegalStateException("Timed out in " + phase + " screen=" + mc.screen);
             if (phase == Phase.TITLE) {
                 if (!dev.gtoceum.core.client.menu.OdysseyMenus.isTitle(mc.screen) || mc.getOverlay() != null) return;

@@ -61,7 +61,7 @@ def check_effects(text, screenshots, only, mode, log):
                 'Saved Chemical Plant resumed and delivered both paid orders exactly once')
 
 
-def capture(run, only, mode):
+def capture(run, only, mode, timeout_scale):
     name = 'verify-effects' if mode == 'photon' else 'verify-effects-off'
     with tempfile.TemporaryDirectory(dir=run, prefix='effects-') as folder:
         client = Path(folder) / 'client'
@@ -69,7 +69,8 @@ def capture(run, only, mode):
         set_shader(client, run / 'client/shaderpacks', mode)
         for mod in (client / 'mods').glob('dynamic-fps-*.jar'):
             mod.unlink()  # It slows a client in the background to one frame per second.
-        text = logged(gradle('runClient', f'-Pgame_run_root={folder}', f'-Pverify_effects={only or "true"}'), name)
+        text = logged(gradle('runClient', f'-Pgame_run_root={folder}', f'-Pverify_effects={only or "true"}',
+                             f'-Pverify_clientTimeoutScale={timeout_scale}'), name)
         images = (client / 'screenshots').glob('effect-*.png')
         screenshots = {path.stem.removeprefix('effect-'): path for path in images}
         check_effects(text, screenshots, only, mode, f'local/dev/{name}.log')
@@ -78,7 +79,7 @@ def capture(run, only, mode):
     print(f'{len(screenshots)} effects captured with shaders {mode}')
 
 
-def verify_effects(only=None, shaders='photon', reuse=False, build_local=False):
+def verify_effects(only=None, shaders='photon', reuse=False, build_local=False, timeout_scale=1):
     run = staged_pack(reuse, build_local)
     for mode in ('photon', 'off') if shaders == 'both' else (shaders,):
-        capture(run, only, mode)
+        capture(run, only, mode, timeout_scale)

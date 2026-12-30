@@ -21,13 +21,14 @@ def check_flight(text, log):
             "Survival grid map showed the pilot's powered storage array", 'Survival flight passed')
 
 
-def verify_flight(reuse=False, build_local=False):
+def verify_flight(reuse=False, build_local=False, timeout_scale=1):
     run = staged_pack(reuse, build_local)
     with tempfile.TemporaryDirectory(dir=run, prefix='flight-') as folder:
         client = Path(folder) / 'client'
         copy_client(run, client, 'renderDistance:3', 'simulationDistance:5', 'maxFps:30',
                     folders=('mods', 'config', 'resourcepacks', 'shaderpacks'))
-        text = logged(gradle('runClient', f'-Pgame_run_root={folder}', '-Pverify_flight=true'), 'verify-flight')
+        text = logged(gradle('runClient', f'-Pgame_run_root={folder}', '-Pverify_flight=true',
+                             f'-Pverify_clientTimeoutScale={timeout_scale}'), 'verify-flight')
         check_flight(text, 'local/dev/verify-flight.log')
         for name in SCREENSHOTS:
             screenshot = client / f'screenshots/{name}.png'
