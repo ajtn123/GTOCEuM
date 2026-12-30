@@ -4,6 +4,7 @@ package dev.gtoceum.core;
 import brachy.modularui.value.sync.GenericSyncValue;
 import brachy.modularui.value.sync.ModularSyncManager;
 import brachy.modularui.value.sync.PanelSyncManager;
+import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableFluidTank;
@@ -98,6 +99,15 @@ final class SteamCrackerTest {
         bath.tank.setFluidInTank(0, GTMaterials.Zinc.getFluid(1000));
         steam.setFluidInTank(0, GTMaterials.Steam.getFluid(24000));
         feed.setFluidInTank(0, GTMaterials.Naphtha.getFluid(3000));
+        // Even a single charge needs two outlets at this temperature. Reject it before paying.
+        outlets.getFirst().setFluidInTank(0, GTMaterials.Water.getFluid(1));
+        logic.findAndHandleRecipe();
+        var full = Component.translatable("gtceu.recipe_logic.insufficient_out").append(": ")
+                .append(FluidRecipeCapability.CAP.getName());
+        helper.assertTrue(logic.isIdle() && feed.getFluidInTank(0).getAmount() == 3000 &&
+                        steam.getFluidInTank(0).getAmount() == 24000 && full.equals(logic.getBestFailureReason()),
+                "A blocked outlet must identify the missing fluid capacity before payment, got " + logic.getBestFailureReason());
+        outlets.getFirst().setFluidInTank(0, FluidStack.EMPTY);
         logic.findAndHandleRecipe();
         helper.assertTrue(bath.temperature() == 693 && cracker.getMaxParallels() == 2 && logic.isWorking() &&
                 logic.getLastRecipe().parallels == 2 && feed.getFluidInTank(0).getAmount() == 1000,
