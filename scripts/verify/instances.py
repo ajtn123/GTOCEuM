@@ -28,6 +28,8 @@ def copy_client(run, client, *options, folders=('mods', 'config', 'resourcepacks
         shutil.copytree(run / 'client' / folder, client / folder)
     # Errors while loading still stop the client. Warnings stay in the log.
     (client / 'config/neoforge-client.toml').write_text('showLoadWarnings = false\n')
+    # The development widget inspector would cover the controls in player screenshots.
+    (client / 'config/modularui.toml').write_text('[dev]\ndebugUI = false\n')
     lines = [(PACK / 'options.txt').read_text().rstrip(), 'onboardAccessibility:false', 'pauseOnLostFocus:false',
              *options]
     (client / 'options.txt').write_text('\n'.join(lines) + '\n')

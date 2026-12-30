@@ -57,6 +57,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.List;
@@ -208,6 +209,11 @@ public final class EffectGallery {
     private static boolean done;
 
     @SubscribeEvent
+    public static void rendered(RenderFrameEvent.Post event) {
+        if (reactorCheck != null) reactorCheck.rendered();
+    }
+
+    @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
         if (done) return;
         var mc = Minecraft.getInstance();
@@ -218,6 +224,7 @@ public final class EffectGallery {
             if (screenshot != null) {
                 // The screenshot writer runs asynchronously. Keep the last frame alive until it finishes.
                 if (!screenshot.isDone()) return;
+                if (reactorCheck != null && !reactorCheck.finish(mc, subject)) return;
                 if (restart != null && !restart.resume(mc, subject)) return;
                 screenshot = null;
                 if (SHOTS.get(at).name.startsWith("window_")) mc.player.closeContainer();
@@ -291,7 +298,7 @@ public final class EffectGallery {
             // Terrain rebuilds can restart the settling timer. Open each synced panel only once.
             if (reactor) {
                 if (reactorCheck == null) {
-                    reactorCheck = new ChemistryJeiClient.ReactorCheck();
+                    reactorCheck = new ChemistryJeiClient.ReactorCheck(mc, subject);
                     serve(mc, true, false);
                 }
                 if (!reactorCheck.ready(mc, subject)) return;

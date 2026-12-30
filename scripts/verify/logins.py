@@ -86,7 +86,6 @@ def prepare_client(run, client, name, full_hd, shader):
         (config / 'iris.properties').write_text(f'shaderPack={shader.name}\nenableShaders=true\n')
     if name == 'GridWest':
         (config / 'gtceu-client.toml').write_text('[client.ui]\nanimationTime = 375\n')
-    (config / 'modularui.toml').write_text('[dev]\ndebugUI = false\n')  # Players do not see the widget inspector.
 
 
 def play(run, root, full_hd, shader, timeout_scale=1):

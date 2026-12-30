@@ -3872,6 +3872,11 @@ public final class MachinePortTest {
             OrbitalComputing.Pair components, boolean extended) {
         var controller = (MultiblockControllerMachine) MetaMachine.getMachine(level, posController);
         if (controller == null) throw new IllegalStateException("The controller must place at " + posController);
+        if (controller instanceof cc.aoii.chemistry.machine.LargeReactorMachine reactor) {
+            // The generic preview cannot select the single coil and all the ports of the lined vessel.
+            LargeReactorTest.assemble(reactor, GTValues.HV, true);
+            return reactor;
+        }
         if (definition == MultiBlockD.NYARLATHOTEPS_TENTACLE.get() ||
                 definition == MultiBlockC.NANITES_INTEGRATED_PROCESSING_CENTER.get() ||
                 definition == MultiBlockC.POLYMER_TWISTING_MODULE.get()) controller.setFrontFacing(Direction.NORTH);

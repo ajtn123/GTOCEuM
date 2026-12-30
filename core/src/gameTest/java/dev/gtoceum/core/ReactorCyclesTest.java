@@ -133,7 +133,7 @@ final class ReactorCyclesTest {
     }
 
     private static void gas(GameTestHelper h, LargeReactorMachine reactor) {
-        LargeReactorTest.assemble(h, reactor, GTValues.HV, true);
+        LargeReactorTest.assemble(reactor, GTValues.HV, true);
         var logic = (ReactorLogic) reactor.getRecipeLogic();
         var items = LargeReactorTest.bus(reactor, IO.IN).getInventory().storage;
         var in = ports(reactor, IO.IN);

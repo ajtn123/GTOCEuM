@@ -28,6 +28,8 @@ def set_shader(client, shaderpacks, mode):
 
 
 def check_effects(text, screenshots, only, mode, log):
+    if failure := re.search(r'Effect gallery failed(?:\r?\n[^\r\n]+)?', text):
+        raise ValueError(f'{failure[0][:340]}. See {log}')
     captures = re.findall(r'Effect capture (\S+) shaders=(true|false)', text)
     names = {name for name, _ in captures}
     if 'Effect gallery passed' not in text or not names:
@@ -46,9 +48,10 @@ def check_effects(text, screenshots, only, mode, log):
         require(text, log, 'Chemistry JEI layouts and costs passed for seven categories and twelve recipes')
     reactors = names & {'window_reactor_ulv', 'window_reactor_lv', 'window_reactor_large'}
     if reactors:
+        quotes = re.findall(r'Reactor at (.+?) held the paid batch and displayed ', text)
         positions = re.findall(r'Reactor at (.+?) applied 320 K, 300 kPa and reset on both sides', text)
-        if len(positions) != len(reactors) or len(set(positions)) != len(reactors):
-            raise ValueError(f'Expected one synchronized edit and reset for each of {sorted(reactors)}. See {log}')
+        if quotes != positions or len(positions) != len(reactors) or len(set(positions)) != len(reactors):
+            raise ValueError(f'Expected one synchronized quote and reset for each of {sorted(reactors)}. See {log}')
     if 'window_chemical_plant' in names:
         require(text, log, 'PLANT chamber B lock, ports and preview passed')
     if 'window_chemical_complex' in names:

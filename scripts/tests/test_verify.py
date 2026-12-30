@@ -6,12 +6,25 @@ from pathlib import Path
 from unittest.mock import patch
 
 import dev
-from verify import effects, flight, logins
+from verify import effects, flight, instances, logins
 from verify.flight import check_flight
 from verify.gametests import check_results
 
 
-class ClientTimeoutTests(unittest.TestCase):
+class ClientTests(unittest.TestCase):
+    def test_only_the_disposable_client_disables_the_widget_inspector(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(instances, 'PACK', Path(folder)):
+            stage = Path(folder) / 'stage'
+            client = Path(folder) / 'test'
+            (Path(folder) / 'options.txt').write_text('guiScale:2\n')
+            config = Path('config/modularui.toml')
+            original = stage / 'client' / config
+            original.parent.mkdir(parents=True)
+            original.write_text('[dev]\ndebugUI = true\n')
+            instances.copy_client(stage, client, folders=('config',))
+            self.assertIn('debugUI = false', (client / config).read_text())
+            self.assertIn('debugUI = true', original.read_text())
+
     def test_limit_reaches_the_selected_client(self):
         for module in (effects, flight):
             command = 'verify-' + module.__name__.split('.')[-1]
@@ -57,7 +70,8 @@ class EffectTests(unittest.TestCase):
                  'window_chemical_plant', 'window_chemical_complex', 'window_plant_restart']
         captures = [f'Effect capture {name} shaders=false' for name in names] + ['Effect gallery passed']
         actions = ['Chemistry JEI layouts and costs passed for seven categories and twelve recipes',
-                   *(f'Reactor at {pos} applied 320 K, 300 kPa and reset on both sides' for pos in range(3)),
+                   *(f'Reactor at {pos} held the paid batch and displayed [quote]\n'
+                     f'Reactor at {pos} applied 320 K, 300 kPa and reset on both sides' for pos in range(3)),
                    'PLANT chamber B lock, ports and preview passed',
                    'COMPLEX chamber I lock, ports and preview passed',
                    'Plant pressure, vacuum and chamber routing passed',
@@ -72,6 +86,11 @@ class EffectTests(unittest.TestCase):
                 effects.check_effects(text.replace(action, ''), names, None, 'off', 'test.log')
         with self.assertRaisesRegex(ValueError, 'synchronized'):
             effects.check_effects(text.replace(actions[1], actions[2]), names, None, 'off', 'test.log')
+        with self.assertRaisesRegex(ValueError, 'synchronized'):
+            effects.check_effects(text.replace('at 1 held', 'at 4 held'), names, None, 'off', 'test.log')
+        with self.assertRaisesRegex(ValueError, 'does not form'):
+            effects.check_effects('Effect gallery failed\r\nIllegalStateException: reactor does not form',
+                                  [], None, 'off', 'test.log')
         # A filtered run needs only the one action it was asked to exercise.
         effects.check_effects('\n'.join([captures[1], actions[1], captures[-1]]), names[1:2], names[1], 'off', 'test.log')
 

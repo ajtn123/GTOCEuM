@@ -15,16 +15,21 @@ import brachy.modularui.widgets.textfield.TextFieldWidget;
 import cc.aoii.chemistry.Chemistry;
 import cc.aoii.chemistry.machine.ChamberProgram;
 import cc.aoii.chemistry.machine.ChamberRecipeLogic;
+import cc.aoii.chemistry.machine.LargeReactorMachine;
 import cc.aoii.chemistry.machine.ProcessMachines;
 import cc.aoii.chemistry.machine.ReactorLogic;
 import cc.aoii.chemistry.material.IndustrialGases;
+import cc.aoii.chemistry.material.InorganicCompounds;
 import cc.aoii.chemistry.reaction.OperatingWindow.Cost;
 import cc.aoii.chemistry.reaction.OperatingWindow.Limit;
 import cc.aoii.chemistry.reaction.OperatingWindow.Point;
+import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.machine.SimpleTieredMachine;
 import com.gregtechceu.gtceu.api.machine.feature.IRecipeLogicMachine;
+import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.recipe.gui.GTRecipeViewerWidget;
@@ -66,18 +71,80 @@ final class ChemistryJeiClient {
 
     /** Wait for the actual reactor and both text fields to agree at each step. */
     static final class ReactorCheck {
-        private enum Step { OPEN, INITIAL, EDITED, RESET }
+        private enum Step { OPEN, INITIAL, EDITED, RENDER, CAPTURE, RESET }
 
         private static final List<String> DEFAULTS = List.of("0", "0");
         private static final List<String> TARGETS = List.of("320", "300");
+        private static final String KEY = "gregtech_chemistry.reactor.";
+        private final CompletableFuture<Boolean> fixed;
         private Step step = Step.OPEN;
         private int waited;
         private CompletableFuture<List<String>> read;
         private List<String> serverValues, clientValues;
+        private List<String> rows;
+
+        ReactorCheck(Minecraft mc, BlockPos subject) {
+            var server = mc.getSingleplayerServer();
+            fixed = server.submit(() -> start(MetaMachine.getMachine(server.overworld(), subject)));
+        }
+
+        /** Hold a real paid batch while the player edits the next quote. ULV uses a fixed recipe. */
+        private static boolean start(MetaMachine machine) {
+            boolean fixed = machine.getDefinition() == GTOMachines.ULV_CHEMICAL_REACTOR[ULV].get();
+            var gas = GTMaterials.NitrogenDioxide.getFluid(2000);
+            if (machine instanceof LargeReactorMachine reactor) {
+                LargeReactorTest.bus(reactor, IO.IN).getInventory().storage.setStackInSlot(0, IntCircuitBehaviour.stack(2));
+                LargeReactorTest.ports(reactor, IO.IN).getFirst().tank.setFluidInTank(0, gas);
+                reactor.getEnergyContainer().changeEnergy(reactor.getEnergyContainer().getEnergyCapacity());
+            } else {
+                var single = (SimpleTieredMachine) machine;
+                single.importItems.setStackInSlot(0, fixed ?
+                        ChemicalHelper.get(TagPrefix.dust, InorganicCompounds.CalciumCarbide, 3) : IntCircuitBehaviour.stack(2));
+                single.importFluids.setFluidInTank(0, fixed ? GTMaterials.Water.getFluid(2000) : gas);
+                single.energyContainer.changeEnergy(single.energyContainer.getEnergyCapacity());
+            }
+            var logic = (ReactorLogic) ((IRecipeLogicMachine) machine).getRecipeLogic();
+            logic.setRecipeLocked(true);
+            logic.findAndHandleRecipe();
+            String expected = fixed ? "acetylene" : ChamberPanelFixture.RECIPE;
+            if (!logic.isWorking() || logic.getLockedRecipe() == null ||
+                    !logic.getLockedRecipe().id.getPath().endsWith("/" + expected))
+                throw new AssertionError("Cannot start " + expected + " in " + machine.getDefinition().getId() +
+                        " " + logic.getBestFailureReason());
+            logic.setStatus(RecipeLogic.Status.SUSPEND);
+            return fixed;
+        }
+
+        private boolean quoted(ModularPanel<?> panel) {
+            rows = panelRows(panel);
+            if (fixed.join()) return rows.contains(label(KEY + "fixed"));
+            boolean edited = step == Step.EDITED;
+            return rows.contains(label(KEY + "current", 293, 600)) &&
+                    rows.contains(label(KEY + "forward", edited ? 320 : 293, edited ? 300 : 600)) &&
+                    rows.contains(label("gregtech_chemistry.vessel.preview", edited ? 870 : 640, edited ? 20 : 30));
+        }
+
+        // Several client ticks can run between frames. Wait for the actual edited price to be drawn.
+        void rendered() {
+            if (step == Step.RENDER) step = Step.CAPTURE;
+        }
+
+        boolean finish(Minecraft mc, BlockPos subject) {
+            if (step == Step.CAPTURE) {
+                var ui = ((IMuiScreen) mc.screen).screen();
+                press(ui.getPanelManager().getOpenPanel("reactor_settings"), label(KEY + "defaults"));
+                step = Step.RESET;
+                return false;
+            }
+            return ready(mc, subject);
+        }
 
         boolean ready(Minecraft mc, BlockPos subject) {
             if (++waited > 400) throw new AssertionError("Reactor settings stalled at " + step +
-                    ", server " + serverValues + ", fields " + clientValues + " in " + mc.screen);
+                    ", server " + serverValues + ", fields " + clientValues + ", rows " + rows + " in " + mc.screen);
+            if (step == Step.CAPTURE || step == Step.RENDER) return step == Step.CAPTURE;
+            if (!fixed.isDone()) return false;
+            fixed.join();
             if (!(mc.screen instanceof IMuiScreen wrapper)) return false;
             var ui = wrapper.screen();
             var panel = ui.getPanelManager().getOpenPanel("reactor_settings");
@@ -105,7 +172,7 @@ final class ChemistryJeiClient {
             serverValues = read.join();
             read = null;
             var expected = step == Step.EDITED ? TARGETS : DEFAULTS;
-            if (!serverValues.equals(expected) || !clientValues.equals(expected)) return false;
+            if (!serverValues.equals(expected) || !clientValues.equals(expected) || !quoted(panel)) return false;
             if (step == Step.INITIAL) {
                 for (int i = 0; i < fields.size(); i++) {
                     fields.get(i).setText(TARGETS.get(i));
@@ -113,8 +180,8 @@ final class ChemistryJeiClient {
                 }
                 step = Step.EDITED;
             } else if (step == Step.EDITED) {
-                press(panel, label("gregtech_chemistry.reactor.defaults"));
-                step = Step.RESET;
+                GtoceumCore.LOGGER.info("Reactor at {} held the paid batch and displayed {}", subject, rows);
+                step = Step.RENDER;
             } else {
                 GtoceumCore.LOGGER.info("Reactor at {} applied 320 K, 300 kPa and reset on both sides", subject);
                 return true;
@@ -144,14 +211,14 @@ final class ChemistryJeiClient {
             if (ticks % 20 == 0) press(ui.getMainPanel(), "A");
             return false;
         }
-        var rows = chamberRows(panel);
+        var rows = panelRows(panel);
         return rows.contains(label("gtoceum_core.chamber.locked", ChamberPanelFixture.RECIPE.replace('_', ' ')))
                 && rows.contains(label("gtoceum_core.chamber.gas_needed", 1000))
                 && rows.contains(label("gtoceum_core.chamber.job_cost", 2, 640, "38400"))
                 && rows.stream().anyMatch(row -> row.endsWith(label("gtoceum_core.chamber.point", 293, 600)));
     }
 
-    private static List<String> chamberRows(ModularPanel<?> panel) {
+    private static List<String> panelRows(ModularPanel<?> panel) {
         return WidgetTree.flatStreamBFS(panel).filter(TextWidget.class::isInstance)
                 .map(TextWidget.class::cast).filter(TextWidget::isEnabled)
                 .map(row -> row.getKey().getString()).toList();
@@ -184,7 +251,7 @@ final class ChemistryJeiClient {
             }
             var panel = ui.getPanelManager().getOpenPanel("chemical_chamber_" + fixture.slot);
             if (panel == null) return false;
-            var rows = chamberRows(panel);
+            var rows = panelRows(panel);
             String title = label(KEY + "title", letter, Component.translatable("color.minecraft." + fixture.color.getName()));
             String automatic = label(KEY + "automatic");
             String locked = label(KEY + "locked", ChamberPanelFixture.RECIPE.replace('_', ' '));
@@ -267,6 +334,9 @@ final class ChemistryJeiClient {
     }
 
     static void show() {
+        ControllerModels.check(Minecraft.getInstance(), false, true);
+        GtoceumCore.LOGGER.info("Checked {} fluid models with AE2 and Chemistry",
+                ControllerModels.fluids(Minecraft.getInstance()).size());
         catalysts(GTRecipeTypes.CHEMICAL_RECIPES, GTOMachines.ULV_CHEMICAL_REACTOR[ULV], GTMachines.CHEMICAL_REACTOR[LV]);
         catalysts(GTRecipeTypes.LARGE_CHEMICAL_RECIPES, GTMultiMachines.LARGE_CHEMICAL_REACTOR,
                 MultiBlockA.CHEMICAL_PLANT, MultiBlockA.CHEMICAL_COMPLEX);

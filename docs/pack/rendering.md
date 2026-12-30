@@ -148,11 +148,21 @@ For a focused comparison, use `.\dev.ps1 verify-effects --shaders both --only "s
 
 ### Chemistry windows
 
-Run `uv run scripts/dev.py verify-effects --shaders off --only window_chemical_plant,window_chemical_complex` after loading the local development environment. The gallery forms both machines in a fresh flat world. It pauses the chambers, sets circuit 2 and fills each inlet with 2,000 mB of nitrogen dioxide.
+After loading the [local environment](../DEVELOPMENT.md#setup), run the gallery in a fresh flat world.
+
+```bash
+uv run scripts/dev.py verify-effects --shaders off --only window_chemistry_jei,window_reactor_ulv,window_reactor_lv,window_reactor_large,window_chemical_plant,window_chemical_complex,window_plant_restart
+```
+
+The JEI check reads twelve recipes in seven categories. The three reactor windows each edit the next charge to 320 K and 300 kPa and then reset both controls. The ULV acetylene recipe has fixed conditions. At LV and in the lined Large Chemical Reactor, the paused charge must stay at 293 K and 600 kPa. The quote for the next charge should change from 640 ticks at 30 EU/t to 870 ticks at 20 EU/t before overclocking, then return to the original quote.
+
+The gallery pauses the Plant and Complex, sets circuit 2 and fills each inlet with 2,500 mB of nitrogen dioxide. Both panels should show that a single 2,000 mB charge would leave 500 mB.
 
 The client opens chamber B on the Plant and rear chamber I on the Complex. It locks the matching reaction, clears it and locks it again. At 340 K and 250 kPa the price should change from 640 ticks at 30 EU/t to 960 ticks at 15 EU/t. The two-batch preview should request 300 mB of high-pressure nitrogen. The server checks the edited chamber, all untouched chambers and the remaining feed before the screenshot.
 
-Check the lock and preview for clipping in `local/dev/verify-effects-off-window_chemical_plant.png` and `local/dev/verify-effects-off-window_chemical_complex.png`. The Complex should show a pinned large reactor drawing from chamber A.
+Check the lock and preview for clipping in `local/dev/verify-effects-off-window_chemical_plant.png` and `local/dev/verify-effects-off-window_chemical_complex.png`. The Plant closes its shared inlet. The Complex closes its shared outlet and should show a pinned large reactor drawing from chamber A. Editing the paused machines must leave all 2,500 mB and 10,000 EU in place.
+
+`window_plant_restart` opts into a separate save and reopen check. It unloads the Plant's chunk, reforms the structure, closes the integrated server and opens the same world again. The paused A and blocked B orders must each deliver once when released.
 
 ## Editing artwork
 

@@ -31,8 +31,8 @@ final class LargeReactorTest {
     private LargeReactorTest() {}
 
     /** The gas cycle uses two inlets and two outlets. The MV workshop needs a third inlet for water. */
-    static List<BlockPos> assemble(GameTestHelper h, LargeReactorMachine reactor, int tier, boolean lined) {
-        var level = h.getLevel();
+    static List<BlockPos> assemble(LargeReactorMachine reactor, int tier, boolean lined) {
+        var level = reactor.getLevel();
         reactor.setFrontFacing(Direction.NORTH);
         var front = reactor.getBlockPos();
         var pipe = front.south();
@@ -59,7 +59,7 @@ final class LargeReactorTest {
                 walls.add(pos);
             }
         }
-        form(h, reactor, lined ? 0 : walls.size(), !lined);
+        form(reactor, lined ? 0 : walls.size(), !lined);
         for (var part : reactor.getParts()) {
             if (part instanceof MaintenanceHatchPartMachine hatch) hatch.setMaintenanceProblems((byte) 63);
         }
@@ -69,7 +69,7 @@ final class LargeReactorTest {
     static void check(GameTestHelper h, LargeReactorMachine reactor) {
         var level = h.getLevel();
         var pipe = reactor.getBlockPos().south();
-        var walls = assemble(h, reactor, GTValues.MV, false);
+        var walls = assemble(reactor, GTValues.MV, false);
         h.assertTrue(walls.size() == 15, "The MV factory reserves 15 steel walls and nine ports");
         var logic = (ReactorLogic) reactor.getRecipeLogic();
         bicarbonate(h, reactor, logic);
@@ -118,12 +118,12 @@ final class LargeReactorTest {
                     GTMachines.FLUID_IMPORT_HATCH)[GTValues.HV].get().getBlock();
             level.setBlockAndUpdate(walls.get(i), block.defaultBlockState());
         }
-        form(h, reactor, 0, true);
+        form(reactor, 0, true);
         h.assertTrue(ports(reactor, IO.IN).size() == 5 && ports(reactor, IO.OUT).size() == 3,
                 "The HV factory replaces three wall positions with additional fluid ports");
         reactor.invalidateStructure();
         level.setBlockAndUpdate(pipe, GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get().defaultBlockState());
-        form(h, reactor, 0, false);
+        form(reactor, 0, false);
         h.assertTrue(logic.prepareRecipe(bulk) != null, "The same bulk route must unlock when lined");
         feed.setStackInSlot(0, magnesite.copyWithCount(5));
         logic.findAndHandleRecipe();
@@ -137,13 +137,13 @@ final class LargeReactorTest {
         logic.resetRecipeLogic();
         logic.getSyncDataHolder().deserializeNBT(registry, saved);
         level.setBlockAndUpdate(walls.getFirst(), GTBlocks.CASING_STEEL_SOLID.get().defaultBlockState());
-        form(h, reactor, 1, false);
+        form(reactor, 1, false);
         tick(reactor);
         h.assertTrue(progress > 0 && logic.isWaiting() && logic.getProgress() == progress,
                 "One exposed wall must suspend the saved lined batch");
         reactor.invalidateStructure();
         level.setBlockAndUpdate(walls.getFirst(), GTBlocks.CASING_PTFE_INERT.get().defaultBlockState());
-        form(h, reactor, 0, false);
+        form(reactor, 0, false);
         for (int i = 0; i < 500 && !logic.isIdle(); i++) tick(reactor);
         int delivered = ports(reactor, IO.OUT).stream().map(port -> port.tank.getFluidInTank(0))
                 .filter(stack -> stack.is(GTMaterials.CarbonDioxide.getFluid())).mapToInt(FluidStack::getAmount).sum();
@@ -151,7 +151,7 @@ final class LargeReactorTest {
                         && delivered == 5000, "Relining must resume without new inputs");
     }
 
-    private static List<FluidHatchPartMachine> ports(LargeReactorMachine reactor, IO side) {
+    static List<FluidHatchPartMachine> ports(LargeReactorMachine reactor, IO side) {
         return reactor.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
                 .map(FluidHatchPartMachine.class::cast).filter(port -> port.tank.getHandlerIO() == side).toList();
     }
@@ -187,11 +187,12 @@ final class LargeReactorTest {
         logic.resetRecipeLogic();
     }
 
-    private static void form(GameTestHelper h, LargeReactorMachine reactor, int steelWalls, boolean steelPipe) {
+    private static void form(LargeReactorMachine reactor, int steelWalls, boolean steelPipe) {
         reactor.checkAndFormStructure();
-        h.assertTrue(reactor.isFormed() && reactor.shell().steelWalls() == steelWalls
-                        && reactor.shell().steelPipe() == steelPipe,
-                "Unexpected reactor hardware " + reactor.getDefaultPatternState().getErrors());
+        if (!reactor.isFormed() || reactor.shell().steelWalls() != steelWalls || reactor.shell().steelPipe() != steelPipe) {
+            throw new IllegalStateException("Unexpected reactor hardware " + reactor.shell() +
+                    " at " + reactor.getBlockPos() + " " + reactor.getDefaultPatternState().getErrors());
+        }
         reactor.getEnergyContainer().changeEnergy(reactor.getEnergyContainer().getEnergyCapacity());
     }
 
