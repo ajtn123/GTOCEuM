@@ -13,6 +13,7 @@ import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
 import com.gregtechceu.gtceu.api.capability.recipe.IRecipeHandler;
+import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.SimpleTieredMachine;
@@ -2658,6 +2659,29 @@ public final class MachinePortTest {
         });
     }
 
+    private static PairedReaction rotorPair(GTRecipe plating, GTRecipe hydrogen) {
+        var a = new PairedReaction.Electrode(plating, HalfReaction.decode(
+                plating.data.getCompound(HalfReaction.KEY).orElseThrow()));
+        var b = new PairedReaction.Electrode(hydrogen, HalfReaction.decode(
+                hydrogen.data.getCompound(HalfReaction.KEY).orElseThrow()));
+        return PairedReaction.pair(a, b, IonMembrane.of(GTMaterials.Graphene.get()),
+                GTORecipeTypes.ELECTROPLATING_RECIPES, GTORecipeDataKeys.CONVERTED_ENERGY, false, false);
+    }
+
+    private static void checkRotorBath(GameTestHelper helper, GTRecipe plating, GTRecipe hydrogen) {
+        helper.assertTrue(rotorPair(plating, hydrogen) != null, "A spent bath must carry the unused rotor ions");
+        var undeclared = plating.copy();
+        undeclared.data = plating.data.copy();
+        undeclared.data.remove(PairedReaction.SPENT_ROTOR_BATH);
+        helper.assertTrue(rotorPair(undeclared, hydrogen) == null, "A workpiece cannot silently lose ions");
+        undeclared.data.putString(PairedReaction.SPENT_ROTOR_BATH, "minecraft:water");
+        helper.assertTrue(rotorPair(undeclared, hydrogen) == null, "A declaration must name the actual spent bath");
+        var missing = plating.copy();
+        missing.outputs.remove(FluidRecipeCapability.CAP);
+        helper.assertTrue(rotorPair(missing, hydrogen) == null && rotorPair(plating, hydrogen) != null,
+                "Removing the spent output invalidates only that copy");
+    }
+
     private static void checkElectrochemistry(GameTestHelper helper) {
         var halves = helper.getLevel().recipeAccess().recipeMap().byType(GTORecipeTypes.ELECTROPLATING_RECIPES.get());
         var coatings = halves.stream().map(holder -> holder.value())
@@ -2670,6 +2694,8 @@ public final class MachinePortTest {
                 "Load " + standard + " standard electroplating halves and every generated rotor coating");
         var plating = coatings.stream().filter(recipe ->
                 recipe.id.getPath().endsWith("/electroplate_steel_bronze_turbine_rotor")).findFirst().orElseThrow();
+        checkRotorBath(helper, plating, halves.stream().map(holder -> holder.value())
+                .filter(r -> r.id.getPath().endsWith("/hydrogen_oxidation")).findFirst().orElseThrow());
         var plain = GTItems.TURBINE_ROTOR.asStack();
         var rotor = TurbineRotorBehaviour.getBehaviour(plain);
         var selector = ItemRecipeCapability.CAP.of(plating.getInputContents(ItemRecipeCapability.CAP).getFirst().content());

@@ -7,6 +7,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes: Resolve registered parts on reload. Reserve circuit 5 for bases before superconductor finishing.
 // Lathe gem-less lens materials, as GTO does, since Modern only lathes gems.
+// Declare unused rotor ions in the existing spent bath without adding a separate output.
 package dev.gtoceum.core.common.recipe;
 
 import com.gregtechceu.gtceu.api.GTValues;
@@ -29,6 +30,8 @@ import cc.aoii.chemistry.electrochemistry.ElectrolyteType;
 import cc.aoii.chemistry.electrochemistry.HalfReaction;
 import cc.aoii.chemistry.electrochemistry.IonAmount;
 import cc.aoii.chemistry.electrochemistry.Ions;
+import cc.aoii.chemistry.electrochemistry.PairedReaction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
@@ -172,6 +175,7 @@ public final class MaterialParts {
                 ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id(
                                 "electroplate_" + base.getName() + "_" + coat.getName() + "_turbine_rotor"))
                         .addData(HalfReaction.KEY, HalfReaction.encode(ElectrolyteType.WATER, new IonAmount(Ions.ANIMIUM, 2)))
+                        .addData(PairedReaction.SPENT_ROTOR_BATH, BuiltInRegistries.FLUID.getKey(waste.getFluid()).toString())
                         .inputItems(DataComponentIngredient.of(true, plain)).inputItems(plates)
                         .inputFluids(GTMaterials.DistilledWater, 1000).inputFluids(electrolyte, 250)
                         .outputItems(coated).outputFluids(waste.getFluid(1000))

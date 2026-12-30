@@ -16,6 +16,7 @@ import com.gregtechceu.gtceu.api.recipe.gui.GTRecipeViewerWidget;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
 import cc.aoii.chemistry.electrochemistry.HalfReaction;
 import cc.aoii.chemistry.electrochemistry.Ions;
+import cc.aoii.chemistry.electrochemistry.PairedReaction;
 import dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
@@ -125,10 +126,16 @@ public final class RecipeDetails {
         var electrolyte = Component.translatable("gregtech_chemistry.ions.electrolyte",
                 Component.translatable("gregtech_chemistry.ions." + half.electrolyte().name()));
         String charge = (half.charge() > 0 ? "+" : "") + half.charge();
+        var pairing = tip(label("pairing"));
+        if (recipe.data.contains(PairedReaction.SPENT_ROTOR_BATH)) {
+            pairing.addLine(Text.comp(label("rotor_bath")));
+        } else if (hasChargeData(recipe)) {
+            pairing.addLine(Text.comp(label("stored_charge")));
+        }
         var summary = Flow.row().coverChildren().childPadding(7)
                 .child(line(RecipeMark.BATH, electrolyte, 119))
                 .child(line(RecipeMark.CHARGE, label("charge", charge), 84))
-                .tooltip(tip(label("pairing")));
+                .tooltip(pairing);
         var panel = Flow.col().width(216).coverChildrenHeight().horizontalCenter().childPadding(3)
                 .child(ingredients).child(summary)
                 .child(Flow.row().coverChildren().childPadding(6)

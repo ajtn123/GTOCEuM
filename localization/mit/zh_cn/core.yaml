@@ -169,6 +169,8 @@ gtoceum_core:
     pulse_fluid: 每 %2$s 刻消耗 %1$s mB
     charge: 电荷量 %s
     pairing: 选择电解质相同、电荷相反的两个半反应。隔膜须允许所需离子通过。
+    rotor_bath: 与氢气或盐水配对时，每个转子的废液中会留有 2 个灵铵离子和 2 个 H⁺ 或 2 个 Na⁺。
+    stored_charge: 隔膜效率决定储存的电荷量。多余的离子留在已充电的电解液中。
     fuel_energy: 燃料能量 %s EU
     charge_density: 储能密度 %s EU/mB
     ion_in: 所需离子

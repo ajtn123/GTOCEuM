@@ -186,7 +186,7 @@ For a first run, split 1,000 mB of water in an Electrolyzer. Put the resulting 2
 
 The two chlorine programs take the same gas. Sodium selects the molten-salt program and needs a cation membrane. Hydrogen selects the aqueous program. For metal plating, supply the matching workpiece on the opposite side. Two rhodium plates supply one batch of palladium plating. If hydrogen drives a turbine rotor coating, supply 2,000 mB per rotor.
 
-The charges set the smallest whole batches. Each side supplies the ions the other requests. Surplus ions combine into water, hydrochloric acid, salt or sodium hydroxide, in that order. A Parallel Hatch allows more batches. The membrane's material changes time and EU/t. The [electrode guide](../../mods/gregtech-chemistry/README.md#pairing-electrodes) covers organic feeds and salt recovery. The `gto_electrochemistry` test exercises the bath.
+The charges set the smallest whole batches. Each side supplies the ions the other requests. Surplus ions combine into water, hydrochloric acid, salt or sodium hydroxide, in that order. On a rotor driven by hydrogen or brine, the 1,000 mB spent bath retains two Animium ions and two H⁺ or Na⁺ ions. Removing that outlet blocks the job. The membrane's material changes time and EU/t. A Parallel Hatch allows more batches. The [electrode guide](../../mods/gregtech-chemistry/README.md#pairing-electrodes) covers organic feeds and salt recovery. The `gto_electrochemistry` test exercises the bath.
 
 **Giant electrochemical workstation.** It needs the research Laser Reaction Condition Control. In plating mode it pools all input hatches. Parallels double per 900 K of coil temperature, from four with Cupronickel. In electrolyzer mode it runs GregTech's recipes without a membrane. A Thread Hatch runs several recipes at once: 4 at UV, twice as many per tier, up to 256 at MAX. It needs a Parallel Hatch of its own tier. Changing the mode only affects new recipes. Test: `gto_electrochemical_workstation`.
 
@@ -201,6 +201,11 @@ must fill at least 1 mB of electrolyte. If the smallest whole batch exceeds a st
 limit, the cell skips it without taking feed or wearing the membrane. For example, natural
 gas with graphene and antimatter electrolyte would return over six billion mB of water.
 Try a less dense electrolyte.
+
+Membrane efficiency changes the charge stored in the electrolyte. For example, a
+105% membrane pairs 20 units of positive charge with 21 hydroxide ions. With
+hydrogen as the only positive ion, 20 water units form and the extra hydroxide
+stays in the charged electrolyte. The machine gives no extra water for that ion.
 
 Switch to discharge while idle. Each run takes 200 mB of charged electrolyte and returns
 190 mB spent over 200 ticks. Use an output hatch rated for the full discharge rate. The

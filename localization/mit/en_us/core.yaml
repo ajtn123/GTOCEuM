@@ -169,6 +169,8 @@ gtoceum_core:
     pulse_fluid: "%s mB every %s ticks"
     charge: Charge %s
     pairing: Pair opposite charges in the same electrolyte. The membrane must pass the required ions.
+    rotor_bath: With hydrogen or brine, the spent bath retains 2 Animium ions and 2 H⁺ or 2 Na⁺ per rotor.
+    stored_charge: Membrane efficiency sets the stored charge. Excess ions stay in the charged electrolyte.
     fuel_energy: Fuel energy %s EU
     charge_density: Storage density %s EU/mB
     ion_in: Required ions
