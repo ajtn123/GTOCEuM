@@ -138,7 +138,9 @@ and fluid models on joining. The returning player repeats those checks after
 recipe synchronization and again after reconnecting. The mounted terminal must
 stay open during each check. The [server](../core/src/gameTest/java/dev/gtoceum/core/api/space/MultiplayerFactory.java)
 keeps the optical array running, unloads the remote connector and Chemical Plant
-together, then checks the original orders on a new controller.
+together, then checks the original orders on a new controller. It recharges
+the two dense cells every 100 successful transfers and records that energy
+separately. It leaves both cells alone while the remote chunk is unloaded.
 
 Before the clients join, `verify-logins` generates the terrain at spawn, both workshops, the power towers and both ends of the connector. It releases those chunks so the Plant can still unload during the test.
 

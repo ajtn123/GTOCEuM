@@ -61,6 +61,17 @@ public final class ConnectorTest {
         return connector(level, REMOTE).getMainNode();
     }
 
+    /** Only call after a successful transfer. Looking up either cell during unload can pull its chunk back in. */
+    public static double recharge(ServerLevel level) {
+        double supplied = 0;
+        for (var pos : new BlockPos[]{HOME, REMOTE}) {
+            var cell = (EnergyCellBlockEntity) level.getBlockEntity(pos.below());
+            double missing = cell.getAEMaxPower() - cell.getAECurrentPower();
+            supplied += missing - cell.injectAEPower(missing, Actionable.MODULATE);
+        }
+        return supplied;
+    }
+
     public static void throughput(ServerLevel level, int round) {
         var done = new CompletableFuture<Void>();
         Consumer<ServerTickEvent.Post> sample = new Consumer<>() {
@@ -91,7 +102,9 @@ public final class ConnectorTest {
             throw new IllegalStateException("ExtendedAE link failed on round " + round + ": " + a.isConnected()
                     + "/" + b.isConnected() + " peers " + a.getOtherSide() + "/" + b.getOtherSide()
                     + " nodes " + a.getMainNode().isReady() + "/" + b.getMainNode().isReady()
-                    + " ticking " + ticking(level) + " frequencies " + a.getFrequency() + "/" + b.getFrequency());
+                    + " ticking " + ticking(level) + " frequencies " + a.getFrequency() + "/" + b.getFrequency()
+                    + " same grid " + (a.getGridNode().getGrid() == b.getGridNode().getGrid())
+                    + " powered " + a.getGridNode().isPowered() + "/" + b.getGridNode().isPowered());
         var inventory = a.getGridNode().getGrid().getStorageService().getInventory();
         var source = IActionSource.empty();
         if (inventory.extract(KEY, Long.MAX_VALUE, Actionable.MODULATE, source) != (round == 0 ? 0 : 4096)

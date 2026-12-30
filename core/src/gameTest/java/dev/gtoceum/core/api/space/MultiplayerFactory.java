@@ -41,6 +41,7 @@ public final class MultiplayerFactory {
     private ChemicalPlantMachine original;
     private int ticks, transfers, placedAt, unloadedAt, reloadedAt, loadedTicks;
     private long paid;
+    private double connectorPower;
     private boolean verified;
 
     public MultiplayerFactory(ServerLevel level) {
@@ -109,7 +110,10 @@ public final class MultiplayerFactory {
         loadedTicks++;
         if (remote == null || ticks - placedAt < 50) return;
         if (unloadedAt == 0 || reloadedAt != 0 && ticks - reloadedAt >= 50) {
-            ConnectorTest.transfer(level, transfers++);
+            ConnectorTest.transfer(level, transfers);
+            // While clients build JEI and reload data the link can outlive two full dense cells.
+            // Supply the same batteries only while connected. Leave the remote drive and Plant untouched.
+            if (++transfers % 100 == 0) connectorPower += ConnectorTest.recharge(level);
         } else if (reloadedAt == 0 && !remote.isReady() && original.isRemoved()
                 && level.getChunkSource().getChunkNow(100, 100) == null) {
             ConnectorTest.disconnected(level);
@@ -133,10 +137,12 @@ public final class MultiplayerFactory {
         if (ticks - unloadedAt > 900 && reloadedAt == 0) throw new IllegalStateException("Connector chunk stayed loaded");
         if (reloadedAt == 0 || ticks - reloadedAt < 80 || loadedTicks < 2400 || transfers < 1600) return false;
         if (paid <= 0) throw new IllegalStateException("Optical consumer received no ME energy");
+        if (!(connectorPower > 0)) throw new IllegalStateException("Connector cells received no recharge");
         if (!original.isRemoved() || MetaMachine.getMachine(level, PLANT) == original)
             throw new IllegalStateException("Remote Plant did not unload with the connector");
         PlantRecoveryTest.verify(level, PLANT, true);
         GtoceumCore.LOGGER.info("Multiplayer Chemical Plant delivery passed after reload and reconnect");
+        GtoceumCore.LOGGER.info("Multiplayer connector recharge {} AE", connectorPower);
         GtoceumCore.LOGGER.info("Multiplayer optical load passed: {} ticks at {} CWU/t, {} EU, {} connector transfers",
                 loadedTicks, CAPACITY, paid, transfers);
         verified = true;
