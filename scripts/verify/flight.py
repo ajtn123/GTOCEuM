@@ -27,6 +27,9 @@ def check_frames(text, log):
     rendered = re.findall(r'Flight rendered (\S+) on (\S+)', text)
     if rendered != [(name, screens.get(name, 'HUD')) for name in SCREENSHOTS]:
         raise ValueError(f'Expected each flight screen to render in order before capture. Got {rendered}. See {log}')
+    warning = text.find('Flight received Saturn Ring warning')
+    if not text.index('Flight rendered earth-stock') < warning < text.index('Flight rendered earth-warning'):
+        raise ValueError(f'Missing Saturn Ring warning before the flight screenshot. See {log}')
 
 
 def verify_flight(reuse=False, build_local=False, timeout_scale=1, shaders='staged'):

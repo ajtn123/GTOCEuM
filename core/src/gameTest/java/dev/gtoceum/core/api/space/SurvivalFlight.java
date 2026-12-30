@@ -11,6 +11,7 @@ import dev.gtoceum.core.MachinePortTest;
 import dev.gtoceum.core.ae.NetworkTest;
 import dev.gtoceum.core.client.StarMapScreen;
 import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
+import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.input.KeyEvent;
@@ -35,8 +36,11 @@ import net.minecraft.world.phys.HitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import org.exodusstudio.stellaris.common.data.PlanetsData;
 import org.exodusstudio.stellaris.common.entities.vehicles.LanderEntity;
 import org.exodusstudio.stellaris.common.entities.vehicles.RocketEntity;
@@ -110,14 +114,32 @@ public final class SurvivalFlight {
     private static Object lastScreen;
     private static String pendingShot;
     private static boolean frameReady;
+    private static boolean ringWarning, warningDrawn;
+    private static CameraType previousCamera;
     private static CompletableFuture<Void> setup;
+
+    // The server can finish the shelter check before the message reaches the pilot.
+    @SubscribeEvent
+    public static void warning(ClientChatReceivedEvent.System event) {
+        if (phase != Phase.WARNING || !event.isOverlay()) return;
+        var expected = Component.translatable("gtoceum_core.space.hazard_ring");
+        ringWarning = event.getMessage().getString().equals(expected.getString());
+        if (ringWarning) GtoceumCore.LOGGER.info("Flight received Saturn Ring warning");
+    }
+
+    @SubscribeEvent
+    public static void warningLayer(RenderGuiLayerEvent.Post event) {
+        if ("earth-warning".equals(pendingShot) && event.getName().equals(VanillaGuiLayers.OVERLAY_MESSAGE))
+            warningDrawn = ringWarning;
+    }
 
     // A slow client may run several ticks, open a screen and close it between two frames.
     @SubscribeEvent
     public static void rendered(RenderFrameEvent.Post event) {
         if (pendingShot == null) return;
         var mc = Minecraft.getInstance();
-        frameReady = mc.screen == lastScreen && mc.getOverlay() == null;
+        frameReady = mc.screen == lastScreen && mc.getOverlay() == null && (phase != Phase.WARNING || warningDrawn);
+        warningDrawn = false;
     }
 
     // Keep flight and exposure damage observable without random attacks during descent.
@@ -243,6 +265,7 @@ public final class SurvivalFlight {
             switch (phase) {
                 case WARNING, ORBIT -> {
                     boolean up = phase == Phase.WARNING;
+                    if (up && !ringWarning) return;
                     if (!up && mc.level.dimension() != SpaceBody.EARTH.orbit()) return;
                     if (!up) {
                         pilot.lookAt(EntityAnchorArgument.Anchor.EYES, StationTest.LIFT_TOP.east().getCenter());
@@ -318,6 +341,9 @@ public final class SurvivalFlight {
                     altitude = rocket.getY();
                     captured = false;
                     health = pilot.getHealth();
+                    // From inside the rocket both ascent captures can show only the cabin wall.
+                    previousCamera = mc.options.getCameraType();
+                    mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
                     GtoceumCore.LOGGER.info("Launching at {} with {} health and {} oxygen", altitude, health, oxygen(pilot));
                     NetworkManager.sendToServer(new KeyHandlerPacket("start_rocket", true));
                     advance(outbound ? Phase.ASCENT : Phase.HOMEWARD);
@@ -329,6 +355,10 @@ public final class SurvivalFlight {
                         return;
                     }
                     if (!(pilot.containerMenu instanceof PlanetSelectionMenu) || mc.screen == null) return;
+                    if (previousCamera != null) {
+                        mc.options.setCameraType(previousCamera);
+                        previousCamera = null;
+                    }
                     if (phase == Phase.ASCENT && mapTicks < 100) {
                         if (mapTicks++ == 0) {
                             press(mc, "gtoceum_core.space.map");
