@@ -91,7 +91,7 @@ public final class AutomationFixture {
 
     public boolean tick(ServerPlayer player) {
         if (++ticks > 900) throw new IllegalStateException("Automation screen stalled in phase " + phase
-                + " with " + player.containerMenu.getClass().getSimpleName());
+                + " for " + player.getGameProfile().name() + " with " + player.containerMenu.getClass().getSimpleName());
         if (store != null) store.insert(iron, 1, Actionable.MODULATE, IActionSource.empty());
         if (player.containerMenu != player.inventoryMenu) return false;
         if (phase == 0) {
@@ -147,6 +147,9 @@ public final class AutomationFixture {
             tunnels.verify(player);
             return true;
         }
+        // Bound a stalled phase. Time spent rendering the previous menus must not eat the next detector scan.
+        GtoceumCore.LOGGER.info("Automation phase {} passed for {} in {} ticks", phase, player.getGameProfile().name(), ticks);
+        ticks = 0;
         phase++;
         return false;
     }

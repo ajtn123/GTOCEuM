@@ -30,12 +30,27 @@ final class AutomationScreens {
     private static int phase, ticks;
     private static Screen lastRendered;
     private static int renderedRevision;
+    private static Screen pendingCapture;
+    private static int captureFrames;
 
     // A packet can update all 288 filters several client ticks before AE2 lays out the visible page.
     static void rendered(Screen screen) {
+        if (screen == pendingCapture) captureFrames++;
         if (phase >= 12) return;
         lastRendered = screen;
         if (screen instanceof PatternContentScreen pattern) renderedRevision = pattern.getMenu().revision();
+    }
+
+    // Wait for the updated slots to reach the render target, even if several ticks run between frames.
+    static boolean readyToCapture(Screen screen) {
+        if (pendingCapture != screen) {
+            pendingCapture = screen;
+            captureFrames = 0;
+            Minecraft.getInstance().getToastManager().clear();
+        }
+        if (captureFrames < 2) return false;
+        pendingCapture = null;
+        return true;
     }
 
     static boolean tick(Minecraft mc) {
@@ -70,6 +85,7 @@ final class AutomationScreens {
             } else {
                 if (!AEItemKey.of(Items.COBBLESTONE).equals(menu.key(287)) || menu.conflicts != (2 | Integer.MIN_VALUE))
                     return true;
+                if (!readyToCapture(screen)) return true;
                 GridLoginClient.capture(mc, "pattern-filtered");
                 screen.onClose();
             }
@@ -100,9 +116,13 @@ final class AutomationScreens {
         } else if (mc.screen instanceof TagBrowser browser && (phase == 7 || phase == 10)) {
             if (phase == 10) press(browser, net.minecraft.client.resources.language.I18n.get("gtoceum_core.ae.tags.deny"));
             String tag = phase == 7 ? "minecraft:planks" : "minecraft:water";
-            browser.children().stream().filter(EditBox.class::isInstance).map(EditBox.class::cast)
-                    .findFirst().orElseThrow().setValue(tag);
-            if (phase == 7) GridLoginClient.capture(mc, "tag-browser");
+            var search = browser.children().stream().filter(EditBox.class::isInstance).map(EditBox.class::cast)
+                    .findFirst().orElseThrow();
+            if (!search.getValue().equals(tag)) search.setValue(tag);
+            if (phase == 7) {
+                if (!readyToCapture(browser)) return true;
+                GridLoginClient.capture(mc, "tag-browser");
+            }
             press(browser, tag);
         } else if (phase == 12 && mc.screen == null && mc.level != null) {
             var pos = new BlockPos(mc.getUser().getName().equals("GridEast") ? 50 : 66, 200, 48);
