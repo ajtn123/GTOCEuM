@@ -82,7 +82,9 @@ The [route audit](progression/routes.md) covers the two standalone installations
 the pack. Run `verify-chemistry` after building GT8 and Chemistry. A full `verify-pack`
 compares the installed routes on first load and reload, then checks survival progression.
 Use `verify-chemistry --client --profile chemistry` to check the standalone Process Plant,
-Heated Reactor and Electrochemical Cell. Their built-in resource pack loads only when
+Heated Reactor and Electrochemical Cell. That profile creates a temporary flat world
+so the client has the item components it needs to build the creative tabs. The
+GT8-only profile stays on the title screen. The machines’ built-in resource pack loads only when
 Chemistry registers those machines. Core supplies its own controllers. The
 [client probe](../core/src/gameTest/java/dev/gtoceum/core/ControllerModels.java)
 also checks all GT8 fluid models, including both potion variants. The

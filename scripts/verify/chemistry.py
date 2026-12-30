@@ -284,7 +284,8 @@ def run_models(profile, revision):
     LOGS.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=LOGS, prefix='model-check-') as temp:
         folder = Path(temp)
-        (folder / 'options.txt').write_text('onboardAccessibility:false\npauseOnLostFocus:false\nmaxFps:30\n')
+        (folder / 'options.txt').write_text('onboardAccessibility:false\npauseOnLostFocus:false\nmaxFps:30\n'
+                                            'renderDistance:3\nsimulationDistance:5\n')
         args = profile_args(profile, revision, folder)
         name = f'verify-chemistry-{profile}-models'
         command = gradle(*args, '-Proute_models=true', 'runClient', project=ROOT / 'mods/gregtech-modern')
