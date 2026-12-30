@@ -3,12 +3,14 @@ package dev.gtoceum.core;
 
 import com.gregtechceu.gtceu.GTCEu;
 import net.minecraft.client.Minecraft;
+import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
@@ -16,6 +18,7 @@ import java.util.concurrent.TimeUnit;
 @EventBusSubscriber(modid = GTCEu.MOD_ID, value = Dist.CLIENT)
 public final class StandaloneModels {
     private static CompletableFuture<Void> reload;
+    private static Map<Identifier, ControllerModels.Appearance> before;
     private static long started;
     private static boolean done;
 
@@ -37,9 +40,13 @@ public final class StandaloneModels {
             if (ModList.get().isLoaded("gregtech_chemistry") != chemistry || ModList.get().isLoaded("gtoceum_core"))
                 throw new IllegalStateException("Unexpected mods for the standalone model check");
             ControllerModels.check(mc, chemistry, false);
-            GTCEu.LOGGER.info("Standalone controller models passed {} reload, Chemistry={}",
-                    reload == null ? "before" : "after", chemistry);
+            var fluids = ControllerModels.fluids(mc);
+            if (before != null && !before.equals(fluids))
+                throw new IllegalStateException("Fluid textures or tints changed across a resource reload");
+            GTCEu.LOGGER.info("Standalone controller models passed {} reload, Chemistry={}, fluid models={}",
+                    reload == null ? "before" : "after", chemistry, fluids.size());
             if (reload == null) {
+                before = fluids;
                 reload = mc.reloadResourcePacks();
                 return;
             }

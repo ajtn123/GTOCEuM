@@ -10,7 +10,13 @@ The two files are `routes-before.json` and `routes-after.json` in the staged `ga
 
 Each run checks the active base recipes, soda ash charge, calcite selector and large reactor copy, formic acid route, osmium tower and acid cut. The addon run checks the three standalone controllers, their 19 modes and the Retort. It also checks the Arc Furnace source for the peroxide bath, titanium and platinum foil handling, and the six catalyst assemblies required by the eight standalone membranes. It compares the ethanol and methane oxidation values with the loaded generators. Running both profiles also checks that their complete combustion and gas turbine fuel tables agree.
 
-After the reload the [standalone test](../../scripts/verify/standalone/dev/gtoceum/core/StandaloneRoutes.java)
+Use `uv run scripts/dev.py verify-chemistry --client` for the same installations in a
+graphical session. The [model test](../../scripts/verify/standalone/dev/gtoceum/core/StandaloneModels.java)
+compares the registered machines to their loaded block and item models. It also checks
+the texture IDs and tint of each source and flowing fluid before and after a resource
+reload. A fallback sprite, a missing model or a changed tint fails the check.
+
+After the server reload the [standalone test](../../scripts/verify/standalone/dev/gtoceum/core/StandaloneRoutes.java)
 forms the three controllers in the same space. The Heated Reactor cracks naphtha,
 the Process Plant separates sulfur from 12,000 mB of sour naphtha, and the
 Electrochemical Cell discharges 200 mB of iron-chromium electrolyte. The test

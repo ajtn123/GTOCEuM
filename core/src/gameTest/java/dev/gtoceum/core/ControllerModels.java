@@ -2,19 +2,51 @@
 package dev.gtoceum.core;
 
 import com.gregtechceu.gtceu.GTCEu;
+import com.gregtechceu.gtceu.api.fluids.GTFluid;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import com.gregtechceu.gtceu.client.fluid.PotionFluidTint;
 import com.gregtechceu.gtceu.client.model.GTBlockStateModel;
 import com.gregtechceu.gtceu.client.model.machine.MachineModel;
+import com.gregtechceu.gtceu.common.fluid.potion.PotionFluid;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.item.MissingItemModel;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /** Registry and baked resource checks shared by GT8 alone, standalone Chemistry and the full client. */
 final class ControllerModels {
     private ControllerModels() {}
+
+    record Appearance(Identifier still, Identifier flowing, int tint) {}
+
+    /** Resolve each source and each flowing variant from the current atlas. Never keep an old sprite alive. */
+    static Map<Identifier, Appearance> fluids(Minecraft mc) {
+        var result = new HashMap<Identifier, Appearance>();
+        var models = mc.getModelManager().getFluidStateModelSet();
+        var missing = MissingTextureAtlasSprite.getLocation();
+        for (var fluid : BuiltInRegistries.FLUID) {
+            if (!(fluid instanceof GTFluid)) continue;
+            var id = BuiltInRegistries.FLUID.getKey(fluid);
+            var state = fluid.defaultFluidState();
+            var model = models.get(state);
+            if (model == null || model.fluidTintSource() == null ||
+                    (fluid instanceof PotionFluid && model.fluidTintSource() != PotionFluidTint.INSTANCE))
+                throw new IllegalStateException("Missing fluid model or tint for " + id);
+            var still = model.stillMaterial().sprite().contents().name();
+            var flowing = model.flowingMaterial().sprite().contents().name();
+            if (missing.equals(still) || missing.equals(flowing))
+                throw new IllegalStateException("Missing fluid texture for " + id);
+            result.put(id, new Appearance(still, flowing, model.fluidTintSource().color(state)));
+        }
+        if (!result.containsKey(GTCEu.id("potion")) || !result.containsKey(GTCEu.id("flowing_potion")))
+            throw new IllegalStateException("Missing potion variants");
+        return result;
+    }
 
     static void check(Minecraft mc, boolean standaloneChemistry, boolean ae2) {
         check(mc, GTCEu.id("large_chemical_reactor"), true);

@@ -136,6 +136,7 @@ class StandaloneTests(unittest.TestCase):
             logged.side_effect = None
             for bad in (result('false'), result('true').splitlines()[0],
                         result('true') + '\nFailed to load model gtceu:models/block/machine/me_input_hatch.json',
+                        result('true') + "\nMissing FluidModel for fluid 'gregtech_chemistry:flowing_acetylene'",
                         result('true') + '\nMissing block model: gregtech_chemistry:block/machine/heated_reactor'):
                 logged.return_value = bad
                 with self.subTest(log=bad), self.assertRaises(ValueError):
