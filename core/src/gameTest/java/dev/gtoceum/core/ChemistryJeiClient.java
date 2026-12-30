@@ -208,7 +208,9 @@ final class ChemistryJeiClient {
             return false;
         }
         var rows = panelRows(panel);
-        return rows.contains(label("gtoceum_core.chamber.locked", ChamberPanelFixture.RECIPE.replace('_', ' ')))
+        return rows.contains(label("gtoceum_core.chamber.progress", label("gtoceum_core.chamber.state.paused"), 0, 2))
+                && rows.contains(label("gtoceum_core.chamber.reservoir", 0, 1000))
+                && rows.contains(label("gtoceum_core.chamber.locked", ChamberPanelFixture.RECIPE.replace('_', ' ')))
                 && rows.contains(label("gtoceum_core.chamber.gas_needed", 1000))
                 && rows.contains(label("gtoceum_core.chamber.job_cost", 2, 640, "38400"))
                 && rows.stream().anyMatch(row -> row.endsWith(label("gtoceum_core.chamber.point", 293, 600)));

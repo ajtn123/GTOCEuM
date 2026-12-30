@@ -358,7 +358,13 @@ public final class FactoryLines {
 
             logic.setKpa(3, 0);
             logic.setRequested(3, 1);
+            logic.interruptRecipe();
+            if (logic.state(3) != ChamberSchedule.State.PAUSED || logic.vacuum() != 20 || logic.reservedVacuum() != 0)
+                throw new IllegalStateException("A stopped charge must show live pump capacity without reserving it");
             pump.updateVacuum(false);
+            if (logic.vacuum() != 0 || logic.requiredVacuum(3) != 20)
+                throw new IllegalStateException("A paused order confused lost pump capacity with its paid requirement");
+            logic.setWorkingEnabled(true);
             run(plant, 2);
             if (logic.state(3) != ChamberSchedule.State.VACUUM || logic.elapsed(3) != 0 || logic.usedPower() != 0)
                 throw new IllegalStateException("An edited target let a paid batch bypass the missing pump");

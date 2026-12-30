@@ -194,9 +194,16 @@ public final class PlantRecoveryTest {
         signal(true);
         run(logic.batch(1).duration + 1);
         stopped();
+        service.tank.setFluidInTank(0, IndustrialGases.HighPressureNitrogen.getFluid(999));
+        require(logic.nitrogen() == 999 && logic.reservedNitrogen() == 0 && logic.requiredNitrogen(0) == 1000,
+                "Suspended Plant reported an old supply or changed its paid pressure requirement");
+        service.tank.setFluidInTank(0, IndustrialGases.HighPressureNitrogen.getFluid(1000));
     }
 
     private void stopped() {
+        require(logic.state(0) == State.PAUSED && logic.state(1) == State.PAUSED
+                        && logic.nitrogen() == 1000 && logic.reservedNitrogen() == 0,
+                "Saved Plant must show paused orders and the live, unreserved pressure supply");
         require(control.getInputSignal() == 15 && logic.isSuspend() && logic.finished(1) && !logic.sharedOutputs(1)
                         && logic.lock(1).endsWith("/silicasol"), "B lost its finished order or export restriction");
         var order = logic.batch(0);

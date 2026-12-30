@@ -173,6 +173,11 @@ the next charge has changed and again when the saved Plant reopens.
 
 `window_plant_restart` opts into a separate save and reopen check. It unloads the Plant's chunk, reforms the structure, closes the integrated server and opens the same world again. The paused A and blocked B orders must each deliver once when released.
 
+On reopening, chamber A should read **Paused** with two paid charges at 600 kPa.
+The panel should show 0 of 1,000 mB of high-pressure nitrogen reserved and
+1,000 mB required to resume. The 100 kPa setting and low-pressure warning
+belong to the next charge.
+
 ## Editing artwork
 
 The item converter owns the item definitions, GT shape aliases, halo layers and Cosmic models. The block converter supplies the blockstates and block models. The material converter lists custom fluid sprites that have no item model.
