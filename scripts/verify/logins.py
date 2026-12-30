@@ -106,7 +106,7 @@ def play(run, root, full_hd, shader, timeout_scale=1):
     try:
         prepare_server(run, root / 'server/server', port, timeout_scale)
         server, server_log = start('server', 'runServer', '-Pverify_logins=true')
-        wait_for(server, server_log, 'Dedicated server took', 210 * timeout_scale)
+        wait_for(server, server_log, 'Multiplayer test terrain ready', 210 * timeout_scale)
         for name in PLAYERS:
             prepare_client(run, root / name / 'client', name, full_hd, shader)
             client, log = start(name, 'runClient', f'-Plogin_port={port}', f'-Plogin_name={name}')

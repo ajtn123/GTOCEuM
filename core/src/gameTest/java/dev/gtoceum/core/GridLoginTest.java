@@ -15,21 +15,36 @@ import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
 import dev.gtoceum.core.ae.LiveCraftingTest;
 import dev.gtoceum.core.api.space.MultiplayerFactory;
 import dev.gtoceum.core.ae.AutomationFixture;
+import io.netty.handler.timeout.ReadTimeoutHandler;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.ChunkPos;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import java.net.InetSocketAddress;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
 /** Disposable loopback server. Keep one player working while the other disconnects and rejoins. */
 @EventBusSubscriber(modid = GtoceumCore.ID)
 public final class GridLoginTest {
-    static final long SESSION_TICKS = 7200L * Integer.getInteger("gtoceum.verify.loginTimeoutScale", 1);
+    private static final int TIMEOUT_SCALE = Integer.getInteger("gtoceum.verify.loginTimeoutScale", 1);
+    static final long SESSION_TICKS = 7200L * TIMEOUT_SCALE;
+    // Generate spawn, platforms, towers and both ends of the connector before the clients enter configuration.
+    // No forced tickets here. The Plant must still leave memory when its owner disconnects.
+    private static final List<ChunkPos> TERRAIN = List.of(
+            new ChunkPos(-1, -1), new ChunkPos(-1, 0), new ChunkPos(0, -1), new ChunkPos(0, 0),
+            new ChunkPos(2, 2), new ChunkPos(3, 2), new ChunkPos(4, 2),
+            new ChunkPos(2, 3), new ChunkPos(3, 3), new ChunkPos(4, 3),
+            new ChunkPos(21, 20), new ChunkPos(22, 20), new ChunkPos(95, 100), new ChunkPos(100, 100));
+    private static int prepared;
     private static final Map<UUID, Integer> visits = new LinkedHashMap<>();
     private static final Map<UUID, Integer> screens = new LinkedHashMap<>();
     private static int ticks;
@@ -43,10 +58,24 @@ public final class GridLoginTest {
     private static dev.gtoceum.core.ae.LivePermissions permissions;
     private static java.util.concurrent.CompletableFuture<Void> reloading;
 
+    // The watchdog and the test clock do not control Netty's separate read timeout.
+    static void scaleReadTimeout(Connection connection) {
+        if (TIMEOUT_SCALE <= 1) return;
+        if (!(connection.getRemoteAddress() instanceof InetSocketAddress peer) || !peer.getAddress().isLoopbackAddress())
+            throw new IllegalStateException("Expected a loopback test connection");
+        var pipeline = connection.channel().pipeline();
+        var reader = pipeline.get(ReadTimeoutHandler.class);
+        if (reader == null) throw new IllegalStateException("Missing connection read timeout");
+        long ms = Math.multiplyExact(reader.getReaderIdleTimeInMillis(), TIMEOUT_SCALE);
+        pipeline.replace(reader, pipeline.context(reader).name(), new ReadTimeoutHandler(ms, TimeUnit.MILLISECONDS));
+        GtoceumCore.LOGGER.info("Multiplayer test read timeout {} ms", ms);
+    }
+
     @SubscribeEvent
     public static void login(PlayerEvent.PlayerLoggedInEvent event) {
         if (!Boolean.getBoolean("gtoceum.verify.logins")) return;
-        var player = event.getEntity();
+        var player = (net.minecraft.server.level.ServerPlayer) event.getEntity();
+        scaleReadTimeout(player.connection.getConnection());
         ExternalPacks.server(player.level().getServer());
         screens.put(player.getUUID(), 0);
         int count = visits.merge(player.getUUID(), 1, Integer::sum);
@@ -90,7 +119,7 @@ public final class GridLoginTest {
             }
             player.teleportTo(base + .5, 200, 48.5);
             hud.put(player.getUUID(), HudFixture.setup(level, player, base));
-            automation.put(player.getUUID(), new AutomationFixture((net.minecraft.server.level.ServerPlayer) player, base));
+            automation.put(player.getUUID(), new AutomationFixture(player, base));
             int x = 20 + visits.size();
             level.setChunkForced(x, 20, true);
             if (!MachinePortTest.buildTower(level, new BlockPos(x * 16 + 8, 240, 328), player.getUUID()).isFormed())
@@ -169,8 +198,15 @@ public final class GridLoginTest {
     }
 
     private static void run(net.minecraft.server.MinecraftServer server) {
-        if (++ticks > SESSION_TICKS || ticks % 20 == 0 && java.nio.file.Files.exists(java.nio.file.Path.of("../../stop-login-test"))) {
+        if (++ticks > SESSION_TICKS || (prepared < TERRAIN.size() || ticks % 20 == 0)
+                && java.nio.file.Files.exists(java.nio.file.Path.of("../../stop-login-test"))) {
             server.halt(false);
+            return;
+        }
+        if (prepared < TERRAIN.size()) {
+            var pos = TERRAIN.get(prepared++);
+            server.overworld().getChunk(pos.x(), pos.z());
+            if (prepared == TERRAIN.size()) GtoceumCore.LOGGER.info("Multiplayer test terrain ready");
             return;
         }
         if (deaths != null) {

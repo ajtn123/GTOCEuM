@@ -140,7 +140,11 @@ stay open during each check. The [server](../core/src/gameTest/java/dev/gtoceum/
 keeps the optical array running, unloads the remote connector and Chemical Plant
 together, then checks the original orders on a new controller.
 
-When startup takes several minutes, add `--timeout-scale 4` to give `verify-logins` four times as long to start the server and clients and finish the session. This also scales the temporary server's watchdog as in `verify-space`. The same option extends the three-minute limit per phase of `verify-flight` and the fifteen-minute limit for the whole `verify-effects` gallery. All four default to a scale of one. The checks for individual actions, the factory workload and the required results stay the same.
+Before the clients join, `verify-logins` generates the terrain at spawn, both workshops, the power towers and both ends of the connector. It releases those chunks so the Plant can still unload during the test.
+
+When startup takes several minutes, add `--timeout-scale 4` to give `verify-logins` four times as long to start the server and clients and finish the session. This scales the temporary server's watchdog as in `verify-space` and gives each loopback test connection 120 seconds for a network read after login. Other connections keep their normal timeouts.
+
+The same option extends the three-minute limit per phase of `verify-flight` and the fifteen-minute limit for the whole `verify-effects` gallery. All four default to a scale of one. The checks for individual actions, the factory workload and the required results stay the same.
 
 - `--1080p` takes larger screenshots, at GUI scales 4 and 3.
 - `--shader <ZIP>` turns on a shader pack for one client, for example the staged `client/shaderpacks/photon_v1.4.zip`.

@@ -117,6 +117,7 @@ class LoginTests(unittest.TestCase):
                     self.assertIn(f'-Pverify_loginTimeoutScale={scale}', cmd)
                 self.assertEqual([call.args[3] for call in wait.call_args_list],
                                  [scale * n for n in (210, 150, 150, 300)])
+                self.assertEqual(wait.call_args_list[0].args[2], 'Multiplayer test terrain ready')
                 self.assertEqual(wait.call_args.args[2], 'Multiplayer grid reconnect passed')
 
 

@@ -22,7 +22,9 @@ public final class GridLoginClient {
 
         @SubscribeEvent
         public static void login(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingIn event) {
-            if (PORT != 0) checkInventory(event);
+            if (PORT == 0) return;
+            GridLoginTest.scaleReadTimeout(event.getConnection());
+            checkInventory(event);
         }
 
         @SubscribeEvent
