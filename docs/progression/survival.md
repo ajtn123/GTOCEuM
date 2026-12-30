@@ -89,6 +89,14 @@ The survival audit lists 59 Core jobs with no route. It fails on an unclassified
 | 15 | Three programs each for raw Alien Algae, Bloodstone, Starmetal, Uruium and Vibranium |
 | 7 | Items made from command blocks |
 
+The [chemistry route comparison](routes.md#compare-two-runs) also checks feeds outside
+Core. Two inherited dust splits have no first source in either pack. Mineralogy does
+not generate tuff-host ores, and the quest takes a block of tuff. The pack's waste
+tower yields trinium sulfide where GT8 alone can recover gallium sulfide. Neither
+split gates progression. By EV, sphalerite electrolysis supplies gallium, crushing
+deepslate cobaltite supplies sulfur, primitive steel production supplies ash, and
+stone dust separation supplies potassium feldspar.
+
 Some routes that are easy to miss:
 
 - Hydrogen deuterium comes from mixing 1,000 mB each of hydrogen and deuterium. Separating it gives the same back, so it is no first source of deuterium.
