@@ -101,6 +101,14 @@ run `verify-effects --reuse --shaders off --only window_plant_restart` on a stag
 The [factory guide](progression/factory.md#measuring-chemical-plants) describes the
 32-controller workload and its timing counters.
 
+The gallery, `verify-space` and `verify-logins` use the [same two saved orders](../core/src/gameTest/java/dev/gtoceum/core/api/pattern/PlantRecoveryTest.java).
+Chamber A pauses after two ticks with two charges paid at 600 kPa. Its next request
+is one charge at 100 kPa. Chamber B holds finished silica sol behind a closed outlet.
+After recovery, opening the outlet must deliver B without drawing power. A must
+wait for the full 1,000 mB of high-pressure nitrogen and then deliver exactly
+2,000 mB of dinitrogen tetroxide. A saved controller can still say it is formed
+while it waits for its hatches to attach.
+
 Use `gto_electrochemistry` for the separate electrode banks. Its high-voltage bath
 checks the combined cost of parallel, serial and sub-tick batches against the limiting
 electrode, membrane and outlet. `gto_flow_fuel_cell` checks a rejected antimatter
@@ -118,6 +126,13 @@ exercise all three Chemistry structures after reload.
 ### Logins
 
 `verify-logins` uses a server that only listens on this computer. One player reconnects while the other goes on. Nothing touches your own profile. Do not build core meanwhile.
+
+Both clients check the [Chemistry recipes](pack/rendering.md#chemistry-windows)
+and fluid models on joining. The returning player repeats those checks after
+recipe synchronization and again after reconnecting. The mounted terminal must
+stay open during each check. The [server](../core/src/gameTest/java/dev/gtoceum/core/api/space/MultiplayerFactory.java)
+keeps the optical array running, unloads the remote connector and Chemical Plant
+together, then checks the original orders on a new controller.
 
 When startup takes several minutes, add `--timeout-scale 4` to give `verify-logins` four times as long to start the server and clients and finish the session. The same option extends the three-minute limit per phase of `verify-flight` and the fifteen-minute limit for the whole `verify-effects` gallery. All three default to a scale of one. The checks for individual actions, the factory workload and the required results stay the same.
 
