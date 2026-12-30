@@ -63,8 +63,10 @@ final class ChamberPanel {
     }
 
     private static ModularPanel<?> settings(PanelSyncManager sync, ChamberRecipeLogic logic, int slot) {
-        var list = new ListWidget<>().size(192, 197).collapseDisabledChildren();
-        list.child(Text.lang(KEY + "title", letter(slot), color(logic, slot)).asWidget().textAlign(Alignment.Center));
+        // Keep the chamber identity visible when scrolling and leave the popup's close button clear.
+        var title = Text.lang(KEY + "title", letter(slot), color(logic, slot)).asWidget()
+                .textAlign(Alignment.Center).size(168, 10).left(18).top(5);
+        var list = new ListWidget<>().size(192, 185).left(6).top(18).collapseDisabledChildren();
         list.child(SyncedText.line(sync, "state", () -> status(logic, slot)));
         list.child(toggle("run", new BooleanSyncValue(() -> logic.enabled(slot), v -> logic.setEnabled(slot, v))));
         if (logic.layout() == ChamberLayout.COMPLEX) {
@@ -132,7 +134,7 @@ final class ChamberPanel {
         for (var child : list.getChildren()) {
             if (child instanceof TextWidget<?> text) text.width(184);
         }
-        return PopupPanel.createPopupPanel("chemical_chamber_" + slot, 204, 209).child(list.margin(6));
+        return PopupPanel.createPopupPanel("chemical_chamber_" + slot, 204, 209).child(title).child(list);
     }
 
     private static Component reservoir(ChamberRecipeLogic logic) {

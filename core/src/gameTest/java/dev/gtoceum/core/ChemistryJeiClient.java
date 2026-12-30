@@ -218,6 +218,12 @@ final class ChemistryJeiClient {
     static void checkChamberBounds(Minecraft mc, int slot) {
         var ui = ((IMuiScreen) mc.screen).screen();
         var panel = ui.getPanelManager().getOpenPanel("chemical_chamber_" + slot);
+        var close = panel.getChildren().stream().filter(ButtonWidget.class::isInstance).findFirst()
+                .orElseThrow(() -> new AssertionError("Missing chamber close button"));
+        for (var child : panel.getChildren()) {
+            if (child != close && child.getArea().intersects(close.getArea()))
+                throw new AssertionError("Chamber close button covered by " + child);
+        }
         int lines = 0;
         for (var child : WidgetTree.iterableBFS(panel)) {
             if (child instanceof TextWidget<?> text && text.isEnabled() && text.getParent() instanceof ListWidget<?, ?> list) {
