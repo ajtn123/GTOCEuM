@@ -40,6 +40,32 @@ of 240,000 EU. Both still need 1,000 mB of steam and return 16,000 mB of cracked
 The [same test][coils] checks the Electric Blast Furnace on aluminium with those coils.
 It needs at least 1 EU/t and cannot start on an empty energy hatch.
 
+## Upgrading a Cracking Unit or Large Chemical Bath
+
+Choose a layout in the controller preview or Construction Terminal. Place the fitting directly
+behind the controller, one block into the structure. Build the entire shell shown for that
+layout. The controller checks the fitting and shell together.
+
+| GT8 controller | Fitting | What the line can run |
+| --- | --- | --- |
+| Cracking Unit | Large Cracking Bank | Cracking with a Parallel Hatch. Hotter coils reduce power draw to a minimum of 20% of the original rate. |
+| Cracking Unit | Cracking and Pyrolysis Hub | Cracking and pyrolysis together. Coil temperature sets the parallel limit. Use a Thread Hatch to run independent jobs. |
+| Large Chemical Bath | High-Capacity Washing Section | Chemical bathing and ore washing together. A Parallel Hatch increases the batch size. A Thread Hatch adds independent jobs. |
+
+For two independent jobs, use two programmable input hatches and set each to its own
+recipe type. Give both jobs output space and enough power to run at the same time.
+The Hub uses its coils for parallel work. Budget the full recipe power for each parallel.
+The ordinary Cracking Unit and the Large Cracking Bank share the coil discount.
+
+**Upgrading an existing world.** Leave the former Large Cracker, Cracker Hub or Mega Bath Tank
+in its original position. It becomes the fitting. Place the matching GT8 controller one block
+in front, facing out. Use an idle controller so it can take over any paid work. Keep the old
+shell and inventories. A paid job waits for the layout that started it if you remove the section.
+To finish the batch, restore that layout before changing modes or dismantling the line.
+
+The Magnetic Energy Reaction Furnace still gates Cosmic Singularity production. Wood
+Distillation still uses its own controller and separate liquid and gas outlets.
+
 ## Steam cracking
 
 Keep a full 1,000 mB in the heating bath and leave room for both cuts. The
