@@ -1,6 +1,10 @@
 # Development
 
-Run the commands from the repository's folder in PowerShell 7. `.\dev.ps1 --help` lists them, and `.\dev.ps1 <command> --help` their options.
+Run the commands from the repository root. The examples use PowerShell 7.
+On Linux or macOS, use `uv run scripts/dev.py` in place of `.\dev.ps1`.
+Use `--help` for a list of commands or `<command> --help` for its options.
+If you keep local settings in `local/dev-env.sh`, run `source local/dev-env.sh`
+in each new Bash session before running `uv run scripts/dev.py status`.
 
 ## Setup
 
@@ -8,7 +12,7 @@ Run the commands from the repository's folder in PowerShell 7. `.\dev.ps1 --help
 2. Run `git submodule update --init --recursive`.
 3. Run `.\dev.ps1 build`. The first build downloads and recompiles Minecraft.
 
-`dev.ps1` finds the JDK through `JAVA_HOME`, `PATH` or the usual folders. On macOS and Linux, run `uv run scripts/dev.py <command>`. If NeoForm cannot write `package-info.java` in a sandboxed shell, build once in a normal one.
+`dev.ps1` finds the JDK through `JAVA_HOME`, `PATH` or the usual folders. If NeoForm cannot write `package-info.java` in a sandboxed shell, build once in a normal one.
 
 Logs are in `local/dev/`. `.\dev.ps1 diagnose <log>` sums one up with line numbers.
 
@@ -51,14 +55,20 @@ Prism downloads the pinned mods itself. **Publish only `pack.mrpack`.** The othe
 | `.\dev.ps1 check-tools` | Scripts, texts, licenses, converter reports, links and mentions | Nothing |
 | `.\dev.ps1 verify-chemistry` | GT8 alone, then GT8 with Chemistry, including native generator values and reloads | Two GameTest servers in sequence |
 | `.\dev.ps1 verify-chemistry --client` | Check controller models, fluid textures, tints and Chemistry’s equipment and search tabs before and after a resource reload | Two disposable clients in sequence |
-| `.\dev.ps1 verify-core [test]` | GameTests of core alone | A server without a window |
-| `.\dev.ps1 verify-pack [test]` | GameTests in the staged pack, recipe counts before and after a reload, and the [19 survival builds](progression/survival.md#stages) | The same with all mods |
+| `.\dev.ps1 verify-core [test]` | Core GameTests with GT8, Chemistry, Mineralogy, AE2 and their dependencies, without JEI or FTB Quests | A server without a window |
+| `.\dev.ps1 verify-pack [test]` | GameTests in the staged pack, a comparison of production routes before and after reload, and the [19 survival builds](progression/survival.md#stages) | The same with all mods |
 | `.\dev.ps1 verify-space` | Worlds, ores, oxygen, stations, the elevator and restarts | A dedicated server |
 | `.\dev.ps1 verify-logins` | Two players at once: cells, terminals, JEI, claims, quests, tunnels, menus | A server and two clients |
 | `.\dev.ps1 verify-flight` | A flight to the Moon and back, a leaking shelter, maps | A client |
 | `.\dev.ps1 verify-effects` | [Machine effects](pack/rendering.md#machine-effects), as screenshots | A client |
 
 `verify-core` and `verify-pack` take the name of one [test](../core/src/gameTest/resources/data/gtoceum_core/test_instance/), for example `gto_research_branches`. Commands for the pack stage it first. `--reuse` skips that, which is right only if no JAR or setting has changed. `--build-local` builds the mods before.
+
+Use both profiles when changing an optional integration. For example,
+`verify-core core_loaded` checks that Core loads without FTB Quests and
+FTB Filter System. With those mods present, `verify-pack core_loaded`
+also exercises the [ME Quest Detector](core/ae2.md#quest-detector) with
+exact items, tags and compound filters.
 
 **Writing a test:** a test that builds a machine needs a [structure](../core/src/gameTest/resources/data/gtoceum_core/structure/) that covers it. The rooms are 5 blocks apart, in changing order and are never cleared, so a machine that sticks out can break its neighbor.
 
@@ -83,9 +93,12 @@ the pack. Run `verify-chemistry` after building GT8 and Chemistry. A full `verif
 compares the installed routes on first load and reload, then checks survival progression.
 Use `verify-chemistry --client --profile chemistry` to check the standalone Process Plant,
 Heated Reactor and Electrochemical Cell. That profile creates a temporary flat world
-so the client has the item components it needs to build the creative tabs. The
-GT8-only profile stays on the title screen. The machines’ built-in resource pack loads only when
-Chemistry registers those machines. Core supplies its own controllers. The
+so the client has the item components it needs to build the creative tabs.
+Before and after a resource reload, the equipment tab and Creative search must
+each contain one copy of every Chemistry machine, including the catalyst hatch.
+The GT8-only profile stays on the title screen. The machines’ built-in resource
+pack loads only when Chemistry registers those machines. Core supplies its own
+controllers. The
 [client probe](../core/src/gameTest/java/dev/gtoceum/core/ControllerModels.java)
 also checks all GT8 fluid models, including both potion variants. The
 [Chemistry gallery](pack/rendering.md#chemistry-windows) checks the full pack with
@@ -135,8 +148,10 @@ exercise all three Chemistry structures after reload.
 
 `verify-logins` uses a server that only listens on this computer. One player reconnects while the other goes on. Nothing touches your own profile. Do not build core meanwhile.
 
-Both clients check the [Chemistry recipes](pack/rendering.md#chemistry-windows)
-and fluid models on joining. The returning player repeats those checks after
+Both clients check the equipment tab and Creative search. Each must list the
+14 pack machines once and omit the three standalone controllers. Both clients
+check [Chemistry recipes](pack/rendering.md#chemistry-windows) and fluid models
+on joining. The returning player repeats the recipe and fluid checks after
 recipe synchronization and again after reconnecting. The mounted terminal must
 stay open during each check. The [server](../core/src/gameTest/java/dev/gtoceum/core/api/space/MultiplayerFactory.java)
 keeps the optical array running, unloads the remote connector and Chemical Plant
@@ -146,7 +161,18 @@ separately. It leaves both cells alone while the remote chunk is unloaded.
 
 Before the clients join, `verify-logins` generates the terrain at spawn, both workshops, the power towers and both ends of the connector. It releases those chunks so the Plant can still unload during the test.
 
-When startup takes several minutes, add `--timeout-scale 4` to give `verify-logins` four times as long to start the server and clients and finish the session. This scales the temporary server's watchdog as in `verify-space` and gives each loopback test connection 120 seconds for a network read after login. Other connections keep their normal timeouts.
+The pattern terminal must show five rows before the test filters it to row 32
+and places a ghost ingredient with JEI. The server also checks each player's
+[ME Quest Detector](core/ae2.md#quest-detector) before and after consent.
+
+When startup takes several minutes, add `--timeout-scale 4` to give `verify-logins`
+four times as long to start the server and clients and finish the session.
+It scales the temporary server's watchdog as in `verify-space`. From pack
+configuration onward it allows 120 seconds for a network read and up to
+60 seconds for a keepalive reply. Minecraft starts that timer when it
+queues a ping. A reload can delay the ping behind recipe data. The server
+requires the client's reply to the original ping. Only the loopback test
+uses these extended timeouts.
 
 The same option extends the three-minute limit per phase of `verify-flight` and the fifteen-minute limit for the whole `verify-effects` gallery. All four default to a scale of one. The checks for individual actions, the factory workload and the required results stay the same.
 
@@ -157,14 +183,18 @@ The screenshots in `local/dev/` start with `GridEast-` and `GridWest-`. Look at 
 
 ### Flight
 
-`verify-flight` supplies a suit, two fuel cells and a rocket for each leg.
-It turns off monsters and flies by itself. **Do not touch the controls.**
-The pilot takes both cells from Earth. The test checks thrust, loss of
-altitude, health and oxygen, including a walk on the Moon. It skips crafting
-the equipment and recovering the rocket.
+`verify-flight` gives the pilot a suit and two 1,000 mB fuel cells on Earth.
+It supplies a rocket and launch pad for each leg, turns off monsters and
+flies by itself. **Do not touch the controls.**
+The test checks thrust, altitude, health and oxygen, including a walk on the
+Moon. It skips crafting the equipment and recovering the rocket.
 
 The test waits for each of the eleven screens to render before taking
-its picture in `local/dev/verify-flight*.png`. It uses the staged shader
+its picture in `local/dev/verify-flight*.png`. The client must receive the
+Saturn Ring warning and draw the text on two separate frames. This gives
+the cached HUD time to display the new message.
+The camera follows the rocket during ascent and returns to its previous
+position at the destination menu. The test uses the staged shader
 settings by default. On a renderer that cannot run the staged shaders,
 use `verify-flight --shaders off` to disable them in the temporary profile.
 Use `verify-effects --shaders photon` to check the shader path separately.

@@ -15,6 +15,10 @@ graphical session. The [model test](../../scripts/verify/standalone/dev/gtoceum/
 compares the registered machines to their loaded block and item models. It also checks
 the texture IDs and tint of each source and flowing fluid before and after a resource
 reload. A fallback sprite, a missing model or a changed tint fails the check.
+With Chemistry installed, the client enters a temporary world and checks that
+the equipment tab and Creative search each list all 17 machines exactly once.
+The [two-player pack check](../DEVELOPMENT.md#logins) expects 14. Core
+provides alternatives for the Process Plant, Heated Reactor and Electrochemical Cell.
 
 After the server reload the [standalone test](../../scripts/verify/standalone/dev/gtoceum/core/StandaloneRoutes.java)
 forms the three controllers in the same space. The Heated Reactor cracks naphtha,

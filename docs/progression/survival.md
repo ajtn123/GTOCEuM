@@ -117,6 +117,9 @@ Put 1,000 mB in each of two cells. Load one cell on Earth and keep the
 other for the return launch. Fill the helmet's first oxygen module with
 1,200 mB of oxygen from a water electrolyzer.
 
+On both descents, hold **Jump** (Space by default) to brake as soon as
+you board the lander. Keep holding it until touchdown.
+
 `.\dev.ps1 verify-flight` flies the round trip in a client, and `verify-space` checks the oxygen and mines lunar ore on a server. The [test descriptions](../DEVELOPMENT.md#tests) say what each supplies for free.
 
 ## Coins

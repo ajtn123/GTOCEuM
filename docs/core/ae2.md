@@ -99,6 +99,11 @@ The ME Quest Detector (needs FTB Quests) checks the items and fluids that the ow
 
 It only looks at the stock unless you allow it to spend it. The two buttons do that for normal and repeatable quests. It hands in a task only in full, follows the rules of the quest book and never claims rewards. If something changes in between, the stock goes back, or onto a recovery disk for the owner.
 
+For [Mineralogy](../pack/quests.md#natural-history), the detector checks the same
+specimen tags as the quest book. Several matching stacks can satisfy one
+request. For example, different ore hosts can count toward the same mineral.
+Crafting-only tasks and tasks that require the quest screen still need a player.
+
 ## Reasons
 
 - The server works out patterns, providers and amounts from the open menu and never trusts the client's.
