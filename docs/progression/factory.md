@@ -37,13 +37,16 @@ hatch and an energy input. The furnace also needs a muffler above the center.
 | --- | ---: | ---: | --- | --- |
 | MV blast furnace | 10 heatproof | 16 | 1 MV | 1 MV |
 | MV steel reactor | 15 solid and one steel pipe | 1 | 3 MV | 2 MV |
-| Same reactor at HV | 12 inert and one PTFE pipe | 1 | 3 MV and 2 HV | 2 MV and 1 HV |
+| Same reactor at HV | 11 inert and one PTFE pipe | 1 | 3 MV and 2 HV | 3 MV and 1 HV |
 
 Three inlets let the steel reactor take carbon dioxide, ammonia and water at
 the same time for sodium bicarbonate. Make the first PTFE in a single-block
-Chemical Reactor at HV. Replace twelve walls with inert casings, the other
-three with extra fluid hatches, the center pipe with PTFE and the power hatch
-with an HV one. The `largeReactor` report records the installed parts, the cost
+Chemical Reactor at HV. Replace eleven steel walls with inert casings. Use
+the four remaining positions for two HV inlets, one HV outlet and one MV
+outlet. Chloroplatinic acid and dietoxythiophene each produce four different
+fluids, so even an empty tank with extra capacity cannot replace that fourth
+outlet. Swap the center pipe for PTFE and the power hatch for an HV one.
+The `largeReactor` report records the installed parts, the cost
 of each step and the old parts returned to inventory.
 
 The `fluids` check assigns one tank to each feed and product for **one** batch.

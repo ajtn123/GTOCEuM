@@ -423,7 +423,8 @@ def reactor_ports(lined):
     """One reproducible layout per tier. A separate 1x hatch carries each fluid in a single charge."""
     ports = dict.fromkeys(group(GT, 'maintenance_hatch mv_input_bus mv_output_bus'), 1)
     ports[GT + 'mv_input_hatch'] = 3
-    ports[GT + 'mv_output_hatch'] = 2
+    # Chloroplatinic acid and dietoxythiophene each return four different fluids at HV.
+    ports[GT + 'mv_output_hatch'] = 3 if lined else 2
     if lined:
         ports[GT + 'hv_energy_input_hatch'] = 1
         ports[GT + 'hv_input_hatch'] = 2

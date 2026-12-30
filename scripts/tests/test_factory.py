@@ -73,6 +73,17 @@ class FactoryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'bulk outputs'):
             reactor_fluids(graph, True)
 
+    def test_hv_reactor_has_one_outlet_for_each_product(self):
+        outlets = [dict(choices=[f'fluid/product_{i}'], quantity=n)
+                   for i, n in enumerate((1000, 3000, 3000, 1000))]
+        job = dict(voltage=480, inputs=[], outputs=outlets)
+        graph = dict(requirements={'acid': job}, jobHosts={'acid': {'reactor/lined'}})
+        tanks = reactor_fluids(graph, True)['tanks']['outputs']
+        self.assertEqual(tanks, [64000, 32000, 32000, 32000])
+        outlets.append(dict(choices=['fluid/extra'], quantity=1))
+        with self.assertRaisesRegex(ValueError, 'acid outputs'):
+            reactor_fluids(graph, True)
+
     def test_large_reactor_relines_without_reusing_the_blast_furnace(self):
         shell, lined = reactor_shell(False), reactor_shell(True)
         blast = STRUCTURES['MV']
@@ -102,7 +113,9 @@ class FactoryTest(unittest.TestCase):
         self.assertEqual(hv['reserved'][GT + 'hv_energy_input_hatch'], 1)
         self.assertEqual(hv['reserved'][GT + 'hv_input_hatch'], 2)
         self.assertEqual(hv['reserved'][GT + 'hv_output_hatch'], 1)
-        self.assertEqual(hv['reserved'][GT + 'inert_machine_casing'], 12)
+        self.assertEqual(hv['reserved'][GT + 'mv_output_hatch'], 4)  # One still belongs to the blast furnace.
+        self.assertEqual(hv['largeReactor']['installed'][GT + 'mv_output_hatch'], 1)
+        self.assertEqual(hv['reserved'][GT + 'inert_machine_casing'], 11)
         self.assertEqual(hv['reserved'][GT + 'solid_machine_casing'], 0)
         self.assertEqual(hv['carried'][GT + 'solid_machine_casing'], 15)
         self.assertEqual(hv['carried'][GT + 'large_chemical_reactor'], 1)

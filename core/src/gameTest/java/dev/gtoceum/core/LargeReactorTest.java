@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core;
 
+import cc.aoii.chemistry.item.ChemicalForms;
 import cc.aoii.chemistry.machine.LargeReactorMachine;
 import cc.aoii.chemistry.machine.ReactorLogic;
+import cc.aoii.chemistry.material.InorganicCompounds;
+import cc.aoii.chemistry.material.OrganicCompounds;
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
@@ -114,13 +117,18 @@ final class LargeReactorTest {
         reactor.invalidateStructure();
         level.setBlockAndUpdate(powerPos, GTMachines.ENERGY_INPUT_HATCH[GTValues.HV].get().getBlock().defaultBlockState());
         for (int i = 0; i < walls.size(); i++) {
-            var block = i < 12 ? GTBlocks.CASING_PTFE_INERT.get() : (i == 12 ? GTMachines.FLUID_EXPORT_HATCH :
-                    GTMachines.FLUID_IMPORT_HATCH)[GTValues.HV].get().getBlock();
+            var block = switch (i) {
+                case 11 -> GTMachines.FLUID_EXPORT_HATCH[GTValues.MV].get().getBlock();
+                case 12 -> GTMachines.FLUID_EXPORT_HATCH[GTValues.HV].get().getBlock();
+                case 13, 14 -> GTMachines.FLUID_IMPORT_HATCH[GTValues.HV].get().getBlock();
+                default -> GTBlocks.CASING_PTFE_INERT.get();
+            };
             level.setBlockAndUpdate(walls.get(i), block.defaultBlockState());
         }
         form(reactor, 0, true);
-        h.assertTrue(ports(reactor, IO.IN).size() == 5 && ports(reactor, IO.OUT).size() == 3,
-                "The HV factory replaces three wall positions with additional fluid ports");
+        h.assertTrue(tanks(reactor, IO.IN).equals(List.of(32000, 32000, 32000, 64000, 64000))
+                        && tanks(reactor, IO.OUT).equals(List.of(32000, 32000, 32000, 64000)),
+                "The HV factory needs five separate feed tanks and four product tanks");
         reactor.invalidateStructure();
         level.setBlockAndUpdate(pipe, GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get().defaultBlockState());
         form(reactor, 0, false);
@@ -149,6 +157,44 @@ final class LargeReactorTest {
                 .filter(stack -> stack.is(GTMaterials.CarbonDioxide.getFluid())).mapToInt(FluidStack::getAmount).sum();
         h.assertTrue(logic.isIdle() && logic.getLockedRecipe() != null && products.getStackInSlot(0).getCount() == 10
                         && delivered == 5000, "Relining must resume without new inputs");
+
+        logic.setRecipeLocked(false);
+        logic.setTargets(0, 0);
+        products.setStackInSlot(0, ItemStack.EMPTY);
+        feed.setStackInSlot(0, ChemicalHelper.get(TagPrefix.dust, GTMaterials.Platinum));
+        fourProducts(h, reactor, logic, "chloroplatinic_acid", List.of(GTMaterials.AquaRegia.getFluid(9000)),
+                InorganicCompounds.ChloroplatinicAcid.getFluid(1000), GTMaterials.NitrogenDioxide.getFluid(3000),
+                GTMaterials.Water.getFluid(3000), GTMaterials.Hydrogen.getFluid(1000));
+        feed.setStackInSlot(0, ChemicalHelper.get(ChemicalForms.CATALYST, GTMaterials.Zinc));
+        feed.setStackInSlot(1, ChemicalHelper.get(TagPrefix.dust, OrganicCompounds.SodiumEthylate, 18));
+        fourProducts(h, reactor, logic, "dietoxythiophene", List.of(OrganicCompounds.Perbromothiophene.getFluid(1000),
+                        GTMaterials.AceticAcid.getFluid(1000), GTMaterials.Water.getFluid(1000), GTMaterials.Oxygen.getFluid(1000)),
+                OrganicCompounds.Dietoxythiophene.getFluid(1000), InorganicCompounds.HydrobromicAcid.getFluid(2000),
+                GTMaterials.CarbonDioxide.getFluid(2000), GTMaterials.Hydrogen.getFluid(2000));
+        h.assertTrue(ItemStack.matches(products.getStackInSlot(0),
+                ChemicalHelper.get(TagPrefix.dust, InorganicCompounds.SodiumBromide, 4)), "Recover the solid coproduct");
+    }
+
+    private static List<Integer> tanks(LargeReactorMachine reactor, IO side) {
+        return ports(reactor, side).stream().map(hatch -> hatch.tank.getTankCapacity(0)).sorted().toList();
+    }
+
+    private static void fourProducts(GameTestHelper h, LargeReactorMachine reactor, ReactorLogic logic, String name,
+                                     List<FluidStack> feeds, FluidStack... products) {
+        logic.resetRecipeLogic();
+        var in = ports(reactor, IO.IN);
+        var out = ports(reactor, IO.OUT);
+        for (var outlet : out) outlet.tank.setFluidInTank(0, FluidStack.EMPTY);
+        for (int i = 0; i < feeds.size(); i++) in.get(i).tank.setFluidInTank(0, feeds.get(i));
+        logic.findAndHandleRecipe();
+        h.assertTrue(logic.isWorking() && logic.getLastRecipe().id.equals(GtoceumCore.id("large_chemical_reactor/" + name))
+                        && in.stream().allMatch(port -> port.tank.isEmpty()), "Pay for one lined batch of " + name);
+        for (int i = 0; i < 600 && !logic.isIdle(); i++) tick(reactor);
+        h.assertTrue(logic.isIdle(), "The four outlets must accept " + name);
+        for (var product : products) {
+            h.assertTrue(out.stream().anyMatch(port -> FluidStack.matches(product, port.tank.getFluidInTank(0))),
+                    "Missing " + product + " after " + name);
+        }
     }
 
     static List<FluidHatchPartMachine> ports(LargeReactorMachine reactor, IO side) {
