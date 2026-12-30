@@ -48,8 +48,13 @@ Each 1,000 mB charge takes 200 ticks and 12,000 mB of steam. The first returns 2
 severe and 374 mB mild. After 40 completions the combined yield stays at 950 mB.
 Running out of feed resets the next charge to 400 mB.
 
-At 693 K the machine takes two charges together. Dropping below the starting temperature
-pauses both without spending more steam, even when the bath could run a new, cooler job.
+At 693 K the machine takes two charges together. The mild and severe cuts need
+separate tanks even for a single charge. If the controller reports insufficient
+fluid output space, check both tanks. Even 1 mB of water in one of them can
+prevent startup. The machine leaves the naphtha and steam untouched.
+
+Dropping below the starting temperature pauses both charges without spending
+more steam, even when the bath could run a new, cooler job.
 Restoring the temperature completes the original split for a total of 24,000 mB of steam.
 Once the job is fully paid, only the outlets need to clear.
 

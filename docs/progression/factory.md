@@ -129,6 +129,22 @@ then trace the replacement through `sources` and `consumedStock`. Check both
 stockpile that cost more in an earlier stage. Check the recycling credit of
 any component that supplies a new metal before relying on those savings.
 
+In the UHV stage, both plutonium targets return one small pile of americium
+dust per spin. Each target route below uses 867,804 spins. The measured costs
+include all work in the stage at normal yields.
+
+| Available targets | EU in the UHV stage | Machine ticks in the UHV stage |
+| --- | ---: | ---: |
+| Both, with plutonium-241 chosen first | 123,247,681,414,847 | 261,720,543,326 |
+| Plutonium-239 only, excluding `_5` | 116,138,631,046,847 | 232,922,599,272 |
+| Neither, excluding `_4` and `_5` | 57,562,080,089,111 | 24,972,152,435,690 |
+
+Choosing plutonium-239 saves about 6% of the energy and 11% of the work. With both
+targets excluded, the factory makes americium from lutetium and chromium
+in 1,016,910 fusion runs. It spends 86% of the stage's machine ticks on
+Macerators. The energy saving still holds when chances are halved, but
+the extra ore processing makes that route a poor choice for a small factory.
+
 ## Measuring Chemical Plants
 
 Use `verify-pack --reuse gto_plant_throughput` on a current staged pack. The
