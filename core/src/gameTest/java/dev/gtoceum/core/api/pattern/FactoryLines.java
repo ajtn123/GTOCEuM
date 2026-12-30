@@ -18,6 +18,7 @@ import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine;
+import com.gregtechceu.gtceu.api.multiblock.MultiblockWorldSavedData;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.common.data.*;
@@ -957,10 +958,13 @@ public final class FactoryLines {
         var shell = GTBlocks.CASING_STAINLESS_CLEAN.get();
         int installed = 2 * RefiningSections.BANK;
         host.invalidateStructure();
+        // Fit the initial banks in one pass. Re-forming restores live block checks for both repairs below.
+        MultiblockWorldSavedData.getOrCreate(level).removeMapping(host.getDefaultPatternState());
         for (var coil : sockets(host, "fuel_refining_complex", '`', '['))
             level.setBlockAndUpdate(coil, GTBlocks.COIL_NICHROME.get().defaultBlockState());
         for (int i = 0; i < cells.size(); i++)
             level.setBlockAndUpdate(cells.get(i), (i < installed ? cell : shell).defaultBlockState());
+        host.checkDefaultStructurePattern();
         host.checkAndFormStructure();
         if (!host.isFormed() || host.getParallelLimit() != 4)
             throw new IllegalStateException("Two refinery banks on nichrome coils must allow four parallels");
