@@ -59,7 +59,7 @@ def with_staging(command):
 
 def with_timeout(command):
     command.add_argument('--timeout-scale', type=number, default=1, metavar='N',
-                         help='multiply the session or phase timeout by N on slower machines')
+                         help='multiply the session, phase or test server watchdog timeout by N on slower machines')
     return command
 
 
@@ -110,6 +110,7 @@ def commands():
     command.add_argument('test', nargs='?', help='run only this GameTest')
     command = with_staging(cli.add('verify-space', 'verify.space:verify_space',
                                    'check a new world, all dimensions, a restart and a backup on a server'))
+    with_timeout(command)
     command.add_argument('--seed', type=int, default=271828, help='of the world, 271828 without it')
     scope = command.add_mutually_exclusive_group()
     scope.add_argument('--start-only', action='store_true', help='only check the start in the Overworld')

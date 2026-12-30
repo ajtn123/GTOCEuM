@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import dev
-from verify import effects, flight, instances, logins
+from verify import effects, flight, instances, logins, space
 from verify.flight import check_flight
 from verify.gametests import check_results
 
@@ -43,6 +43,44 @@ class ClientTests(unittest.TestCase):
                     dev.main([command, '--timeout-scale', '0'])
 
 
+class ServerTests(unittest.TestCase):
+    def test_scaled_watchdog_is_local_to_test_servers(self):
+        with tempfile.TemporaryDirectory() as folder:
+            run = Path(folder)
+            (run / 'server/mods').mkdir(parents=True)
+            (run / 'server/config').mkdir()
+            original = run / 'server/server.properties'
+            original.write_text('max-tick-time=70000\n')
+            eula = run / 'eula.txt'
+            eula.write_text('eula=true\n')
+            with (patch.object(instances, 'EULA', eula), patch.object(space, 'staged_pack', return_value=run),
+                  patch.object(space, 'gradle'), patch.object(space, 'logged') as launch,
+                  patch.object(logins.fixtures, 'add_data_pack'), patch.object(logins.fixtures, 'add_detector_chapter')):
+                def world_check(*args):
+                    server = next(run.glob('world-check-*/server'))
+                    self.check_properties(server, scale)
+                    return 'Survival start passed'
+
+                launch.side_effect = world_check
+                for options, scale in (([], 1), (['--timeout-scale', '4'], 4)):
+                    dev.main(['verify-space', '--start-only', '--reuse', *options])
+                    server = run / f'login-{scale}'
+                    logins.prepare_server(run, server, 1234, scale)
+                    self.check_properties(server, scale)
+                self.assertEqual(launch.call_count, 2)
+                self.assertEqual(original.read_text(), 'max-tick-time=70000\n')
+                with patch('sys.stderr'), self.assertRaises(SystemExit):
+                    dev.main(['verify-space', '--timeout-scale', '0'])
+                with self.assertRaisesRegex(ValueError, 'watchdog'):
+                    instances.copy_server(run, run / 'overflow', timeout_scale=1 << 63)
+
+    def check_properties(self, server, scale):
+        properties = (server / 'server.properties').read_text().splitlines()
+        self.assertIn('server-ip=127.0.0.1', properties)
+        self.assertEqual([line for line in properties if line.startswith('max-tick-time=')],
+                         [] if scale == 1 else [f'max-tick-time={60_000 * scale}'])
+
+
 class LoginTests(unittest.TestCase):
     def test_chemistry_is_rechecked_on_the_returning_client(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(logins, 'PACK', Path(folder)):
@@ -63,7 +101,7 @@ class LoginTests(unittest.TestCase):
 
     def test_session_limits_match_on_the_server_and_both_clients(self):
         with (tempfile.TemporaryDirectory() as folder, patch.object(logins, 'LOGS', Path(folder)),
-              patch.object(logins.socket, 'socket'), patch.object(logins, 'prepare_server'),
+              patch.object(logins.socket, 'socket'), patch.object(logins, 'prepare_server') as prepare,
               patch.object(logins, 'prepare_client'),
               patch.object(logins, 'gradle', side_effect=lambda *args: args),
               patch.object(logins.subprocess, 'Popen') as process, patch.object(logins, 'wait_for') as wait):
@@ -72,6 +110,7 @@ class LoginTests(unittest.TestCase):
                 process.reset_mock()
                 wait.reset_mock()
                 logins.play(None, Path(folder), False, None, *args)
+                self.assertEqual(prepare.call_args.args[3], scale)
                 launches = [call.args[0] for call in process.call_args_list]
                 self.assertEqual([cmd[0] for cmd in launches], ['runServer', 'runClient', 'runClient'])
                 for cmd in launches:

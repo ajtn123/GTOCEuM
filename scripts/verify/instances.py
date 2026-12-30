@@ -35,8 +35,10 @@ def copy_client(run, client, *options, folders=('mods', 'config', 'resourcepacks
     (client / 'options.txt').write_text('\n'.join(lines) + '\n')
 
 
-def copy_server(run, server, *properties):
+def copy_server(run, server, *properties, timeout_scale=1):
     """Copies the staged server. It only listens to this computer."""
+    if not 1 <= timeout_scale <= ((1 << 63) - 1) // 60_000:
+        raise ValueError('The test server watchdog needs a positive timeout in signed 64-bit milliseconds.')
     if not EULA.is_file() or 'eula=true' not in EULA.read_text().splitlines():
         raise ValueError(f'Accept the EULA for test servers in {EULA.relative_to(ROOT)} first.')
     for folder in ('mods', 'config'):
@@ -44,6 +46,8 @@ def copy_server(run, server, *properties):
     EULA.copy_into(server)
     lines = ['server-ip=127.0.0.1', 'view-distance=3', 'simulation-distance=3', 'pause-when-empty-seconds=-1',
              *properties]
+    if timeout_scale != 1:
+        lines.append(f'max-tick-time={60_000 * timeout_scale}')
     (server / 'server.properties').write_text('\n'.join(lines) + '\n')
 
 

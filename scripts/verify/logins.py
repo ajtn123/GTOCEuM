@@ -65,9 +65,9 @@ def wait_for(process, log, marker, timeout, clients=()):
         time.sleep(1)
 
 
-def prepare_server(run, server, port):
+def prepare_server(run, server, port, timeout_scale=1):
     copy_server(run, server, f'server-port={port}', 'level-seed=271828', 'online-mode=false',
-                'enforce-secure-profile=false', 'spawn-protection=0')
+                'enforce-secure-profile=false', 'spawn-protection=0', timeout_scale=timeout_scale)
     fixtures.add_data_pack(server)
     fixtures.add_detector_chapter(server)
 
@@ -104,7 +104,7 @@ def play(run, root, full_hd, shader, timeout_scale=1):
         return jobs[-1], log
 
     try:
-        prepare_server(run, root / 'server/server', port)
+        prepare_server(run, root / 'server/server', port, timeout_scale)
         server, server_log = start('server', 'runServer', '-Pverify_logins=true')
         wait_for(server, server_log, 'Dedicated server took', 210 * timeout_scale)
         for name in PLAYERS:

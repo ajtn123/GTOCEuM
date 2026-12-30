@@ -122,6 +122,7 @@ exercise all three Chemistry structures after reload.
 
 - `--start-only` stops after the [first crafting table](progression/survival.md#first-crafting-table).
 - `--restore-backup` also loads a backup by FTB Backups and repeats the checks.
+- If the watchdog stops the server while generating new terrain, `--timeout-scale 4` allows four minutes for a tick. The setting applies to the temporary server and its restart and backup copies. The default keeps Minecraft's one-minute limit.
 
 ### Logins
 
@@ -134,7 +135,7 @@ stay open during each check. The [server](../core/src/gameTest/java/dev/gtoceum/
 keeps the optical array running, unloads the remote connector and Chemical Plant
 together, then checks the original orders on a new controller.
 
-When startup takes several minutes, add `--timeout-scale 4` to give `verify-logins` four times as long to start the server and clients and finish the session. The same option extends the three-minute limit per phase of `verify-flight` and the fifteen-minute limit for the whole `verify-effects` gallery. All three default to a scale of one. The checks for individual actions, the factory workload and the required results stay the same.
+When startup takes several minutes, add `--timeout-scale 4` to give `verify-logins` four times as long to start the server and clients and finish the session. This also scales the temporary server's watchdog as in `verify-space`. The same option extends the three-minute limit per phase of `verify-flight` and the fifteen-minute limit for the whole `verify-effects` gallery. All four default to a scale of one. The checks for individual actions, the factory workload and the required results stay the same.
 
 - `--1080p` takes larger screenshots, at GUI scales 4 and 3.
 - `--shader <ZIP>` turns on a shader pack for one client, for example the staged `client/shaderpacks/photon_v1.4.zip`.

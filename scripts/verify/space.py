@@ -42,7 +42,7 @@ def restore_factory_backup(server, restored, text):
         raise ValueError('The backup lacks the level data or the finished factory')
 
 
-def verify_space(seed=SEED, start_only=False, restore_backup=False, reuse=False, build_local=False):
+def verify_space(seed=SEED, start_only=False, restore_backup=False, reuse=False, build_local=False, timeout_scale=1):
     if not -(1 << 63) <= seed < (1 << 63):
         raise ValueError('A world seed has 64 bits.')
     name = ('verify-start' if start_only else 'verify-space') + (f'-{seed}' if seed != SEED else '')
@@ -58,7 +58,7 @@ def verify_space(seed=SEED, start_only=False, restore_backup=False, reuse=False,
     run = staged_pack(reuse, build_local)
     with tempfile.TemporaryDirectory(dir=run, prefix='world-check-') as folder:
         server = Path(folder) / 'server'
-        copy_server(run, server, 'server-port=0', f'level-seed={seed}')
+        copy_server(run, server, 'server-port=0', f'level-seed={seed}', timeout_scale=timeout_scale)
         if start_only:
             run_server(folder, '', 'Survival start passed', '-Pverify_start=true', results=['Survival start '])
             return
