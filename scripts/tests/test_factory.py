@@ -205,6 +205,18 @@ class FactoryTest(unittest.TestCase):
         self.assertEqual(factory.stock['plate'], 0)
         self.assertFalse(factory.stage('c', plan, {'box': 2}))
 
+    def test_matching_hatches_occupy_two_sockets(self):
+        graph = fixture()
+        opv = GT + 'opv_energy_input_hatch_16a'
+        graph['items'].add(opv)
+        graph['recipes'][0]['outputs'] = [opv]
+        graph['sources']['power/opv/16a'] = dict(inputs=[[opv], [opv]], outputs=['power/opv/16a'])
+        graph['stations']['press'] = [['power/opv/16a']]
+        factory = Factory(graph)
+        actions = factory.stage('a', route(graph, 'LV'), {'plate': 1})
+        self.assertEqual(next(a[1] for a in actions if a[0] == 'build'), 2)
+        self.assertEqual(factory.reserved[opv], 2)
+
     def test_cannot_spend_installed_machine(self):
         graph = fixture()
         graph['recipes'][-1]['inputs'] = [['plate'], ['bench']]

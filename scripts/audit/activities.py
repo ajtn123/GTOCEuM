@@ -580,16 +580,33 @@ def power(graph, source):
     def delivery(voltage):
         return 'power/' + str(next((n for n in range(1, len(TIERS)) if 8 * 4 ** n >= voltage), len(TIERS) - 1))
 
-    def high_current(demand):
-        for index in range(1, len(TIERS)):
+    def high_current(machine, demand):
+        # The multiblock checks its recipe tier before considering total input power. Above MAX, use a
+        # MAX input or boost an OpV input with a second OpV hatch (dual chamber mode 2). The large
+        # autoclave and bath only accept energy hatches. Wireless hatches above 64 A are laser parts.
+        lasers = machine in group(CORE, 'quantum_force_transformer dimensionally_transcendent_plasma_forge '
+                                        'suprachronal_assembly_line')
+        for index in (TIERS.index('OpV'), TIERS.index('MAX')):
             tier = TIERS[index].lower()
-            for amps in [2] + [4 ** n for n in range(1, 13)]:
+            for n in range(1, 13):
+                amps = 4 ** n
+                if amps > 64 and not lasers:
+                    break
                 if 8 * 4 ** index * amps < demand:
                     continue
-                suffix = '' if amps == 2 else f'_{amps}a'
-                for key in (GT + tier + '_energy_input_hatch' + suffix, CORE + tier + '_wireless_input_hatch' + suffix):
-                    if key in graph['items']:
-                        yield key
+                choices = [item for item in (f'{GT}{tier}_energy_input_hatch_{amps}a',
+                                             f'{CORE}{tier}_wireless_input_hatch_{amps}a')
+                           if item in graph['items']]
+                if not choices:
+                    continue
+                if tier == 'max':
+                    yield from choices
+                else:
+                    pair = f'power/opv/{amps}a'
+                    if pair not in graph['sources']:
+                        # A standard hatch can supply the second socket, or build the high-current one twice.
+                        source(pair, [pair], [GT + 'opv_energy_input_hatch', *choices], choices)
+                    yield pair
 
     for event in graph['sources'].values():
         if event.get('voltage', 0) > 32:
@@ -602,7 +619,7 @@ def power(graph, source):
             gates.append([supply, 'two_uxv_hatches'] if two else [supply])
             demand = req['voltage'] * req['amperage']
             if demand > 8 * 4 ** 14:
-                gates.append(list(high_current(demand)))
+                gates.append(list(high_current(req['machine'], demand)))
     temperatures = set()
     for path, heat in graph['temperatures'].items():
         if graph['requirements'][path]['machine'] != 'gtceu:electric_blast_furnace':

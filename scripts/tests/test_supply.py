@@ -2,7 +2,7 @@
 import unittest
 from unittest.mock import patch
 
-from audit.activities import reactor_ports, reactor_vessels, research
+from audit.activities import power, reactor_ports, reactor_vessels, research
 from audit.graph import CORE, GT, bill, resolve
 from audit.supply import source_sets
 from audit.survival import (
@@ -217,6 +217,40 @@ class SupplyTest(unittest.TestCase):
         self.assertNotIn(host, resolve(graph, 128)[0])
         self.assertNotIn('create', resolve(graph, 32, [host])[1])
         self.assertIn('create', resolve(graph, 128, [host])[1])
+
+    def test_catalysts_need_the_voltage_and_the_right_socket(self):
+        base = GT + 'opv_energy_input_hatch'
+        large = base + '_16a'
+        wireless = CORE + 'opv_wireless_input_hatch_64a'
+        laser = CORE + 'opv_wireless_input_hatch_256a'
+        low = CORE + 'iv_wireless_input_hatch_1048576a'
+        maximum = GT + 'max_energy_input_hatch_4a'
+        graph = dict(environment=['power/14', 'host'], recipes=[], requirements={}, sources={}, research={},
+                     stations={}, temperatures={}, hosts={}, items={base, large, wireless, laser, low, maximum})
+
+        def source(name, outputs, *inputs):
+            graph['sources'][name] = dict(inputs=[[x] if isinstance(x, str) else x for x in inputs], outputs=outputs)
+
+        for machine, eu in [(GT + 'autoclave', 8_053_063_680), (GT + 'chemical_bath', 8_053_063_680),
+                            (CORE + 'quantum_force_transformer', 32_212_254_720)]:
+            graph['hosts'][machine] = {'host': -1}
+            graph['recipes'].append(dict(path=machine, inputs=[], outputs=[machine]))
+            graph['requirements'][machine] = dict(machine=machine, voltage=eu, amperage=1, conditions=[])
+        power(graph, source)
+
+        def jobs(*hatches, cap=2 ** 35):
+            _, completed = resolve(graph, cap, hatches, external=False)
+            return completed & graph['requirements'].keys()
+
+        catalysts = {GT + 'autoclave', GT + 'chemical_bath'}
+        self.assertEqual(jobs(low, base), set())
+        self.assertEqual(jobs(large), catalysts)
+        self.assertEqual(jobs(base, laser), {CORE + 'quantum_force_transformer'})
+        self.assertEqual(jobs(base, large), catalysts)
+        self.assertEqual(jobs(maximum), catalysts)
+        self.assertEqual(jobs(base, wireless), set(graph['requirements']))
+        self.assertEqual(jobs(base, wireless, cap=2 ** 31), set())
+        self.assertEqual(jobs(base, wireless, cap=2 ** 33), catalysts)
 
     def test_fusion_capacity_and_voltage(self):
         machine = 'gtceu:fusion_reactor'
