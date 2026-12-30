@@ -15,10 +15,17 @@ import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
 import dev.gtoceum.core.ae.LiveCraftingTest;
 import dev.gtoceum.core.api.space.MultiplayerFactory;
 import dev.gtoceum.core.ae.AutomationFixture;
+import io.netty.channel.ChannelDuplexHandler;
+import io.netty.channel.ChannelHandlerContext;
+import io.netty.channel.ChannelPromise;
 import io.netty.handler.timeout.ReadTimeoutHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.common.ClientboundDisconnectPacket;
+import net.minecraft.network.protocol.common.ClientboundKeepAlivePacket;
+import net.minecraft.network.protocol.common.ServerboundKeepAlivePacket;
+import net.minecraft.util.Util;
 import net.minecraft.world.level.ChunkPos;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -71,11 +78,45 @@ public final class GridLoginTest {
         GtoceumCore.LOGGER.info("Multiplayer test read timeout {} ms", ms);
     }
 
+    // A disconnect during a recipe sync can surface as a split payload error after the channel has closed.
+    // Record the server's reason and the delay of any outstanding keepalive before that information is lost.
+    private static final class LinkTrace extends ChannelDuplexHandler {
+        private final String player;
+        private long sent = -1;
+
+        LinkTrace(String player) { this.player = player; }
+
+        @Override public void write(ChannelHandlerContext ctx, Object message, ChannelPromise promise) throws Exception {
+            if (message instanceof ClientboundKeepAlivePacket) sent = Util.getMillis();
+            if (message instanceof ClientboundDisconnectPacket exit)
+                GtoceumCore.LOGGER.info("Test server disconnecting {}: {}", player, exit.reason().getString());
+            super.write(ctx, message, promise);
+        }
+
+        @Override public void channelRead(ChannelHandlerContext ctx, Object message) throws Exception {
+            if (message instanceof ServerboundKeepAlivePacket && sent != -1) {
+                long elapsed = Util.getMillis() - sent;
+                if (elapsed >= 5000) GtoceumCore.LOGGER.info("Test keepalive for {} took {} ms", player, elapsed);
+                sent = -1;
+            }
+            super.channelRead(ctx, message);
+        }
+
+        @Override public void channelInactive(ChannelHandlerContext ctx) throws Exception {
+            if (sent != -1) GtoceumCore.LOGGER.warn("Test connection for {} closed with keepalive pending for {} ms",
+                    player, Util.getMillis() - sent);
+            super.channelInactive(ctx);
+        }
+    }
+
     @SubscribeEvent
     public static void login(PlayerEvent.PlayerLoggedInEvent event) {
         if (!Boolean.getBoolean("gtoceum.verify.logins")) return;
         var player = (net.minecraft.server.level.ServerPlayer) event.getEntity();
-        scaleReadTimeout(player.connection.getConnection());
+        var connection = player.connection.getConnection();
+        scaleReadTimeout(connection);
+        var pipeline = connection.channel().pipeline();
+        pipeline.addBefore(pipeline.context(connection).name(), "login_trace", new LinkTrace(player.getGameProfile().name()));
         ExternalPacks.server(player.level().getServer());
         screens.put(player.getUUID(), 0);
         int count = visits.merge(player.getUUID(), 1, Integer::sum);
