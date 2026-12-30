@@ -24,6 +24,8 @@ import cc.aoii.chemistry.material.InorganicCompounds;
 import cc.aoii.chemistry.reaction.OperatingWindow.Cost;
 import cc.aoii.chemistry.reaction.OperatingWindow.Limit;
 import cc.aoii.chemistry.reaction.OperatingWindow.Point;
+import cc.aoii.chemistry.reaction.SpecialReaction;
+import cc.aoii.chemistry.recipe.SpecialRecipe;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
@@ -40,6 +42,7 @@ import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import com.gregtechceu.gtceu.common.data.machines.GCYMMachines;
 import com.gregtechceu.gtceu.common.data.machines.GTMultiMachines;
 import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
 import com.gregtechceu.gtceu.integration.recipeviewer.jei.recipe.GTRecipeJEICategory;
@@ -385,6 +388,11 @@ final class ChemistryJeiClient {
         catalysts(ProcessMachines.COMPACT_GAS_COMPRESSOR, ProcessMachines.COMPACT_GAS_COMPRESSORS[LV],
                 ProcessMachines.COMPACT_GAS_COMPRESSORS[MV], ProcessMachines.COMPACT_GAS_COMPRESSORS[HV]);
 
+        catalysts(GTRecipeTypes.CRACKING_RECIPES, GTMultiMachines.CRACKER);
+        catalysts(GTRecipeTypes.PYROLYSE_RECIPES, GTMultiMachines.CRACKER);
+        catalysts(GTRecipeTypes.CHEMICAL_BATH_RECIPES, GCYMMachines.LARGE_CHEMICAL_BATH);
+        catalysts(GTRecipeTypes.ORE_WASHER_RECIPES, GCYMMachines.LARGE_CHEMICAL_BATH);
+
         var forward = reactor(GTRecipeTypes.CHEMICAL_RECIPES, false);
         var reverse = reactor(GTRecipeTypes.CHEMICAL_RECIPES, true);
         reactor(GTRecipeTypes.LARGE_CHEMICAL_RECIPES, false);
@@ -413,6 +421,13 @@ final class ChemistryJeiClient {
         molten.item(OUTPUT, ChemicalHelper.get(TagPrefix.dust, GTMaterials.Salt, 2));
         aqueous.ions("WATER", "-1", "CHLORIDE", true);
         molten.ions("MOLTEN_SALT", "-1", "SODIUM", false);
+        for (var page : List.of(brine, aqueous, molten)) {
+            var job = page.job;
+            if (!SpecialReaction.Process.ELECTRODE.id().equals(job.data.getStringOr(SpecialRecipe.PROCESS, ""))
+                    || !("special/" + job.id.getPath()).equals(job.data.getStringOr("chemistry_reaction", ""))
+                    || !"forward".equals(job.data.getStringOr("chemistry_direction", "")))
+                throw new AssertionError("Missing electrode metadata in JEI for " + job.id);
+        }
 
         var runtime = JEIPlugin.instance();
         var focus = runtime.getJeiHelpers().getFocusFactory().createFocus(INPUT, NeoForgeTypes.FLUID_STACK, chlorine);
