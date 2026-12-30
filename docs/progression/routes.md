@@ -90,6 +90,10 @@ and research. For these rows, check `limit` in `survival` or `baselineSurvival`.
   An electrode that only runs as part of a pair has no individual list.
 
 The extra search leaves the tier comparison in `accessChanges` unchanged.
+For example, the [last catalysts](survival.md#power-for-the-last-catalysts)
+need high current as well as the MAX recipe tier. Follow `power/opv/16a` to
+the two matching OpV inputs. The regular energy sockets on the large autoclave
+and bath cannot take laser hatches, regardless of the current rating.
 
 ## Identify the historical chemistry routes
 

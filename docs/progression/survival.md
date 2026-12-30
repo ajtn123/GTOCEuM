@@ -81,6 +81,29 @@ ore variants separately and fails on a new missing ore or a missing machine.
 
 With no grants the audit reaches all assembly recipes, research nodes, scan targets and destinations. It also requires the twelve relics and the mead for [Alfheim](../core/magic.md#entering-alfheim), and it fails if Gaia Spirits have a source without the Guardian.
 
+## Power for the last catalysts
+
+A single OpV hatch can supply enough EU/t and still leave the machine at OpV.
+Fit a second OpV energy hatch to reach the MAX recipe tier. Keep both hatches at
+the same voltage under the pack's [dual chamber setting](../pack/configuration.md#gregtech).
+The current ratings can differ.
+
+| Product | Machine | Hatches | Base EU/t | Ticks |
+| --- | --- | --- | ---: | ---: |
+| Spacetime Catalyst | Large Crystallization Chamber | 16 A OpV and standard OpV | 8,053,063,680 | 1,200 |
+| Infinity Singularity | Quantum Force Transformer | 64 A OpV ME and standard OpV | 32,212,254,720 | 200 |
+| Eternity Catalyst | Large Chemical Bath | 16 A OpV and standard OpV | 8,053,063,680 | 1,600 |
+
+The [machine test](../../core/src/gameTest/java/dev/gtoceum/core/CatalystPowerTest.java)
+checks the two sockets and the energy drawn by each charge. Supply the ME hatch
+from an [ME power network](../core/power.md). The test fills the buffers directly.
+
+The [tier audit](routes.md#reading-a-missing-tier) stops at 2,147,483,648 EU/t
+when you ask for MAX. A high-current machine can run larger charges. The Spacetime
+Catalyst, Transcendent Metal and Hypogen Coil need up to 8,053,063,680 EU/t in
+their supply chains. The first Eternity Catalyst also needs an Infinity Singularity,
+so budget for the transformer's higher draw even though the bath itself costs less.
+
 ## The first Moon flight
 
 Earth orbit is open before any survey. Its zero gravity makes the Quantum Eye for the Satellite Control Center. The survey uses up the satellite and 16,000 mB of fuel.
@@ -105,7 +128,16 @@ The survival audit lists 59 Core jobs with no route. It fails on an unclassified
 | 7 | Items made from command blocks |
 
 The [chemistry route comparison](routes.md#compare-two-runs) also checks feeds outside
-Core. Two inherited dust splits have no first source in either pack. Mineralogy does
+Core. It finds the same 34 historical jobs without a first supply up to MAX in both packs.
+
+| Jobs | What is missing |
+| ---: | --- |
+| 24 | Four ore grades for each of the six process materials. These jobs are separate from the Integrated Ore Processor programs above. |
+| 2 | Tuff dust and gallium sulfide dust for the two splits below |
+| 1 | Hot Uelibrium for cooling. All 62 jobs that yield Uelibrium already require it in some form. |
+| 7 | More power somewhere in the chain. The [two catalysts](#power-for-the-last-catalysts) and the hot ingots of Hypogen, Chaos Infinity Alloy, Eternity, Hexaphase Copper and Shirabon become available when the audit allows higher rates. |
+
+The first 27 jobs still lack an initial input with the power limit lifted. Mineralogy does
 not generate tuff-host ores, and the quest takes a block of tuff. The pack's waste
 tower yields trinium sulfide where GT8 alone can recover gallium sulfide. Neither
 split gates progression. By EV, sphalerite electrolysis supplies gallium, crushing
