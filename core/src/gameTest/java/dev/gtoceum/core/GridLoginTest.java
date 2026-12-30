@@ -29,6 +29,7 @@ import java.util.UUID;
 /** Disposable loopback server. Keep one player working while the other disconnects and rejoins. */
 @EventBusSubscriber(modid = GtoceumCore.ID)
 public final class GridLoginTest {
+    static final long SESSION_TICKS = 7200L * Integer.getInteger("gtoceum.verify.loginTimeoutScale", 1);
     private static final Map<UUID, Integer> visits = new LinkedHashMap<>();
     private static final Map<UUID, Integer> screens = new LinkedHashMap<>();
     private static int ticks;
@@ -168,7 +169,7 @@ public final class GridLoginTest {
     }
 
     private static void run(net.minecraft.server.MinecraftServer server) {
-        if (++ticks > 7200 || ticks % 20 == 0 && java.nio.file.Files.exists(java.nio.file.Path.of("../../stop-login-test"))) {
+        if (++ticks > SESSION_TICKS || ticks % 20 == 0 && java.nio.file.Files.exists(java.nio.file.Path.of("../../stop-login-test"))) {
             server.halt(false);
             return;
         }

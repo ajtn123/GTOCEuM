@@ -91,7 +91,7 @@ def prepare_client(run, client, name, full_hd, shader):
     (config / 'modularui.toml').write_text('[dev]\ndebugUI = false\n')  # Players do not see the widget inspector.
 
 
-def play(run, root, full_hd, shader):
+def play(run, root, full_hd, shader, timeout_scale=1):
     """Runs the server and both clients until the server has seen all checks."""
     with socket.socket() as sock:
         sock.bind(('127.0.0.1', 0))
@@ -101,19 +101,20 @@ def play(run, root, full_hd, shader):
     def start(name, task, *properties):
         log = LOGS / f'login-{name}.log'
         with log.open('wb') as out:
-            jobs.append(subprocess.Popen(gradle(task, f'-Pgame_run_root={root / name}', *properties),
-                                         cwd=ROOT, stdout=out, stderr=subprocess.STDOUT))
+            command = gradle(task, f'-Pgame_run_root={root / name}', f'-Pverify_loginTimeoutScale={timeout_scale}',
+                             *properties)
+            jobs.append(subprocess.Popen(command, cwd=ROOT, stdout=out, stderr=subprocess.STDOUT))
         return jobs[-1], log
 
     try:
         prepare_server(run, root / 'server/server', port)
         server, server_log = start('server', 'runServer', '-Pverify_logins=true')
-        wait_for(server, server_log, 'Dedicated server took', 210)
+        wait_for(server, server_log, 'Dedicated server took', 210 * timeout_scale)
         for name in PLAYERS:
             prepare_client(run, root / name / 'client', name, full_hd, shader)
             client, log = start(name, 'runClient', f'-Plogin_port={port}', f'-Plogin_name={name}')
-            wait_for(client, log, 'ModernFix reached bootstrap stage', 150)
-        wait_for(server, server_log, 'Multiplayer grid reconnect passed', 300, jobs[1:])
+            wait_for(client, log, 'ModernFix reached bootstrap stage', 150 * timeout_scale)
+        wait_for(server, server_log, 'Multiplayer grid reconnect passed', 300 * timeout_scale, jobs[1:])
     except BaseException:
         (root / 'stop-login-test').touch()
         for screenshot in root.glob('Grid*/client/screenshots/*.png'):
@@ -170,7 +171,7 @@ def save_screenshots(folder, name, full_hd, shaded):
         raise ValueError(f'The animated items did not move for {name}')
 
 
-def verify_logins(full_hd=False, shader=None):
+def verify_logins(full_hd=False, shader=None, timeout_scale=1):
     if shader:
         with ZipFile(shader) as archive:
             if not any(path.startswith('shaders/') for path in archive.namelist()):
@@ -178,7 +179,7 @@ def verify_logins(full_hd=False, shader=None):
     run = staged_pack(reuse=True, build_local=False)
     with tempfile.TemporaryDirectory(dir=run, prefix='logins-') as folder:
         root = Path(folder)
-        check_server(play(run, root, full_hd, shader))
+        check_server(play(run, root, full_hd, shader, timeout_scale))
         screens = reopened = 0
         for name in PLAYERS:
             client, log = root / name / 'client', LOGS / f'login-{name}.log'

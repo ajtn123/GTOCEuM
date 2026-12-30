@@ -114,6 +114,8 @@ def commands():
     command = cli.add('verify-logins', 'verify.logins:verify_logins', 'log two clients in on a server')
     command.add_argument('--1080p', dest='full_hd', action='store_true', help='with Full HD windows')
     command.add_argument('--shader', type=Path, metavar='ZIP', help='with this shader pack')
+    command.add_argument('--timeout-scale', type=number, default=1, metavar='N',
+                         help='multiply the startup and session timeouts by N on slower machines')
 
     port = 'port.pipeline:port'
     cli.add('port-lang', port, 'convert the texts in localization/')

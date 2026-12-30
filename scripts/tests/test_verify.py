@@ -5,9 +5,30 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from verify import effects
+from verify import effects, logins
 from verify.flight import check_flight
 from verify.gametests import check_results
+
+
+class LoginTests(unittest.TestCase):
+    def test_session_limits_match_on_the_server_and_both_clients(self):
+        with (tempfile.TemporaryDirectory() as folder, patch.object(logins, 'LOGS', Path(folder)),
+              patch.object(logins.socket, 'socket'), patch.object(logins, 'prepare_server'),
+              patch.object(logins, 'prepare_client'),
+              patch.object(logins, 'gradle', side_effect=lambda *args: args),
+              patch.object(logins.subprocess, 'Popen') as process, patch.object(logins, 'wait_for') as wait):
+            process.return_value.returncode = 0
+            for args, scale in (((), 1), ((4,), 4)):
+                process.reset_mock()
+                wait.reset_mock()
+                logins.play(None, Path(folder), False, None, *args)
+                launches = [call.args[0] for call in process.call_args_list]
+                self.assertEqual([cmd[0] for cmd in launches], ['runServer', 'runClient', 'runClient'])
+                for cmd in launches:
+                    self.assertIn(f'-Pverify_loginTimeoutScale={scale}', cmd)
+                self.assertEqual([call.args[3] for call in wait.call_args_list],
+                                 [scale * n for n in (210, 150, 150, 300)])
+                self.assertEqual(wait.call_args.args[2], 'Multiplayer grid reconnect passed')
 
 
 class EffectTests(unittest.TestCase):

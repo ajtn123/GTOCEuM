@@ -307,7 +307,7 @@ public final class GridLoginClient {
 
     private static void tick(int port) {
         var mc = Minecraft.getInstance();
-        if (++ticks > 7200 || ticks % 20 == 0 && java.nio.file.Files.exists(java.nio.file.Path.of("../../stop-login-test"))) {
+        if (++ticks > GridLoginTest.SESSION_TICKS || ticks % 20 == 0 && java.nio.file.Files.exists(java.nio.file.Path.of("../../stop-login-test"))) {
             mc.stop();
             return;
         }
