@@ -94,6 +94,11 @@ The `gto_fluids` GameTest checks material identity, aliases, thermal effects and
 and reservoir depletion. The flight test fills a helmet and a room distributor with
 oxygen from GT8.
 
+Use `gto_catalyst_power` for the [late catalyst chain](progression/survival.md#power-for-the-last-catalysts).
+It checks voltage rejection with one OpV hatch, then fits the second one and
+measures the EU spent on the actual products. It supplies the inputs and fills
+the energy buffers directly.
+
 Use `gto_chamber_acceptance` for pressure, vacuum, recipe selection and mixed jobs.
 `gto_chamber_products` exercises contested outputs and wear. `ae_pattern_recovery`
 checks paid and queued orders on a real ME drive. For a chunk unload and world restart,
