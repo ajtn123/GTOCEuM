@@ -102,6 +102,11 @@ in a disposable singleplayer world, run `verify-effects --shaders off --only win
 The player leaves the Plant's chunk, returns, saves and reopens the same world. Only then
 does the test release the paused batch in A and the finished batch held in B.
 
+A stopped Plant can still show a paid job. **HP N₂ held · 0 / 1000 mB**
+means the attached hatch contains 1,000 mB and none is reserved. A separate
+line shows what the current job will need when work resumes. A finished
+batch waiting for an outlet needs no further nitrogen or vacuum.
+
 Circuit 2 and nitrogen dioxide can make dinitrogen tetroxide. Adding nitric acid
 to the same inlet also allows fuming nitric acid. If the chamber reports multiple
 matches, cycle the recipe lock to choose one. After the chamber has taken its feed,
@@ -191,6 +196,14 @@ The charges set the smallest whole batches. Each side supplies the ions the othe
 **Giant electrochemical workstation.** It needs the research Laser Reaction Condition Control. In plating mode it pools all input hatches. Parallels double per 900 K of coil temperature, from four with Cupronickel. In electrolyzer mode it runs GregTech's recipes without a membrane. A Thread Hatch runs several recipes at once: 4 at UV, twice as many per tier, up to 256 at MAX. It needs a Parallel Hatch of its own tier. Changing the mode only affects new recipes. Test: `gto_electrochemical_workstation`.
 
 **Membranes** wear at the start of a run, by the square root of the batches in the basic hatch and the fourth root in the advanced one. What is left of the membrane limits the batches.
+
+**Nafion** comes from a [Large Chemical Bath](../../core/src/gameTest/java/dev/gtoceum/core/MembraneBathTest.java)
+with UV power and a cleanroom. Supply one Perfluorosulfonic Acid Polytetrafluoroethylene
+Copolymer Ion Exchange Membrane, one small pile of Amprosium dust, 1,000 mB of sulfuric acid
+and 1,000 mB of distilled water. One charge produces one Nafion in 1,200 base ticks.
+If a single ZPM energy hatch reports insufficient voltage, install a UV hatch.
+A Parallel Control Hatch changes the number of charges the bath can run together.
+Replacing it with watertight casing removes that capacity immediately.
 
 **Programmable Hatches** (LV to OpV) each form a separate group of inputs. Put both halves of a reaction into the same hatch. A screwdriver switches between plating, electrolysis and following the controller, and sneaking with it shows the choice. Power, membrane and outputs are shared. Other machines see a normal dual hatch. Test: `gto_programmable_inputs`.
 
