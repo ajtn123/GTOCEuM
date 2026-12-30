@@ -73,6 +73,7 @@ public final class SurvivalFlight {
     private static final int FUEL = SpaceTravel.launchCost(1);
     private static volatile long oxygenCapacity;
     private static boolean braking;
+    private static int missingLanderTicks;
     private static boolean thrust;
     private static boolean captured;
     private static int mapTicks;
@@ -84,6 +85,23 @@ public final class SurvivalFlight {
     @SubscribeEvent
     public static void powerLift(net.neoforged.neoforge.event.tick.ServerTickEvent.Pre event) {
         if (phase == Phase.ORBIT || phase == Phase.HOME) StationTest.maintainLift(event.getServer().overworld());
+    }
+
+    // Observe the actual descent even if the client is still loading the new dimension.
+    private static int observedLander = -1;
+    private static boolean observedThrust;
+
+    @SubscribeEvent
+    public static void observeDescent(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
+        if (phase != Phase.MOON && phase != Phase.EARTH) return;
+        for (var pilot : event.getServer().getPlayerList().getPlayers()) {
+            if (!(pilot.getVehicle() instanceof LanderEntity lander)) continue;
+            if (observedLander == lander.getId() && observedThrust == lander.isThrusting()) continue;
+            observedLander = lander.getId();
+            observedThrust = lander.isThrusting();
+            GtoceumCore.LOGGER.info("Server lander in {} at {} thrust {} landed {}", pilot.level().dimension(),
+                    lander.getY(), observedThrust, lander.hasLanded());
+        }
     }
     private static final long PHASE_TIMEOUT = TimeUnit.MINUTES.toNanos(
             3L * Integer.getInteger("gtoceum.verify.clientTimeoutScale", 1));
@@ -300,15 +318,27 @@ public final class SurvivalFlight {
                     boolean outbound = phase == Phase.ASCENT;
                     var to = outbound ? moon : Level.OVERWORLD;
                     NetworkManager.sendToServer(new TeleportToPlanetPacket(PlanetsData.getPlanet(to), Optional.empty(), false));
+                    // The lander can fall while the client is still loading the destination. Hold the brake
+                    // from departure and reassert it on boarding, using the same input as a manual flight.
+                    NetworkManager.sendToServer(new KeyHandlerPacket("key_jump", true));
                     braking = thrust = false;
+                    missingLanderTicks = 0;
                     captured = false;
                     advance(outbound ? Phase.MOON : Phase.EARTH);
                 }
                 case MOON, EARTH -> {
-                    if (mc.level.dimension() != (phase == Phase.MOON ? moon : Level.OVERWORLD) ||
-                            !(pilot.getVehicle() instanceof LanderEntity lander)) return;
+                    if (mc.level.dimension() != (phase == Phase.MOON ? moon : Level.OVERWORLD)) return;
+                    if (!(pilot.getVehicle() instanceof LanderEntity lander)) {
+                        if (!braking && !pilot.onGround()) missingLanderTicks = 0;
+                        else if (++missingLanderTicks > 20)
+                            throw new IllegalStateException("No lander at " + pilot.blockPosition() +
+                                    ", boarded=" + braking + ", thrust=" + thrust);
+                        return;
+                    }
+                    missingLanderTicks = 0;
                     if (!braking) {
                         altitude = lander.getY();
+                        GtoceumCore.LOGGER.info("Client boarded lander at {} with {} oxygen", altitude, oxygen(pilot));
                         NetworkManager.sendToServer(new KeyHandlerPacket("key_jump", true));
                         braking = true;
                     }
