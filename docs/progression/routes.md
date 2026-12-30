@@ -74,7 +74,22 @@ By default `--baseline` and `--current` read the staged pair. Either option also
 - A matching large reactor copy or native distillery cut sits under its parent in `copies`. The report preserves the entire child batch. An ambiguous or mismatched copy stays separate. Distillery loss declarations use one full tower charge. Compare the inlet volumes before applying them to a smaller still batch.
 - Each inventory keeps ingredient choices, quantities, rolls, reusable inputs with zero consumption chance, ordered slots, gates and nominal costs. `baseEU` equals voltage times amperage times ticks and excludes startup EU. `design` records catalog authorship and declared losses where available. The registry supplies the actual recipe.
 - `--check` fails for added, missing or changed routes and for changes in the context apart from the phase. Use it for reloads. For a migration, inspect the changed fields and both inventories in the output instead.
-- `--survival` uses the staged supply graph and current pack quests. It records the first reachable tier, sources of selected inputs, machine and gate witnesses, and direct quest item IDs under `survival`. A null tier means the graph found no route. Refresh the full export before using this option. Check tag tasks, item components, wear, structure capacity and throughput separately.
+- `--survival` uses the staged supply graph and current pack quests. It records the first reachable tier, sources of selected inputs, machine and gate witnesses, and direct quest item IDs under `survival`. Refresh the full export before using this option. Check tag tasks, item components, wear, structure capacity and throughput separately.
+
+### Reading a missing tier
+
+A null `tier` means the graph found no supply up to MAX. The audit then removes
+the voltage ceiling and repeats the search with the same material sources, hosts
+and research. For these rows, check `limit` in `survival` or `baselineSurvival`.
+
+- If `aboveMax` is true, `sources` shows what enabled the job. A low-voltage
+  cooling step can depend on a hot ingot that only becomes available above MAX.
+- Otherwise, `unmet` lists the groups still missing from a direct operation.
+  Supplying any one alternative can satisfy that group. An empty group means
+  there is no compatible choice, for instance when no machine can run the recipe.
+  An electrode that only runs as part of a pair has no individual list.
+
+The extra search leaves the tier comparison in `accessChanges` unchanged.
 
 ## Identify the historical chemistry routes
 

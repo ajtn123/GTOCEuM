@@ -3,7 +3,7 @@
 import json
 from collections import Counter, defaultdict
 
-from audit.graph import GT, TIERS, resolve, tier_voltage
+from audit.graph import GT, TIERS, UNLIMITED, constraints, resolve, tier_voltage
 from workspace import PACK, digest, replacing, staged_run
 
 REPLACEMENTS = ('converted', 'redesigned', 'merged')
@@ -251,6 +251,24 @@ def review_routes(old, new, review, groups=None):
                 unassigned=sorted(new.keys() - targets - set(additions)))
 
 
+def explain_limits(pending, graph, result):
+    """Lift only the tier ceiling. Keep the same sources, hosts, research and paired operations."""
+    witnesses = {}
+    known, completed = resolve(graph, UNLIMITED, external=False, witnesses=witnesses)
+    for path in pending:
+        if path in completed:
+            result[path]['limit'] = dict(aboveMax=True, sources={key: known[key] for key in witnesses[path]})
+        else:
+            result[path]['limit'] = dict(aboveMax=False)
+    # An electrode can be represented solely by paired operations. Its own input list
+    # cannot explain a missing partner, so only report unmet groups for direct edges.
+    for edge in graph['recipes']:
+        path = edge['path']
+        if path in pending and path not in completed:
+            result[path]['limit']['unmet'] = [group for group in constraints(graph, edge, UNLIMITED)
+                                              if not any(key in known for key in group)]
+
+
 def progression(routes, graph, chapters):
     """Find the first tier that can supply each job, including its reusable inputs, host and stations."""
     pending = dict(routes)
@@ -279,6 +297,8 @@ def progression(routes, graph, chapters):
         for path in completed.intersection(pending):
             pending.pop(path)
             result[path].update(tier=tier, sources={key: known[key] for key in witnesses[path]})
+    if pending:
+        explain_limits(pending, graph, result)
     return result
 
 
@@ -362,6 +382,10 @@ def audit_routes(baseline=None, current=None, machines=(), review=None, output=N
             report['survival'] = progression(new, build(), PACK / chapters)
             reachable = sum(row['tier'] is not None for row in report['survival'].values())
             print(f'Survival reaches {reachable}/{len(report["survival"])} current recipes including copies')
+            limits = [row['limit'] for row in report['survival'].values() if row['tier'] is None]
+            if limits:
+                above = sum(limit['aboveMax'] for limit in limits)
+                print(f'Above MAX: {above}. Still blocked without a voltage ceiling: {len(limits) - above}')
             if baseline_pack:
                 evidence = progression(old, build(previous), baseline_pack / 'pack' / chapters)
                 report['baselineSurvival'] = evidence

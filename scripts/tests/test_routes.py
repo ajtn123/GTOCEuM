@@ -245,9 +245,44 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(result['first'], dict(tier='LV', quests=['quest'], sources={
             'ore': 'environment', 'reactor': 'environment', 'research/node': 'unlock/node'}))
         self.assertIsNone(result['second']['tier'])
+        self.assertEqual(result['second']['limit'], dict(aboveMax=False, unmet=[['missing']]))
         graph['selectors']['first'] = 5
         with self.assertRaisesRegex(ValueError, 'Staged supply data'):
             progression(jobs, graph, self.folder)
+
+    def test_voltage_ceiling_is_separate_from_a_missing_source(self):
+        high = route(voltage=8_053_063_680)
+        high['copies'] = {'copy': route(machine=LARGE, inputs=[amount('dust')], outputs=[amount('ingot')])}
+        jobs = {'hot': high, 'no_feed': route(voltage=8_053_063_680, inputs=[amount('unobtainable')])}
+        graph = dict(requirements={key: row['recipe'] for key, row in {**jobs, **high['copies']}.items()},
+                     hosts={REACTOR: {'machine': -1}, LARGE: {'large': -1}}, temperatures={}, selectors={},
+                     environment=['ore', 'machine', 'large'], research={},
+                     recipes=[dict(path='hot', inputs=[['ore']], outputs=['dust']),
+                              dict(path='copy', inputs=[['dust']], outputs=['ingot']),
+                              dict(path='no_feed', inputs=[['unobtainable']], outputs=['dust'])])
+        result = progression(jobs, graph, self.folder)
+        self.assertTrue(all(row['tier'] is None for row in result.values()))
+        self.assertEqual(result['hot']['limit'], dict(aboveMax=True, sources={
+            'ore': 'environment', 'machine': 'environment'}))
+        self.assertEqual(result['copy']['limit'], dict(aboveMax=True, sources={'dust': 'hot', 'large': 'environment'}))
+        self.assertEqual(result['no_feed']['limit'], dict(aboveMax=False, unmet=[['unobtainable']]))
+
+    def test_unmet_groups_keep_alternatives_and_empty_host_sets(self):
+        job = route()
+        graph = dict(requirements={'blocked': job['recipe']}, hosts={}, temperatures={}, selectors={},
+                     environment=['ore'], research={}, stations={'blocked': [['hot', 'warm'], ['ore', 'unused']]},
+                     recipes=[dict(path='blocked', inputs=[['ore']], outputs=['dust'])])
+        result = progression({'blocked': job}, graph, self.folder)
+        self.assertEqual(result['blocked']['limit'], dict(aboveMax=False, unmet=[['hot', 'warm'], []]))
+
+    def test_unavailable_electrodes_do_not_gain_a_solo_operation(self):
+        graph = dict(requirements={'half': route()['recipe']}, hosts={}, temperatures={}, selectors={},
+                     environment=['ore'], research={}, recipes=[dict(path='pair', inputs=[['partner']], outputs=['dust'])],
+                     cellParticipants={'pair': ['half', 'other']})
+        result = progression({'half': route()}, graph, self.folder)
+        self.assertEqual(result['half']['limit'], dict(aboveMax=False))
+        graph['environment'].append('partner')
+        self.assertEqual(progression({'half': route()}, graph, self.folder)['half']['tier'], 'ULV')
 
     def test_access_changes_use_only_reviewed_successors(self):
         previous = {'split': dict(tier='MV'), 'missing': dict(tier=None), 'retired': dict(tier='LV')}
