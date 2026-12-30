@@ -293,11 +293,12 @@ class ChemistryIntegrationTests(unittest.TestCase):
             self.assertEqual(count, len(routes), family)
             self.assertEqual(count, len(set(routes)), family)
             base = (ADDON / 'base' / f'{loader}.java').read_text()
-            self.assertIn(f'recipeBuilder("{retained}")', base)
+            self.assertRegex(base, rf'special\(\w+, \w+_RECIPES, "{retained}",')
+            self.assertNotIn('.recipeBuilder(', base)
             original = native / f'{loader}.java'
             fallback = original.read_text() if original.is_file() else None
             for machine, key in routes:
-                self.assertNotIn(f'recipeBuilder("{key}")', base)
+                self.assertNotIn(f'"{key}"', base)
                 if fallback is not None:
                     self.assertIn(f'{machines.get(machine, machine)}_RECIPES.recipeBuilder("{key}")', fallback)
 
@@ -305,9 +306,11 @@ class ChemistryIntegrationTests(unittest.TestCase):
         base = ADDON / 'base'
         brews = (base / 'BrewingRecipes.java').read_text()
         growth = (base / 'GrowthMediumRecipes.java').read_text()
-        self.assertIn('inputItems(ItemTags.SAPLINGS)', brews)
-        self.assertEqual(3, brews.count(' + material.getName()'))
-        self.assertEqual(['biomass_from_sapling'], re.findall(r'BREWING_RECIPES.recipeBuilder\("(\w+)"\)', brews))
+        self.assertIn('feed(ItemTags.SAPLINGS)', brews)
+        self.assertIn('special(BREWING, BREWING_RECIPES, "biomass_from_sapling", 800, 3)', brews)
+        self.assertNotIn('.recipeBuilder(', brews)
+        self.assertIn('"lubricant_from_" + stock + "_and_" + additive',
+                      (ADDON.parent / 'reaction' / 'BreweryReactions.java').read_text())
         self.assertNotIn('BREWING_RECIPES.recipeBuilder(', growth)
         self.assertIn('case BREWER -> BREWING_RECIPES;', (ADDON / 'ReactionRecipes.java').read_text())
 
@@ -468,12 +471,12 @@ class ChemistryIntegrationTests(unittest.TestCase):
             'BIOCHEMICAL_REACTION_RECIPES': 1, 'PHYSICAL_VAPOR_DEPOSITION_RECIPES': 1,
         })
         # The dry succinic acid charge accepts the same two dust types. Preserve the wet tool and selector.
-        wet = module.split('book.recipe(BIOCHEMICAL_REACTION_RECIPES, "malic_acid")', 1)[1].split('.save(', 1)[0]
-        self.assertIn('.notConsumable(dust, inputs.eschericiaColi())', wet)
-        self.assertIn('.inputItems(dust, Sugar)', wet)
-        self.assertIn('.inputFluids(Water, 1000)', wet)
-        self.assertIn('.duration(400).EUt(VA[EV])', wet)
-        self.assertNotIn('.circuitMeta(', wet)
+        wet = module.split('special(FERMENTATION, BIOCHEMICAL_REACTION_RECIPES, "malic_acid", 400, VA[EV])',
+                           1)[1].split('.register(', 1)[0]
+        self.assertIn('.using(dust, inputs.eschericiaColi())', wet)
+        self.assertIn('.feed(dust, Sugar)', wet)
+        self.assertIn('.feedFluid(Water, 1000)', wet)
+        self.assertNotIn('.circuit(', wet)
         registry = (chemistry.JAVA / 'electrochemistry/IonMembrane.java').read_text()
         grades = re.findall(r'add\((?:GTMaterials|Polymers)\.(\w+),', registry)
         assembly = (chemistry.JAVA / 'reaction/MembraneAssembly.java').read_text()
@@ -482,8 +485,8 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertCountEqual([path.replace('_', '') for path in workpieces], [name.lower() for name in grades])
         self.assertIn('ReactionRecipes.industrial(book, Group.MEMBRANE_ASSEMBLY)', module)
         self.assertIn('IonMembrane.of(material)', (ADDON / 'ReactionRecipes.java').read_text())
-        self.assertIn('.chancedInput(Dimethylformamide.getFluid(1000), 1000)', module)
-        self.assertIn('.chancedInput(new ItemStack(ChemicalHelper.getItem(TagPrefix.wireFine, CarbonNanotubes)), 8976)',
+        self.assertIn('.consumeChance(Dimethylformamide.getFluid(1000), 1000)', module)
+        self.assertIn('.consumeChance(new ItemStack(ChemicalHelper.getItem(TagPrefix.wireFine, CarbonNanotubes)), 8976)',
                       module)
 
     def test_deposition_and_water_treatment_keep_their_different_machine_requirements(self):
@@ -495,13 +498,15 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertIn('case CHEMICAL_VAPOR_DEPOSITION -> book.machine(ChemicalProcess.CHEMICAL_VAPOR_DEPOSITION)',
                       (ADDON / 'ReactionRecipes.java').read_text())
         water = (ADDON / 'WaterPurification.java').read_text()
-        stages = re.findall(r'book\.recipe\(WATER_PURIFICATION_PLANT_RECIPES, "(\w+)"\)'
-                            r'\s+\.inputFluids\((?:GTMaterials\.)?(\w+), 1000\)'
-                            r'\s+\.outputFluids\((\w+)\.getFluid\(900\)\)'
-                            r'\s+\.duration\(2400\)\s+\.addData\("tier", (\d+)\)', water)
         grades = ('Water', 'FilteredSater', 'OzoneWater', 'FlocculentWater', 'PHNeutralWater',
                   'ExtremeTemperatureWater', 'ElectricEquilibriumWater', 'DegassedWater', 'BaryonicPerfectionWater')
-        self.assertEqual(stages, [(key, grades[i], grades[i + 1], str(i + 1)) for i, key in enumerate('abcdefgh')])
+        items = re.search(r'grades = List\.of\((.*?)\);', water, re.S)[1]
+        self.assertEqual(tuple(re.findall(r'\w+', items)), grades)
+        self.assertIn("Character.toString('a' + tier - 1)", water)
+        self.assertIn('special(WATER_TREATMENT, plant, path, 2400, 0)', water)
+        self.assertIn('.feedFluid(grades.get(tier - 1), 1000)', water)
+        self.assertIn('.yieldFluid(grades.get(tier).getFluid(900))', water)
+        self.assertIn('.parameter("tier", tier)', water)
 
     def test_reaction_furnace_and_its_wet_intermediates_have_one_owner(self):
         self.assertIn('classified/ReactionFurnace.java', chemistry.RETIRED_LOADERS)
@@ -1138,10 +1143,11 @@ class ChemistryIntegrationTests(unittest.TestCase):
                 self.assertEqual(text.count('register(book, null);'), 1)
                 self.assertEqual(text.count('engraving(book, inputs);'), 1)
                 self.assertIn('for (var column : book.catalog().resins())', text)
-                self.assertIn('LARGE_CHEMICAL_RECIPES, path).inputItems(dust, Carbon)', text)
-                self.assertIn('LASER_ENGRAVER_RECIPES, path).inputItems(inputs.nanites(), Carbon)', text)
-                self.assertIn('inputs.engravingArray(), path).inputItems(inputs.nanites(), Carbon)', text)
-                self.assertIn('notConsumable(lens, NetherStar, 1)', text)
+                self.assertIn('engraving(LARGE_CHEMICAL_RECIPES, dust, column)', text)
+                self.assertIn('engraving(LASER_ENGRAVER_RECIPES, inputs.nanites(), column)', text)
+                self.assertIn('engraving(inputs.engravingArray(), inputs.nanites(), column)', text)
+                self.assertIn('.feed(carrier, Carbon).using(lens, NetherStar)', text)
+                self.assertIn('special(RESIN_ENGRAVING, type, column.engravingPath()', text)
                 self.assertNotIn('extraction_nano_resin_a_', text)
                 self.assertNotIn('break_down_extracted_nano_resin_', text)
             elif name == 'Electroplating':
@@ -1151,7 +1157,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
                 self.assertIn('if (program.requiresPack() && inputs == null) continue;', text)
                 self.assertEqual(text.count('HalfReaction.encode(program.transfer())'), 1)
             elif 'void register(RecipeBook book)' in text:
-                self.assertEqual(text.count('register(book);'), 1, name)
+                self.assertEqual(len(re.findall(r'(?m)^ +register\(book\);', text)), 1, name)
 
     def test_stellaris_fluids_are_removed_from_water(self):
         tags = read_json(ASSETS / 'stellaris/data/minecraft/tags/fluid/water.json')
@@ -1169,9 +1175,9 @@ class ChemistryIntegrationTests(unittest.TestCase):
         for key in recipes:
             self.assertNotIn(f'recipeBuilder("{key}")', base)
         for key in ('golden_apple', 'notch_apple'):
-            body = base.split(f'recipeBuilder("{key}")', 1)[1].split('.save(', 1)[0]
-            self.assertIn('.addMaterialInfo(true)', body)
-        self.assertIn('.inputItems(color.getTag())', base)
+            body = base.split(f'special(WORKPIECE, CHEMICAL_RECIPES, "{key}",', 1)[1].split('.register(', 1)[0]
+            self.assertIn('.materialInfo()', body)
+        self.assertIn('.feed(color.getTag())', base)
         native = GREGTECH / 'src/main/java/com/gregtechceu/gtceu/data/recipe'
         if native.is_dir():
             fallback = (native / 'serialized/chemistry/ReactorRecipes.java').read_text()

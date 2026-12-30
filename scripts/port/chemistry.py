@@ -346,7 +346,8 @@ RETIRED_LOADERS = {
     'classified/GasCompressor.java',
     'generated/PetrochemRecipes.java',
 }
-PROCESS_CALL = re.compile(r'book\.recipe\(([A-Z_0-9]+_RECIPES), "([a-z0-9_./-]+)"\)')
+PROCESS_CALL = re.compile(r'(?:book\.recipe\(|special\([A-Z_]+,\s*)'
+                          r'([A-Z_0-9]+_RECIPES), "([a-z0-9_./-]+)"(?=[,)])')
 PACK_RECIPE = re.compile(r'(?m)^        ([A-Z_0-9]+_RECIPES)\.recipeBuilder\(CoreRecipes\.id\("([a-z0-9_./-]+)"\)\)'
                          r'\s*\.[^;]+?\.save\(CoreRecipes\.output\(\)\);\n?')
 
