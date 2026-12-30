@@ -1,12 +1,15 @@
 # SPDX-License-Identifier: MIT
-"""Run GT8's own GameTest server without the pack, with and without the optional chemistry provider."""
+"""Load GT8 without the pack, with and without the optional chemistry provider."""
+import tempfile
 from collections import Counter
+from pathlib import Path
 
 import diagnose
 from audit.chemistry import GENERATED
 from audit.routes import check_reload, delta, snapshot
 from build import jar
 from verify.gametests import check_results, checkout_revision
+from verify.instances import MODEL_PROBLEMS, reject, require
 from workspace import LOGS, MODS, ROOT, SCRIPTS, gradle, logged
 
 GT = 'gtceu:'
@@ -268,16 +271,38 @@ def check_shared_charges(native, provided):
         raise ValueError(f'Changed native charges ({len(changed)}): {changed[:5]}')
 
 
-def run_profile(profile, revision):
-    folder = LOGS / 'standalone' / profile
-    folder.mkdir(parents=True, exist_ok=True)
-    if any((folder / 'mods').glob('*.jar')):
-        raise ValueError(f'Unexpected mods in {folder / "mods"}')
+def profile_args(profile, revision, folder):
     args = ['-I', str(SCRIPTS / 'workspace-maven.init.gradle'), '-I', str(SCRIPTS / 'verify/standalone.init.gradle'),
             f'-Proute_run={folder}', f'-Proute_revision={revision}']
     if profile == 'chemistry':
         chemistry = next(mod for mod in MODS if mod.path == 'mods/gregtech-chemistry')
         args.append(f'-Proute_chemistry={jar(chemistry)}')
+    return args
+
+
+def run_models(profile, revision):
+    LOGS.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=LOGS, prefix='model-check-') as temp:
+        folder = Path(temp)
+        (folder / 'options.txt').write_text('onboardAccessibility:false\npauseOnLostFocus:false\nmaxFps:30\n')
+        args = profile_args(profile, revision, folder)
+        name = f'verify-chemistry-{profile}-models'
+        command = gradle(*args, '-Proute_models=true', 'runClient', project=ROOT / 'mods/gregtech-modern')
+        text = logged(command, name)
+        log = LOGS / (name + '.log')
+        reject(text, log, *MODEL_PROBLEMS, 'Standalone controller models failed', 'Caught error loading resourcepacks')
+        enabled = str(profile == 'chemistry').lower()
+        for phase in ('before', 'after'):
+            require(text, log, f'Standalone controller models passed {phase} reload, Chemistry={enabled}')
+        print(f'{profile} controller models passed on first load and reload')
+
+
+def run_profile(profile, revision):
+    folder = LOGS / 'standalone' / profile
+    folder.mkdir(parents=True, exist_ok=True)
+    if any((folder / 'mods').glob('*.jar')):
+        raise ValueError(f'Unexpected mods in {folder / "mods"}')
+    args = profile_args(profile, revision, folder)
     xml = folder / 'gametest-report.xml'
     first, second = folder / 'routes-before.json', folder / 'routes-after.json'
     for path in (xml, first, second):
@@ -296,8 +321,12 @@ def run_profile(profile, revision):
     return after['context']['generators'], shared_charges(after['routes'])
 
 
-def verify_chemistry(profile=None):
+def verify_chemistry(profile=None, client=False):
     revision = checkout_revision()
+    if client:
+        for name in ([profile] if profile else ['gt8', 'chemistry']):
+            run_models(name, revision)
+        return
     if profile:
         run_profile(profile, revision)
         return

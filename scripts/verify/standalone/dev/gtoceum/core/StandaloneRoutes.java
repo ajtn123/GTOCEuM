@@ -28,6 +28,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -50,6 +51,13 @@ public final class StandaloneRoutes {
                     reload.join();
                     export(helper, "after");
                     if (Boolean.getBoolean("gtoceum.smoke.chemistry")) {
+                        for (var name : List.of("process_plant", "heated_reactor", "electrochemical_cell",
+                                "catalyst_hatch", "advanced_catalyst_hatch", "semipermeable_membrane_hatch",
+                                "advanced_semipermeable_membrane_hatch")) {
+                            var block = BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("gregtech_chemistry", name));
+                            helper.assertTrue(block.defaultBlockState().is(BlockTags.MINEABLE_WITH_PICKAXE),
+                                    "Missing mining tool for " + name);
+                        }
                         heatedReactor(helper);
                         processPlant(helper);
                         cell(helper);

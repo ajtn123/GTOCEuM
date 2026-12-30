@@ -50,6 +50,7 @@ Prism downloads the pinned mods itself. **Publish only `pack.mrpack`.** The othe
 | --- | --- | --- |
 | `.\dev.ps1 check-tools` | Scripts, texts, licenses, converter reports, links and mentions | Nothing |
 | `.\dev.ps1 verify-chemistry` | GT8 alone, then GT8 with Chemistry, including native generator values and reloads | Two GameTest servers in sequence |
+| `.\dev.ps1 verify-chemistry --client` | Check registered controllers and their block and item models before and after a resource reload | Two disposable clients in sequence |
 | `.\dev.ps1 verify-core [test]` | GameTests of core alone | A server without a window |
 | `.\dev.ps1 verify-pack [test]` | GameTests in the staged pack, recipe counts before and after a reload, and the [19 survival builds](progression/survival.md#stages) | The same with all mods |
 | `.\dev.ps1 verify-space` | Worlds, ores, oxygen, stations, the elevator and restarts | A dedicated server |
@@ -80,6 +81,9 @@ also compares material ownership, both languages, recipe groups, equipment and t
 The [route audit](progression/routes.md) covers the two standalone installations and
 the pack. Run `verify-chemistry` after building GT8 and Chemistry. A full `verify-pack`
 compares the installed routes on first load and reload, then checks survival progression.
+Use `verify-chemistry --client --profile chemistry` to check the standalone Process Plant,
+Heated Reactor and Electrochemical Cell. Their built-in resource pack loads only when
+Chemistry registers those machines. Core supplies its own controllers.
 
 The `gto_fluids` GameTest checks material identity, aliases, thermal effects and water tags.
 `gto_fluid_transport` checks actual buckets, potion contents, pipe and ME cell transfers,

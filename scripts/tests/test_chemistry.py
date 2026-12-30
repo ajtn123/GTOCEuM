@@ -902,10 +902,24 @@ class ChemistryIntegrationTests(unittest.TestCase):
 
     def test_equipment_models_names_and_drops(self):
         root = ASSETS / 'assets/gregtech_chemistry'
+        extra = ASSETS / 'standalone/assets/gregtech_chemistry'
         langs = [read_json(root / f'lang/{lang}.json') for lang in ('en_us', 'zh_cn')]
         standalone = (ADDON / 'StandaloneProcessing.java').read_text()
         controllers = set(re.findall(r'\.multiblock\("(\w+)"', standalone))
-        self.assertIn('electrochemical_cell', controllers)
+        self.assertEqual(controllers, {'process_plant', 'heated_reactor', 'electrochemical_cell'})
+        metadata = read_json(ASSETS / 'standalone/pack.mcmeta')['pack']
+        for lang in langs:
+            self.assertTrue(lang[metadata['description']['translate']])
+        pickaxe = read_json(ASSETS / 'data/minecraft/tags/block/mineable/pickaxe.json')['values']
+        for name in controllers:
+            self.assertIn({'id': f'gregtech_chemistry:{name}', 'required': False}, pickaxe)
+            for folder in ('models/block/machine', 'models/item', 'items', 'blockstates'):
+                self.assertFalse((root / folder / f'{name}.json').exists(), name)
+                self.assertTrue((extra / folder / f'{name}.json').is_file(), name)
+            model = read_json(extra / 'models/block/machine' / f'{name}.json')
+            self.assertEqual(model['machine'], f'gregtech_chemistry:{name}')
+        for name in chemistry.HATCHES:
+            self.assertIn(f'gregtech_chemistry:{name}', pickaxe)
         blocks = set(chemistry.HATCHES) | controllers
         blocks.update(f'{tier}_{machine}' for machine, tiers in COMPACT_MACHINES.items() for tier in tiers)
         items = set()
@@ -921,15 +935,19 @@ class ChemistryIntegrationTests(unittest.TestCase):
             form = 'block' if name in blocks else 'item'
             for lang in langs:
                 self.assertTrue(lang.get(f'{form}.gregtech_chemistry.{name}'), name)
-            self.assertTrue((root / f'items/{name}.json').is_file(), name)
+            source = extra if name in controllers else root
+            self.assertTrue((source / f'items/{name}.json').is_file(), name)
             if name in blocks:
-                self.assertTrue((root / f'blockstates/{name}.json').is_file(), name)
-        for group in ('blockstates', 'items', 'models'):
-            for path in (root / group).rglob('*.json'):
+                self.assertTrue((source / f'blockstates/{name}.json').is_file(), name)
+        for source in (root, extra):
+            for path in source.rglob('*.json'):
+                if path.relative_to(source).parts[0] not in ('blockstates', 'items', 'models'):
+                    continue
                 data = read_json(path)
                 self.assertNotIn('gtoceum_core:', str(data), path.name)
                 for ref in re.findall(r'"(?:model|parent)":\s*"gregtech_chemistry:([^"]+)"', path.read_text()):
-                    self.assertTrue((root / f'models/{ref}.json').is_file(), (path.name, ref))
+                    self.assertTrue((source / f'models/{ref}.json').is_file() or (root / f'models/{ref}.json').is_file(),
+                                    (path.name, ref))
                 for ref in data.get('textures', {}).values():
                     if ref.startswith('gregtech_chemistry:'):
                         self.assertTrue((root / 'textures' / (ref.split(':')[1] + '.png')).is_file(), ref)

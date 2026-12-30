@@ -114,6 +114,33 @@ def installation(chemistry):
 
 
 class StandaloneTests(unittest.TestCase):
+    def test_client_profiles_check_reload_and_model_errors(self):
+        with (tempfile.TemporaryDirectory() as directory, patch('verify.chemistry.LOGS', Path(directory)),
+              patch('verify.chemistry.checkout_revision', return_value='revision'),
+              patch('verify.chemistry.jar', return_value='chemistry.jar'),
+              patch('verify.chemistry.gradle', side_effect=lambda *args, project: args),
+              patch('verify.chemistry.logged') as logged):
+            def result(addon):
+                return '\n'.join(f'Standalone controller models passed {phase} reload, Chemistry={addon}'
+                                 for phase in ('before', 'after'))
+
+            logged.side_effect = [result('false'), result('true')]
+            dev.main(['verify-chemistry', '--client'])
+            self.assertEqual(logged.call_count, 2)
+            for n, call in enumerate(logged.call_args_list):
+                args, _ = call.args
+                self.assertEqual('-Proute_chemistry=chemistry.jar' in args, n == 1)
+                self.assertIn('-Proute_models=true', args)
+                self.assertIn('runClient', args)
+            self.assertFalse(list(Path(directory).iterdir()))
+            logged.side_effect = None
+            for bad in (result('false'), result('true').splitlines()[0],
+                        result('true') + '\nFailed to load model gtceu:models/block/machine/me_input_hatch.json',
+                        result('true') + '\nMissing block model: gregtech_chemistry:block/machine/heated_reactor'):
+                logged.return_value = bad
+                with self.subTest(log=bad), self.assertRaises(ValueError):
+                    dev.main(['verify-chemistry', '--client', '--profile', 'chemistry'])
+
     def test_runner_selects_exact_case_and_keeps_the_addon_out_of_gt8(self):
         with tempfile.TemporaryDirectory() as directory:
             for profile in ('gt8', 'chemistry'):

@@ -99,6 +99,7 @@ def commands():
     command.add_argument('test', nargs='?', help='run only this GameTest, without a build')
     command = cli.add('verify-chemistry', 'verify.chemistry:verify_chemistry', 'reload GT8 alone and with Chemistry')
     command.add_argument('--profile', choices=('gt8', 'chemistry'), help='run just this installation')
+    command.add_argument('--client', action='store_true', help='check client models on load and reload in place of server recipes')
     command = with_staging(cli.add('verify-pack', 'verify.gametests:verify_pack', 'run the GameTests in the pack'))
     command.add_argument('test', nargs='?', help='run only this GameTest')
     command = with_staging(cli.add('verify-space', 'verify.space:verify_space',

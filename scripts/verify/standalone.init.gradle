@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Opt in for one GT8 GameTest invocation. Nothing here enters the mod's main source set or JAR.
+// Opt in for one standalone verification. Nothing here enters the mod's main source set or JAR.
 def root = initscript.sourceFile.toPath().resolveSibling('../..').normalize().toFile()
 
 gradle.beforeProject { project ->
@@ -18,6 +18,15 @@ gradle.beforeProject { project ->
         sources.include('com/gregtechceu/gtceu/gametest/framework/*.java',
                 'com/gregtechceu/gtceu/data/RecyclingMaterials.java',
                 'dev/gtoceum/core/RouteExport.java', 'dev/gtoceum/core/StandaloneRoutes.java')
+        if (project.providers.gradleProperty('route_models').isPresent()) {
+            sources.include('dev/gtoceum/core/StandaloneModels.java', 'dev/gtoceum/core/ControllerModels.java')
+            project.neoForge.runs.named('client') { run ->
+                run.sourceSet = project.sourceSets.test
+                run.gameDirectory = project.file(project.providers.gradleProperty('route_run').get())
+                run.systemProperty 'gtoceum.smoke.models', 'true'
+                run.systemProperty 'gtoceum.smoke.chemistry', Boolean.toString(chemistry != null)
+            }
+        }
 
         // Instrumenting Minecraft's Blocks initializer pushes it over the JVM method size limit.
         project.tasks.named('runGameTestServer') { task ->
