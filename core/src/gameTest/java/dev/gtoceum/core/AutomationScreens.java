@@ -28,6 +28,15 @@ import net.minecraft.world.item.Items;
 /** Drive JEI's registered drop handler, AE2's own amount submenu and both ExtendedAE tag editors. */
 final class AutomationScreens {
     private static int phase, ticks;
+    private static Screen lastRendered;
+    private static int renderedRevision;
+
+    // A packet can update all 288 filters several client ticks before AE2 lays out the visible page.
+    static void rendered(Screen screen) {
+        if (phase >= 12) return;
+        lastRendered = screen;
+        if (screen instanceof PatternContentScreen pattern) renderedRevision = pattern.getMenu().revision();
+    }
 
     static boolean tick(Minecraft mc) {
         if (phase == 13) return ManaMenuScreens.tick(mc);
@@ -35,23 +44,22 @@ final class AutomationScreens {
         if (phase == 12 && ManaMenuScreens.started(mc) && ManaMenuScreens.tick(mc)) return true;
         if (mc.player == null) return true;
         if (++ticks > 180) throw new AssertionError("Automation phase " + phase + " stalled on " + mc.screen);
-        if (ticks < 10) return true;
+        if (ticks < 10 || (mc.screen != null && mc.screen != lastRendered)) return true;
         if (mc.screen instanceof PatternContentScreen screen) {
             var menu = screen.getMenu();
+            if (renderedRevision != menu.revision()) return true;
             var slots = menu.getSlots(SlotSemantics.CONFIG);
+            long active = slots.stream().filter(s -> s.isActive()).count();
             if (phase == 0) {
                 if (menu.key(279) == null || menu.conflicts != 2 || menu.mixedTypes != 4) return true;
-                if (slots.size() != 288 || slots.stream().filter(s -> s.isActive()).count() != 45)
-                    throw new AssertionError("Incorrect pattern row capacity");
+                if (slots.size() != 288 || active != 45)
+                    throw new AssertionError("Pattern page expected 45/288 active slots, got " + active + "/" + slots.size());
                 GridLoginClient.capture(mc, "pattern-content");
                 screen.children().stream().filter(AETextField.class::isInstance).map(AETextField.class::cast)
                         .findFirst().orElseThrow().setValue("*redstone");
             } else if (phase == 1) {
-                // Filtering happens at render time. A slow frame can run multiple client ticks first.
-                if (!slots.get(287).isActive() || slots.stream().filter(s -> s.isActive()).count() != 9) {
-                    if (ticks >= 120) throw new AssertionError("Pattern search did not isolate row 32");
-                    return true;
-                }
+                if (!slots.get(287).isActive() || active != 9)
+                    throw new AssertionError("Pattern search did not isolate row 32, got " + active + " active slots");
                 var jei = JEIPlugin.instance();
                 var cobble = new ItemStack(Items.COBBLESTONE);
                 var ingredient = jei.getIngredientManager().createTypedIngredient(VanillaTypes.ITEM_STACK, cobble).orElseThrow();
@@ -105,6 +113,7 @@ final class AutomationScreens {
             GridLoginClient.capture(mc, "exchange-monitor");
         } else return true;
         GtoceumCore.LOGGER.info("Automation client phase {} passed", phase);
+        lastRendered = null; // A search can change the layout without changing the menu revision.
         ticks = 0;
         phase++;
         return true;

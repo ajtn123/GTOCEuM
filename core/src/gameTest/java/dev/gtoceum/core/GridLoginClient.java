@@ -31,6 +31,11 @@ public final class GridLoginClient {
         public static void clientTick(ClientTickEvent.Post event) {
             if (PORT != 0) tick(PORT);
         }
+
+        @SubscribeEvent
+        public static void rendered(net.neoforged.neoforge.client.event.ScreenEvent.Render.Post event) {
+            if (PORT != 0 && cellStep == 5 && attempts == 1) AutomationScreens.rendered(event.getScreen());
+        }
     }
     private static int driveTicks, driveReady;
     private static int ticks, attempts, cellStep, titleTicks, pauseTicks;
