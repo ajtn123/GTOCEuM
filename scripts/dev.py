@@ -115,7 +115,10 @@ def commands():
     scope = command.add_mutually_exclusive_group()
     scope.add_argument('--start-only', action='store_true', help='only check the start in the Overworld')
     scope.add_argument('--restore-backup', action='store_true', help='restore a backup of a factory on another server')
-    with_timeout(with_staging(cli.add('verify-flight', 'verify.flight:verify_flight', 'fly and land a rocket in a client')))
+    command = with_staging(cli.add('verify-flight', 'verify.flight:verify_flight', 'fly and land a rocket in a client'))
+    with_timeout(command)
+    command.add_argument('--shaders', choices=('staged', 'off'), default='staged',
+                         help='use the staged shader settings or turn them off in the flight client')
     command = with_staging(cli.add('verify-effects', 'verify.effects:verify_effects', 'capture the visual effects'))
     with_timeout(command)
     command.add_argument('--only', metavar='NAMES', help='of these effects in EffectGallery, separated by commas')

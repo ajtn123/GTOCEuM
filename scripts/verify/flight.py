@@ -21,15 +21,26 @@ def check_flight(text, log):
             "Survival grid map showed the pilot's powered storage array", 'Survival flight passed')
 
 
-def verify_flight(reuse=False, build_local=False, timeout_scale=1):
+def check_frames(text, log):
+    screens = {'earth-research': 'ResearchScreen', 'earth-grid': 'GridScreen', 'earth-stock': 'SetStockAmountScreen',
+               'earth-map': 'StarMapScreen', 'earth-ring': 'StarMapScreen'}
+    rendered = re.findall(r'Flight rendered (\S+) on (\S+)', text)
+    if rendered != [(name, screens.get(name, 'HUD')) for name in SCREENSHOTS]:
+        raise ValueError(f'Expected each flight screen to render in order before capture. Got {rendered}. See {log}')
+
+
+def verify_flight(reuse=False, build_local=False, timeout_scale=1, shaders='staged'):
     run = staged_pack(reuse, build_local)
     with tempfile.TemporaryDirectory(dir=run, prefix='flight-') as folder:
         client = Path(folder) / 'client'
         copy_client(run, client, 'renderDistance:3', 'simulationDistance:5', 'maxFps:30',
                     folders=('mods', 'config', 'resourcepacks', 'shaderpacks'))
+        if shaders == 'off':
+            (client / 'config/iris.properties').write_text('enableShaders=false\n')
         text = logged(gradle('runClient', f'-Pgame_run_root={folder}', '-Pverify_flight=true',
                              f'-Pverify_clientTimeoutScale={timeout_scale}'), 'verify-flight')
         check_flight(text, 'local/dev/verify-flight.log')
+        check_frames(text, 'local/dev/verify-flight.log')
         for name in SCREENSHOTS:
             screenshot = client / f'screenshots/{name}.png'
             if not screenshot.exists():

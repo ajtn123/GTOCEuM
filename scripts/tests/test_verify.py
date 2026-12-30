@@ -221,6 +221,37 @@ class EffectTests(unittest.TestCase):
 
 
 class FlightTests(unittest.TestCase):
+    def test_captures_wait_for_each_rendered_screen(self):
+        expected = ['ResearchScreen', 'GridScreen', 'SetStockAmountScreen', 'HUD', 'HUD', 'HUD',
+                    'StarMapScreen', 'StarMapScreen', 'HUD', 'HUD', 'HUD']
+        frames = [f'Flight rendered {name} on {screen}' for name, screen in
+                  zip(flight.SCREENSHOTS, expected, strict=True)]
+        flight.check_frames('\n'.join(frames), 'flight')
+        for early in [frames[1:], frames + frames[-1:], frames[::-1],
+                      [line.replace('ResearchScreen', 'HUD') for line in frames],
+                      [line.replace('orbit-elevator on HUD', 'orbit-elevator on LevelLoadingScreen') for line in frames]]:
+            with self.subTest(frames=early), self.assertRaisesRegex(ValueError, 'flight screen'):
+                flight.check_frames('\n'.join(early), 'flight')
+
+    def test_shader_option_only_changes_the_temporary_client(self):
+        with (tempfile.TemporaryDirectory() as folder, patch.object(flight, 'staged_pack', return_value=Path(folder)),
+              patch.object(instances, 'PACK', Path(folder))):
+            stage = Path(folder) / 'client'
+            for name in ('mods', 'config', 'resourcepacks', 'shaderpacks'):
+                (stage / name).mkdir(parents=True)
+            (Path(folder) / 'options.txt').write_text('maxFps:30\n')
+            config = Path('config/iris.properties')
+            (stage / config).write_text('enableShaders=true\n')
+            for args, enabled in (([], 'true'), (['--shaders', 'off'], 'false')):
+                def check_client(*_):
+                    client, = Path(folder).glob('flight-*/client')
+                    self.assertEqual((client / config).read_text(), f'enableShaders={enabled}\n')
+                    raise InterruptedError
+
+                with patch.object(flight, 'gradle', side_effect=check_client), self.assertRaises(InterruptedError):
+                    dev.main(['verify-flight', '--reuse', *args])
+                self.assertEqual((stage / config).read_text(), 'enableShaders=true\n')
+
     def test_log(self):
         trip = 'Saturn Ring shelter and roof breach verified\nSurvival flight passed'
         with self.assertRaisesRegex(ValueError, 'grid map'):

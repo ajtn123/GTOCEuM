@@ -149,7 +149,17 @@ The screenshots in `local/dev/` start with `GridEast-` and `GridWest-`. Look at 
 
 ### Flight
 
-`verify-flight` supplies the suit, a rocket for each way and fuel, turns off monsters, and flies by itself. **Do not touch the controls.** It does not craft the equipment and does not recover the rocket. Its screenshots are `local/dev/verify-flight*.png`.
+`verify-flight` supplies a suit, two fuel cells and a rocket for each leg.
+It turns off monsters and flies by itself. **Do not touch the controls.**
+The pilot takes both cells from Earth. The test checks thrust, loss of
+altitude, health and oxygen, including a walk on the Moon. It skips crafting
+the equipment and recovering the rocket.
+
+The test waits for each of the eleven screens to render before taking
+its picture in `local/dev/verify-flight*.png`. It uses the staged shader
+settings by default. On a renderer that cannot run the staged shaders,
+use `verify-flight --shaders off` to disable them in the temporary profile.
+Use `verify-effects --shaders photon` to check the shader path separately.
 
 ### Menus
 

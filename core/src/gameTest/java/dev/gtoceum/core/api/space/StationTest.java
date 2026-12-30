@@ -44,13 +44,14 @@ import java.util.UUID;
 
 /** Disposable dedicated worlds exercise the real orbit, cross-level travel and ownership checks. */
 final class StationTest {
+    static final BlockPos LIFT_TOP = new BlockPos(40, 160, 40);
     private static final BlockPos LUNAR_DRILL = new BlockPos(8, 192, 8);
 
     static void ride(net.minecraft.server.level.ServerPlayer pilot, boolean up) {
         var earth = pilot.level().getServer().overworld();
         var orbit = earth.getServer().getLevel(SpaceBody.EARTH.orbit());
         var owner = pilot.getUUID();
-        var top = new BlockPos(40, 160, 40);
+        var top = LIFT_TOP;
         var foot = top.atY(240);
         if (up) {
             earth.setChunkForced(2, 2, true);

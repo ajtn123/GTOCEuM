@@ -36,6 +36,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import org.exodusstudio.stellaris.common.data.PlanetsData;
 import org.exodusstudio.stellaris.common.entities.vehicles.LanderEntity;
 import org.exodusstudio.stellaris.common.entities.vehicles.RocketEntity;
@@ -107,7 +108,17 @@ public final class SurvivalFlight {
             3L * Integer.getInteger("gtoceum.verify.clientTimeoutScale", 1));
     private static long start;
     private static Object lastScreen;
+    private static String pendingShot;
+    private static boolean frameReady;
     private static CompletableFuture<Void> setup;
+
+    // A slow client may run several ticks, open a screen and close it between two frames.
+    @SubscribeEvent
+    public static void rendered(RenderFrameEvent.Post event) {
+        if (pendingShot == null) return;
+        var mc = Minecraft.getInstance();
+        frameReady = mc.screen == lastScreen && mc.getOverlay() == null;
+    }
 
     // Keep flight and exposure damage observable without random attacks during descent.
     @SubscribeEvent
@@ -141,11 +152,22 @@ public final class SurvivalFlight {
                     mc.screen instanceof net.neoforged.neoforge.client.gui.LoadingErrorScreen)
                 throw new IllegalStateException("Unexpected client screen " + mc.screen);
             if (lastScreen != mc.screen) {
+                if (pendingShot != null)
+                    throw new IllegalStateException(pendingShot + " replaced before capture by " + mc.screen);
                 lastScreen = mc.screen;
                 GtoceumCore.LOGGER.info("Survival flight screen {}", mc.screen);
             }
             if (System.nanoTime() - start > PHASE_TIMEOUT)
                 throw new IllegalStateException("Timed out in " + phase + " screen=" + mc.screen);
+            if (pendingShot != null) {
+                if (!frameReady) return;
+                GtoceumCore.LOGGER.info("Flight rendered {} on {}", pendingShot,
+                        mc.screen == null ? "HUD" : mc.screen.getClass().getSimpleName());
+                net.minecraft.client.Screenshot.grab(mc.gameDirectory, pendingShot + ".png", mc.getMainRenderTarget(),
+                        1, message -> GtoceumCore.LOGGER.info("Flight HUD {}", message.getString()));
+                pendingShot = null;
+                return;
+            }
             if (phase == Phase.TITLE) {
                 if (!dev.gtoceum.core.client.menu.OdysseyMenus.isTitle(mc.screen) || mc.getOverlay() != null) return;
                 advance(Phase.JOIN);
@@ -190,7 +212,10 @@ public final class SurvivalFlight {
                         editor.getMaxAmountLong() == 0 || ++overviewTicks < 10) return;
                 if (editor.getInitialAmountLong() != 3_000_000_000L || editor.getMaxAmountLong() < 5_000_000_000L)
                     throw new IllegalStateException("Tier V amount sync");
-                capture(mc, "stock");
+                if (overviewTicks == 10) {
+                    capture(mc, "stock");
+                    return;
+                }
                 editor.confirmLong(5_000_000_000L);
                 overviewTicks = 0;
                 advance(Phase.SAVED);
@@ -219,9 +244,14 @@ public final class SurvivalFlight {
                 case WARNING, ORBIT -> {
                     boolean up = phase == Phase.WARNING;
                     if (!up && mc.level.dimension() != SpaceBody.EARTH.orbit()) return;
+                    if (!up) {
+                        pilot.lookAt(EntityAnchorArgument.Anchor.EYES, StationTest.LIFT_TOP.east().getCenter());
+                        if (mc.levelRenderer.countRenderedSections() == 0) return;
+                    }
                     if (++overviewTicks == 6) capture(mc, up ? "warning" : "elevator");
                     if (overviewTicks < 10) return;
                     overviewTicks = 0;
+                    if (!up) pilot.setXRot(0);
                     var server = mc.getSingleplayerServer();
                     var id = pilot.getUUID();
                     setup = server.submit(() -> StationTest.ride(server.getPlayerList().getPlayer(id), up));
@@ -296,6 +326,7 @@ public final class SurvivalFlight {
                     if (!captured && pilot.getVehicle() instanceof RocketEntity rocket && rocket.getY() > altitude + 60) {
                         capture(mc, "ascent");
                         captured = true;
+                        return;
                     }
                     if (!(pilot.containerMenu instanceof PlanetSelectionMenu) || mc.screen == null) return;
                     if (phase == Phase.ASCENT && mapTicks < 100) {
@@ -346,6 +377,7 @@ public final class SurvivalFlight {
                     if (!captured && thrust && lander.getY() < altitude - 60) {
                         capture(mc, "descent");
                         captured = true;
+                        return;
                     }
                     if (!lander.hasLanded()) return;
                     NetworkManager.sendToServer(new KeyHandlerPacket("key_jump", false));
@@ -399,8 +431,8 @@ public final class SurvivalFlight {
     private static void capture(Minecraft mc, String leg) {
         String name = mc.level.dimension() == SpaceBody.EARTH.orbit() ? "orbit" :
                 mc.level.dimension() == Level.OVERWORLD ? "earth" : "moon";
-        net.minecraft.client.Screenshot.grab(mc.gameDirectory, name + "-" + leg + ".png",
-                mc.getMainRenderTarget(), 1, message -> GtoceumCore.LOGGER.info("Flight HUD {}", message.getString()));
+        pendingShot = name + "-" + leg;
+        frameReady = false;
     }
 
     private static long oxygen(Player player) {
