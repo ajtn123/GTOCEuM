@@ -2698,6 +2698,15 @@ public final class MachinePortTest {
                 GTORecipeTypes.ELECTROPLATING_RECIPES, GTORecipeDataKeys.CONVERTED_ENERGY, false, false);
     }
 
+    private static boolean findRotorCoating(GTRecipe recipe, ItemStack input) {
+        var items = com.gregtechceu.gtceu.api.recipe.RecipeHelper.getInputItems(recipe);
+        items.set(0, input);
+        return recipe.getType().db().find(Map.of(
+                ItemRecipeCapability.CAP, List.copyOf(items),
+                FluidRecipeCapability.CAP, List.copyOf(com.gregtechceu.gtceu.api.recipe.RecipeHelper.getInputFluids(recipe))),
+                match -> match.id.equals(recipe.id)) != null;
+    }
+
     private static void checkRotorBath(GameTestHelper helper, GTRecipe plating, GTRecipe hydrogen) {
         helper.assertTrue(rotorPair(plating, hydrogen) != null, "A spent bath must carry the unused rotor ions");
         var undeclared = plating.copy();
@@ -2730,11 +2739,12 @@ public final class MachinePortTest {
         var rotor = TurbineRotorBehaviour.getBehaviour(plain);
         var selector = ItemRecipeCapability.CAP.of(plating.getInputContents(ItemRecipeCapability.CAP).getFirst().content());
         rotor.setPartMaterial(plain, GTMaterials.Bronze.get());
-        helper.assertTrue(!selector.test(plain), "A different base material cannot substitute for steel");
+        helper.assertTrue(!selector.test(plain) && !findRotorCoating(plating, plain),
+                "A different base material cannot substitute for steel");
         rotor.setPartMaterial(plain, GTMaterials.Steel.get());
-        helper.assertTrue(selector.test(plain), "Missing plain steel rotor input");
+        helper.assertTrue(selector.test(plain) && findRotorCoating(plating, plain), "Missing plain steel rotor input");
         plain.setDamageValue(1);
-        helper.assertTrue(!selector.test(plain), "Coating must not repair a worn rotor");
+        helper.assertTrue(!selector.test(plain) && !findRotorCoating(plating, plain), "Coating must not repair a worn rotor");
         var coated = com.gregtechceu.gtceu.api.recipe.RecipeHelper.getOutputItems(plating).getFirst();
         var behavior = com.gregtechceu.gtceu.common.item.behavior.CoatedTurbineRotorBehaviour.getCoatedBehaviour(coated);
         helper.assertTrue(behavior != null && behavior.getPartMaterial(coated) == GTMaterials.Steel.get() &&
