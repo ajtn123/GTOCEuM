@@ -256,6 +256,10 @@ public final class MachinePortTest {
                     MachinePortTest::checkGreenhouse);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_processing_tanks"),
                     MachinePortTest::checkProcessingTanks);
+            tests.register(GtoceumCore.id("gto_line_cracker_hub"),
+                    dev.gtoceum.core.api.pattern.ProductionLinesTest::hub);
+            tests.register(GtoceumCore.id("gto_line_washing_section"),
+                    dev.gtoceum.core.api.pattern.ProductionLinesTest::washing);
             tests.register(GtoceumCore.id("gto_membrane_bath"), RetainedChemistryTest::bath);
             tests.register(GtoceumCore.id("gto_catalyst_power"), CatalystPowerTest::run);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_pigment_mixer"),
@@ -3847,14 +3851,14 @@ public final class MachinePortTest {
 
     public static MultiblockControllerMachine formPlaced(net.minecraft.server.level.ServerLevel level,
             MultiblockMachineDefinition definition, BlockPos posController, boolean programmableInputs) {
-        return formPlaced(level, definition, posController, programmableInputs, null, false);
+        return formPlaced(level, definition, posController, programmableInputs, null, false, 0);
     }
 
     /** As {@link #form}, with the structure's optional pieces. */
     public static MultiblockControllerMachine formExtended(GameTestHelper helper, MultiblockMachineDefinition definition,
                                                            BlockPos controllerPos) {
         helper.setBlock(controllerPos, definition.getBlock());
-        return formPlaced(helper.getLevel(), definition, helper.absolutePos(controllerPos), false, null, true);
+        return formPlaced(helper.getLevel(), definition, helper.absolutePos(controllerPos), false, null, true, 0);
     }
 
     public static HPCAMachine formArray(GameTestHelper helper, BlockPos pos, OrbitalComputing.Pair components) {
@@ -3865,12 +3869,17 @@ public final class MachinePortTest {
                                         OrbitalComputing.Pair components) {
         var definition = GTResearchMachines.HIGH_PERFORMANCE_COMPUTING_ARRAY.get();
         level.setBlockAndUpdate(pos, definition.getBlock().defaultBlockState());
-        return (HPCAMachine) formPlaced(level, definition, pos, false, components, false);
+        return (HPCAMachine) formPlaced(level, definition, pos, false, components, false, 0);
+    }
+
+    public static MultiblockControllerMachine formLayout(net.minecraft.server.level.ServerLevel level,
+            MultiblockMachineDefinition definition, BlockPos posController, int layout) {
+        return formPlaced(level, definition, posController, false, null, false, layout);
     }
 
     private static MultiblockControllerMachine formPlaced(net.minecraft.server.level.ServerLevel level,
             MultiblockMachineDefinition definition, BlockPos posController, boolean programmableInputs,
-            OrbitalComputing.Pair components, boolean extended) {
+            OrbitalComputing.Pair components, boolean extended, int layout) {
         var controller = (MultiblockControllerMachine) MetaMachine.getMachine(level, posController);
         if (controller == null) throw new IllegalStateException("The controller must place at " + posController);
         if (controller instanceof cc.aoii.chemistry.machine.LargeReactorMachine reactor) {
@@ -3885,7 +3894,9 @@ public final class MachinePortTest {
             controller.setFrontFacing(controller.getFrontFacing().getOpposite());
         }
 
-        var pattern = (BlockPattern) definition.getStructurePatterns().get(DEFAULT_STRUCTURE).get();
+        var schema = new MultiblockSchemaInfo(definition);
+        schema.selectLayout(layout);
+        var pattern = (BlockPattern) schema.selectedPattern();
         if ((extended || definition == MultiBlockC.NEUTRON_VORTEX.get() || definition == MultiBlockA.MOLTEN_CORE.get() ||
                 definition == MultiBlockD.PCB_FACTORY.get() ||
                 definition == MultiBlockD.NANO_FORGE.get() || definition == MultiBlockD.PROCESSING_PLANT.get() ||
@@ -3897,7 +3908,7 @@ public final class MachinePortTest {
         var slices = new Int2IntArrayMap();
         for (int i = 0; i < pattern.getSlices().length; i++) slices.put(i, pattern.getSlices()[i].getMinRepeats());
         Map<BlockPos, BlockInfo> blocks = new HashMap<>();
-        AbstractStructureHelper.blockPattern(slices).populate(new MultiblockSchemaInfo(definition), blocks, pattern,
+        AbstractStructureHelper.blockPattern(slices).populate(schema, blocks, pattern,
                 null, controller.getFrontFacing(), controller.getUpwardsFacing(), controller.isFlipped());
         BlockPos schemaController = blocks.entrySet().stream()
                 .filter(entry -> entry.getValue().getBlockState().is(definition.getBlock()))

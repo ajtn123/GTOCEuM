@@ -15,6 +15,9 @@ block:
     giant_flotation_tank: High-Capacity Aerator
     rare_earth_centrifugal: Rare Earth Centrifuge
     comprehensive_tombarthite_processing_facility: Rare Earth Cascade
+    large_cracker: Large Cracking Bank
+    cracker_hub: Cracking and Pyrolysis Hub
+    mega_bath_tank: High-Capacity Washing Section
     large_crystallization_chamber: Precision Cooling Section
     mana_to_source_converter: Mana-to-Source Converter
     ancient_return_anchor: Return to the Overworld
@@ -219,6 +222,13 @@ gtoceum_core:
     install: Install at least 42 Electrolytic Cells. Fill the unused cell positions with Clean Stainless Steel Casings. Each complete bank of 42 doubles throughput up to the full coil limit at 168.
     capacity: Cells %s/%s · %s banks · %s K · Parallel limit %s
     need: Restore enough cells and coil capacity for %s parallel charges to finish this batch.
+  lines:
+    bank: Place a Cracking Unit in front. The bank accepts a Parallel Hatch and retains the coil energy discount.
+    hub: Place a Cracking Unit in front. The hub uses coil temperature for parallel capacity and a Thread Hatch for concurrent cracking and pyrolysis.
+    bath: Place a Large Chemical Bath in front. Install a Thread Hatch for concurrent washing and bathing and a Parallel Hatch to increase each batch.
+    cracker: Select the bank or hub in the structure preview and place its fitting directly behind this controller. Only the hub supports pyrolysis.
+    washer: Select the washing section in the structure preview. Its fitting goes directly behind this controller.
+    restore: Restore the layout that started this batch to finish it.
   crystal:
     install: Each seeded charge consumes its seed. The coils alone must reach the listed temperature. Replace the center of the roof with a Precision Cooling Section for parallel growth.
     cooling: Fit in the center of the Crystallization Chamber roof to grow up to four crystals at once. An optional Parallel Hatch sets the limit instead.

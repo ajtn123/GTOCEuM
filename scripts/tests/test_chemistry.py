@@ -808,14 +808,20 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertEqual(chemical_equipment.apply(file, source), source)
         tiers = {'liquefaction_furnace': 'LV', 'reaction_furnace': 'MV', 'gas_compressor': 'LV',
                  'crystallization_chamber': 'MV', 'large_crystallization_chamber': 'UV',
-                 'chemical_vapor_deposition': 'HV'}
+                 'chemical_vapor_deposition': 'HV', 'large_cracker': 'UV'}
         self.assertEqual(set(tiers), set(chemical_equipment.HAND))
         for name, (*grid, parts) in chemical_equipment.HAND.items():
             self.assertEqual(len(grid), 3)
-            self.assertEqual(set(''.join(grid)), set(parts))
-            self.assertEqual(Counter(''.join(grid))['F'], 1)
-            self.assertEqual(parts['F'], f'CustomTags.{tiers[name]}_CIRCUITS')
-            self.assertIn('GTMachines.HULL', parts['D'])
+            self.assertEqual(set(''.join(grid)) - {' '}, set(parts))
+            if name == 'large_cracker':
+                self.assertEqual(grid, ['ABA', 'C C', 'ABA'])
+                self.assertEqual(parts, {'A': 'GTItems.FIELD_GENERATOR_LuV.asItem()',
+                                         'B': 'CustomTags.UV_CIRCUITS',
+                                         'C': 'new MaterialEntry(TagPrefix.spring, GTMaterials.Naquadah)'})
+            else:
+                self.assertEqual(Counter(''.join(grid))['F'], 1)
+                self.assertEqual(parts['F'], f'CustomTags.{tiers[name]}_CIRCUITS')
+                self.assertIn('GTMachines.HULL', parts['D'])
             self.assertNotRegex(' '.join(parts.values()),
                                 r'GTMachines\.(?:CHEMICAL_REACTOR|ELECTRIC_FURNACE|COMPRESSOR|AUTOCLAVE|EXTRACTOR)\[')
             with self.assertRaises(ValueError):

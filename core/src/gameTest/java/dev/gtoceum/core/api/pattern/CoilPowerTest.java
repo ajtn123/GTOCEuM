@@ -16,7 +16,6 @@ import com.gregtechceu.gtceu.common.machine.multiblock.part.MufflerPartMachine;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.MachinePortTest;
 import dev.gtoceum.core.common.data.GTOBlocks;
-import dev.gtoceum.core.common.data.machines.MultiBlockA;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -37,8 +36,8 @@ public final class CoilPowerTest {
         crack(test, (CoilWorkableElectricMultiblockMachine) MachinePortTest.form(test,
                 GTMultiMachines.CRACKER.get(), new BlockPos(16, 3, 16)));
         GtoceumCore.LOGGER.info("Testing coil power on the Large Cracker");
-        var large = new FactoryLines(test.getLevel()).form(MultiBlockA.LARGE_CRACKER.get(),
-                test.absolutePos(new BlockPos(44, 4, 16)), "large_cracker", '~', 'a',
+        var large = new FactoryLines(test.getLevel()).formLayout(GTMultiMachines.CRACKER.get(),
+                test.absolutePos(new BlockPos(44, 4, 16)), 1, "large_cracker", '~', 'a',
                 GTMachines.ITEM_IMPORT_BUS[HV].get().getBlock(), GTMachines.FLUID_IMPORT_HATCH_4X[IV].get().getBlock(),
                 GTMachines.FLUID_EXPORT_HATCH[HV].get().getBlock(), GTMachines.ENERGY_INPUT_HATCH[HV].get().getBlock(),
                 GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock(), GTBlocks.CASING_STAINLESS_CLEAN.get());

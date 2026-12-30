@@ -77,6 +77,9 @@ def plants():
 
 # Reuse the original machine IDs, lore and casing art on removable vessel fittings.
 PROCESS_FITTINGS = {
+    'LARGE_CRACKER': ('crackingBank', ['CRACKING_RECIPES']),
+    'CRACKER_HUB': ('pyrolysisSection', ['CRACKING_RECIPES', 'PYROLYSE_RECIPES']),
+    'MEGA_BATH_TANK': ('washingSection', ['CHEMICAL_BATH_RECIPES', 'ORE_WASHER_RECIPES']),
     'DIGESTION_TANK': ('lid', ['DIGESTION_TREATMENT_RECIPES']),
     'DISSOLUTION_CORE': ('manifold', ['DISSOLUTION_TREATMENT_RECIPES', 'DIGESTION_TREATMENT_RECIPES']),
     'MEGA_VACUUM_DRYING_FURNACE': ('trays', ['VACUUM_DRYING_RECIPES']),
@@ -97,7 +100,7 @@ def process_fitting(field, body, modes):
     path = FITTING_PATHS.get(field, field.lower())
     if modes != expected or not casing or not re.search(rf'multiblock\(\s*"{path}",', body):
         raise ValueError(f'Review the old machine shell for {field}')
-    if not story and field != 'LARGE_CRYSTALLIZATION_CHAMBER':
+    if not story and field not in {'LARGE_CRYSTALLIZATION_CHAMBER', 'LARGE_CRACKER'}:
         raise ValueError(f'Review the old machine story for {field}')
     lore = f'            {story[0]}\n' if story else ''
     renderer = casing[0].removesuffix('.recipeFluid()')

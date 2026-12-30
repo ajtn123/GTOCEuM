@@ -2,7 +2,11 @@
 package dev.gtoceum.core;
 
 import com.gregtechceu.gtceu.api.addon.GTAddon;
-import com.gregtechceu.gtceu.api.addon.IGTAddon;
+import com.gregtechceu.gtceu.api.addon.ProcessingLineProvider;
+import com.gregtechceu.gtceu.api.machine.multiblock.CoilWorkableElectricMultiblockMachine;
+import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
+import com.gregtechceu.gtceu.api.registry.registrate.builder.MultiblockMachineBuilder;
+import dev.gtoceum.core.common.chemistry.ProductionLines;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.Identifier;
@@ -17,7 +21,17 @@ import java.util.function.Consumer;
 
 /** Registers GTOCEuM Core with GregTech Modern as an addon. */
 @GTAddon(GtoceumCore.ID)
-public final class CoreGTAddon implements IGTAddon {
+public final class CoreGTAddon implements ProcessingLineProvider {
+    @Override
+    public void configureCrackingUnit(MultiblockMachineBuilder<CoilWorkableElectricMultiblockMachine> builder) {
+        ProductionLines.cracker(builder);
+    }
+
+    @Override
+    public void configureChemicalBath(MultiblockMachineBuilder<WorkableElectricMultiblockMachine> builder) {
+        ProductionLines.bath(builder);
+    }
+
     @Override
     public GTRegistrate getRegistrate() {
         return CoreRegistration.REGISTRATE;

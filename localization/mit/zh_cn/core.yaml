@@ -15,6 +15,9 @@ block:
     giant_flotation_tank: 大流量曝气器
     rare_earth_centrifugal: 稀土离心机
     comprehensive_tombarthite_processing_facility: 稀土离心级联模块
+    large_cracker: 大型裂化模块
+    cracker_hub: 裂化与热解中枢
+    mega_bath_tank: 大容量洗涤模块
     large_crystallization_chamber: 精密冷却模块
     mana_to_source_converter: 魔力转源质转换器
     ancient_return_anchor: 返回主世界
@@ -219,6 +222,13 @@ gtoceum_core:
     install: 至少安装 42 个电解单元，空余位置用洁净不锈钢机械方块填充。每增加 42 个电解单元，并行上限翻倍。装满 168 个时达到线圈并行上限。
     capacity: 电解单元 %s/%s · %s 组 · %s K · 并行上限 %s
     need: 请恢复足够的电解单元和线圈容量，以完成本批次的 %s 份并行加工。
+  lines:
+    bank: 在正前方安装裂化装置。支持并行控制仓，并保留线圈节能效果。
+    hub: 在正前方安装裂化装置。线圈温度决定并行上限，安装线程仓即可同时进行裂化和热解。
+    bath: 在正前方安装大型化学浸洗机。安装线程仓可同时进行洗矿和浸洗，安装并行控制仓可增加每批处理量。
+    cracker: 在结构预览中选择大型裂化模块或裂化与热解中枢，并将模块放在控制器正后方。只有中枢支持热解。
+    washer: 在结构预览中选择大容量洗涤模块，并将模块放在控制器正后方。
+    restore: 恢复启动本批次时的结构后即可继续加工。
   crystal:
     install: 需要晶种的配方每份消耗一颗晶种。线圈本身须达到配方温度。用精密冷却模块替换顶部正中央的方块即可并行生长。
     cooling: 安装在结晶器顶部正中央，最多可同时生长四颗晶体。另装并行控制仓后，并行上限由控制仓设定。

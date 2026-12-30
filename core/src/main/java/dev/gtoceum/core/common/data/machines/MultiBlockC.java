@@ -15,6 +15,7 @@ import cc.aoii.chemistry.machine.structure.IndustrialPlant;
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
@@ -22,7 +23,6 @@ import com.gregtechceu.gtceu.common.data.*;
 import com.gregtechceu.gtceu.common.data.machines.GTMultiMachines;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.machine.multiblock.*;
-import dev.gtoceum.core.api.machine.multiblock.MufflerRecovery;
 import dev.gtoceum.core.api.machine.multiblock.ProductionModifiers;
 import dev.gtoceum.core.api.pattern.GTOPredicates;
 import dev.gtoceum.core.api.pattern.MultiBlockFileReader;
@@ -32,6 +32,7 @@ import dev.gtoceum.core.api.pattern.Structure;
 import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 import dev.gtoceum.core.api.pattern.Symbols;
 import dev.gtoceum.core.common.chemistry.CorePlants;
+import dev.gtoceum.core.common.chemistry.ProcessFitting;
 import dev.gtoceum.core.common.data.*;
 import dev.gtoceum.core.common.data.translation.GTOMachineStories;
 import dev.gtoceum.core.common.data.translation.GTOMachineTooltips;
@@ -433,15 +434,9 @@ public final class MultiBlockC {
             .workableCasingRenderer(GtoceumCore.id("block/casings/pressure_containment_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
 
-    public static final MachineEntry<MultiblockMachineDefinition> CRACKER_HUB = CorePlants.create(IndustrialPlant.CRACKER_HUB, CoilCrossRecipeMultiblockMachine::createCoilParallel)
-            .nonYAxisRotation()
+    public static final MachineEntry<MachineDefinition> CRACKER_HUB = ProcessFitting.pyrolysisSection()
             .tips(GTOMachineStories.CrackerHubTooltips)
-            .coilParallelTooltips()
-            .laserTooltips()
-            .multipleRecipesTooltips()
-            .block(GTOBlocks.NAQUADAH_ALLOY_CASING)
             .workableCasingRenderer(GtoceumCore.id("block/casings/hyper_mechanical_casing"), GTCEu.id("block/multiblock/cracking_unit"))
-            .recoveryStacks(MufflerRecovery::tinyDust)
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> CHEMICAL_VAPOR_DEPOSITION = CorePlants.create(IndustrialPlant.CHEMICAL_VAPOR_DEPOSITION, CoilCustomParallelMultiblockMachine.createParallelCoil(m -> 1L << (2 * (m.getTier() - 1)), false, false))

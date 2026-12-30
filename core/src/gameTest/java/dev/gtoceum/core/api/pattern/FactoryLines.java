@@ -66,11 +66,16 @@ public final class FactoryLines {
 
     private WorkableMultiblockMachine assemble(MultiblockMachineDefinition def, BlockPos pos,
             String file, char origin, char socket, Block... ports) {
+        return formLayout(def, pos, 0, file, origin, socket, ports);
+    }
+
+    WorkableMultiblockMachine formLayout(MultiblockMachineDefinition def, BlockPos pos, int layout,
+            String file, char origin, char socket, Block... ports) {
         level.setBlockAndUpdate(pos, def.getBlock().defaultBlockState());
-        var host = (WorkableMultiblockMachine) MachinePortTest.formPlaced(level, def, pos, false);
+        var host = (WorkableMultiblockMachine) MachinePortTest.formLayout(level, def, pos, layout);
         host.setOwnerUUID(owner);
         if (host.isFormed()) host.invalidateStructure();
-        var sockets = sockets(host, file, origin, socket);
+        var sockets = sockets(host, file, origin, socket, layout != 0);
         for (int i = 0; i < sockets.size(); i++) {
             level.setBlockAndUpdate(sockets.get(i), ports[Math.min(i, ports.length - 1)].defaultBlockState());
         }
@@ -81,6 +86,11 @@ public final class FactoryLines {
     }
 
     private static List<BlockPos> sockets(WorkableMultiblockMachine host, String file, char origin, char socket) {
+        return sockets(host, file, origin, socket, false);
+    }
+
+    private static List<BlockPos> sockets(WorkableMultiblockMachine host, String file, char origin, char socket,
+                                           boolean behind) {
         Piece piece = MultiBlockFileReader.piece(file).build();
         var front = host.getFrontFacing();
         var up = host.getUpwardsFacing();
@@ -101,7 +111,7 @@ public final class FactoryLines {
             }
         }
         if (anchor == null || sockets.isEmpty()) throw new IllegalStateException("Missing sockets in " + file);
-        var offset = host.getBlockPos().subtract(anchor);
+        var offset = (behind ? host.getBlockPos().relative(front.getOpposite()) : host.getBlockPos()).subtract(anchor);
         sockets.replaceAll(offset::offset);
         return sockets;
     }

@@ -186,6 +186,12 @@ HAND = {
             'D': 'GTMachines.HULL[GTValues.LV].asItem()',
             'E': 'new MaterialEntry(TagPrefix.pipeHugeFluid, GTMaterials.Gold)',
             'F': 'CustomTags.MV_CIRCUITS'}),
+    # The Cracking Unit is placed immediately in front of the bank and paid for there.
+    'large_cracker': (
+        'ABA', 'C C', 'ABA', {
+            'A': 'GTItems.FIELD_GENERATOR_LuV.asItem()',
+            'B': 'CustomTags.UV_CIRCUITS',
+            'C': 'new MaterialEntry(TagPrefix.spring, GTMaterials.Naquadah)'}),
     'large_crystallization_chamber': (
         'ABA', 'CDC', 'EFE', {
             'A': 'new MaterialEntry(TagPrefix.spring, GTMaterials.Naquadah)',

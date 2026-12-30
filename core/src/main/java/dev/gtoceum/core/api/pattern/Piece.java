@@ -76,6 +76,27 @@ public final class Piece {
             return this;
         }
 
+        /** Put a controller one cell in front of an existing fitting, retaining the old shell's coordinates. */
+        public Builder controllerInFrontOf(char fitting, char controller) {
+            int[] cell = find(String.valueOf(fitting));
+            if (cell == null || find(String.valueOf(controller)) != null) {
+                throw new IllegalArgumentException("Expected one fitting and a free controller symbol");
+            }
+            cell[0] += switch (aisleDir) {
+                case FRONT -> 1;
+                case BACK -> -1;
+                default -> throw new IllegalArgumentException("The fitting must face along the aisle axis");
+            };
+            if (cell[0] < 0 || cell[0] == aisles.size()) {
+                String[] plane = new String[aisles.getFirst().length];
+                java.util.Arrays.fill(plane, " ".repeat(aisles.getFirst()[0].length()));
+                cell[0] = Math.max(0, cell[0]);
+                aisles.add(cell[0], plane);
+            }
+            write(cell, controller);
+            return this;
+        }
+
         /** The attachment point retains its original block in the root pattern. */
         public Builder port(char symbol, PortKey key, RelativeDirection facing) {
             return port(String.valueOf(symbol), key, facing);

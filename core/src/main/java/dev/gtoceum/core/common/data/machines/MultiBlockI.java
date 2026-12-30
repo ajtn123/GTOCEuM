@@ -12,7 +12,6 @@
 package dev.gtoceum.core.common.data.machines;
 
 import cc.aoii.chemistry.material.ChemicalMaterials;
-
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;

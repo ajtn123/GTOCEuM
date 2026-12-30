@@ -410,13 +410,8 @@ public final class MultiBlockB {
             .workableCasingRenderer(cc.aoii.chemistry.Chemistry.id("block/naquadah_reinforced_plant_casing"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
 
-    public static final MachineEntry<MultiblockMachineDefinition> MEGA_BATH_TANK = CorePlants.create(IndustrialPlant.MEGA_BATH_TANK, CrossRecipeMultiblockMachine::createHatchParallel)
-            .nonYAxisRotation()
+    public static final MachineEntry<MachineDefinition> MEGA_BATH_TANK = ProcessFitting.washingSection()
             .tips(GTOMachineStories.MegaBathTankTooltips)
-            .parallelizableTooltips()
-            .laserTooltips()
-            .multipleRecipesTooltips()
-            .block(GTOBlocks.REINFORCED_STERILE_WATER_PLANT_CASING)
             .workableCasingRenderer(cc.aoii.chemistry.Chemistry.id("block/reinforced_sterile_water_plant_casing"), GtoceumCore.id("block/multiblock/general2"))
             .register();
 

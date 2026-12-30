@@ -3,6 +3,7 @@ package dev.gtoceum.core.common.chemistry;
 
 import cc.aoii.chemistry.machine.structure.IndustrialPlant;
 import cc.aoii.chemistry.machine.structure.PlantLayout;
+import cc.aoii.chemistry.machine.structure.ProductionSection;
 import cc.aoii.chemistry.recipe.ChemicalProcess;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MachineInstanceFactory;
@@ -10,6 +11,7 @@ import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.multiblock.MultiPredicate;
+import com.gregtechceu.gtceu.api.multiblock.pattern.BlockPattern;
 import com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
@@ -23,6 +25,7 @@ import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.machines.ExResearchMachines;
 import dev.gtoceum.core.common.data.machines.MultiBlockA;
 import dev.gtoceum.core.common.data.machines.MultiBlockB;
+import dev.gtoceum.core.common.data.machines.MultiBlockC;
 import dev.gtoceum.core.common.data.machines.MultiBlockG;
 import dev.gtoceum.core.common.data.machines.MultiBlockH;
 import dev.gtoceum.core.common.machine.multiblock.electric.processing.IndustrialFlotationCellMachine;
@@ -82,6 +85,14 @@ public enum CorePlants implements IndustrialPlant.Platform {
                 ? FlotationModule.piece(symbols, definition) : piece(extension.section());
         return Structure.root(root.port(extension.anchor(), port, BACK).build()).symbols(symbols)
                 .atPort(port, Slot.optional(extra.port('@', link, FRONT).build(), link).count(key)).build();
+    }
+
+    public static BlockPattern section(ProductionSection section, MultiblockMachineDefinition host) {
+        var layout = section.layout(host, INSTANCE);
+        var root = piece(layout.base).controllerInFrontOf(section.fitting, ProductionSection.HOST);
+        var symbols = Symbols.create();
+        layout.symbols.forEach(symbols::where);
+        return (BlockPattern) Structure.root(root.build()).symbols(symbols).build();
     }
 
     private static Piece.Builder piece(PlantLayout.Section section) {
@@ -216,6 +227,9 @@ public enum CorePlants implements IndustrialPlant.Platform {
         return switch (key) {
             case CATALYSIS_DATA_HOLDER -> ExResearchMachines.CATALYSIS_DATA_HOLDER.get();
             case DEGASSING_CONTROL_HATCH -> GTOMachines.DEGASSING_CONTROL_HATCH.get();
+            case CRACKING_BANK -> MultiBlockA.LARGE_CRACKER.get();
+            case PYROLYSIS_SECTION -> MultiBlockC.CRACKER_HUB.get();
+            case WASHING_SECTION -> MultiBlockB.MEGA_BATH_TANK.get();
             case DIGESTION_LID -> MultiBlockB.DIGESTION_TANK.get();
             case LEACHING_MANIFOLD -> MultiBlockH.DISSOLUTION_CORE.get();
             case DRYING_TRAYS -> MultiBlockB.MEGA_VACUUM_DRYING_FURNACE.get();
