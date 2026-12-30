@@ -29,6 +29,8 @@ public final class PlantRestartClient {
     private float yaw, pitch;
     private boolean unloaded;
     private boolean reformed;
+    private int pendingRemoval;
+    private String waitingFor = "the Plant chunk to unload";
 
     public static ChemicalPlantMachine prepare(ServerLevel level, BlockPos pos) {
         var factory = new FactoryLines(level);
@@ -62,17 +64,26 @@ public final class PlantRestartClient {
                 });
             }
             case AWAY -> {
-                if (++waited > 1200) throw new IllegalStateException("Paid Plant chunk never unloaded");
+                if (++waited > 1200) throw new IllegalStateException("Still waiting for " + waitingFor);
                 if (!unloaded) {
-                    // Query the server without requesting a fresh chunk ticket.
                     task = server.submit(() -> {
                         var chunks = server.overworld().getChunkSource();
-                        unloaded = chunks.getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null;
+                        // A missing chunk can still be queued for unload. Returning then can keep the old Plant alive.
+                        if (chunks.getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) != null) return;
+                        if (!original.isRemoved()) {
+                            pendingRemoval++;
+                            waitingFor = "the original Plant to be removed";
+                            return;
+                        }
+                        unloaded = true;
+                        GtoceumCore.LOGGER.info("Original Chemical Plant removed before return to {} after {} " +
+                                "checks with an absent chunk and a live controller", pos, pendingRemoval);
                     });
                     return false;
                 }
                 var id = mc.player.getUUID();
                 step = Step.RETURN;
+                waitingFor = "the Plant chunk to reload";
                 waited = 0;
                 task = server.submit(() -> {
                     server.getPlayerList().getPlayer(id)
@@ -80,17 +91,18 @@ public final class PlantRestartClient {
                 });
             }
             case RETURN -> {
-                if (++waited > 1200) throw new IllegalStateException("Plant did not reform after chunk unload");
+                if (++waited > 1200) throw new IllegalStateException("Still waiting for " + waitingFor);
                 if (!reformed) {
                     task = server.submit(() -> {
                         var level = server.overworld();
                         if (level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null) return;
-                        if (level.getBlockEntity(pos) instanceof ChemicalPlantMachine plant
-                                && plant != original && PlantRecoveryTest.attached(plant)) {
-                            PlantRecoveryTest.verify(level, pos, false);
-                            original = null;
-                            reformed = true;
-                        }
+                        waitingFor = "a replacement Chemical Plant";
+                        if (!(level.getBlockEntity(pos) instanceof ChemicalPlantMachine plant) || plant == original) return;
+                        waitingFor = "the replacement Plant to attach its chamber ports";
+                        if (!PlantRecoveryTest.attached(plant)) return;
+                        PlantRecoveryTest.verify(level, pos, false);
+                        original = null;
+                        reformed = true;
                     });
                     return false;
                 }

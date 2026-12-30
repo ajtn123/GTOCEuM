@@ -110,7 +110,8 @@ public final class MultiplayerFactory {
         if (remote == null || ticks - placedAt < 50) return;
         if (unloadedAt == 0 || reloadedAt != 0 && ticks - reloadedAt >= 50) {
             ConnectorTest.transfer(level, transfers++);
-        } else if (reloadedAt == 0 && !remote.isReady() && level.getChunkSource().getChunkNow(100, 100) == null) {
+        } else if (reloadedAt == 0 && !remote.isReady() && original.isRemoved()
+                && level.getChunkSource().getChunkNow(100, 100) == null) {
             ConnectorTest.disconnected(level);
             level.setChunkForced(100, 100, true);
             level.getChunk(100, 100);

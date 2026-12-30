@@ -171,7 +171,13 @@ The chamber letter and port color stay above the scrolling controls. The gallery
 checks that the close button is clear and that the text rows fit the list after
 the next charge has changed and again when the saved Plant reopens.
 
-`window_plant_restart` opts into a separate save and reopen check. It unloads the Plant's chunk, reforms the structure, closes the integrated server and opens the same world again. The paused A and blocked B orders must each deliver once when released.
+`window_plant_restart` adds a save and reopen check. The player leaves the
+Plant's chunk. Minecraft can stop returning the chunk from its cache before
+the old controller unloads. The [client test](../../core/src/gameTest/java/dev/gtoceum/core/api/pattern/PlantRestartClient.java)
+waits until the chunk is absent and the original controller has been removed.
+On return, a different controller must attach its ports. The test then closes
+the integrated server, opens the same world again and captures the paused
+Plant before releasing either order. A and B must each deliver once.
 
 On reopening, chamber A should read **Paused** with two paid charges at 600 kPa.
 The panel should show 0 of 1,000 mB of high-pressure nitrogen reserved and

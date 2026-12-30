@@ -61,11 +61,17 @@ def check_effects(text, screenshots, only, mode, log):
     if 'window_chemical_complex' in names:
         require(text, log, 'COMPLEX chamber I lock, ports and preview passed')
     if 'window_plant_restart' in names:
-        require(text, log, 'Plant pressure, vacuum and chamber routing passed',
-                'Chemical Plant chunk unloaded and reformed with paused A and held B',
-                'Saved paid Chemical Plant and closed the integrated server',
-                'Reopened Chemical Plant with paused A and held B',
-                'Saved Chemical Plant resumed and delivered both paid orders exactly once')
+        # The screenshot must show the saved orders on a new controller, before either order is released.
+        steps = ['Plant pressure, vacuum and chamber routing passed',
+                 'Original Chemical Plant removed before return',
+                 'Chemical Plant chunk unloaded and reformed with paused A and held B',
+                 'Saved paid Chemical Plant and closed the integrated server',
+                 'Reopened Chemical Plant with paused A and held B',
+                 'Effect capture window_plant_restart shaders=',
+                 'Saved Chemical Plant resumed and delivered both paid orders exactly once']
+        require(text, log, *steps)
+        if re.findall('|'.join(map(re.escape, steps)), text) != steps:
+            raise ValueError(f'Expected each Chemical Plant restart step once and in order. See {log}')
 
 
 def capture(run, only, mode, timeout_scale):

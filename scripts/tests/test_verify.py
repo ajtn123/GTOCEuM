@@ -126,21 +126,27 @@ class EffectTests(unittest.TestCase):
                  'window_chemical_plant', 'window_chemical_complex', 'window_plant_restart']
         captures = [f'Effect rendered {name} on Screen\nEffect capture {name} shaders=false' for name in names]
         captures.append('Effect gallery passed')
+        removed = 'Original Chemical Plant removed before return to BlockPos'
         actions = ['Chemistry JEI layouts and costs passed for seven categories and twelve recipes',
                    *(f'Reactor at {pos} held the paid batch and displayed [quote]\n'
                      f'Reactor at {pos} applied 320 K, 300 kPa and reset on both sides' for pos in range(3)),
                    'PLANT chamber B lock, ports and preview passed',
                    'COMPLEX chamber I lock, ports and preview passed',
                    'Plant pressure, vacuum and chamber routing passed',
+                   removed,
                    'Chemical Plant chunk unloaded and reformed with paused A and held B',
                    'Saved paid Chemical Plant and closed the integrated server',
                    'Reopened Chemical Plant with paused A and held B',
                    'Saved Chemical Plant resumed and delivered both paid orders exactly once']
-        text = '\n'.join(captures + actions)
+        text = '\n'.join([*captures[:-2], *actions[:-1], captures[-2], actions[-1], captures[-1]])
         effects.check_effects(text, names, ','.join(names), 'off', 'test.log')
         for action in actions:
             with self.subTest(missing=action), self.assertRaises(ValueError):
                 effects.check_effects(text.replace(action, ''), names, None, 'off', 'test.log')
+        for bad in (text + '\n' + actions[-1], text.replace(captures[-2], '') + '\n' + captures[-2],
+                    text.replace(removed, '') + '\n' + removed):
+            with self.assertRaisesRegex(ValueError, 'restart step'):
+                effects.check_effects(bad, names, None, 'off', 'test.log')
         with self.assertRaisesRegex(ValueError, 'synchronized'):
             effects.check_effects(text.replace(actions[1], actions[2]), names, None, 'off', 'test.log')
         with self.assertRaisesRegex(ValueError, 'synchronized'):
