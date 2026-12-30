@@ -138,7 +138,7 @@ final class ChemistryCatalogTest {
                             && job.getInputEUt().voltage() == Math.max(1, cost.euPerTick() / 4)
                             && job.data.getBooleanOr(GTRecipe.WAIT_FOR_OUTPUTS, false),
                     "Wrong time, power or output handling on distillery cut " + key);
-            checkBatch(h, job, cut.batch(), cut.circuit(), List.of(), scale);
+            checkBatch(h, job, cut.batch(), cut.circuit(), List.of(), scale, Integer.MAX_VALUE);
         }
     }
 
@@ -313,7 +313,8 @@ final class ChemistryCatalogTest {
                 h.assertTrue(reagent.chance() == 0 && ingredient.count() == tool.getCount() && ingredient.test(tool),
                         "Missing reusable electrode material in " + key);
             }
-            checkSolids(h, job, program.inputs(), program.outputs(), Map.of(), List.of(), 0, tool.isEmpty() ? 0 : 1, 1);
+            checkSolids(h, job, program.inputs(), program.outputs(), Map.of(), List.of(), 0,
+                    tool.isEmpty() ? 0 : 1, 1, Integer.MAX_VALUE);
         }
     }
 
@@ -437,11 +438,11 @@ final class ChemistryCatalogTest {
             h.assertTrue(guide.size() == lining + controls + steel,
                     "Plant settings on the wrong viewer recipe " + key);
         }
-        checkBatch(h, job, plan.batch(), route.circuit(), plan.catalysts(), 1);
+        checkBatch(h, job, plan.batch(), route.circuit(), plan.catalysts(), 1, route.outputStackLimit());
     }
 
     private static void checkBatch(GameTestHelper h, GTRecipe job, Batch batch, int circuit,
-                                   List<Species.Portion> catalysts, int factor) {
+                                   List<Species.Portion> catalysts, int factor, int stackLimit) {
         var feeds = RecipeHelper.getInputFluids(job);
         var tanks = job.getInputContents(FluidRecipeCapability.CAP);
         int retained = 0;
@@ -474,12 +475,12 @@ final class ChemistryCatalogTest {
                     && ingredient.count() == catalyst.amount(), "Wrong reusable catalyst in " + job.id);
         }
         checkSolids(h, job, batch.inputs(), batch.outputs(), batch.inputChances(), batch.rolls(),
-                batch.trailingSolids(), in, factor);
+                batch.trailingSolids(), in, factor, stackLimit);
     }
 
     private static void checkSolids(GameTestHelper h, GTRecipe job, Map<Species, Integer> inputs,
                                     Map<Species, Integer> outputs, Map<Species, Integer> inputChances,
-                                    List<Recovery.Roll> rolls, int tail, int in, int factor) {
+                                    List<Recovery.Roll> rolls, int tail, int in, int factor, int stackLimit) {
         var items = job.getInputContents(ItemRecipeCapability.CAP);
         for (var entry : inputs.entrySet()) {
             var substance = entry.getKey();
@@ -499,14 +500,17 @@ final class ChemistryCatalogTest {
         for (var entry : outputs.entrySet()) {
             var substance = entry.getKey();
             if (!substance.form().solid()) continue;
-            int slot = out < firstRoll ? out : out + rolls.size();
-            var guaranteed = job.getOutputContents(ItemRecipeCapability.CAP).get(slot);
-            h.assertTrue(guaranteed.chance() == guaranteed.maxChance(), "Unexpected chance in " + job.id);
-            var product = solids.get(slot);
-            out++;
-            var expected = solid(substance, entry.getValue());
-            h.assertTrue(!expected.isEmpty() && product.is(expected.getItem()) && product.getCount() * factor == entry.getValue(),
-                    "Wrong solid output " + substance.id() + " in " + job.id);
+            for (int left = entry.getValue(); left > 0; left -= stackLimit) {
+                int amount = Math.min(left, stackLimit);
+                int slot = out < firstRoll ? out : out + rolls.size();
+                var guaranteed = job.getOutputContents(ItemRecipeCapability.CAP).get(slot);
+                h.assertTrue(guaranteed.chance() == guaranteed.maxChance(), "Unexpected chance in " + job.id);
+                var product = solids.get(slot);
+                out++;
+                var expected = solid(substance, amount);
+                h.assertTrue(!expected.isEmpty() && product.is(expected.getItem()) && product.getCount() * factor == amount,
+                        "Wrong solid output " + substance.id() + " in " + job.id);
+            }
         }
         int slot = firstRoll;
         for (var roll : rolls) {
