@@ -32,9 +32,9 @@ The greenhouse works by the weakest light over its nine plants. Darkness stops i
 
 ## Chemical controller costs
 
-The six hand crafts, six Assembler jobs and seventeen Assembly Line jobs in the
+The seven hand crafts, six Assembler jobs and seventeen Assembly Line jobs in the
 [controller table](../../scripts/port/chemical_equipment.py) use hulls, casings and working parts.
-Each hand craft needs one circuit. The larger controllers keep their process fluids, research,
+The Large Cracking Bank needs two UV circuits. The larger controllers keep their process fluids, research,
 assembly voltage and build time. The structure still determines how much work they can do.
 
 | Controller | Main hardware or requirement |
@@ -43,6 +43,7 @@ assembly voltage and build time. The structure still determines how much work th
 | Gas Compressor | LV hull, piston, regulators, large steel pipework and dense steel plates |
 | Reaction Furnace | MV hull and circuit, two Cupronickel coils, LV motor and two Gold Drums |
 | Crystallization Chamber | LV hull and pump, MV circuit and regulators, two Cupronickel coils and gold pipes |
+| Large Cracking Bank | Four LuV field generators, two UV circuits and two Naquadah springs. Leave the center slot empty and install the GT8 Cracking Unit in front. |
 | Precision Cooling Section | LuV hull, pump, sensors and field generators, Naquadah springs and a UV circuit |
 | Chemical Vapor Deposition | HV hull, circuit and regulators, PTFE and Tungsten Carbide pipes |
 | Chemical Plant | Two LuV circuits and motors, inert and pipe casings, environment control research |
@@ -55,7 +56,9 @@ ordered item bus for the High-Capacity Aerator. Both controllers stay in the mac
 disassembly excludes them. The Assembly Line still requires the aerator's own research template.
 
 The [craft check](../../core/src/gameTest/java/dev/gtoceum/core/ChemistryCraftTest.java) tests
-the five grids, checks all 23 machine recipes in the loaded recipe map and checks both refunds.
+the seven grids, checks all 23 machine recipes in the loaded recipe map and checks both refunds.
+See [upgrading the host](../progression/chemistry.md#upgrading-a-cracking-unit-or-large-chemical-bath)
+for the two cracking layouts and the washing section.
 
 ## Chemical Reactors
 

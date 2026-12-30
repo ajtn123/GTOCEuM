@@ -10,6 +10,18 @@ catalog batches. They debit inputs before crediting outputs, track the stock nee
 and give no credit for chance products. The [route audit][audit] covers the recipes that are
 actually installed, their conditions and their automatic copies.
 
+## Updating existing batches
+
+Check the quantities shown in JEI before reusing a stocking pattern. The ordinary
+Chemical Reactor and its automatic large copy use the same charge.
+
+| Recipe | Check in the installed line |
+| --- | --- |
+| Acetylene | Three calcium carbide dusts and 2,000 mB of water yield 1,000 mB of acetylene and three calcium hydroxide dusts. The old byproduct count was five. |
+| Ethylene sulfide | Supply 14 phosphorus pentasulfide dusts, 10,000 mB of acetyl chloride and 10,000 mB of succinaldehyde. The doubled batch takes 420 ticks at 480 EU/t. Allow space for 14 phosphorus pentoxide dusts, 10,000 mB of product and 20,000 mB of diluted hydrochloric acid. |
+| Rhodium triphenylphosphine chloride catalyst | Load 16 dusts onto one base in a cleanroom. The Assembler takes 32 ticks at 120 EU/t with the updated material composition. |
+| Terephthaloyl chloride | Provide two output slots for the 112 dusts. One holds 64 and the other 48. |
+
 ## Soda ash and bauxite
 
 The two soda ash routes spend five calcite and four salt dust to make six soda ash and three

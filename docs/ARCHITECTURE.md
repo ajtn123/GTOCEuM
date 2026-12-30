@@ -74,6 +74,12 @@ structure, HV craft and overclocking remain in GT8.
 
 [ProcessFitting](../core/src/main/java/dev/gtoceum/core/common/chemistry/ProcessFitting.java)
 registers the leaching lid and manifold, flotation aerator, rare earth cascade, precision cooling section and two dryer upgrades as single-vessel parts.
+Another three [production sections](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/machine/structure/ProductionSection.java)
+fit the GT8 Cracking Unit and Large Chemical Bath. The same controller can form the normal
+structure or an entire upgraded layout. The section occupies the former controller position.
+[Installation and recovery](progression/chemistry.md#upgrading-a-cracking-unit-or-large-chemical-bath)
+describe the host position and how to finish a paid charge after a layout change.
+
 Chemistry defines thirteen [flotation feeds](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/reaction/FlotationFeed.java).
 Core adds [two later treatments](../core/src/main/java/dev/gtoceum/core/common/recipe/FlotationReagents.java)
 per feed when building the catalog, and provides the milled ore prefix during recipe registration.
@@ -94,8 +100,16 @@ and occupy a real input slot. Their quantity stays fixed when the route scales i
 [Resin columns](core/production.md#rare-earth-recovery) generate the shared stages and define
 their engraving costs. The recipe adapter binds the carrier and the available engraving machines.
 
+[Special reactions](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/reaction/SpecialReaction.java)
+carry an ordered set of feeds, fixtures, yields and controller requirements. The
+[writer](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/recipe/SpecialRecipe.java)
+retains component predicates, selector positions, chance rolls and cell transfers. The
+[converter](../scripts/port/chemical_specials.py) applies this model to the selected
+pack loaders after resolving optional ingredients. A final compile checks each declaration
+and reports its source if registration would otherwise be lost.
+
 GT8 and Core use the same [coil discounts](../mods/gregtech-modern/src/main/java/com/gregtechceu/gtceu/common/data/GTRecipeModifiers.java)
-for both Cracking Unit sizes. Each tier above Cupronickel saves 10% of the overclocked
+for the standard Cracking Unit and its Large Cracking Bank. The threaded Hub uses full power. Each tier above Cupronickel saves 10% of the overclocked
 voltage, up to 80%. The blast furnace applies its temperature discount before overclocking.
 Both discounts preserve amperage and leave at least one EU/t per amp on powered jobs.
 

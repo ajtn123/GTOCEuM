@@ -42,6 +42,20 @@ the components in each installation. Only GT8 alone offers direct monazite and b
 
 Both installations export the same reload pair as the pack under `local/dev/standalone/gt8/` and `local/dev/standalone/chemistry/`. The common export includes the machine registry and generator tables. Core adds station requirements and catalog design details in the pack. Use `--survival` only with the staged pack.
 
+### Identifying special reactions
+
+A special reaction carries `special/<machine>/<path>`, the forward direction and a
+`special` field for the process, such as `flow_charge`, `workpiece` or `deposition`.
+Core also exports `design.method` as `SPECIAL`. A generated large reactor copy points
+back to the ordinary parent. Compare both the recipe and the process before grouping
+copies. A changed name alone cannot establish that a recipe still runs.
+
+Use [SpecialChemistryTest](../../core/src/gameTest/java/dev/gtoceum/core/SpecialChemistryTest.java)
+for machine lookup and the electrode checks for paired programs. Some electrodes transfer
+ions without producing an item or fluid. Their ability to pair has to be tested in a cell.
+When comparing historical parents, keep the original list fixed. Extra recipes from
+installed mods, material loops and shared equipment have their own coverage.
+
 The pack exports the large jobs allowed in steel as `steelReactorJobs`. A route
 through the large controller needs a coil, a wall material, a center pipe, its
 ports and power. A partial lining retains the steel limits. The Plant and Complex
