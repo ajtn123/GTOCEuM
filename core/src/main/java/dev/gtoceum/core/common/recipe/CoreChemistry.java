@@ -17,7 +17,6 @@ import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.api.registry.CoreItems;
 import dev.gtoceum.core.common.data.GTOBlocks;
-import dev.gtoceum.core.common.data.GTOCleanroomTypes;
 import dev.gtoceum.core.common.data.GTOFluids;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
@@ -254,6 +253,22 @@ public final class CoreChemistry {
             case SEPARATION_ELECTROMAGNET -> GTOItems.SEPARATION_ELECTROMAGNET.getId();
             case PROTONATED_FULLERENE_SIEVING_MATRIX -> GTOItems.PROTONATED_FULLERENE_SIEVING_MATRIX.getId();
             case SATURATED_FULLERENE_SIEVING_MATRIX -> GTOItems.SATURATED_FULLERENE_SIEVING_MATRIX.getId();
+            case NANO_SCALE_ALUMINUM -> GTOMaterials.NanoAluminum.getId();
+            case NICKEL_64 -> GTOMaterials.Nickel64Source.getId();
+            case ATTUNED_TENGAM -> GTOMaterials.AttunedTengam.getId();
+            case INFUSCOLIUM -> GTOMaterials.Infuscolium.getId();
+            case HIGHLY_REFLECTIVE_MIRROR -> GTOItems.HIGHLY_REFLECTIVE_MIRROR.getId();
+            case VIBRANIUM -> GTOMaterials.Vibranium.getId();
+            case GLUONS -> GTOMaterials.Gluons.getId();
+            case HEAVY_LEPTON_MIXTURE -> GTOMaterials.HeavyLeptonMixture.getId();
+            case FREE_ALPHA_GAS -> GTOMaterials.FreeAlphaGas.getId();
+            case COSMIC_SUPERCONDUCTOR -> GTOMaterials.CosmicSuperconductor.getId();
+            case NANO_GOLD_DEPOSITED_CARBON_NANOTUBE -> GTOMaterials.NanoGoldDepositedCarbonNanotube.getId();
+            case OPTICAL_WAFER -> GTOItems.OPTICAL_WAFER.getId();
+            case ALUMINUM_OXYNITRIDE_GLASS_CERAMIC -> GTOMaterials.AluminumOxynitrideGlassCeramic.getId();
+            case PHANTOMIC_ELECTROLYTE_BUFFER -> GTOMaterials.PhantomicElectrolyteBuffer.getId();
+            case QUANTANIUM -> GTOMaterials.Quantanium.getId();
+            case ETRIUM -> GTOMaterials.Etrium.getId();
         }, null), FlotationReagents::register);
         static final ReactionCatalog CATALOG = InstalledCatalysts.pack(NAMED);
     }
@@ -268,6 +283,9 @@ public final class CoreChemistry {
                     case FLAKE -> GTOTagPrefix.FLAKES;
                     case CRYSTAL_SEED -> GTOTagPrefix.CRYSTAL_SEED;
                     case ARTIFICIAL_GEM -> GTOTagPrefix.ARTIFICIAL_GEM;
+                    case NANO -> GTOTagPrefix.NANO;
+                    case NANITES -> GTOTagPrefix.NANITES;
+                    case PARTICLE_SOURCE -> GTOTagPrefix.PARTICLE_SOURCE;
                     case MILLED -> GTOTagPrefix.MILLED;
                     default -> ReactionRecipes.itemPrefix(form);
                 });
@@ -320,8 +338,6 @@ public final class CoreChemistry {
             recipe.addCondition(new VacuumCondition(4));
         } else if (type == VACUUM_DRYING_RECIPES) {
             recipe.addCondition(new DryingCondition(id.equals("trinium_compound")));
-        } else if (type == LARGE_CHEMICAL_RECIPES && id.equals("cosmic_superconductor")) {
-            recipe.cleanroom(GTOCleanroomTypes.LAW_CLEANROOM);
         } else if (type == FUEL_CELL_ENERGY_ABSORPTION_RECIPES && id.equals("gtoceum_core_stellar_energy_rocket_fuel")) {
             recipe.outputItems(TagPrefix.dustTiny, GTMaterials.Saltpeter)
                     .outputItems(TagPrefix.dustTiny, GTOMaterials.HmxExplosive, 3)

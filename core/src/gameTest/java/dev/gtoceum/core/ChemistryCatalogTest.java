@@ -164,10 +164,10 @@ final class ChemistryCatalogTest {
         // authoring method shared by multiple batch types, so counting methods masks some regressions.
         var counts = catalog.plans().stream().collect(Collectors.groupingBy(
                 p -> p.batch().getClass().getSimpleName(), Collectors.counting()));
-        h.assertTrue(counts.equals(Map.of("Equation", 670L, "Recovery", 548L,
-                        "Formulation", soul ? 415L : 414L, "IsotopeSelection", 5L)),
+        h.assertTrue(counts.equals(Map.of("Equation", 743L, "Recovery", 548L,
+                        "Formulation", soul ? 459L : 458L, "IsotopeSelection", 5L)),
                 "Unexpected pack reaction batches " + counts);
-        h.assertTrue(catalog.routes(Equipment.REACTOR).size() == 442
+        h.assertTrue(catalog.routes(Equipment.REACTOR).size() == 480
                         && catalog.plans().stream().mapToInt(p -> p.distilleryCuts().size()).sum() == 265,
                 "Unexpected number of native large reactor copies or distillery cuts");
     }
@@ -578,6 +578,9 @@ final class ChemistryCatalogTest {
             case BOLT -> TagPrefix.bolt;
             case FOIL -> TagPrefix.foil;
             case FLAKE -> GTOTagPrefix.FLAKES;
+            case NANO -> GTOTagPrefix.NANO;
+            case NANITES -> GTOTagPrefix.NANITES;
+            case PARTICLE_SOURCE -> GTOTagPrefix.PARTICLE_SOURCE;
             case MILLED -> GTOTagPrefix.MILLED;
             default -> throw new AssertionError("Unexpected solid form " + substance.form());
         };

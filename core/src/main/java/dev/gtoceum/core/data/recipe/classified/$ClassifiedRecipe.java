@@ -55,7 +55,7 @@ public final class $ClassifiedRecipe {
         Centrifuge.init();
         cc.aoii.chemistry.recipe.ChemicalBaths.register(CoreChemistry.book());
         ChemicalBath.init();
-        cc.aoii.chemistry.recipe.ChemicalReactions.register(CoreChemistry.book(), CoreReagents.INSTANCE);
+        cc.aoii.chemistry.recipe.ChemicalReactions.register(CoreChemistry.book());
         ChemicaRreactor.init();
         Compressor.init();
         Cutter.init();

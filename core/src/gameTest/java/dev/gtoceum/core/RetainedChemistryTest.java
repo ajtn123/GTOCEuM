@@ -122,8 +122,8 @@ final class RetainedChemistryTest {
                 List.of(silver, GTMaterials.HydrochloricAcid.getFluid(1000)));
         var acid = recipe(h, GTRecipeTypes.CHEMICAL_RECIPES, "chloroauric_acid", 200, 120);
         itemInputs(h, acid, List.of(new ItemStack(Items.GOLD_INGOT)));
-        fluids(h, acid, List.of(GTMaterials.AquaRegia.getFluid(4000)), List.of(
-                InorganicCompounds.ChloroauricAcid.getFluid(4000), GTMaterials.NitrogenDioxide.getFluid(1000)));
+        fluids(h, acid, List.of(GTMaterials.AquaRegia.getFluid(6000)), List.of(
+                InorganicCompounds.ChloroauricAcid.getFluid(4000), GTMaterials.NitrogenDioxide.getFluid(2000)));
         for (var source : List.of(nitrate, chloride, acid)) {
             var input = source.getInputContents(ItemRecipeCapability.CAP).getFirst();
             h.assertTrue(input.chance() == input.maxChance() && RecipeHelper.getOutputItems(source).isEmpty(),

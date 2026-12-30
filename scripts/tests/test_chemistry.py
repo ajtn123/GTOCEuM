@@ -216,27 +216,27 @@ class ChemistryIntegrationTests(unittest.TestCase):
         builders = set(chemistry.PROCESS_CALL.findall(module))
         self.assertIn(('CHEMICAL_RECIPES', 'benzyl_chloride'), catalog)
         self.assertIn(('LARGE_CHEMICAL_RECIPES', 'ethyl_trifluoroacetate'), catalog)
-        self.assertIn(('LARGE_CHEMICAL_RECIPES', 'optical_wafer'), builders)
+        self.assertIn(('LARGE_CHEMICAL_RECIPES', 'optical_wafer'), catalog)
         self.assertIn(('LARGE_CHEMICAL_RECIPES', 'organic_molecule_energy_storage_anode'), catalog)
         for path in ('organic_molecule_energy_storage_cathode', 'superconducting_ion_energy_release_cathode',
                      'superconducting_ion_energy_release_anode'):
-            self.assertIn(('LARGE_CHEMICAL_RECIPES', path), builders)
-        self.assertIn('.notConsumable(inputs.nanites(), Copper)', module)
-        self.assertIn(('CHEMICAL_RECIPES', 'acetylene'), builders)
-        self.assertIn(('LARGE_CHEMICAL_RECIPES', 'hydroxylamine_hydrochloride'), builders)
-        self.assertIn(('LARGE_CHEMICAL_RECIPES', 'dichlorocyclooctadieneplatinium_dust'), builders)
-        self.assertIn(('CHEMICAL_RECIPES', 'ethylene_sulfide'), builders)
-        self.assertIn(('LARGE_CHEMICAL_RECIPES', 'vinyl_2_bipyridine'), builders)
-        self.assertIn(('LARGE_CHEMICAL_RECIPES', 'lithium_niobate_nanoparticles_dust'), builders)
-        self.assertIn(('LARGE_CHEMICAL_RECIPES', 'dichlorodicyanobenzoquinone'), builders)
+            self.assertIn(('LARGE_CHEMICAL_RECIPES', path), catalog)
+        self.assertFalse(builders)
+        self.assertIn('ReactionRecipes.industrial(book, Group.CHEMICAL_REACTIONS)', module)
+        self.assertIn(('CHEMICAL_RECIPES', 'acetylene'), catalog)
+        self.assertIn(('LARGE_CHEMICAL_RECIPES', 'hydroxylamine_hydrochloride'), catalog)
+        self.assertIn(('LARGE_CHEMICAL_RECIPES', 'dichlorocyclooctadieneplatinium_dust'), catalog)
+        self.assertIn(('CHEMICAL_RECIPES', 'ethylene_sulfide'), catalog)
+        self.assertIn(('LARGE_CHEMICAL_RECIPES', 'vinyl_2_bipyridine'), catalog)
+        self.assertIn(('LARGE_CHEMICAL_RECIPES', 'lithium_niobate_nanoparticles_dust'), catalog)
+        self.assertIn(('LARGE_CHEMICAL_RECIPES', 'dichlorodicyanobenzoquinone'), catalog)
         self.assertIn(('CHEMICAL_RECIPES', 'dichlorodicyanobenzoquinone_1'), catalog)
         self.assertIn(('LARGE_CHEMICAL_RECIPES', 'well_mixed_ybcoxides'), catalog)
         arc = (RECIPES / 'classified/ArcFurnace.java').read_text()
         self.assertIn('.inputItems(TagPrefix.dust, GTOMaterials.WellMixedYbcOxides, 12)', arc)
-        self.assertIn('.outputItems(TagPrefix.dust, GTMaterials.CalciumHydroxide, 5)', module)
         original = ''.join(f'        {kind}.recipeBuilder(CoreRecipes.id("{key}"))\n'
                            '                .duration(20).EUt(7).save(CoreRecipes.output());\n'
-                           for kind, key in sorted(catalog | builders))
+                           for kind, key in sorted(catalog))
         neighbors = (RECIPES / source).read_text()
         self.assertIn(('CHEMICAL_RECIPES', 'titanium_50_tetrachloride'), chemistry.PACK_RECIPE.findall(neighbors))
         self.assertEqual(chemistry.pack_recipes(source, original + neighbors), neighbors)
@@ -1121,7 +1121,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
             self.assertNotIn('dev.gtoceum.core.', text, path.name)
         self.assertFalse((RECIPES / 'classified/FuelCellFuel.java').exists())
         bridge = (CORE_JAVA / 'common/recipe/CoreChemistry.java').read_text()
-        for condition in ('HeatCondition', 'VacuumCondition', 'LAW_CLEANROOM', 'CoreRecipes.fuels()'):
+        for condition in ('HeatCondition', 'VacuumCondition', 'CoreRecipes.fuels()'):
             self.assertIn(condition, bridge)
         groups = {group for group in chemistry.PROCESSES.values() if chemistry.needs_inputs(group)}
         reagents = (CORE_JAVA / 'common/recipe/CoreReagents.java').read_text()
