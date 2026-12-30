@@ -8,8 +8,10 @@
 // - Only the recipes of the bank, the first Trading Station, the Virtual Coin Miner and the Overseer Cokes.
 // - The drinks use plain golden apples, Mineralogy's lunar cheese and Farmer's Delight's apple cider.
 // - Fluid amounts stop at the largest that a fluid stack can hold, which the UXV Coke and the ones above exceed.
+// Declare chemical workpieces through the installed Chemistry recipe writer.
 package dev.gtoceum.core.common.recipe;
 
+import cc.aoii.chemistry.reaction.SpecialReaction.Process;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.chemical.material.stack.MaterialEntry;
@@ -31,6 +33,7 @@ import dev.gtoceum.core.config.GTORules;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
+import static cc.aoii.chemistry.recipe.SpecialRecipe.special;
 import static dev.gtoceum.core.api.data.tag.GTOTagPrefix.COIN;
 
 final class TradeRecipes {
@@ -47,11 +50,12 @@ final class TradeRecipes {
         if (cider == null || cheese == null) return;
         flavoring("golden_apple_flavoring", Items.GOLDEN_APPLE, cider, 75, 300);
         flavoring("enchanted_golden_apple_flavoring", Items.ENCHANTED_GOLDEN_APPLE, cider, 1000, 700);
-        GTRecipeTypes.FERMENTING_RECIPES.recipeBuilder(CoreRecipes.id("gto_exclusive_cola_lactic_acid"))
-                .inputItems(cheese)
-                .inputFluids(GTOMaterials.GoldenAppleFlavoring, 1)
-                .outputFluids(GTOMaterials.GTOExclusiveColaLacticAcid.getFluid(10))
-                .EUt(30).duration(400).save(CoreRecipes.output());
+        special(Process.FERMENTATION, GTRecipeTypes.FERMENTING_RECIPES,
+                CoreRecipes.id("gto_exclusive_cola_lactic_acid"), 400, 30)
+                .feed(cheese)
+                .feedFluid(GTOMaterials.GoldenAppleFlavoring, 1)
+                .yieldFluid(GTOMaterials.GTOExclusiveColaLacticAcid.getFluid(10))
+                .register(CoreRecipes.output());
         for (int tier = GTValues.ULV; tier <= GTValues.MAX; tier++) {
             var recipe = GTRecipeTypes.CANNER_RECIPES.recipeBuilder(CoreRecipes.id("gto_overseer_coke_" + tier))
                     .inputItems(cider)
@@ -68,13 +72,16 @@ final class TradeRecipes {
     }
 
     private static void flavoring(String name, Item apple, Item cider, int amount, int duration) {
-        GTRecipeTypes.CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id(name))
-                .inputItems(apple).inputItems(Items.GLASS_BOTTLE)
-                .inputFluids(GTOMaterials.IsopropylAlcohol, 1000).inputFluids(GTMaterials.Water, 1000)
-                .outputItems(cider)
-                .chancedOutput(ChemicalHelper.get(TagPrefix.dust, GTOMaterials.MalicAcid), 1000)
-                .outputFluids(GTOMaterials.GoldenAppleFlavoring.getFluid(amount))
-                .EUt(300).duration(duration).save(CoreRecipes.output());
+        special(Process.WORKPIECE, GTRecipeTypes.CHEMICAL_BATH_RECIPES,
+                CoreRecipes.id(name), duration, 300)
+                .feed(apple)
+                .feed(Items.GLASS_BOTTLE)
+                .feedFluid(GTOMaterials.IsopropylAlcohol, 1000)
+                .feedFluid(GTMaterials.Water, 1000)
+                .yieldItem(cider)
+                .recover(ChemicalHelper.get(TagPrefix.dust, GTOMaterials.MalicAcid), 1000)
+                .yieldFluid(GTOMaterials.GoldenAppleFlavoring.getFluid(amount))
+                .register(CoreRecipes.output());
     }
 
     private static void machines() {

@@ -27,7 +27,9 @@ import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
 import com.gregtechceu.gtceu.common.recipe.condition.CleanroomCondition;
+import com.gregtechceu.gtceu.common.recipe.condition.DaytimeCondition;
 import com.gregtechceu.gtceu.utils.DummyRecipeUtils.DummyItemHandler;
 import com.gregtechceu.gtceu.utils.DummyRecipeUtils.DummyRecipeCapabilityHolder;
 import dev.gtoceum.core.api.recipe.MultiStepItemHelper;
@@ -62,6 +64,9 @@ final class SpecialChemistryTest {
         specialistInputs(h);
         biochemicalSelection(h);
         water(h);
+        var sun = recipe(h, GTRecipeTypes.EXTRACTOR_RECIPES, "liquid_sunshine", 400, 120);
+        h.assertTrue(sun.conditions.size() == 1 && sun.conditions.getFirst() instanceof DaytimeCondition day
+                        && !day.isReverse(), "Liquid sunshine extraction requires daylight");
     }
 
     private static void specialPrograms(GameTestHelper h) {
@@ -309,6 +314,18 @@ final class SpecialChemistryTest {
             h.assertTrue(!job.hasTick() && job.data.getIntOr("tier", 0) == tier, "Wrong stage preview " + job.id);
             fluids(h, job, List.of(new FluidStack(input, 1000)), List.of(new FluidStack(output, 900)));
             input = output;
+            for (int to = 1; to < tier; to++) {
+                var dilution = recipe(h, GTRecipeTypes.BREWING_RECIPES, "water_" + tier + "_to_" + to, 20, 4);
+                var selectors = dilution.getInputContents(ItemRecipeCapability.CAP);
+                h.assertTrue(Process.WATER_DILUTION.id().equals(dilution.data.getStringOr(SpecialRecipe.PROCESS, ""))
+                                && selectors.size() == 1 && selectors.getFirst().chance() == 0
+                                && ItemRecipeCapability.CAP.of(selectors.getFirst().content()).test(IntCircuitBehaviour.stack(to))
+                                && dilution.conditions.size() == 1 && dilution.conditions.getFirst() instanceof CleanroomCondition room
+                                && room.getCleanroom() == CleanroomType.CLEANROOM,
+                        "Incorrect water dilution grade, selector or room on " + dilution.id);
+                fluids(h, dilution, List.of(new FluidStack(output, 1000)),
+                        List.of(new FluidStack(TreatmentSupplies.grade(to), 1000)));
+            }
         }
     }
 

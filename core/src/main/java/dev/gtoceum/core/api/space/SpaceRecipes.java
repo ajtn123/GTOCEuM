@@ -5,22 +5,25 @@
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes: Use drives for launches and return data to a separate scanner. Chemistry supplies both cryogenic fuels.
+// Declare chemical workpieces through the installed Chemistry recipe writer.
 package dev.gtoceum.core.api.space;
 
+import cc.aoii.chemistry.reaction.SpecialReaction.Process;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.api.research.ResearchNode;
-import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
-import net.neoforged.neoforge.fluids.FluidStack;
+import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
 import net.minecraft.world.level.ItemLike;
+import net.neoforged.neoforge.fluids.FluidStack;
 
+import static cc.aoii.chemistry.recipe.SpecialRecipe.special;
 import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
 
 public final class SpaceRecipes {
@@ -40,40 +43,42 @@ public final class SpaceRecipes {
         var log = CoreRecipes.optionalItem("stellaris_far_orbits:barnarda_c_log");
         if (log != null) VanillaRecipeHelper.addShapelessRecipe(CoreRecipes.output(),
                 CoreRecipes.id("barnarda_c_log"), GTOBlocks.BARNARDA_C_LOG.asStack(), log);
-        DISTILLATION_RECIPES.recipeBuilder(CoreRecipes.id("io_ash"))
-                .chancedOutput(com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper.get(
+        special(Process.FRACTIONATION, DISTILLATION_RECIPES,
+                CoreRecipes.id("io_ash"), 1210, 1920)
+                .recover(com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper.get(
                         TagPrefix.dustTiny, GTMaterials.Naquadah), 1000)
-                .inputFluids(GTOMaterials.JupiterAir.getFluid(
+                .feed(GTOMaterials.JupiterAir.getFluid(
                         com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys.LIQUID, 121000))
-                .outputFluids(GTOMaterials.Gnome.getFluid(3000))
-                .outputFluids(GTOMaterials.Undine.getFluid(3000))
-                .outputFluids(GTOMaterials.Sylph.getFluid(3000))
-                .outputFluids(GTOMaterials.Salamander.getFluid(3000))
-                .outputFluids(GTMaterials.Ethane.getFluid(5000))
-                .outputFluids(GTMaterials.CarbonDioxide.getFluid(1000))
-                .outputFluids(GTMaterials.Water.getFluid(1000))
-                .outputFluids(GTMaterials.Methane.getFluid(50000))
-                .outputFluids(GTMaterials.Ammonia.getFluid(16000))
-                .outputFluids(GTMaterials.Hydrogen.getFluid(50000))
-                .outputFluids(GTMaterials.Helium.getFluid(1000))
-                .outputFluids(GTOMaterials.MolybdenumFlue.getFluid(325))
-                .EUt(1920).duration(1210).save(CoreRecipes.output());
+                .yieldFluid(GTOMaterials.Gnome.getFluid(3000))
+                .yieldFluid(GTOMaterials.Undine.getFluid(3000))
+                .yieldFluid(GTOMaterials.Sylph.getFluid(3000))
+                .yieldFluid(GTOMaterials.Salamander.getFluid(3000))
+                .yieldFluid(GTMaterials.Ethane.getFluid(5000))
+                .yieldFluid(GTMaterials.CarbonDioxide.getFluid(1000))
+                .yieldFluid(GTMaterials.Water.getFluid(1000))
+                .yieldFluid(GTMaterials.Methane.getFluid(50000))
+                .yieldFluid(GTMaterials.Ammonia.getFluid(16000))
+                .yieldFluid(GTMaterials.Hydrogen.getFluid(50000))
+                .yieldFluid(GTMaterials.Helium.getFluid(1000))
+                .yieldFluid(GTOMaterials.MolybdenumFlue.getFluid(325))
+                .register(CoreRecipes.output());
         // Cracking returns only 999 mB per bucket. Glacio supplies the initial aether and replaces losses.
-        DISTILLATION_RECIPES.recipeBuilder(CoreRecipes.id("small_celestine_dust"))
-                .chancedOutput(com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper.get(
+        special(Process.FRACTIONATION, DISTILLATION_RECIPES,
+                CoreRecipes.id("small_celestine_dust"), 1190, 1920)
+                .recover(com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper.get(
                         TagPrefix.dustSmall, GTOMaterials.Celestine), 2500)
-                .inputFluids(GTOMaterials.GlacioAir.getFluid(
+                .feed(GTOMaterials.GlacioAir.getFluid(
                         com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys.LIQUID, 121000))
-                .outputFluids(GTOMaterials.Aether.getFluid(2000))
-                .outputFluids(GTMaterials.Water.getFluid(1000))
-                .outputFluids(GTMaterials.Oxygen.getFluid(20000))
-                .outputFluids(GTMaterials.CarbonDioxide.getFluid(5000))
-                .outputFluids(GTMaterials.Nitrogen.getFluid(70000))
-                .outputFluids(GTMaterials.Argon.getFluid(4000))
-                .outputFluids(GTMaterials.Helium.getFluid(3000))
-                .outputFluids(GTMaterials.Tritium.getFluid(125))
-                .outputFluids(GTMaterials.Deuterium.getFluid(160))
-                .EUt(1920).duration(1190).save(CoreRecipes.output());
+                .yieldFluid(GTOMaterials.Aether.getFluid(2000))
+                .yieldFluid(GTMaterials.Water.getFluid(1000))
+                .yieldFluid(GTMaterials.Oxygen.getFluid(20000))
+                .yieldFluid(GTMaterials.CarbonDioxide.getFluid(5000))
+                .yieldFluid(GTMaterials.Nitrogen.getFluid(70000))
+                .yieldFluid(GTMaterials.Argon.getFluid(4000))
+                .yieldFluid(GTMaterials.Helium.getFluid(3000))
+                .yieldFluid(GTMaterials.Tritium.getFluid(125))
+                .yieldFluid(GTMaterials.Deuterium.getFluid(160))
+                .register(CoreRecipes.output());
         CIRCUIT_ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("planet_data_chip"))
                 .inputItems(GTItems.TOOL_DATA_STICK, 2)
                 .inputItems(GTItems.NOR_MEMORY_CHIP, 16)

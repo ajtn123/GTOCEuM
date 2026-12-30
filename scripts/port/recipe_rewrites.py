@@ -393,14 +393,6 @@ def wood_recipes(text):
                           f'if (CoreRecipes.hasMods("botania")) {entry}CoreRecipes.BOTANIA,'})
 
 
-@after('generated/WoodRecipes.java')
-def saplings(text):
-    # Shared inputs also have native recipes. Give the GTO product a selector.
-    builder = 'EXTRACTOR_RECIPES.recipeBuilder(CoreRecipes.id(mane + "_sapling"))'
-    return replace(text, {builder: f'var extraction = {builder};\n'
-                                   '        if ("rubber".equals(mane)) extraction.circuitMeta(1);\n        extraction'})
-
-
 @before('generated/GlassRecipe.java')
 def glass_recipe(text):
     return replace(text, {'BlockEntry<Block> block': 'BlockEntry<? extends Block> block'})

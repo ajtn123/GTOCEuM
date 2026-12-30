@@ -159,13 +159,14 @@ public final class MiscRecipe {
                 .circuit(3)
                 .register(CoreRecipes.output());
 
-        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("water_agar_mix")).EUt(VA[HV]).duration(600)
-                .chancedInput(new ItemStack(GTOItems.RED_ALGAE_FIBER.asItem()), 1000)
-                .inputItems(dust, Gelatin)
-                .inputFluids(DistilledWater, 1000)
-                .outputFluids(GTOMaterials.WaterAgarMix.getFluid(1000))
-                .cleanroom(CleanroomType.STERILE_CLEANROOM)
-                .save(CoreRecipes.output());
+        special(Process.CRYSTAL_GROWTH, AUTOCLAVE_RECIPES,
+                CoreRecipes.id("water_agar_mix"), 600, VA[HV])
+                .consumeChance(new ItemStack(GTOItems.RED_ALGAE_FIBER.asItem()), 1000)
+                .feed(dust, Gelatin)
+                .feedFluid(DistilledWater, 1000)
+                .yieldFluid(GTOMaterials.WaterAgarMix.getFluid(1000))
+                .room(CleanroomType.STERILE_CLEANROOM)
+                .register(CoreRecipes.output());
 
         special(Process.DEHYDRATION, DEHYDRATOR_RECIPES,
                 CoreRecipes.id("agar"), 420, VA[MV])
@@ -321,19 +322,21 @@ public final class MiscRecipe {
                 .outputItems(COVER_FLUID_VOIDING_ADVANCED)
                 .duration(100).EUt(VA[LV]).save(CoreRecipes.output());
 
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("plastic_circuit_board_persulfate")).duration(600).EUt(VA[LV])
-                .inputItems(PLASTIC_BOARD)
-                .inputItems(GTOTagPrefix.FLAKES, GTOMaterials.AluminaCeramic, 2)
-                .inputFluids(SodiumPersulfate, 500)
-                .outputItems(PLASTIC_CIRCUIT_BOARD)
-                .save(CoreRecipes.output());
+        special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                CoreRecipes.id("plastic_circuit_board_persulfate"), 600, VA[LV])
+                .feed(PLASTIC_BOARD)
+                .feed(GTOTagPrefix.FLAKES, GTOMaterials.AluminaCeramic, 2)
+                .feedFluid(SodiumPersulfate, 500)
+                .yieldItem(PLASTIC_CIRCUIT_BOARD)
+                .register(CoreRecipes.output());
 
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("plastic_circuit_board_iron3")).duration(600).EUt(VA[LV])
-                .inputItems(PLASTIC_BOARD)
-                .inputItems(GTOTagPrefix.FLAKES, GTOMaterials.AluminaCeramic, 2)
-                .inputFluids(Iron3Chloride, 250)
-                .outputItems(PLASTIC_CIRCUIT_BOARD)
-                .save(CoreRecipes.output());
+        special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                CoreRecipes.id("plastic_circuit_board_iron3"), 600, VA[LV])
+                .feed(PLASTIC_BOARD)
+                .feed(GTOTagPrefix.FLAKES, GTOMaterials.AluminaCeramic, 2)
+                .feedFluid(Iron3Chloride, 250)
+                .yieldItem(PLASTIC_CIRCUIT_BOARD)
+                .register(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("vacuum_tube_plain"))
                 .inputItems(GLASS_TUBE)
@@ -362,39 +365,39 @@ public final class MiscRecipe {
                 .addCondition(new VacuumCondition(3))
                 .duration(40).EUt(VA[LV]).save(CoreRecipes.output());
 
-        BLAST_RECIPES.recipeBuilder(CoreRecipes.id("engraved_crystal_chip_from_olivine"))
-                .inputItems(plate, Olivine)
-                .inputItems(RAW_CRYSTAL_CHIP)
-                .inputFluids(Helium, 1000)
-                .outputItems(ENGRAVED_CRYSTAL_CHIP)
-                .blastFurnaceTemp(5000)
-                .duration(900).EUt(VA[HV])
-                .addCondition(new GravityCondition(true))
-                .save(CoreRecipes.output());
+        special(Process.FURNACE_TREATMENT, BLAST_RECIPES,
+                CoreRecipes.id("engraved_crystal_chip_from_olivine"), 900, VA[HV])
+                .feed(plate, Olivine)
+                .feed(RAW_CRYSTAL_CHIP)
+                .feedFluid(Helium, 1000)
+                .yieldItem(ENGRAVED_CRYSTAL_CHIP)
+                .kelvin(5000)
+                .condition(new GravityCondition(true))
+                .register(CoreRecipes.output());
 
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("quantum_star"))
-                .inputItems(gem, NetherStar)
-                .inputFluids(Radon, 1250)
-                .outputItems(QUANTUM_STAR)
-                .duration(1920).EUt(VA[HV])
-                .addCondition(new GravityCondition(true))
-                .save(CoreRecipes.output());
+        special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                CoreRecipes.id("quantum_star"), 1920, VA[HV])
+                .feed(gem, NetherStar)
+                .feedFluid(Radon, 1250)
+                .yieldItem(QUANTUM_STAR)
+                .condition(new GravityCondition(true))
+                .register(CoreRecipes.output());
 
-        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("gravi_star"))
-                .inputItems(QUANTUM_STAR)
-                .inputFluids(Neutronium.getFluid(L << 1))
-                .outputItems(GRAVI_STAR)
-                .duration(480).EUt(VA[IV])
-                .addCondition(new GravityCondition(true))
-                .save(CoreRecipes.output());
+        special(Process.CRYSTAL_GROWTH, AUTOCLAVE_RECIPES,
+                CoreRecipes.id("gravi_star"), 480, VA[IV])
+                .feed(QUANTUM_STAR)
+                .feed(Neutronium.getFluid(L << 1))
+                .yieldItem(GRAVI_STAR)
+                .condition(new GravityCondition(true))
+                .register(CoreRecipes.output());
 
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("quantum_eye"))
-                .inputItems(gem, EnderEye)
-                .inputFluids(Radon, 250)
-                .outputItems(QUANTUM_EYE)
-                .duration(480).EUt(VA[HV])
-                .addCondition(new GravityCondition(true))
-                .save(CoreRecipes.output());
+        special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                CoreRecipes.id("quantum_eye"), 480, VA[HV])
+                .feed(gem, EnderEye)
+                .feedFluid(Radon, 250)
+                .yieldItem(QUANTUM_EYE)
+                .condition(new GravityCondition(true))
+                .register(CoreRecipes.output());
 
         PRIMITIVE_BLAST_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("steel_from_coal_block")).inputItems(block, Iron)
                 .inputItems(block, Coal, 2).outputItems(ingot, Steel, 9).outputItems(dust, DarkAsh, 2).duration(12150)
@@ -414,19 +417,20 @@ public final class MiscRecipe {
         PRIMITIVE_BLAST_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("steel_from_coke_block_wrought")).inputItems(block, WroughtIron)
                 .inputItems(block, Coke).outputItems(ingot, Steel, 9).outputItems(dust, Ash).duration(4050).save(CoreRecipes.output());
 
-        ARC_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("tempered_glass")).duration(60).EUt(VA[LV])
-                .inputItems(block, Glass)
-                .outputItems(GTBlocks.CASING_TEMPERED_GLASS.asItem())
-                .addCondition(RestrictedMachineCondition.multiblock())
-                .save(CoreRecipes.output());
+        special(Process.ARC_TREATMENT, ARC_FURNACE_RECIPES,
+                CoreRecipes.id("tempered_glass"), 60, VA[LV])
+                .feed(block, Glass)
+                .yieldItem(GTBlocks.CASING_TEMPERED_GLASS.asItem())
+                .condition(RestrictedMachineCondition.multiblock())
+                .register(CoreRecipes.output());
 
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("tantalum_carbide"))
-                .inputItems(dust, Tantalum)
-                .inputItems(dust, Carbon)
-                .circuitMeta(2)
-                .outputItems(dust, TantalumCarbide, 2)
-                .duration(150).EUt(VA[EV])
-                .save(CoreRecipes.output());
+        special(Process.MIXING, MIXER_RECIPES,
+                CoreRecipes.id("tantalum_carbide"), 150, VA[EV])
+                .feed(dust, Tantalum)
+                .feed(dust, Carbon)
+                .circuit(2)
+                .yieldItem(dust, TantalumCarbide, 2)
+                .register(CoreRecipes.output());
 
         ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("casing_stainless_evaporation"))
                 .inputItems(GTBlocks.CASING_STAINLESS_CLEAN.asItem(), 1)

@@ -100,13 +100,12 @@ public class CompositeMaterialsProcessing {
                 .blastFurnaceTemp(7000)
                 .duration(500)
                 .save(CoreRecipes.output());
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("preoxidized_micron_pan_fiber"))
-                .inputItems(GTOItems.MICRON_PAN_FIBER, 2)
-                .outputItems(GTOItems.PREOXIDIZED_MICRON_PAN_FIBER, 2)
-                .inputFluids(GTMaterials.Oxygen, 8000)
-                .EUt(240)
-                .duration(200)
-                .save(CoreRecipes.output());
+        special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                CoreRecipes.id("preoxidized_micron_pan_fiber"), 200, 240)
+                .feed(GTOItems.MICRON_PAN_FIBER, 2)
+                .yieldItem(GTOItems.PREOXIDIZED_MICRON_PAN_FIBER, 2)
+                .feedFluid(GTMaterials.Oxygen, 8000)
+                .register(CoreRecipes.output());
         special(Process.ARC_TREATMENT, ARC_GENERATOR_RECIPES,
                 CoreRecipes.id("preoxidized_nano_pan_fiber"), 200, 7680)
                 .circuit(1)
@@ -170,15 +169,14 @@ public class CompositeMaterialsProcessing {
                 .feedFluid(GTOMaterials.PolyurethaneResin, 4000)
                 .yieldFluid(GTMaterials.Argon.getFluid(8000))
                 .register(CoreRecipes.output());
-        BLAST_RECIPES.recipeBuilder(CoreRecipes.id("t400_carbon_fiber_tow_carbon_fibres"))
-                .inputItems(GTOTagPrefix.FIBER_TOW, GTOMaterials.T300CarbonFiber)
-                .inputItems(dust, Carbon, 8)
-                .outputItems(GTOTagPrefix.FIBER_TOW, GTOMaterials.T400CarbonFiber)
-                .inputFluids(GTMaterials.Argon, 100)
-                .EUt(1900)
-                .blastFurnaceTemp(3588)
-                .duration(190)
-                .save(CoreRecipes.output());
+        special(Process.FURNACE_TREATMENT, BLAST_RECIPES,
+                CoreRecipes.id("t400_carbon_fiber_tow_carbon_fibres"), 190, 1900)
+                .feed(GTOTagPrefix.FIBER_TOW, GTOMaterials.T300CarbonFiber)
+                .feed(dust, Carbon, 8)
+                .yieldItem(GTOTagPrefix.FIBER_TOW, GTOMaterials.T400CarbonFiber)
+                .feedFluid(GTMaterials.Argon, 100)
+                .kelvin(3588)
+                .register(CoreRecipes.output());
         special(Process.DEPOSITION, PHYSICAL_VAPOR_DEPOSITION_RECIPES,
                 CoreRecipes.id("t600_carbon_fiber_tow_carbon_fibres"), 200, 1900)
                 .feed(GTOTagPrefix.FIBER_TOW, GTOMaterials.T400CarbonFiber)
@@ -240,13 +238,12 @@ public class CompositeMaterialsProcessing {
                 GTOMaterials.Paa.get()
         };
         for (int i = 0; i < carbonFibers.length; i++) {
-            CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("chemical_bath_" + carbonFibers[i].getName()))
-                    .inputItems(GTOTagPrefix.FIBER_TOW, carbonFibers[i], 4)
-                    .outputItems(GTOTagPrefix.FIBER, carbonFibers[i], 4)
-                    .inputFluids(resins[i], 576)
-                    .EUt(95 + ((1 << i) * 25L))
-                    .duration(200)
-                    .save(CoreRecipes.output());
+            special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                    CoreRecipes.id("chemical_bath_" + carbonFibers[i].getName()), 200, 95 + ((1 << i) * 25L))
+                    .feed(GTOTagPrefix.FIBER_TOW, carbonFibers[i], 4)
+                    .yieldItem(GTOTagPrefix.FIBER, carbonFibers[i], 4)
+                    .feedFluid(resins[i], 576)
+                    .register(CoreRecipes.output());
         }
     }
 
@@ -286,23 +283,21 @@ public class CompositeMaterialsProcessing {
                 .duration(400)
                 .save(CoreRecipes.output());
 
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("fiberglass_reinforced_plastic"))
-                .inputItems(GTOTagPrefix.FIBER_MESH, GTMaterials.BorosilicateGlass, 2)
-                .inputFluids(GTOMaterials.PhenolicResin, 288)
-                .inputFluids(GTMaterials.Epoxy, 144)
-                .outputFluids(GTOMaterials.FiberglassReinforcedPlastic.getFluid(576))
-                .EUt(500)
-                .duration(200)
-                .save(CoreRecipes.output());
+        special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                CoreRecipes.id("fiberglass_reinforced_plastic"), 200, 500)
+                .feed(GTOTagPrefix.FIBER_MESH, GTMaterials.BorosilicateGlass, 2)
+                .feedFluid(GTOMaterials.PhenolicResin, 288)
+                .feedFluid(GTMaterials.Epoxy, 144)
+                .yieldFluid(GTOMaterials.FiberglassReinforcedPlastic.getFluid(576))
+                .register(CoreRecipes.output());
 
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("quartz_fiber_reinforced_silica_rough_blank"))
-                .inputItems(GTOTagPrefix.FIBER_MESH, GTMaterials.Quartzite, 2)
-                .inputItems(TagPrefix.dust, GTMaterials.SiliconDioxide, 7)
-                .outputItems(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.QuartzFiberReinforcedSilica)
-                .inputFluids(GTOMaterials.SilicaSol, 288)
-                .EUt(2000)
-                .duration(200)
-                .save(CoreRecipes.output());
+        special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                CoreRecipes.id("quartz_fiber_reinforced_silica_rough_blank"), 200, 2000)
+                .feed(GTOTagPrefix.FIBER_MESH, GTMaterials.Quartzite, 2)
+                .feed(TagPrefix.dust, GTMaterials.SiliconDioxide, 7)
+                .yieldItem(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.QuartzFiberReinforcedSilica)
+                .feedFluid(GTOMaterials.SilicaSol, 288)
+                .register(CoreRecipes.output());
 
         THERMO_PRESSING_RECIPES.recipeBuilder(CoreRecipes.id("quartz_fiber_reinforced_silica_block"))
                 .inputItems(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.QuartzFiberReinforcedSilica)
@@ -311,14 +306,13 @@ public class CompositeMaterialsProcessing {
                 .duration(200)
                 .save(CoreRecipes.output());
 
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("aluminum_reinforced_with_silicon_carbide_particles_pre_dust"))
-                .inputItems(TagPrefix.dust, GTOMaterials.AluminumAlloy2090, 2)
-                .inputItems(TagPrefix.dust, GTOMaterials.SiliconCarbide, 7)
-                .outputItems(TagPrefix.dust, GTOMaterials.AluminumReinforcedWithSiliconCarbideParticlesPre, 9)
-                .circuitMeta(2)
-                .EUt(2000)
-                .duration(200)
-                .save(CoreRecipes.output());
+        special(Process.MIXING, MIXER_RECIPES,
+                CoreRecipes.id("aluminum_reinforced_with_silicon_carbide_particles_pre_dust"), 200, 2000)
+                .feed(TagPrefix.dust, GTOMaterials.AluminumAlloy2090, 2)
+                .feed(TagPrefix.dust, GTOMaterials.SiliconCarbide, 7)
+                .yieldItem(TagPrefix.dust, GTOMaterials.AluminumReinforcedWithSiliconCarbideParticlesPre, 9)
+                .circuit(2)
+                .register(CoreRecipes.output());
 
         SINTERING_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("aluminum_reinforced_with_silicon_carbide_particles_block"))
                 .inputItems(TagPrefix.dust, GTOMaterials.AluminumReinforcedWithSiliconCarbideParticlesPre, 9)
@@ -329,14 +323,13 @@ public class CompositeMaterialsProcessing {
                 .duration(500)
                 .save(CoreRecipes.output());
 
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("graphite_copper_composite_pre_dust"))
-                .inputItems(TagPrefix.dust, GTMaterials.Bronze, 7)
-                .inputItems(TagPrefix.dust, GTMaterials.Graphite, 2)
-                .outputItems(TagPrefix.dust, GTOMaterials.GraphiteCopperCompositePre, 9)
-                .circuitMeta(2)
-                .EUt(2000)
-                .duration(200)
-                .save(CoreRecipes.output());
+        special(Process.MIXING, MIXER_RECIPES,
+                CoreRecipes.id("graphite_copper_composite_pre_dust"), 200, 2000)
+                .feed(TagPrefix.dust, GTMaterials.Bronze, 7)
+                .feed(TagPrefix.dust, GTMaterials.Graphite, 2)
+                .yieldItem(TagPrefix.dust, GTOMaterials.GraphiteCopperCompositePre, 9)
+                .circuit(2)
+                .register(CoreRecipes.output());
 
         SINTERING_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("graphite_copper_composite_block"))
                 .inputItems(TagPrefix.dust, GTOMaterials.GraphiteCopperCompositePre, 9)
@@ -362,14 +355,13 @@ public class CompositeMaterialsProcessing {
                 .duration(200)
                 .save(CoreRecipes.output());
 
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("dispersion_strengthened_copper_pre_dust"))
-                .inputItems(TagPrefix.dust, GTMaterials.Copper, 7)
-                .inputItems(TagPrefix.dust, GTOMaterials.Alumina, 2)
-                .outputItems(TagPrefix.dust, GTOMaterials.DispersionStrengthenedCopperPre, 9)
-                .circuitMeta(2)
-                .EUt(8000)
-                .duration(200)
-                .save(CoreRecipes.output());
+        special(Process.MIXING, MIXER_RECIPES,
+                CoreRecipes.id("dispersion_strengthened_copper_pre_dust"), 200, 8000)
+                .feed(TagPrefix.dust, GTMaterials.Copper, 7)
+                .feed(TagPrefix.dust, GTOMaterials.Alumina, 2)
+                .yieldItem(TagPrefix.dust, GTOMaterials.DispersionStrengthenedCopperPre, 9)
+                .circuit(2)
+                .register(CoreRecipes.output());
 
         THERMO_PRESSING_RECIPES.recipeBuilder(CoreRecipes.id("dispersion_strengthened_copper_block"))
                 .inputItems(TagPrefix.dust, GTOMaterials.DispersionStrengthenedCopperPre, 9)
@@ -396,13 +388,12 @@ public class CompositeMaterialsProcessing {
                 .duration(500)
                 .save(CoreRecipes.output());
 
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("carbon_fiber_epoxy_composite_rough_blank"))
-                .inputItems(GTOTagPrefix.FIBER_MESH, GTOMaterials.T300CarbonFiber, 10)
-                .outputItems(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.CarbonFiberEpoxyComposite)
-                .inputFluids(GTMaterials.Epoxy, 576)
-                .EUt(8000)
-                .duration(200)
-                .save(CoreRecipes.output());
+        special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                CoreRecipes.id("carbon_fiber_epoxy_composite_rough_blank"), 200, 8000)
+                .feed(GTOTagPrefix.FIBER_MESH, GTOMaterials.T300CarbonFiber, 10)
+                .yieldItem(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.CarbonFiberEpoxyComposite)
+                .feedFluid(GTMaterials.Epoxy, 576)
+                .register(CoreRecipes.output());
 
         THERMO_PRESSING_RECIPES.recipeBuilder(CoreRecipes.id("carbon_fiber_epoxy_composite_block"))
                 .inputItems(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.CarbonFiberEpoxyComposite)
@@ -411,13 +402,12 @@ public class CompositeMaterialsProcessing {
                 .duration(200)
                 .save(CoreRecipes.output());
 
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("carbon_fiber_reinforced_epoxy_composite_rough_blank"))
-                .inputItems(GTOTagPrefix.FIBER_MESH, GTOMaterials.T400CarbonFiber, 10)
-                .outputItems(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.CarbonFiberReinforcedEpoxyComposite)
-                .inputFluids(GTMaterials.ReinforcedEpoxyResin, 576)
-                .EUt(8000)
-                .duration(200)
-                .save(CoreRecipes.output());
+        special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                CoreRecipes.id("carbon_fiber_reinforced_epoxy_composite_rough_blank"), 200, 8000)
+                .feed(GTOTagPrefix.FIBER_MESH, GTOMaterials.T400CarbonFiber, 10)
+                .yieldItem(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.CarbonFiberReinforcedEpoxyComposite)
+                .feedFluid(GTMaterials.ReinforcedEpoxyResin, 576)
+                .register(CoreRecipes.output());
 
         THERMO_PRESSING_RECIPES.recipeBuilder(CoreRecipes.id("carbon_fiber_reinforced_epoxy_composite_block"))
                 .inputItems(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.CarbonFiberReinforcedEpoxyComposite)
@@ -426,13 +416,12 @@ public class CompositeMaterialsProcessing {
                 .duration(200)
                 .save(CoreRecipes.output());
 
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("carbon_fiber_phenolic_resin_composite_rough_blank"))
-                .inputItems(GTOTagPrefix.FIBER_MESH, GTOMaterials.T700CarbonFiber, 10)
-                .outputItems(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.CarbonFiberPhenolicResinComposite)
-                .inputFluids(GTOMaterials.PhenolicResin, 576)
-                .EUt(8000)
-                .duration(200)
-                .save(CoreRecipes.output());
+        special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                CoreRecipes.id("carbon_fiber_phenolic_resin_composite_rough_blank"), 200, 8000)
+                .feed(GTOTagPrefix.FIBER_MESH, GTOMaterials.T700CarbonFiber, 10)
+                .yieldItem(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.CarbonFiberPhenolicResinComposite)
+                .feedFluid(GTOMaterials.PhenolicResin, 576)
+                .register(CoreRecipes.output());
 
         THERMO_PRESSING_RECIPES.recipeBuilder(CoreRecipes.id("carbon_fiber_phenolic_resin_composite_block"))
                 .inputItems(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.CarbonFiberPhenolicResinComposite)
@@ -441,13 +430,12 @@ public class CompositeMaterialsProcessing {
                 .duration(200)
                 .save(CoreRecipes.output());
 
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("carbon_fiber_polyphenylene_sulfide_composite_rough_blank"))
-                .inputItems(GTOTagPrefix.FIBER_MESH, GTOMaterials.T600CarbonFiber, 10)
-                .outputItems(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.CarbonFiberPolyphenyleneSulfideComposite)
-                .inputFluids(GTMaterials.PolyphenyleneSulfide, 576)
-                .EUt(8000)
-                .duration(200)
-                .save(CoreRecipes.output());
+        special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                CoreRecipes.id("carbon_fiber_polyphenylene_sulfide_composite_rough_blank"), 200, 8000)
+                .feed(GTOTagPrefix.FIBER_MESH, GTOMaterials.T600CarbonFiber, 10)
+                .yieldItem(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.CarbonFiberPolyphenyleneSulfideComposite)
+                .feedFluid(GTMaterials.PolyphenyleneSulfide, 576)
+                .register(CoreRecipes.output());
 
         THERMO_PRESSING_RECIPES.recipeBuilder(CoreRecipes.id("carbon_fiber_polyphenylene_sulfide_composite_block"))
                 .inputItems(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.CarbonFiberPolyphenyleneSulfideComposite)
@@ -456,14 +444,13 @@ public class CompositeMaterialsProcessing {
                 .duration(200)
                 .save(CoreRecipes.output());
 
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("silicon_carbide_fiber_reinforced_nickel_based_composite_rough_blank"))
-                .inputItems(GTOTagPrefix.FIBER_MESH, GTOMaterials.SiliconCarbide, 4)
-                .outputItems(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.SiliconCarbideFiberReinforcedNickelBasedComposite)
-                .inputFluids(GTOMaterials.InconelX750.getFluid(FluidStorageKeys.MOLTEN, 1296))
-                .circuitMeta(2)
-                .EUt(32700)
-                .duration(200)
-                .save(CoreRecipes.output());
+        special(Process.MIXING, MIXER_RECIPES,
+                CoreRecipes.id("silicon_carbide_fiber_reinforced_nickel_based_composite_rough_blank"), 200, 32700)
+                .feed(GTOTagPrefix.FIBER_MESH, GTOMaterials.SiliconCarbide, 4)
+                .yieldItem(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.SiliconCarbideFiberReinforcedNickelBasedComposite)
+                .feed(GTOMaterials.InconelX750.getFluid(FluidStorageKeys.MOLTEN, 1296))
+                .circuit(2)
+                .register(CoreRecipes.output());
 
         SINTERING_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("silicon_carbide_fiber_reinforced_nickel_based_composite_block"))
                 .inputItems(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.SiliconCarbideFiberReinforcedNickelBasedComposite)
@@ -506,13 +493,12 @@ public class CompositeMaterialsProcessing {
                 .duration(200)
                 .save(CoreRecipes.output());
 
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("carbon_fiber_polyimide_composite_rough_blank"))
-                .inputItems(GTOTagPrefix.FIBER_MESH, GTOMaterials.T800CarbonFiber, 10)
-                .outputItems(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.CarbonFiberPolyimideComposite)
-                .inputFluids(GTOMaterials.Polyimide, 288)
-                .EUt(32700)
-                .duration(200)
-                .save(CoreRecipes.output());
+        special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                CoreRecipes.id("carbon_fiber_polyimide_composite_rough_blank"), 200, 32700)
+                .feed(GTOTagPrefix.FIBER_MESH, GTOMaterials.T800CarbonFiber, 10)
+                .yieldItem(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.CarbonFiberPolyimideComposite)
+                .feedFluid(GTOMaterials.Polyimide, 288)
+                .register(CoreRecipes.output());
 
         THERMO_PRESSING_RECIPES.recipeBuilder(CoreRecipes.id("carbon_fiber_polyimide_composite_block"))
                 .inputItems(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.CarbonFiberPolyimideComposite)
@@ -530,24 +516,22 @@ public class CompositeMaterialsProcessing {
                 .kelvin(7100)
                 .register(CoreRecipes.output());
 
-        LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("silicasol"))
-                .inputItems(TagPrefix.dust, GTMaterials.SodiumHydroxide, 2)
-                .inputItems(TagPrefix.dust, GTMaterials.Silicon)
-                .inputFluids(GTMaterials.Water, 288)
-                .outputFluids(GTMaterials.Hydrogen.getFluid(288))
-                .outputFluids(GTOMaterials.SilicaSol.getFluid(144))
-                .EUt(8000)
-                .duration(100)
-                .save(CoreRecipes.output());
+        special(Process.REACTOR_TREATMENT, LARGE_CHEMICAL_RECIPES,
+                CoreRecipes.id("silicasol"), 100, 8000)
+                .feed(TagPrefix.dust, GTMaterials.SodiumHydroxide, 2)
+                .feed(TagPrefix.dust, GTMaterials.Silicon)
+                .feedFluid(GTMaterials.Water, 288)
+                .yieldFluid(GTMaterials.Hydrogen.getFluid(288))
+                .yieldFluid(GTOMaterials.SilicaSol.getFluid(144))
+                .register(CoreRecipes.output());
 
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("alumina_fiber_reinforced_aluminum_matrix_composite_rough_blank"))
-                .inputItems(TagPrefix.dust, GTOMaterials.AluminumAlloy5A06, 9)
-                .inputItems(GTOTagPrefix.FIBER_MESH, GTOMaterials.Alumina, 2)
-                .outputItems(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.AluminaFiberReinforcedAluminumMatrixComposite)
-                .inputFluids(GTMaterials.ReinforcedEpoxyResin, 288)
-                .EUt(2000)
-                .duration(200)
-                .save(CoreRecipes.output());
+        special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                CoreRecipes.id("alumina_fiber_reinforced_aluminum_matrix_composite_rough_blank"), 200, 2000)
+                .feed(TagPrefix.dust, GTOMaterials.AluminumAlloy5A06, 9)
+                .feed(GTOTagPrefix.FIBER_MESH, GTOMaterials.Alumina, 2)
+                .yieldItem(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.AluminaFiberReinforcedAluminumMatrixComposite)
+                .feedFluid(GTMaterials.ReinforcedEpoxyResin, 288)
+                .register(CoreRecipes.output());
 
         THERMO_PRESSING_RECIPES.recipeBuilder(CoreRecipes.id("alumina_fiber_reinforced_aluminum_matrix_composite_block"))
                 .inputItems(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.AluminaFiberReinforcedAluminumMatrixComposite)
@@ -556,13 +540,12 @@ public class CompositeMaterialsProcessing {
                 .duration(100)
                 .save(CoreRecipes.output());
 
-        CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("carbon_fiber_peek_composite_rough_blank"))
-                .inputItems(GTOTagPrefix.FIBER_MESH, GTOMaterials.T900CarbonFiber, 10)
-                .outputItems(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.CarbonFiberPolyetheretherketoneComposite)
-                .inputFluids(GTOMaterials.Polyetheretherketone, 432)
-                .EUt(131000)
-                .duration(200)
-                .save(CoreRecipes.output());
+        special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                CoreRecipes.id("carbon_fiber_peek_composite_rough_blank"), 200, 131000)
+                .feed(GTOTagPrefix.FIBER_MESH, GTOMaterials.T900CarbonFiber, 10)
+                .yieldItem(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.CarbonFiberPolyetheretherketoneComposite)
+                .feedFluid(GTOMaterials.Polyetheretherketone, 432)
+                .register(CoreRecipes.output());
 
         THERMO_PRESSING_RECIPES.recipeBuilder(CoreRecipes.id("carbon_fiber_peek_composite_block"))
                 .inputItems(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.CarbonFiberPolyetheretherketoneComposite)

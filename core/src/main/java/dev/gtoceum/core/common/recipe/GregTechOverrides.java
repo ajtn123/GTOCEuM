@@ -7,25 +7,29 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes: Use Modern builders, numbered water grades and empty storage components for the integrator.
 //          GregTech Chemistry supplies the circuit-selected acetic acid reaction and its large copy.
+// Declare chemical workpieces through the installed Chemistry recipe writer.
 package dev.gtoceum.core.common.recipe;
 
+import cc.aoii.chemistry.reaction.SpecialReaction.Process;
 import com.gregtechceu.gtceu.api.GTValues;
-import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
-import dev.gtoceum.core.common.machine.multiblock.water.WaterPurificationPlantMachine;
-import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.fluids.FluidStack;
 import com.gregtechceu.gtceu.api.data.chemical.material.stack.MaterialEntry;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
 import com.gregtechceu.gtceu.common.data.GTMachines;
-import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
+import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
+import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.machines.MultiBlockG;
+import dev.gtoceum.core.common.machine.multiblock.water.WaterPurificationPlantMachine;
+import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
-import com.gregtechceu.gtceu.common.data.GTMaterials;
-import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
-import dev.gtoceum.core.api.recipe.CoreRecipes;
+import net.neoforged.neoforge.fluids.FluidStack;
+
+import static cc.aoii.chemistry.recipe.SpecialRecipe.special;
 
 public final class GregTechOverrides {
     private GregTechOverrides() {}
@@ -33,18 +37,22 @@ public final class GregTechOverrides {
     public static void register() {
         ExplorationCoins.recipes();
         TradeRecipes.register();
-        GTRecipeTypes.CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("vanilla_glow_ink_sac"))
-                .inputItems(Items.INK_SAC).inputFluids(GTMaterials.Glowstone, 144)
-                .outputItems(Items.GLOW_INK_SAC).duration(300).EUt(GTValues.VA[GTValues.ULV])
-                .save(CoreRecipes.output());
+        special(Process.WORKPIECE, GTRecipeTypes.CHEMICAL_BATH_RECIPES,
+                CoreRecipes.id("vanilla_glow_ink_sac"), 300, GTValues.VA[GTValues.ULV])
+                .feed(Items.INK_SAC)
+                .feedFluid(GTMaterials.Glowstone, 144)
+                .yieldItem(Items.GLOW_INK_SAC)
+                .register(CoreRecipes.output());
         // The reference uses zero-based array indices. The circuit is always the requested lower grade.
         for (int from = 2; from <= 8; from++) {
             for (int to = 1; to < from; to++) {
-                GTRecipeTypes.BREWING_RECIPES.recipeBuilder(CoreRecipes.id("water_" + from + "_to_" + to))
-                        .inputFluids(new FluidStack(WaterPurificationPlantMachine.grade(from), 1000))
-                        .outputFluids(new FluidStack(WaterPurificationPlantMachine.grade(to), 1000))
-                        .circuitMeta(to).duration(20).cleanroom(CleanroomType.CLEANROOM)
-                        .save(CoreRecipes.output());
+                special(Process.WATER_DILUTION, GTRecipeTypes.BREWING_RECIPES,
+                        CoreRecipes.id("water_" + from + "_to_" + to), 20, 4)
+                        .feed(new FluidStack(WaterPurificationPlantMachine.grade(from), 1000))
+                        .yieldFluid(new FluidStack(WaterPurificationPlantMachine.grade(to), 1000))
+                        .circuit(to)
+                        .room(CleanroomType.CLEANROOM)
+                        .register(CoreRecipes.output());
             }
         }
         var plate = new MaterialEntry(TagPrefix.plate, GTMaterials.WroughtIron);

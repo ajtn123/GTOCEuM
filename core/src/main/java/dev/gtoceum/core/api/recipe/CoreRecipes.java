@@ -1,11 +1,24 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.api.recipe;
 
+import cc.aoii.chemistry.reaction.SpecialReaction.Process;
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.gregtechceu.gtceu.utils.TagUtil;
+import dev.gtoceum.core.GtoceumCore;
+import dev.gtoceum.core.api.research.ResearchTemplate;
+import dev.gtoceum.core.common.data.GTORecipeTypes;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+import java.util.regex.Pattern;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -21,19 +34,7 @@ import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.conditions.ICondition;
 import org.jetbrains.annotations.Nullable;
 
-import dev.gtoceum.core.GtoceumCore;
-import dev.gtoceum.core.api.research.ResearchTemplate;
-import dev.gtoceum.core.common.data.GTORecipeTypes;
-
-import java.util.Arrays;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.HashSet;
-import java.util.Locale;
-import java.util.Set;
-import java.util.function.Consumer;
-import java.util.function.Supplier;
-import java.util.regex.Pattern;
+import static cc.aoii.chemistry.recipe.SpecialRecipe.special;
 
 /**
  * Where the recipes ported from GTOCore go. GTOCore's recipe loaders called {@code save()} with no output, because
@@ -144,12 +145,13 @@ public final class CoreRecipes {
             loaders.run();
             // The native one-ingredient leaf recipe would shadow the sapling branch in GregTech's lookup.
             if (wasAdded("extractor/rubber_sapling")) {
-                GTORecipeTypes.EXTRACTOR_RECIPES.recipeBuilder(id("raw_rubber_from_leaves"))
-                        .circuitMeta(2).duration(300).EUt(2)
-                        .inputItems(com.gregtechceu.gtceu.common.data.GTBlocks.RUBBER_LEAVES.asStack(16))
-                        .outputItems(com.gregtechceu.gtceu.api.data.tag.TagPrefix.dust,
+                special(Process.EXTRACTION, GTORecipeTypes.EXTRACTOR_RECIPES,
+                        id("raw_rubber_from_leaves"), 300, 2)
+                        .circuit(2)
+                        .feed(com.gregtechceu.gtceu.common.data.GTBlocks.RUBBER_LEAVES.asStack(16))
+                        .yieldItem(com.gregtechceu.gtceu.api.data.tag.TagPrefix.dust,
                                 com.gregtechceu.gtceu.common.data.GTMaterials.RawRubber)
-                        .save(output());
+                        .register(output());
             }
         } finally {
             FUELS.clear();

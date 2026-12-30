@@ -43,7 +43,7 @@ public final class StoneDustProcess {
                 .yieldItem(TagPrefix.dust, GTMaterials.Stone, 16)
                 .yieldFluid(com.gregtechceu.gtceu.common.data.GTMaterials.Oxygen.getFluid(7000))
                 .register(CoreRecipes.output());
-        special(Process.RECLAMATION, SIFTER_RECIPES,
+        special(Process.SIFTING, SIFTER_RECIPES,
                 CoreRecipes.id("prasiolite_d1ust"), 520, 1536)
                 .feed(TagPrefix.dust, GTOMaterials.AsteroidFragment, 10)
                 .yieldItem(TagPrefix.dust, GTOMaterials.Prasiolite, 4)

@@ -9,6 +9,7 @@
 // Lathe gem-less lens materials, as GTO does, since Modern only lathes gems.
 // Declare unused rotor ions in the existing spent bath without adding a separate output.
 // Catalyst assembly belongs to the shared Chemistry catalog. Declare diamond, MXene and rotor programs as special reactions.
+// Declare chemical workpieces through the installed Chemistry recipe writer.
 package dev.gtoceum.core.common.recipe;
 
 import cc.aoii.chemistry.electrochemistry.ElectrolyteType;
@@ -51,10 +52,11 @@ public final class MaterialParts {
         initialMaterials();
         // The fuel cell canner emits fluid and the next machine takes dust. Match the native
         // extractor's 144 mB per dust so the return route cannot multiply material.
-        VACUUM_RECIPES.recipeBuilder(CoreRecipes.id("hydrogen_saturated_nickel_tetracarbonyl_dust"))
-                .inputFluids(GTOMaterials.HydrogenSaturatedNickelTetracarbonyl, 144)
-                .outputItems(TagPrefix.dust, GTOMaterials.HydrogenSaturatedNickelTetracarbonyl)
-                .duration(200).EUt(GTValues.VA[GTValues.ZPM]).save(CoreRecipes.output());
+        special(Process.COOLING, VACUUM_RECIPES,
+                CoreRecipes.id("hydrogen_saturated_nickel_tetracarbonyl_dust"), 200, GTValues.VA[GTValues.ZPM])
+                .feedFluid(GTOMaterials.HydrogenSaturatedNickelTetracarbonyl, 144)
+                .yieldItem(TagPrefix.dust, GTOMaterials.HydrogenSaturatedNickelTetracarbonyl)
+                .register(CoreRecipes.output());
         CUTTER_RECIPES.recipeBuilder(CoreRecipes.id("cut_sic_boule"))
                 .inputItems(GTOItems.SIC_WIDE_BANDGAP_SEMICONDUCTOR_SINGLE_CRYSTAL)
                 .outputItems(GTOItems.SIC_WIDE_BANDGAP_SEMICONDUCTOR_WAFER, 64)
@@ -107,16 +109,21 @@ public final class MaterialParts {
 
     // The ordinary seed cutter needs an exquisite crystal before any seed can be made.
     private static void initialMaterials() {
-        MIXER_RECIPES.recipeBuilder(CoreRecipes.id("beryllium_aluminium_alloy"))
-                .inputItems(TagPrefix.dust, GTMaterials.Aluminium, 3)
-                .inputItems(TagPrefix.dust, GTMaterials.Beryllium, 6)
-                .outputItems(TagPrefix.dust, GTOMaterials.BerylliumAluminiumAlloy, 9)
-                .circuitMeta(2).duration(180).EUt(GTValues.VA[GTValues.HV]).save(CoreRecipes.output());
+        special(Process.MIXING, MIXER_RECIPES,
+                CoreRecipes.id("beryllium_aluminium_alloy"), 180, GTValues.VA[GTValues.HV])
+                .feed(TagPrefix.dust, GTMaterials.Aluminium, 3)
+                .feed(TagPrefix.dust, GTMaterials.Beryllium, 6)
+                .yieldItem(TagPrefix.dust, GTOMaterials.BerylliumAluminiumAlloy, 9)
+                .circuit(2)
+                .register(CoreRecipes.output());
         // Match the two outputs of the catalyst separation recipe. Never create net deuterium.
-        CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("hydrogen_deuterium_exchange"))
-                .inputFluids(GTMaterials.Hydrogen, 1000).inputFluids(GTMaterials.Deuterium, 1000)
-                .outputFluids(GTOMaterials.HydrogenDeuterium.getFluid(1000))
-                .circuitMeta(2).duration(160).EUt(GTValues.VA[GTValues.EV]).save(CoreRecipes.output());
+        special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                CoreRecipes.id("hydrogen_deuterium_exchange"), 160, GTValues.VA[GTValues.EV])
+                .feedFluid(GTMaterials.Hydrogen, 1000)
+                .feedFluid(GTMaterials.Deuterium, 1000)
+                .yieldFluid(GTOMaterials.HydrogenDeuterium.getFluid(1000))
+                .circuit(2)
+                .register(CoreRecipes.output());
         special(Process.CRYSTAL_GROWTH, CRYSTALLIZATION_RECIPES,
                 CoreRecipes.id("semiconductor_diamond"), 6000, GTValues.VA[GTValues.IV])
                 .feed(TagPrefix.gemExquisite, GTMaterials.Diamond)
@@ -146,9 +153,12 @@ public final class MaterialParts {
         var gem = ChemicalHelper.get(TagPrefix.gemExquisite, material);
         var seeds = ChemicalHelper.get(CRYSTAL_SEED, material, 2);
         if (gem.isEmpty() || seeds.isEmpty()) return;
-        AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id(material.getName() + "_seed"))
-                .inputItems(gem).inputFluids(GTMaterials.DistilledWater, 800).outputItems(seeds)
-                .duration(mass * 4).EUt(7).save(CoreRecipes.output());
+        special(Process.CRYSTAL_GROWTH, AUTOCLAVE_RECIPES,
+                CoreRecipes.id(material.getName() + "_seed"), mass * 4, 7)
+                .feed(gem)
+                .feedFluid(GTMaterials.DistilledWater, 800)
+                .yieldItem(seeds)
+                .register(CoreRecipes.output());
         var grown = ChemicalHelper.get(ARTIFICIAL_GEM, material);
         if (grown.isEmpty()) return;
         CUTTER_RECIPES.recipeBuilder(CoreRecipes.id(material.getName() + "_gem"))

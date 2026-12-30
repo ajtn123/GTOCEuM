@@ -240,21 +240,19 @@ public final class MagicRecipesB {
 
         // 精粹回收
         {
-            CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("enchantment_essence_recovery"))
-                    .inputItems(EssenceItem.ENCHANTMENT.asItem())
-                    .inputFluids(TheWaterFromTheWellOfWisdom, 5)
-                    .outputItems(EssenceItem.ENCHANTMENT.asStack())
-                    .duration(20)
-                    .EUt(8)
-                    .save(CoreRecipes.output());
+            special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                    CoreRecipes.id("enchantment_essence_recovery"), 20, 8)
+                    .feed(EssenceItem.ENCHANTMENT.asItem())
+                    .feedFluid(TheWaterFromTheWellOfWisdom, 5)
+                    .yieldItem(EssenceItem.ENCHANTMENT.asStack())
+                    .register(CoreRecipes.output());
 
-            CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("affix_essence_recovery"))
-                    .inputItems(EssenceItem.AFFIX.asItem())
-                    .inputFluids(TheWaterFromTheWellOfWisdom, 5)
-                    .outputItems(EssenceItem.AFFIX.asStack())
-                    .duration(20)
-                    .EUt(8)
-                    .save(CoreRecipes.output());
+            special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                    CoreRecipes.id("affix_essence_recovery"), 20, 8)
+                    .feed(EssenceItem.AFFIX.asItem())
+                    .feedFluid(TheWaterFromTheWellOfWisdom, 5)
+                    .yieldItem(EssenceItem.AFFIX.asStack())
+                    .register(CoreRecipes.output());
 
         }
 
@@ -360,14 +358,13 @@ public final class MagicRecipesB {
 
 
 
-                AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("energy_solidifier"))
-                        .inputItems(SPIRIT_BONE_FRAGMENT)
-                        .inputItems(CONSCIOUSNESS_THREAD)
-                        .inputFluids(FinalPurifier, 600)
-                        .outputFluids(EnergySolidifier.getFluid(800))
-                        .duration(400)
-                        .EUt(VA[EV])
-                        .save(CoreRecipes.output());
+                special(Process.CRYSTAL_GROWTH, AUTOCLAVE_RECIPES,
+                        CoreRecipes.id("energy_solidifier"), 400, VA[EV])
+                        .feed(SPIRIT_BONE_FRAGMENT)
+                        .feed(CONSCIOUSNESS_THREAD)
+                        .feedFluid(FinalPurifier, 600)
+                        .yieldFluid(EnergySolidifier.getFluid(800))
+                        .register(CoreRecipes.output());
 
             }
 
@@ -385,14 +382,13 @@ public final class MagicRecipesB {
                             .EUt(VA[ULV])
                             .save(CoreRecipes.output());
 
-                    AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("recycle_source_energy_catalyst_crystal"))
-                            .inputItems(REGENERATED_SOURCE_ENERGY_BODY)
-                            .inputItems(dust, OriginCoreCrystalResidue)
-                            .inputFluids(SourceEnergyExtract, 300)
-                            .outputItems(SOURCE_ENERGY_CATALYST_CRYSTAL)
-                            .duration(800)
-                            .EUt(VA[EV])
-                            .save(CoreRecipes.output());
+                    special(Process.CRYSTAL_GROWTH, AUTOCLAVE_RECIPES,
+                            CoreRecipes.id("recycle_source_energy_catalyst_crystal"), 800, VA[EV])
+                            .feed(REGENERATED_SOURCE_ENERGY_BODY)
+                            .feed(dust, OriginCoreCrystalResidue)
+                            .feedFluid(SourceEnergyExtract, 300)
+                            .yieldItem(SOURCE_ENERGY_CATALYST_CRYSTAL)
+                            .register(CoreRecipes.output());
                 }
 
                 // 星血晶
@@ -401,12 +397,11 @@ public final class MagicRecipesB {
 
 
 
-                    DISTILLERY_RECIPES.recipeBuilder(CoreRecipes.id("purified_star_vein_catalyst_waste"))
-                            .inputFluids(StarVeinCatalystWaste, 1000)
-                            .outputFluids(PurifiedStarVeinCatalystWaste.getFluid(600))
-                            .duration(2000)
-                            .EUt(VA[HV])
-                            .save(CoreRecipes.output());
+                    special(Process.FRACTIONATION, DISTILLERY_RECIPES,
+                            CoreRecipes.id("purified_star_vein_catalyst_waste"), 2000, VA[HV])
+                            .feedFluid(StarVeinCatalystWaste, 1000)
+                            .yieldFluid(PurifiedStarVeinCatalystWaste.getFluid(600))
+                            .register(CoreRecipes.output());
 
                     special(Process.LEACHING, DIGESTION_TREATMENT_RECIPES,
                             CoreRecipes.id("regenerated_star_vein_active"), 600, VA[IV])
@@ -419,15 +414,14 @@ public final class MagicRecipesB {
                             .parameter(CoilMultiblockMachine.REQUIRE_COIL_HEAT, true)
                             .register(CoreRecipes.output());
 
-                    MIXER_RECIPES.recipeBuilder(CoreRecipes.id("recycle_star_vein_catalyst"))
-                            .inputItems(VEIN_BLOOD_MUCUS)
-                            .inputItems(dust, StarBloodCrystalResidue, 2)
-                            .inputFluids(RegeneratedStarVeinActive, 1800)
-                            .inputFluids(Mana.getFluid(LIQUID, 500))
-                            .outputFluids(StarVeinCatalyst.getFluid(2000))
-                            .duration(2000)
-                            .EUt(VA[MV])
-                            .save(CoreRecipes.output());
+                    special(Process.MIXING, MIXER_RECIPES,
+                            CoreRecipes.id("recycle_star_vein_catalyst"), 2000, VA[MV])
+                            .feed(VEIN_BLOOD_MUCUS)
+                            .feed(dust, StarBloodCrystalResidue, 2)
+                            .feedFluid(RegeneratedStarVeinActive, 1800)
+                            .feed(Mana.getFluid(LIQUID, 500))
+                            .yieldFluid(StarVeinCatalyst.getFluid(2000))
+                            .register(CoreRecipes.output());
                 }
 
                 // 魂玉晶
@@ -436,14 +430,13 @@ public final class MagicRecipesB {
 
 
 
-                    AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("regenerated_soul_core"))
-                            .inputItems(SOUL_THOUGHT_CATALYST_CORE_SHARD)
-                            .inputItems(MANA_CRYSTAL)
-                            .inputFluids(SoulThoughtHarmony, 200)
-                            .outputItems(REGENERATED_SOUL_CORE)
-                            .duration(600)
-                            .EUt(VA[EV])
-                            .save(CoreRecipes.output());
+                    special(Process.CRYSTAL_GROWTH, AUTOCLAVE_RECIPES,
+                            CoreRecipes.id("regenerated_soul_core"), 600, VA[EV])
+                            .feed(SOUL_THOUGHT_CATALYST_CORE_SHARD)
+                            .feed(MANA_CRYSTAL)
+                            .feedFluid(SoulThoughtHarmony, 200)
+                            .yieldItem(REGENERATED_SOUL_CORE)
+                            .register(CoreRecipes.output());
 
                     ISOSTATIC_PRESSING_RECIPES.recipeBuilder(CoreRecipes.id("recycle_soul_thought_catalyst_core"))
                             .inputItems(REGENERATED_SOUL_CORE)
@@ -469,23 +462,21 @@ public final class MagicRecipesB {
                             .EUt(VA[EV])
                             .save(CoreRecipes.output());
 
-                    MIXER_RECIPES.recipeBuilder(CoreRecipes.id("regenerated_remnant_energy_adsorber"))
-                            .inputItems(dust, InactiveRemnantErosionCatalyst, 5)
-                            .inputItems(dust, RemnantSpiritStoneResidue, 2)
-                            .inputFluids(Mana.getFluid(LIQUID, 500))
-                            .outputItems(REGENERATED_REMNANT_ENERGY_ADSORBER)
-                            .duration(800)
-                            .EUt(VA[MV])
-                            .save(CoreRecipes.output());
+                    special(Process.MIXING, MIXER_RECIPES,
+                            CoreRecipes.id("regenerated_remnant_energy_adsorber"), 800, VA[MV])
+                            .feed(dust, InactiveRemnantErosionCatalyst, 5)
+                            .feed(dust, RemnantSpiritStoneResidue, 2)
+                            .feed(Mana.getFluid(LIQUID, 500))
+                            .yieldItem(REGENERATED_REMNANT_ENERGY_ADSORBER)
+                            .register(CoreRecipes.output());
 
-                    CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("recycle_remnant_erosion_catalyst"))
-                            .inputItems(REGENERATED_REMNANT_ENERGY_ADSORBER)
-                            .inputFluids(RemnantErosionActivate, 200)
-                            .inputFluids(TheWaterFromTheWellOfWisdom, 300)
-                            .outputItems(REMNANT_EROSION_CATALYST_EMBRYO)
-                            .duration(200)
-                            .EUt(VA[EV])
-                            .save(CoreRecipes.output());
+                    special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                            CoreRecipes.id("recycle_remnant_erosion_catalyst"), 200, VA[EV])
+                            .feed(REGENERATED_REMNANT_ENERGY_ADSORBER)
+                            .feedFluid(RemnantErosionActivate, 200)
+                            .feedFluid(TheWaterFromTheWellOfWisdom, 300)
+                            .yieldItem(REMNANT_EROSION_CATALYST_EMBRYO)
+                            .register(CoreRecipes.output());
                 }
             }
 
@@ -495,13 +486,13 @@ public final class MagicRecipesB {
                 int chanceBoost = GTORules.RECIPE_TIER.isEasy() ? 50 : 5;
                 // 源核晶
                 {
-                    CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("purify_refined_origin_core_crystal_ore"))
-                            .inputItems(crushedRefined, OriginCoreCrystal)
-                            .inputFluids(TheWaterFromTheWellOfWisdom, 400)
-                            .outputItems(PURIFY_REFINED_ORIGIN_CORE_CRYSTAL_ORE)
-                            .duration(2000).EUt(VA[HV])
+                    special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                            CoreRecipes.id("purify_refined_origin_core_crystal_ore"), 2000, VA[HV])
+                            .feed(crushedRefined, OriginCoreCrystal)
+                            .feedFluid(TheWaterFromTheWellOfWisdom, 400)
+                            .yieldItem(PURIFY_REFINED_ORIGIN_CORE_CRYSTAL_ORE)
                             .category(GTRecipeCategories.ORE_BATHING)
-                            .save(CoreRecipes.output());
+                            .register(CoreRecipes.output());
 
                     INFUSER_CORE_RECIPES.recipeBuilder(CoreRecipes.id("crudely_purified_origin_core_crystal_ore"))
                             .inputItems(PURIFY_REFINED_ORIGIN_CORE_CRYSTAL_ORE, 5)
@@ -514,25 +505,25 @@ public final class MagicRecipesB {
                             .duration(8000).MANAt(VA[MV])
                             .save(CoreRecipes.output());
 
-                    SIFTER_RECIPES.recipeBuilder(CoreRecipes.id("sifter_crudely_purified_origin_core_crystal_ore"))
-                            .inputItems(CRUDELY_PURIFIED_ORIGIN_CORE_CRYSTAL_ORE)
-                            .chancedOutput(gemFlawless, OriginCoreCrystal, chance)
-                            .chancedOutput(gem, OriginCoreCrystal, chance * 2)
-                            .chancedOutput(dust, OriginCoreCrystalResidue, 6500 - 3 * chance)
-                            .chancedOutput(dustPure, OriginCoreCrystal, 5000)
-                            .duration(600).EUt(VA[HV])
-                            .save(CoreRecipes.output());
+                    special(Process.SIFTING, SIFTER_RECIPES,
+                            CoreRecipes.id("sifter_crudely_purified_origin_core_crystal_ore"), 600, VA[HV])
+                            .feed(CRUDELY_PURIFIED_ORIGIN_CORE_CRYSTAL_ORE)
+                            .recover(gemFlawless, OriginCoreCrystal, chance)
+                            .recover(gem, OriginCoreCrystal, chance * 2)
+                            .recover(dust, OriginCoreCrystalResidue, 6500 - 3 * chance)
+                            .recover(dustPure, OriginCoreCrystal, 5000)
+                            .register(CoreRecipes.output());
                 }
 
                 // 星血晶
                 {
-                    CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("purify_refined_star_blood_crystal_ore"))
-                            .inputItems(crushedRefined, StarBloodCrystal)
-                            .inputFluids(TheWaterFromTheWellOfWisdom, 400)
-                            .outputItems(PURIFY_REFINED_STAR_BLOOD_CRYSTAL_ORE)
-                            .duration(2000).EUt(VA[HV])
+                    special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                            CoreRecipes.id("purify_refined_star_blood_crystal_ore"), 2000, VA[HV])
+                            .feed(crushedRefined, StarBloodCrystal)
+                            .feedFluid(TheWaterFromTheWellOfWisdom, 400)
+                            .yieldItem(PURIFY_REFINED_STAR_BLOOD_CRYSTAL_ORE)
                             .category(GTRecipeCategories.ORE_BATHING)
-                            .save(CoreRecipes.output());
+                            .register(CoreRecipes.output());
 
                     INFUSER_CORE_RECIPES.recipeBuilder(CoreRecipes.id("crudely_fused_star_blood_crystal_ore"))
                             .inputItems(PURIFY_REFINED_STAR_BLOOD_CRYSTAL_ORE, 5)
@@ -545,25 +536,25 @@ public final class MagicRecipesB {
                             .duration(8000).MANAt(VA[MV])
                             .save(CoreRecipes.output());
 
-                    SIFTER_RECIPES.recipeBuilder(CoreRecipes.id("sifter_crudely_fused_star_blood_crystal_ore"))
-                            .inputItems(CRUDELY_FUSED_STAR_BLOOD_CRYSTAL_ORE)
-                            .chancedOutput(gemFlawless, StarBloodCrystal, chance)
-                            .chancedOutput(gem, StarBloodCrystal, chance * 2)
-                            .chancedOutput(dust, StarBloodCrystalResidue, 6500 - 3 * chance)
-                            .chancedOutput(dustPure, StarBloodCrystal, 5000)
-                            .duration(600).EUt(VA[HV])
-                            .save(CoreRecipes.output());
+                    special(Process.SIFTING, SIFTER_RECIPES,
+                            CoreRecipes.id("sifter_crudely_fused_star_blood_crystal_ore"), 600, VA[HV])
+                            .feed(CRUDELY_FUSED_STAR_BLOOD_CRYSTAL_ORE)
+                            .recover(gemFlawless, StarBloodCrystal, chance)
+                            .recover(gem, StarBloodCrystal, chance * 2)
+                            .recover(dust, StarBloodCrystalResidue, 6500 - 3 * chance)
+                            .recover(dustPure, StarBloodCrystal, 5000)
+                            .register(CoreRecipes.output());
                 }
 
                 // 魂玉晶
                 {
-                    CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("purify_refined_soul_jade_crystal_ore"))
-                            .inputItems(crushedRefined, SoulJadeCrystal)
-                            .inputFluids(TheWaterFromTheWellOfWisdom, 400)
-                            .outputItems(PURIFY_REFINED_SOUL_JADE_CRYSTAL_ORE)
-                            .duration(2000).EUt(VA[HV])
+                    special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                            CoreRecipes.id("purify_refined_soul_jade_crystal_ore"), 2000, VA[HV])
+                            .feed(crushedRefined, SoulJadeCrystal)
+                            .feedFluid(TheWaterFromTheWellOfWisdom, 400)
+                            .yieldItem(PURIFY_REFINED_SOUL_JADE_CRYSTAL_ORE)
                             .category(GTRecipeCategories.ORE_BATHING)
-                            .save(CoreRecipes.output());
+                            .register(CoreRecipes.output());
 
                     INFUSER_CORE_RECIPES.recipeBuilder(CoreRecipes.id("crudely_harmonized_soul_jade_crystal_ore"))
                             .inputItems(PURIFY_REFINED_SOUL_JADE_CRYSTAL_ORE, 5)
@@ -576,25 +567,25 @@ public final class MagicRecipesB {
                             .duration(8000).MANAt(VA[MV])
                             .save(CoreRecipes.output());
 
-                    SIFTER_RECIPES.recipeBuilder(CoreRecipes.id("sifter_crudely_harmonized_soul_jade_crystal_ore"))
-                            .inputItems(CRUDELY_HARMONIZED_SOUL_JADE_CRYSTAL_ORE)
-                            .chancedOutput(gemFlawless, SoulJadeCrystal, chance)
-                            .chancedOutput(gem, SoulJadeCrystal, chance * 2)
-                            .chancedOutput(dust, SoulJadeCrystalResidue, 6500 - 3 * chance)
-                            .chancedOutput(dustPure, SoulJadeCrystal, 5000)
-                            .duration(600).EUt(VA[HV])
-                            .save(CoreRecipes.output());
+                    special(Process.SIFTING, SIFTER_RECIPES,
+                            CoreRecipes.id("sifter_crudely_harmonized_soul_jade_crystal_ore"), 600, VA[HV])
+                            .feed(CRUDELY_HARMONIZED_SOUL_JADE_CRYSTAL_ORE)
+                            .recover(gemFlawless, SoulJadeCrystal, chance)
+                            .recover(gem, SoulJadeCrystal, chance * 2)
+                            .recover(dust, SoulJadeCrystalResidue, 6500 - 3 * chance)
+                            .recover(dustPure, SoulJadeCrystal, 5000)
+                            .register(CoreRecipes.output());
                 }
 
                 // 骸灵石
                 {
-                    CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("purify_refined_remnant_spirit_stone_ore"))
-                            .inputItems(crushedRefined, RemnantSpiritStone)
-                            .inputFluids(TheWaterFromTheWellOfWisdom, 400)
-                            .outputItems(PURIFY_REFINED_REMNANT_SPIRIT_STONE_ORE)
-                            .duration(2000).EUt(VA[HV])
+                    special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                            CoreRecipes.id("purify_refined_remnant_spirit_stone_ore"), 2000, VA[HV])
+                            .feed(crushedRefined, RemnantSpiritStone)
+                            .feedFluid(TheWaterFromTheWellOfWisdom, 400)
+                            .yieldItem(PURIFY_REFINED_REMNANT_SPIRIT_STONE_ORE)
                             .category(GTRecipeCategories.ORE_BATHING)
-                            .save(CoreRecipes.output());
+                            .register(CoreRecipes.output());
 
                     INFUSER_CORE_RECIPES.recipeBuilder(CoreRecipes.id("crudely_shaped_remnant_spirit_stone_ore"))
                             .inputItems(PURIFY_REFINED_REMNANT_SPIRIT_STONE_ORE, 5)
@@ -607,14 +598,14 @@ public final class MagicRecipesB {
                             .duration(8000).MANAt(VA[MV])
                             .save(CoreRecipes.output());
 
-                    SIFTER_RECIPES.recipeBuilder(CoreRecipes.id("sifter_crudely_shaped_remnant_spirit_stone_ore"))
-                            .inputItems(CRUDELY_SHAPED_REMNANT_SPIRIT_STONE_ORE)
-                            .chancedOutput(gemFlawless, RemnantSpiritStone, chance)
-                            .chancedOutput(gem, RemnantSpiritStone, chance * 2)
-                            .chancedOutput(dust, RemnantSpiritStoneResidue, 6500 - 3 * chance)
-                            .chancedOutput(dustPure, RemnantSpiritStone, 5000)
-                            .duration(600).EUt(VA[HV])
-                            .save(CoreRecipes.output());
+                    special(Process.SIFTING, SIFTER_RECIPES,
+                            CoreRecipes.id("sifter_crudely_shaped_remnant_spirit_stone_ore"), 600, VA[HV])
+                            .feed(CRUDELY_SHAPED_REMNANT_SPIRIT_STONE_ORE)
+                            .recover(gemFlawless, RemnantSpiritStone, chance)
+                            .recover(gem, RemnantSpiritStone, chance * 2)
+                            .recover(dust, RemnantSpiritStoneResidue, 6500 - 3 * chance)
+                            .recover(dustPure, RemnantSpiritStone, 5000)
+                            .register(CoreRecipes.output());
                 }
             }
 
@@ -627,12 +618,12 @@ public final class MagicRecipesB {
             {
                 // -------------------- 源核晶标准产线（粉末产率 N = 3）--------------------
                 {
-                    CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("origin_core_crystal_decontamination"))
-                            .inputItems(PURIFY_REFINED_ORIGIN_CORE_CRYSTAL_ORE)
-                            .inputItems(SOURCE_SPIRIT_DEBRIS)
-                            .outputItems(DECONTAMINATED_ORIGIN_CORE_CRYSTAL_ORE)
-                            .duration(220).EUt(VA[MV])
-                            .save(CoreRecipes.output());
+                    special(Process.RECLAMATION, CENTRIFUGE_RECIPES,
+                            CoreRecipes.id("origin_core_crystal_decontamination"), 220, VA[MV])
+                            .feed(PURIFY_REFINED_ORIGIN_CORE_CRYSTAL_ORE)
+                            .feed(SOURCE_SPIRIT_DEBRIS)
+                            .yieldItem(DECONTAMINATED_ORIGIN_CORE_CRYSTAL_ORE)
+                            .register(CoreRecipes.output());
 
                     CRUSHER_RECIPES.recipeBuilder(CoreRecipes.id("origin_core_crystal_coarse_grinding"))
                             .inputItems(DECONTAMINATED_ORIGIN_CORE_CRYSTAL_ORE)
@@ -651,15 +642,15 @@ public final class MagicRecipesB {
                             .parameter(CoilMultiblockMachine.REQUIRE_COIL_HEAT, true)
                             .register(CoreRecipes.output());
 
-                    CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("origin_core_crystal_reagent_reaction"))
-                            .inputItems(dust, ActivatedOriginCoreCrystalDust, 3)
-                            .inputItems(HOLY_ROOT_MYCELIUM)
-                            .inputFluids(SourceEnergyExtract, 600)
-                            .inputFluids(OriginCoreCrystalMotherLiquor, 800)
-                            .outputFluids(OriginCoreCrystalReactionSolution.getFluid(2000))
-                            .outputItems(dust, OriginCoreCrystalResidue)
-                            .duration(780).EUt(VA[IV])
-                            .save(CoreRecipes.output());
+                    special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                            CoreRecipes.id("origin_core_crystal_reagent_reaction"), 780, VA[IV])
+                            .feed(dust, ActivatedOriginCoreCrystalDust, 3)
+                            .feed(HOLY_ROOT_MYCELIUM)
+                            .feedFluid(SourceEnergyExtract, 600)
+                            .feedFluid(OriginCoreCrystalMotherLiquor, 800)
+                            .yieldFluid(OriginCoreCrystalReactionSolution.getFluid(2000))
+                            .yieldItem(dust, OriginCoreCrystalResidue)
+                            .register(CoreRecipes.output());
 
                     special(Process.DEHYDRATION, DEHYDRATOR_RECIPES,
                             CoreRecipes.id("origin_core_crystal_dehydration_grinding"), 420, VA[LuV])
@@ -676,32 +667,32 @@ public final class MagicRecipesB {
                             .duration(680).EUt(VA[ZPM])
                             .save(CoreRecipes.output());
 
-                    AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("origin_core_crystal_shaping_infiltration"))
-                            .inputItems(dust, PurifiedOriginCoreCrystalDust)
-                            .inputItems(STAR_DEBRIS_SAND, 2)
-                            .inputFluids(CycleofBlossomsSolvent, 200)
-                            .outputItems(INFILTRATED_ORIGIN_CORE_CRYSTAL)
-                            .duration(460).EUt(VA[UV])
-                            .save(CoreRecipes.output());
+                    special(Process.CRYSTAL_GROWTH, AUTOCLAVE_RECIPES,
+                            CoreRecipes.id("origin_core_crystal_shaping_infiltration"), 460, VA[UV])
+                            .feed(dust, PurifiedOriginCoreCrystalDust)
+                            .feed(STAR_DEBRIS_SAND, 2)
+                            .feedFluid(CycleofBlossomsSolvent, 200)
+                            .yieldItem(INFILTRATED_ORIGIN_CORE_CRYSTAL)
+                            .register(CoreRecipes.output());
 
-                    SIFTER_RECIPES.recipeBuilder(CoreRecipes.id("origin_core_crystal_spectral_sifting"))
-                            .inputItems(INFILTRATED_ORIGIN_CORE_CRYSTAL)
-                            .chancedOutput(gemExquisite, OriginCoreCrystal, 300)
-                            .chancedOutput(gemFlawless, OriginCoreCrystal, 4000)
-                            .chancedOutput(gem, OriginCoreCrystal, 2500)
-                            .chancedOutput(dust, OriginCoreCrystalResidue, 3500)
-                            .duration(720).EUt(VA[UV])
-                            .save(CoreRecipes.output());
+                    special(Process.SIFTING, SIFTER_RECIPES,
+                            CoreRecipes.id("origin_core_crystal_spectral_sifting"), 720, VA[UV])
+                            .feed(INFILTRATED_ORIGIN_CORE_CRYSTAL)
+                            .recover(gemExquisite, OriginCoreCrystal, 300)
+                            .recover(gemFlawless, OriginCoreCrystal, 4000)
+                            .recover(gem, OriginCoreCrystal, 2500)
+                            .recover(dust, OriginCoreCrystalResidue, 3500)
+                            .register(CoreRecipes.output());
                 }
 
                 // -------------------- 星血晶标准产线（粉末产率 N = 4）--------------------
                 {
-                    CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("star_blood_crystal_decontamination"))
-                            .inputItems(PURIFY_REFINED_STAR_BLOOD_CRYSTAL_ORE)
-                            .inputItems(STAR_DEBRIS_SAND)
-                            .outputItems(DECONTAMINATED_STAR_BLOOD_CRYSTAL_ORE)
-                            .duration(180).EUt(VA[LV])
-                            .save(CoreRecipes.output());
+                    special(Process.RECLAMATION, CENTRIFUGE_RECIPES,
+                            CoreRecipes.id("star_blood_crystal_decontamination"), 180, VA[LV])
+                            .feed(PURIFY_REFINED_STAR_BLOOD_CRYSTAL_ORE)
+                            .feed(STAR_DEBRIS_SAND)
+                            .yieldItem(DECONTAMINATED_STAR_BLOOD_CRYSTAL_ORE)
+                            .register(CoreRecipes.output());
 
                     CRUSHER_RECIPES.recipeBuilder(CoreRecipes.id("star_blood_crystal_coarse_grinding"))
                             .inputItems(DECONTAMINATED_STAR_BLOOD_CRYSTAL_ORE)
@@ -720,15 +711,15 @@ public final class MagicRecipesB {
                             .MANAt(16)
                             .save(CoreRecipes.output());
 
-                    CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("star_blood_crystal_reagent_reaction"))
-                            .inputItems(dust, ActivatedStarBloodCrystalDust, 4)
-                            .inputItems(VEIN_BLOOD_MUCUS)
-                            .inputFluids(StarVeinFusion, 600)
-                            .inputFluids(StarBloodCrystalMotherLiquor, 800)
-                            .outputFluids(StarBloodCrystalReactionSolution.getFluid(2000))
-                            .outputItems(dust, StarBloodCrystalResidue)
-                            .duration(660).EUt(VA[EV])
-                            .save(CoreRecipes.output());
+                    special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                            CoreRecipes.id("star_blood_crystal_reagent_reaction"), 660, VA[EV])
+                            .feed(dust, ActivatedStarBloodCrystalDust, 4)
+                            .feed(VEIN_BLOOD_MUCUS)
+                            .feedFluid(StarVeinFusion, 600)
+                            .feedFluid(StarBloodCrystalMotherLiquor, 800)
+                            .yieldFluid(StarBloodCrystalReactionSolution.getFluid(2000))
+                            .yieldItem(dust, StarBloodCrystalResidue)
+                            .register(CoreRecipes.output());
 
                     special(Process.DEHYDRATION, DEHYDRATOR_RECIPES,
                             CoreRecipes.id("star_blood_crystal_dehydration_grinding"), 360, VA[IV])
@@ -737,13 +728,13 @@ public final class MagicRecipesB {
                             .yieldFluid(StarBloodCrystalMotherLiquor.getFluid(800))
                             .register(CoreRecipes.output());
 
-                    AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("star_blood_crystal_purification"))
-                            .inputItems(dust, FineStarBloodCrystalDust, 4)
-                            .inputFluids(EnergySolidifier, 300)
-                            .outputItems(dust, PurifiedStarBloodCrystalDust)
-                            .outputItems(dust, StarBloodCrystalResidue)
-                            .duration(580).EUt(VA[LuV])
-                            .save(CoreRecipes.output());
+                    special(Process.CRYSTAL_GROWTH, AUTOCLAVE_RECIPES,
+                            CoreRecipes.id("star_blood_crystal_purification"), 580, VA[LuV])
+                            .feed(dust, FineStarBloodCrystalDust, 4)
+                            .feedFluid(EnergySolidifier, 300)
+                            .yieldItem(dust, PurifiedStarBloodCrystalDust)
+                            .yieldItem(dust, StarBloodCrystalResidue)
+                            .register(CoreRecipes.output());
 
                     ISOSTATIC_PRESSING_RECIPES.recipeBuilder(CoreRecipes.id("star_blood_crystal_shaping_infiltration"))
                             .inputItems(dust, PurifiedStarBloodCrystalDust)
@@ -753,24 +744,24 @@ public final class MagicRecipesB {
                             .duration(400).EUt(VA[ZPM])
                             .save(CoreRecipes.output());
 
-                    SIFTER_RECIPES.recipeBuilder(CoreRecipes.id("star_blood_crystal_spectral_sifting"))
-                            .inputItems(INFILTRATED_STAR_BLOOD_CRYSTAL)
-                            .chancedOutput(gemExquisite, StarBloodCrystal, 300)
-                            .chancedOutput(gemFlawless, StarBloodCrystal, 4000)
-                            .chancedOutput(gem, StarBloodCrystal, 2500)
-                            .chancedOutput(dust, StarBloodCrystalResidue, 3500)
-                            .duration(600).EUt(VA[ZPM])
-                            .save(CoreRecipes.output());
+                    special(Process.SIFTING, SIFTER_RECIPES,
+                            CoreRecipes.id("star_blood_crystal_spectral_sifting"), 600, VA[ZPM])
+                            .feed(INFILTRATED_STAR_BLOOD_CRYSTAL)
+                            .recover(gemExquisite, StarBloodCrystal, 300)
+                            .recover(gemFlawless, StarBloodCrystal, 4000)
+                            .recover(gem, StarBloodCrystal, 2500)
+                            .recover(dust, StarBloodCrystalResidue, 3500)
+                            .register(CoreRecipes.output());
                 }
 
                 // -------------------- 魂玉晶标准产线（粉末产率 N = 3）--------------------
                 {
-                    CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("soul_jade_crystal_decontamination"))
-                            .inputItems(PURIFY_REFINED_SOUL_JADE_CRYSTAL_ORE)
-                            .inputItems(SOUL_SHADOW_DUST)
-                            .outputItems(DECONTAMINATED_SOUL_JADE_CRYSTAL_ORE)
-                            .duration(260).EUt(VA[HV])
-                            .save(CoreRecipes.output());
+                    special(Process.RECLAMATION, CENTRIFUGE_RECIPES,
+                            CoreRecipes.id("soul_jade_crystal_decontamination"), 260, VA[HV])
+                            .feed(PURIFY_REFINED_SOUL_JADE_CRYSTAL_ORE)
+                            .feed(SOUL_SHADOW_DUST)
+                            .yieldItem(DECONTAMINATED_SOUL_JADE_CRYSTAL_ORE)
+                            .register(CoreRecipes.output());
 
                     CRUSHER_RECIPES.recipeBuilder(CoreRecipes.id("soul_jade_crystal_coarse_grinding"))
                             .inputItems(DECONTAMINATED_SOUL_JADE_CRYSTAL_ORE)
@@ -779,23 +770,23 @@ public final class MagicRecipesB {
                             .duration(420).EUt(VA[EV])
                             .save(CoreRecipes.output());
 
-                    AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("soul_jade_crystal_catalytic_activation"))
-                            .inputItems(dust, CoarseSoulJadeCrystalDust, 3)
-                            .inputItems(SOUL_THOUGHT_CATALYST_CORE)
-                            .outputItems(dust, ActivatedSoulJadeCrystalDust, 3)
-                            .outputItems(SOUL_THOUGHT_CATALYST_CORE_SHARD)
-                            .duration(640).EUt(VA[IV])
-                            .save(CoreRecipes.output());
+                    special(Process.CRYSTAL_GROWTH, AUTOCLAVE_RECIPES,
+                            CoreRecipes.id("soul_jade_crystal_catalytic_activation"), 640, VA[IV])
+                            .feed(dust, CoarseSoulJadeCrystalDust, 3)
+                            .feed(SOUL_THOUGHT_CATALYST_CORE)
+                            .yieldItem(dust, ActivatedSoulJadeCrystalDust, 3)
+                            .yieldItem(SOUL_THOUGHT_CATALYST_CORE_SHARD)
+                            .register(CoreRecipes.output());
 
-                    CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("soul_jade_crystal_reagent_reaction"))
-                            .inputItems(dust, ActivatedSoulJadeCrystalDust, 3)
-                            .inputItems(CONSCIOUSNESS_THREAD)
-                            .inputFluids(SoulThoughtHarmony, 600)
-                            .inputFluids(SoulJadeCrystalMotherLiquor, 800)
-                            .outputFluids(SoulJadeCrystalReactionSolution.getFluid(2000))
-                            .outputItems(dust, SoulJadeCrystalResidue)
-                            .duration(900).EUt(VA[LuV])
-                            .save(CoreRecipes.output());
+                    special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                            CoreRecipes.id("soul_jade_crystal_reagent_reaction"), 900, VA[LuV])
+                            .feed(dust, ActivatedSoulJadeCrystalDust, 3)
+                            .feed(CONSCIOUSNESS_THREAD)
+                            .feedFluid(SoulThoughtHarmony, 600)
+                            .feedFluid(SoulJadeCrystalMotherLiquor, 800)
+                            .yieldFluid(SoulJadeCrystalReactionSolution.getFluid(2000))
+                            .yieldItem(dust, SoulJadeCrystalResidue)
+                            .register(CoreRecipes.output());
 
                     special(Process.DEHYDRATION, DEHYDRATOR_RECIPES,
                             CoreRecipes.id("soul_jade_crystal_dehydration_grinding"), 500, VA[ZPM])
@@ -822,24 +813,24 @@ public final class MagicRecipesB {
                             .MANAt(4096)
                             .save(CoreRecipes.output());
 
-                    SIFTER_RECIPES.recipeBuilder(CoreRecipes.id("soul_jade_crystal_spectral_sifting"))
-                            .inputItems(INFILTRATED_SOUL_JADE_CRYSTAL)
-                            .chancedOutput(gemExquisite, SoulJadeCrystal, 300)
-                            .chancedOutput(gemFlawless, SoulJadeCrystal, 4000)
-                            .chancedOutput(gem, SoulJadeCrystal, 2500)
-                            .chancedOutput(dust, SoulJadeCrystalResidue, 3500)
-                            .duration(780).EUt(VA[UV])
-                            .save(CoreRecipes.output());
+                    special(Process.SIFTING, SIFTER_RECIPES,
+                            CoreRecipes.id("soul_jade_crystal_spectral_sifting"), 780, VA[UV])
+                            .feed(INFILTRATED_SOUL_JADE_CRYSTAL)
+                            .recover(gemExquisite, SoulJadeCrystal, 300)
+                            .recover(gemFlawless, SoulJadeCrystal, 4000)
+                            .recover(gem, SoulJadeCrystal, 2500)
+                            .recover(dust, SoulJadeCrystalResidue, 3500)
+                            .register(CoreRecipes.output());
                 }
 
                 // -------------------- 骸灵石标准产线（粉末产率 N = 5）--------------------
                 {
-                    CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("remnant_spirit_stone_decontamination"))
-                            .inputItems(PURIFY_REFINED_REMNANT_SPIRIT_STONE_ORE)
-                            .inputItems(BONE_ASH_GRANULE)
-                            .outputItems(DECONTAMINATED_REMNANT_SPIRIT_STONE_ORE)
-                            .duration(200).EUt(VA[MV])
-                            .save(CoreRecipes.output());
+                    special(Process.RECLAMATION, CENTRIFUGE_RECIPES,
+                            CoreRecipes.id("remnant_spirit_stone_decontamination"), 200, VA[MV])
+                            .feed(PURIFY_REFINED_REMNANT_SPIRIT_STONE_ORE)
+                            .feed(BONE_ASH_GRANULE)
+                            .yieldItem(DECONTAMINATED_REMNANT_SPIRIT_STONE_ORE)
+                            .register(CoreRecipes.output());
 
                     CRUSHER_RECIPES.recipeBuilder(CoreRecipes.id("remnant_spirit_stone_coarse_grinding"))
                             .inputItems(DECONTAMINATED_REMNANT_SPIRIT_STONE_ORE)
@@ -858,15 +849,15 @@ public final class MagicRecipesB {
                             .parameter(CoilMultiblockMachine.REQUIRE_COIL_HEAT, true)
                             .register(CoreRecipes.output());
 
-                    CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("remnant_spirit_stone_reagent_reaction"))
-                            .inputItems(dust, ActivatedRemnantSpiritStoneDust, 5)
-                            .inputItems(SPIRIT_BONE_FRAGMENT)
-                            .inputFluids(RemnantErosionActivate, 600)
-                            .inputFluids(RemnantSpiritStoneMotherLiquor, 800)
-                            .outputFluids(RemnantSpiritStoneReactionSolution.getFluid(2000))
-                            .outputItems(dust, RemnantSpiritStoneResidue)
-                            .duration(740).EUt(VA[IV])
-                            .save(CoreRecipes.output());
+                    special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                            CoreRecipes.id("remnant_spirit_stone_reagent_reaction"), 740, VA[IV])
+                            .feed(dust, ActivatedRemnantSpiritStoneDust, 5)
+                            .feed(SPIRIT_BONE_FRAGMENT)
+                            .feedFluid(RemnantErosionActivate, 600)
+                            .feedFluid(RemnantSpiritStoneMotherLiquor, 800)
+                            .yieldFluid(RemnantSpiritStoneReactionSolution.getFluid(2000))
+                            .yieldItem(dust, RemnantSpiritStoneResidue)
+                            .register(CoreRecipes.output());
 
                     special(Process.DEHYDRATION, DEHYDRATOR_RECIPES,
                             CoreRecipes.id("remnant_spirit_stone_dehydration_grinding"), 300, VA[HV])
@@ -875,13 +866,13 @@ public final class MagicRecipesB {
                             .yieldFluid(RemnantSpiritStoneMotherLiquor.getFluid(800))
                             .register(CoreRecipes.output());
 
-                    AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("remnant_spirit_stone_purification"))
-                            .inputItems(dust, FineRemnantSpiritStoneDust, 5)
-                            .inputFluids(EnergySolidifier, 300)
-                            .outputItems(dust, PurifiedRemnantSpiritStoneDust)
-                            .outputItems(dust, RemnantSpiritStoneResidue)
-                            .duration(620).EUt(VA[ZPM])
-                            .save(CoreRecipes.output());
+                    special(Process.CRYSTAL_GROWTH, AUTOCLAVE_RECIPES,
+                            CoreRecipes.id("remnant_spirit_stone_purification"), 620, VA[ZPM])
+                            .feed(dust, FineRemnantSpiritStoneDust, 5)
+                            .feedFluid(EnergySolidifier, 300)
+                            .yieldItem(dust, PurifiedRemnantSpiritStoneDust)
+                            .yieldItem(dust, RemnantSpiritStoneResidue)
+                            .register(CoreRecipes.output());
 
                     ISOSTATIC_PRESSING_RECIPES.recipeBuilder(CoreRecipes.id("remnant_spirit_stone_shaping_infiltration"))
                             .inputItems(dust, PurifiedRemnantSpiritStoneDust)
@@ -891,14 +882,14 @@ public final class MagicRecipesB {
                             .duration(540).EUt(VA[UV])
                             .save(CoreRecipes.output());
 
-                    SIFTER_RECIPES.recipeBuilder(CoreRecipes.id("remnant_spirit_stone_spectral_sifting"))
-                            .inputItems(INFILTRATED_REMNANT_SPIRIT_STONE)
-                            .chancedOutput(gemExquisite, RemnantSpiritStone, 300)
-                            .chancedOutput(gemFlawless, RemnantSpiritStone, 4000)
-                            .chancedOutput(gem, RemnantSpiritStone, 2500)
-                            .chancedOutput(dust, RemnantSpiritStoneResidue, 3500)
-                            .duration(660).EUt(VA[ZPM])
-                            .save(CoreRecipes.output());
+                    special(Process.SIFTING, SIFTER_RECIPES,
+                            CoreRecipes.id("remnant_spirit_stone_spectral_sifting"), 660, VA[ZPM])
+                            .feed(INFILTRATED_REMNANT_SPIRIT_STONE)
+                            .recover(gemExquisite, RemnantSpiritStone, 300)
+                            .recover(gemFlawless, RemnantSpiritStone, 4000)
+                            .recover(gem, RemnantSpiritStone, 2500)
+                            .recover(dust, RemnantSpiritStoneResidue, 3500)
+                            .register(CoreRecipes.output());
                 }
             }
 
@@ -914,23 +905,23 @@ public final class MagicRecipesB {
             {
                 // -------------------- 源核晶增产产线（上游星血晶 / 下游骸灵石 / 对角魂玉晶）--------------------
                 {
-                    MIXER_RECIPES.recipeBuilder(CoreRecipes.id("origin_core_crystal_boost_synergize"))
-                            .inputItems(dust, FineOriginCoreCrystalDust)
-                            .inputItems(dust, OriginCoreCrystalResidue, 4)
-                            .inputItems(MANA_CRYSTAL, 4)
-                            .inputFluids(TheWaterFromTheWellOfWisdom, 800)
-                            .outputFluids(SynergizedOriginCoreCrystalSlurry.getFluid(2000))
-                            .duration(1200).EUt(VA[LuV])
-                            .save(CoreRecipes.output());
+                    special(Process.MIXING, MIXER_RECIPES,
+                            CoreRecipes.id("origin_core_crystal_boost_synergize"), 1200, VA[LuV])
+                            .feed(dust, FineOriginCoreCrystalDust)
+                            .feed(dust, OriginCoreCrystalResidue, 4)
+                            .feed(MANA_CRYSTAL, 4)
+                            .feedFluid(TheWaterFromTheWellOfWisdom, 800)
+                            .yieldFluid(SynergizedOriginCoreCrystalSlurry.getFluid(2000))
+                            .register(CoreRecipes.output());
 
-                    CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("origin_core_crystal_boost_catalyze"))
-                            .inputFluids(SynergizedOriginCoreCrystalSlurry, 2000)
-                            .inputItems(SOURCE_ENERGY_CATALYST_CRYSTAL, 4)
-                            .inputFluids(SourceEnergyExtract, 6000)
-                            .outputItems(dust, CatalyzedOriginCoreCrystalDust, 2)
-                            .outputItems(SOURCE_ENERGY_CATALYST_CRYSTAL_SHARD, 4)
-                            .duration(1700).EUt(VA[ZPM])
-                            .save(CoreRecipes.output());
+                    special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                            CoreRecipes.id("origin_core_crystal_boost_catalyze"), 1700, VA[ZPM])
+                            .feedFluid(SynergizedOriginCoreCrystalSlurry, 2000)
+                            .feed(SOURCE_ENERGY_CATALYST_CRYSTAL, 4)
+                            .feedFluid(SourceEnergyExtract, 6000)
+                            .yieldItem(dust, CatalyzedOriginCoreCrystalDust, 2)
+                            .yieldItem(SOURCE_ENERGY_CATALYST_CRYSTAL_SHARD, 4)
+                            .register(CoreRecipes.output());
 
                     special(Process.CRYSTAL_GROWTH, CRYSTALLIZATION_RECIPES,
                             CoreRecipes.id("origin_core_crystal_boost_proliferate_1"), 2100, VA[UV])
@@ -955,16 +946,16 @@ public final class MagicRecipesB {
                             .parameter(CoilMultiblockMachine.REQUIRE_COIL_HEAT, true)
                             .register(CoreRecipes.output());
 
-                    LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("origin_core_crystal_boost_catalyze_2"))
-                            .inputFluids(CoatedOriginCoreCrystalMelt, 4000)
-                            .inputItems(SOURCE_ENERGY_CATALYST_CRYSTAL, 8)
-                            .inputItems(dust, InactiveRemnantErosionCatalyst, 8)
-                            .inputFluids(SourceEnergyExtract, 12000)
-                            .inputFluids(FinalPurifier, 8400)
-                            .outputItems(dust, StrengthenedOriginCoreCrystalDust, 8)
-                            .outputItems(SOURCE_ENERGY_CATALYST_CRYSTAL_SHARD, 8)
-                            .duration(3400).EUt(VA[UEV])
-                            .save(CoreRecipes.output());
+                    special(Process.REACTOR_TREATMENT, LARGE_CHEMICAL_RECIPES,
+                            CoreRecipes.id("origin_core_crystal_boost_catalyze_2"), 3400, VA[UEV])
+                            .feedFluid(CoatedOriginCoreCrystalMelt, 4000)
+                            .feed(SOURCE_ENERGY_CATALYST_CRYSTAL, 8)
+                            .feed(dust, InactiveRemnantErosionCatalyst, 8)
+                            .feedFluid(SourceEnergyExtract, 12000)
+                            .feedFluid(FinalPurifier, 8400)
+                            .yieldItem(dust, StrengthenedOriginCoreCrystalDust, 8)
+                            .yieldItem(SOURCE_ENERGY_CATALYST_CRYSTAL_SHARD, 8)
+                            .register(CoreRecipes.output());
 
                     ELEMENTAL_RESONANCE.recipeBuilder(CoreRecipes.id("origin_core_crystal_boost_resonance"))
                             .inputItems(dust, StrengthenedOriginCoreCrystalDust, 8)
@@ -991,46 +982,46 @@ public final class MagicRecipesB {
                             .MANAt(16384)
                             .save(CoreRecipes.output());
 
-                    CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("origin_core_crystal_boost_giant_crystal"))
-                            .inputItems(dust, CrystallizedOriginCoreCrystalDust, 32)
-                            .inputItems(STAR_DEBRIS_SAND, 64)
-                            .inputItems(dust, LeylineProliferationDregs, 12)
-                            .inputFluids(CycleofBlossomsSolvent, 6400)
-                            .outputItems(ORIGIN_CORE_CRYSTAL_GIANT_POLYCRYSTAL)
-                            .outputItems(dust, OriginCoreCrystalResidue, 16)
-                            .outputFluids(OriginCoreCrystalMotherLiquor.getFluid(2000))
-                            .duration(3600).EUt(VA[UEV])
-                            .save(CoreRecipes.output());
+                    special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                            CoreRecipes.id("origin_core_crystal_boost_giant_crystal"), 3600, VA[UEV])
+                            .feed(dust, CrystallizedOriginCoreCrystalDust, 32)
+                            .feed(STAR_DEBRIS_SAND, 64)
+                            .feed(dust, LeylineProliferationDregs, 12)
+                            .feedFluid(CycleofBlossomsSolvent, 6400)
+                            .yieldItem(ORIGIN_CORE_CRYSTAL_GIANT_POLYCRYSTAL)
+                            .yieldItem(dust, OriginCoreCrystalResidue, 16)
+                            .yieldFluid(OriginCoreCrystalMotherLiquor.getFluid(2000))
+                            .register(CoreRecipes.output());
 
-                    SIFTER_RECIPES.recipeBuilder(CoreRecipes.id("origin_core_crystal_boost_sifting"))
-                            .inputItems(ORIGIN_CORE_CRYSTAL_GIANT_POLYCRYSTAL)
-                            .chancedOutput(gemExquisite, OriginCoreCrystal, 8, 3000)
-                            .chancedOutput(gemFlawless, OriginCoreCrystal, 16, 5000)
-                            .chancedOutput(gem, OriginCoreCrystal, 32, 2500)
-                            .chancedOutput(dust, OriginCoreCrystalResidue, 32, 3000)
-                            .duration(900).EUt(VA[UEV])
-                            .save(CoreRecipes.output());
+                    special(Process.SIFTING, SIFTER_RECIPES,
+                            CoreRecipes.id("origin_core_crystal_boost_sifting"), 900, VA[UEV])
+                            .feed(ORIGIN_CORE_CRYSTAL_GIANT_POLYCRYSTAL)
+                            .recover(gemExquisite, OriginCoreCrystal, 8, 3000)
+                            .recover(gemFlawless, OriginCoreCrystal, 16, 5000)
+                            .recover(gem, OriginCoreCrystal, 32, 2500)
+                            .recover(dust, OriginCoreCrystalResidue, 32, 3000)
+                            .register(CoreRecipes.output());
                 }
 
                 // -------------------- 星血晶增产产线（上游魂玉晶 / 下游源核晶 / 对角骸灵石）--------------------
                 {
-                    MIXER_RECIPES.recipeBuilder(CoreRecipes.id("star_blood_crystal_boost_synergize"))
-                            .inputItems(dust, FineStarBloodCrystalDust)
-                            .inputItems(dust, StarBloodCrystalResidue, 4)
-                            .inputItems(MANA_CRYSTAL, 4)
-                            .inputFluids(TheWaterFromTheWellOfWisdom, 800)
-                            .outputFluids(SynergizedStarBloodCrystalSlurry.getFluid(2000))
-                            .duration(1100).EUt(VA[ZPM])
-                            .save(CoreRecipes.output());
+                    special(Process.MIXING, MIXER_RECIPES,
+                            CoreRecipes.id("star_blood_crystal_boost_synergize"), 1100, VA[ZPM])
+                            .feed(dust, FineStarBloodCrystalDust)
+                            .feed(dust, StarBloodCrystalResidue, 4)
+                            .feed(MANA_CRYSTAL, 4)
+                            .feedFluid(TheWaterFromTheWellOfWisdom, 800)
+                            .yieldFluid(SynergizedStarBloodCrystalSlurry.getFluid(2000))
+                            .register(CoreRecipes.output());
 
-                    CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("star_blood_crystal_boost_catalyze"))
-                            .inputFluids(SynergizedStarBloodCrystalSlurry, 2000)
-                            .inputFluids(StarVeinCatalyst, 2000)
-                            .inputFluids(StarVeinFusion, 6000)
-                            .outputItems(dust, CatalyzedStarBloodCrystalDust, 2)
-                            .outputFluids(StarVeinCatalystWaste.getFluid(2000))
-                            .duration(1500).EUt(VA[LuV])
-                            .save(CoreRecipes.output());
+                    special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                            CoreRecipes.id("star_blood_crystal_boost_catalyze"), 1500, VA[LuV])
+                            .feedFluid(SynergizedStarBloodCrystalSlurry, 2000)
+                            .feedFluid(StarVeinCatalyst, 2000)
+                            .feedFluid(StarVeinFusion, 6000)
+                            .yieldItem(dust, CatalyzedStarBloodCrystalDust, 2)
+                            .yieldFluid(StarVeinCatalystWaste.getFluid(2000))
+                            .register(CoreRecipes.output());
 
                     special(Process.CRYSTAL_GROWTH, CRYSTALLIZATION_RECIPES,
                             CoreRecipes.id("star_blood_crystal_boost_proliferate_1"), 1900, VA[ZPM])
@@ -1055,16 +1046,16 @@ public final class MagicRecipesB {
                             .parameter(CoilMultiblockMachine.REQUIRE_COIL_HEAT, true)
                             .register(CoreRecipes.output());
 
-                    LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("star_blood_crystal_boost_catalyze_2"))
-                            .inputFluids(CoatedStarBloodCrystalMelt, 4000)
-                            .inputFluids(StarVeinCatalyst, 4000)
-                            .inputItems(SOURCE_ENERGY_CATALYST_CRYSTAL_SHARD, 8)
-                            .inputFluids(StarVeinFusion, 12000)
-                            .inputFluids(EnergySolidifier, 8400)
-                            .outputItems(dust, StrengthenedStarBloodCrystalDust, 8)
-                            .outputFluids(StarVeinCatalystWaste.getFluid(4000))
-                            .duration(3000).EUt(VA[UHV])
-                            .save(CoreRecipes.output());
+                    special(Process.REACTOR_TREATMENT, LARGE_CHEMICAL_RECIPES,
+                            CoreRecipes.id("star_blood_crystal_boost_catalyze_2"), 3000, VA[UHV])
+                            .feedFluid(CoatedStarBloodCrystalMelt, 4000)
+                            .feedFluid(StarVeinCatalyst, 4000)
+                            .feed(SOURCE_ENERGY_CATALYST_CRYSTAL_SHARD, 8)
+                            .feedFluid(StarVeinFusion, 12000)
+                            .feedFluid(EnergySolidifier, 8400)
+                            .yieldItem(dust, StrengthenedStarBloodCrystalDust, 8)
+                            .yieldFluid(StarVeinCatalystWaste.getFluid(4000))
+                            .register(CoreRecipes.output());
 
                     ELEMENTAL_RESONANCE.recipeBuilder(CoreRecipes.id("star_blood_crystal_boost_resonance"))
                             .inputItems(dust, StrengthenedStarBloodCrystalDust, 8)
@@ -1091,46 +1082,46 @@ public final class MagicRecipesB {
                             .MANAt(12288)
                             .save(CoreRecipes.output());
 
-                    CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("star_blood_crystal_boost_giant_crystal"))
-                            .inputItems(dust, CrystallizedStarBloodCrystalDust, 32)
-                            .inputItems(SOUL_SHADOW_DUST, 64)
-                            .inputItems(dust, LeylineProliferationDregs, 12)
-                            .inputFluids(CycleofBlossomsSolvent, 6400)
-                            .outputItems(STAR_BLOOD_CRYSTAL_GIANT_POLYCRYSTAL)
-                            .outputItems(dust, StarBloodCrystalResidue, 16)
-                            .outputFluids(StarBloodCrystalMotherLiquor.getFluid(2000))
-                            .duration(3400).EUt(VA[UEV])
-                            .save(CoreRecipes.output());
+                    special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                            CoreRecipes.id("star_blood_crystal_boost_giant_crystal"), 3400, VA[UEV])
+                            .feed(dust, CrystallizedStarBloodCrystalDust, 32)
+                            .feed(SOUL_SHADOW_DUST, 64)
+                            .feed(dust, LeylineProliferationDregs, 12)
+                            .feedFluid(CycleofBlossomsSolvent, 6400)
+                            .yieldItem(STAR_BLOOD_CRYSTAL_GIANT_POLYCRYSTAL)
+                            .yieldItem(dust, StarBloodCrystalResidue, 16)
+                            .yieldFluid(StarBloodCrystalMotherLiquor.getFluid(2000))
+                            .register(CoreRecipes.output());
 
-                    SIFTER_RECIPES.recipeBuilder(CoreRecipes.id("star_blood_crystal_boost_sifting"))
-                            .inputItems(STAR_BLOOD_CRYSTAL_GIANT_POLYCRYSTAL)
-                            .chancedOutput(gemExquisite, StarBloodCrystal, 8, 3000)
-                            .chancedOutput(gemFlawless, StarBloodCrystal, 16, 5000)
-                            .chancedOutput(gem, StarBloodCrystal, 32, 2500)
-                            .chancedOutput(dust, StarBloodCrystalResidue, 32, 3000)
-                            .duration(800).EUt(VA[UEV])
-                            .save(CoreRecipes.output());
+                    special(Process.SIFTING, SIFTER_RECIPES,
+                            CoreRecipes.id("star_blood_crystal_boost_sifting"), 800, VA[UEV])
+                            .feed(STAR_BLOOD_CRYSTAL_GIANT_POLYCRYSTAL)
+                            .recover(gemExquisite, StarBloodCrystal, 8, 3000)
+                            .recover(gemFlawless, StarBloodCrystal, 16, 5000)
+                            .recover(gem, StarBloodCrystal, 32, 2500)
+                            .recover(dust, StarBloodCrystalResidue, 32, 3000)
+                            .register(CoreRecipes.output());
                 }
 
                 // -------------------- 魂玉晶增产产线（上游骸灵石 / 下游星血晶 / 对角源核晶）--------------------
                 {
-                    MIXER_RECIPES.recipeBuilder(CoreRecipes.id("soul_jade_crystal_boost_synergize"))
-                            .inputItems(dust, FineSoulJadeCrystalDust)
-                            .inputItems(dust, SoulJadeCrystalResidue, 4)
-                            .inputItems(MANA_CRYSTAL, 4)
-                            .inputFluids(TheWaterFromTheWellOfWisdom, 800)
-                            .outputFluids(SynergizedSoulJadeCrystalSlurry.getFluid(2000))
-                            .duration(1250).EUt(VA[LuV])
-                            .save(CoreRecipes.output());
+                    special(Process.MIXING, MIXER_RECIPES,
+                            CoreRecipes.id("soul_jade_crystal_boost_synergize"), 1250, VA[LuV])
+                            .feed(dust, FineSoulJadeCrystalDust)
+                            .feed(dust, SoulJadeCrystalResidue, 4)
+                            .feed(MANA_CRYSTAL, 4)
+                            .feedFluid(TheWaterFromTheWellOfWisdom, 800)
+                            .yieldFluid(SynergizedSoulJadeCrystalSlurry.getFluid(2000))
+                            .register(CoreRecipes.output());
 
-                    CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("soul_jade_crystal_boost_catalyze"))
-                            .inputFluids(SynergizedSoulJadeCrystalSlurry, 2000)
-                            .inputItems(SOUL_THOUGHT_CATALYST_CORE, 4)
-                            .inputFluids(SoulThoughtHarmony, 6000)
-                            .outputItems(dust, CatalyzedSoulJadeCrystalDust, 2)
-                            .outputItems(SOUL_THOUGHT_CATALYST_CORE_SHARD, 4)
-                            .duration(1900).EUt(VA[UV])
-                            .save(CoreRecipes.output());
+                    special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                            CoreRecipes.id("soul_jade_crystal_boost_catalyze"), 1900, VA[UV])
+                            .feedFluid(SynergizedSoulJadeCrystalSlurry, 2000)
+                            .feed(SOUL_THOUGHT_CATALYST_CORE, 4)
+                            .feedFluid(SoulThoughtHarmony, 6000)
+                            .yieldItem(dust, CatalyzedSoulJadeCrystalDust, 2)
+                            .yieldItem(SOUL_THOUGHT_CATALYST_CORE_SHARD, 4)
+                            .register(CoreRecipes.output());
 
                     special(Process.CRYSTAL_GROWTH, CRYSTALLIZATION_RECIPES,
                             CoreRecipes.id("soul_jade_crystal_boost_proliferate_1"), 2300, VA[UHV])
@@ -1155,16 +1146,16 @@ public final class MagicRecipesB {
                             .parameter(CoilMultiblockMachine.REQUIRE_COIL_HEAT, true)
                             .register(CoreRecipes.output());
 
-                    LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("soul_jade_crystal_boost_catalyze_2"))
-                            .inputFluids(CoatedSoulJadeCrystalMelt, 4000)
-                            .inputItems(SOUL_THOUGHT_CATALYST_CORE, 8)
-                            .inputFluids(StarVeinCatalystWaste, 4000)
-                            .inputFluids(SoulThoughtHarmony, 12000)
-                            .inputFluids(FinalPurifier, 8400)
-                            .outputItems(dust, StrengthenedSoulJadeCrystalDust, 8)
-                            .outputItems(SOUL_THOUGHT_CATALYST_CORE_SHARD, 8)
-                            .duration(3600).EUt(VA[UEV])
-                            .save(CoreRecipes.output());
+                    special(Process.REACTOR_TREATMENT, LARGE_CHEMICAL_RECIPES,
+                            CoreRecipes.id("soul_jade_crystal_boost_catalyze_2"), 3600, VA[UEV])
+                            .feedFluid(CoatedSoulJadeCrystalMelt, 4000)
+                            .feed(SOUL_THOUGHT_CATALYST_CORE, 8)
+                            .feedFluid(StarVeinCatalystWaste, 4000)
+                            .feedFluid(SoulThoughtHarmony, 12000)
+                            .feedFluid(FinalPurifier, 8400)
+                            .yieldItem(dust, StrengthenedSoulJadeCrystalDust, 8)
+                            .yieldItem(SOUL_THOUGHT_CATALYST_CORE_SHARD, 8)
+                            .register(CoreRecipes.output());
 
                     ELEMENTAL_RESONANCE.recipeBuilder(CoreRecipes.id("soul_jade_crystal_boost_resonance"))
                             .inputItems(dust, StrengthenedSoulJadeCrystalDust, 8)
@@ -1191,46 +1182,46 @@ public final class MagicRecipesB {
                             .MANAt(20480)
                             .save(CoreRecipes.output());
 
-                    CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("soul_jade_crystal_boost_giant_crystal"))
-                            .inputItems(dust, CrystallizedSoulJadeCrystalDust, 32)
-                            .inputItems(BONE_ASH_GRANULE, 64)
-                            .inputItems(dust, LeylineProliferationDregs, 12)
-                            .inputFluids(CycleofBlossomsSolvent, 6400)
-                            .outputItems(SOUL_JADE_CRYSTAL_GIANT_POLYCRYSTAL)
-                            .outputItems(dust, SoulJadeCrystalResidue, 16)
-                            .outputFluids(SoulJadeCrystalMotherLiquor.getFluid(2000))
-                            .duration(3800).EUt(VA[UEV])
-                            .save(CoreRecipes.output());
+                    special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                            CoreRecipes.id("soul_jade_crystal_boost_giant_crystal"), 3800, VA[UEV])
+                            .feed(dust, CrystallizedSoulJadeCrystalDust, 32)
+                            .feed(BONE_ASH_GRANULE, 64)
+                            .feed(dust, LeylineProliferationDregs, 12)
+                            .feedFluid(CycleofBlossomsSolvent, 6400)
+                            .yieldItem(SOUL_JADE_CRYSTAL_GIANT_POLYCRYSTAL)
+                            .yieldItem(dust, SoulJadeCrystalResidue, 16)
+                            .yieldFluid(SoulJadeCrystalMotherLiquor.getFluid(2000))
+                            .register(CoreRecipes.output());
 
-                    SIFTER_RECIPES.recipeBuilder(CoreRecipes.id("soul_jade_crystal_boost_sifting"))
-                            .inputItems(SOUL_JADE_CRYSTAL_GIANT_POLYCRYSTAL)
-                            .chancedOutput(gemExquisite, SoulJadeCrystal, 8, 3000)
-                            .chancedOutput(gemFlawless, SoulJadeCrystal, 16, 5000)
-                            .chancedOutput(gem, SoulJadeCrystal, 32, 2500)
-                            .chancedOutput(dust, SoulJadeCrystalResidue, 32, 3000)
-                            .duration(950).EUt(VA[UEV])
-                            .save(CoreRecipes.output());
+                    special(Process.SIFTING, SIFTER_RECIPES,
+                            CoreRecipes.id("soul_jade_crystal_boost_sifting"), 950, VA[UEV])
+                            .feed(SOUL_JADE_CRYSTAL_GIANT_POLYCRYSTAL)
+                            .recover(gemExquisite, SoulJadeCrystal, 8, 3000)
+                            .recover(gemFlawless, SoulJadeCrystal, 16, 5000)
+                            .recover(gem, SoulJadeCrystal, 32, 2500)
+                            .recover(dust, SoulJadeCrystalResidue, 32, 3000)
+                            .register(CoreRecipes.output());
                 }
 
                 // -------------------- 骸灵石增产产线（上游源核晶 / 下游魂玉晶 / 对角星血晶）--------------------
                 {
-                    MIXER_RECIPES.recipeBuilder(CoreRecipes.id("remnant_spirit_stone_boost_synergize"))
-                            .inputItems(dust, FineRemnantSpiritStoneDust)
-                            .inputItems(dust, RemnantSpiritStoneResidue, 4)
-                            .inputItems(MANA_CRYSTAL, 4)
-                            .inputFluids(TheWaterFromTheWellOfWisdom, 800)
-                            .outputFluids(SynergizedRemnantSpiritStoneSlurry.getFluid(2000))
-                            .duration(1300).EUt(VA[ZPM])
-                            .save(CoreRecipes.output());
+                    special(Process.MIXING, MIXER_RECIPES,
+                            CoreRecipes.id("remnant_spirit_stone_boost_synergize"), 1300, VA[ZPM])
+                            .feed(dust, FineRemnantSpiritStoneDust)
+                            .feed(dust, RemnantSpiritStoneResidue, 4)
+                            .feed(MANA_CRYSTAL, 4)
+                            .feedFluid(TheWaterFromTheWellOfWisdom, 800)
+                            .yieldFluid(SynergizedRemnantSpiritStoneSlurry.getFluid(2000))
+                            .register(CoreRecipes.output());
 
-                    CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("remnant_spirit_stone_boost_catalyze"))
-                            .inputFluids(SynergizedRemnantSpiritStoneSlurry, 2000)
-                            .inputItems(dust, RemnantErosionCatalyst, 4)
-                            .inputFluids(RemnantErosionActivate, 6000)
-                            .outputItems(dust, CatalyzedRemnantSpiritStoneDust, 2)
-                            .outputItems(dust, InactiveRemnantErosionCatalyst, 4)
-                            .duration(1800).EUt(VA[ZPM])
-                            .save(CoreRecipes.output());
+                    special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                            CoreRecipes.id("remnant_spirit_stone_boost_catalyze"), 1800, VA[ZPM])
+                            .feedFluid(SynergizedRemnantSpiritStoneSlurry, 2000)
+                            .feed(dust, RemnantErosionCatalyst, 4)
+                            .feedFluid(RemnantErosionActivate, 6000)
+                            .yieldItem(dust, CatalyzedRemnantSpiritStoneDust, 2)
+                            .yieldItem(dust, InactiveRemnantErosionCatalyst, 4)
+                            .register(CoreRecipes.output());
 
                     special(Process.CRYSTAL_GROWTH, CRYSTALLIZATION_RECIPES,
                             CoreRecipes.id("remnant_spirit_stone_boost_proliferate_1"), 2200, VA[UV])
@@ -1255,16 +1246,16 @@ public final class MagicRecipesB {
                             .parameter(CoilMultiblockMachine.REQUIRE_COIL_HEAT, true)
                             .register(CoreRecipes.output());
 
-                    LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("remnant_spirit_stone_boost_catalyze_2"))
-                            .inputFluids(CoatedRemnantSpiritStoneMelt, 4000)
-                            .inputItems(dust, RemnantErosionCatalyst, 8)
-                            .inputItems(SOUL_THOUGHT_CATALYST_CORE_SHARD, 8)
-                            .inputFluids(RemnantErosionActivate, 12000)
-                            .inputFluids(EnergySolidifier, 8400)
-                            .outputItems(dust, StrengthenedRemnantSpiritStoneDust, 8)
-                            .outputItems(dust, InactiveRemnantErosionCatalyst, 8)
-                            .duration(3800).EUt(VA[UEV])
-                            .save(CoreRecipes.output());
+                    special(Process.REACTOR_TREATMENT, LARGE_CHEMICAL_RECIPES,
+                            CoreRecipes.id("remnant_spirit_stone_boost_catalyze_2"), 3800, VA[UEV])
+                            .feedFluid(CoatedRemnantSpiritStoneMelt, 4000)
+                            .feed(dust, RemnantErosionCatalyst, 8)
+                            .feed(SOUL_THOUGHT_CATALYST_CORE_SHARD, 8)
+                            .feedFluid(RemnantErosionActivate, 12000)
+                            .feedFluid(EnergySolidifier, 8400)
+                            .yieldItem(dust, StrengthenedRemnantSpiritStoneDust, 8)
+                            .yieldItem(dust, InactiveRemnantErosionCatalyst, 8)
+                            .register(CoreRecipes.output());
 
                     ELEMENTAL_RESONANCE.recipeBuilder(CoreRecipes.id("remnant_spirit_stone_boost_resonance"))
                             .inputItems(dust, StrengthenedRemnantSpiritStoneDust, 8)
@@ -1291,25 +1282,25 @@ public final class MagicRecipesB {
                             .MANAt(24576)
                             .save(CoreRecipes.output());
 
-                    CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("remnant_spirit_stone_boost_giant_crystal"))
-                            .inputItems(dust, CrystallizedRemnantSpiritStoneDust, 32)
-                            .inputItems(SOURCE_SPIRIT_DEBRIS, 64)
-                            .inputItems(dust, LeylineProliferationDregs, 12)
-                            .inputFluids(CycleofBlossomsSolvent, 6400)
-                            .outputItems(REMNANT_SPIRIT_STONE_GIANT_POLYCRYSTAL)
-                            .outputItems(dust, RemnantSpiritStoneResidue, 16)
-                            .outputFluids(RemnantSpiritStoneMotherLiquor.getFluid(2000))
-                            .duration(4000).EUt(VA[UEV])
-                            .save(CoreRecipes.output());
+                    special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                            CoreRecipes.id("remnant_spirit_stone_boost_giant_crystal"), 4000, VA[UEV])
+                            .feed(dust, CrystallizedRemnantSpiritStoneDust, 32)
+                            .feed(SOURCE_SPIRIT_DEBRIS, 64)
+                            .feed(dust, LeylineProliferationDregs, 12)
+                            .feedFluid(CycleofBlossomsSolvent, 6400)
+                            .yieldItem(REMNANT_SPIRIT_STONE_GIANT_POLYCRYSTAL)
+                            .yieldItem(dust, RemnantSpiritStoneResidue, 16)
+                            .yieldFluid(RemnantSpiritStoneMotherLiquor.getFluid(2000))
+                            .register(CoreRecipes.output());
 
-                    SIFTER_RECIPES.recipeBuilder(CoreRecipes.id("remnant_spirit_stone_boost_sifting"))
-                            .inputItems(REMNANT_SPIRIT_STONE_GIANT_POLYCRYSTAL)
-                            .chancedOutput(gemExquisite, RemnantSpiritStone, 8, 3000)
-                            .chancedOutput(gemFlawless, RemnantSpiritStone, 16, 5000)
-                            .chancedOutput(gem, RemnantSpiritStone, 32, 2500)
-                            .chancedOutput(dust, RemnantSpiritStoneResidue, 32, 3000)
-                            .duration(1000).EUt(VA[UEV])
-                            .save(CoreRecipes.output());
+                    special(Process.SIFTING, SIFTER_RECIPES,
+                            CoreRecipes.id("remnant_spirit_stone_boost_sifting"), 1000, VA[UEV])
+                            .feed(REMNANT_SPIRIT_STONE_GIANT_POLYCRYSTAL)
+                            .recover(gemExquisite, RemnantSpiritStone, 8, 3000)
+                            .recover(gemFlawless, RemnantSpiritStone, 16, 5000)
+                            .recover(gem, RemnantSpiritStone, 32, 2500)
+                            .recover(dust, RemnantSpiritStoneResidue, 32, 3000)
+                            .register(CoreRecipes.output());
                 }
             }
 
@@ -1321,37 +1312,37 @@ public final class MagicRecipesB {
             // 位于母液之后，会形成循环依赖导致整条线无法启动。
             // ================================================================
             {
-                MIXER_RECIPES.recipeBuilder(CoreRecipes.id("origin_core_crystal_mother_liquor_preparation"))
-                        .inputItems(dust, OriginCoreCrystalResidue, 2)
-                        .inputFluids(TheWaterFromTheWellOfWisdom, 1000)
-                        .inputFluids(Mana.getFluid(LIQUID, 500))
-                        .outputFluids(OriginCoreCrystalMotherLiquor.getFluid(1000))
-                        .duration(440).EUt(VA[MV])
-                        .save(CoreRecipes.output());
+                special(Process.MIXING, MIXER_RECIPES,
+                        CoreRecipes.id("origin_core_crystal_mother_liquor_preparation"), 440, VA[MV])
+                        .feed(dust, OriginCoreCrystalResidue, 2)
+                        .feedFluid(TheWaterFromTheWellOfWisdom, 1000)
+                        .feed(Mana.getFluid(LIQUID, 500))
+                        .yieldFluid(OriginCoreCrystalMotherLiquor.getFluid(1000))
+                        .register(CoreRecipes.output());
 
-                MIXER_RECIPES.recipeBuilder(CoreRecipes.id("star_blood_crystal_mother_liquor_preparation"))
-                        .inputItems(dust, StarBloodCrystalResidue, 2)
-                        .inputFluids(TheWaterFromTheWellOfWisdom, 1000)
-                        .inputFluids(Mana.getFluid(LIQUID, 500))
-                        .outputFluids(StarBloodCrystalMotherLiquor.getFluid(1000))
-                        .duration(400).EUt(VA[MV])
-                        .save(CoreRecipes.output());
+                special(Process.MIXING, MIXER_RECIPES,
+                        CoreRecipes.id("star_blood_crystal_mother_liquor_preparation"), 400, VA[MV])
+                        .feed(dust, StarBloodCrystalResidue, 2)
+                        .feedFluid(TheWaterFromTheWellOfWisdom, 1000)
+                        .feed(Mana.getFluid(LIQUID, 500))
+                        .yieldFluid(StarBloodCrystalMotherLiquor.getFluid(1000))
+                        .register(CoreRecipes.output());
 
-                MIXER_RECIPES.recipeBuilder(CoreRecipes.id("soul_jade_crystal_mother_liquor_preparation"))
-                        .inputItems(dust, SoulJadeCrystalResidue, 2)
-                        .inputFluids(TheWaterFromTheWellOfWisdom, 1000)
-                        .inputFluids(Mana.getFluid(LIQUID, 500))
-                        .outputFluids(SoulJadeCrystalMotherLiquor.getFluid(1000))
-                        .duration(380).EUt(VA[LV])
-                        .save(CoreRecipes.output());
+                special(Process.MIXING, MIXER_RECIPES,
+                        CoreRecipes.id("soul_jade_crystal_mother_liquor_preparation"), 380, VA[LV])
+                        .feed(dust, SoulJadeCrystalResidue, 2)
+                        .feedFluid(TheWaterFromTheWellOfWisdom, 1000)
+                        .feed(Mana.getFluid(LIQUID, 500))
+                        .yieldFluid(SoulJadeCrystalMotherLiquor.getFluid(1000))
+                        .register(CoreRecipes.output());
 
-                MIXER_RECIPES.recipeBuilder(CoreRecipes.id("remnant_spirit_stone_mother_liquor_preparation"))
-                        .inputItems(dust, RemnantSpiritStoneResidue, 2)
-                        .inputFluids(TheWaterFromTheWellOfWisdom, 1000)
-                        .inputFluids(Mana.getFluid(LIQUID, 500))
-                        .outputFluids(RemnantSpiritStoneMotherLiquor.getFluid(1000))
-                        .duration(460).EUt(VA[MV])
-                        .save(CoreRecipes.output());
+                special(Process.MIXING, MIXER_RECIPES,
+                        CoreRecipes.id("remnant_spirit_stone_mother_liquor_preparation"), 460, VA[MV])
+                        .feed(dust, RemnantSpiritStoneResidue, 2)
+                        .feedFluid(TheWaterFromTheWellOfWisdom, 1000)
+                        .feed(Mana.getFluid(LIQUID, 500))
+                        .yieldFluid(RemnantSpiritStoneMotherLiquor.getFluid(1000))
+                        .register(CoreRecipes.output());
             }
 
             // 后续处理

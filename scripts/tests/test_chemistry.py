@@ -85,6 +85,26 @@ class Test {{
         self.assertEqual('special(Process.EXTRACTION', process('BIOCHEMICAL_EXTRACTION', 'other'))
         self.assertEqual('special(Process.CRYSTAL_GROWTH', process('AUTOCLAVE', 'egg'))
 
+    def test_shared_leaf_input_uses_different_selectors_for_saplings_and_dust(self):
+        tree = (RECIPES / 'generated/WoodRecipes.java').read_text()
+        self.assertEqual(2, tree.count('if ("rubber".equals(mane)) extraction.circuit(1);'))
+        self.assertEqual(2, tree.count('.recover(sapling, 1000)'))
+        dust = (CORE_JAVA / 'api/recipe/CoreRecipes.java').read_text()
+        self.assertRegex(dust, r'if \(wasAdded\("extractor/rubber_sapling"\)\) \{\s+'
+                               r'special\(Process.EXTRACTION, GTORecipeTypes.EXTRACTOR_RECIPES,\s+'
+                               r'id\("raw_rubber_from_leaves"\), 300, 2\)\s+\.circuit\(2\)')
+
+    def test_active_chemical_operations_have_an_owner_in_every_pack_loader(self):
+        # These five machine types also make unrelated crafts and magic transformations.
+        shared = {'CANNER', 'MACERATOR', 'ELECTRIC_IMPLOSION_COMPRESSOR', 'CELESTIAL_CONDENSER', 'MANA_INFUSER'}
+        chemistry_types = chemical_specials.PROCESSES.keys() - shared
+        pattern = re.compile(r'\b(' + '|'.join(sorted(chemistry_types)) + r')_RECIPES\s*\.recipeBuilder\(')
+        for folder in (RECIPES, CORE_JAVA / 'common/recipe', CORE_JAVA / 'api/recipe', CORE_JAVA / 'api/space'):
+            for source in folder.rglob('*.java'):
+                # This separate loader runs only on the disabled expert-fluid preset.
+                if source != RECIPES / 'classified/ExpertFluidProcessing.java':
+                    self.assertNotRegex(source.read_text(), pattern, source.name)
+
     def test_each_reviewed_loader_declares_every_selected_operation(self):
         for source, machines in chemical_specials.SOURCES.items():
             java = (RECIPES / source).read_text()
@@ -300,7 +320,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertIn(('CHEMICAL_RECIPES', 'dichlorodicyanobenzoquinone_1'), catalog)
         self.assertIn(('LARGE_CHEMICAL_RECIPES', 'well_mixed_ybcoxides'), catalog)
         arc = (RECIPES / 'classified/ArcFurnace.java').read_text()
-        self.assertIn('.inputItems(TagPrefix.dust, GTOMaterials.WellMixedYbcOxides, 12)', arc)
+        self.assertIn('.feed(TagPrefix.dust, GTOMaterials.WellMixedYbcOxides, 12)', arc)
         original = ''.join(f'        {kind}.recipeBuilder(CoreRecipes.id("{key}"))\n'
                            '                .duration(20).EUt(7).save(CoreRecipes.output());\n'
                            for kind, key in sorted(catalog))

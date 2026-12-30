@@ -81,195 +81,175 @@ public final class NewResearchSystem {
                 .save(CoreRecipes.output());
         // 低相关度配方
         {
-            CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("make_carbon_tetrafluoride_1"))
-                    .inputItems(dust, Carbon, 1)
-                    .inputFluids(Fluorine, 2000)
-                    .outputFluids(CarbonTetrafluoride.getFluid(1000))
-                    .circuitMeta(1)
-                    .duration(200)
-                    .EUt(VA[EV])
-                    .save(CoreRecipes.output());
+            special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                    CoreRecipes.id("make_carbon_tetrafluoride_1"), 200, VA[EV])
+                    .feed(dust, Carbon, 1)
+                    .feedFluid(Fluorine, 2000)
+                    .yieldFluid(CarbonTetrafluoride.getFluid(1000))
+                    .circuit(1)
+                    .register(CoreRecipes.output());
 
-            CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("make_carbon_tetrafluoride_2"))
-                    .inputItems(dust, Carbon, 1)
-                    .notConsumableFluid(BromineTrifluoride.getFluid(1000))
-                    .inputFluids(Fluorine, 2000)
-                    .outputFluids(CarbonTetrafluoride.getFluid(1000))
-                    .circuitMeta(2)
-                    .duration(20)
-                    .EUt(VA[HV])
-                    .save(CoreRecipes.output());
+            special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                    CoreRecipes.id("make_carbon_tetrafluoride_2"), 20, VA[HV])
+                    .feed(dust, Carbon, 1)
+                    .using(BromineTrifluoride.getFluid(1000))
+                    .feedFluid(Fluorine, 2000)
+                    .yieldFluid(CarbonTetrafluoride.getFluid(1000))
+                    .circuit(2)
+                    .register(CoreRecipes.output());
 
-            CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("make_ethyl_silicate_1"))
-                    .inputFluids(Tetrachlorosilane, 1000)
-                    .inputFluids(Ethanol, 4000)
-                    .outputFluids(EthylSilicate.getFluid(1000))
-                    .outputFluids(HydrochloricAcid.getFluid(4000))
-                    .duration(1000)
-                    .EUt(VA[IV])
-                    .save(CoreRecipes.output());
+            special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                    CoreRecipes.id("make_ethyl_silicate_1"), 1000, VA[IV])
+                    .feedFluid(Tetrachlorosilane, 1000)
+                    .feedFluid(Ethanol, 4000)
+                    .yieldFluid(EthylSilicate.getFluid(1000))
+                    .yieldFluid(HydrochloricAcid.getFluid(4000))
+                    .register(CoreRecipes.output());
 
-            AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("make_ethyl_silicate_2"))
-                    .inputItems(GTOTagPrefix.CATALYST, Brass)
-                    .inputItems(dust, ElectronicGradeSilicon, 1)
-                    .inputFluids(AbsoluteEthanol, 4000)
-                    .outputFluids(EthylSilicate.getFluid(1000))
-                    .cleanroom(CleanroomType.CLEANROOM)
-                    .duration(20)
-                    .EUt(VA[ZPM])
-                    .save(CoreRecipes.output());
+            special(Process.CRYSTAL_GROWTH, AUTOCLAVE_RECIPES,
+                    CoreRecipes.id("make_ethyl_silicate_2"), 20, VA[ZPM])
+                    .feed(GTOTagPrefix.CATALYST, Brass)
+                    .feed(dust, ElectronicGradeSilicon, 1)
+                    .feedFluid(AbsoluteEthanol, 4000)
+                    .yieldFluid(EthylSilicate.getFluid(1000))
+                    .room(CleanroomType.CLEANROOM)
+                    .register(CoreRecipes.output());
 
-            CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("hydrolysis_silicic_acid"))
-                    .inputFluids(SilicicAcid, 1000)
-                    .inputFluids(HydrofluoricAcid, 4000)
-                    .outputFluids(Tetrafluorosilane.getFluid(1000))
-                    .outputFluids(Water.getFluid(3000))
-                    .duration(40)
-                    .EUt(VA[LV])
-                    .save(CoreRecipes.output());
+            special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                    CoreRecipes.id("hydrolysis_silicic_acid"), 40, VA[LV])
+                    .feedFluid(SilicicAcid, 1000)
+                    .feedFluid(HydrofluoricAcid, 4000)
+                    .yieldFluid(Tetrafluorosilane.getFluid(1000))
+                    .yieldFluid(Water.getFluid(3000))
+                    .register(CoreRecipes.output());
 
-            CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("hydrolysis_tetrafluorosilane_1"))
-                    .inputFluids(Tetrafluorosilane, 1000)
-                    .inputFluids(Water, 2000)
-                    .outputFluids(DiluteHexafluorosilicicAcid.getFluid(1000))
-                    .circuitMeta(1)
-                    .duration(40)
-                    .EUt(VA[LV])
-                    .save(CoreRecipes.output());
+            special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                    CoreRecipes.id("hydrolysis_tetrafluorosilane_1"), 40, VA[LV])
+                    .feedFluid(Tetrafluorosilane, 1000)
+                    .feedFluid(Water, 2000)
+                    .yieldFluid(DiluteHexafluorosilicicAcid.getFluid(1000))
+                    .circuit(1)
+                    .register(CoreRecipes.output());
 
-            CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("hydrolysis_tetrafluorosilane_2"))
-                    .notConsumable(DUST_CRYOTHEUM)
-                    .inputFluids(Tetrafluorosilane, 1000)
-                    .inputFluids(Water, 2000)
-                    .outputFluids(TetrafluorosilaneSolution.getFluid(1000))
-                    .circuitMeta(2)
-                    .duration(40)
-                    .EUt(VA[LV])
-                    .save(CoreRecipes.output());
+            special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                    CoreRecipes.id("hydrolysis_tetrafluorosilane_2"), 40, VA[LV])
+                    .using(DUST_CRYOTHEUM)
+                    .feedFluid(Tetrafluorosilane, 1000)
+                    .feedFluid(Water, 2000)
+                    .yieldFluid(TetrafluorosilaneSolution.getFluid(1000))
+                    .circuit(2)
+                    .register(CoreRecipes.output());
 
-            MIXER_RECIPES.recipeBuilder(CoreRecipes.id("mixer_silver_nitrate_solution"))
-                    .inputItems(dust, SilverNitrate, 5)
-                    .inputFluids(Water, 1000)
-                    .outputFluids(SilverNitrateSolution.getFluid(1000))
-                    .EUt(60)
-                    .duration(80)
-                    .save(CoreRecipes.output());
+            special(Process.MIXING, MIXER_RECIPES,
+                    CoreRecipes.id("mixer_silver_nitrate_solution"), 80, 60)
+                    .feed(dust, SilverNitrate, 5)
+                    .feedFluid(Water, 1000)
+                    .yieldFluid(SilverNitrateSolution.getFluid(1000))
+                    .register(CoreRecipes.output());
 
-            CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("chemical_silver_nitrate_solution"))
-                    .inputItems(dust, SilverChloride, 2)
-                    .inputFluids(NitricAcid, 1000)
-                    .outputFluids(SilverNitrateSolution.getFluid(1000))
-                    .outputFluids(HydrochloricAcid.getFluid(1000))
-                    .EUt(60)
-                    .duration(100)
-                    .save(CoreRecipes.output());
+            special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                    CoreRecipes.id("chemical_silver_nitrate_solution"), 100, 60)
+                    .feed(dust, SilverChloride, 2)
+                    .feedFluid(NitricAcid, 1000)
+                    .yieldFluid(SilverNitrateSolution.getFluid(1000))
+                    .yieldFluid(HydrochloricAcid.getFluid(1000))
+                    .register(CoreRecipes.output());
 
-            CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("chemical_trimethylsilanol"))
-                    .inputFluids(Trimethylchlorosilane, 1000)
-                    .inputFluids(Water, 1000)
-                    .outputFluids(Trimethylsilanol.getFluid(1000))
-                    .outputFluids(HydrochloricAcid.getFluid(1000))
-                    .EUt(1920)
-                    .duration(200)
-                    .save(CoreRecipes.output());
+            special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                    CoreRecipes.id("chemical_trimethylsilanol"), 200, 1920)
+                    .feedFluid(Trimethylchlorosilane, 1000)
+                    .feedFluid(Water, 1000)
+                    .yieldFluid(Trimethylsilanol.getFluid(1000))
+                    .yieldFluid(HydrochloricAcid.getFluid(1000))
+                    .register(CoreRecipes.output());
 
-            CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("chemical_hexamethyldisiloxane"))
-                    .notConsumable(dust, SiliconDioxide)
-                    .inputFluids(Trimethylsilanol, 1000)
-                    .outputFluids(Hexamethyldisiloxane.getFluid(1000))
-                    .outputFluids(Water.getFluid(1000))
-                    .EUt(1920)
-                    .duration(600)
-                    .save(CoreRecipes.output());
+            special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                    CoreRecipes.id("chemical_hexamethyldisiloxane"), 600, 1920)
+                    .using(dust, SiliconDioxide)
+                    .feedFluid(Trimethylsilanol, 1000)
+                    .yieldFluid(Hexamethyldisiloxane.getFluid(1000))
+                    .yieldFluid(Water.getFluid(1000))
+                    .register(CoreRecipes.output());
 
-            LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("chemical_triethoxysilane"))
-                    .inputItems(GTOTagPrefix.CATALYST, Brass)
-                    .inputItems(dust, UltraHighPuritySilicon)
-                    .inputFluids(AbsoluteEthanol, 3000)
-                    .outputFluids(Triethoxysilane.getFluid(1000))
-                    .outputFluids(Hydrogen.getFluid(1000))
-                    .cleanroom(CleanroomType.CLEANROOM)
-                    .EUt(30720)
-                    .duration(200)
-                    .save(CoreRecipes.output());
-            LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("chemical_triethoxysilane111"))
-                    .inputItems(GTOTagPrefix.CATALYST, Brass)
-                    .inputItems(dust, ElectronicGradeSilicon)
-                    .inputItems(dustSmall, ElectronicGradeSilicon, 2)
-                    .inputFluids(AbsoluteEthanol, 3000)
-                    .outputFluids(Triethoxysilane.getFluid(1000))
-                    .outputFluids(Hydrogen.getFluid(1000))
-                    .cleanroom(CleanroomType.CLEANROOM)
-                    .EUt(30720 / 4)
-                    .duration(3000)
-                    .save(CoreRecipes.output());
+            special(Process.REACTOR_TREATMENT, LARGE_CHEMICAL_RECIPES,
+                    CoreRecipes.id("chemical_triethoxysilane"), 200, 30720)
+                    .feed(GTOTagPrefix.CATALYST, Brass)
+                    .feed(dust, UltraHighPuritySilicon)
+                    .feedFluid(AbsoluteEthanol, 3000)
+                    .yieldFluid(Triethoxysilane.getFluid(1000))
+                    .yieldFluid(Hydrogen.getFluid(1000))
+                    .room(CleanroomType.CLEANROOM)
+                    .register(CoreRecipes.output());
+            special(Process.REACTOR_TREATMENT, LARGE_CHEMICAL_RECIPES,
+                    CoreRecipes.id("chemical_triethoxysilane111"), 3000, 30720 / 4)
+                    .feed(GTOTagPrefix.CATALYST, Brass)
+                    .feed(dust, ElectronicGradeSilicon)
+                    .feed(dustSmall, ElectronicGradeSilicon, 2)
+                    .feedFluid(AbsoluteEthanol, 3000)
+                    .yieldFluid(Triethoxysilane.getFluid(1000))
+                    .yieldFluid(Hydrogen.getFluid(1000))
+                    .room(CleanroomType.CLEANROOM)
+                    .register(CoreRecipes.output());
 
-            CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("chemical_chloropropyltriethoxysilane"))
-                    .inputItems(GTOTagPrefix.CATALYST, Platinum)
-                    .inputFluids(Triethoxysilane, 1000)
-                    .inputFluids(AllylChloride, 1000)
-                    .outputFluids(Chloropropyltriethoxysilane.getFluid(1000))
-                    .EUt(16380)
-                    .duration(300)
-                    .save(CoreRecipes.output());
+            special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                    CoreRecipes.id("chemical_chloropropyltriethoxysilane"), 300, 16380)
+                    .feed(GTOTagPrefix.CATALYST, Platinum)
+                    .feedFluid(Triethoxysilane, 1000)
+                    .feedFluid(AllylChloride, 1000)
+                    .yieldFluid(Chloropropyltriethoxysilane.getFluid(1000))
+                    .register(CoreRecipes.output());
 
-            CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("chemical_kh550_silane_coupling_agent"))
-                    .inputFluids(Chloropropyltriethoxysilane, 1000)
-                    .inputFluids(Ammonia, 4000)
-                    .outputFluids(KH550SilaneCouplingAgent.getFluid(1000))
-                    .outputFluids(HydrochloricAcid.getFluid(2000))
-                    .EUt(120)
-                    .duration(100)
-                    .save(CoreRecipes.output());
+            special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                    CoreRecipes.id("chemical_kh550_silane_coupling_agent"), 100, 120)
+                    .feedFluid(Chloropropyltriethoxysilane, 1000)
+                    .feedFluid(Ammonia, 4000)
+                    .yieldFluid(KH550SilaneCouplingAgent.getFluid(1000))
+                    .yieldFluid(HydrochloricAcid.getFluid(2000))
+                    .register(CoreRecipes.output());
         }
 
         // 前置电子级硅/超高纯硅产线
         {
-            CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("chemical_make_tetrachlorosilane"))
-                    .inputItems(dust, Silicon, 1)
-                    .inputFluids(Chlorine, 4000)
-                    .outputFluids(Tetrachlorosilane.getFluid(1000))
-                    .circuitMeta(1)
-                    .duration(400)
-                    .EUt(VA[LV])
-                    .save(CoreRecipes.output());
+            special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                    CoreRecipes.id("chemical_make_tetrachlorosilane"), 400, VA[LV])
+                    .feed(dust, Silicon, 1)
+                    .feedFluid(Chlorine, 4000)
+                    .yieldFluid(Tetrachlorosilane.getFluid(1000))
+                    .circuit(1)
+                    .register(CoreRecipes.output());
 
-            CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("chemical_make_trichlorosilane"))
-                    .inputItems(dust, Silicon, 1)
-                    .inputFluids(HydrochloricAcid, 3000)
-                    .outputFluids(Trichlorosilane.getFluid(1000))
-                    .outputFluids(Hydrogen.getFluid(1000))
-                    .circuitMeta(1)
-                    .duration(300)
-                    .EUt(VA[LV])
-                    .save(CoreRecipes.output());
+            special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                    CoreRecipes.id("chemical_make_trichlorosilane"), 300, VA[LV])
+                    .feed(dust, Silicon, 1)
+                    .feedFluid(HydrochloricAcid, 3000)
+                    .yieldFluid(Trichlorosilane.getFluid(1000))
+                    .yieldFluid(Hydrogen.getFluid(1000))
+                    .circuit(1)
+                    .register(CoreRecipes.output());
 
-            CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("chemical_make_electronic_grade_silicon_1"))
-                    .inputFluids(Tetrachlorosilane, 1000)
-                    .inputItems(dust, Zinc, 2)
-                    .outputItems(dust, ElectronicGradeSilicon, 1)
-                    .outputItems(dust, ZincChloride, 6)
-                    .duration(200)
-                    .EUt(VA[LV])
-                    .save(CoreRecipes.output());
+            special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                    CoreRecipes.id("chemical_make_electronic_grade_silicon_1"), 200, VA[LV])
+                    .feedFluid(Tetrachlorosilane, 1000)
+                    .feed(dust, Zinc, 2)
+                    .yieldItem(dust, ElectronicGradeSilicon, 1)
+                    .yieldItem(dust, ZincChloride, 6)
+                    .register(CoreRecipes.output());
 
-            CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("chemical_make_electronic_grade_silicon_2"))
-                    .inputFluids(Tetrachlorosilane, 1000)
-                    .inputItems(dust, Sodium, 4)
-                    .outputItems(dust, ElectronicGradeSilicon, 1)
-                    .outputItems(dust, Salt, 8)
-                    .duration(100)
-                    .EUt(VA[LV])
-                    .save(CoreRecipes.output());
+            special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                    CoreRecipes.id("chemical_make_electronic_grade_silicon_2"), 100, VA[LV])
+                    .feedFluid(Tetrachlorosilane, 1000)
+                    .feed(dust, Sodium, 4)
+                    .yieldItem(dust, ElectronicGradeSilicon, 1)
+                    .yieldItem(dust, Salt, 8)
+                    .register(CoreRecipes.output());
 
-            CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("chemical_make_electronic_grade_silicon_3"))
-                    .inputFluids(Trichlorosilane, 1000)
-                    .inputFluids(Hydrogen, 1000)
-                    .outputItems(dust, ElectronicGradeSilicon, 1)
-                    .outputFluids(HydrochloricAcid.getFluid(3000))
-                    .duration(600)
-                    .EUt(VA[LV])
-                    .save(CoreRecipes.output());
+            special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                    CoreRecipes.id("chemical_make_electronic_grade_silicon_3"), 600, VA[LV])
+                    .feedFluid(Trichlorosilane, 1000)
+                    .feedFluid(Hydrogen, 1000)
+                    .yieldItem(dust, ElectronicGradeSilicon, 1)
+                    .yieldFluid(HydrochloricAcid.getFluid(3000))
+                    .register(CoreRecipes.output());
 
             special(Process.FURNACE_TREATMENT, REACTION_FURNACE_RECIPES,
                     CoreRecipes.id("chemical_make_silane"), 40, VA[MV])
@@ -288,24 +268,22 @@ public final class NewResearchSystem {
                     .kelvin(1000)
                     .register(CoreRecipes.output());
 
-            CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("chemical_wash_electronic_grade_silicon"))
-                    .inputItems(dust, ElectronicGradeSilicon, 1)
-                    .inputFluids(HydrofluoricAcid, 1000)
-                    .chancedOutput(ChemicalHelper.get(dust, PickledElectronicGradeSilicon, 1), 9500)
-                    .outputFluids(HydrofluoricAcid.getFluid(950))
-                    .duration(200)
-                    .EUt(VA[EV])
-                    .save(CoreRecipes.output());
+            special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                    CoreRecipes.id("chemical_wash_electronic_grade_silicon"), 200, VA[EV])
+                    .feed(dust, ElectronicGradeSilicon, 1)
+                    .feedFluid(HydrofluoricAcid, 1000)
+                    .recover(ChemicalHelper.get(dust, PickledElectronicGradeSilicon, 1), 9500)
+                    .yieldFluid(HydrofluoricAcid.getFluid(950))
+                    .register(CoreRecipes.output());
 
-            CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("chemical_make_pure_trichlorosilane"))
-                    .inputItems(dust, PickledElectronicGradeSilicon, 1)
-                    .inputFluids(HydrochloricAcid, 3000)
-                    .outputFluids(PureTrichlorosilane.getFluid(1000))
-                    .outputFluids(Hydrogen.getFluid(1000))
-                    .circuitMeta(1)
-                    .duration(300)
-                    .EUt(VA[HV])
-                    .save(CoreRecipes.output());
+            special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                    CoreRecipes.id("chemical_make_pure_trichlorosilane"), 300, VA[HV])
+                    .feed(dust, PickledElectronicGradeSilicon, 1)
+                    .feedFluid(HydrochloricAcid, 3000)
+                    .yieldFluid(PureTrichlorosilane.getFluid(1000))
+                    .yieldFluid(Hydrogen.getFluid(1000))
+                    .circuit(1)
+                    .register(CoreRecipes.output());
 
             special(Process.FURNACE_TREATMENT, REACTION_FURNACE_RECIPES,
                     CoreRecipes.id("chemical_make_pure_silane"), 40, VA[EV])
@@ -316,15 +294,14 @@ public final class NewResearchSystem {
                     .kelvin(1500)
                     .register(CoreRecipes.output());
 
-            DISTILLATION_RECIPES.recipeBuilder(CoreRecipes.id("distillation_pure_silane"))
-                    .inputFluids(Silane, 1000)
-                    .chancedOutput(ChemicalHelper.get(dustTiny, BariumChloride, 1), 1000)
-                    .outputFluids(PureSilane.getFluid(850))
-                    .outputFluids(Steam.getFluid(100))
-                    .chancedOutput(PhosphorusTrichloride.getFluid(30), 1000)
-                    .duration(100)
-                    .EUt(VA[HV])
-                    .save(CoreRecipes.output());
+            special(Process.FRACTIONATION, DISTILLATION_RECIPES,
+                    CoreRecipes.id("distillation_pure_silane"), 100, VA[HV])
+                    .feedFluid(Silane, 1000)
+                    .recover(ChemicalHelper.get(dustTiny, BariumChloride, 1), 1000)
+                    .yieldFluid(PureSilane.getFluid(850))
+                    .yieldFluid(Steam.getFluid(100))
+                    .recover(PhosphorusTrichloride.getFluid(30), 1000)
+                    .register(CoreRecipes.output());
 
             special(Process.DEPOSITION, CHEMICAL_VAPOR_DEPOSITION_RECIPES,
                     CoreRecipes.id("make_high_purity_silicon_boule"), 12000, VA[IV])
@@ -334,14 +311,13 @@ public final class NewResearchSystem {
                     .condition(new VacuumCondition(4))
                     .register(CoreRecipes.output());
 
-            BLAST_RECIPES.recipeBuilder(CoreRecipes.id("make_regional_smelting_silicon_boule"))
-                    .inputItems(HIGH_PURITY_SILICON_BOULE, 1)
-                    .inputFluids(Helium, 1000)
-                    .outputItems(REGIONAL_SMELTING_SILICON_BOULE, 1)
-                    .duration(6000)
-                    .blastFurnaceTemp(5000)
-                    .EUt(VA[HV])
-                    .save(CoreRecipes.output());
+            special(Process.FURNACE_TREATMENT, BLAST_RECIPES,
+                    CoreRecipes.id("make_regional_smelting_silicon_boule"), 6000, VA[HV])
+                    .feed(HIGH_PURITY_SILICON_BOULE, 1)
+                    .feedFluid(Helium, 1000)
+                    .yieldItem(REGIONAL_SMELTING_SILICON_BOULE, 1)
+                    .kelvin(5000)
+                    .register(CoreRecipes.output());
 
             LASER_ENGRAVER_RECIPES.recipeBuilder(CoreRecipes.id("make_etched_silicon_boule"))
                     .inputItems(REGIONAL_SMELTING_SILICON_BOULE, 1)
@@ -353,33 +329,30 @@ public final class NewResearchSystem {
                     .addCondition(new VacuumCondition(4))
                     .save(CoreRecipes.output());
 
-            AUTOCLAVE_RECIPES.recipeBuilder(CoreRecipes.id("make_etched_silicon_boule"))
-                    .inputItems(ETCHED_SILICON_BOULE, 1)
-                    .outputItems(FLOATING_ZONE_PURIFICATION_SILICON_BOULE, 1)
-                    .duration(2400)
-                    .EUt(VA[EV])
-                    .addCondition(new VacuumCondition(4))
-                    .save(CoreRecipes.output());
+            special(Process.CRYSTAL_GROWTH, AUTOCLAVE_RECIPES,
+                    CoreRecipes.id("make_etched_silicon_boule"), 2400, VA[EV])
+                    .feed(ETCHED_SILICON_BOULE, 1)
+                    .yieldItem(FLOATING_ZONE_PURIFICATION_SILICON_BOULE, 1)
+                    .condition(new VacuumCondition(4))
+                    .register(CoreRecipes.output());
 
-            CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("chemical_make_tetrafluorosilane_solution"))
-                    .inputItems(FLOATING_ZONE_PURIFICATION_SILICON_BOULE, 1)
-                    .inputFluids(HydrofluoricAcid, 416000)
-                    .outputFluids(TetrafluorosilaneSolution.getFluid(104000))
-                    .outputFluids(Hydrogen.getFluid(52000))
-                    .duration(6000)
-                    .EUt(VA[IV])
-                    .addCondition(new VacuumCondition(4))
-                    .save(CoreRecipes.output());
+            special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                    CoreRecipes.id("chemical_make_tetrafluorosilane_solution"), 6000, VA[IV])
+                    .feed(FLOATING_ZONE_PURIFICATION_SILICON_BOULE, 1)
+                    .feedFluid(HydrofluoricAcid, 416000)
+                    .yieldFluid(TetrafluorosilaneSolution.getFluid(104000))
+                    .yieldFluid(Hydrogen.getFluid(52000))
+                    .condition(new VacuumCondition(4))
+                    .register(CoreRecipes.output());
 
-            CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("chemical_make_ultra_high_purity_silicon"))
-                    .inputFluids(TetrafluorosilaneSolution, 4000)
-                    .inputFluids(Hydrogen, 2000)
-                    .outputItems(dust, UltraHighPuritySilicon, 1)
-                    .outputFluids(HydrofluoricAcid.getFluid(16000))
-                    .duration(200)
-                    .EUt(VA[IV])
-                    .addCondition(new VacuumCondition(4))
-                    .save(CoreRecipes.output());
+            special(Process.REACTOR_TREATMENT, CHEMICAL_RECIPES,
+                    CoreRecipes.id("chemical_make_ultra_high_purity_silicon"), 200, VA[IV])
+                    .feedFluid(TetrafluorosilaneSolution, 4000)
+                    .feedFluid(Hydrogen, 2000)
+                    .yieldItem(dust, UltraHighPuritySilicon, 1)
+                    .yieldFluid(HydrofluoricAcid.getFluid(16000))
+                    .condition(new VacuumCondition(4))
+                    .register(CoreRecipes.output());
         }
 
         // 高纯度二氧化硅/光纤产线
@@ -393,16 +366,15 @@ public final class NewResearchSystem {
                     .kelvin(1500)
                     .register(CoreRecipes.output());
 
-            BLAST_RECIPES.recipeBuilder(CoreRecipes.id("make_high_purity_silica_column"))
-                    .inputItems(dust, HighPuritySilica, 64)
-                    .inputItems(dust, HighPuritySilica, 64)
-                    .inputFluids(Helium, 8000)
-                    .outputItems(HIGH_PURITY_SILICA_COLUMN, 1)
-                    .blastFurnaceTemp(2800)
-                    .circuitMeta(10)
-                    .duration(12000)
-                    .EUt(VA[HV])
-                    .save(CoreRecipes.output());
+            special(Process.FURNACE_TREATMENT, BLAST_RECIPES,
+                    CoreRecipes.id("make_high_purity_silica_column"), 12000, VA[HV])
+                    .feed(dust, HighPuritySilica, 64)
+                    .feed(dust, HighPuritySilica, 64)
+                    .feedFluid(Helium, 8000)
+                    .yieldItem(HIGH_PURITY_SILICA_COLUMN, 1)
+                    .kelvin(2800)
+                    .circuit(10)
+                    .register(CoreRecipes.output());
 
             ItemStack stack0 = MultiStepItemHelper.toMultiStepItem(HIGH_PURITY_SILICA_TUBE.asStack(), 1, 4);
 
@@ -414,28 +386,25 @@ public final class NewResearchSystem {
                     .EUt(VA[EV])
                     .save(CoreRecipes.output());
 
-            ARC_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("make_high_purity_silica_tube1"))
-                    .inputItems(MultiStepItemHelper.exact(MultiStepItemHelper.locateStep(stack0, 1)))
-                    .outputItems(MultiStepItemHelper.locateStep(stack0, 2))
-                    .duration(30000)
-                    .EUt(VA[MV])
-                    .save(CoreRecipes.output());
+            special(Process.ARC_TREATMENT, ARC_FURNACE_RECIPES,
+                    CoreRecipes.id("make_high_purity_silica_tube1"), 30000, VA[MV])
+                    .feed(MultiStepItemHelper.exact(MultiStepItemHelper.locateStep(stack0, 1)))
+                    .yieldItem(MultiStepItemHelper.locateStep(stack0, 2))
+                    .register(CoreRecipes.output());
 
-            CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("make_high_purity_silica_tube2"))
-                    .inputItems(MultiStepItemHelper.exact(MultiStepItemHelper.locateStep(stack0, 2)))
-                    .inputFluids(HydrochloricAcid, 1000)
-                    .outputItems(MultiStepItemHelper.locateStep(stack0, 3))
-                    .duration(100)
-                    .EUt(VA[LV])
-                    .save(CoreRecipes.output());
+            special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                    CoreRecipes.id("make_high_purity_silica_tube2"), 100, VA[LV])
+                    .feed(MultiStepItemHelper.exact(MultiStepItemHelper.locateStep(stack0, 2)))
+                    .feedFluid(HydrochloricAcid, 1000)
+                    .yieldItem(MultiStepItemHelper.locateStep(stack0, 3))
+                    .register(CoreRecipes.output());
 
-            CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("make_high_purity_silica_tube4"))
-                    .inputItems(MultiStepItemHelper.exact(MultiStepItemHelper.locateStep(stack0, 3)))
-                    .inputFluids(SodiumHydroxideSolution, 1000)
-                    .outputItems(MultiStepItemHelper.locateStep(stack0, 4))
-                    .duration(100)
-                    .EUt(VA[LV])
-                    .save(CoreRecipes.output());
+            special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                    CoreRecipes.id("make_high_purity_silica_tube4"), 100, VA[LV])
+                    .feed(MultiStepItemHelper.exact(MultiStepItemHelper.locateStep(stack0, 3)))
+                    .feedFluid(SodiumHydroxideSolution, 1000)
+                    .yieldItem(MultiStepItemHelper.locateStep(stack0, 4))
+                    .register(CoreRecipes.output());
 
             ItemStack stack1 = MultiStepItemHelper.toMultiStepItem(SIMPLE_OPTICAL_FIBER_PREFORM.asStack(), 1, 4);
 
@@ -469,13 +438,12 @@ public final class NewResearchSystem {
                     .kelvin(2500)
                     .register(CoreRecipes.output());
 
-            BLAST_RECIPES.recipeBuilder(CoreRecipes.id("vapro_simple_optical_fiber_preform_4"))
-                    .inputItems(MultiStepItemHelper.exact(MultiStepItemHelper.locateStep(stack1, 3)))
-                    .outputItems(MultiStepItemHelper.locateStep(stack1, 4))
-                    .duration(12000)
-                    .EUt(VA[EV])
-                    .blastFurnaceTemp(4200)
-                    .save(CoreRecipes.output());
+            special(Process.FURNACE_TREATMENT, BLAST_RECIPES,
+                    CoreRecipes.id("vapro_simple_optical_fiber_preform_4"), 12000, VA[EV])
+                    .feed(MultiStepItemHelper.exact(MultiStepItemHelper.locateStep(stack1, 3)))
+                    .yieldItem(MultiStepItemHelper.locateStep(stack1, 4))
+                    .kelvin(4200)
+                    .register(CoreRecipes.output());
 
             Material[] forSpools = { Iron.get(), Steel.get(), StainlessSteel.get(), TungstenSteel.get(), Osmiridium.get() };
             Item[] Spools = { SPOOLS_MICRO.asItem(), SPOOLS_SMALL.asItem(), SPOOLS_MEDIUM.asItem(), SPOOLS_LARGE.asItem(), SPOOLS_JUMBO.asItem() };
@@ -551,24 +519,22 @@ public final class NewResearchSystem {
 
         // MFPC相变微粒产线
         {
-            LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("make_silicic_acid"))
-                    .inputFluids(EthylSilicate, 1000)
-                    .inputFluids(ClearAmmoniaSolution, 4000)
-                    .outputFluids(SilicicAcid.getFluid(1000))
-                    .outputFluids(Ethanol.getFluid(4000))
-                    .outputFluids(Ammonia.getFluid(4000))
-                    .duration(120)
-                    .EUt(VA[EV])
-                    .save(CoreRecipes.output());
+            special(Process.REACTOR_TREATMENT, LARGE_CHEMICAL_RECIPES,
+                    CoreRecipes.id("make_silicic_acid"), 120, VA[EV])
+                    .feedFluid(EthylSilicate, 1000)
+                    .feedFluid(ClearAmmoniaSolution, 4000)
+                    .yieldFluid(SilicicAcid.getFluid(1000))
+                    .yieldFluid(Ethanol.getFluid(4000))
+                    .yieldFluid(Ammonia.getFluid(4000))
+                    .register(CoreRecipes.output());
 
-            LARGE_CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("make_mfpc_1"))
-                    .inputItems(dust, Polystyrene, 1)
-                    .inputFluids(SilicicAcid, 500)
-                    .outputItems(dust, HollowCeramicMicrosphereRoughEmbryo, 16)
-                    .outputFluids(Water.getFluid(500))
-                    .duration(100)
-                    .EUt(VA[IV])
-                    .save(CoreRecipes.output());
+            special(Process.REACTOR_TREATMENT, LARGE_CHEMICAL_RECIPES,
+                    CoreRecipes.id("make_mfpc_1"), 100, VA[IV])
+                    .feed(dust, Polystyrene, 1)
+                    .feedFluid(SilicicAcid, 500)
+                    .yieldItem(dust, HollowCeramicMicrosphereRoughEmbryo, 16)
+                    .yieldFluid(Water.getFluid(500))
+                    .register(CoreRecipes.output());
 
             SINTERING_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("make_mfpc_2"))
                     .inputItems(dust, HollowCeramicMicrosphereRoughEmbryo)
@@ -625,13 +591,12 @@ public final class NewResearchSystem {
                     .yieldItem(dust, MicrowaveAttenuatingCoatedPhaseChangeMicrobeads, 32)
                     .register(CoreRecipes.output());
 
-            CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("make_mfpc_8"))
-                    .inputItems(dust, MicrowaveAttenuatingCoatedPhaseChangeMicrobeads)
-                    .inputFluids(KH550SilaneCouplingAgent, 5)
-                    .outputItems(dust, SurfaceFunctionalizedPhaseChangeMicrobeads)
-                    .duration(100)
-                    .EUt(VA[MV])
-                    .save(CoreRecipes.output());
+            special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                    CoreRecipes.id("make_mfpc_8"), 100, VA[MV])
+                    .feed(dust, MicrowaveAttenuatingCoatedPhaseChangeMicrobeads)
+                    .feedFluid(KH550SilaneCouplingAgent, 5)
+                    .yieldItem(dust, SurfaceFunctionalizedPhaseChangeMicrobeads)
+                    .register(CoreRecipes.output());
 
             ISOSTATIC_PRESSING_RECIPES.recipeBuilder(CoreRecipes.id("make_mfpc_9"))
                     .inputItems(dust, SurfaceFunctionalizedPhaseChangeMicrobeads)
@@ -641,12 +606,11 @@ public final class NewResearchSystem {
                     .EUt(VA[UV])
                     .save(CoreRecipes.output());
 
-            CENTRIFUGE_RECIPES.recipeBuilder(CoreRecipes.id("recycle_mfpc_1"))
-                    .inputItems(dust, InvalidationBasicMFPC)
-                    .outputItems(dust, RecycledPhaseChangeMicrobeads)
-                    .duration(20)
-                    .EUt(VA[LV])
-                    .save(CoreRecipes.output());
+            special(Process.RECLAMATION, CENTRIFUGE_RECIPES,
+                    CoreRecipes.id("recycle_mfpc_1"), 20, VA[LV])
+                    .feed(dust, InvalidationBasicMFPC)
+                    .yieldItem(dust, RecycledPhaseChangeMicrobeads)
+                    .register(CoreRecipes.output());
 
             CANNER_RECIPES.recipeBuilder(CoreRecipes.id("recycle_mfpc_2"))
                     .inputItems(dust, RecycledPhaseChangeMicrobeads, 10)
@@ -656,13 +620,12 @@ public final class NewResearchSystem {
                     .EUt(VA[MV])
                     .save(CoreRecipes.output());
 
-            CHEMICAL_BATH_RECIPES.recipeBuilder(CoreRecipes.id("recycle_mfpc_3"))
-                    .inputItems(dust, OctaneLoadedPhaseChangeMicrobeads)
-                    .inputFluids(KH550SilaneCouplingAgent, 5)
-                    .outputItems(dust, ReactivatedPhaseChangeMicrobeads)
-                    .duration(100)
-                    .EUt(VA[MV])
-                    .save(CoreRecipes.output());
+            special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,
+                    CoreRecipes.id("recycle_mfpc_3"), 100, VA[MV])
+                    .feed(dust, OctaneLoadedPhaseChangeMicrobeads)
+                    .feedFluid(KH550SilaneCouplingAgent, 5)
+                    .yieldItem(dust, ReactivatedPhaseChangeMicrobeads)
+                    .register(CoreRecipes.output());
 
             ISOSTATIC_PRESSING_RECIPES.recipeBuilder(CoreRecipes.id("recycle_mfpc_4"))
                     .inputItems(dust, ReactivatedPhaseChangeMicrobeads)
