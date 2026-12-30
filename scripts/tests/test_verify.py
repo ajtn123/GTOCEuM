@@ -43,6 +43,7 @@ class EffectTests(unittest.TestCase):
             (log, names, 'fusion,typo'),
             (log.replace('passed', 'failed'), names, None),
             ('Effect gallery passed', [], None),
+            (log + '\nError executing task on Server', names, None),
             (log + '\nEffect capture star shaders=true', names, None),
             (log + '\nFailed to load model gtoceum_core:broken', names, None),
         ]:

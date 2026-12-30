@@ -347,8 +347,10 @@ public final class EffectGallery {
             }
             if (open && bank) {
                 player.getMainHandItem().use(server.overworld(), player, InteractionHand.MAIN_HAND);
-            } else if (open) com.gregtechceu.gtceu.api.mui.factory.MachineUIFactory.INSTANCE.open(
-                    server.getPlayerList().getPlayer(id), (com.gregtechceu.gtceu.api.machine.feature.IMuiMachine) machine);
+            } else if (open) {
+                // GT8 can register the panel on the definition, including the single-block reactors.
+                com.gregtechceu.gtceu.api.mui.factory.MachineUIFactory.INSTANCE.open(player, pos);
+            }
         });
     }
 

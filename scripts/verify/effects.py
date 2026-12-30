@@ -32,6 +32,8 @@ def check_effects(text, screenshots, only, mode, log):
     names = {name for name, _ in captures}
     if 'Effect gallery passed' not in text or not names:
         raise ValueError(f'The effect gallery did not finish. See {log}')
+    if 'Error executing task on Server' in text:
+        raise ValueError(f'An integrated server task failed. See {log}')
     if 'Failed to load model gtoceum_core:' in text:
         raise ValueError(f'A model did not load. See {log}')
     if any((active == 'true') != (mode == 'photon') for _, active in captures):
