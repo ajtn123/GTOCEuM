@@ -44,7 +44,7 @@ import java.util.concurrent.TimeUnit;
 /** Disposable loopback server. Keep one player working while the other disconnects and rejoins. */
 @EventBusSubscriber(modid = GtoceumCore.ID)
 public final class GridLoginTest {
-    private static final int TIMEOUT_SCALE = Integer.getInteger("gtoceum.verify.loginTimeoutScale", 1);
+    static final int TIMEOUT_SCALE = Integer.getInteger("gtoceum.verify.loginTimeoutScale", 1);
     static final long SESSION_TICKS = 7200L * TIMEOUT_SCALE;
     // Generate spawn, platforms, towers and both ends of the connector before the clients enter configuration.
     // No forced tickets here. The Plant must still leave memory when its owner disconnects.
@@ -75,7 +75,9 @@ public final class GridLoginTest {
         var pipeline = connection.channel().pipeline();
         var reader = pipeline.get(ReadTimeoutHandler.class);
         if (reader == null) throw new IllegalStateException("Missing connection read timeout");
-        long ms = Math.multiplyExact(reader.getReaderIdleTimeInMillis(), TIMEOUT_SCALE);
+        // Configuration and play share a channel. Apply the scaled vanilla timeout once.
+        long ms = 30_000L * TIMEOUT_SCALE;
+        if (reader.getReaderIdleTimeInMillis() >= ms) return;
         pipeline.replace(reader, pipeline.context(reader).name(), new ReadTimeoutHandler(ms, TimeUnit.MILLISECONDS));
         GtoceumCore.LOGGER.info("Multiplayer test read timeout {} ms", ms);
     }
@@ -85,11 +87,21 @@ public final class GridLoginTest {
     @SubscribeEvent
     public static void beforeTick(ServerTickEvent.Pre event) {
         if (TIMEOUT_SCALE <= 1 || !Boolean.getBoolean("gtoceum.verify.logins")) return;
-        for (var player : event.getServer().getPlayerList().getPlayers()) {
-            var listener = player.connection;
-            if (listener.getConnection().channel().pipeline().get(LinkTrace.class) != null)
-                ReplyWindow.extend(listener, player.getGameProfile().name());
+        // Registry and pack negotiation can take place long before PlayerLoggedInEvent.
+        for (var connection : List.copyOf(event.getServer().getConnection().getConnections())) {
+            if (connection.isConnected() && connection.getPacketListener() instanceof ServerCommonPacketListenerImpl listener) {
+                String name = listener.getOwner().name();
+                trace(connection, name);
+                ReplyWindow.extend(listener, name);
+            }
         }
+    }
+
+    private static void trace(Connection connection, String player) {
+        var pipeline = connection.channel().pipeline();
+        if (pipeline.get(LinkTrace.class) != null) return;
+        scaleReadTimeout(connection);
+        pipeline.addBefore(pipeline.context(connection).name(), "login_trace", new LinkTrace(player));
     }
 
     // Only the loopback test server installs LinkTrace. Keep the original challenge and require a
@@ -171,10 +183,7 @@ public final class GridLoginTest {
     public static void login(PlayerEvent.PlayerLoggedInEvent event) {
         if (!Boolean.getBoolean("gtoceum.verify.logins")) return;
         var player = (net.minecraft.server.level.ServerPlayer) event.getEntity();
-        var connection = player.connection.getConnection();
-        scaleReadTimeout(connection);
-        var pipeline = connection.channel().pipeline();
-        pipeline.addBefore(pipeline.context(connection).name(), "login_trace", new LinkTrace(player.getGameProfile().name()));
+        trace(player.connection.getConnection(), player.getGameProfile().name());
         ExternalPacks.server(player.level().getServer());
         screens.put(player.getUUID(), 0);
         int count = visits.merge(player.getUUID(), 1, Integer::sum);

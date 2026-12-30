@@ -9,6 +9,7 @@ import net.minecraft.client.gui.screens.DisconnectedScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.multiplayer.resolver.ServerAddress;
+import net.minecraft.network.Connection;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -19,6 +20,25 @@ public final class GridLoginClient {
     @EventBusSubscriber(modid = GtoceumCore.ID, value = Dist.CLIENT)
     public static final class Events {
         private static final int PORT = Integer.getInteger("gtoceum.verify.loginPort", 0);
+        private static int configuredAttempt;
+
+        // LoggingIn is too late if the server is still sending the registries. The connection
+        // belongs to ConnectScreen until the game has a player and a normal packet listener.
+        @SubscribeEvent
+        public static void connecting(ClientTickEvent.Pre event) {
+            if (PORT == 0 || GridLoginTest.TIMEOUT_SCALE <= 1 || configuredAttempt == attempts) return;
+            if (!(Minecraft.getInstance().screen instanceof ConnectScreen screen)) return;
+            try {
+                var field = ConnectScreen.class.getDeclaredField("connection");
+                field.setAccessible(true);
+                var connection = (Connection) field.get(screen);
+                if (connection == null || !connection.isConnected()) return;
+                GridLoginTest.scaleReadTimeout(connection);
+                configuredAttempt = attempts;
+            } catch (ReflectiveOperationException e) {
+                throw new IllegalStateException("Cannot check the test connection during login", e);
+            }
+        }
 
         @SubscribeEvent
         public static void login(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingIn event) {
