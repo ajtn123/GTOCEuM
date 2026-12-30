@@ -2,9 +2,10 @@
 package dev.gtoceum.core.ae;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+
 import appeng.api.behaviors.ContainerItemStrategies;
 import appeng.api.config.Actionable;
 import appeng.api.config.FuzzyMode;
@@ -16,15 +17,23 @@ import appeng.api.stacks.AEKey;
 import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
 import appeng.api.storage.MEStorage;
+import dev.ftb.mods.ftbfiltersystem.api.FTBFilterSystemAPI;
+import dev.ftb.mods.ftbfiltersystem.api.FilterException;
+import dev.ftb.mods.ftbfiltersystem.filter.ItemTagFilter;
+import dev.ftb.mods.ftbfiltersystem.filter.compound.RootFilter;
+import dev.ftb.mods.ftbquests.integration.item_filtering.ItemMatchingSystem;
 import dev.ftb.mods.ftbquests.quest.ServerQuestFile;
 import dev.ftb.mods.ftbquests.quest.TeamData;
 import dev.ftb.mods.ftbquests.quest.task.FluidTask;
 import dev.ftb.mods.ftbquests.quest.task.ItemTask;
 import dev.ftb.mods.ftbquests.quest.task.Task;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
@@ -32,10 +41,12 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /** A personal or FTB team stock check. Spending needs separate consent for each quest category. */
@@ -133,22 +144,24 @@ final class QuestDetector {
                     ? List.of(new GenericStack(key, required)) : List.of();
         }
         if (!(task instanceof ItemTask item) || item.isOnlyFromCrafting() || item.isTaskScreenOnly()) return List.of();
+        return planItems(item, service.getCachedInventory(), storage, source, required);
+    }
+
+    static List<GenericStack> planItems(ItemTask item, KeyCounter stock, MEStorage storage,
+                                         IActionSource source, long required) {
+        var container = item.getItemStack();
+        if (container.isEmpty()) return List.of();
         var plan = new ArrayList<GenericStack>();
-        var seen = new HashSet<AEKey>();
-        for (var entry : item.getValidDisplayItems()) {
-            if (entry.isEmpty()) continue;
-            for (var candidate : service.getCachedInventory().findFuzzy(AEItemKey.of(entry), FuzzyMode.IGNORE_ALL)) {
-                if (!(candidate.getKey() instanceof AEItemKey key) || !seen.add(key) || !item.test(key.toStack())) continue;
-                long available = storage.extract(key, required, Actionable.SIMULATE, source);
-                if (available <= 0) continue;
-                plan.add(new GenericStack(key, available));
-                required -= available;
-                if (required == 0) return plan;
-            }
+        for (var candidate : candidates(container, stock, item.getQuestFile().holderLookup())) {
+            if (!(candidate.getKey() instanceof AEItemKey key) || !item.test(key.toStack())) continue;
+            long available = storage.extract(key, required, Actionable.SIMULATE, source);
+            if (available <= 0) continue;
+            plan.add(new GenericStack(key, available));
+            required -= available;
+            if (required == 0) return plan;
         }
         // Filled-container requirements also accept the corresponding quantity of stored fluid.
-        var container = item.getItemStack();
-        var content = container.isEmpty() ? null : ContainerItemStrategies.getContainedStack(container.copyWithCount(1));
+        var content = ContainerItemStrategies.getContainedStack(container.copyWithCount(1));
         if (content != null && content.what() instanceof AEFluidKey fluid && content.amount() > 0
                 && required <= Long.MAX_VALUE / content.amount()) {
             long amount = required * content.amount();
@@ -158,6 +171,39 @@ final class QuestDetector {
             }
         }
         return List.of();
+    }
+
+    // FTB's display stacks use client screens. Search real ME keys and leave matching to ItemTask.test.
+    private static Iterable<? extends Map.Entry<AEKey, Long>> candidates(ItemStack request, KeyCounter stock,
+                                                                         HolderLookup.Provider registries) {
+        if (!ItemMatchingSystem.INSTANCE.isItemFilter(request))
+            return stock.findFuzzy(AEItemKey.of(request), FuzzyMode.IGNORE_ALL);
+        if (ModList.get().isLoaded("ftbfiltersystem")) {
+            var tag = SmartFilters.singleTag(request, registries);
+            if (tag != null) {
+                // Hundreds of specimen quests each name a small tag. Avoid walking the entire grid for each one.
+                var matches = new ArrayList<Map.Entry<AEKey, Long>>();
+                for (var holder : BuiltInRegistries.ITEM.getTagOrEmpty(tag))
+                    matches.addAll(stock.findFuzzy(AEItemKey.of(holder.value()), FuzzyMode.IGNORE_ALL));
+                return matches;
+            }
+        }
+        return stock;
+    }
+
+    private static final class SmartFilters {
+        static TagKey<Item> singleTag(ItemStack request, HolderLookup.Provider registries) {
+            var api = FTBFilterSystemAPI.api();
+            if (!api.isFilterItem(request)) return null;
+            try {
+                var filter = api.parseFilter(request, registries);
+                if (filter instanceof RootFilter root && root.getChildren().size() == 1)
+                    filter = root.getChildren().getFirst();
+                return filter instanceof ItemTagFilter tag ? tag.getTagKey() : null;
+            } catch (FilterException ignored) {
+                return null;
+            }
+        }
     }
 
     static boolean withdraw(ServerPlayer player, MEStorage storage, List<GenericStack> plan) {

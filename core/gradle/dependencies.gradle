@@ -107,7 +107,7 @@ dependencies {
             'curios',
             'easy-villagers',
             'ex-pattern-provider',
-            'ftb-essentials', 'ftb-library-forge', 'ftb-quests-forge', 'ftb-ultimine-forge',
+            'ftb-essentials', 'ftb-filter-system', 'ftb-library-forge', 'ftb-quests-forge', 'ftb-ultimine-forge',
             'ftb-teams-forge', // Team progress uses the effective party ID.
             'inventory-essentials',
             'iris',
@@ -128,7 +128,7 @@ dependencies {
             'betterf3',
             'extra-botany-revived',
             'farmers-delight-neoforged',
-            'ftb-filter-system', 'ftb-xmod-compat',
+            'ftb-xmod-compat',
             'geckolib', // RitualBrazierTile implements GeoBlockEntity.
             'glodium',
             'mouse-tweaks',

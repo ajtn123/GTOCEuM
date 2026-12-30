@@ -52,5 +52,9 @@ final class SmartFilterCheck {
                         && filterTask.test(Items.WHITE_WOOL.getDefaultInstance())
                         && !filterTask.test(Items.STONE.getDefaultInstance()),
                 "FTB Quest ItemTask delegates compound and tag matching to the registered Smart Filter adapter");
+        if (net.neoforged.fml.ModList.get().isLoaded("ae2")) {
+            var tagTask = new ItemTask(0xF775L, quest).setStackAndCount(api.makeTagFilter(wool), 1);
+            dev.gtoceum.core.ae.DetectorTest.filters(helper, itemTask, tagTask, filterTask);
+        }
     }
 }

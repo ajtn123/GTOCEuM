@@ -13,6 +13,7 @@ import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
 import appeng.api.storage.MEStorage;
 import com.mojang.authlib.GameProfile;
+import dev.ftb.mods.ftbquests.quest.task.ItemTask;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
@@ -20,8 +21,40 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
-final class DetectorTest {
+public final class DetectorTest {
     private DetectorTest() {}
+
+    public static void filters(GameTestHelper helper, ItemTask exact, ItemTask tag, ItemTask compound) {
+        var stock = new KeyCounter();
+        var apple = AEItemKey.of(Items.APPLE);
+        var white = AEItemKey.of(Items.WHITE_WOOL);
+        var red = AEItemKey.of(Items.RED_WOOL);
+        stock.add(apple, 2);
+        stock.add(white, 3);
+        stock.add(red, 4);
+        stock.add(AEItemKey.of(Items.STONE), 64);
+        stock.add(AEFluidKey.of(Fluids.WATER), 1000);
+        var storage = new MEStorage() {
+            @Override public Component getDescription() { return Component.literal("Quest stock"); }
+            @Override public long extract(AEKey what, long amount, Actionable mode, IActionSource source) {
+                helper.assertTrue(mode == Actionable.SIMULATE, "Planning spent stock without consent");
+                return Math.min(amount, stock.get(what));
+            }
+        };
+        var source = IActionSource.empty();
+        helper.assertTrue(QuestDetector.planItems(exact, stock, storage, source, 2)
+                .equals(List.of(new GenericStack(apple, 2))), "Exact detector item");
+        var wool = QuestDetector.planItems(tag, stock, storage, source, 7);
+        helper.assertTrue(wool.size() == 2 && wool.contains(new GenericStack(white, 3))
+                && wool.contains(new GenericStack(red, 4)), "Detector must combine both wool colors");
+        helper.assertTrue(QuestDetector.planItems(tag, stock, storage, source, 8).isEmpty(),
+                "Detector counted unrelated items toward a tag");
+        var both = QuestDetector.planItems(compound, stock, storage, source, 9);
+        helper.assertTrue(both.size() == 3 && both.containsAll(wool) && both.contains(new GenericStack(apple, 2)),
+                "Detector must honor both branches of a compound filter");
+        helper.assertTrue(QuestDetector.planItems(compound, stock, storage, source, 10).isEmpty(),
+                "Detector accepted partial or unrelated stock");
+    }
 
     /** Storage changed after simulation. Only part of the refund can go back into the network. */
     static void rollback(GameTestHelper helper) {
