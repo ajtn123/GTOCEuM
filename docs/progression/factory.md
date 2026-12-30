@@ -130,20 +130,54 @@ stockpile that cost more in an earlier stage. Check the recycling credit of
 any component that supplies a new metal before relying on those savings.
 
 In the UHV stage, both plutonium targets return one small pile of americium
-dust per spin. Each target route below uses 867,804 spins. The measured costs
-include all work in the stage at normal yields.
+dust per spin. Each of the first two runs uses 867,804 spins of the chosen
+target. Exclude only `centrifuge/stainless_steel_target_base_5` to select
+plutonium-239. The table gives the cost of the entire stage at normal yields
+and the energy cost when the chance of each random drop is halved.
 
-| Available targets | EU in the UHV stage | Machine ticks in the UHV stage |
-| --- | ---: | ---: |
-| Both, with plutonium-241 chosen first | 123,247,681,414,847 | 261,720,543,326 |
-| Plutonium-239 only, excluding `_5` | 116,138,631,046,847 | 232,922,599,272 |
-| Neither, excluding `_4` and `_5` | 57,562,080,089,111 | 24,972,152,435,690 |
+| First supply chosen for the UHV stage | EU | Machine ticks | EU with drop chances halved |
+| --- | ---: | ---: | ---: |
+| Plutonium-241 target | 123,248,766,880,343 | 261,564,775,019 | 131,651,086,671,175 |
+| Plutonium-239 target | 116,139,716,512,343 | 232,766,830,965 | 117,432,985,935,175 |
+| Lutetium and chromium fusion | 57,563,183,428,847 | 24,972,006,752,663 | 96,301,403,566,159 |
+| Curium targets supplied by the Super Particle Collider | 15,586,213,426,671 | 223,036,796,517 | 16,878,353,294,443 |
 
-Choosing plutonium-239 saves about 6% of the energy and 11% of the work. With both
-targets excluded, the factory makes americium from lutetium and chromium
-in 1,016,910 fusion runs. It spends 86% of the stage's machine ticks on
-Macerators. The energy saving still holds when chances are halved, but
-the extra ore processing makes that route a poor choice for a small factory.
+Plutonium-239 saves about 6% of the energy and 11% of the work. Removing both
+plutonium targets shifts the load to 1,016,910 lutetium and chromium fusion
+runs. Macerators account for 86% of the machine ticks. The ore processing
+makes that route a poor choice for a small factory.
+
+To reproduce the last row, append
+`--exclude-recipe gtceu:fusion_reactor/lutenium_and_chromium_to_americium_plasma`
+to the command above. The recipe ID spells lutetium as `lutenium`.
+The [collider](../../core/src/main/java/dev/gtoceum/core/data/recipe/classified/SuperParticleCollider.java)
+uses plutonium-239 and helium plasma. The factory starts using it at UV.
+At UHV it runs 2,538 times. Each of the 16,790 [curium target spins](../../core/src/main/java/dev/gtoceum/core/data/recipe/classified/Centrifuge.java)
+returns three small piles of americium dust and the steel base.
+All four factories still run the plutonium-241 and hydrogen fusion job 5,968
+times during this stage.
+
+The curium route spent 87% less energy and 15% fewer machine ticks at UHV
+than the default. Including all stages up to and including UHV, the two
+factories spent 18.82 and 128.41 trillion EU respectively. These are modeled
+bills. Compare the available collider, power and ore processing capacity
+before choosing a layout.
+
+### Checking recycling credits
+
+The [craft tests](../../core/src/gameTest/java/dev/gtoceum/core/ChemistryCraftTest.java)
+check the actual feeds from each way to make the part. Three refunds matter here.
+
+| Part | How the game prices the scrap |
+| --- | --- |
+| Configurable cleaning hatch | Use the four installed HV cleaning hatches. The sterile and law upgrades inherit their materials. |
+| UV scanner | The early upgrade spends ZPM instruments. Only the hull and cables are common to both builds, so recycling cannot supply americium. Dismantling returns the hull. |
+| Sturdy machine casing | Hand crafting and welding both use a tungsten frame and six HSS-E plates for two casings. Each casing returns three HSS-E and one tungsten. |
+
+For a second comparison, exclude the Arc Furnace and Macerator recipes
+for all five parts, counting the three hatch grades separately. This left
+energy and machine ticks unchanged at each of the 24 milestones in both
+the default and curium runs, even when drop chances were halved.
 
 ## Measuring Chemical Plants
 
