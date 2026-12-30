@@ -179,7 +179,10 @@ import dev.gtoceum.core.common.machine.multiblock.part.SteamFluidHatchPartMachin
 import dev.gtoceum.core.common.machine.multiblock.part.SteamVentHatchMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.voiding.VoidOutputBusPartMachine;
 
+import io.netty.buffer.Unpooled;
 import it.unimi.dsi.fastutil.ints.Int2IntArrayMap;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.neoforged.neoforge.network.connection.ConnectionType;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -773,10 +776,19 @@ public final class MachinePortTest {
         helper.setBlock(acmPos, GTOMachines.AUTO_CONFIGURATION_MAINTENANCE_HATCH.get().getBlock());
         var acm = (ACMHatchPartMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(acmPos));
         helper.assertTrue(acm.isFullAuto() && !acm.hasMaintenanceProblems(), "The hatch is fully automatic");
+        BlockPos copyPos = new BlockPos(2, 2, 2);
+        helper.setBlock(copyPos, GTOMachines.AUTO_CONFIGURATION_MAINTENANCE_HATCH.get().getBlock());
+        var copy = (ACMHatchPartMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(copyPos));
         acm.setDurationMultiplier(0.1f);
         helper.assertTrue(acm.getDurationMultiplier() == 0.8f, "The multiplier stops at the normal minimum, 0.8");
+        acm.getSyncDataHolder().resyncAllFields();
+        checkMaintenanceSync(helper, acm, copy);
         acm.setDurationMultiplier(5f);
         helper.assertTrue(acm.getDurationMultiplier() == 1.2f, "The multiplier stops at the normal maximum, 1.2");
+        checkMaintenanceSync(helper, acm, copy);
+        acm.setDurationMultiplier(Float.NaN);
+        helper.assertTrue(acm.getDurationMultiplier() == 1.2f && !acm.getSyncDataHolder().needsSync(),
+                "An invalid setting must keep the last valid multiplier and send no update");
         var modified = acm.modifyRecipe(recipe);
         helper.assertTrue(modified != null && modified.duration == Math.max(1, Math.round(recipe.duration * 1.2f)),
                 "A multiplier of 1.2 makes recipes take 1.2 times as long");
@@ -801,6 +813,19 @@ public final class MachinePortTest {
         cgc.setCurrentGravity(150);
         helper.assertTrue(cgc.getCurrentGravity() == 100, "The gravity hatch stops at 100");
         helper.succeed();
+    }
+
+    private static void checkMaintenanceSync(GameTestHelper helper, ACMHatchPartMachine source, ACMHatchPartMachine copy) {
+        var registry = helper.getLevel().registryAccess();
+        var packet = new RegistryFriendlyByteBuf(Unpooled.buffer(), registry, ConnectionType.NEOFORGE);
+        try {
+            source.getSyncDataHolder().writeClientPacket(registry, packet);
+            copy.getSyncDataHolder().readClientPacket(registry, packet);
+            helper.assertTrue(!packet.isReadable() && copy.getDurationMultiplier() == source.getDurationMultiplier(),
+                    "The client must receive the current duration multiplier even with the hatch panel closed");
+        } finally {
+            packet.release();
+        }
     }
 
     /**
