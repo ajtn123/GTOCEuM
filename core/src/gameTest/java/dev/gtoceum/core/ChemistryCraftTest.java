@@ -83,7 +83,9 @@ final class ChemistryCraftTest {
         h.assertTrue(credit != null && !credit.getMaterials().isEmpty() && credit.getMaterials().stream().allMatch(stack ->
                         bill.getMaterials().stream().anyMatch(max -> stack.material() == max.material() && stack.amount() <= max.amount())),
                 "The cleaning hatch upgrade must inherit the four installed HV hatches");
-        for (var item : List.of(base, upgrade)) {
+        // The sterile and law upgrades inherit this bill through their intermediate hatches.
+        for (var item : List.of(base, upgrade, GTOMachines.STERILE_CONFIGURATION_CLEANING_MAINTENANCE_HATCH.asStack(),
+                GTOMachines.LAW_CONFIGURATION_CLEANING_MAINTENANCE_HATCH.asStack())) {
             var path = BuiltInRegistries.ITEM.getKey(item.getItem()).getPath();
             var arc = ChemistryCatalogTest.recipe(h, GTRecipeTypes.ARC_FURNACE_RECIPES,
                     GTCEu.id("arc_furnace/arc_" + path));
