@@ -89,9 +89,24 @@ requirements. The audit leaves their products out of the available stock.
 | `research`, `scans`, `unscannedWork` | The unlocks chosen and their work before discounts |
 | `machineTicks`, `ticks` | Work per kind of machine and in total. Low-pressure steam machines count double. |
 | `halfYieldTicks`, `halfYieldEU` | The same plan with all chances halved |
-| `power`, `singleRunBufferEU` | Jobs one after another on one amp, and the buffer for the largest one |
+| `power.euPerTick`, `power.generationTicks` | Constant generation rate and the time to generate this stage's EU. The default rate is one amp at the stage tier. |
+| `power.singleRunBufferEU` | Energy to have in reserve for the largest shortfall in one run, allowing the store to recharge between runs |
 
 Guaranteed outputs come before random ones, and a later job never supplies its own prerequisites.
+
+For the Cosmic stage, check both `reserved` and `peakEUt`. The
+[last catalysts](survival.md#power-for-the-last-catalysts) need enough
+current and the MAX recipe tier. When two OpV hatches raise the tier,
+the ledger reserves both, even if they are the same model. The Large
+Chemical Bath and Large Crystallization Chamber only accept energy hatches.
+The Quantum Force Transformer can also use a laser input.
+
+The largest draw in the reference run is
+[constrained star matter](../../core/src/main/java/dev/gtoceum/core/data/recipe/classified/DimensionallytranscendentPlasmaForge.java).
+It takes 2,061,584,302,080 EU/t for 6,400 ticks. With generation at
+2,147,483,648 EU/t, a single run needs 13,180,395,637,964,800 EU in
+reserve. Increasing the generator budget reduces that shortfall.
+The machine still needs hatches that can deliver the full rate.
 
 The plan checks machines and gates, but not every casing, cable and pipe. It does not choose the best late factory, so its large totals are neither playtime nor the least material.
 
