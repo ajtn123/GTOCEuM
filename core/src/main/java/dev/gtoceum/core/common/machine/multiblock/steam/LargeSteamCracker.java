@@ -5,6 +5,7 @@
 // Changes: Quote fresh fluid outputs before parallel checks and warm up across uninterrupted paid batches.
 // Hold the paid split and progress if the installed thermal bath falls below its quoted temperature.
 // Preserve paid steam requirements on repair and describe an inadequate bath in the machine window.
+// Pass blocked split diagnostics back to GT8 when quoting a parallel charge.
 package dev.gtoceum.core.common.machine.multiblock.steam;
 
 import cc.aoii.chemistry.machine.CrackerController;
@@ -64,8 +65,24 @@ public final class LargeSteamCracker extends BaseSteamMultiblockMachine {
         if (kelvin < CrackerController.CURVE.minimum()) {
             return ModifierFunction.cancel(Component.translatable("gtoceum_core.heat.cracker", CrackerController.CURVE.minimum()));
         }
+        if (recipe.getInputEUt().getTotalEU() > getMaxRecipeVoltage()) {
+            return ModifierFunction.cancel(Component.translatable(OVERCLOCKS_UNAVAILABLE));
+        }
+        var logic = getRecipeLogic();
+        long running = logic.getTotalContinuousRunningTime();
+        var split = controller.prepare(recipe, kelvin, running);
+        if (split == null) return ModifierFunction.NULL;
+        // Quote the two current grades before selecting parallels. ParallelLogic reports
+        // shortages on the split, which is a copy of the original catalog recipe.
+        var scale = super.getOwnModifier(split);
+        if (scale == ModifierFunction.NULL) {
+            var reason = logic.getBestFailureReason();
+            return reason != null && logic.getBestFailureRecipe() == split ? ModifierFunction.cancel(reason) : scale;
+        }
         return source -> {
-            var job = controller.prepare(source, kelvin, getRecipeLogic().getTotalContinuousRunningTime());
+            var charge = source == recipe ? split : controller.prepare(source, kelvin, running);
+            if (charge == null) return null;
+            var job = scale.apply(charge);
             if (job == null) return null;
             // GT recipe copies share data. Save the paid rating on this charge alone.
             job.data = job.data.copy();
@@ -73,7 +90,7 @@ public final class LargeSteamCracker extends BaseSteamMultiblockMachine {
             job.data.putLong(BASE_VOLTAGE, source.getInputEUt().getTotalEU());
             // The curve saturates here. A different bath above the cap still supports the same split.
             job.conditions.add(new HeatCondition(false, Math.min(kelvin, CrackerController.CURVE.maximum())));
-            return super.getOwnModifier(job).apply(job);
+            return job;
         };
     }
 

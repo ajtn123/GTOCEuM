@@ -56,6 +56,8 @@ final class SteamCrackerTest {
         bath.tank.setFluidInTank(0, GTMaterials.Glowstone.getFluid(1000));
         helper.assertTrue(bath.temperature() == 500 && cracker.getMaxParallels() == 1, "500 K runs one charge");
         logic.findAndHandleRecipe();
+        var naphtha = logic.getLastOriginRecipe();
+        helper.assertTrue(naphtha != null, "The first naphtha charge needs a registered source");
         var panel = new PanelSyncManager(new ModularSyncManager(false), true);
         GTMultiblockTextUtil.addOutputLines(cracker, panel);
         var display = panel.findSyncHandler("GTRecipe", GenericSyncValue.class);
@@ -101,9 +103,12 @@ final class SteamCrackerTest {
         feed.setFluidInTank(0, GTMaterials.Naphtha.getFluid(3000));
         // Even a single charge needs two outlets at this temperature. Reject it before paying.
         outlets.getFirst().setFluidInTank(0, GTMaterials.Water.getFluid(1));
-        logic.findAndHandleRecipe();
         var full = Component.translatable("gtceu.recipe_logic.insufficient_out").append(": ")
                 .append(FluidRecipeCapability.CAP.getName());
+        var blocked = cracker.getDefinition().getRecipeModifier().getModifier(cracker, naphtha);
+        helper.assertTrue(blocked.apply(naphtha) == null && full.equals(blocked.getFailReason()),
+                "The modifier must explain the blocked grade to its caller, got " + blocked.getFailReason());
+        logic.findAndHandleRecipe();
         helper.assertTrue(logic.isIdle() && feed.getFluidInTank(0).getAmount() == 3000 &&
                         steam.getFluidInTank(0).getAmount() == 24000 && full.equals(logic.getBestFailureReason()),
                 "A blocked outlet must identify the missing fluid capacity before payment, got " + logic.getBestFailureReason());
