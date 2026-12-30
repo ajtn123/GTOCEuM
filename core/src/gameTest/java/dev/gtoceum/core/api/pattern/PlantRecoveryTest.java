@@ -53,6 +53,7 @@ public final class PlantRecoveryTest {
         level.removeBlockEntity(pos);
         var loaded = (ChemicalPlantMachine) BlockEntity.loadStatic(pos, state, saved, level.registryAccess());
         require(loaded != null && loaded != old, "Could not restore the Chemical Plant");
+        require(!attached(loaded), "A deserialized Plant cannot already have live chamber ports");
         level.setBlockEntity(loaded);
         // Let normal onLoad and the delayed multiblock check rebuild the live port views.
         test.runAfterDelay(6, () -> {
@@ -76,9 +77,15 @@ public final class PlantRecoveryTest {
         return plant;
     }
 
+    // GT saves the formed flag. Only the server's structure check attaches the new hatches
+    // and reconstructs the working chamber views from the paid orders.
+    static boolean attached(ChemicalPlantMachine plant) {
+        return plant.isFormed() && plant.chambers().installed() > 0;
+    }
+
     public static void verify(ServerLevel level, BlockPos pos, boolean restart) {
         var plant = (ChemicalPlantMachine) MetaMachine.getMachine(level, pos);
-        require(plant != null && plant.isFormed(), "Saved plant failed to reform");
+        require(plant != null && attached(plant), "Saved plant failed to reform and attach its chamber ports");
         var suite = new PlantRecoveryTest(level, plant);
         suite.stopped();
         if (restart) suite.resume();

@@ -86,7 +86,7 @@ public final class PlantRestartClient {
                         var level = server.overworld();
                         if (level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null) return;
                         if (level.getBlockEntity(pos) instanceof ChemicalPlantMachine plant
-                                && plant != original && plant.isFormed()) {
+                                && plant != original && PlantRecoveryTest.attached(plant)) {
                             PlantRecoveryTest.verify(level, pos, false);
                             original = null;
                             reformed = true;
@@ -122,7 +122,7 @@ public final class PlantRestartClient {
                 if (++waited > 2400) throw new IllegalStateException("Plant world did not reopen at " + mc.screen);
                 if (server == null || mc.level == null || mc.player == null || mc.gameMode == null
                         || !(MetaMachine.getMachine(mc.level, pos) instanceof ChemicalPlantMachine plant)
-                        || !plant.isFormed()) return false;
+                        || !plant.isFormed() || plant.getPartPositions().length == 0) return false;
                 step = Step.CHECK;
                 task = server.submit(() -> PlantRecoveryTest.verify(server.overworld(), pos, false));
             }
