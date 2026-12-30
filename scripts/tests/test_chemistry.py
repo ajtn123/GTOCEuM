@@ -462,7 +462,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertEqual(loader.count('MembraneProcessing.register(CoreChemistry.book(), CoreReagents.INSTANCE);'), 1)
         module = (ADDON / 'MembraneProcessing.java').read_text()
         self.assertEqual(Counter(machine for machine, _ in chemistry.PROCESS_CALL.findall(module)), {
-            'ASSEMBLER_RECIPES': 20, 'CHEMICAL_BATH_RECIPES': 2,
+            'CHEMICAL_BATH_RECIPES': 2,
             'BIOCHEMICAL_REACTION_RECIPES': 1, 'PHYSICAL_VAPOR_DEPOSITION_RECIPES': 1,
         })
         # The dry succinic acid charge accepts the same two dust types. Preserve the wet tool and selector.
@@ -474,9 +474,12 @@ class ChemistryIntegrationTests(unittest.TestCase):
         self.assertNotIn('.circuitMeta(', wet)
         registry = (chemistry.JAVA / 'electrochemistry/IonMembrane.java').read_text()
         grades = re.findall(r'add\((?:GTMaterials|Polymers)\.(\w+),', registry)
-        workpieces = re.findall(r'outputItems\(ChemicalForms\.ION_MEMBRANE, (?:GTMaterials\.)?(\w+)\)', module)
+        assembly = (chemistry.JAVA / 'reaction/MembraneAssembly.java').read_text()
+        workpieces = re.findall(r'\.coat\("(?:gtceu:)?(\w+)"', assembly)
         self.assertEqual(len(set(grades)), 20)
-        self.assertCountEqual(workpieces, grades)
+        self.assertCountEqual([path.replace('_', '') for path in workpieces], [name.lower() for name in grades])
+        self.assertIn('ReactionRecipes.industrial(book, Group.MEMBRANE_ASSEMBLY)', module)
+        self.assertIn('IonMembrane.of(material)', (ADDON / 'ReactionRecipes.java').read_text())
         self.assertIn('.chancedInput(Dimethylformamide.getFluid(1000), 1000)', module)
         self.assertIn('.chancedInput(new ItemStack(ChemicalHelper.getItem(TagPrefix.wireFine, CarbonNanotubes)), 8976)',
                       module)

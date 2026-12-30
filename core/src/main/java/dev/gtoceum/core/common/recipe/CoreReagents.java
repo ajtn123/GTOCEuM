@@ -60,14 +60,11 @@ public enum CoreReagents implements
     @Override public MaterialRegistryEntry nanoGoldDepositedCarbonNanotubeModifiedNHSLipoicEsterQDot() {
         return GTOMaterials.NanoGoldDepositedCarbonNanotubeModifiedNHSLipoicEsterQDot;
     }
-    @Override public MaterialRegistryEntry nanoScaleRhenium() { return GTOMaterials.NanoScaleRhenium; }
-    @Override public MaterialRegistryEntry nanoScaleTungsten() { return GTOMaterials.NanoScaleTungsten; }
     @Override public MaterialRegistryEntry nickel64Source() { return GTOMaterials.Nickel64Source; }
     @Override public MaterialRegistryEntry phantomicElectrolyteBuffer() {
         return GTOMaterials.PhantomicElectrolyteBuffer;
     }
     @Override public MaterialRegistryEntry prasiolite() { return GTOMaterials.Prasiolite; }
-    @Override public MaterialRegistryEntry protonPumpATPSynthase() { return GTOMaterials.ProtonPumpATPSynthase; }
     @Override public MaterialRegistryEntry quantanium() { return GTOMaterials.Quantanium; }
     @Override public MaterialRegistryEntry solGelQDInterfaceModifiedMFPC() {
         return GTOMaterials.SolGelQDInterfaceModifiedMFPC;

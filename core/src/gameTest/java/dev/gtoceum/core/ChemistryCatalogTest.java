@@ -166,7 +166,7 @@ final class ChemistryCatalogTest {
         var counts = catalog.plans().stream().collect(Collectors.groupingBy(
                 p -> p.batch().getClass().getSimpleName(), Collectors.counting()));
         h.assertTrue(counts.equals(Map.of("Equation", 670L, "Recovery", 548L,
-                        "Formulation", soul ? 354L : 353L, "IsotopeSelection", 5L)),
+                        "Formulation", soul ? 374L : 373L, "IsotopeSelection", 5L)),
                 "Unexpected pack reaction batches " + counts);
         h.assertTrue(catalog.routes(Equipment.REACTOR).size() == 442
                         && catalog.plans().stream().mapToInt(p -> p.distilleryCuts().size()).sum() == 265,
@@ -347,6 +347,7 @@ final class ChemistryCatalogTest {
             case BREWER -> GTRecipeTypes.BREWING_RECIPES;
             case ARC_FURNACE -> GTRecipeTypes.ARC_FURNACE_RECIPES;
             case CENTRIFUGE -> GTRecipeTypes.CENTRIFUGE_RECIPES;
+            case ASSEMBLER -> GTRecipeTypes.ASSEMBLER_RECIPES;
             case MACERATOR -> GTRecipeTypes.MACERATOR_RECIPES;
             case EXTRACTOR -> GTRecipeTypes.EXTRACTOR_RECIPES;
             case SIFTER -> GTRecipeTypes.SIFTER_RECIPES;
@@ -555,6 +556,7 @@ final class ChemistryCatalogTest {
             case ROCK -> TagPrefix.rock;
             case DYE -> TagPrefix.dye;
             case FRAME -> TagPrefix.frameGt;
+            case ION_MEMBRANE -> ChemicalForms.ION_MEMBRANE;
             case CATALYST -> ChemicalForms.CATALYST;
             case ROD -> TagPrefix.rod;
             case LONG_ROD -> TagPrefix.rodLong;

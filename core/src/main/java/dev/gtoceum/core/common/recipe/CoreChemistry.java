@@ -211,6 +211,9 @@ public final class CoreChemistry {
             case DIMENSIONALLY_TRANSCENDENT_PROSAIC_CATALYST -> GTOMaterials.DimensionallyTranscendentProsaicCatalyst.getId();
             case STARMETAL -> GTOMaterials.Starmetal.getId();
             case DRACONIUM -> GTOMaterials.Draconium.getId();
+            case NAFION -> GTOItems.NAFION.getId();
+            case AMBER_GOLD_NANO_FUSILLI -> GTOMaterials.AmberGoldNanoFusilli.getId();
+            case NANO_SCALE_RHENIUM -> GTOMaterials.NanoScaleRhenium.getId();
             case NANO_SCALE_TUNGSTEN -> GTOMaterials.NanoScaleTungsten.getId();
             case TRINIUM_COMPOUND_FRONT -> GTOMaterials.TriniumCompoundFront.getId();
             case FLUORITE -> GTOMaterials.Fluorite.getId();
