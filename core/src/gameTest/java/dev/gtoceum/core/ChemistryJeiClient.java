@@ -334,6 +334,23 @@ final class ChemistryJeiClient {
     }
 
     static void show() {
+        var recipes = checkLayouts();
+        var runtime = JEIPlugin.instance();
+        var type = GTRecipeJEICategory.TYPES.apply(GTRecipeTypes.CHEMICAL_RECIPES.getCategory());
+        runtime.getRecipesGui().showRecipes(runtime.getRecipeManager().getRecipeCategory(type), recipes, List.of());
+        if (!(Minecraft.getInstance().screen instanceof IRecipesGui)) throw new AssertionError("Missing reactor JEI page");
+        GtoceumCore.LOGGER.info("Chemistry JEI layouts and costs passed for seven categories and twelve recipes");
+    }
+
+    /** Read the live JEI registry again without interrupting the player's mounted terminal. */
+    static void checkResync(boolean rejoined) {
+        var screen = Minecraft.getInstance().screen;
+        checkLayouts();
+        if (Minecraft.getInstance().screen != screen) throw new AssertionError("JEI displaced the mounted terminal");
+        GtoceumCore.LOGGER.info("Chemistry JEI checks passed after {}", rejoined ? "reconnect" : "recipe sync");
+    }
+
+    private static List<GTRecipe> checkLayouts() {
         ControllerModels.check(Minecraft.getInstance(), false, true);
         GtoceumCore.LOGGER.info("Checked {} fluid models with AE2 and Chemistry",
                 ControllerModels.fluids(Minecraft.getInstance()).size());
@@ -353,13 +370,7 @@ final class ChemistryJeiClient {
         reactor(GTRecipeTypes.LARGE_CHEMICAL_RECIPES, true);
         vessels();
         electrodes();
-
-        var runtime = JEIPlugin.instance();
-        var type = GTRecipeJEICategory.TYPES.apply(GTRecipeTypes.CHEMICAL_RECIPES.getCategory());
-        runtime.getRecipesGui().showRecipes(runtime.getRecipeManager().getRecipeCategory(type),
-                List.of(forward, reverse), List.of());
-        if (!(Minecraft.getInstance().screen instanceof IRecipesGui)) throw new AssertionError("Missing reactor JEI page");
-        GtoceumCore.LOGGER.info("Chemistry JEI layouts and costs passed for seven categories and twelve recipes");
+        return List.of(forward, reverse);
     }
 
     /** Chlorine has two valid reductions at the same feed. The electrolyte and ion columns distinguish them. */

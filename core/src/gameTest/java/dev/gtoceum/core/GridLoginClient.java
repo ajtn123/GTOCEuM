@@ -348,13 +348,17 @@ public final class GridLoginClient {
                 return;
             }
             if (cellStep == 7) {
+                ChemistryJeiClient.checkResync(false);
                 rejoinExpected = true;
                 GtoceumCore.LOGGER.info("Mounted terminal reopened after recipe sync");
                 terminal.onClose();
                 cellStep++;
                 return;
             }
-            if (++driveReady == 10 && attempts == 1) capture(mc, "issue-terminal");
+            if (++driveReady == 10) {
+                if (attempts == 1) capture(mc, "issue-terminal");
+                else ChemistryJeiClient.checkResync(true);
+            }
             if (driveReady == 16) {
                 terminal.onClose();
                 cellStep++;

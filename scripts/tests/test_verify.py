@@ -44,6 +44,23 @@ class ClientTests(unittest.TestCase):
 
 
 class LoginTests(unittest.TestCase):
+    def test_chemistry_is_rechecked_on_the_returning_client(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(logins, 'PACK', Path(folder)):
+            pack = Path(folder) / 'resourcepacks/pastoral.pw.toml'
+            pack.parent.mkdir()
+            pack.write_text('filename = "pastoral.zip"\n')
+            options = '\n'.join(logins.SORT_KEYS)
+            log = '\n'.join((*logins.SCREEN_RESULTS, 'file/pastoral.zip', 'file/pastoral-compat.zip',
+                             'guidebook documents', 'guidebook documents', ''))
+            logins.check_client(log, 'other.log', options)
+            returned = log + 'Mounted terminal reopened after recipe sync\nMap session reset passed\n'
+            sync = 'Chemistry JEI checks passed after recipe sync\n'
+            reconnect = 'Chemistry JEI checks passed after reconnect\n'
+            logins.check_client(returned + sync + reconnect, 'returning.log', options)
+            for phases in (sync, reconnect, reconnect + sync, sync + sync + reconnect):
+                with self.subTest(phases=phases), self.assertRaisesRegex(ValueError, 'chemistry JEI'):
+                    logins.check_client(returned + phases, 'returning.log', options)
+
     def test_session_limits_match_on_the_server_and_both_clients(self):
         with (tempfile.TemporaryDirectory() as folder, patch.object(logins, 'LOGS', Path(folder)),
               patch.object(logins.socket, 'socket'), patch.object(logins, 'prepare_server'),

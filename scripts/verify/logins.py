@@ -150,6 +150,9 @@ def check_client(text, log, options):
         raise ValueError(f'The Ars guidebook was not indexed again after the reload in {log}')
     if 'Mounted terminal reopened after recipe sync' in text:
         require(text, log, 'Map session reset passed')
+        phases = re.findall(r'Chemistry JEI checks passed after (recipe sync|reconnect)', text)
+        if phases != ['recipe sync', 'reconnect']:
+            raise ValueError(f'Missing or repeated chemistry JEI checks across recipe sync and reconnect in {log}')
     if any('Caught an error from mod plugin' in line and 'gtceu:jei_plugin' in line for line in text.splitlines()):
         raise ValueError(f"GregTech's JEI plugin failed in {log}")
     if missing := set(SORT_KEYS) - set(options.splitlines()):
