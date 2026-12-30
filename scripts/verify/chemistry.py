@@ -292,6 +292,8 @@ def run_models(profile, revision):
         log = LOGS / (name + '.log')
         reject(text, log, *MODEL_PROBLEMS, 'Standalone controller models failed', 'Caught error loading resourcepacks')
         enabled = str(profile == 'chemistry').lower()
+        if profile == 'chemistry' and text.count('Chemistry equipment and creative search passed, standalone=true') != 2:
+            raise ValueError(f'Expected Chemistry equipment and creative search before and after reload in {log}')
         for phase in ('before', 'after'):
             require(text, log, f'Standalone controller models passed {phase} reload, Chemistry={enabled}')
         print(f'{profile} controller models passed on first load and reload')

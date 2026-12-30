@@ -3,7 +3,12 @@ package dev.gtoceum.core;
 
 import com.gregtechceu.gtceu.GTCEu;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
@@ -40,6 +45,15 @@ public final class StandaloneModels {
             if (ModList.get().isLoaded("gregtech_chemistry") != chemistry || ModList.get().isLoaded("gtoceum_core"))
                 throw new IllegalStateException("Unexpected mods for the standalone model check");
             ControllerModels.check(mc, chemistry, false);
+            if (chemistry) {
+                // At the title screen there is no world. Build equipment before search, as creative inventory does.
+                var params = new CreativeModeTab.ItemDisplayParameters(FeatureFlags.DEFAULT_FLAGS, false,
+                        RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY));
+                var key = Identifier.fromNamespaceAndPath("gregtech_chemistry", "equipment");
+                BuiltInRegistries.CREATIVE_MODE_TAB.getValue(key).buildContents(params);
+                CreativeModeTabs.searchTab().buildContents(params);
+                ControllerModels.checkEquipmentTab(true);
+            }
             var fluids = ControllerModels.fluids(mc);
             if (before != null && !before.equals(fluids))
                 throw new IllegalStateException("Fluid textures or tints changed across a resource reload");

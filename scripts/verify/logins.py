@@ -28,6 +28,7 @@ SERVER_RESULTS = (
     'Portable cell reconnect passed')
 # Each client logs these.
 SCREEN_RESULTS = (
+    'Chemistry equipment and creative search passed, standalone=false',
     'Survival and creative inventory screens passed', 'ModularUI macerator passed', 'Three JEI nanite tabs passed',
     'Chemistry JEI layouts and costs passed',
     'Survival HUD with extra health, armor, toughness and absorption passed',

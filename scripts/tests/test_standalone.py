@@ -120,8 +120,11 @@ class StandaloneTests(unittest.TestCase):
               patch('verify.chemistry.jar', return_value='chemistry.jar'),
               patch('verify.chemistry.gradle', side_effect=lambda *args, project: args),
               patch('verify.chemistry.logged') as logged):
+            tabs = 'Chemistry equipment and creative search passed, standalone=true\n'
+
             def result(addon):
-                return '\n'.join(f'Standalone controller models passed {phase} reload, Chemistry={addon}'
+                checks = tabs if addon == 'true' else ''
+                return '\n'.join(checks + f'Standalone controller models passed {phase} reload, Chemistry={addon}'
                                  for phase in ('before', 'after'))
 
             logged.side_effect = [result('false'), result('true')]
@@ -134,7 +137,8 @@ class StandaloneTests(unittest.TestCase):
                 self.assertIn('runClient', args)
             self.assertFalse(list(Path(directory).iterdir()))
             logged.side_effect = None
-            for bad in (result('false'), result('true').splitlines()[0],
+            for bad in (result('false'), result('true').replace(tabs, '', 1),
+                        result('true').replace('after reload', 'before reload'),
                         result('true') + '\nFailed to load model gtceu:models/block/machine/me_input_hatch.json',
                         result('true') + "\nMissing FluidModel for fluid 'gregtech_chemistry:flowing_acetylene'",
                         result('true') + '\nMissing block model: gregtech_chemistry:block/machine/heated_reactor'):

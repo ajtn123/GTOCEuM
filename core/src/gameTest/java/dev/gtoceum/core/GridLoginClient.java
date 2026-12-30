@@ -123,6 +123,7 @@ public final class GridLoginClient {
             case 30 -> {
                 if (!(mc.screen instanceof net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen))
                     throw new AssertionError("Missing creative inventory");
+                ControllerModels.checkEquipmentTab(false);
                 var pearl = dev.gtoceum.core.api.registry.CoreItems.FROZEN_PEARL.get();
                 for (var tab : java.util.List.of(dev.gtoceum.core.common.data.GTOCreativeModeTabs.ITEM.get(),
                         net.minecraft.world.item.CreativeModeTabs.searchTab())) {

@@ -50,7 +50,7 @@ Prism downloads the pinned mods itself. **Publish only `pack.mrpack`.** The othe
 | --- | --- | --- |
 | `.\dev.ps1 check-tools` | Scripts, texts, licenses, converter reports, links and mentions | Nothing |
 | `.\dev.ps1 verify-chemistry` | GT8 alone, then GT8 with Chemistry, including native generator values and reloads | Two GameTest servers in sequence |
-| `.\dev.ps1 verify-chemistry --client` | Check controller models, fluid textures and tints before and after a resource reload | Two disposable clients in sequence |
+| `.\dev.ps1 verify-chemistry --client` | Check controller models, fluid textures, tints and Chemistry’s equipment and search tabs before and after a resource reload | Two disposable clients in sequence |
 | `.\dev.ps1 verify-core [test]` | GameTests of core alone | A server without a window |
 | `.\dev.ps1 verify-pack [test]` | GameTests in the staged pack, recipe counts before and after a reload, and the [19 survival builds](progression/survival.md#stages) | The same with all mods |
 | `.\dev.ps1 verify-space` | Worlds, ores, oxygen, stations, the elevator and restarts | A dedicated server |
