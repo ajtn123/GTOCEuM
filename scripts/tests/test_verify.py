@@ -228,10 +228,13 @@ class FlightTests(unittest.TestCase):
         frames = [f'Flight rendered {name} on {screen}' for name, screen in
                   zip(flight.SCREENSHOTS, expected, strict=True)]
         warning = 'Flight received Saturn Ring warning'
-        for log in (frames, [warning, *frames], [*frames, warning]):
+        drawn = 'Flight drew Saturn Ring warning on two HUD frames'
+        for log in (frames, [warning, *frames[:3], drawn, *frames[3:]], [*frames, warning, drawn],
+                    [*frames[:3], warning, *frames[3:]], [*frames[:3], drawn, warning, *frames[3:]],
+                    [*frames[:3], warning, *frames[3:], drawn]):
             with self.subTest(log=log), self.assertRaisesRegex(ValueError, 'Saturn Ring warning'):
                 flight.check_frames('\n'.join(log), 'flight')
-        frames.insert(3, warning)
+        frames[3:3] = [warning, drawn]
         flight.check_frames('\n'.join(frames), 'flight')
         for early in [frames[1:], frames + frames[-1:], frames[::-1],
                       [line.replace('ResearchScreen', 'HUD') for line in frames],

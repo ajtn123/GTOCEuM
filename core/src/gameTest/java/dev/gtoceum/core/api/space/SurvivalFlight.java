@@ -13,8 +13,10 @@ import dev.gtoceum.core.client.StarMapScreen;
 import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.renderer.state.gui.GuiRenderState;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -114,7 +116,9 @@ public final class SurvivalFlight {
     private static Object lastScreen;
     private static String pendingShot;
     private static boolean frameReady;
-    private static boolean ringWarning, warningDrawn;
+    private static String ringWarning;
+    private static boolean warningDrawn;
+    private static int warningTick, warningFrames;
     private static CameraType previousCamera;
     private static CompletableFuture<Void> setup;
 
@@ -122,15 +126,40 @@ public final class SurvivalFlight {
     @SubscribeEvent
     public static void warning(ClientChatReceivedEvent.System event) {
         if (phase != Phase.WARNING || !event.isOverlay()) return;
-        var expected = Component.translatable("gtoceum_core.space.hazard_ring");
-        ringWarning = event.getMessage().getString().equals(expected.getString());
-        if (ringWarning) GtoceumCore.LOGGER.info("Flight received Saturn Ring warning");
+        var expected = Component.translatable("gtoceum_core.space.hazard_ring").getString();
+        if (event.getMessage().getString().equals(expected)) {
+            ringWarning = expected;
+            warningTick = Minecraft.getInstance().gui.getGuiTicks();
+            GtoceumCore.LOGGER.info("Flight received Saturn Ring warning");
+        }
     }
 
     @SubscribeEvent
     public static void warningLayer(RenderGuiLayerEvent.Post event) {
-        if ("earth-warning".equals(pendingShot) && event.getName().equals(VanillaGuiLayers.OVERLAY_MESSAGE))
-            warningDrawn = ringWarning;
+        if (ringWarning == null || !"earth-warning".equals(pendingShot) ||
+                !event.getName().equals(VanillaGuiLayers.OVERLAY_MESSAGE)) return;
+        // The layer event also fires with no text. Read this pass's draw list, which
+        // can differ from the main GUI render state when a mod caches the HUD.
+        try {
+            var field = GuiGraphicsExtractor.class.getDeclaredField("guiRenderState");
+            field.setAccessible(true);
+            var gui = (GuiRenderState) field.get(event.getGuiGraphics());
+            gui.forEachText(line -> {
+                var content = new StringBuilder();
+                line.text.accept((offset, style, codepoint) -> {
+                    content.appendCodePoint(codepoint);
+                    return true;
+                });
+                if (ringWarning.contentEquals(content) && line.bounds() != null && (line.color >>> 24) > 0) {
+                    if (!warningDrawn && warningFrames == 0)
+                        GtoceumCore.LOGGER.info("Flight warning text at {} on {}x{}", line.bounds(),
+                                event.getGuiGraphics().guiWidth(), event.getGuiGraphics().guiHeight());
+                    warningDrawn = true;
+                }
+            });
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Cannot inspect the flight warning layer", e);
+        }
     }
 
     // A slow client may run several ticks, open a screen and close it between two frames.
@@ -138,7 +167,14 @@ public final class SurvivalFlight {
     public static void rendered(RenderFrameEvent.Post event) {
         if (pendingShot == null) return;
         var mc = Minecraft.getInstance();
-        frameReady = mc.screen == lastScreen && mc.getOverlay() == null && (phase != Phase.WARNING || warningDrawn);
+        frameReady = mc.screen == lastScreen && mc.getOverlay() == null;
+        if (phase == Phase.WARNING) {
+            // Gnetum builds the next HUD over several passes. When the layer is
+            // drawn again on a later frame the previous HUD has been presented.
+            if (frameReady && warningDrawn && ++warningFrames == 2)
+                GtoceumCore.LOGGER.info("Flight drew Saturn Ring warning on two HUD frames");
+            frameReady &= warningFrames >= 2;
+        }
         warningDrawn = false;
     }
 
@@ -182,6 +218,8 @@ public final class SurvivalFlight {
             if (System.nanoTime() - start > PHASE_TIMEOUT)
                 throw new IllegalStateException("Timed out in " + phase + " screen=" + mc.screen);
             if (pendingShot != null) {
+                if (phase == Phase.WARNING && !frameReady && mc.gui.getGuiTicks() - warningTick >= 60)
+                    throw new IllegalStateException("Ring warning expired after " + warningFrames + " HUD frames");
                 if (!frameReady) return;
                 GtoceumCore.LOGGER.info("Flight rendered {} on {}", pendingShot,
                         mc.screen == null ? "HUD" : mc.screen.getClass().getSimpleName());
@@ -265,7 +303,7 @@ public final class SurvivalFlight {
             switch (phase) {
                 case WARNING, ORBIT -> {
                     boolean up = phase == Phase.WARNING;
-                    if (up && !ringWarning) return;
+                    if (up && ringWarning == null) return;
                     if (!up && mc.level.dimension() != SpaceBody.EARTH.orbit()) return;
                     if (!up) {
                         pilot.lookAt(EntityAnchorArgument.Anchor.EYES, StationTest.LIFT_TOP.east().getCenter());
