@@ -10,6 +10,7 @@ import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
+import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
@@ -27,6 +28,7 @@ import dev.gtoceum.core.common.data.machines.MultiBlockG;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -50,6 +52,7 @@ final class ChemistryCraftTest {
         cleaningHatches(h);
         scanner(h, GTValues.UV, "upgrade_zpm_scanner");
         scanner(h, GTValues.UHV, "upgrade_uv_scanner");
+        sturdyCasing(h);
         hand(h, "gas_compressor", MultiBlockG.GAS_COMPRESSOR.asStack());
         hand(h, "reaction_furnace", MultiBlockB.REACTION_FURNACE.asStack());
         hand(h, "liquefaction_furnace", MultiBlockB.LIQUEFACTION_FURNACE.asStack());
@@ -75,10 +78,7 @@ final class ChemistryCraftTest {
     private static void scanner(GameTestHelper h, int tier, String upgrade) {
         var scanner = GTMachines.SCANNER[tier].asStack();
         var id = BuiltInRegistries.ITEM.getKey(scanner.getItem());
-        var shaped = h.getLevel().recipeAccess().recipeMap()
-                .byKey(ResourceKey.create(Registries.RECIPE, id.withPrefix("shaped/")));
-        h.assertTrue(shaped != null && shaped.value() instanceof ShapedRecipe, "Missing hand craft for " + id);
-        var slots = ((ShapedRecipe) shaped.value()).getIngredients();
+        var slots = hand(h, id.withPrefix("shaped/"), scanner).getIngredients();
         var job = ChemistryCatalogTest.recipe(h, GTRecipeTypes.ASSEMBLER_RECIPES, GtoceumCore.id("assembler/" + upgrade));
         var inputs = RecipeHelper.getInputItems(job);
         h.assertTrue(ItemStack.matches(RecipeHelper.getOutputItems(job).getFirst(), scanner)
@@ -109,6 +109,33 @@ final class ChemistryCraftTest {
             h.assertTrue(RecipeHelper.getOutputItems(scrap).stream().noneMatch(output ->
                             ChemicalHelper.getMaterialStack(output).material() == GTMaterials.Americium.value()),
                     "ZPM instruments must not supply americium through " + scrap.id);
+        }
+    }
+
+    private static void sturdyCasing(GameTestHelper h) {
+        var casing = GTBlocks.CASING_HSSE_STURDY.asStack(2);
+        var frame = ChemicalHelper.get(TagPrefix.frameGt, GTMaterials.Tungsten);
+        var plates = ChemicalHelper.get(TagPrefix.plate, GTMaterials.HSSE, 6);
+        var slots = hand(h, GTCEu.id("shaped/casing_hsse_sturdy"), casing).getIngredients();
+        var weld = ChemistryCatalogTest.recipe(h, GTRecipeTypes.WELDER_RECIPES, GTCEu.id("welder/casing_hsse_sturdy"));
+        var items = RecipeHelper.getInputItems(weld);
+        h.assertTrue(slots.get(4).orElseThrow().test(frame)
+                        && slots.stream().filter(slot -> slot.isPresent() && slot.get().test(plates)).count() == 6
+                        && items.stream().anyMatch(item -> ItemStack.matches(item, frame))
+                        && items.stream().anyMatch(item -> ItemStack.matches(item, plates))
+                        && ItemStack.matches(RecipeHelper.getOutputItems(weld).getFirst(), casing),
+                "Sturdy casings must take the same tungsten frame and HSS-E plates by hand and in the Welder");
+        var arc = ChemistryCatalogTest.recipe(h, GTRecipeTypes.ARC_FURNACE_RECIPES,
+                GTCEu.id("arc_furnace/arc_sturdy_machine_casing"));
+        var grind = ChemistryCatalogTest.recipe(h, GTRecipeTypes.MACERATOR_RECIPES,
+                GTCEu.id("macerator/macerate_sturdy_machine_casing"));
+        for (var job : List.of(arc, grind)) {
+            var prefix = job == arc ? TagPrefix.ingot : TagPrefix.dust;
+            var scrap = RecipeHelper.getOutputItems(job);
+            h.assertTrue(scrap.size() == 2
+                            && scrap.stream().anyMatch(item -> ItemStack.matches(item, ChemicalHelper.get(prefix, GTMaterials.HSSE, 3)))
+                            && scrap.stream().anyMatch(item -> ItemStack.matches(item, ChemicalHelper.get(prefix, GTMaterials.Tungsten))),
+                    "Sturdy casings must only return HSS-E and tungsten in " + job.id + ", got " + scrap);
         }
     }
 
@@ -143,8 +170,11 @@ final class ChemistryCraftTest {
     }
 
     private static void hand(GameTestHelper h, String name, ItemStack expected) {
-        var holder = h.getLevel().recipeAccess().recipeMap()
-                .byKey(ResourceKey.create(Registries.RECIPE, GtoceumCore.id("shaped/" + name)));
+        hand(h, GtoceumCore.id("shaped/" + name), expected);
+    }
+
+    private static ShapedRecipe hand(GameTestHelper h, Identifier name, ItemStack expected) {
+        var holder = h.getLevel().recipeAccess().recipeMap().byKey(ResourceKey.create(Registries.RECIPE, name));
         h.assertTrue(holder != null && holder.value() instanceof ShapedRecipe, "Missing hand craft " + name);
         var recipe = (ShapedRecipe) holder.value();
         var grid = recipe.getIngredients().stream().map(slot -> slot.map(ingredient ->
@@ -153,7 +183,8 @@ final class ChemistryCraftTest {
                 .orElse(ItemStack.EMPTY)).toList();
         var input = CraftingInput.of(recipe.getWidth(), recipe.getHeight(), grid);
         h.assertTrue(recipe.matches(input, h.getLevel()) && ItemStack.matches(recipe.assemble(input), expected),
-                "Uncraftable chemical controller " + name);
+                "Wrong or uncraftable output for " + name);
+        return recipe;
     }
 
     private static void controllers(GameTestHelper h, GTRecipeTypeEntry type, String... names) {
