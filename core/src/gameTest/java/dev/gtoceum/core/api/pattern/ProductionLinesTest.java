@@ -118,6 +118,15 @@ public final class ProductionLinesTest {
         test.assertTrue(stock.isWaiting() && stock.getProgress() == elapsed && stock.runningRecipes() == 2,
                 "A basic layout must keep the paid batch paused");
         stock.resetRecipeLogic();
+        if (!cracking) {
+            // The old washer may have been saved with an incomplete shell. Serialize GT's actual
+            // interrupted queue separately from the active Hub case and reload it through the fitting.
+            host.invalidateStructure();
+            oldJobs = logic.getSyncDataHolder().serializeNBT(lookup);
+            test.assertFalse(oldJobs.getBooleanOr("isActive", false), "Interrupted job was still active");
+            host.checkAndFormStructure();
+            test.assertTrue(logic.runningRecipes() == 2, "A repaired legacy washer lost its interrupted queue");
+        }
         oldJobs.remove("paid");
         logic.resetRecipeLogic();
         host.invalidateStructure();
