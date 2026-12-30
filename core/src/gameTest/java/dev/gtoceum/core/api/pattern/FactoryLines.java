@@ -589,10 +589,19 @@ public final class FactoryLines {
     }
 
     private void replacePart(WorkableElectricMultiblockMachine host, BlockPos pos, Block block) {
+        var logic = host.getRecipeLogic();
+        var paid = logic.isActive() ? logic.getLastRecipe() : null;
         host.invalidateStructure();
         level.setBlockAndUpdate(pos, block.defaultBlockState());
         host.checkAndFormStructure();
         if (!host.isFormed()) throw new IllegalStateException("Repair " + host.getDefaultPatternState().getErrors());
+        if (paid != null) {
+            var display = logic.getLastUnrolledRecipe();
+            if (logic.getLastRecipe() != paid || display == null || display == paid || !paid.id.equals(display.id)
+                    || display.duration != paid.duration || display.parallels != paid.parallels
+                    || display.getInputEUt().getTotalEU() != paid.getInputEUt().getTotalEU())
+                throw new IllegalStateException("Repaired machine lost the paid order or its tick template " + paid.id);
+        }
         host.getEnergyContainer().changeEnergy(host.getEnergyContainer().getEnergyCapacity());
     }
 

@@ -24,8 +24,10 @@ public class RecoverableRecipeLogic extends RecipeLogic {
     void afterFormation(WorkableMultiblockMachine machine) {
         if (!machine.isFormed() || machine.isRemote() || interrupted.isEmpty()) return;
         lastRecipe = interrupted.removeFirst();
-        // The output was already rolled. The next cycle must look up a fresh, unmodified recipe.
-        lastUnrolledRecipe = null;
+        // The paid copy has resolved batch amounts but still carries the original per-tick
+        // ranges. Give GT its display and tick template before the first tick after repair.
+        lastUnrolledRecipe = lastRecipe.copy();
+        // Never reuse the paid amounts to start another batch.
         lastOriginRecipe = null;
         recipeDirty = true;
         duration = lastRecipe.duration;
