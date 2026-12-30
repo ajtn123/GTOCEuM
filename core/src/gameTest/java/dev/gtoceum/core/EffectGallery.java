@@ -202,6 +202,8 @@ public final class EffectGallery {
     private static long start;
     private static CompletableFuture<BlockPos> built;
     private static CompletableFuture<Void> screenshot;
+    private static Screen pendingWindow;
+    private static boolean windowRendered, openingJei;
     private static ChemistryJeiClient.ChamberCheck chamberCheck;
     private static ChemistryJeiClient.ReactorCheck reactorCheck;
     private static PlantRestartClient restart;
@@ -210,7 +212,10 @@ public final class EffectGallery {
 
     @SubscribeEvent
     public static void rendered(RenderFrameEvent.Post event) {
-        if (reactorCheck != null) reactorCheck.rendered();
+        if (pendingWindow != null) {
+            var mc = Minecraft.getInstance();
+            windowRendered = mc.screen == pendingWindow && mc.getOverlay() == null;
+        }
     }
 
     @SubscribeEvent
@@ -221,6 +226,20 @@ public final class EffectGallery {
             if (start == 0) start = System.nanoTime();
             if (System.nanoTime() - start > SESSION_TIMEOUT)
                 throw new IllegalStateException("Timed out at " + at + " screen " + mc.screen);
+            // Several client ticks can elapse within a single frame. The framebuffer
+            // can still show the machine underneath a newly opened JEI page.
+            if (pendingWindow != null) {
+                var shot = SHOTS.get(at);
+                if (mc.screen != pendingWindow)
+                    throw new IllegalStateException(shot.name + " was replaced before capture by " + mc.screen);
+                if (!windowRendered) return;
+                if (chamberCheck != null || restart != null)
+                    ChemistryJeiClient.checkChamberBounds(mc, restart != null ? 0 : shot.chambers().slot);
+                GtoceumCore.LOGGER.info("Effect rendered {} on {}", shot.name, pendingWindow.getClass().getName());
+                pendingWindow = null;
+                capture(mc, shot);
+                return;
+            }
             if (screenshot != null) {
                 // The screenshot writer runs asynchronously. Keep the last frame alive until it finishes.
                 if (!screenshot.isDone()) return;
@@ -259,17 +278,17 @@ public final class EffectGallery {
                 return;
             }
             boolean reactor = shot.name.startsWith("window_reactor_");
+            boolean jei = shot.name.equals("window_chemistry_jei");
             if (!reactor && shot.chambers() == null && restart == null) work(machine);
             boolean window = shot.name.startsWith("window_");
             if (shot.name.startsWith("window_tip_")) {
                 if (settled == 20) mc.setScreen(new TipScreen(machine.getDefinition(), shot.name.endsWith("full")));
-            } else if (window && !reactor && shot.chambers() == null) {
+            } else if (window && !reactor && !jei && shot.chambers() == null) {
                 // The client has to know the bank before it opens.
                 if (shot.name.equals("window_bank") && settled == 5) hold(mc, ArcadeItems.PALM_SIZED_BANK.asStack());
                 serve(mc, settled == 20, shot.name.equals("window_bank"));
                 if (shot.name.equals("window_station_goods") && settled == 35) window(mc.screen).selectTab(3);
                 if (shot.name.startsWith("window_popup_") && settled == 35) popup(mc.screen);
-                if (shot.name.equals("window_chemistry_jei") && settled == 35) ChemistryJeiClient.show();
             } else if (!window && mc.screen != null) mc.setScreen(null);
             // Pictures wait for the terrain, which can take a while after a jump of a thousand blocks.
             if (missing(mc) > 0 || mc.levelRenderer.countRenderedSections() == 0 ||
@@ -296,6 +315,18 @@ public final class EffectGallery {
             if (settled < shot.ticks) return;
             if (restart != null && !ChemistryJeiClient.paidPlant(mc, settled - shot.ticks)) return;
             // Terrain rebuilds can restart the settling timer. Open each synced panel only once.
+            if (jei) {
+                if (!openingJei) {
+                    serve(mc, true, false);
+                    openingJei = true;
+                    return;
+                }
+                if (!(mc.screen instanceof brachy.modularui.api.IMuiScreen)) {
+                    if (settled - shot.ticks > 400) throw new IllegalStateException("Missing reactor behind JEI");
+                    return;
+                }
+                ChemistryJeiClient.show();
+            }
             if (reactor) {
                 if (reactorCheck == null) {
                     reactorCheck = new ChemistryJeiClient.ReactorCheck(mc, subject);
@@ -320,21 +351,28 @@ public final class EffectGallery {
             var pool = machine.getTrait(dev.gtoceum.core.api.machine.multiblock.RecordedFluid.class);
             if (pool != null && pool.getFluidOffsets().isEmpty())
                 throw new IllegalStateException(shot.name + " does not know its fluid cells on the client");
-            boolean shaders = IrisApi.getInstance().isShaderPackInUse();
-            if (shaders != BloomShaderManager.isShaderPackActive())
-                throw new IllegalStateException(shot.name + " uses a different rendering path from Iris");
-            GtoceumCore.LOGGER.info("Effect capture {} shaders={}", shot.name, shaders);
-            var saved = new CompletableFuture<Void>();
-            screenshot = saved;
-            Screenshot.grab(mc.gameDirectory, "effect-" + shot.name + ".png", mc.getMainRenderTarget(), 1, message -> {
-                GtoceumCore.LOGGER.info("Effect {}", message.getString());
-                saved.complete(null);
-            });
+            if (window) {
+                pendingWindow = mc.screen;
+                windowRendered = false;
+            } else capture(mc, shot);
         } catch (Throwable failure) {
             GtoceumCore.LOGGER.error("Effect gallery failed", failure);
             done = true;
             mc.stop();
         }
+    }
+
+    private static void capture(Minecraft mc, Shot shot) {
+        boolean shaders = IrisApi.getInstance().isShaderPackInUse();
+        if (shaders != BloomShaderManager.isShaderPackActive())
+            throw new IllegalStateException(shot.name + " uses a different rendering path from Iris");
+        GtoceumCore.LOGGER.info("Effect capture {} shaders={}", shot.name, shaders);
+        var saved = new CompletableFuture<Void>();
+        screenshot = saved;
+        Screenshot.grab(mc.gameDirectory, "effect-" + shot.name + ".png", mc.getMainRenderTarget(), 1, message -> {
+            GtoceumCore.LOGGER.info("Effect {}", message.getString());
+            saved.complete(null);
+        });
     }
 
     /** Keeps the server's machine in the state that its window shows, and opens the window. */
@@ -404,6 +442,7 @@ public final class EffectGallery {
         subject = null;
         chamberCheck = null;
         reactorCheck = null;
+        openingJei = false;
         if (at == SHOTS.size()) {
             GtoceumCore.LOGGER.info("Effect gallery passed");
             done = true;

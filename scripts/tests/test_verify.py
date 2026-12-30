@@ -85,7 +85,8 @@ class EffectTests(unittest.TestCase):
     def test_chemistry_screens_require_the_interactions(self):
         names = ['window_chemistry_jei', 'window_reactor_ulv', 'window_reactor_lv', 'window_reactor_large',
                  'window_chemical_plant', 'window_chemical_complex', 'window_plant_restart']
-        captures = [f'Effect capture {name} shaders=false' for name in names] + ['Effect gallery passed']
+        captures = [f'Effect rendered {name} on Screen\nEffect capture {name} shaders=false' for name in names]
+        captures.append('Effect gallery passed')
         actions = ['Chemistry JEI layouts and costs passed for seven categories and twelve recipes',
                    *(f'Reactor at {pos} held the paid batch and displayed [quote]\n'
                      f'Reactor at {pos} applied 320 K, 300 kPa and reset on both sides' for pos in range(3)),
@@ -110,6 +111,17 @@ class EffectTests(unittest.TestCase):
                                   [], None, 'off', 'test.log')
         # A filtered run needs only the one action it was asked to exercise.
         effects.check_effects('\n'.join([captures[1], actions[1], captures[-1]]), names[1:2], names[1], 'off', 'test.log')
+
+    def test_window_capture_must_follow_its_rendered_frame(self):
+        names = ['window_chemistry_jei']
+        ready = 'Chemistry JEI layouts and costs passed for seven categories and twelve recipes'
+        rendered = 'Effect rendered window_chemistry_jei on RecipesGui'
+        capture = 'Effect capture window_chemistry_jei shaders=false'
+        for sequence in ([capture], [capture, rendered], [rendered, rendered, capture],
+                         ['Effect rendered window_reactor_lv on Screen', capture]):
+            with self.subTest(sequence=sequence), self.assertRaisesRegex(ValueError, 'rendered frame'):
+                text = '\n'.join([ready, *sequence, 'Effect gallery passed'])
+                effects.check_effects(text, names, None, 'off', 'test.log')
 
     def test_screenshots(self):
         log = 'Effect capture star shaders=true\nEffect capture fusion shaders=true\nEffect gallery passed'

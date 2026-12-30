@@ -8,6 +8,7 @@ import brachy.modularui.drawable.text.RichText;
 import brachy.modularui.screen.ModularPanel;
 import brachy.modularui.widget.WidgetTree;
 import brachy.modularui.widgets.ButtonWidget;
+import brachy.modularui.widgets.ListWidget;
 import brachy.modularui.widgets.TextWidget;
 import brachy.modularui.widgets.ToggleButton;
 import brachy.modularui.widgets.layout.Flow;
@@ -71,7 +72,7 @@ final class ChemistryJeiClient {
 
     /** Wait for the actual reactor and both text fields to agree at each step. */
     static final class ReactorCheck {
-        private enum Step { OPEN, INITIAL, EDITED, RENDER, CAPTURE, RESET }
+        private enum Step { OPEN, INITIAL, EDITED, CAPTURE, RESET }
 
         private static final List<String> DEFAULTS = List.of("0", "0");
         private static final List<String> TARGETS = List.of("320", "300");
@@ -124,11 +125,6 @@ final class ChemistryJeiClient {
                     rows.contains(label("gregtech_chemistry.vessel.preview", edited ? 870 : 640, edited ? 20 : 30));
         }
 
-        // Several client ticks can run between frames. Wait for the actual edited price to be drawn.
-        void rendered() {
-            if (step == Step.RENDER) step = Step.CAPTURE;
-        }
-
         boolean finish(Minecraft mc, BlockPos subject) {
             if (step == Step.CAPTURE) {
                 var ui = ((IMuiScreen) mc.screen).screen();
@@ -142,7 +138,6 @@ final class ChemistryJeiClient {
         boolean ready(Minecraft mc, BlockPos subject) {
             if (++waited > 400) throw new AssertionError("Reactor settings stalled at " + step +
                     ", server " + serverValues + ", fields " + clientValues + ", rows " + rows + " in " + mc.screen);
-            if (step == Step.CAPTURE || step == Step.RENDER) return step == Step.CAPTURE;
             if (!fixed.isDone()) return false;
             fixed.join();
             if (!(mc.screen instanceof IMuiScreen wrapper)) return false;
@@ -181,7 +176,8 @@ final class ChemistryJeiClient {
                 step = Step.EDITED;
             } else if (step == Step.EDITED) {
                 GtoceumCore.LOGGER.info("Reactor at {} held the paid batch and displayed {}", subject, rows);
-                step = Step.RENDER;
+                step = Step.CAPTURE;
+                return true;
             } else {
                 GtoceumCore.LOGGER.info("Reactor at {} applied 320 K, 300 kPa and reset on both sides", subject);
                 return true;
@@ -216,6 +212,23 @@ final class ChemistryJeiClient {
                 && rows.contains(label("gtoceum_core.chamber.gas_needed", 1000))
                 && rows.contains(label("gtoceum_core.chamber.job_cost", 2, 640, "38400"))
                 && rows.stream().anyMatch(row -> row.endsWith(label("gtoceum_core.chamber.point", 293, 600)));
+    }
+
+    /** Verify the laid out rows, including prices that only appear after an edit. */
+    static void checkChamberBounds(Minecraft mc, int slot) {
+        var ui = ((IMuiScreen) mc.screen).screen();
+        var panel = ui.getPanelManager().getOpenPanel("chemical_chamber_" + slot);
+        int lines = 0;
+        for (var child : WidgetTree.iterableBFS(panel)) {
+            if (child instanceof TextWidget<?> text && text.isEnabled() && text.getParent() instanceof ListWidget<?, ?> list) {
+                var bounds = text.getArea();
+                if (bounds.rx < 0 || bounds.width <= 0 || bounds.relativeEndX() > list.getArea().width)
+                    throw new AssertionError("Clipped chamber row " + text.getKey().getString() +
+                            " at " + bounds.rx + " to " + bounds.relativeEndX() + " of " + list.getArea().width);
+                lines++;
+            }
+        }
+        if (lines == 0) throw new AssertionError("Missing chamber text rows");
     }
 
     private static List<String> panelRows(ModularPanel<?> panel) {

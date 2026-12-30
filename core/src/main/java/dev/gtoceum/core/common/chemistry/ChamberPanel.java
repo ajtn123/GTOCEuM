@@ -4,11 +4,13 @@ package dev.gtoceum.core.common.chemistry;
 import brachy.modularui.api.drawable.Text;
 import brachy.modularui.api.widget.IWidget;
 import brachy.modularui.screen.ModularPanel;
+import brachy.modularui.utils.Alignment;
 import brachy.modularui.value.sync.BooleanSyncValue;
 import brachy.modularui.value.sync.IntSyncValue;
 import brachy.modularui.value.sync.PanelSyncManager;
 import brachy.modularui.widgets.ButtonWidget;
 import brachy.modularui.widgets.ListWidget;
+import brachy.modularui.widgets.TextWidget;
 import brachy.modularui.widgets.ToggleButton;
 import brachy.modularui.widgets.layout.Flow;
 import brachy.modularui.widgets.textfield.TextFieldWidget;
@@ -62,7 +64,7 @@ final class ChamberPanel {
 
     private static ModularPanel<?> settings(PanelSyncManager sync, ChamberRecipeLogic logic, int slot) {
         var list = new ListWidget<>().size(192, 197).collapseDisabledChildren();
-        list.child(Text.lang(KEY + "title", letter(slot), color(logic, slot)).asWidget());
+        list.child(Text.lang(KEY + "title", letter(slot), color(logic, slot)).asWidget().textAlign(Alignment.Center));
         list.child(SyncedText.line(sync, "state", () -> status(logic, slot)));
         list.child(toggle("run", new BooleanSyncValue(() -> logic.enabled(slot), v -> logic.setEnabled(slot, v))));
         if (logic.layout() == ChamberLayout.COMPLEX) {
@@ -125,6 +127,11 @@ final class ChamberPanel {
         list.child(Text.lang(KEY + "gas_hint").asWidget());
         list.child(Text.lang(KEY + "vacuum_hint").asWidget());
         list.child(Text.lang(logic.layout() == ChamberLayout.COMPLEX ? KEY + "expand" : KEY + "install").asWidget());
+        // A row can first appear with no content. Keep its left edge fixed when a quote
+        // arrives and wrap long names inside the same space as the controls.
+        for (var child : list.getChildren()) {
+            if (child instanceof TextWidget<?> text) text.width(184);
+        }
         return PopupPanel.createPopupPanel("chemical_chamber_" + slot, 204, 209).child(list.margin(6));
     }
 

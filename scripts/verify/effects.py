@@ -41,6 +41,10 @@ def check_effects(text, screenshots, only, mode, log):
         raise ValueError(f'Iris did not stay in {mode} mode for every effect. See {log}')
     if names != set(screenshots) or len(names) != len(captures):
         raise ValueError(f'Screenshots are missing or were taken twice. See {log}')
+    windows = [name for name, _ in captures if name.startswith('window_')]
+    frames = re.findall(r'Effect (rendered|capture) (window_\S+)', text)
+    if frames != [(event, name) for name in windows for event in ('rendered', 'capture')]:
+        raise ValueError(f'Expected a rendered frame of each window immediately before its capture. See {log}')
     if only and names != set(only.split(',')):
         raise ValueError(f'Unknown or missing effects: {sorted(names ^ set(only.split(",")))}')
     # A picture of an open panel alone cannot prove that the server applied its changes.
