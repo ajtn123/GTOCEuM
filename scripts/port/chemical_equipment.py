@@ -249,10 +249,28 @@ def shaped(text, path, grid):
     return text[:begin] + stack + ', ' + ', '.join(parts) + text[end:]
 
 
+def cleaning_hatch_order(text):
+    """GT8 snapshots shaped recycling inputs when the craft is registered."""
+    def craft(name):
+        prefix = f'VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("{name}"), '
+        rows = list(re.finditer(r'(?m)^ +' + re.escape(prefix) + r'[^;]+;\n', text))
+        if len(rows) != 1 or 'RegistriesUtils.getItemStack("gtceu:cleaning_maintenance_hatch")' not in rows[0][0]:
+            raise ValueError(f'Check cleaning hatch craft {name}')
+        return rows[0]
+
+    base = craft('cleaning_maintenance_hatch')
+    upgrade = craft('cleaning_configuration_maintenance_hatch')
+    if base.start() < upgrade.start():
+        return text
+    # Replace GT8's UV composition before valuing any of the four HV hatches in the upgrade.
+    return text[:upgrade.start()] + base[0] + text[upgrade.start():base.start()] + text[base.end():]
+
+
 def apply(source, text):
     for name, parts in COMPONENTS.get(source, {}).items():
         text = controller_components(text, name, parts)
     if source == 'classified/Vanilla.java':
+        text = cleaning_hatch_order(text)
         for name, grid in HAND.items():
             text = shaped(text, name, grid)
     return text

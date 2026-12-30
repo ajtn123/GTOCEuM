@@ -194,6 +194,8 @@ def finish(file):
         changes.append('Delegate the ULV Chemical Reactor crafts to GregTech Chemistry.')
     if file.source in chemical_equipment.COMPONENTS or file.source == 'classified/Vanilla.java':
         changes.append('Build chemical controllers from components and keep the earlier research requirements.')
+    if file.source == 'classified/Vanilla.java':
+        changes.append('Register the HV cleaning hatch before upgrades inherit its recycling materials.')
     if file.source == 'MiscRecipe.java':
         changes.append('GregTech Chemistry supplies the carbonate, lime and formic acid routes.')
     if file.source == 'magic/ArsNouveauRecipes.java':

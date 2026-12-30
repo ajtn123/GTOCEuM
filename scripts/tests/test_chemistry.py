@@ -783,6 +783,20 @@ class ChemistryIntegrationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 change(head + unexpected + tail, 'petrochemical_plant', parts)
 
+    def test_hatch_upgrades_inherit_the_actual_hv_craft(self):
+        source = (RECIPES / 'classified/Vanilla.java').read_text()
+        rows = source.splitlines(keepends=True)
+        base, upgrade = [next(row for row in rows if f'GtoceumCore.id("{name}")' in row)
+                         for name in ('cleaning_maintenance_hatch', 'cleaning_configuration_maintenance_hatch')]
+        self.assertIn('GTItems.FIELD_GENERATOR_HV', base)
+        self.assertLess(source.index(base), source.index(upgrade))
+        order = chemical_equipment.cleaning_hatch_order
+        self.assertEqual(order(upgrade + '        neighbor();\n' + base), base + upgrade + '        neighbor();\n')
+        self.assertEqual(order(base + upgrade), base + upgrade)
+        for bad in (base, upgrade, upgrade + base + base, base + upgrade.replace('gtceu:cleaning_', 'other:')):
+            with self.assertRaisesRegex(ValueError, 'cleaning hatch craft'):
+                order(bad)
+
     def test_shaped_controller_hardware_and_outputs(self):
         file = 'classified/Vanilla.java'
         source = (RECIPES / file).read_text()

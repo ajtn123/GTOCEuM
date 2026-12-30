@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core;
 
+import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
@@ -46,6 +47,7 @@ final class ChemistryCraftTest {
 
     static void check(GameTestHelper h) {
         large(h);
+        cleaningHatches(h);
         hand(h, "gas_compressor", MultiBlockG.GAS_COMPRESSOR.asStack());
         hand(h, "reaction_furnace", MultiBlockB.REACTION_FURNACE.asStack());
         hand(h, "liquefaction_furnace", MultiBlockB.LIQUEFACTION_FURNACE.asStack());
@@ -65,6 +67,34 @@ final class ChemistryCraftTest {
             if (entry == null) continue;
             int tier = entry.get().getTier();
             check(h, tier, entry.asStack(), (ItemStack) MOTOR.get(tier), PIPE_REACTOR.get(tier));
+        }
+    }
+
+    private static void cleaningHatches(GameTestHelper h) {
+        var base = GTMachines.CLEANING_MAINTENANCE_HATCH.asStack();
+        var upgrade = GTOMachines.CLEANING_CONFIGURATION_MAINTENANCE_HATCH.asStack();
+        hand(h, "cleaning_maintenance_hatch", base);
+        hand(h, "cleaning_configuration_maintenance_hatch", upgrade);
+        // GT8 registers a UV hatch first. The four corners of this craft use the pack's
+        // replacement, so their recycling bill must exclude the original UV robot arms.
+        var bill = VanillaRecipeHelper.getRecyclingIngredients(1, "A A", " C ", "A A",
+                'A', base, 'C', GTOMachines.AUTO_CONFIGURATION_MAINTENANCE_HATCH.asItem());
+        var credit = ItemMaterialData.getMaterialInfo(upgrade.getItem());
+        h.assertTrue(credit != null && !credit.getMaterials().isEmpty() && credit.getMaterials().stream().allMatch(stack ->
+                        bill.getMaterials().stream().anyMatch(max -> stack.material() == max.material() && stack.amount() <= max.amount())),
+                "The cleaning hatch upgrade must inherit the four installed HV hatches");
+        for (var item : List.of(base, upgrade)) {
+            var path = BuiltInRegistries.ITEM.getKey(item.getItem()).getPath();
+            var arc = ChemistryCatalogTest.recipe(h, GTRecipeTypes.ARC_FURNACE_RECIPES,
+                    GTCEu.id("arc_furnace/arc_" + path));
+            var grind = ChemistryCatalogTest.recipe(h, GTRecipeTypes.MACERATOR_RECIPES,
+                    GTCEu.id("macerator/macerate_" + path));
+            for (var job : List.of(arc, grind)) {
+                h.assertTrue(RecipeHelper.getInputItems(job).getFirst().is(item.getItem())
+                                && RecipeHelper.getOutputItems(job).stream().noneMatch(output ->
+                                        ChemicalHelper.getMaterialStack(output).material() == GTMaterials.Americium.value()),
+                        "Unpaid UV materials in " + job.id);
+            }
         }
     }
 
