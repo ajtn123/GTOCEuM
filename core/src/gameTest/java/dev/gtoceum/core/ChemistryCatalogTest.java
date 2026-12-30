@@ -165,7 +165,7 @@ final class ChemistryCatalogTest {
         // authoring method shared by multiple batch types, so counting methods masks some regressions.
         var counts = catalog.plans().stream().collect(Collectors.groupingBy(
                 p -> p.batch().getClass().getSimpleName(), Collectors.counting()));
-        h.assertTrue(counts.equals(Map.of("Equation", 670L, "Recovery", 545L,
+        h.assertTrue(counts.equals(Map.of("Equation", 670L, "Recovery", 548L,
                         "Formulation", soul ? 354L : 353L, "IsotopeSelection", 5L)),
                 "Unexpected pack reaction batches " + counts);
         h.assertTrue(catalog.routes(Equipment.REACTOR).size() == 442
@@ -347,6 +347,7 @@ final class ChemistryCatalogTest {
             case BREWER -> GTRecipeTypes.BREWING_RECIPES;
             case ARC_FURNACE -> GTRecipeTypes.ARC_FURNACE_RECIPES;
             case CENTRIFUGE -> GTRecipeTypes.CENTRIFUGE_RECIPES;
+            case MACERATOR -> GTRecipeTypes.MACERATOR_RECIPES;
             case EXTRACTOR -> GTRecipeTypes.EXTRACTOR_RECIPES;
             case SIFTER -> GTRecipeTypes.SIFTER_RECIPES;
             case THERMAL_CENTRIFUGE -> GTRecipeTypes.THERMAL_CENTRIFUGE_RECIPES;

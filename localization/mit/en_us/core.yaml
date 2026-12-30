@@ -148,6 +148,10 @@ gtoceum_core:
     any: Any purity
     exclude: Exclude matches
   jei:
+    spacetime_power: Fit the Large Crystallization Chamber (gtceu:large_autoclave) with a 16 A OpV energy hatch and a standard OpV energy hatch. The second hatch raises the recipe tier to MAX. Supply 8,053,063,680 EU/t.
+    eternity_power: Fit the Large Chemical Bath with a 16 A OpV energy hatch and a standard OpV energy hatch. Both are needed for MAX at 8,053,063,680 EU/t. The first eternity dust also needs an Infinity Singularity.
+    singularity_power: Fit a 64 A OpV ME Energy Hatch and a standard OpV energy hatch on the Quantum Force Transformer. The second hatch raises the recipe tier to MAX. Supply 32,212,254,720 EU/t.
+    hot_ingot_power: The Vacuum Freezer needs only 120 EU/t. Follow the hot ingot back to its raw materials for the high-current steps. One OpV hatch alone cannot unlock MAX recipes.
     research: Technology research
     tree: View team research
     scan: Sample

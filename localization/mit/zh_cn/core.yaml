@@ -148,6 +148,10 @@ gtoceum_core:
     any: 任意纯度
     exclude: 排除匹配项
   jei:
+    spacetime_power: 为大型结晶室（gtceu:large_autoclave）安装一个 16 A OpV 能源仓和一个普通 OpV 能源仓。第二个能源仓将配方等级提升至 MAX。需要供电 8,053,063,680 EU/t。
+    eternity_power: 为大型化学浸洗机安装一个 16 A OpV 能源仓和一个普通 OpV 能源仓，使配方等级达到 MAX。需要供电 8,053,063,680 EU/t。首批永恒粉还需要一个无尽奇点。
+    singularity_power: 为量子力场变换器安装一个 64 A OpV ME 能源仓和一个普通 OpV 能源仓。第二个能源仓将配方等级提升至 MAX。需要供电 32,212,254,720 EU/t。
+    hot_ingot_power: 真空冷冻机仅需 120 EU/t。请沿热锭配方向上游查找需要大电流的原料生产步骤。单个 OpV 能源仓无法解锁 MAX 配方。
     research: 科技研究
     tree: 查看团队研究
     scan: 样本

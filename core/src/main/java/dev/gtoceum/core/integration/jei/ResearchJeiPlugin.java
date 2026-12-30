@@ -2,9 +2,13 @@
 package dev.gtoceum.core.integration.jei;
 
 import appeng.menu.me.items.PatternEncodingTermMenu;
+import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.integration.recipeviewer.CategoryIcon;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.research.ResearchTemplate;
+import dev.gtoceum.core.common.data.GTOItems;
+import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.machines.ExResearchMachines;
 import dev.gtoceum.core.common.item.EssenceItem;
 import dev.gtoceum.core.common.recipe.NaniteCategories;
@@ -38,6 +42,7 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @JeiPlugin
@@ -69,6 +74,13 @@ public final class ResearchJeiPlugin implements IModPlugin {
 
     @Override public void registerRecipes(IRecipeRegistration registry) {
         registry.addRecipes(TYPE, ResearchGuide.collect());
+        registry.addItemStackInfo(GTOItems.SPACETIME_CATALYST.asStack(), text("spacetime_power"));
+        registry.addItemStackInfo(GTOItems.ETERNITY_CATALYST.asStack(), text("eternity_power"));
+        registry.addItemStackInfo(GTOItems.INFINITY_SINGULARITY.asStack(), text("singularity_power"));
+        var metals = List.of(GTOMaterials.Hypogen, GTOMaterials.ChaosInfinityAlloy, GTOMaterials.Eternity,
+                GTOMaterials.HexaphaseCopper, GTOMaterials.Shirabon);
+        registry.addItemStackInfo(metals.stream().map(m -> ChemicalHelper.get(TagPrefix.ingotHot, m)).toList(),
+                text("hot_ingot_power"));
     }
 
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration registry) {

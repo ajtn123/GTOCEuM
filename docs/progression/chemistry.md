@@ -133,6 +133,26 @@ one matrix and run both Mixer charges. At that point the line has a saturated ma
 It has spent 87,427,200 EU in 2,455 ticks. Include the later separation and drying steps
 before comparing the price of finished metal.
 
+## Tuff, gallium sulfide and Uelibrium
+
+The Macerator turns one ordinary tuff block into one dust for 300 EU. Electrolyze
+three dusts for two ash and one potassium feldspar. This works with the tuff
+from the Natural History quest even in worlds without tuff-host ores.
+
+Choose where to send naquadria waste. At 1,920 EU/t the Centrifuge spends
+8,000 mB in 1,600 ticks to collect two gallium sulfide dusts. Together these
+give one gallium and one sulfur in the Electrolyzer. The same waste pays for
+four Distillation Tower batches. Choose the tower to recover 1,000 mB of
+naquadria solution and 400 mB of enriched naquadah solution with four
+independent 80% chances of trinium sulfide.
+
+Wash Saturn Ring Grunt with sulfuric acid. Centrifuge 16 asteroid fragment dusts
+with 1,000 mB of cosmic dust dispersant for 600 ticks at 122,880 EU/t. The
+dense fraction yields one Uelibrium dust alongside 15 stone dusts. Smelt the
+dust at 7,420 K and cool the hot ingot with liquid helium in a Vacuum Freezer.
+For the metals that require high current upstream, see
+[power for the last catalysts](survival.md#power-for-the-last-catalysts).
+
 ## Rocket fuels
 
 Each row compares the final mixing or refining step at the same finished volume. The Mixer

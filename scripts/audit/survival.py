@@ -96,6 +96,11 @@ ITEMS = {
 
 # Recipes that must run at some point.
 JOBS = {
+    'Mineral and sulfide recovery': [
+        'macerator/tuff_dust', GT + 'electrolyzer/decomposition_electrolyzing_tuff',
+        'centrifuge/gallium_sulfide_from_naquadria_waste', GT + 'electrolyzer/decomposition_electrolyzing_gallium_sulfide',
+        'distillation_tower/naquadria_waste_separation', 'centrifuge/uelibrium_dust',
+        GT + 'electric_blast_furnace/blast_uelibrium', GT + 'vacuum_freezer/cool_hot_uelibrium_ingot'],
     'Normal material and salvage routes': [
         *(f'autoclave/{material}_seed' for material in (
             'wide_bandgap_semiconductor_grade_diamond', 'boron_doped_diamond', 'silicon_doped_diamond',

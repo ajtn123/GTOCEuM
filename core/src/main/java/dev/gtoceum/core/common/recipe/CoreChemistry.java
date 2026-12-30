@@ -243,6 +243,7 @@ public final class CoreChemistry {
             case HEAVY_PARAMAGNETIC_RESIDUES -> GTOMaterials.HeavyParamagneticResidues.getId();
             case HEAVY_FERROMAGNETIC_RESIDUES -> GTOMaterials.HeavyFerromagneticResidues.getId();
             case EXOTIC_HEAVY_RESIDUES -> GTOMaterials.ExoticHeavyResidues.getId();
+            case UELIBRIUM -> GTOMaterials.Uelibrium.getId();
             case ASTEROID_FRAGMENT -> GTOMaterials.AsteroidFragment.getId();
             case SATURN_RING_GRUNT -> GTOBlocks.SATURN_RING_GRUNT.getId();
             case MICROFOCUS_X_RAY_TUBE -> GTOItems.MICROFOCUS_X_RAY_TUBE.getId();
