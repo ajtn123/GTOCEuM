@@ -16,6 +16,8 @@ import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachin
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.MachinePortTest;
 import dev.gtoceum.core.ae.ConnectorTest;
+import dev.gtoceum.core.api.pattern.PlantRecoveryTest;
+import dev.gtoceum.core.common.chemistry.ChemicalPlantMachine;
 import dev.gtoceum.core.common.wireless.energy.WirelessEnergyInterfaceMachine;
 import dev.gtoceum.core.common.wireless.energy.WirelessReceivers;
 import net.minecraft.core.BlockPos;
@@ -23,9 +25,11 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
-/** Keep a physical ME power route and optical consumer active during the two-client reconnect test. */
+/** Keep ME power and optical computation active while a remote Plant unloads during the two-client reconnect. */
 public final class MultiplayerFactory {
     private static final int CAPACITY = 49152;
+    // Above the far connector, wholly inside the same chunk.
+    private static final BlockPos PLANT = new BlockPos(1608, 248, 1608);
     private final ServerLevel level;
     private final HPCAMachine array;
     private final NetworkSwitchMachine relay;
@@ -34,6 +38,7 @@ public final class MultiplayerFactory {
     private final Direction front;
     private final OpticalPipeBlockEntity pipe;
     private IManagedGridNode remote;
+    private ChemicalPlantMachine original;
     private int ticks, transfers, placedAt, unloadedAt, reloadedAt, loadedTicks;
     private long paid;
     private boolean verified;
@@ -85,6 +90,7 @@ public final class MultiplayerFactory {
             if (ConnectorTest.ticking(level)) {
                 ConnectorTest.place(level);
                 remote = ConnectorTest.remote(level);
+                original = PlantRecoveryTest.prepare(level, PLANT);
                 placedAt = ticks;
             }
         }
@@ -114,6 +120,9 @@ public final class MultiplayerFactory {
 
     public void disconnect() {
         if (transfers < 20) throw new IllegalStateException("Remote connector did not start");
+        // Both clients have seen the datapack reload. A must still hold its paid pressure
+        // order and B must retain its completed products behind the output restriction.
+        PlantRecoveryTest.verify(level, PLANT, false);
         unloadedAt = ticks;
         level.setChunkForced(100, 100, false);
     }
@@ -123,6 +132,10 @@ public final class MultiplayerFactory {
         if (ticks - unloadedAt > 900 && reloadedAt == 0) throw new IllegalStateException("Connector chunk stayed loaded");
         if (reloadedAt == 0 || ticks - reloadedAt < 80 || loadedTicks < 2400 || transfers < 1600) return false;
         if (paid <= 0) throw new IllegalStateException("Optical consumer received no ME energy");
+        if (!original.isRemoved() || MetaMachine.getMachine(level, PLANT) == original)
+            throw new IllegalStateException("Remote Plant did not unload with the connector");
+        PlantRecoveryTest.verify(level, PLANT, true);
+        GtoceumCore.LOGGER.info("Multiplayer Chemical Plant delivery passed after reload and reconnect");
         GtoceumCore.LOGGER.info("Multiplayer optical load passed: {} ticks at {} CWU/t, {} EU, {} connector transfers",
                 loadedTicks, CAPACITY, paid, transfers);
         verified = true;

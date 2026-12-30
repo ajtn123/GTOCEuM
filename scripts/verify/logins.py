@@ -23,6 +23,7 @@ CLIENT_RESULTS = (
 SERVER_RESULTS = (
     'Team changes, claim access, editor permissions and ME controller revocation passed',
     'Both respawns passed with Curios, Tool Belt, inventory and Corpse', 'Multiplayer optical load passed',
+    'Multiplayer Chemical Plant delivery passed after reload and reconnect',
     'Wireless restock and live crafting passed', 'Equipped cells survived datapack reload',
     'Portable cell reconnect passed')
 # Each client logs these.
