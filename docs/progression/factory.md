@@ -106,6 +106,29 @@ The plan checks machines and gates, but not every casing, cable and pipe. It doe
 | First elevator | The controller is possible at UV, a working lift at UHV. | They are separate goals. |
 | Dyson and endgame | One launch from Earth takes 6,291,456,000 EU in 200 ticks and 512 CWU/t. | Measure a real factory before changing costs. |
 
+## Checking alternate suppliers
+
+The factory follows the first supplier it can prove. A route that opens early
+can become very expensive when the demand for its products grows. To price
+the same milestones with two of the irradiated target recipes turned off,
+run this command from the pack root.
+
+```bash
+uv run scripts/dev.py audit-factory --exclude-recipe centrifuge/stainless_steel_target_base_4 --exclude-recipe centrifuge/stainless_steel_target_base_5
+```
+
+Each ID must exist in the staged pack. Excluding an electrode also excludes all
+the pairs that use it. The replay builds a new factory from empty stock under
+both yield assumptions. It writes the exclusions in the first row of
+`local/dev/factory-alternative.json` and leaves the reference ledger in place.
+The game recipes stay available to players.
+
+Look up the UHV row in each ledger. Compare the two target counts in `batches`,
+then trace the replacement through `sources` and `consumedStock`. Check both
+`eu` and `halfYieldEU`. A cheaper route can depend on a byproduct, or on a
+stockpile that cost more in an earlier stage. Check the recycling credit of
+any component that supplies a new metal before relying on those savings.
+
 ## Measuring Chemical Plants
 
 Use `verify-pack --reuse gto_plant_throughput` on a current staged pack. The

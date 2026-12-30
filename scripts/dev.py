@@ -152,7 +152,10 @@ def commands():
     command = cli.add('audit-balance', 'audit.balance:audit_balance', 'check the rules of docs/progression/balance.md')
     command.add_argument('--replay', action='store_true', help='also play the reference factory again')
     command = cli.add('audit-factory', 'audit.factory:audit_factory', 'plan a factory from the start to the end')
-    command.add_argument('--output', type=Path, metavar='FILE', help='local/dev/factory.json without it')
+    command.add_argument('--output', type=Path, metavar='FILE',
+                         help='defaults to local/dev/factory.json or factory-alternative.json with exclusions')
+    command.add_argument('--exclude-recipe', dest='excluded', action='append', metavar='ID',
+                         help='replay without this production route, repeat for more')
     command.add_argument('--eu-per-tick', dest='supply', type=number, metavar='EU', help='limit its power')
     cli.add('audit-research', 'audit.research:audit_research', "compare the tech tree with GTOCore's")
     cli.add('audit-discoveries', 'audit.discoveries:audit_discoveries', 'look for research that needs its own results')

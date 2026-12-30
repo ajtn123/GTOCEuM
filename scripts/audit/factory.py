@@ -7,7 +7,7 @@ from math import ceil
 from pathlib import Path
 
 from audit.activities import build, reactor_ports
-from audit.graph import CORE, GT, MC, constraints, quantities, resolve, tier_voltage, without_sources
+from audit.graph import CORE, GT, MC, constraints, quantities, resolve, tier_voltage, without_recipes, without_sources
 from audit.survival import milestones, require_keys
 from port import mbs
 from workspace import LOGS, ROOT
@@ -236,7 +236,7 @@ class Factory:
                 chosen = chosen[len(edge['inputs']):]
             # These two single-output jobs can use machines installed in a previous stage.
             # Check the actual selector, machine and power. No new host can fund itself.
-            if path in COPPER_LINES and not self.manual_copper and self.reserved[GT + 'lv_wiremill']:
+            if COPPER_LINES.get(path) in self.edges and not self.manual_copper and self.reserved[GT + 'lv_wiremill']:
                 path = COPPER_LINES[path]
                 replacement = self.edges[path]
                 if replacement['outputs'] != keys:
@@ -521,9 +521,30 @@ def simulate(graph, supply=None):
     return rows
 
 
-def audit_factory(output=LOGS / 'factory.json', supply=None):
+def alternative(graph, excluded):
+    """Remove whole production routes before choosing any suppliers, including pairs that need a removed half."""
+    paths = {edge['path'] for edge in graph['recipes']}
+    members = {member for pair in graph.get('cellParticipants', {}).values() for member in pair}
+    require_keys('Recipe exclusions', excluded, paths | members)
+    result = without_recipes(graph, excluded)
+    # The Plant quotes two real jobs independently of the first-producer graph. A removed
+    # recipe cannot be quoted there or counted as fitting the commissioned reactor's tanks.
+    removed = paths.difference(edge['path'] for edge in result['recipes']) | set(excluded)
+    for field in ('requirements', 'jobHosts'):
+        if field in graph:
+            result[field] = {k: v for k, v in graph[field].items() if k not in removed}
+    return result
+
+
+def audit_factory(output=None, supply=None, excluded=()):
     graph = build()
+    if excluded:
+        graph = alternative(graph, set(excluded))
+    if output is None:
+        output = LOGS / ('factory-alternative.json' if excluded else 'factory.json')
     rows = simulate(graph, supply)
+    if excluded:
+        rows[0]['excludedRecipes'] = sorted(set(excluded))
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(rows, indent=2) + '\n')

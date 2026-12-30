@@ -2,7 +2,8 @@
 import unittest
 
 from audit.factory import (DIMER, NITROGEN, PLANT, PLANT_RESEARCH, PRESSURE_PIPE, SILICA, STRUCTURES,
-                           Factory, checkpoint, itinerary, plant_shell, reactor_fluids, reactor_shell, route, supply_profile)
+                           Factory, alternative, checkpoint, itinerary, plant_shell, reactor_fluids, reactor_shell,
+                           route, supply_profile)
 from audit.graph import CORE, GT
 
 
@@ -231,6 +232,51 @@ class FactoryTest(unittest.TestCase):
         self.assertEqual(route(graph, 'LV')[0]['plate'], 'press')
         graph['stations']['press'] = [['plate']]
         self.assertEqual(route(graph, 'LV')[0]['plate'], 'source/lucky')
+
+    def test_exclusions_replay_the_remaining_suppliers_from_empty_stock(self):
+        graph = fixture()
+        graph['recipes'].append(dict(path='hammering', inputs=[['ore'], ['ore']], outputs=['plate']))
+        graph['craftingYields']['hammering'] = 1
+        other = alternative(graph, {'press'})
+        self.assertEqual(route(other, 'LV')[0]['plate'], 'hammering')
+        jobs = Factory(other).stage('box', route(other, 'LV'), {'box': 1})
+        self.assertEqual(next(job[4]['ore'] for job in jobs if job[0] == 'source/gather'), 6)
+        self.assertNotIn('press', {job[0] for job in jobs})
+        both = alternative(graph, {'press', 'hammering'})
+        with self.assertRaisesRegex(ValueError, 'missing.*box'):
+            Factory(both).stage('box', route(both, 'LV'), {'box': 1})
+        with self.assertRaisesRegex(ValueError, 'misspelled'):
+            alternative(graph, {'misspelled'})
+        self.assertIn('press', Factory(graph).edges)
+
+    def test_excluded_wiremill_cannot_replace_a_hand_craft(self):
+        graph = fixture()
+        manual = GT + 'shaped/copper_wire_single'
+        machine = GT + 'wiremill/mill_copper_wire'
+        wiremill = GT + 'lv_wiremill'
+        graph['items'].add(wiremill)
+        graph['sources']['gather']['outputs'].append(wiremill)
+        for path in (manual, machine):
+            graph['recipes'].append(dict(path=path, inputs=[['ore']], outputs=['plate']))
+            graph['craftingYields'][path] = 1
+        for excluded, expected in (({'press'}, machine), ({'press', machine}, manual)):
+            other = alternative(graph, excluded)
+            factory = Factory(other)
+            factory.stock[wiremill] = factory.reserved[wiremill] = 1
+            jobs = factory.stage('wire', route(other, 'LV'), {'plate': 1})
+            self.assertEqual({job[0] for job in jobs}, {expected, 'source/gather'})
+
+    def test_exclusions_remove_paired_inputs_and_plant_quotes(self):
+        graph = fixture()
+        graph['cellParticipants'] = {'press': ('positive', 'negative')}
+        graph['jobHosts'] = {'press': {'reactor/lined'}}
+        other = alternative(graph, {'positive'})
+        self.assertNotIn('press', Factory(other).edges)
+        self.assertNotIn('plate', route(other, 'LV')[0])
+        self.assertEqual(other['jobHosts'], {})
+        graph = alternative(plant_graph(), {DIMER})
+        with self.assertRaisesRegex(ValueError, 'Chemical Plant charges missing'):
+            checkpoint(Factory(graph), 'LuV', route(graph, 'LuV'), {PLANT: 1})
 
     def test_income_threshold_requires_both_samples(self):
         graph = fixture()
