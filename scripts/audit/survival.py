@@ -360,6 +360,31 @@ def check_first_chemistry(graph):
     })
 
 
+BLACKLIGHT_JOBS = (
+    'chemical_reactor/benzyl_chloride',
+    'chemical_reactor/krypton_difluoride',
+    'large_chemical_reactor/benzyl_chloride',
+    'large_chemical_reactor/krypton_difluoride',
+    'large_chemical_reactor/tempo',
+    'polymerization_reactor/polyacrylamide',
+    'large_chemical_reactor/benzylamine',
+    'large_chemical_reactor/all_vanadium_energy_release_anode',
+    'large_chemical_reactor/hydrogen_vanadium_energy_release_cathode',
+)
+
+
+def check_blacklight(graph):
+    """Prove the LuV spring and its users without the old europium credit for a tungsten frame."""
+    without_casings = without_recipes(graph, {
+        GT + 'arc_furnace/arc_sturdy_machine_casing', GT + 'macerator/macerate_sturdy_machine_casing'})
+    known, done = solve(without_casings, 'LuV')
+    require_keys('LuV Blacklight parts', group(GT, 'europium_ingot europium_spring blacklight'), known)
+    require_keys('LuV Blacklight supply', [
+        GT + 'fusion_reactor/neodymium_and_hydrogen_to_europium_plasma',
+        GT + 'fluid_solidifier/solidify_europium_to_ingot', GT + 'shaped/blacklight'], done)
+    require_keys('LuV Blacklight chemistry', BLACKLIGHT_JOBS, done)
+
+
 AMPROSIUM_JOBS = (
     'gtceu:mixer/ruthenium_trinium_americium_neutronate',
     'chemical_vapor_deposition/ce_ox_poly_dopamine_reinforced_polytetrafluoroethylene_foil',
@@ -389,6 +414,7 @@ def check_routes(graph, base, completed):
     for label, jobs in JOBS.items():
         require_keys(label, jobs, completed)
     check_first_chemistry(graph)
+    check_blacklight(graph)
     check_amprosium(graph)
     for namespace, minerals in PROCESS_ORES.items():
         require_keys('Process-only ore materials', (namespace + name + '_dust' for name in minerals), base)

@@ -24,6 +24,21 @@ lines, the HV route to PTFE and the first 17,690 K coils. Six charges use Ampros
 before any Neutronium can be recovered. The audit withholds all Neutronium dust,
 tiny dust, plates, ingots and melt for this last check.
 
+The Blacklight needs a europium spring. The Reaction Furnace can make europium
+dust by EV, but the pack sets its [blast temperature](../../core/src/main/java/dev/gtoceum/core/common/data/material/GTMaterialExtend.java)
+to 9,602 K. At LuV, fuse neodymium and hydrogen, cast the europium into an ingot
+and make a long rod for the Bender. The [field test](../core/ores.md#field-clues)
+in the Mineralogy chapter uses this same item.
+
+Keep the Blacklight for benzyl chloride, krypton difluoride, TEMPO and
+polyacrylamide. Benzylamine needs the benzyl chloride. The all-vanadium
+anode and hydrogen-vanadium cathode both need TEMPO.
+
+The [LuV check](../../scripts/audit/survival.py) disables both recyclers for
+the sturdy machine casing. Its frame is tungsten. The check requires the
+fusion and casting steps, the Blacklight craft, all seven jobs and the two
+large reactor copies. It keeps the first supply independent of casing scrap.
+
 Electroplating and flow-cell charging require two compatible electrodes. The export
 asks the controller's pairing code for the scaled inputs, joint products, voltage and
 duration of each valid membrane choice. A half recipe can satisfy a milestone only

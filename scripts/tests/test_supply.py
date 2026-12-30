@@ -6,7 +6,8 @@ from audit.activities import reactor_ports, reactor_vessels, research
 from audit.graph import CORE, GT, bill, resolve
 from audit.supply import source_sets
 from audit.survival import (
-    AMPROSIUM_JOBS, check_amprosium, check_first_chemistry, check_inputs, milestones, solve, unresolved_core)
+    AMPROSIUM_JOBS, BLACKLIGHT_JOBS, check_amprosium, check_blacklight, check_first_chemistry, check_inputs,
+    milestones, solve, unresolved_core)
 
 
 def research_graph():
@@ -94,6 +95,36 @@ class SupplyTest(unittest.TestCase):
         graph['requirements'][make['path']]['voltage'] = 1920
         with self.assertRaisesRegex(ValueError, 'HV chemistry'):
             check_first_chemistry(graph)
+
+    def test_blacklight_has_a_luv_supply_without_casing_scrap(self):
+        metal, ingot = 'fluid/gtceu:europium', GT + 'europium_ingot'
+        spring, lamp = GT + 'europium_spring', GT + 'blacklight'
+        fusion = GT + 'fusion_reactor/neodymium_and_hydrogen_to_europium_plasma'
+        solidifier = GT + 'fluid_solidifier/solidify_europium_to_ingot'
+        jobs = [dict(path=path, inputs=[[lamp]], outputs=['result/' + path]) for path in BLACKLIGHT_JOBS]
+        graph = dict(environment=['feed'], requirements={}, research={}, sources={
+            'fusion_feed': dict(inputs=[], outputs=['plasma'], voltage=30720)}, recipes=[
+                dict(path=fusion, inputs=[['plasma']], outputs=[metal]),
+                dict(path=solidifier, inputs=[[metal]], outputs=[ingot]),
+                dict(path='spring', inputs=[[ingot]], outputs=[spring]),
+                dict(path=GT + 'shaped/blacklight', inputs=[[spring]], outputs=[lamp]), *jobs])
+        check_blacklight(graph)
+        for job in jobs:
+            with self.subTest(job['path']), self.assertRaisesRegex(ValueError, 'LuV Blacklight chemistry'):
+                check_blacklight(dict(graph, recipes=[r for r in graph['recipes'] if r is not job]))
+        # A different source of melt must not hide a missing fusion job.
+        bypass = dict(graph, environment=['feed', metal], recipes=graph['recipes'][1:])
+        self.assertIn(lamp, solve(bypass, 'LuV')[0])
+        with self.assertRaisesRegex(ValueError, 'LuV Blacklight supply'):
+            check_blacklight(bypass)
+        # A late fusion feed plus either stale recycler can fool an unrestricted reachability check.
+        graph['sources']['fusion_feed']['voltage'] = 122880
+        for method in ('arc_furnace/arc_', 'macerator/macerate_'):
+            scrap = dict(path=GT + method + 'sturdy_machine_casing', inputs=[['feed']], outputs=[ingot])
+            shortcut = dict(graph, recipes=[*graph['recipes'], scrap])
+            self.assertIn(lamp, solve(shortcut, 'LuV')[0])
+            with self.subTest(method), self.assertRaisesRegex(ValueError, 'LuV Blacklight parts'):
+                check_blacklight(shortcut)
 
     def test_amprosium_jobs_and_hot_coils_cannot_depend_on_recycled_neutronium(self):
         early = CORE + 'amprosium_dust'
