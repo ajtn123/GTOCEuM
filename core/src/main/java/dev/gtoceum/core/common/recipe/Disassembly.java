@@ -3,14 +3,18 @@
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes: Derive from active recipes after removals. Reject ambiguous, decorated and chance outputs.
+// Cap scanner upgrades at the hardware also used in the hand craft.
 package dev.gtoceum.core.common.recipe;
 
+import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.item.MetaMachineItem;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.content.Content;
 import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
+import com.gregtechceu.gtceu.common.data.GTItems;
+import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.common.data.GTOItems;
@@ -126,6 +130,17 @@ public final class Disassembly {
                 recovered = still;
             }
             if (!recovered.isEmpty()) fluids.add(recovered);
+        }
+        // The two scanner upgrades also have shaped recipes. Neither hand craft
+        // spends another scanner, mainframes or solder. The UHV instruments match.
+        // Tagged cable inputs follow the usual rule for non-circuit tags above.
+        if (item == GTMachines.SCANNER[GTValues.UV].asItem()) {
+            parts.removeIf(part -> !part.is(GTMachines.HULL[GTValues.UV].asItem()));
+            fluids.clear();
+        } else if (item == GTMachines.SCANNER[GTValues.UHV].asItem()) {
+            parts.removeIf(part -> !part.is(GTMachines.HULL[GTValues.UHV].asItem()) &&
+                    !part.is(GTItems.SENSOR_UHV.asItem()) && !part.is(GTItems.EMITTER_UHV.asItem()));
+            fluids.clear();
         }
         if (parts.size() > 16 || fluids.size() > 4 || parts.isEmpty() && fluids.isEmpty()) return null;
         var id = BuiltInRegistries.ITEM.getKey(item);

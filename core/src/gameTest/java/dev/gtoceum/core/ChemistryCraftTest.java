@@ -48,6 +48,8 @@ final class ChemistryCraftTest {
     static void check(GameTestHelper h) {
         large(h);
         cleaningHatches(h);
+        scanner(h, GTValues.UV, "upgrade_zpm_scanner");
+        scanner(h, GTValues.UHV, "upgrade_uv_scanner");
         hand(h, "gas_compressor", MultiBlockG.GAS_COMPRESSOR.asStack());
         hand(h, "reaction_furnace", MultiBlockB.REACTION_FURNACE.asStack());
         hand(h, "liquefaction_furnace", MultiBlockB.LIQUEFACTION_FURNACE.asStack());
@@ -67,6 +69,46 @@ final class ChemistryCraftTest {
             if (entry == null) continue;
             int tier = entry.get().getTier();
             check(h, tier, entry.asStack(), (ItemStack) MOTOR.get(tier), PIPE_REACTOR.get(tier));
+        }
+    }
+
+    private static void scanner(GameTestHelper h, int tier, String upgrade) {
+        var scanner = GTMachines.SCANNER[tier].asStack();
+        var id = BuiltInRegistries.ITEM.getKey(scanner.getItem());
+        var shaped = h.getLevel().recipeAccess().recipeMap()
+                .byKey(ResourceKey.create(Registries.RECIPE, id.withPrefix("shaped/")));
+        h.assertTrue(shaped != null && shaped.value() instanceof ShapedRecipe, "Missing hand craft for " + id);
+        var slots = ((ShapedRecipe) shaped.value()).getIngredients();
+        var job = ChemistryCatalogTest.recipe(h, GTRecipeTypes.ASSEMBLER_RECIPES, GtoceumCore.id("assembler/" + upgrade));
+        var inputs = RecipeHelper.getInputItems(job);
+        h.assertTrue(ItemStack.matches(RecipeHelper.getOutputItems(job).getFirst(), scanner)
+                        && inputs.size() == 6 && inputs.getFirst().is(GTMachines.SCANNER[tier - 1].asItem())
+                        && inputs.getFirst().getCount() == 2 && inputs.get(5).getCount() == 2
+                        && slots.get(3).orElseThrow().test(inputs.get(5)) && slots.get(5).orElseThrow().test(inputs.get(5))
+                        && slots.get(4).orElseThrow().test(inputs.get(1))
+                        && slots.get(7).orElseThrow().test(inputs.get(2)) == (tier == GTValues.UHV)
+                        && slots.get(1).orElseThrow().test(inputs.get(3)) == (tier == GTValues.UHV),
+                "Scanner hardware changed, recheck common refunds for " + id);
+        var type = GTORecipeTypes.DISASSEMBLY_RECIPES;
+        var reverse = ChemistryCatalogTest.recipe(h, type,
+                GtoceumCore.id(type.get().id.getPath() + "/gtceu/" + id.getPath()));
+        var parts = RecipeHelper.getOutputItems(reverse);
+        var expected = tier == GTValues.UV ? List.of(inputs.get(1)) : inputs.subList(1, 4);
+        h.assertTrue(RecipeHelper.getOutputFluids(reverse).isEmpty() && parts.size() == expected.size() &&
+                        expected.stream().allMatch(part -> parts.stream().anyMatch(item -> ItemStack.matches(part, item))),
+                "Dismantling " + id + " must only recover components used by both construction paths");
+        if (tier != GTValues.UV) return;
+        var bill = VanillaRecipeHelper.getRecyclingIngredients(1, "WHW", 'W', inputs.get(5), 'H', inputs.get(1));
+        var credit = ItemMaterialData.getMaterialInfo(scanner.getItem());
+        h.assertTrue(credit != null && !credit.getMaterials().isEmpty() && credit.getMaterials().stream().allMatch(stack ->
+                        bill.getMaterials().stream().anyMatch(max -> stack.material() == max.material() && stack.amount() <= max.amount())),
+                "A UV scanner must only recycle into its hull and two cables");
+        var arc = ChemistryCatalogTest.recipe(h, GTRecipeTypes.ARC_FURNACE_RECIPES, GTCEu.id("arc_furnace/arc_uv_scanner"));
+        var grind = ChemistryCatalogTest.recipe(h, GTRecipeTypes.MACERATOR_RECIPES, GTCEu.id("macerator/macerate_uv_scanner"));
+        for (var scrap : List.of(arc, grind)) {
+            h.assertTrue(RecipeHelper.getOutputItems(scrap).stream().noneMatch(output ->
+                            ChemicalHelper.getMaterialStack(output).material() == GTMaterials.Americium.value()),
+                    "ZPM instruments must not supply americium through " + scrap.id);
         }
     }
 

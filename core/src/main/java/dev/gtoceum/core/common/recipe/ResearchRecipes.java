@@ -5,9 +5,11 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes: port the data bank, scanning station and circuit gates with team conditions, add scanner upgrades
 // and complete the normal crystal component chain with the Modern recipe builder.
+// Only credit UV scanner materials shared by its hand craft and early upgrade.
 package dev.gtoceum.core.common.recipe;
 
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.data.chemical.material.ItemMaterialData;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
@@ -17,6 +19,8 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.machines.GTMultiMachines;
 import com.gregtechceu.gtceu.common.data.machines.GTResearchMachines;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
+import com.gregtechceu.gtceu.data.recipe.GTCraftingComponents;
+import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.api.research.ResearchNode;
 import dev.gtoceum.core.common.data.GTOItems;
@@ -50,6 +54,11 @@ public final class ResearchRecipes {
                 .inputFluids(GTOMaterials.Indalloy140, 1152)
                 .outputItems(GTMachines.SCANNER[GTValues.UV].asItem())
                 .duration(1200).EUt(GTValues.VA[GTValues.ZPM]).save(CoreRecipes.output());
+        // Both paths use the same hull and cables. Only the hand craft pays for UV
+        // instruments, whose americium used to come back even from the ZPM upgrade.
+        ItemMaterialData.registerMaterialInfo(GTMachines.SCANNER[GTValues.UV].asItem(),
+                VanillaRecipeHelper.getRecyclingIngredients(1, "WHW",
+                        'W', GTCraftingComponents.CABLE.get(GTValues.UV), 'H', GTMachines.HULL[GTValues.UV].asItem()));
         // A first optics or heart-cluster scan exceeds UV. The normal UHV scanner takes UEV
         // circuits whose own research requires those scans. Retain UHV hardware and scan costs.
         assembler.recipeBuilder(CoreRecipes.id("upgrade_uv_scanner"))
