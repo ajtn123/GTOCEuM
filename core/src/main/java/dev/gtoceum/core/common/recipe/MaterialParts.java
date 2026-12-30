@@ -8,37 +8,38 @@
 // Changes: Resolve registered parts on reload. Reserve circuit 5 for bases before superconductor finishing.
 // Lathe gem-less lens materials, as GTO does, since Modern only lathes gems.
 // Declare unused rotor ions in the existing spent bath without adding a separate output.
-// Catalyst assembly now belongs to the shared Chemistry catalog.
+// Catalyst assembly belongs to the shared Chemistry catalog. Declare diamond, MXene and rotor programs as special reactions.
 package dev.gtoceum.core.common.recipe;
 
+import cc.aoii.chemistry.electrochemistry.ElectrolyteType;
+import cc.aoii.chemistry.electrochemistry.IonTransfer;
+import cc.aoii.chemistry.electrochemistry.Ions;
+import cc.aoii.chemistry.electrochemistry.PairedReaction;
+import cc.aoii.chemistry.reaction.SpecialReaction.Process;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
-import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags;
+import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
-import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTItems;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.item.behavior.CoatedTurbineRotorBehaviour;
 import com.gregtechceu.gtceu.common.item.behavior.TurbineRotorBehaviour;
 import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
 import dev.gtoceum.core.api.data.material.GTOMaterialFlags;
 import dev.gtoceum.core.api.data.material.MaterialExtras;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
-import cc.aoii.chemistry.electrochemistry.ElectrolyteType;
-import cc.aoii.chemistry.electrochemistry.HalfReaction;
-import cc.aoii.chemistry.electrochemistry.IonAmount;
-import cc.aoii.chemistry.electrochemistry.Ions;
-import cc.aoii.chemistry.electrochemistry.PairedReaction;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
 import dev.gtoceum.core.data.recipe.processing.CompositeMaterialsProcessing;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 
+import static cc.aoii.chemistry.recipe.SpecialRecipe.special;
 import static dev.gtoceum.core.api.data.tag.GTOTagPrefix.*;
 import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
 
@@ -116,23 +117,29 @@ public final class MaterialParts {
                 .inputFluids(GTMaterials.Hydrogen, 1000).inputFluids(GTMaterials.Deuterium, 1000)
                 .outputFluids(GTOMaterials.HydrogenDeuterium.getFluid(1000))
                 .circuitMeta(2).duration(160).EUt(GTValues.VA[GTValues.EV]).save(CoreRecipes.output());
-        CRYSTALLIZATION_RECIPES.recipeBuilder(CoreRecipes.id("semiconductor_diamond"))
-                .inputItems(TagPrefix.gemExquisite, GTMaterials.Diamond)
-                .inputItems(CRYSTAL_SEED, GTMaterials.Diamond)
-                .inputFluids(GTMaterials.Hydrogen, 1000).inputFluids(GTMaterials.Helium, 1000)
-                .outputItems(TagPrefix.gemExquisite, GTOMaterials.WideBandgapSemiconductorGradeDiamond)
-                .blastFurnaceTemp(5200).duration(6000).EUt(GTValues.VA[GTValues.IV]).save(CoreRecipes.output());
+        special(Process.CRYSTAL_GROWTH, CRYSTALLIZATION_RECIPES,
+                CoreRecipes.id("semiconductor_diamond"), 6000, GTValues.VA[GTValues.IV])
+                .feed(TagPrefix.gemExquisite, GTMaterials.Diamond)
+                .feed(CRYSTAL_SEED, GTMaterials.Diamond)
+                .feedFluid(GTMaterials.Hydrogen, 1000)
+                .feedFluid(GTMaterials.Helium, 1000)
+                .yieldItem(TagPrefix.gemExquisite, GTOMaterials.WideBandgapSemiconductorGradeDiamond)
+                .kelvin(5200)
+                .register(CoreRecipes.output());
         dope(GTMaterials.Boron.get(), GTOMaterials.BoronDopedDiamond.get());
         dope(GTMaterials.Phosphorus.get(), GTOMaterials.PhosphorusDopedDiamond.get());
         dope(GTMaterials.Silicon.get(), GTOMaterials.SiliconDopedDiamond.get());
     }
 
     private static void dope(Material dopant, Material product) {
-        CRYSTALLIZATION_RECIPES.recipeBuilder(CoreRecipes.id(product.getName()))
-                .inputItems(TagPrefix.gemExquisite, GTOMaterials.WideBandgapSemiconductorGradeDiamond)
-                .inputItems(TagPrefix.dustTiny, dopant).inputFluids(GTMaterials.Helium, 1000)
-                .outputItems(TagPrefix.gemExquisite, product)
-                .blastFurnaceTemp(5200).duration(1200).EUt(GTValues.VA[GTValues.IV]).save(CoreRecipes.output());
+        special(Process.CRYSTAL_GROWTH, CRYSTALLIZATION_RECIPES,
+                CoreRecipes.id(product.getName()), 1200, GTValues.VA[GTValues.IV])
+                .feed(TagPrefix.gemExquisite, GTOMaterials.WideBandgapSemiconductorGradeDiamond)
+                .feed(TagPrefix.dustTiny, dopant)
+                .feedFluid(GTMaterials.Helium, 1000)
+                .yieldItem(TagPrefix.gemExquisite, product)
+                .kelvin(5200)
+                .register(CoreRecipes.output());
     }
 
     private static void crystallization(Material material, int mass) {
@@ -168,15 +175,15 @@ public final class MaterialParts {
                 boolean magic = coat.hasFlag(MaterialFlags.MAGICAL);
                 var electrolyte = magic ? GTOMaterials.PhantomicElectrolyteBuffer : GTOMaterials.ChromicAcid;
                 var waste = magic ? GTOMaterials.Aether : GTOMaterials.ChromicAcidWaste;
-                ELECTROPLATING_RECIPES.recipeBuilder(CoreRecipes.id(
-                                "electroplate_" + base.getName() + "_" + coat.getName() + "_turbine_rotor"))
-                        .addData(HalfReaction.KEY, HalfReaction.encode(ElectrolyteType.WATER, new IonAmount(Ions.ANIMIUM, 2)))
-                        .addData(PairedReaction.SPENT_ROTOR_BATH, BuiltInRegistries.FLUID.getKey(waste.getFluid()).toString())
-                        .inputItems(DataComponentIngredient.of(true, plain)).inputItems(plates)
-                        .inputFluids(GTMaterials.DistilledWater, 1000).inputFluids(electrolyte, 250)
-                        .outputItems(coated).outputFluids(waste.getFluid(1000))
-                        .duration((int) Math.max(1, coat.getMass() * 16 + base.getMass() * 8))
-                        .EUt(480).save(CoreRecipes.output());
+                special(Process.ELECTRODE, ELECTROPLATING_RECIPES,
+                                CoreRecipes.id("electroplate_" + base.getName() + "_" + coat.getName() + "_turbine_rotor"),
+                                (int) Math.max(1, coat.getMass() * 16 + base.getMass() * 8), 480)
+                        .half(IonTransfer.supply(ElectrolyteType.WATER, Ions.ANIMIUM, 2))
+                        .parameter(PairedReaction.SPENT_ROTOR_BATH, BuiltInRegistries.FLUID.getKey(waste.getFluid()).toString())
+                        .feed(DataComponentIngredient.of(true, plain)).feed(plates)
+                        .feedFluid(GTMaterials.DistilledWater, 1000).feedFluid(electrolyte, 250)
+                        .yieldItem(coated).yieldFluid(waste.getFluid(1000))
+                        .register(CoreRecipes.output());
             }
         }
     }
@@ -204,17 +211,24 @@ public final class MaterialParts {
 
     private static void mxene(Material material, int mass) {
         int temp = Math.max(3700 + 10 * mass, material.getBlastTemperature());
-        CRYSTALLIZATION_RECIPES.recipeBuilder(CoreRecipes.id("mxene_precursor_" + material.getName()))
-                .inputItems(TagPrefix.dust, material, 4).inputItems(TagPrefix.dustTiny, material, 16)
-                .outputItems(ALUMINIUM_CONTAINED_MXENE_PRECURSOR, material)
-                .inputFluids(temp >= 5000 ? GTMaterials.Gallium : GTMaterials.Aluminium, 288)
-                .inputFluids(GTOMaterials.HighPressureArgon, 1000)
-                .EUt(128).blastFurnaceTemp(temp).duration(2400).save(CoreRecipes.output());
-        REACTION_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("mxene_etching_" + material.getName()))
-                .inputItems(ALUMINIUM_CONTAINED_MXENE_PRECURSOR, material)
-                .inputItems(TagPrefix.dust, GTOMaterials.SodiumFluoride, 8).outputItems(MXENE, material)
-                .inputFluids(GTMaterials.HydrofluoricAcid, 13000).outputFluids(GTOMaterials.DiluteHydrofluoricAcid.getFluid(13000))
-                .EUt(555).blastFurnaceTemp(temp - 2000).duration(20 * mass + 10).save(CoreRecipes.output());
+        special(Process.CRYSTAL_GROWTH, CRYSTALLIZATION_RECIPES,
+                CoreRecipes.id("mxene_precursor_" + material.getName()), 2400, 128)
+                .feed(TagPrefix.dust, material, 4)
+                .feed(TagPrefix.dustTiny, material, 16)
+                .yieldItem(ALUMINIUM_CONTAINED_MXENE_PRECURSOR, material)
+                .feedFluid(temp >= 5000 ? GTMaterials.Gallium : GTMaterials.Aluminium, 288)
+                .feedFluid(GTOMaterials.HighPressureArgon, 1000)
+                .kelvin(temp)
+                .register(CoreRecipes.output());
+        special(Process.FURNACE_TREATMENT, REACTION_FURNACE_RECIPES,
+                CoreRecipes.id("mxene_etching_" + material.getName()), 20 * mass + 10, 555)
+                .feed(ALUMINIUM_CONTAINED_MXENE_PRECURSOR, material)
+                .feed(TagPrefix.dust, GTOMaterials.SodiumFluoride, 8)
+                .yieldItem(MXENE, material)
+                .feedFluid(GTMaterials.HydrofluoricAcid, 13000)
+                .yieldFluid(GTOMaterials.DiluteHydrofluoricAcid.getFluid(13000))
+                .kelvin(temp - 2000)
+                .register(CoreRecipes.output());
     }
 
     // Modern lathes only gems into lenses. GTO also turns the plates of gem-less glasses into lenses.

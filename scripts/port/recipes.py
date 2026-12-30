@@ -9,11 +9,11 @@ back what compiles by then.
 import re
 from functools import cache
 
-from port import chemical_equipment, magic, magic_recipes, research
+from port import chemical_equipment, chemical_specials, magic, magic_recipes, research
 from port.chemistry import RETIRED_LOADERS, bind_fluids, bind_processes, tidy_process
 from port.common import CORE_JAVA, GREGTECH_JAVA, GTO_JAVA, header
 from port.java import Source, mask, tidy_imports
-from port.javac import Classes, Omission, Ported, by_reason, compile_and_leave_out
+from port.javac import Classes, Omission, Ported, by_reason, compile_and_leave_out, compile_errors
 from port.recipe_rewrites import MOD_NAME, PACK_MODS, convert, missing_mod
 from workspace import ROOT, write_changed
 
@@ -190,6 +190,8 @@ public final class CoreRecipeLoader {{
 def finish(file):
     """The final text of a converted loader, with its license header."""
     changes = list(CHANGES)
+    if file.source in chemical_specials.SOURCES:
+        changes.append('Declare special chemistry through GregTech Chemistry after resolving installed ingredients.')
     if file.source == 'MachineRecipe.java':
         changes.append('Delegate the ULV Chemical Reactor crafts to GregTech Chemistry.')
     if file.source in chemical_equipment.COMPONENTS or file.source == 'classified/Vanilla.java':
@@ -267,7 +269,20 @@ def port():
                           if omission.kind != 'copy' or omission.description not in recipes]
         file.text = finish(file)
         omissions += [(file.source, omission) for omission in file.omissions]
-    files = {file.path: file.text for file in ported + own}
+    # Ownership is decided on the complete installed statements. Missing dependencies must not
+    # silently turn a reviewed declaration into an omission in the next compilation pass.
+    # Some magic loaders are required in full and are kept in own, outside the omission pass.
+    complete = ported + own
+    if missing := chemical_specials.SOURCES.keys() - {file.source for file in complete}:
+        raise ValueError(f'Missing special chemistry loaders: {sorted(missing)}')
+    for file in complete:
+        file.text = chemical_specials.declare(file.source, file.text)
+    if errors := compile_errors(complete):
+        file = next(iter(errors))
+        position, message = errors[file][0]
+        line = file.text.count('\n', 0, position) + 1
+        raise ValueError(f'Final recipe compilation failed in {file.source}:{line}: {message}')
+    files = {file.path: file.text for file in complete}
     for path in set(OUT.rglob('*.java')) - files.keys():
         path.unlink()
     for path, text in files.items():

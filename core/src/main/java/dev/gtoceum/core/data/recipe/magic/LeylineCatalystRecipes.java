@@ -6,8 +6,10 @@
 // routes are ported; the shard, waste and inactive-dust recycling waits for the refining line that yields them.
 package dev.gtoceum.core.data.recipe.magic;
 
+import cc.aoii.chemistry.reaction.SpecialReaction.Process;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 
+import static cc.aoii.chemistry.recipe.SpecialRecipe.special;
 import static com.gregtechceu.gtceu.api.GTValues.*;
 import static com.gregtechceu.gtceu.api.data.tag.TagPrefix.dust;
 import static com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys.LIQUID;
@@ -24,28 +26,26 @@ public final class LeylineCatalystRecipes {
     private LeylineCatalystRecipes() {}
 
     public static void init() {
-        REACTION_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("star_vein_fusion"))
-                .inputItems(dust, StarBloodCrystal)
-                .inputItems(SOUL_SHADOW_DUST)
-                .inputItems(MANA_CRYSTAL)
-                .inputFluids(TheWaterFromTheWellOfWisdom, 3000)
-                .outputFluids(StarVeinFusion.getFluid(3200))
-                .outputItems(dust, FusionResidue)
-                .blastFurnaceTemp(4200)
-                .duration(8000)
-                .EUt(VA[LV])
-                .save(CoreRecipes.output());
+        special(Process.FURNACE_TREATMENT, REACTION_FURNACE_RECIPES,
+                CoreRecipes.id("star_vein_fusion"), 8000, VA[LV])
+                .feed(dust, StarBloodCrystal)
+                .feed(SOUL_SHADOW_DUST)
+                .feed(MANA_CRYSTAL)
+                .feedFluid(TheWaterFromTheWellOfWisdom, 3000)
+                .yieldFluid(StarVeinFusion.getFluid(3200))
+                .yieldItem(dust, FusionResidue)
+                .kelvin(4200)
+                .register(CoreRecipes.output());
 
-        ARC_GENERATOR_RECIPES.recipeBuilder(CoreRecipes.id("star_vein_fusion"))
-                .inputItems(dust, SoulJadeCrystal)
-                .inputItems(BONE_ASH_GRANULE)
-                .inputFluids(TheWaterFromTheWellOfWisdom, 1800)
-                .inputFluids(Mana.getFluid(LIQUID, 500))
-                .outputFluids(SoulThoughtHarmony.getFluid(2200))
-                .outputItems(dust, HarmonyResidue)
-                .duration(8000)
-                .EUt(VA[LV])
-                .save(CoreRecipes.output());
+        special(Process.ARC_TREATMENT, ARC_GENERATOR_RECIPES,
+                CoreRecipes.id("star_vein_fusion"), 8000, VA[LV])
+                .feed(dust, SoulJadeCrystal)
+                .feed(BONE_ASH_GRANULE)
+                .feedFluid(TheWaterFromTheWellOfWisdom, 1800)
+                .feed(Mana.getFluid(LIQUID, 500))
+                .yieldFluid(SoulThoughtHarmony.getFluid(2200))
+                .yieldItem(dust, HarmonyResidue)
+                .register(CoreRecipes.output());
 
         INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("remnant_erosion_activate"))
                 .inputItems(dust, RemnantSpiritStone)
@@ -58,25 +58,23 @@ public final class LeylineCatalystRecipes {
                 .EUt(VA[LV])
                 .save(CoreRecipes.output());
 
-        REACTION_FURNACE_RECIPES.recipeBuilder(CoreRecipes.id("star_vein_base"))
-                .inputItems(dust, StarBloodCrystal, 3)
-                .inputItems(STAR_DEBRIS_SAND, 2)
-                .inputFluids(TheWaterFromTheWellOfWisdom, 2500)
-                .inputFluids(Mana.getFluid(LIQUID, 500))
-                .outputFluids(StarVeinBase.getFluid(2000))
-                .blastFurnaceTemp(3800)
-                .duration(1000)
-                .EUt(VA[HV])
-                .save(CoreRecipes.output());
+        special(Process.FURNACE_TREATMENT, REACTION_FURNACE_RECIPES,
+                CoreRecipes.id("star_vein_base"), 1000, VA[HV])
+                .feed(dust, StarBloodCrystal, 3)
+                .feed(STAR_DEBRIS_SAND, 2)
+                .feedFluid(TheWaterFromTheWellOfWisdom, 2500)
+                .feed(Mana.getFluid(LIQUID, 500))
+                .yieldFluid(StarVeinBase.getFluid(2000))
+                .kelvin(3800)
+                .register(CoreRecipes.output());
 
-        DIGESTION_TREATMENT_RECIPES.recipeBuilder(CoreRecipes.id("star_vein_active"))
-                .inputItems(VEIN_BLOOD_MUCUS)
-                .inputFluids(StarVeinBase, 2000)
-                .outputFluids(StarVeinActive.getFluid(1800))
-                .blastFurnaceTemp(4200)
-                .duration(6000)
-                .EUt(VA[MV])
-                .save(CoreRecipes.output());
+        special(Process.LEACHING, DIGESTION_TREATMENT_RECIPES,
+                CoreRecipes.id("star_vein_active"), 6000, VA[MV])
+                .feed(VEIN_BLOOD_MUCUS)
+                .feedFluid(StarVeinBase, 2000)
+                .yieldFluid(StarVeinActive.getFluid(1800))
+                .kelvin(4200)
+                .register(CoreRecipes.output());
 
         CHEMICAL_RECIPES.recipeBuilder(CoreRecipes.id("star_vein_catalyst_precursor"))
                 .inputItems(MANA_CRYSTAL)

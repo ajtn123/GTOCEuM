@@ -28,7 +28,7 @@ final class RouteExport<D> {
     record Gates(Integer selector, Integer temperature, List<Set<String>> stations) {}
     private record Generator(List<Amount> inputs, long euPerTick, int duration) {}
     private record Route<D>(Requirements recipe, Gates gates, List<JsonObject> conditions,
-                            String reaction, String direction, boolean steel, boolean towerOnly,
+                            String reaction, String direction, String special, boolean steel, boolean towerOnly,
                             boolean waitForOutputs, boolean indexed, Long convertedEnergy, Long outputEUPerTick,
                             D design) {}
 
@@ -125,7 +125,8 @@ final class RouteExport<D> {
         // publishes the category entry only after successful insertion.
         boolean indexed = gt.getType().getRecipesInCategory(gt.recipeCategory).contains(gt);
         routes.put(path, new Route<>(recipe, gates, conditions, gt.data.getStringOr("chemistry_reaction", ""),
-                gt.data.getStringOr("chemistry_direction", ""), gt.data.getBooleanOr("chemistry_steel", false),
+                gt.data.getStringOr("chemistry_direction", ""), gt.data.getString("chemistry_special").orElse(null),
+                gt.data.getBooleanOr("chemistry_steel", false),
                 gt.data.getBooleanOr("disable_distillery", false), gt.data.getBooleanOr(GTRecipe.WAIT_FOR_OUTPUTS, false),
                 indexed, converted == 0 ? null : converted, generated == 0 ? null : generated, design));
     }

@@ -124,6 +124,13 @@ def check_profile(data, chemistry):
             raise ValueError(f'No host for {path}')
         return row
 
+    def special(path, process):
+        row = job(path)
+        if (row.get('reaction') != 'special/' + path.split(':', 1)[1] or row.get('direction') != 'forward'
+                or row.get('special') != process or row['recipe']['machine'].split(':')[-1] != path.split('/')[0].split(':')[-1]):
+            raise ValueError(f'Expected a {process} special reaction for {path}')
+        return row
+
     if chemistry:
         # Core alone supplies the silver solution and the amber gold bath. A GT-generated split
         # would treat each bucket of dilute premix as an entire charge of precious metals.
@@ -186,7 +193,12 @@ def check_profile(data, chemistry):
                 or amounts(source['recipe']['outputs']) != [(bath, 100)] or not held
                 or held[0]['choices'] != [bath] or held[0]['quantity'] != 1000 or held[0]['chance']):
             raise ValueError('Ten coke charges must prime the reusable peroxide bath')
-        electrode = job(CHEM + 'electrochemical_deposition/titanium_nanotube_precursor')
+        special(GT + 'brewery/biomass_from_sapling', 'brewing')
+        apple = special(GT + 'chemical_reactor/golden_apple', 'workpiece')
+        copy = apple.get('copies', {}).get(GT + 'large_chemical_reactor/golden_apple', {})
+        if (copy.get('special'), copy.get('reaction')) != ('workpiece', apple['reaction']):
+            raise ValueError('The large golden apple copy must retain its workpiece declaration')
+        electrode = special(CHEM + 'electrochemical_deposition/titanium_nanotube_precursor', 'electrode')
         foils = electrode['recipe']['inputs'][:2]
         if (amounts(foils[:1]) != [(GT + 'titanium_foil', 16)] or len(foils) != 2
                 or foils[1]['choices'] != [GT + 'platinum_foil'] or foils[1]['quantity'] != 16 or foils[1]['chance']):
@@ -196,8 +208,8 @@ def check_profile(data, chemistry):
                 or any(recipe[key] != retort['recipe'][key] for key in ('inputs', 'outputs'))):
             raise ValueError('The Retort must process the same soda ash charge in 120 ticks')
         for electrolyte in ('iron_chromium', 'all_vanadium', 'zinc_iodide', 'organic_molecule', 'superconducting_ion'):
-            charge = job(CHEM + 'fuel_cell_energy_absorption/' + electrolyte + '_charge')
-            release = job(CHEM + 'fuel_cell_energy_release/' + electrolyte + '_release')
+            charge = special(CHEM + 'fuel_cell_energy_absorption/' + electrolyte + '_charge', 'flow_charge')
+            release = special(CHEM + 'fuel_cell_energy_release/' + electrolyte + '_release', 'flow_discharge')
             fluid = 'fluid/' + CHEM + electrolyte + '_energy_'
             if (charge.get('convertedEnergy', 0) <= 0 or release.get('outputEUPerTick') != charge['convertedEnergy']
                     or release['recipe']['duration'] != 200 or not release.get('waitForOutputs')
@@ -206,7 +218,7 @@ def check_profile(data, chemistry):
                     or amounts(release['recipe']['inputs']) != [(fluid + 'storage', 200)]
                     or amounts(release['recipe']['outputs']) != [(fluid + 'release', 190)]):
                 raise ValueError(f'Flow-cell charge, discharge power or electrolyte return changed for {electrolyte}')
-    elif any(path.startswith(CHEM) or 'reaction' in row for path, row in jobs.items()):
+    elif any(path.startswith(CHEM) or 'reaction' in row or 'special' in row for path, row in jobs.items()):
         raise ValueError('Addon recipes leaked into GT8 alone')
 
     calcite = job(GT + 'chemical_reactor/calcite_from_quicklime')
@@ -230,7 +242,7 @@ def check_profile(data, chemistry):
                 or amounts(fuel['inputs']) != [('fluid/' + GT + name, quantity)]):
             raise ValueError(f'Unexpected generator value for {name}')
         if chemistry:
-            oxidation = job(CHEM + 'fuel_cell_energy_absorption/gtceu_' + name)
+            oxidation = special(CHEM + 'fuel_cell_energy_absorption/gtceu_' + name, 'fuel_oxidation')
             expected = fuel['euPerTick'] * duration * 1000 // quantity
             if (oxidation.get('convertedEnergy') != expected
                     or amounts(oxidation['recipe']['inputs'])[:1] != [('fluid/' + GT + name, 1000)]):

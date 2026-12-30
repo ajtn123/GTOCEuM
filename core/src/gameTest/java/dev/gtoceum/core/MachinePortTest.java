@@ -260,7 +260,7 @@ public final class MachinePortTest {
                     dev.gtoceum.core.api.pattern.ProductionLinesTest::hub);
             tests.register(GtoceumCore.id("gto_line_washing_section"),
                     dev.gtoceum.core.api.pattern.ProductionLinesTest::washing);
-            tests.register(GtoceumCore.id("gto_membrane_bath"), RetainedChemistryTest::bath);
+            tests.register(GtoceumCore.id("gto_membrane_bath"), SpecialChemistryTest::bath);
             tests.register(GtoceumCore.id("gto_catalyst_power"), CatalystPowerTest::run);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_pigment_mixer"),
                     MachinePortTest::checkPigmentMixer);

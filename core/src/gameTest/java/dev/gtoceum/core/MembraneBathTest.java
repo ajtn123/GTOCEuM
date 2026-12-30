@@ -27,7 +27,7 @@ final class MembraneBathTest {
     private MembraneBathTest() {}
 
     static void run(GameTestHelper h) {
-        var job = RetainedChemistryTest.nafion(h);
+        var job = SpecialChemistryTest.nafion(h);
         var bath = (WorkableElectricMultiblockMachine) MachinePortTest.form(h, GCYMMachines.LARGE_CHEMICAL_BATH.get(),
                 new BlockPos(8, 4, 8));
         h.assertTrue(bath.isFormed(), "Large Chemical Bath preview failed " + bath.getDefaultPatternState().getErrors());
@@ -61,11 +61,11 @@ final class MembraneBathTest {
         var room = MetaMachine.getMachine(level, ports.get(3)).getTrait(CleanroomProviderTrait.class);
         h.assertTrue(bus.getInventory().getHandlerIO() == IO.IN && room != null && room.isActive(),
                 "Expected an import bus and an active cleaning maintenance hatch");
-        feed.setStackInSlot(0, RetainedChemistryTest.membraneFeed());
+        feed.setStackInSlot(0, SpecialChemistryTest.membraneFeed());
         tank.setFluidInTank(0, GTMaterials.DistilledWater.getFluid(1000));
         tank.setFluidInTank(1, GTMaterials.SulfuricAcid.getFluid(1000));
         h.assertTrue(!RecipeHelper.matchRecipe(bath, job).isSuccess(), "Nafion requires both solid inputs");
-        feed.setStackInSlot(1, RetainedChemistryTest.amprosium());
+        feed.setStackInSlot(1, SpecialChemistryTest.amprosium());
         h.assertTrue(job.equals(bath.getRecipeType().db().find(bath)), "Both tanks and the bus must select Nafion");
         var logic = bath.getRecipeLogic();
         h.assertTrue(bath.fullModifyRecipe(job) == null &&

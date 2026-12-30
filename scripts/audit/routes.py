@@ -114,7 +114,7 @@ def group_copies(routes):
             large = routes.get(child)
             if (large and large['recipe'] == dict(recipe, machine=LARGE) and large['gates'] == row['gates']
                     and all(large.get(k) == row.get(k)
-                            for k in ('conditions', 'reaction', 'direction', 'steel', 'waitForOutputs',
+                            for k in ('conditions', 'reaction', 'direction', 'special', 'steel', 'waitForOutputs',
                                       'convertedEnergy', 'outputEUPerTick'))):
                 parents[child].append(path)
         elif recipe['machine'] == TOWER and kind == 'distillation_tower' and not row.get('towerOnly'):

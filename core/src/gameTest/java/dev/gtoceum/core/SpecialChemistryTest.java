@@ -9,6 +9,8 @@ import cc.aoii.chemistry.material.InorganicCompounds;
 import cc.aoii.chemistry.material.OrganicCompounds;
 import cc.aoii.chemistry.material.Polymers;
 import cc.aoii.chemistry.material.Solutions;
+import cc.aoii.chemistry.reaction.SpecialReaction.Process;
+import cc.aoii.chemistry.recipe.SpecialRecipe;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
@@ -28,32 +30,110 @@ import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.recipe.condition.CleanroomCondition;
 import com.gregtechceu.gtceu.utils.DummyRecipeUtils.DummyItemHandler;
 import com.gregtechceu.gtceu.utils.DummyRecipeUtils.DummyRecipeCapabilityHolder;
-import dev.gtoceum.core.common.data.GTORecipeTypes;
+import dev.gtoceum.core.api.recipe.MultiStepItemHelper;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
+import dev.gtoceum.core.common.data.GTORecipeTypes;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.fluids.FluidStack;
 
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-/** The pack's 33 fixed industrial charges outside ChemicalReactions and the reaction catalog. */
-final class RetainedChemistryTest {
-    private RetainedChemistryTest() {}
+/** Check installed special reactions and exercise the pack-specific workpiece and membrane bindings. */
+final class SpecialChemistryTest {
+    private SpecialChemistryTest() {}
 
     static void bath(GameTestHelper h) {
         MembraneBathTest.run(h);
     }
 
     static void check(GameTestHelper h) {
+        specialPrograms(h);
+        stepLookup(h);
+        recoveryRolls(h);
         membranes(h);
         metalPremix(h);
         specialistInputs(h);
         biochemicalSelection(h);
         water(h);
+    }
+
+    private static void specialPrograms(GameTestHelper h) {
+        var processes = new EnumMap<Process, Integer>(Process.class);
+        var missing = new java.util.ArrayList<String>();
+        int copies = 0;
+        for (var holder : h.getLevel().getServer().getRecipeManager().getRecipes()) {
+            if (!(holder.value() instanceof GTRecipe job) || job.getType() == GTORecipeTypes.DISASSEMBLY_RECIPES.get())
+                continue;
+            var id = holder.id().identifier();
+            boolean special = job.data.contains(SpecialRecipe.PROCESS);
+            h.assertTrue(special == job.data.getStringOr("chemistry_reaction", "").startsWith("special/"),
+                    "Missing process or special reaction key on " + id);
+            if (!special) continue;
+            try {
+                ChemistryCatalogTest.checkIndexed(h, id, job);
+            } catch (net.minecraft.gametest.framework.GameTestException failure) {
+                missing.add(id.toString());
+            }
+            if (RouteAudit.specialParent(id, job) != null) {
+                copies++;
+                continue;
+            }
+            var process = Process.byId(job.data.getStringOr(SpecialRecipe.PROCESS, ""));
+            processes.merge(process, 1, Integer::sum);
+        }
+        if (!missing.isEmpty()) {
+            GtoceumCore.LOGGER.error("Unreachable special recipes {}", missing);
+            h.fail("Unreachable special recipes (" + missing.size() + ") starting with " + missing.getFirst());
+        }
+        // Rotor coatings expand from the installed material pairs. Each of the catalog electrodes
+        // is also checked independently against its exact ionic transfer in ChemistryCatalogTest.
+        h.assertTrue(processes.getOrDefault(Process.ELECTRODE, 0) > 21 &&
+                        processes.getOrDefault(Process.FLOW_CHARGE, 0) == 6 && processes.getOrDefault(Process.FLOW_DISCHARGE, 0) == 6 &&
+                        processes.getOrDefault(Process.WATER_TREATMENT, 0) == 8 && processes.getOrDefault(Process.RESIN_ENGRAVING, 0) == 34,
+                "Missing electrode, electrolyte, water stage or resin column " + processes);
+        GtoceumCore.LOGGER.info("Verified special reactions {} and {} large reactor copies", processes, copies);
+    }
+
+    private static void stepLookup(GameTestHelper h) {
+        var type = GTORecipeTypes.CHEMICAL_VAPOR_DEPOSITION_RECIPES;
+        var id = GtoceumCore.id("chemical_vapor_deposition/vapro_simple_optical_fiber_preform_0");
+        var job = ChemistryCatalogTest.recipe(h, type, id);
+        var tube = GTOItems.HIGH_PURITY_SILICA_TUBE.asStack();
+        var correct = MultiStepItemHelper.toMultiStepItem(tube, 4, 4);
+        var renamed = correct.copy();
+        renamed.set(DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Feed A"));
+        for (var input : List.of(tube, MultiStepItemHelper.locateStep(correct, 3), correct, renamed)) {
+            var result = type.get().db().find(Map.of(
+                    ItemRecipeCapability.CAP, List.of(input),
+                    FluidRecipeCapability.CAP, List.copyOf(RecipeHelper.getInputFluids(job))),
+                    match -> match.id.equals(id));
+            h.assertTrue((result != null) == (input == correct || input == renamed),
+                    "Only the stage-four tube should reach the preform, irrespective of cosmetic components");
+        }
+    }
+
+    private static void recoveryRolls(GameTestHelper h) {
+        var job = ChemistryCatalogTest.recipe(h, GTRecipeTypes.CENTRIFUGE_RECIPES,
+                GtoceumCore.id("centrifuge/depleted_reactor_mox_simple"));
+        var cap = ItemRecipeCapability.CAP;
+        var products = job.getOutputContents(cap);
+        h.assertTrue(products.size() == 3 && products.getFirst().chance() == products.getFirst().maxChance(),
+                "A spent MOX rod needs its guaranteed return and two separate rolls");
+        for (int slot = 1; slot <= 2; slot++) {
+            var roll = products.get(slot);
+            var item = cap.of(roll.content());
+            int count = slot == 1 ? 8 : 2;
+            h.assertTrue(item.count() == count && item.test(new ItemStack(GTOItems.NUCLEAR_WASTE.asItem(), count))
+                            && roll.maxChance() == 10000 && roll.chance() == (slot == 1 ? 2000 : 1600),
+                    "Changed waste recovery slot " + slot);
+        }
     }
 
     private static GTRecipe recipe(GameTestHelper h, GTRecipeTypeEntry type, String path, int ticks, int power) {

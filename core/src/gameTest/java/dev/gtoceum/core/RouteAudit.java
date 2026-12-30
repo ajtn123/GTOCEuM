@@ -5,6 +5,8 @@ import cc.aoii.chemistry.reaction.Batch;
 import cc.aoii.chemistry.reaction.OperatingWindow;
 import cc.aoii.chemistry.reaction.ReactionCatalog.Equipment;
 import cc.aoii.chemistry.reaction.ReactionCatalog.Plan;
+import cc.aoii.chemistry.reaction.SpecialReaction;
+import cc.aoii.chemistry.recipe.SpecialRecipe;
 import cc.aoii.chemistry.recipe.ReactionRecipes;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
@@ -53,6 +55,23 @@ final class RouteAudit {
         return result;
     }
 
+    /** Only GT's ordinary-to-large reactor copy may point at a different declaration. */
+    static String specialParent(Identifier id, GTRecipe job) {
+        String name = job.data.getStringOr(SpecialRecipe.PROCESS, "");
+        String key = job.data.getStringOr("chemistry_reaction", "");
+        String machine = job.getType().id.getPath();
+        SpecialReaction.Process.byId(name);
+        if (!id.getPath().startsWith(machine + "/") ||
+                !job.data.getStringOr("chemistry_direction", "").equals("forward"))
+            throw new IllegalStateException("Invalid special process on " + id);
+        if (key.equals("special/" + id.getPath())) return null;
+        if (machine.equals("large_chemical_reactor")) {
+            var parent = id.withPath(id.getPath().substring("large_".length()));
+            if (key.equals("special/" + parent.getPath())) return path(parent);
+        }
+        throw new IllegalStateException("Wrong special reaction " + key + " for " + id);
+    }
+
     static void write(GameTestHelper helper, String phase) {
         var catalog = designs();
         var report = new SurvivalReport();
@@ -69,6 +88,10 @@ final class RouteAudit {
             if (design != null && !reaction.equals(design.reaction()) &&
                     !(design.parent() != null && path.startsWith("gtceu:distillery/") && reaction.isEmpty())) {
                 design = null;
+            }
+            if (gt.data.contains(SpecialRecipe.PROCESS)) {
+                if (design != null) throw new IllegalStateException("Duplicate chemistry ownership for " + path);
+                design = new Design(reaction, "SPECIAL", null, Map.of(), specialParent(holder.id().identifier(), gt));
             }
             routes.add(path, gt, recipe, recipe.outputs().isEmpty() ? null : report.gates(path, gt), design);
         }

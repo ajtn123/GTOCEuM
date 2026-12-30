@@ -25,6 +25,11 @@ def installation(chemistry):
         jobs[path] = dict(recipe=recipe, gates=gates, euPerTick=120)
         return jobs[path]
 
+    def special(path, process, ticks=1):
+        row = job(path, ticks)
+        row.update(reaction='special/' + path.split(':')[1], special=process, direction='forward')
+        return row
+
     for name in ('black_bronze', 'black_bronze_gas'):
         job(GT + 'alloy_blast_smelter/' + name)
     generated = set(GENERATED_EXAMPLES)
@@ -85,15 +90,19 @@ def installation(chemistry):
         source['recipe'].update(inputs=[amount(GT + 'coke_gem', 1), amount('fluid/' + GT + 'oxygen', 400)],
                                 outputs=[amount(bath, 100)])
         job(CHEM + 'chemical_reactor/hydrogen_peroxide')['recipe']['inputs'] = [dict(amount(bath, 1000), chance=0)]
-        job(CHEM + 'electrochemical_deposition/titanium_nanotube_precursor')['recipe']['inputs'] = [
+        special(GT + 'brewery/biomass_from_sapling', 'brewing')
+        apple = special(GT + 'chemical_reactor/golden_apple', 'workpiece')
+        apple['copies'] = {GT + 'large_chemical_reactor/golden_apple': dict(apple)}
+        electrode = special(CHEM + 'electrochemical_deposition/titanium_nanotube_precursor', 'electrode')
+        electrode['recipe']['inputs'] = [
             amount(GT + 'titanium_foil', 16), dict(amount(GT + 'platinum_foil', 16), chance=0)]
         job(CHEM + 'retort/soda_ash_from_bicarbonate', 120)['recipe'].update(inputs=inputs, outputs=outputs)
         for electrolyte in ('iron_chromium', 'all_vanadium', 'zinc_iodide', 'organic_molecule', 'superconducting_ion'):
             fluid = 'fluid/' + CHEM + electrolyte + '_energy_'
-            charge = job(CHEM + 'fuel_cell_energy_absorption/' + electrolyte + '_charge', 20)
+            charge = special(CHEM + 'fuel_cell_energy_absorption/' + electrolyte + '_charge', 'flow_charge', 20)
             charge['convertedEnergy'] = 167772
             charge['recipe'].update(inputs=[amount(fluid + 'release', 1)], outputs=[amount(fluid + 'storage', 1)])
-            release = job(CHEM + 'fuel_cell_energy_release/' + electrolyte + '_release', 200)
+            release = special(CHEM + 'fuel_cell_energy_release/' + electrolyte + '_release', 'flow_discharge', 200)
             release.update(outputEUPerTick=167772, waitForOutputs=True)
             release['recipe'].update(inputs=[amount(fluid + 'storage', 200)], outputs=[amount(fluid + 'release', 190)])
     selector = dict(selector=1) if chemistry else {}
@@ -107,7 +116,7 @@ def installation(chemistry):
         key = 'fluid/gtceu:' + fluid
         generators[f'gtceu:{machine}/{fluid}'] = dict(duration=ticks, euPerTick=32, inputs=[amount(key, count)])
         if chemistry:
-            oxidation = job(CHEM + 'fuel_cell_energy_absorption/gtceu_' + fluid)
+            oxidation = special(CHEM + 'fuel_cell_energy_absorption/gtceu_' + fluid, 'fuel_oxidation')
             oxidation['convertedEnergy'] = 32 * ticks * 1000 // count
             oxidation['recipe']['inputs'] = [amount(key, 1000)]
     return dict(context=dict(mods=mods, hosts=hosts, materials=materials, generators=generators), routes=jobs)
@@ -282,6 +291,10 @@ class StandaloneTests(unittest.TestCase):
             yield context['generators']['gtceu:gas_turbine/methane'], 'duration', 8
             yield jobs[CHEM + 'fuel_cell_energy_absorption/gtceu_ethanol'], 'convertedEnergy', 0
             release = jobs[CHEM + 'fuel_cell_energy_release/iron_chromium_release']
+            yield release, 'special', 'flow_charge'
+            yield release, 'direction', 'reverse'
+            yield release, 'reaction', 'special/fuel_cell_energy_release/all_vanadium_release'
+            yield jobs[GT + 'chemical_reactor/golden_apple'], 'copies', {}
             yield release, 'outputEUPerTick', 167773
             yield release, 'outputEUPerTick', None
             yield release, 'waitForOutputs', False

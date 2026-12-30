@@ -89,7 +89,7 @@ final class ChemistryCatalogTest {
         checkExchange(h);
         checkEngraving(h);
         checkCoverage(h);
-        RetainedChemistryTest.check(h);
+        SpecialChemistryTest.check(h);
         if (net.neoforged.fml.ModList.get().isLoaded("stellaris")) checkDriveFuels(h);
         // A single server boot should identify every broken family, including dependent copies.
         int failures = 0;
@@ -323,19 +323,23 @@ final class ChemistryCatalogTest {
         h.assertTrue(entry != null && entry.value() instanceof GTRecipe recipe && recipe.getType() == type.get(),
                 "Missing or replaced Chemistry program " + key);
         var job = (GTRecipe) entry.value();
+        checkIndexed(h, key, job);
+        return job;
+    }
+
+    static void checkIndexed(GameTestHelper h, Identifier key, GTRecipe job) {
         for (var cap : List.of(ItemRecipeCapability.CAP, FluidRecipeCapability.CAP)) {
-            h.assertTrue(job.getInputContents(cap).size() <= type.get().getMaxInputs(cap)
-                            && job.getOutputContents(cap).size() <= type.get().getMaxOutputs(cap),
+            h.assertTrue(job.getInputContents(cap).size() <= job.getType().getMaxInputs(cap)
+                            && job.getOutputContents(cap).size() <= job.getType().getMaxOutputs(cap),
                     "Recipe exceeds the machine's input or output slots for " + cap + " in " + key);
         }
         // A recipe can exist by ID but still be hidden behind another recipe in the ingredient tree.
-        var found = type.get().db().find(Map.of(
+        var found = job.getType().db().find(Map.of(
                 ItemRecipeCapability.CAP, List.copyOf(RecipeHelper.getInputItems(job)),
                 FluidRecipeCapability.CAP, List.copyOf(RecipeHelper.getInputFluids(job))),
                 candidate -> key.equals(candidate.id));
-        h.assertTrue(found != null && type.get().getRecipesInCategory(job.recipeCategory).contains(job),
+        h.assertTrue(found != null && job.getType().getRecipesInCategory(job.recipeCategory).contains(job),
                 "Unreachable through machine lookup or missing from the viewer category " + key);
-        return job;
     }
 
     static GTRecipeTypeEntry type(Equipment vessel) {

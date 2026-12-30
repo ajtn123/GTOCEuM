@@ -14,7 +14,8 @@ RECIPES = CORE_JAVA / 'data/recipe'
 
 def recipe(source, name):
     text = (RECIPES / f'{source}.java').read_text(encoding='utf-8')
-    return text.split(f'CoreRecipes.id("{name}")', 1)[1].split('.save(CoreRecipes.output())', 1)[0]
+    body = text.split(f'CoreRecipes.id("{name}")', 1)[1]
+    return re.split(r'\.(?:save|register)\(CoreRecipes\.output\(\)\)', body, maxsplit=1)[0]
 
 
 @unittest.skipUnless(mineralogy.RESOURCES.is_dir(), 'Mineralogy submodule required')
@@ -123,7 +124,7 @@ class OreRecipeTests(unittest.TestCase):
         shops = (CORE_JAVA / 'common/trade/Shops.java').read_text(encoding='utf-8')
         self.assertNotRegex(shops, r'TagPrefix\.(?:ore|rawOre)\b')
         gaia = recipe('processing/StoneDustProcess', 'gaia_core_dust_from_asteroid')
-        self.assertIn('.outputItems(TagPrefix.dust, GTOMaterials.GaiaCore)', gaia)
+        self.assertIn('.yieldItem(TagPrefix.dust, GTOMaterials.GaiaCore)', gaia)
         pool = (RECIPES / 'magic/BotaniaRecipes.java').read_text(encoding='utf-8')
         self.assertIn('"iron_ingot_to_quartz", Items.IRON_INGOT, new ItemStack(Items.QUARTZ), 2000', pool)
         self.assertNotIn('new ItemStack(Items.NETHER_QUARTZ_ORE)', pool)

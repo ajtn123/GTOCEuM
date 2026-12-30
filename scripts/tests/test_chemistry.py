@@ -6,7 +6,7 @@ import unittest
 from collections import Counter
 from unittest.mock import patch
 
-from port import chemical_equipment, chemistry, machine_rewrites, materials, mbs, mineralogy, recipe_rewrites
+from port import chemical_equipment, chemical_specials, chemistry, machine_rewrites, materials, mbs, mineralogy, recipe_rewrites
 from port.common import CORE_JAVA, GREGTECH, RESOURCES
 from port.javac import Classes
 from workspace import ROOT
@@ -25,6 +25,73 @@ COMPACT_MACHINES = {
 
 def read_json(path):
     return json.loads(path.read_text(encoding='utf-8'))
+
+
+def pack_charges(text):
+    """Track the same pack IDs across GT builders and bound special reactions."""
+    special = re.findall(r'special\(Process\.\w+, (\w+_RECIPES),\s+CoreRecipes\.id\("([a-z0-9_./-]+)"\)', text)
+    return chemistry.PACK_RECIPE.findall(text) + special
+
+
+class SpecialChemistryConversionTests(unittest.TestCase):
+    def test_preserve_installed_gates_rolls_and_unrelated_recipes(self):
+        job = """DISTILLERY_RECIPES.recipeBuilder(CoreRecipes.id("cut", item))
+                .inputFluids(stock.value().getFluid(1000))
+                .inputFluids(Water, 250)
+                .notConsumable(new ItemStack(tool, 2))
+                .chancedOutput(dust, material, 4, 5000)
+                .chancedOutput(dust, material, 4, 5000)
+                .addData("note", "literal );")
+                .duration(20 * seconds).EUt(VA[EV]).save(CoreRecipes.output());"""
+        other = 'MIXER_RECIPES.recipeBuilder(CoreRecipes.id("other")).save(CoreRecipes.output());'
+        body = f"""package example;
+class Test {{
+    void register() {{
+        /* {job} */
+        if (available(item)) {job}
+        {other}
+    }}
+}}
+"""
+        converted = chemical_specials.declare('classified/Distillery.java', body)
+        self.assertIn(f'/* {job} */', converted)
+        self.assertIn(other, converted)
+        self.assertIn('if (available(item)) special(Process.FRACTIONATION, DISTILLERY_RECIPES,', converted)
+        self.assertIn('CoreRecipes.id("cut", item), 20 * seconds, VA[EV])', converted)
+        self.assertIn('.feed(stock.value().getFluid(1000))', converted)
+        self.assertIn('.feedFluid(Water, 250)', converted)
+        self.assertIn('.using(new ItemStack(tool, 2))', converted)
+        self.assertEqual(2, converted.count('.recover(dust, material, 4, 5000)'))
+        self.assertIn('.parameter("note", "literal );")', converted)
+        self.assertEqual(1, converted.count('.register(CoreRecipes.output());'))
+        self.assertEqual(body, chemical_specials.declare('Unrelated.java', body))
+
+    def test_refuse_unreviewed_costs_calls_or_omissions(self):
+        base = '.recipeBuilder(CoreRecipes.id("charge")).duration(120).EUt(30).save(CoreRecipes.output())'
+        for bad in (base.replace('.EUt(30)', ''), base.replace('.duration(120)', ''),
+                    base.replace('.EUt(30)', '.EUt(30).EUt(60)'), base.replace('.save', '.extra(1).save'),
+                    base.replace('CoreRecipes.output()', 'anotherWriter')):
+            with self.subTest(chain=bad), self.assertRaises(ValueError):
+                chemical_specials.declaration('AUTOCLAVE', bad, '')
+        with self.assertRaisesRegex(ValueError, 'special chemistry'):
+            chemical_specials.declare('classified/Autoclave.java', 'package test;')
+
+    def test_only_known_extractor_programs_can_operate_from_a_template(self):
+        def process(machine, name):
+            chain = f'.recipeBuilder(CoreRecipes.id("{name}")).duration(100).EUt(30).save(CoreRecipes.output())'
+            return chemical_specials.declaration(machine, chain, '').split(',')[0]
+
+        self.assertEqual('special(Process.TEMPLATE_EXTRACTION', process('BIOCHEMICAL_EXTRACTION', 'egg'))
+        self.assertEqual('special(Process.EXTRACTION', process('BIOCHEMICAL_EXTRACTION', 'other'))
+        self.assertEqual('special(Process.CRYSTAL_GROWTH', process('AUTOCLAVE', 'egg'))
+
+    def test_each_reviewed_loader_declares_every_selected_operation(self):
+        for source, machines in chemical_specials.SOURCES.items():
+            java = (RECIPES / source).read_text()
+            declarations = re.findall(r'special\(Process\.\w+, (\w+)_RECIPES,', java)
+            self.assertEqual(machines, Counter(declarations), source)
+            for machine in machines:
+                self.assertNotRegex(java, rf'\b{machine}_RECIPES\.recipeBuilder\(')
 
 
 class ChemicalConversionTests(unittest.TestCase):
@@ -135,7 +202,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
             if source in chemistry.RETIRED_LOADERS:
                 self.assertFalse(path.exists(), source)
             else:
-                self.assertFalse(set(moved).intersection(chemistry.PACK_RECIPE.findall(path.read_text())), source)
+                self.assertFalse(set(moved).intersection(pack_charges(path.read_text())), source)
         self.assertTrue(calls)
         self.assertFalse([recipe for recipe, count in calls.items() if count > 1])
 
@@ -148,7 +215,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
             self.assertEqual({(machine, key) for key in migrated}, chemistry.CATALOG_REPLACEMENTS[source])
             generated = (RECIPES / source).read_text()
             for path in neighbors:
-                self.assertIn((machine, path), chemistry.PACK_RECIPE.findall(generated))
+                self.assertIn((machine, path), pack_charges(generated))
             charges = ''.join(f'        {machine}.recipeBuilder(CoreRecipes.id("{key}"))\n'
                               '                .duration(400).EUt(120).save(CoreRecipes.output());\n' for key in migrated)
             self.assertEqual(chemistry.pack_recipes(source, charges + generated), generated)
@@ -156,7 +223,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
     def test_catalog_replacements_are_unique_and_leave_other_machines_alone(self):
         for source, ids in chemistry.CATALOG_REPLACEMENTS.items():
             generated = (RECIPES / source).read_text()
-            self.assertFalse(ids.intersection(chemistry.PACK_RECIPE.findall(generated)), source)
+            self.assertFalse(ids.intersection(pack_charges(generated)), source)
             if source in chemistry.PROCESSES:
                 module = ADDON / f'{chemistry.PROCESSES[source]}.java'
                 self.assertTrue(ids.isdisjoint(chemistry.PROCESS_CALL.findall(module.read_text())), source)
@@ -238,7 +305,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
                            '                .duration(20).EUt(7).save(CoreRecipes.output());\n'
                            for kind, key in sorted(catalog))
         neighbors = (RECIPES / source).read_text()
-        self.assertIn(('CHEMICAL_RECIPES', 'titanium_50_tetrachloride'), chemistry.PACK_RECIPE.findall(neighbors))
+        self.assertIn(('CHEMICAL_RECIPES', 'titanium_50_tetrachloride'), pack_charges(neighbors))
         self.assertEqual(chemistry.pack_recipes(source, original + neighbors), neighbors)
 
     def test_organic_families_do_not_keep_legacy_feed_ratios(self):
@@ -261,7 +328,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
             'polyethylene_from_air', 'polyethylene_from_oxygen', 'polyvinyl_chloride_from_oxygen',
             'ethylene_from_ethanol', 'vinyl_chloride_from_ethane', 'styrene_from_ethylbenzene')}
         self.assertTrue(keys <= chemistry.CATALOG_REPLACEMENTS[source])
-        self.assertFalse(keys.intersection(chemistry.PACK_RECIPE.findall((RECIPES / source).read_text())))
+        self.assertFalse(keys.intersection(pack_charges((RECIPES / source).read_text())))
         native = GREGTECH / 'src/main/java/com/gregtechceu/gtceu/data/recipe/serialized/chemistry/PolymerRecipes.java'
         for _, name in keys:
             for file in (ADDON / 'base/PolymerRecipes.java', ADDON / 'Polymerization.java'):
@@ -278,7 +345,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
         original = (f'        {key[0]}.recipeBuilder(CoreRecipes.id("{key[1]}"))\n'
                     '                .circuitMeta(2).save(CoreRecipes.output());\n\n' + unrelated)
         self.assertEqual(chemistry.pack_recipes(source, original), unrelated)
-        self.assertTrue(chemistry.PACK_RECIPE.findall((RECIPES / source).read_text()))
+        self.assertTrue(pack_charges((RECIPES / source).read_text()))
         self.assertNotIn(f'"{key[1]}"', (ADDON / 'base/ReactorRecipes.java').read_text())
 
     def test_native_catalog_routes_do_not_keep_duplicate_builders(self):
@@ -330,7 +397,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
     def test_formic_acid_uses_the_catalog_in_both_installations(self):
         key = ('CHEMICAL_RECIPES', 'formic_acid')
         self.assertIn(key, chemistry.CATALOG_REPLACEMENTS['MiscRecipe.java'])
-        self.assertNotIn(key, chemistry.PACK_RECIPE.findall((RECIPES / 'MiscRecipe.java').read_text()))
+        self.assertNotIn(key, pack_charges((RECIPES / 'MiscRecipe.java').read_text()))
         base = ADDON / 'base/AntidoteRecipes.java'
         self.assertNotIn('recipeBuilder("formic_acid")', base.read_text())
         self.assertNotIn(('CHEMICAL_RECIPES', 'sodium_formate'),
@@ -364,7 +431,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
             source = f'classified/{loader}.java'
             machine = loader.upper() + '_RECIPES'
             self.assertIn((machine, key), chemistry.CATALOG_REPLACEMENTS[source])
-            self.assertIn((machine, retained), chemistry.PACK_RECIPE.findall((RECIPES / source).read_text()))
+            self.assertIn((machine, retained), pack_charges((RECIPES / source).read_text()))
             fixed = (ADDON / f'{chemistry.PROCESSES[source]}.java').read_text()
             self.assertNotIn((machine, key), chemistry.PROCESS_CALL.findall(fixed))
         self.assertNotIn('fermented_biomass', (ADDON / 'base/BaseChemistry.java').read_text())
@@ -388,7 +455,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
                                '                .duration(20).EUt(7).save(CoreRecipes.output());\n'
                                for kind, key in sorted(replacements))
             neighbors = (RECIPES / source).read_text()
-            self.assertIn((machine, retained), chemistry.PACK_RECIPE.findall(neighbors))
+            self.assertIn((machine, retained), pack_charges(neighbors))
             self.assertEqual(chemistry.pack_recipes(source, original + neighbors), neighbors)
 
     def test_omission_at_the_end_of_a_mixed_loader_keeps_its_layout(self):
@@ -414,7 +481,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
                            '                .duration(20).EUt(7).save(CoreRecipes.output());\n'
                            for path in sorted(paths))
         neighbors = (RECIPES / source).read_text()
-        self.assertIn(('BIOCHEMICAL_REACTION_RECIPES', 'pygro_sample'), chemistry.PACK_RECIPE.findall(neighbors))
+        self.assertIn(('BIOCHEMICAL_REACTION_RECIPES', 'pygro_sample'), pack_charges(neighbors))
         self.assertIn('CoreRecipes.optionalItem("farmersdelight:rich_soil")', neighbors)
         self.assertEqual(chemistry.pack_recipes(source, original + neighbors), neighbors)
 
@@ -431,7 +498,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
                            '                .duration(20).EUt(7).save(CoreRecipes.output());\n'
                            for path in sorted(paths))
         neighbors = (RECIPES / source).read_text()
-        self.assertIn(('AUTOCLAVE_RECIPES', 'ender_crystal'), chemistry.PACK_RECIPE.findall(neighbors))
+        self.assertIn(('AUTOCLAVE_RECIPES', 'ender_crystal'), pack_charges(neighbors))
         self.assertEqual(chemistry.pack_recipes(source, original + neighbors), neighbors)
         bridge = (CORE_JAVA / 'common/recipe/CoreChemistry.java').read_text()
         gated = bridge.split('if (type == AUTOCLAVE_RECIPES', 1)[1].split('}', 1)[0]
@@ -453,7 +520,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
                            '                .duration(20).EUt(7).save(CoreRecipes.output());\n'
                            for key in sorted(paths))
         neighbors = (RECIPES / source).read_text()
-        self.assertCountEqual([path for _, path in chemistry.PACK_RECIPE.findall(neighbors)],
+        self.assertCountEqual([path for _, path in pack_charges(neighbors)],
                               ('damascus_steel_dust', 'ender_obsidian', 'flawless_budding_quartz', 'eternity_catalyst',
                                'scorching_cosmic_dust_dust', 'scorching_cosmic_duwst_dust'))
         self.assertEqual(chemistry.pack_recipes(source, original + neighbors), neighbors)
@@ -1155,7 +1222,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
                 self.assertEqual(text.count('register(book, null);'), 1)
                 self.assertEqual(text.count('for (var program : book.catalog().electrodes())'), 1)
                 self.assertIn('if (program.requiresPack() && inputs == null) continue;', text)
-                self.assertEqual(text.count('HalfReaction.encode(program.transfer())'), 1)
+                self.assertEqual(text.count('.half(program.transfer())'), 1)
             elif 'void register(RecipeBook book)' in text:
                 self.assertEqual(len(re.findall(r'(?m)^ +register\(book\);', text)), 1, name)
 
