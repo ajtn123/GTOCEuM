@@ -94,6 +94,10 @@ The current ratings can differ.
 | Infinity Singularity | Quantum Force Transformer | 64 A OpV ME and standard OpV | 32,212,254,720 | 200 |
 | Eternity Catalyst | Large Chemical Bath | 16 A OpV and standard OpV | 8,053,063,680 | 1,600 |
 
+For the Spacetime Catalyst, look for GT8's `gtceu:large_autoclave` in JEI.
+Core's `gtoceum_core:large_crystallization_chamber` is the Precision Cooling
+Section, a fitting for growing crystals.
+
 The [machine test](../../core/src/gameTest/java/dev/gtoceum/core/CatalystPowerTest.java)
 checks the two sockets and the energy drawn by each charge. Supply the ME hatch
 from an [ME power network](../core/power.md). The test fills the buffers directly.
@@ -108,7 +112,10 @@ so budget for the transformer's higher draw even though the bath itself costs le
 
 Earth orbit is open before any survey. Its zero gravity makes the Quantum Eye for the Satellite Control Center. The survey uses up the satellite and 16,000 mB of fuel.
 
-Take two full fuel cells of 2,000 mB, so the return fuel comes along, and a full first oxygen module of 1,200 mB. Fill the helmet directly with oxygen from a water electrolyzer.
+Pack 2,000 mB of Rocket Fuel for the round trip, separate from the survey.
+Put 1,000 mB in each of two cells. Load one cell on Earth and keep the
+other for the return launch. Fill the helmet's first oxygen module with
+1,200 mB of oxygen from a water electrolyzer.
 
 `.\dev.ps1 verify-flight` flies the round trip in a client, and `verify-space` checks the oxygen and mines lunar ore on a server. The [test descriptions](../DEVELOPMENT.md#tests) say what each supplies for free.
 
