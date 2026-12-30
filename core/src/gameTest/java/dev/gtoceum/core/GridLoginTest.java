@@ -25,12 +25,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.ClientboundDisconnectPacket;
 import net.minecraft.network.protocol.common.ClientboundKeepAlivePacket;
 import net.minecraft.network.protocol.common.ServerboundKeepAlivePacket;
+import net.minecraft.server.network.ServerCommonPacketListenerImpl;
 import net.minecraft.util.Util;
 import net.minecraft.world.level.ChunkPos;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import java.lang.reflect.Field;
 import java.net.InetSocketAddress;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -78,18 +80,74 @@ public final class GridLoginTest {
         GtoceumCore.LOGGER.info("Multiplayer test read timeout {} ms", ms);
     }
 
+    // Vanilla starts its 15 s reply timer when it queues the ping. On a slow test host the server
+    // can still be encoding recipes when the timer expires. Netty's read timeout is independent.
+    @SubscribeEvent
+    public static void beforeTick(ServerTickEvent.Pre event) {
+        if (TIMEOUT_SCALE <= 1 || !Boolean.getBoolean("gtoceum.verify.logins")) return;
+        for (var player : event.getServer().getPlayerList().getPlayers()) {
+            var listener = player.connection;
+            if (listener.getConnection().channel().pipeline().get(LinkTrace.class) != null)
+                ReplyWindow.extend(listener, player.getGameProfile().name());
+        }
+    }
+
+    // Only the loopback test server installs LinkTrace. Keep the original challenge and require a
+    // real reply. Even when no reply arrives, the deadline cannot drift beyond scale * 15 seconds.
+    private static final class ReplyWindow {
+        private static final int INTERVAL = ServerCommonPacketListenerImpl.LATENCY_CHECK_INTERVAL;
+        private static final Field PENDING = field("keepAlivePending");
+        private static final Field CHALLENGE = field("keepAliveChallenge");
+        private static final Field START = field("keepAliveTime");
+
+        private static Field field(String name) {
+            try {
+                var field = ServerCommonPacketListenerImpl.class.getDeclaredField(name);
+                field.setAccessible(true);
+                return field;
+            } catch (ReflectiveOperationException e) {
+                throw new ExceptionInInitializerError(e);
+            }
+        }
+
+        static void extend(ServerCommonPacketListenerImpl listener, String player) {
+            try {
+                if (!PENDING.getBoolean(listener)) return;
+                long now = Util.getMillis();
+                long start = START.getLong(listener);
+                if (now - start < INTERVAL / 2) return;
+                long challenge = CHALLENGE.getLong(listener);
+                long adjusted = Math.min(now, challenge + (TIMEOUT_SCALE - 1L) * INTERVAL);
+                if (adjusted <= start) return;
+                if (start == challenge)
+                    GtoceumCore.LOGGER.info("Allowing up to {} ms for {} to reply to the test keepalive",
+                            (long) TIMEOUT_SCALE * INTERVAL, player);
+                START.setLong(listener, adjusted);
+            } catch (IllegalAccessException e) {
+                throw new IllegalStateException("Cannot adjust test keepalive deadline", e);
+            }
+        }
+    }
+
     // A disconnect during a recipe sync can surface as a split payload error after the channel has closed.
     // Record the server's reason and the delay of any outstanding keepalive before that information is lost.
     private static final class LinkTrace extends ChannelDuplexHandler {
         private final String player;
         private long sent = -1;
+        private boolean closing;
 
         LinkTrace(String player) { this.player = player; }
 
         @Override public void write(ChannelHandlerContext ctx, Object message, ChannelPromise promise) throws Exception {
-            if (message instanceof ClientboundKeepAlivePacket) sent = Util.getMillis();
-            if (message instanceof ClientboundDisconnectPacket exit)
+            if (message instanceof ClientboundKeepAlivePacket ping) {
+                sent = ping.getId();
+                long queued = Util.getMillis() - sent;
+                if (queued >= 5000) GtoceumCore.LOGGER.info("Test keepalive for {} queued for {} ms", player, queued);
+            }
+            if (!closing && message instanceof ClientboundDisconnectPacket exit) {
+                closing = true;
                 GtoceumCore.LOGGER.info("Test server disconnecting {}: {}", player, exit.reason().getString());
+            }
             super.write(ctx, message, promise);
         }
 
