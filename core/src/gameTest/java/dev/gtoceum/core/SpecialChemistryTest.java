@@ -2,9 +2,11 @@
 package dev.gtoceum.core;
 
 import cc.aoii.chemistry.electrochemistry.IonMembrane;
+import cc.aoii.chemistry.fluid.ChemicalPhases;
 import cc.aoii.chemistry.item.ChemicalForms;
 import cc.aoii.chemistry.machine.water.TreatmentSupplies;
 import cc.aoii.chemistry.material.Catalysts;
+import cc.aoii.chemistry.material.Electrolytes;
 import cc.aoii.chemistry.material.InorganicCompounds;
 import cc.aoii.chemistry.material.OrganicCompounds;
 import cc.aoii.chemistry.material.Polymers;
@@ -36,12 +38,21 @@ import dev.gtoceum.core.api.recipe.MultiStepItemHelper;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.crafting.Recipe;
+import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.fluids.FluidStack;
+import org.jspecify.annotations.Nullable;
 
 import java.util.EnumMap;
 import java.util.List;
@@ -57,6 +68,7 @@ final class SpecialChemistryTest {
 
     static void check(GameTestHelper h) {
         specialPrograms(h);
+        electrolyteGrades(h);
         stepLookup(h);
         recoveryRolls(h);
         membranes(h);
@@ -104,6 +116,52 @@ final class SpecialChemistryTest {
                         processes.getOrDefault(Process.WATER_TREATMENT, 0) == 8 && processes.getOrDefault(Process.RESIN_ENGRAVING, 0) == 34,
                 "Missing electrode, electrolyte, water stage or resin column " + processes);
         GtoceumCore.LOGGER.info("Verified special reactions {} and {} large reactor copies", processes, copies);
+    }
+
+    private static void electrolyteGrades(GameTestHelper h) {
+        // Capture the compiled recipe without inserting a test-only program into the live registry.
+        var capture = new RecipeOutput() {
+            @Nullable GTRecipe saved;
+
+            @Override public Advancement.Builder advancement() { throw new AssertionError(); }
+            @Override public void includeRootAdvancement() { throw new AssertionError(); }
+
+            @Override
+            public void accept(ResourceKey<Recipe<?>> id, Recipe<?> value, @Nullable AdvancementHolder advancement,
+                               ICondition... conditions) {
+                saved = (GTRecipe) value;
+            }
+        };
+        var electrolyte = Electrolytes.VanadiumRedoxFlowBatteryElectrolyte.getFluid(ChemicalPhases.ENERGY_STORAGE, 200);
+        var state = new CompoundTag();
+        state.putBoolean("charged", true);
+        var charged = electrolyte.copy();
+        charged.set(DataComponents.CUSTOM_DATA, CustomData.of(state));
+        for (var input : List.of(electrolyte, charged)) {
+            try {
+                discharge(input, input.copyWithAmount(190)).register(capture);
+                h.fail("Two stacks of the same electrolyte grade cannot release power");
+            } catch (IllegalArgumentException expected) {
+                h.assertTrue(expected.getMessage().contains("Invalid electrolyte cycle") && capture.saved == null,
+                        "An unchanged grade must fail validation before registration");
+            }
+        }
+
+        // Component-bearing states must remain distinct even when the registry fluid is the same.
+        var spent = electrolyte.copyWithAmount(190);
+        var original = charged.copy();
+        var program = discharge(charged, spent);
+        charged.remove(DataComponents.CUSTOM_DATA);
+        program.register(capture);
+        h.assertTrue(capture.saved != null &&
+                        FluidStack.matches(RecipeHelper.getInputFluids(capture.saved).getFirst(), original) &&
+                        FluidStack.matches(RecipeHelper.getOutputFluids(capture.saved).getFirst(), spent),
+                "A fluid declaration must snapshot its components separately from its amount");
+    }
+
+    private static SpecialRecipe discharge(FluidStack input, FluidStack output) {
+        return SpecialRecipe.special(Process.FLOW_DISCHARGE, GTORecipeTypes.FUEL_CELL_ENERGY_RELEASE_RECIPES,
+                GtoceumCore.id("electrolyte_grade_test"), 200, -120).feed(input).yieldFluid(output);
     }
 
     private static void stepLookup(GameTestHelper h) {
