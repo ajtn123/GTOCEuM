@@ -3,7 +3,7 @@
 import json
 from collections import defaultdict
 
-from audit.activities import build
+from audit.activities import build, reactor_fluids
 from audit.electrochemistry import check_cells
 from audit.graph import (
     COLORS, CORE, GT, MC, UNLIMITED, bill, constraints, group, resolve, tier_voltage, without_machines, without_recipes,
@@ -458,8 +458,17 @@ def check_graph(graph):
         require_keys(name, (key for key in keys if ':' in key and '/' not in key), graph['items'])
 
 
+def check_reactors(graph):
+    tanks = {name: reactor_fluids(graph, name == 'lined') for name in ('steel', 'lined')}
+    for name, result in tanks.items():
+        if not result['checked']:
+            raise ValueError(f'No rated recipes for the {name} reactor')
+    return tanks
+
+
 def verify(graph):
     check_graph(graph)
+    reactors = check_reactors(graph)
     jobs = {edge['path'] for edge in graph['recipes']}
     assemblies = {job for job in jobs if job.startswith(('assembly_line/', 'suprachronal_assembly_line/'))}
     if len(assemblies) < 359:
@@ -473,7 +482,7 @@ def verify(graph):
     check_routes(graph, base, completed)
     require_keys('MAX creative crafting', creative, completed)
     record = {'loaded': len(jobs), 'survival': coverage(graph, base, completed), 'magicInputs': MAGIC,
-              'electrochemistry': check_cells(graph, completed),
+              'reactors': reactors, 'electrochemistry': check_cells(graph, completed),
               'missingMagicInputs': [key for key in MAGIC if key not in base], 'milestones': []}
     previous = None
     for name, tier, magic, items in milestones(graph):
@@ -533,6 +542,9 @@ def display(report):
               f"{row['baseTicks']:22} machine ticks, {row['expectedYields']:3} mean yields"
               + (' (magic scenario)' if row['magic'] else ''))
     print('Remaining core recipes', {name: len(paths) for name, paths in report['unresolvedCore'].items()})
+    reactors = report['reactors']
+    print(f"Reactor tanks fit {reactors['steel']['checked']} steel jobs at MV and "
+          f"{reactors['lined']['checked']} lined jobs through HV")
     cells = report['electrochemistry']
     print(f"Cells: {cells['registrations']} registrations covered, {cells['pairs']} payable pairs, "
           f"{cells['membraneVariants']} pair and membrane combinations")

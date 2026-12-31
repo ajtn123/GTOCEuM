@@ -6,7 +6,7 @@ An activity is repeatable. Raw drops are counted at this boundary.
 from collections import defaultdict
 
 from audit.electrochemistry import electrochemistry
-from audit.graph import COLORS, CORE, GT, MC, TIERS, exported, group, load
+from audit.graph import COLORS, CORE, GT, MC, TIERS, exported, group, load, tier_voltage
 
 OW = 'visit/minecraft:overworld'
 NETHER = 'visit/minecraft:the_nether'
@@ -432,6 +432,30 @@ def reactor_ports(lined):
     else:
         ports[GT + 'mv_energy_input_hatch'] = 1
     return ports
+
+
+def reactor_fluids(graph, lined):
+    """Fit one rated charge, reserving a distinct 1x tank for each feed and each product."""
+    parts = reactor_ports(lined)
+    capacity = {}
+    for side in ('input', 'output'):
+        # FluidHatchPartMachine.getTankCapacity scales its 8-bucket base by 2**tier.
+        capacity[side + 's'] = [8000 << tier for tier, name in ((3, 'hv'), (2, 'mv'))
+                                for _ in range(parts.get(f'{GT}{name}_{side}_hatch', 0))]
+    host = 'reactor/lined' if lined else 'reactor/steel'
+    limit = tier_voltage('HV' if lined else 'MV')
+    checked = 0
+    for path, hosts in graph.get('jobHosts', {}).items():
+        job = graph['requirements'][path]
+        if host not in hosts or job['voltage'] > limit:
+            continue
+        for side, tanks in capacity.items():
+            amounts = sorted((slot['quantity'] for slot in job[side] if slot['choices'][0].startswith('fluid/')),
+                             reverse=True)
+            if len(amounts) > len(tanks) or any(need > tank for need, tank in zip(amounts, tanks)):
+                raise ValueError(f'{host} cannot fit {path} {side}: {amounts} mB in {tanks}')
+        checked += 1
+    return dict(tanks=capacity, checked=checked)
 
 
 def reactor_vessels(graph, source, steel_jobs):

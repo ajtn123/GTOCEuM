@@ -6,7 +6,7 @@ from fractions import Fraction
 from math import ceil
 from pathlib import Path
 
-from audit.activities import build, reactor_ports
+from audit.activities import build, reactor_fluids, reactor_ports
 from audit.graph import CORE, GT, MC, constraints, quantities, resolve, tier_voltage, without_recipes, without_sources
 from audit.survival import milestones, require_keys
 from port import mbs
@@ -44,30 +44,6 @@ def reactor_shell(lined):
     parts[GT + ('ptfe_pipe_casing' if lined else 'steel_pipe_casing')] = 1
     parts[GT + ('inert_machine_casing' if lined else 'solid_machine_casing')] = walls
     return parts
-
-
-def reactor_fluids(graph, lined):
-    """Fit one rated charge, reserving a distinct 1x tank for each feed and each product."""
-    parts = reactor_ports(lined)
-    capacity = {}
-    for side in ('input', 'output'):
-        # FluidHatchPartMachine.getTankCapacity scales its 8-bucket base by 2**tier.
-        capacity[side + 's'] = [8000 << tier for tier, name in ((3, 'hv'), (2, 'mv'))
-                                for _ in range(parts.get(f'{GT}{name}_{side}_hatch', 0))]
-    host = 'reactor/lined' if lined else 'reactor/steel'
-    limit = tier_voltage('HV' if lined else 'MV')
-    checked = 0
-    for path, hosts in graph.get('jobHosts', {}).items():
-        job = graph['requirements'][path]
-        if host not in hosts or job['voltage'] > limit:
-            continue
-        for side, tanks in capacity.items():
-            amounts = sorted((slot['quantity'] for slot in job[side] if slot['choices'][0].startswith('fluid/')),
-                             reverse=True)
-            if len(amounts) > len(tanks) or any(need > tank for need, tank in zip(amounts, tanks)):
-                raise ValueError(f'{host} cannot fit {path} {side}: {amounts} mB in {tanks}')
-        checked += 1
-    return dict(tanks=capacity, checked=checked)
 
 
 def build_reactor(factory, plan, lined):

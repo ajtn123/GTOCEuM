@@ -1,10 +1,12 @@
 # SPDX-License-Identifier: MIT
 import unittest
 
+from audit.activities import reactor_fluids
 from audit.factory import (DIMER, NITROGEN, PLANT, PLANT_RESEARCH, PRESSURE_PIPE, SILICA, STRUCTURES,
-                           Factory, alternative, checkpoint, itinerary, plant_shell, reactor_fluids, reactor_shell,
+                           Factory, alternative, checkpoint, itinerary, plant_shell, reactor_shell,
                            route, supply_profile)
 from audit.graph import CORE, GT
+from audit.survival import check_reactors
 
 
 def fixture():
@@ -72,6 +74,21 @@ class FactoryTest(unittest.TestCase):
         bulk['outputs'] = amounts(33000, 33000)
         with self.assertRaisesRegex(ValueError, 'bulk outputs'):
             reactor_fluids(graph, True)
+
+    def test_survival_needs_both_reactors_and_checks_every_rated_job(self):
+        graph = dict(requirements={'steel': dict(voltage=120, inputs=[], outputs=[]),
+                                   'bulk': dict(voltage=480, inputs=[], outputs=[])},
+                     jobHosts={'steel': {'reactor/steel', 'reactor/lined'}, 'bulk': {'reactor/lined'}})
+        result = check_reactors(graph)
+        self.assertEqual((result['steel']['checked'], result['lined']['checked']), (1, 2))
+        graph['requirements']['bulk']['outputs'] = [dict(choices=['fluid/product'], quantity=64001)]
+        with self.assertRaisesRegex(ValueError, 'reactor/lined cannot fit bulk outputs'):
+            check_reactors(graph)
+        graph['requirements']['bulk']['voltage'] = 2048  # Above the quoted tier.
+        self.assertEqual(check_reactors(graph)['lined']['checked'], 1)
+        del graph['jobHosts']['steel']
+        with self.assertRaisesRegex(ValueError, 'No rated recipes for the steel reactor'):
+            check_reactors(graph)
 
     def test_hv_reactor_has_one_outlet_for_each_product(self):
         outlets = [dict(choices=[f'fluid/product_{i}'], quantity=n)

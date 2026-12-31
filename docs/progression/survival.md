@@ -19,6 +19,11 @@ GregTech prepares its loot tables before Minecraft loads the loot registry. If t
 
 A full `verify-pack` checks 19 builds, from a workbench to the Eye of Harmony. `.\dev.ps1 audit-survival --check` repeats that on the last export.
 
+Both checks fit each rated reactor charge into the [factory's fluid hatches](factory.md#lining-the-large-chemical-reactor).
+Each feed and product gets a separate tank. If a charge overflows, the error gives its
+recipe ID, the amounts and the available tanks. The JSON report lists both layouts
+under `reactors`.
+
 The chemistry checks also remove alternate suppliers to prove the LV salt and nitrogen
 lines, the HV route to PTFE and the first 17,690 K coils. Six charges use Amprosium
 before any Neutronium can be recovered. The audit withholds all Neutronium dust,
