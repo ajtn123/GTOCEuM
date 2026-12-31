@@ -477,7 +477,7 @@
   "gtoceum_tooltips.large_steam_cracker.3": "重度裂化产物占比 = (温度 - %s) / %s",
   "gtoceum_tooltips.large_steam_cracker.4": "计算温度限制在 %s–%s K。达到上限时有 %s 并行，只产出重度裂化产物。",
   "gtoceum_tooltips.large_steam_cracker.5": "连续完成 %s 批后，原料效率达到 %s%%。",
-  "gtoceum_tooltips.large_steam_cracker.6": "（emi显示的基础配方效率为40%）",
+  "gtoceum_tooltips.large_steam_cracker.6": "（JEI显示的基础配方效率为40%）",
   "gtoceum_tooltips.large_steam_solar_boiler.1": "蒸汽产出",
   "gtoceum_tooltips.large_steam_solar_boiler.2": "根据集热管数量决定蒸汽产量",
   "gtoceum_tooltips.large_steam_solar_boiler.3": "只能在太阳下工作",

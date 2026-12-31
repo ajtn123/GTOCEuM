@@ -14,7 +14,7 @@ class TooltipWording(unittest.TestCase):
         return wording.convert(code, lambda position: 'mill'), wording
 
     def test_texts_become_keys(self):
-        code, wording = self.convert('{ t.feature(t.tr("用EMI查看%s", "See %s in EMI", tier)); }')
+        code, wording = self.convert('{ t.feature(t.tr("用emi查看%s", "See %s in EMI", tier)); }')
         self.assertEqual(code, '{ t.feature(t.tr("gtoceum_tooltips.mill.1", tier)); }')
         self.assertEqual(wording.texts['gtoceum_tooltips.mill.1'], ('See %s in JEI', '用JEI查看%s'))
 

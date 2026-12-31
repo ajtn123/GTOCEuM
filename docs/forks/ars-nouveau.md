@@ -27,6 +27,7 @@ The rules are those of the [GregTech fork](gregtech-modern.md#rules): 5.4.1 stay
 
 - **Paths** of Starbuncles and Amethyst Golems use the game's own navigation. Upstream's code comes from MineColonies, whose GPL [does not go with core](../LICENSING.md#adding-a-file). Trips take about as long. Summons use roads, vines and drops of three blocks now, and a closed fence gate is a wall. The plain branch still has the old code.
 - **Guidebook search** has the Chinese, Japanese and Korean fields of 5.14.0, and Just Enough Characters adds Pinyin. The index is rebuilt after a reload. The JAR must merge Lucene's service files, or the index does not open.
+- **Chinese texts** are complete. We wrote those that 5.4.1 lacks, because newer versions reserve all rights to their translations. Do not copy texts from them or from I18nUpdateMod.
 - **Recipes** are plain JSON in the resources. Machine recipes use item templates, because they load before item components exist.
 
 ## Asset terms

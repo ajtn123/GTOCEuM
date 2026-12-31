@@ -118,7 +118,7 @@ class Wording:
                 self.applied.add(key)
                 self.texts[key] = self.changes[key]
             else:
-                self.texts[key] = (en.replace('EMI', 'JEI'), zh.replace('EMI', 'JEI'))
+                self.texts[key] = tuple(re.sub(r'\bEMI\b', 'JEI', text, flags=re.ASCII | re.IGNORECASE) for text in (en, zh))
         key = self.keys[scope, en, zh]
         return key if self.texts[key] else None
 

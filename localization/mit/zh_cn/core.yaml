@@ -328,8 +328,8 @@ gtoceum_core:
     forward: 正向
     reverse: 逆向
     next: "下一批 · %s · %s K · %s kPa"
-    yield: 每批产出%s
-    feed: 每批消耗%s
+    yield: 每批产出 %s
+    feed: 每批消耗 %s
     retain: 保留不消耗 · %s
     catalysts: 催化剂仓中各消耗一次耐久 · %s
     feed_limit: "原料上限 · %s · ×%s"
@@ -544,8 +544,8 @@ gtoceum_core:
       minimum: 报告最低仓室通量
     gravity_hatch:
       strong_gravity:
-        disabled: "重力: 无 (0)"
-        enabled: "重力: 强 (100)"
+        disabled: 重力：无（0）
+        enabled: 重力：强（100）
     output_priority:
       _value: 多方块产出优先级
       desc: 数值越大，越先接收多方块的产出
