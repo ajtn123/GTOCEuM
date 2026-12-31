@@ -15,6 +15,7 @@ import net.minecraft.world.item.Items;
 
 import java.util.List;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
 import static dev.gtoceum.core.common.wireless.energy.METeleportationEndpointMachine.message;
 
 /** Server-owned destination snapshot. Clicks refer to the displayed machine, never a fresh list index. */
@@ -55,7 +56,7 @@ final class EndpointMenu extends AbstractContainerMenu {
         for (int i = 0; i < PAGE && offset + i < options.size(); i++) {
             var dest = options.get(offset + i);
             icon(i, new ItemStack(dest.getLevel() == source.getLevel() ? Items.ENDER_PEARL : Items.ENDER_EYE),
-                    message("route", dest.address(), source.fare(dest)));
+                    message("route", dest.address(), formatNumbers(source.fare(dest))));
         }
         if (offset > 0) icon(18, new ItemStack(Items.ARROW), Component.translatable("spectatorMenu.previous_page"));
         if (offset + PAGE < options.size()) icon(26, new ItemStack(Items.ARROW), Component.translatable("spectatorMenu.next_page"));
@@ -80,8 +81,8 @@ final class EndpointMenu extends AbstractContainerMenu {
     void progress(long stored, long cost) {
         if (lastCharge == stored) return;
         lastCharge = stored;
-        icon(22, new ItemStack(Items.REDSTONE), message("charging", stored, cost));
-        traveler.sendOverlayMessage(message("charging", stored, cost));
+        icon(22, new ItemStack(Items.REDSTONE), message("charging", formatNumbers(stored), formatNumbers(cost)));
+        traveler.sendOverlayMessage(message("charging", formatNumbers(stored), formatNumbers(cost)));
     }
 
     void fail(String key) {

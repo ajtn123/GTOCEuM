@@ -26,6 +26,8 @@ import net.minecraft.world.item.Items;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 /** FTB task types for scheduled availability, installed mods, and this pack's normal preset. */
 public final class QuestTasks {
     private static TaskType scheduledType;
@@ -81,7 +83,7 @@ public final class QuestTasks {
 
         @Override public Component getAltTitle() {
             return Component.translatable("ftbquests.task.gtoceum_core.scheduled."
-                    + (inGameTime ? "game" : "wall") + (fixedBoundary ? "_fixed" : ""), intervalSeconds);
+                    + (inGameTime ? "game" : "wall") + (fixedBoundary ? "_fixed" : ""), formatNumbers(intervalSeconds));
         }
 
         @Override public void writeData(Json5Object json, HolderLookup.Provider provider) {

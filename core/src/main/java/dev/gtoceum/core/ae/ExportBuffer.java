@@ -36,7 +36,6 @@ import com.gregtechceu.gtceu.integration.ae2.gui.ScrollPreservingGrid;
 import com.gregtechceu.gtceu.integration.ae2.machine.MEBusPartMachine;
 import com.gregtechceu.gtceu.integration.ae2.utils.KeyStorage;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
-import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
@@ -100,6 +99,12 @@ final class ExportBuffer extends MEBusPartMachine {
         waitingList(main, sync, this::isOnline, buffer);
     }
 
+    /** Such as "1,024 × Iron Ingot" or "4,000 mB Water" */
+    static Component amount(AEKey key, Number amount) {
+        return Component.translatable("gtoceum_core.chamber." + (key instanceof AEFluidKey ? "fluid" : "items"),
+                FormattingUtil.formatNumbers(amount), key.getDisplayName());
+    }
+
     /** The network state and the products that wait for the network. */
     static void waitingList(ParentWidget<?> main, PanelSyncManager sync, java.util.function.BooleanSupplier online,
             KeyStorage buffer) {
@@ -118,9 +123,7 @@ final class ExportBuffer extends MEBusPartMachine {
                                 var entry = list.get(index);
                                 return Flow.row().coverChildrenHeight()
                                         .child(new AEStackDisplayWidget(list, index))
-                                        .child(Text.comp(Component.literal(FormattingUtil.formatNumbers(entry.amount()))
-                                                .append(entry.what() instanceof AEFluidKey ? " mB" : "x")
-                                                .append(CommonComponents.SPACE).append(entry.what().getDisplayName()))
+                                        .child(Text.comp(amount(entry.what(), entry.amount()))
                                                 .asWidget().width(140).marginLeft(3));
                             }));
         });

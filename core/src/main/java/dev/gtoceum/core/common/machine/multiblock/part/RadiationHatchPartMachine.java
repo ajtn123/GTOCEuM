@@ -49,6 +49,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 /**
  * A radiation hatch: a radioactive rod in its slot gives its multiblock a dose for a while, less the inhibition set,
  * and more the more rods there are. Without a rod the dose falls off, and a redstone pulse clears it.
@@ -203,9 +205,11 @@ public final class RadiationHatchPartMachine extends MultiblockPartMachine imple
                                 .setDefaultNumber(0)
                                 .value(inhibition)))
                 .child(new TextWidget<>(Text.dynamic(() -> Component.translatable(INHIBITION_DOSE,
-                        inhibition.getIntValue()))))
-                .child(new TextWidget<>(Text.dynamic(() -> Component.translatable(DOSE, dose.getIntValue()))))
-                .child(new TextWidget<>(Text.dynamic(() -> Component.translatable(TIME, remaining.getIntValue(),
-                        total.getIntValue())))));
+                        formatNumbers(inhibition.getIntValue())))))
+                .child(new TextWidget<>(Text.dynamic(() -> Component.translatable(DOSE,
+                        formatNumbers(dose.getIntValue())))))
+                .child(new TextWidget<>(Text.dynamic(() -> Component.translatable(TIME,
+                        formatNumbers(remaining.getIntValue()),
+                        formatNumbers(total.getIntValue()))))));
     }
 }

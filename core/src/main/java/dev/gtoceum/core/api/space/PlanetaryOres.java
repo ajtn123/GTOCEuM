@@ -34,7 +34,7 @@ public final class PlanetaryOres {
         VeinPack.ALFHEIM.add(event);
         if (SpaceBody.MOON.installed()) {
             event.addPackFinders(GtoceumCore.id("space/stellaris"), PackType.SERVER_DATA,
-                    Component.literal("GTOCEuM planet records"), PackSource.BUILT_IN, true, Pack.Position.TOP);
+                    Component.translatable("pack.gtoceum_core.planet_records"), PackSource.BUILT_IN, true, Pack.Position.TOP);
         }
     }
 

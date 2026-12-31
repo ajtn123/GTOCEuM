@@ -95,7 +95,8 @@ public abstract class LevelMachine extends GameMachine {
                 section.button(modes().get(i), () -> view.page = first).selected(i == shownMode);
             }
         }
-        sheet.section(1).text(text("total_stars", number(GameRecords.totalStars(row)), STARS_PER_REWARD, reward()));
+        sheet.section(1).text(text("total_stars", number(GameRecords.totalStars(row)), STARS_PER_REWARD,
+                number(reward())));
         var nav = sheet.section(text("chapters"), 10);
         for (int i = 0; i < chapters; i++) {
             int target = shownMode * chapters + i + 1;

@@ -5,7 +5,7 @@
     "A cracker spends five minutes at 7,864,320 EU/t turning one soul, aether and 1,000 mB of degenerate rhenium plasma into 100,000 mB of transcending matter. That plasma comes from five double rhenium plates in the Stellar Forge."
   ],
   "quest.0000000000AC1002.quest_desc": [
-    "Make naquadah-bearing rare earth fluoride in the Arc Generator and digest it with hydrogen. Centrifuge the resulting rare earth dust at 7,864,320 EU/t for a 50% chance of one pile of Adamantine Compounds dust.",
+    "Make naquadah-bearing rare earth fluoride in the arc generator and digest it with hydrogen. Centrifuge the resulting rare earth dust at 7,864,320 EU/t for a 50% chance of one pile of adamantine compounds dust.",
     "Two dusts of the compound, mirabilite, nitration mixture, aqua regia and 100 mB of transcending matter react into one adamantine dust."
   ],
   "quest.0000000000AC1003.quest_desc": [
@@ -17,8 +17,8 @@
     "Every star spends one orichalcum swarm, which comes out contaminated. Keep the Nano Forge supplied."
   ],
   "quest.0000000000AC1004.quest_desc": [
-    "Your first UIV circuit. One takes two optical computers, two quantanium frames, four Nm Chips, two gravi-stars and 64 of every optical SMD part at 1,966,080 EU/t.",
-    "Queue dozens. The machines of this chapter ask for eight or sixteen at a time."
+    "Your first UIV circuit. One takes two optical computers, two quantanium frames, four nanoscale power ICs, two gravi-stars and 64 of every optical SMD part at 1,966,080 EU/t.",
+    "Queue dozens. The machines of this chapter ask for 8 or 16 at a time."
   ],
   "quest.0000000000AC1006.quest_desc": [
     "The SPS machine works in transcending matter. Draconium dirt, echoite and your first bedrockium all come out of it, at up to 31,457,280 EU/t.",
@@ -41,7 +41,7 @@
   "quest.0000000000AC100B.title": "Super mutated solder",
   "quest.0000000000AC100B.quest_desc": [
     "UIV parts are joined with super mutated living solder. An autoclave brews 10,000 mB from these two piles and as much ordinary living solder at 7,864,320 EU/t.",
-    "Incubate an Essence Seed with Sky Stone Dust, a tiny pile of nether star dust, 100 mB of biomass and 10 mB of Sterilized Growth Medium at 180 Sv for Space Essence. The SPS makes draconium dirt from netherrack dust, end stone dust and 10 mB of dragon’s breath."
+    "Incubate an essence seed with sky stone dust, a tiny pile of nether star dust, 100 mB of biomass and 10 mB of sterilized growth medium at 180 Sv for space essence. The SPS makes draconium dirt from netherrack dust, end stone dust and 10 mB of dragon's breath."
   ],
   "quest.0000000000AC100C.quest_desc": [
     "In an electromagnetic separator, a purified jasper dust has a 10% chance to give up one raw tengam dust and a 5% chance for another. Wash it and separate it once more at 7,864,320 EU/t.",
@@ -75,7 +75,7 @@
   "quest.0000000000AC1011.title": "UIV energy hatches",
   "quest.0000000000AC1011.quest_desc": [
     "2,816 energy points and a scan of a UEV hatch, then 576,716 CWU.",
-    "Each hatch takes a UIV hull, a pump, a 60K space coolant cell, a UIV circuit, two UIV voltage coils and two Pm Chips. Those are engraved on taranium-doped wafers and cut with pH neutral water."
+    "Each hatch takes a UIV hull, a pump, a 60k space coolant cell, a UIV circuit, two UIV voltage coils and two picoscale power ICs. Those are engraved on taranium-doped wafers and cut with pH neutral water."
   ],
   "quest.0000000000AC1013.title": "Fusion MK V",
   "quest.0000000000AC1013.quest_desc": [
@@ -89,7 +89,7 @@
   "quest.0000000000AC1015.title": "Bending time",
   "quest.0000000000AC1015.quest_desc": [
     "Time dilation takes 3,300 material points. Scan an empty laser cooling container and 7,864,318 CWU remain.",
-    "Exotic technology asks for no points at all. Scan an exotic chip, cut with the water of the sixth purification step, and 19,660,798 CWU remain."
+    "Exotic processor technology asks for no points at all. Scan an exotic chip, cut with the water of the sixth purification step, and 19,660,798 CWU remain."
   ],
   "quest.0000000000AC1016.quest_desc": [
     "UHV circuits, made two at a time in a cleanroom at 7,864,320 EU/t. Each processing core comes off an assembly line and contains a Rydberg Spinorial Assembly.",
@@ -98,30 +98,30 @@
   "quest.0000000000AC1017.title": "Exotic computers",
   "quest.0000000000AC1017.quest_desc": [
     "The third robot takes two UEV arms, a UEV sensor, four UIV circuits, a silver swarm and two pikyonium plates.",
-    "Exotic assemblies are UEV circuits, exotic computers UIV. A computer needs 32 of every exotic SMD part and two Pm Chips, half as many small parts as an optical mainframe."
+    "Exotic assemblies are UEV circuits, exotic computers UIV. A computer needs 32 of every exotic SMD part and two picoscale power ICs, half as many small parts as an optical mainframe."
   ],
   "quest.0000000000AC1018.title": "Fourth stage",
   "quest.0000000000AC1018.quest_desc": [
     "15,360 interstellar engineering points and a scan of the MK III module leave 3,932,159 CWU.",
-    "The module takes one UIV motor and six double Uruium plates. For the plates, send MK III drones on circuit 26 in mining mode and process the Uruium ore."
+    "The module takes one UIV motor and six double uruium plates. For the plates, send MK III drones on circuit 26 in mining mode and process the uruium ore."
   ],
   "quest.0000000000AC1019.quest_desc": [
-    "Build MK IV drones from UIV parts. A set of 16 can run the earlier mining orders on the MK IV lift. Keep the rare earth centrifuge running for Adamantine Compounds dust.",
-    "Mine Mithril in Alfheim’s Dragonstone Garden veins and Orichalcum in its Gaia Heart veins. Set a miner over each deposit and use a compass to plan the shafts."
+    "Build MK IV drones from UIV parts. A set of 16 can run the earlier mining orders on the MK IV lift. Keep the rare earth centrifuge running for adamantine compounds dust.",
+    "Mine mithril in Alfheim's Dragonstone Garden veins and orichalcum in its Gaia Heart veins. Set a miner over each deposit and use a compass to plan the shafts."
   ],
   "quest.0000000000AC101A.title": "More room for samples",
   "quest.0000000000AC101A.quest_desc": [
-    "This crystal holds 134,217,728 bytes. It takes three components, a UIV field generator and 18,432 mB of living solder. Every component contains eight exotic boards, 64 exotic chips and 16 Pm Chips.",
+    "This crystal holds 134,217,728 bytes. It takes three components, a UIV field generator and 18,432 mB of living solder. Every component contains eight exotic boards, 64 exotic chips and 16 picoscale power ICs.",
     "The scanner joins four UIV circuits to a UEV hull, emitter and sensor."
   ],
   "quest.0000000000AC101C.title": "Bent by gravity",
   "quest.0000000000AC101C.quest_desc": [
     "Plates and foils in any amount. It runs several bending recipes at once and accepts laser and parallel hatches.",
-    "Building it takes 16 UIV circuits, 64 UV and 32 UEV field generators and 32 Laureril rods from the magic line. Research takes 108 mechanics points and a scan of a UHV lathe."
+    "Building it takes 16 UIV circuits, 64 UV and 32 UEV field generators and 32 laureril rods from the magic line. Research takes 108 mechanics points and a scan of a UHV lathe."
   ],
   "quest.0000000000AC101D.title": "A whole line in one pattern",
   "quest.0000000000AC101D.quest_desc": [
-    "Record a chain of chemical plants, reaction furnaces and polymerization reactors, then run it as a single recipe. Click the access interface of a running machine with a data stick, then a terminal of the encapsulator. Repeat in production order.",
+    "Record a chain of chemical plants, reaction furnaces and polymerization reactors, then run it as a single recipe. Right-click the access interface of a running machine with a data stick, then a terminal of the encapsulator. Repeat in production order.",
     "Link the execution module with the same stick. It takes the outside ingredients, hands intermediates from step to step and even writes the AE2 pattern."
   ],
   "quest.0000000000AC101E.title": "A sip of atmosphere",
@@ -136,13 +136,13 @@
   ],
   "quest.0000000000AC101B.title": "Drink the planet dry",
   "quest.0000000000AC101B.quest_desc": [
-    "It drills five by five chunks at once and never empties a deposit. Put a drill head in the input bus and heat it to 2,000 K with liquid blaze.",
+    "It drills 5x5 chunks at once and never empties a deposit. Put a drill head in the input bus and heat it to 2,000 K with liquid blaze.",
     "Cool the drill with distilled water, liquid oxygen or liquid helium. Above 10,000 K the head melts. Research takes 2,560 material points and a scan of a Regional Mining Controller."
   ],
   "quest.0000000000AC1021.title": "Faster scans",
   "quest.0000000000AC1021.quest_desc": [
     "The Analysis and Research Center does the work of a Sample Analysis Station, but every scan takes half the time.",
-    "4,096 computation, 1,024 data and 384 optics points. Scan a UHV world data scanner and 29,491,198 CWU remain."
+    "4,096 computation, 1,024 data and 384 optics points. Scan a UHV World Data Scanner and 29,491,198 CWU remain."
   ],
   "quest.0000000000AC1020.quest_desc": [
     "Eight vibranium plates make a casing. Two taranium cables and 144 mB of liquid Zylon complete the hull.",

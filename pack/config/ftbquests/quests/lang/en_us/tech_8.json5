@@ -30,7 +30,7 @@
   "quest.0000000000A81007.title": "The Research Data Center",
   "quest.0000000000A81007.quest_desc": [
     "Scan the Data Bank to unlock it. Then open /gto_research tree, pick a technology and assign it to the center.",
-    "With HSS-S glass it works through 16 CWU/t, and every better glass doubles that. It drinks 100 mB of PCB coolant a second. Every recorded recipe stored in its hatches makes it 1% faster."
+    "With HSS-S glass it works through 16 CWU/t, and every better glass doubles that. It uses 5 mB/t of PCB coolant. Every recorded recipe stored in its hatches makes it 1% faster."
   ],
   "quest.0000000000A81008.title": "UV circuits",
   "quest.0000000000A81008.quest_desc": [
@@ -43,7 +43,7 @@
     "Scanning it saves four fifths of the work for the UV components. The other 307,199 CWU keep a 16 CWU/t center busy for 16 minutes."
   ],
   "quest.0000000000A8100B.quest_desc": [
-    "Each hatch takes two UHPIC chips, a ZPM pump, a 30K coolant cell, two voltage coils and 8,000 mB of sodium potassium."
+    "Each hatch takes two UHPIC chips, a ZPM pump, a 30k coolant cell, two voltage coils and 8,000 mB of sodium potassium."
   ],
   "quest.0000000000A8100C.quest_desc": [
     "2x trinium wire on mica and enriched naquadah foil, bound with liquid naquadah at 122,880 EU/t.",
@@ -101,20 +101,20 @@
   "quest.0000000000A81016.title": "Worlds past Jupiter",
   "quest.0000000000A81016.quest_desc": [
     "The drive takes four LuV sensors, four LuV field generators and 16 dense calorite plates. Mix blue ice, cetane-boosted diesel and explosive hydrazine for its cryogenic fuel.",
-    "Enceladus has titanium and platinum ores. Titan has desh, chromite and benzene. Pluto has naquadah, plutonium-239 and nitric acid. Look for Trinium Compound in Pluto’s Radioactive Core veins. Each new tier 6 survey earns 64 interstellar engineering points."
+    "Enceladus has titanium and platinum ores. Titan has desh, chromite and benzene. Pluto has naquadah, plutonium-239 and nitric acid. Look for trinium compound in Pluto's Radioactive Core veins. Each new tier 6 survey earns 64 interstellar engineering points."
   ],
   "quest.0000000000A81017.title": "The rings of Saturn",
   "quest.0000000000A81017.quest_desc": [
-    "Fit the deflector to the rocket. You also need a charged Nano-Fiber or Quark-Matter chestplate, with a battery fitted in the Equipment Foundry, because the ring drains 512 EU every second.",
+    "Fit the deflector to the rocket. You also need a charged Nano-Fiber or Quark-Matter chestplate, with a battery fitted in the Equipment Foundry, because the ring drains 25.6 EU/t.",
     "There are no ore veins here. Meteorites drift through the ring instead, and each kind carries different ores."
   ],
   "quest.0000000000A81018.quest_desc": [
-    "Fill a rod with one element and add a pinch of the next heavier one: a uranium 238 rod with one neptunium dust comes back with nine. Start the pile with a neutron source, let iridium reflectors raise the flux and use graphite to lower it.",
+    "Fill a rod with one element and add a pinch of the next heavier one: a uranium-238 rod with one neptunium dust comes back with nine. Start the pile with a neutron source, let iridium reflectors raise the flux and use graphite to lower it.",
     "More flux means faster work and more heat. At 2,098 K the run is lost, so cool it with distilled water, liquid nitrogen or, best of all, liquid helium."
   ],
   "quest.0000000000A81019.title": "Living material",
   "quest.0000000000A81019.quest_desc": [
-    "The Biochemical Reaction chamber, built around a ZPM chemical reactor, makes the growth medium that everything alive depends on. Sterilize it in a fluid heater inside a cleanroom.",
+    "The Biochemical Reaction Chamber, built around a ZPM chemical reactor, makes the growth medium that everything alive depends on. Sterilize it in a fluid heater inside a cleanroom.",
     "One osmiridium dust with 500 mB each of bacteria and sterile medium grows 32 stem cells."
   ],
   "quest.0000000000A8101A.title": "Wetware",

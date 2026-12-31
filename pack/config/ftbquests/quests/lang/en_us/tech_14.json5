@@ -31,7 +31,7 @@
   ],
   "quest.0000000000AE1009.title": "Awakening",
   "quest.0000000000AE1009.quest_desc": [
-    "One charge turns ten double heavy quark plates into 2,000 mB of high energy quark gluon plasma. Vibranium and infuscolium swarms freeze that into 20 protective platings, and a second charge crushes them into 2,000 mB of confined matter.",
+    "One charge turns ten double heavy quark plates into 2,000 mB of high-energy quark gluon plasma. Vibranium and infuscolium swarms freeze that into 20 protective platings, and a second charge crushes them into 2,000 mB of confined matter.",
     "Fuse confined matter with liquid draconium, 125 mB of each. The start takes 2,100,000,000 EU, so the MK V ring needs at least 14 energy hatches."
   ],
   "quest.0000000000AE1011.title": "Playing with quanta",
@@ -50,7 +50,7 @@
   "quest.0000000000AE1024.title": "Blueprints in obsidian",
   "quest.0000000000AE1024.quest_desc": [
     "OpV recipes for the assembly line are written on Obsidian Matrices. Each recipe needs a matrix of its own, a written one can't be wiped, and only a Data Bank reads them. Start with the motor.",
-    "The assembler module builds them at 62,914,560 EU/t once the lift has its MK IV power module. Apart from obsidian it takes dark matter, proto matter, a stabilized wormhole, a High Calculation Workstation MK V, a spinorial memory system and a nuclear clock."
+    "The Assembler Module builds them at 62,914,560 EU/t once the lift has its MK IV power module. Apart from obsidian it takes dark matter, proto matter, a stabilized wormhole, a High Calculation Workstation MK V, a spinorial memory system and a nuclear clock."
   ],
   "quest.0000000000AE1004.quest_desc": [
     "Vibramantium parts, a long attuned tengam rod, 256 fine starmetal wires, two crystal matrix cables and 2,304 mB each of celestial tungsten and super mutated solder."
@@ -60,7 +60,7 @@
     "An arm takes one OpV, two UXV and four UIV circuits. The pump needs a large pipe of heavy quark degenerate matter."
   ],
   "quest.0000000000AE1006.quest_desc": [
-    "18 lumiium, 8 silver and 4 sunnarium dust melt into 30 ingots at 17,800 K. At UHV power that takes 5 hours and 22.5 seconds, or 3 hours, 21 minutes and 15.05 seconds with neon.",
+    "18 lumium, 8 silver and 4 sunnarium dust melt into 30 ingots at 17,800 K. At UHV power that takes 5 hours and 22.5 seconds, or 3 hours, 21 minutes and 15.05 seconds with neon.",
     "Every tier above UHV at least halves the time. An emitter and a sensor use 32 ingots between them."
   ],
   "quest.0000000000AE1007.title": "OpV emitters and sensors",
@@ -70,15 +70,15 @@
   "quest.0000000000AE100A.title": "Plans for MAX",
   "quest.0000000000AE100A.quest_desc": [
     "A draconium frame, one unstable star, two emitters, two OpV circuits and 128 fine awakened draconium wires.",
-    "614,399,936 CWU remain after the scan. With draconium glass in the data center and 18,432 CWU/t on the network, overclocking finishes in 62 minutes and 30 seconds."
+    "614,399,936 CWU remain after the scan. With draconium glass in the data center and 18,432 CWU/t on the network, overclocking finishes in 1 hour, 2 minutes and 30 seconds."
   ],
   "quest.0000000000AE100B.title": "OpV energy hatches",
   "quest.0000000000AE100B.quest_desc": [
     "13,312 energy points and a scan of a UXV hatch, then 6,815,743 CWU.",
-    "Each hatch takes an OpV hull, a pump, a 60K space coolant cell, an OpV circuit, two Fm Chips and two OpV voltage coils. A pair of them runs MAX recipes at 2,013,265,920 EU/t."
+    "Each hatch takes an OpV hull, a pump, a 60k space coolant cell, an OpV circuit, two femtoscale power ICs and two OpV voltage coils. A pair of them runs MAX recipes at 2,013,265,920 EU/t."
   ],
   "quest.0000000000AE100C.quest_desc": [
-    "Build 16 MK VI drones from OpV parts for the MK V lift. In mining mode, circuit 32 brings home 60 Starmetal ore per shipment.",
+    "Build 16 MK VI drones from OpV parts for the MK V lift. In mining mode, circuit 32 brings home 60 starmetal ore per shipment.",
     "Build 64 and switch the module to fluids. Circuit 29 then drains white dwarf matter and circuit 30 black dwarf matter, 100,000 mB at a time."
   ],
   "quest.0000000000AE100D.title": "Heavier than neutronium",
@@ -112,12 +112,12 @@
   "quest.0000000000AE1016.title": "Epic Scanner IV",
   "quest.0000000000AE1016.quest_desc": [
     "Four OpV circuits with a UXV hull, emitter and sensor.",
-    "The last Sample Crystal stores 4,294,967,296 bytes. It takes three components and a UXV field generator, and every component uses 16 Fm Chips, 32 cosmic RAM chips and 64 each of exotic chips and exotic RAM chips."
+    "The last Sample Crystal stores 4,294,967,296 bytes. It takes three components and a UXV field generator, and every component uses 16 femtoscale power ICs, 32 cosmic RAM chips and 64 each of exotic chips and exotic RAM chips."
   ],
-  "quest.0000000000AE1017.title": "Sixteen amps of MAX",
+  "quest.0000000000AE1017.title": "16 A of MAX",
   "quest.0000000000AE1017.quest_desc": [
-    "16 mB of concentrated mixed fuel I burn for ten seconds at 34,359,738,368 EU/t, sixteen amps of MAX. Fuel II gives four times as much.",
-    "4,096 energy points and a scan of a Hyper Reactor leave 7,864,318 CWU. The reactor takes 64 Nm Chips, 64 Pm Chips, four UXV circuits, 64 infuscolium swarms and a Transcendent MAX Battery."
+    "16 mB of concentrated mixed fuel I burn for ten seconds at 34,359,738,368 EU/t, 16 A of MAX. Fuel II gives four times as much.",
+    "4,096 energy points and a scan of a Hyper Reactor leave 7,864,318 CWU. The reactor takes 64 nanoscale power ICs, 64 picoscale power ICs, four UXV circuits, 64 infuscolium swarms and a Transcendent MAX Battery."
   ],
   "quest.0000000000AE101C.title": "Stellar remnants",
   "quest.0000000000AE101C.quest_desc": [
@@ -141,7 +141,7 @@
   "quest.0000000000AE101B.title": "Road of Heaven",
   "quest.0000000000AE101B.quest_desc": [
     "A draconic core takes four UXV circuits, four dragon stem cells, a stabilizer core and eight UEV integrated control cores.",
-    "Eight draconic cores, 64 Space Elevators, 64 UXV circuits and 16 Extremely MAX Batteries make the bigger lift. Load 1,024 spools. It supports mega modules. Mining still runs one batch at a time, with one shipment per team every 6,000 game ticks."
+    "Eight draconic cores, 64 Space Elevators, 64 UXV circuits and 16 Extremely MAX Batteries make the bigger lift. Load 1,024 spools. It supports mega modules. Mining still runs one batch at a time, with one shipment per team every 6,000 ticks."
   ],
   "quest.0000000000AE1025.title": "A loop in time",
   "quest.0000000000AE1025.quest_desc": [

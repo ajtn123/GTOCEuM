@@ -8,21 +8,21 @@ gtoceum_core:
   technology:
     void_miner: 远程采矿
   research:
-    void_miner: 需要研究远程采矿
+    void_miner: 需要研究：远程采矿
   space:
-    mining_cooldown: 团队将在 %s 秒后获得下一次矿物运输额度。
+    mining_cooldown: 队伍将在 %s 秒后获得下一次矿物运输额度
     mining_limit: 全队的所有太空电梯每五分钟共可运输一批矿物
   mining:
     title: 矿区规划
     header: "%s · 矿区规划"
-    open: 手持指南针右键控制器，规划并启动采矿。
-    tool: 手持指南针潜行右键地面，标记开采起始层。
+    open: 手持指南针右击控制器，规划并启动采矿
+    tool: 手持指南针潜行右击地面，标记开采起始层
     remote_tip: 先标记矿区。跨维度采矿时，在输入总线中放入对应的维度数据。
     outpost_tip: EV · 2 个矿区 · 1 个作业头 · 钻井液 10 mB/t
     regional_tip: ZPM · 8 个矿区 · 2 个作业头 · 每个作业头消耗钻井液 25 mB/t
     planet_tip: UHV · 24 个矿区 · 4 个作业头 · 无需钻井液
     deep_tip: 开凿竖井和巷道，采掘地层中实际存在的矿石。
-    satellite_tip: ZPM · 副手持行星芯片或维度数据，主手用指南针右键定位大型矿床。
+    satellite_tip: ZPM · 副手持行星数据芯片或维度数据，主手持指南针右击以定位大型矿床
     form: 请先完成多方块结构。
     marked: 已标记 %s。再次标记同一位置可取消。
     unmarked: 已清除矿区标记。
@@ -33,15 +33,15 @@ gtoceum_core:
     use_mark: 使用标记点
     front: 控制器前方
     beneath: 沿钻机轴线
-    need_mark: 手持指南针潜行右键矿区第一层的中心方块。
+    need_mark: 手持指南针潜行右击矿区第一层的中心方块
     pit_hint: 矿坑近侧边缘距控制器正面两格。
     shaft_hint: 沿中心开凿竖井，在各层掘进巷道。
     pit_unlock: MV 及以上等级还可开采露天矿。
     plan: 查看规划
     plan_hint: 先保存并检查矿区范围，确认后再启动采矿。
-    preview_rate: 每个作业头每秒最多处理 %s 个方块。启动前请检查边界。
+    preview_rate: 每个作业头至多 %s 个方块/t。启动前请检查边界。
     help: 操作说明
-    help_text: 手持指南针潜行右键顶层中心方块进行标记，再右键采矿机进行规划。设置半径、深度和采矿上限。回填时，将装有方块的容器紧贴控制器指定的供料面。
+    help_text: 手持指南针潜行右击顶层的中心方块进行标记，再右击采矿机进行规划。设置半径、深度和采矿上限。回填时，将装有方块的容器紧贴控制器指定的供料面。
     radius: 半径
     depth: 深度
     quota: 矿石上限
@@ -77,7 +77,7 @@ gtoceum_core:
     forget_hint: 移除矿区会删除开采记录，无法再用采矿机回填该矿坑。
     refresh: 刷新
     size: "%s · 宽 %s 格 × 深 %s 格"
-    bounds: X %s…%s   Z %s…%s
+    bounds: X %s 至 %s · Z %s 至 %s
     bottom: 终点 Y %s · 共 %s 格
     original: 生成时约有 %s 格矿石
     yields: 矿石 %s 格 · 废石 %s 格
@@ -96,7 +96,7 @@ gtoceum_core:
     exhausted: 采掘完毕
     restored: 回填完毕
     satellite_tier: 需要已成型并启用的 ZPM 及以上等级卫星控制中心。
-    satellite_proof: 副手持行星芯片或维度数据，留空则勘探当前维度。
+    satellite_proof: 副手持行星数据芯片或维度数据，留空则勘探当前维度
     leads: "%s 的潜在矿床，请前往现场勘探确认。"
     lead: "%s · %s，位于 %s 附近"
     no_leads: 附近未发现潜在的大型矿床。
@@ -109,7 +109,7 @@ gtoceum_core:
       protected: 工作面位于受保护区域。
       energy: 请检查供电、蒸汽、排气口和钻井液。
       storage: 等待输出空间
-      fluid: 请排出液体或检查数字型采矿机的流体过滤器。
+      fluid: 请排出液体或检查数字型采矿机的流体过滤卡
       filter: 被过滤的矿石挡住了巷道。
       blocked: 请清除工作面上的障碍。
       chunk: 等待工作区块加载

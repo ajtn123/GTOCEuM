@@ -26,7 +26,8 @@ public final class MultiStepItemHelper {
         data.putByte(TOTAL, (byte) total);
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(data));
         var name = source.getItem().getDefaultInstance().getHoverName().copy();
-        stack.set(DataComponents.ITEM_NAME, name.append(" (" + step + "/" + total + ")"));
+        stack.set(DataComponents.ITEM_NAME, name.append(
+                Component.translatable("gtceu.universal.padded_parentheses", step + "/" + total)));
         return stack;
     }
 

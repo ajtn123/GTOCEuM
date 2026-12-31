@@ -310,7 +310,7 @@ ore_vein:
     glacio/tin: Glacial Till
     glacio/tungsten: Tungsten Massif
     io/celestine: Celestine Shelf
-    io/iron: Sulfidised Iron
+    io/iron: Sulfidized Iron
     io/naquadah: Naquadah Throat
     io/olivine: Olivine Bombs
     io/sulfur: Sulfur Vent Field
@@ -368,7 +368,7 @@ ore_vein:
     overworld/copper: Copper Stockwork
     overworld/earth: Earth and Air
     overworld/franklinite: Fluorescent Zinc Lens
-    overworld/galena: Oxidised Lead Contact
+    overworld/galena: Oxidized Lead Contact
     overworld/garnet: Garnet Contact
     overworld/iron_gold: Vanadium Iron
     overworld/lapis: Lapis Contact
@@ -376,8 +376,8 @@ ore_vein:
     overworld/manganese: Manganese Skarn
     overworld/mica: Mica Schist
     overworld/nickel: Nickel Sulfide Keel
-    overworld/olivine: Serpentinised Mantle
-    overworld/oxide: Oxidised Copper Cap
+    overworld/olivine: Serpentinized Mantle
+    overworld/oxide: Oxidized Copper Cap
     overworld/phosphate: Phosphate Nodules
     overworld/placer: Buried Placer
     overworld/playa: Desert Rose Pan
@@ -408,10 +408,16 @@ ore_vein:
     venus/desh: Desh Feeder
     venus/diamonds: Carbon Roots
     venus/glass: Obsidian Cavities
-    venus/iron: Oxidised Iron Crust
+    venus/iron: Oxidized Iron Crust
     venus/moly: Molybdenum Pipes
     venus/silver: Lead and Silver Furnace
     venus/sulfur: Sulfur Domes
+pack:
+  gregtech_mineralogy:
+    alfheim: "GregTech Mineralogy: Alfheim"
+    ancient_world: "GregTech Mineralogy: Ancient World"
+    overworld: "GregTech Mineralogy: Overworld"
+    stellaris: "GregTech Mineralogy: Stellaris"
 tag_prefix:
   gregtech_mineralogy:
     echo_slade: Echo Slade %s Ore

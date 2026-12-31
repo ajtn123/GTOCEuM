@@ -161,7 +161,9 @@ public final class Trade {
                 return Math.max(0, most - context.wallets().uses(context.customer, name, context.now()));
             }
 
-            @Override public Component describe(int left) { return text("limited", most, minutes, Math.max(0, left)); }
+            @Override public Component describe(int left) {
+                return text("limited", number(most), number(minutes), number(Math.max(0, left)));
+            }
         }).then((context, times) -> {
             long now = context.now();
             context.wallets().use(context.customer, name, times, now, now + (long) minutes * TICKS_PER_MINUTE);
@@ -209,7 +211,8 @@ public final class Trade {
             int total = prizes.stream().mapToInt(Prize::weight).sum();
             lines.add(text("prizes"));
             for (var prize : prizes) {
-                lines.add(line(prize.stack).copy().append(" (" + FormattingUtil.formatNumber2Places(100.0 * prize.weight / total) + "%)"));
+                lines.add(line(prize.stack).copy().append(Component.translatable("gtceu.universal.padded_parentheses",
+                        FormattingUtil.formatNumber2Places(100.0 * prize.weight / total) + "%")));
             }
         }
         if (context == null) return lines;

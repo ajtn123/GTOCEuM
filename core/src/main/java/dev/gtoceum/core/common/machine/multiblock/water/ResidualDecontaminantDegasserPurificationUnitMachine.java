@@ -24,6 +24,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.Map;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 /**
  * Grade 7, Residual Decontaminant Degasser: each cycle the degassing control hatch gives a random signal from 0 to 14
  * that names one fluid (or none, for 12 and 14). Every second the unit takes all the fluids in its input hatches but
@@ -60,7 +62,7 @@ public final class ResidualDecontaminantDegasserPurificationUnitMachine extends 
         lines.add(Component.translatable("gtoceum_core.machine.water_purification_unit.fluid", fluidStack.isEmpty() ?
                 Component.translatable("gtoceum_core.machine.water_purification_unit.no_fluid") :
                 Component.translatable("gtoceum_core.machine.water_purification_unit.amount",
-                        fluidStack.getHoverName(), fluidStack.getAmount())));
+                        fluidStack.getHoverName(), formatNumbers(fluidStack.getAmount()))));
     }
 
     @Override

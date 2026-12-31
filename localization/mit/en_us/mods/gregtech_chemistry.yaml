@@ -25,15 +25,15 @@ death:
 gregtech_chemistry:
   catalyst:
     1: An ordinary input bus consumes the catalyst.
-    2: A catalyst hatch spends one durability per use.
+    2: A catalyst hatch uses 1 durability of the catalyst per batch
     3: A catalyst pattern buffer keeps the catalyst intact.
   exchange:
     output: Coolant + one steam grade
     reset: A stop resets warm-up. A cycle already in progress keeps its grade.
-    start: During warm-up · %s mB %s
-    warm: After %s s of continuous operation · %s mB %s
+    start: During warm-up · %s mB of %s
+    warm: After %s seconds of continuous operation · %s mB of %s
   hatch:
-    catalyst: Each matching catalyst loses one durability per batch, regardless of parallel count.
+    catalyst: Each matching catalyst loses 1 durability per batch, however many parallels run
     dedicated: Connect to one controller at a time.
   ions:
     ANIMIUM: Animium (−1)
@@ -54,8 +54,8 @@ gregtech_chemistry:
     filter_press: Separates solids from slurry. Return the liquid from crystal filtration to the Evaporator.
     retort: Heat carbonate dust to release CO₂. Feed the gas and oxide back at lower heat and higher pressure.
   membrane:
-    duration: Processing time × %s
-    energy: Power draw × %s
+    duration: "Duration multiplier: %s"
+    energy: "Energy use multiplier: %s"
   reactor:
     current: Running · %s K · %s kPa
     defaults: Automatic temperature and pressure
@@ -65,21 +65,21 @@ gregtech_chemistry:
     fixed: This recipe has fixed conditions. Your targets are saved.
     forward: Next · Forward · %s K · %s kPa
     hint: Set either value to 0 for automatic control. Changes apply to the next batch. Costs are shown before overclocking.
-    lined: PTFE · %s K · %s kPa · perfect overclock
+    lined: PTFE · %s K · %s kPa · Perfect overclock
     needs_lining: Use Chemically Inert PTFE Machine Casings and a PTFE Pipe Casing in the center.
     pipe: The center pipe is steel.
     pressure: Pressure (kPa abs.)
     ptfe: Large reactor · Requires PTFE
     reverse: Next · Reverse · %s K · %s kPa
-    steel: Steel · %s K · %s kPa · up to 4 parallel
+    steel: Steel · %s K · %s kPa · Up to 4 parallels
     temperature: Temperature (K)
     title: Reactor settings
-    walls: Steel wall casings left · %s
+    walls: "Steel wall casings left: %s"
   thermal_tower:
     baths: Keep at least 1000 mB in each heat hatch and the lower bath at 400 K or hotter.
   vessel:
     cold: Too cold
-    fastest: "%s fastest at %s K and %s kPa"
+    fastest: "%s: fastest at %s K and %s kPa"
     high_pressure: Pressure high
     hint: Insert dust to preview a batch
     hot: Too hot
@@ -87,8 +87,8 @@ gregtech_chemistry:
     liquid_hint: Add solution to preview a batch
     low_pressure: Pressure low
     pressure: Absolute pressure for the next batch (%s–%s kPa). Lower it for decomposition or raise it for carbonation.
-    preview: Base cost  %s ticks · %s EU/t
-    rating: Heater limit %s K · Absolute pressure %s–%s kPa
+    preview: "Base cost: %s ticks · %s EU/t"
+    rating: "Heater limit: %s K · Absolute pressure: %s–%s kPa"
     temperature: Temperature for the next batch (%s–%s K). Higher temperatures increase speed and power draw.
     vacuum: Absolute pressure for the next batch (%s–%s kPa). Lower pressure speeds up evaporation.
     window: "%s–%s K · %s–%s kPa"
@@ -108,7 +108,8 @@ material:
     super_p: Super P Carbon Black
 pack:
   gregtech_chemistry:
-    standalone: GregTech Chemistry standalone controllers
+    standalone: GregTech Chemistry Standalone Controllers
+    stellaris: "GregTech Chemistry: Stellaris"
 recipe_type:
   gregtech_chemistry:
     compact_gas_compressor: Compact Gas Compressor

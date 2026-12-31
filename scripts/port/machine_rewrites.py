@@ -544,6 +544,8 @@ def generators(text):
         'blocks(GTOMachines.CONNECTING_ROD_HATCH.get()).setMaxGlobalLimited(1)':
             'machines(GTOMachines.CONNECTING_ROD_HATCH.get()).setExactLimit(1)',
         **previews('IMPORT_ITEMS', 'IMPORT_FLUIDS', 'EXPORT_FLUIDS', 'OUTPUT_ENERGY')})
+    text = in_definition(text, 'GENERATOR_ARRAY', {
+        '.append(", ")': '.append(Component.translatable("gtceu.universal.list_separator"))'})
     # The controller handles mode-dependent scaling through IOwnRecipeModifier.
     scaling = r'(?s) +\.recipeModifier\(\(m, u, r\) -> \{\s*if \(m instanceof FlowFuelCellGenerator .*?}\)\n'
     text = sub(scaling, '', text, count=1)
@@ -666,7 +668,15 @@ def single_machines(text):
         # Modern's dual hatches advertise both input abilities.
         'PartAbility.IMPORT_ITEMS, PartAbility.DUAL_INPUT': 'PartAbility.IMPORT_ITEMS, PartAbility.IMPORT_FLUIDS',
         '    public static final MachineDefinition SPOOL_HATCH =':
-            f'{CREATIVE_HEAT_SOURCE}    public static final MachineDefinition SPOOL_HATCH ='})
+            f'{CREATIVE_HEAT_SOURCE}    public static final MachineDefinition SPOOL_HATCH =',
+        # Exact numbers in tooltips, written as 1,024
+        '(V[tier] << 3) / 10': 'Math.round(V[tier] * 0.8)',
+        'DualHatchPartMachine.getTankCapacity(DualHatchPartMachine.INITIAL_TANK_CAPACITY, tier))':
+            'FormattingUtil.formatNumbers(\n                                    '
+            'DualHatchPartMachine.getTankCapacity(DualHatchPartMachine.INITIAL_TANK_CAPACITY, tier)))',
+        '"gtceu.machine.miner.per_block", Math.pow(2, 1 - tier))':
+            '"gtceu.machine.miner.per_block", FormattingUtil.formatNumbers(Math.pow(2, 1 - tier)))'})
+    text = add_import(text, 'com.gregtechceu.gtceu.utils.FormattingUtil')
     text = add_import(text, 'dev.gtoceum.core.ae.MeWirelessConnectMachine')
     return add_import(text, 'dev.gtoceum.core.common.machine.noenergy.PlatformDeploymentMachine')
 
@@ -757,6 +767,7 @@ def convert(source, classes, wording):
     if 'StatKind.' in text:
         text = add_import(text, 'dev.gtoceum.core.api.tooltip.StatKind')
     text = class_names(re.sub(r'\n{3,}', '\n\n', text)).replace('"gtocore.', '"gtoceum_core.')
+    text = text.replace('"GregTech: New Horizon"', '"GregTech: New Horizons"')
     text = recursive_limits(machine_predicates(rename(text, CALLS + TYPES)))
     if 'MachineEntry<' in text:
         for name in ('MultiblockMachineDefinition', 'MachineDefinition'):

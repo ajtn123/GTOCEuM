@@ -5,6 +5,9 @@
 // Changes: use a name-coded enum for the fixed domains and their byte costs.
 package dev.gtoceum.core.api.research;
 
+import com.gregtechceu.gtceu.utils.FormattingUtil;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.StringRepresentable;
 
 import java.util.Locale;
@@ -23,5 +26,19 @@ public enum ResearchTag implements StringRepresentable {
     @Override
     public String getSerializedName() {
         return name().toLowerCase(Locale.ROOT);
+    }
+
+    /** Such as "Energy: 1,024" */
+    public MutableComponent describe(long points) {
+        return describe(FormattingUtil.formatNumbers(points));
+    }
+
+    /** Such as "Energy: 512 / 1,024" */
+    public MutableComponent describe(long points, long required) {
+        return describe(FormattingUtil.formatNumbers(points) + " / " + FormattingUtil.formatNumbers(required));
+    }
+
+    private MutableComponent describe(String points) {
+        return FormattingUtil.labeled("gtoceum_core.research.tag." + getSerializedName(), Component.literal(points));
     }
 }

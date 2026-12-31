@@ -57,7 +57,8 @@ public class CreativeRadiationHatch extends MultiblockPartMachine implements IRa
                 .padding(5)
                 .childPadding(4)
                 .child(new TextWidget<>(Text.dynamic(() -> Component.translatable(
-                        "gtoceum_core.machine.radioactivity_trait.dose").append(" (Sv)"))))
+                        "gtoceum_core.machine.radioactivity_trait.dose").append(
+                                Component.translatable("gtceu.universal.padded_parentheses", "Sv")))))
                 .child(new TextFieldWidget()
                         .setNumbers(0, Integer.MAX_VALUE)
                         .setDefaultNumber(0)

@@ -25,7 +25,7 @@ Only new content needs `./dev.ps1 port-names`, which reads GTOCore's names from 
 
 The scripts write English and Simplified Chinese. To add another language to Core, add a JSON file named for its Minecraft language code, such as `gtoceum_core/ja_jp.json`.
 
-`check-tools` also finds keys in core's code without a text, Chinese in an English text, texts whose languages have different values or numbers, and a bare `%` beside a value, which would show the whole text as code.
+`check-tools` also finds keys in core's code without a text, Chinese in an English text, texts whose languages have different values or numbers, a bare `%` beside a value, which would show the whole text as code, and [wordings](#terms) that the pack does not use.
 
 ### Mods in `mods/`
 
@@ -48,7 +48,7 @@ gtoceum_core:
       desc: Higher values receive multiblock outputs first
 ```
 
-Write the exact value from the code, never a rounded one such as "about an hour", and write it as plain digits, such as `2100000000`. `port-lang` adds the separators, 2,100,000,000. In the name of a block or item it leaves the numbers alone, and gives a voltage tier and amperes GregTech's colors, so write `LV` without a color code.
+Write the exact value from the code, never a rounded one such as "about an hour", and write it as plain digits, such as `2100000000`. [Style](#style) lists what the scripts then do with a text.
 
 Write texts without quotes. Numbers, IDs and words such as `No` need none either. YAML only needs quotes around a text that
 
@@ -72,6 +72,63 @@ quests:
 ```
 
 Under `gtoceum_tooltips`, a key without a text leaves out that line of GTOCore's. `_templates` holds the patterns that `port-lang` applies to GTOCore's names.
+
+## Style
+
+All texts of the pack follow one style, also those in the language files of the [mods](#mods-in-mods).
+
+### Done by the scripts
+
+`port-lang` and the builds of the mods apply [these rules](../scripts/port/style.py), so type a text the simple way:
+
+- **Numbers** get separators, 2,100,000,000, except in names. A unit gets a space, `20 mB` and `298 K`, but `5%`. `L` becomes `mB`, `100C` becomes `100 °C`, `1-10` becomes `1–10` and `3×3` becomes `3x3`.
+- **Colors:** The voltage tier and the amperes in a name get GregTech's colors, so write `LV` without a code. A line that goes back to gray after a highlight is gray from its start, and a color goes on after a value.
+- **Spaces in Chinese:** Texts have a space between Chinese and Latin letters or numbers, `每 20 刻`. Names have none, `ME接口`, as in the game itself. A `%s` that stands for a name keeps the spaces you write.
+- **Punctuation:** Chinese gets full-width marks outside formulas. Quotes are `"…"` in English and `“…”` in Chinese, and `...` becomes an ellipsis. One sentence ends without a period, several all have one. Quests and the books of Ars Nouveau keep the periods you write.
+- **English names** get capitals for acronyms, small words in lower case, and hyphens in `Uranium-235`, `High-Pressure Steam` and `Rhodium-Plated Palladium`.
+
+### To follow when writing
+
+- A color code does not reach a value. In `§aHolds %s EU` the value has the color of the whole line, white in a tooltip. Set another one in the code.
+- Give a value its unit in the text, not in the code, and format numbers with `FormattingUtil.formatNumbers`. Raw numbers show without separators.
+- Rates are per tick: `EU/t`, `mB/t`. Only the throughput of items is `/s`. A tick is 刻 in Chinese. Other units stay Latin there, but durations are 天, 小时, 分钟 and 秒.
+- Write `x4` for a multiplier in a status line and `4x` in a sentence. Formulas have spaces, `(1 + tier) × 2`, and look the same in both languages.
+- A line of short facts is joined with ` · `. A dash in a sentence is ` — ` in English and `——` in Chinese.
+- Tooltips: `Hold Shift` for keys, `Right-click` and `Sneak-right-click` for actions, 右击 and 潜行右击 in Chinese.
+- In sentences, materials and general parts are lower case, such as steel and input hatches. Blocks with a name of their own keep their capitals.
+- Show the name of a world, never its ID: `dimension.<mod ID>.<world>`.
+
+### Terms
+
+The scripts replace or reject the wordings in the last column.
+
+| English | Chinese | Not |
+| --- | --- | --- |
+| duration, energy use | 耗时, 耗能 | processing time, power consumption, 加工时间, 所需时间, 能耗 |
+| parallels, multiplier | 并行数, 乘数 | parallelism, 并行度, 并行数量, 倍率 |
+| chance | 概率 | probability, 几率, 机率 |
+| EU/t | EU/t | EU/s |
+| voltage tier, recipe tier, coil tier | 电压等级, 配方等级, 线圈等级 | |
+| multiblock, controller | 多方块结构, 控制器 | multi-block |
+| input hatch, energy hatch, dynamo hatch, input bus | 输入仓, 能源仓, 动力仓, 输入总线 | |
+| machine casing, machine hull | 机械方块, 机器外壳 | mechanical casing, 机械外壳, 外壳方块 |
+| recipe | 配方 | 合成表, 菜谱 |
+| slot, inventory | 槽位, 物品栏 | 背包 |
+| jetpack | 喷气背包 | |
+| team | 队伍 | 团队 |
+| enable, disable | 启用, 禁用 | 停用 |
+| storage, storage cell | 存储, 存储元件 | 储存, 单元格 |
+| monitor | 监控器 | 监视器 |
+| dimension | 维度 | |
+| pressure | 压力 | 压强 |
+| etching | 蚀刻 | 刻蚀 |
+| advanced, in names | 进阶 | |
+| tungsten steel, aluminium, caesium | 钨钢, 铝, 铯 | tungstensteel, aluminum, cesium |
+| cast, source, mana | 施放, 魔源, 魔力 | 施展 |
+| right-click, sneak-right-click | 右击, 潜行右击 | right click, left click, 右键点击, 潜行右键 |
+| Shift + click | Shift + 点击 | Shift+ |
+| color, gray, center, armor, defense, fiber | | colour, grey, centre, armour, defence, fibre |
+| | 你, 其他 | 您, 其它 |
 
 ## Licensing
 

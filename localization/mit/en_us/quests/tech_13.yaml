@@ -16,7 +16,7 @@ quests:
         - The two black titanium plates need 18900 K, so wind the new coils first.
     AD1004:
       quest_desc:
-        - Hastelloy X-78, tritanium, tungsten carbide, niobium nitride and four rare metals give 19 ingots at 17200 K.
+        - Hastelloy X78, tritanium, tungsten carbide, niobium nitride and four rare metals give 19 ingots at 17200 K.
         - A batch takes 17 minutes and 48.75 seconds at UXV power, or 11 minutes and 56.05 seconds with krypton.
     AD1005:
       quest_desc:
@@ -24,7 +24,7 @@ quests:
         - Every UXV part drinks 2304 mB, so keep a forge on it around the clock.
     AD1006:
       quest_desc:
-        - Hastelloy K-243 parts, a long attuned tengam rod, 256 fine naquadria taranium wires, two taranium cables and 2304 mB each of astral titanium and super mutated solder.
+        - Hastelloy K243 parts, a long attuned tengam rod, 256 fine naquadria taranium wires, two taranium cables and 2304 mB each of astral titanium and super mutated solder.
     AD1009:
       title: Matter on tap
       quest_desc:
@@ -32,7 +32,7 @@ quests:
         - Research takes 3300 material points. Scan the Matter Fabricator and 7864318 CWU remain.
     AD1021:
       quest_desc:
-        - One vibranium and three adamantium dust melt into 576 mB at 18800 K, so only the new coils will do. At 125829120 EU/t a batch takes four and a half minutes.
+        - One vibranium and three adamantium dust melt into 576 mB at 18800 K, so only the new coils will do. At 125829120 EU/t a batch takes 4 minutes and 30 seconds.
     AD1022:
       quest_desc:
         - The Stellar Forge blends tartarite, tungsten, americium, titan precision steel, astral titanium and xenon around a naquadria charge. A run gives 1000 mB at 31457280 EU/t.
@@ -45,12 +45,12 @@ quests:
     AD100B:
       title: Listening to space
       quest_desc:
-        - Put the receiver in orbit under nine by nine blocks of open sky and insert the probe. Circuit 1 collects 100 mB of heavy lepton mixture every ten seconds. A Dyson sphere with 200 launches doubles the catch, and every further hundred adds as much again.
+        - Put the receiver in orbit under 9x9 blocks of open sky and insert the probe. Circuit 1 collects 100 mB of heavy lepton mixture every ten seconds. A Dyson sphere with 200 launches doubles the catch, and every further 100 launches add as much again.
         - Research takes 16000 interstellar and 128 mechanics points, and the fifth elevator stage comes first.
     AD100C:
       title: A bigger bang
       quest_desc:
-        - The forge recipes at 125829120 EU/t refuse a naquadria charge. This one holds TNT, uranium 235, a hexanitro explosive, degenerate rhenium and vibranium.
+        - The forge recipes at 125829120 EU/t refuse a naquadria charge. This one holds TNT, uranium-235, a hexanitro explosive, degenerate rhenium and vibranium.
         - Research takes 4000 material points. Scan a naquadria charge and 7864318 CWU remain.
     AD1007:
       title: UXV components
@@ -69,7 +69,7 @@ quests:
     AD101B:
       title: Computing with stars
       quest_desc:
-        - Four GWCA processors, two UIV field generators and four Data Modules become one Stellar processor with 16384 CWU/t.
+        - Four GWCA processors, two UIV field generators and four data modules become one Stellar processor with 16384 CWU/t.
         - Three of them fill an array, each beside its own cooler. The research of this tier takes up to 1280000000 CWU.
     AD100E:
       title: Plans for OpV
@@ -80,7 +80,7 @@ quests:
       title: UXV energy hatches
       quest_desc:
         - 6144 energy points and a scan of a UIV hatch, then 1258291 CWU.
-        - Each hatch takes a UXV hull, a pump, a 60K space coolant cell, a UXV circuit, two Pm Chips and two UXV voltage coils.
+        - Each hatch takes a UXV hull, a pump, a 60k space coolant cell, a UXV circuit, two picoscale power ICs and two UXV voltage coils.
     AD1010:
       title: Launch!
       quest_desc:
@@ -88,8 +88,8 @@ quests:
         - It is the most expensive machine so far, with 64 UXV circuits, 128 UIV emitters and 32 Atomic Archives. Research takes 256 interstellar points. Scan a module and 11796478 CWU remain.
     AD1011:
       quest_desc:
-        - Every launch adds 2147483648 EU/t, sixteen amps of UXV. Everyone in the galaxy shares one sphere, and one receiver at a time may tap it.
-        - It needs a computation hatch above the controller and gelid cryotheum, each second as many mB as the square root of the launches. Modules wear out. Above 60% damage the power falls until the next launch repairs the sphere. /gto_space dyson shows how it is doing.
+        - Every launch adds 2147483648 EU/t, 16 A of UXV. Everyone in the galaxy shares one sphere, and one receiver at a time may tap it.
+        - It needs a computation hatch above the controller and gelid cryotheum, every 20 ticks as many mB as the square root of the launches. Modules wear out. Above 60% damage the power falls until the next launch repairs the sphere. /gto_space dyson shows how it is doing.
     AD1013:
       quest_desc:
         - Blow up ten degenerate rhenium dust with a leptonic charge to get quark gluon plasma, then spin it into heavy quarks, light quarks and gluons.
@@ -99,7 +99,7 @@ quests:
         - The eighth and last grade of water. Every cycle the unit picks two of the six quark releasing catalysts, and its redstone signal from 1 to 15 names the pair. Feed it one, then the other, each with 144 mB of quark gluon plasma.
         - Align the catalysts in a Super Particle Collider. The pair that worked comes back unaligned. Only this water cuts hassium wafers for ultrashort pulse lasers.
     AD1014:
-      title: Cosmic technology
+      title: Cosmic processor technology
       quest_desc:
         - Build one processing unit core and scan it. The research needs no points, and 19660798 CWU remain.
         - The core joins heavy quark wire, four cosmic SoCs, liquid cosmic superconductor and a mixture of gluons, heavy quarks and heavy leptons at 31457280 EU/t.
@@ -111,16 +111,16 @@ quests:
       title: Cosmic computers
       quest_desc:
         - The fourth robot takes two UIV arms, a UIV sensor, four UXV circuits, a silver swarm and two pikyonium plates.
-        - Cosmic assemblies are UIV circuits, cosmic computers UXV. Every computer also needs two Fm Chips.
+        - Cosmic assemblies are UIV circuits, cosmic computers UXV. Every computer also needs two femtoscale power ICs.
     AD1017:
       quest_desc:
-        - Build 16 MK V drones from UXV parts and put them on the MK V lift. In mining mode, circuit 31 brings home 64 Vibranium ore per shipment.
-        - Processing this ore saves bedrock and fusion power. For Enderium, survey Shattered Island Ring deposits in the End.
+        - Build 16 MK V drones from UXV parts and put them on the MK V lift. In mining mode, circuit 31 brings home 64 vibranium ore per shipment.
+        - Processing this ore saves bedrock and fusion power. For enderium, survey Shattered Island Ring deposits in the End.
     AD1018:
       quest_desc:
         - Four UXV circuits with a UIV hull, emitter and sensor. The biggest samples of the last research need it.
     AD101A:
-      title: Nine quintillion EU
+      title: 9223372036854775807 EU
       quest_desc:
         - Two batteries in a row, each wrapped around the one before. Either holds 9223372036854775807 EU, and the ultimate forge is built around the second.
         - The study takes 1024 energy points and a scan of the Really MAX Battery, and leaves 7864318 CWU.
@@ -132,7 +132,7 @@ quests:
     AD101C:
       title: Blood of the dragon
       quest_desc:
-        - The SPS machine turns stem cells into dragon stem cells, and a biochemical reaction chamber with naquadria raises them into dragon cells. Brew the cells into blood, mix it with gelatin and spin out the dragon element.
+        - The SPS machine turns stem cells into dragon stem cells, and a Biochemical Reaction Chamber with naquadria raises them into dragon cells. Brew the cells into blood, mix it with gelatin and spin out the dragon element.
         - An autoclave at 125829120 EU/t grows draconium dust from draconium dirt and 1000 mB of the element. The 64 enderium swarms it needs are not used up.
     AD1012:
       title: Bottled starlight

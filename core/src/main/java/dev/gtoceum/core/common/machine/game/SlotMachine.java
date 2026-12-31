@@ -157,8 +157,9 @@ public final class SlotMachine extends GameMachine {
     @Override protected void side(Sheet sheet, GameWindow.View view) {
         var info = sheet.section(1);
         var last = state.lastResult();
-        info.text(text("slots.last", last == null ? "-" : number(last.reward())
-                + " (×" + FormattingUtil.formatNumber2Places((float) last.reward() / last.bet()) + ")"));
+        info.text(text("slots.last", last == null ? "—" : Component.literal(number(last.reward()))
+                .append(Component.translatable("gtceu.universal.padded_parentheses",
+                        "x" + FormattingUtil.formatNumbers((double) last.reward() / last.bet())))));
         info.text(text("slots.bet", number(state.bet())));
         var steps = sheet.section(3);
         for (int sign = 1; sign >= -1; sign -= 2) {
@@ -188,14 +189,14 @@ public final class SlotMachine extends GameMachine {
         int reels = rules.layout().reelCount();
         var table = sheet.section(text("slots.paylines", rules.layout().paylineCount()), reels);
         table.text(text("slots.symbol"));
-        for (int run = 2; run <= reels; run++) table.text(Component.literal(run + "×"));
+        for (int run = 2; run <= reels; run++) table.text(Component.literal(String.valueOf(run)));
         for (var symbol : SlotSymbol.values()) {
             table.text(symbol.wild() ? text("slots.wild") : Component.empty()).icon(SlotSymbol.symbolItem(symbol)).tip(SlotSymbol.symbolName(symbol));
             for (int run = 2; run <= reels; run++) {
-                table.text(symbol.wild() ? Component.empty() : Component.literal("×" + rules.multiplier(symbol, run)));
+                table.text(symbol.wild() ? Component.empty() : Component.literal("x" + number(rules.multiplier(symbol, run))));
             }
         }
-        sheet.section(1).text(text("slots.bonus_chance", (int) (BOOST_CHANCE * 100)));
+        sheet.section(1).text(text("slots.bonus_chance", FormattingUtil.formatNumbers(BOOST_CHANCE * 100)));
     }
 
     @Override public void writeBoard(RegistryFriendlyByteBuf buf, GameWindow.View view) {

@@ -15,6 +15,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 @EventBusSubscriber(modid = GtoceumCore.ID)
 public final class WirelessCommand {
     private static MetaMachine selected(ServerPlayer player) {
@@ -63,7 +65,8 @@ public final class WirelessCommand {
                         return 0;
                     }
                     port.priority(IntegerArgumentType.getInteger(ctx, "value"));
-                    player.sendSystemMessage(Component.translatable("gtoceum_core.grid.priority", port.priority()));
+                    player.sendSystemMessage(Component.translatable("gtoceum_core.grid.priority",
+                            formatNumbers(port.priority())));
                     return 1;
                 })));
         event.getDispatcher().register(command);

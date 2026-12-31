@@ -31,6 +31,7 @@ import net.minecraft.world.item.Item;
 
 import java.util.Objects;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
 import static dev.gtoceum.core.common.data.GTORecipeDataKeys.ENERGY_CONTROL_MODULE_TIER;
 import static dev.gtoceum.core.common.data.GTORecipeDataKeys.MACHINING_CONTROL_MODULE_TIER;
 
@@ -129,7 +130,7 @@ public final class BioOscillationGenerator extends ElectricMultiblockMachine imp
         if (!isRemote()) {
             cutoff = (cutoff + 100) % 1100;
             player.sendOverlayMessage(Component.translatable("gtoceum_core.oscillator.status",
-                    cutoff / 10, remaining / 10, (int) points, boostTicks));
+                    cutoff / 10, formatNumbers(remaining / 10.0), formatNumbers(points), formatNumbers(boostTicks)));
             setChanged();
         }
         return InteractionResult.SUCCESS;

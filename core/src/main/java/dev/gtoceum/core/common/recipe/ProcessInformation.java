@@ -85,7 +85,7 @@ public final class ProcessInformation {
             if (withPanels && key.equals(CONVERTED_ENERGY) && RecipeDetails.hasChargeData(recipe)) continue;
             if (key.equals(MODULE) && value.intValue() >= 1 && value.intValue() <= NaniteCategories.modules().size())
                 lines.add(NaniteCategories.forModule(value.intValue()).getName());
-            else lines.add(label(key, value.box()));
+            else lines.add(label(key, FormattingUtil.formatNumbers(value.box())));
         }
         return lines;
     }
@@ -102,7 +102,7 @@ public final class ProcessInformation {
             if (!body.name().equals(name) || body == SpaceBody.EARTH) continue;
             var destination = Component.translatable(body.translationKey());
             if (recipe.recipeType == GTORecipeTypes.SCANNER_RECIPES.get()) {
-                lines.add(label("discovery", destination, PlanetDiscovery.points(body)));
+                lines.add(label("discovery", destination, FormattingUtil.formatNumbers(PlanetDiscovery.points(body))));
                 lines.add(label("once"));
             } else {
                 lines.add(label("survey", destination, body.tier()));

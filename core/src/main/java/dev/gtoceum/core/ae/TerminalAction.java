@@ -30,6 +30,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 /** Client sends an action only. Pattern contents, order amounts and destinations all come from the live menu. */
 public record TerminalAction(int menuId, int action) implements CustomPacketPayload {
     static final int SWITCH = 0, NEXT = 1, SEND = 2, ORDER = 3, BATCH = 4;
@@ -156,7 +158,7 @@ public record TerminalAction(int menuId, int action) implements CustomPacketPayl
             if (stack.amount() <= Integer.MAX_VALUE && !grid.getCraftingService().getCraftingFor(stack.what()).isEmpty()) {
                 orders.add(stack);
             } else {
-                tell(player, "unavailable", stack.what().getDisplayName(), stack.amount());
+                tell(player, "unavailable", stack.what().getDisplayName(), formatNumbers(stack.amount()));
             }
         }
         if (orders.isEmpty()) {

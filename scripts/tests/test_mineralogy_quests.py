@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Invariants of the generated chapter. The pack checks also run in a checkout without submodules."""
 import json
+import re
 import unittest
 from collections import Counter
 from itertools import combinations
@@ -169,7 +170,8 @@ class MineralogyQuestTests(unittest.TestCase):
                         self.assertIn(material, special)
                     else:
                         _, title, height, _ = location
-                        self.assertIn((material, title, height), leads, f'{name} in {language} at {title} {height}')
+                        self.assertIn((material, title, re.sub(' (?:to|至) ', '–', height)), leads,
+                                      f'{name} in {language} at {title} {height}')
 
     @unittest.skipUnless(mineralogy.RESOURCES.is_dir(), 'Mineralogy submodule required')
     def test_reproducible_from_current_catalog(self):

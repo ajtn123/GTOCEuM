@@ -15,6 +15,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 /** One bank admits all grades. The side extension can schedule different charges at the same time. */
 public final class FuelRefineryMachine extends CoilCrossRecipeMultiblockMachine {
     private RefiningSections sections = RefiningSections.EMPTY;
@@ -48,7 +50,7 @@ public final class FuelRefineryMachine extends CoilCrossRecipeMultiblockMachine 
         var heat = super.rejectRecipe(recipe);
         if (heat != null) return heat;
         if (recipe.parallels > sections.capacity(getCoilParallel()))
-            return Component.translatable("gtoceum_core.refinery.need", recipe.parallels);
+            return Component.translatable("gtoceum_core.refinery.need", formatNumbers(recipe.parallels));
         return null;
     }
 
@@ -57,7 +59,7 @@ public final class FuelRefineryMachine extends CoilCrossRecipeMultiblockMachine 
         var lines = super.getWidgetsForDisplay(sync);
         lines.addFirst(SyncedText.line(sync, "refinery_banks", () -> !isFormed() ? null :
                 Component.translatable("gtoceum_core.refinery.capacity", sections.cells(), RefiningSections.SLOTS,
-                        sections.banks(), getTemperature(), getParallelLimit())));
+                        sections.banks(), formatNumbers(getTemperature()), formatNumbers(getParallelLimit()))));
         return lines;
     }
 }

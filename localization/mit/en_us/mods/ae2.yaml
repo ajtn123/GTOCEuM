@@ -6,25 +6,26 @@ dimension:
     the_end: The End
 gui:
   ae2:
-    CraftingCycle: Crafting cycle (click an ID to copy)  %s
+    Colon: ": "
+    CraftingCycle: "Crafting cycle (click an ID to copy): %s"
     FacilityTitle: Facilities
     FacilityActive: Working or busy
-    FacilityStatus: Activity · %s
-    FacilityJobs: Crafting jobs · %s
+    FacilityStatus: "Activity: %s"
+    FacilityJobs: "Crafting jobs: %s"
     FacilityHasJobs: With jobs
     FacilityNoJobs: Without jobs
-    FacilityFlow: Transfers · %s
+    FacilityFlow: "Transfers: %s"
     FacilityIn: Into network
     FacilityOut: Out of network
     FacilityBoth: Both directions
     FacilityFreeze: Save visible facilities
     FacilityReset: Clear filters
-    FacilityRate: "%s in the last 10 seconds"
+    FacilityRate: "Last 10 seconds: %s"
     FacilityOpen: Click to open controls
     FacilityLocate: Right-click to locate
     FacilityFilter: Click to filter by this resource
     FacilityByType: Click the icon to filter by device type
-    FacilityScroll: Shift-scroll to see more resources
+    FacilityScroll: Shift + scroll to see more resources
     FacilityEmpty: No matching facilities
     FacilityViewLimit: Narrow the list to %s facilities or fewer
     units:
@@ -49,5 +50,5 @@ item:
   ae2:
     gregtech_fluid_cell: GregTech™ Standard Issue Portable Fluid Cell
     gregtech_item_cell: GregTech™ Standard Issue Portable Item Cell
-    portable_item_cell_1m: 1m Portable Item Cell
-    portable_item_cell_4m: 4m Portable Item Cell
+    portable_item_cell_1m: 1M Portable Item Cell
+    portable_item_cell_4m: 4M Portable Item Cell

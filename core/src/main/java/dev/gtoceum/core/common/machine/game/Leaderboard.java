@@ -124,7 +124,7 @@ public enum Leaderboard {
                     table.text(number(values[0]));
                     table.text(number(values[1]));
                     table.text(number(values[2]));
-                    table.text(Component.literal(Math.round(share(values) * 100) + "%"));
+                    table.text(Component.literal(FormattingUtil.formatNumber2Places(share(values) * 100) + "%"));
                 }
                 case JUST_GET_10, GAME_2048, TETRIS, SLIDEY -> {
                     table.text(number(values[0])).tip(day(values[1]));
@@ -133,7 +133,7 @@ public enum Leaderboard {
                 }
                 case KLOTSKI, SOKOBAN -> table.text(number(GameRecords.totalStars(values)));
                 case GAME_24, NUMBER_PUZZLE, SUDOKU, MINESWEEPER -> table.text(duration(values[0])).tip(!campaign ? day(values[1]) :
-                        text("cleared_of", values[1], MinesweeperCampaign.tierSize(page - PRESETS)));
+                        text("cleared_of", number(values[1]), number(MinesweeperCampaign.tierSize(page - PRESETS))));
             }
         });
     }

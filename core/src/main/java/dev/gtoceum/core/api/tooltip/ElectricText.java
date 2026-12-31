@@ -12,11 +12,16 @@ public final class ElectricText {
     private ElectricText() {}
 
     public static MutableComponent voltage(long voltage, int tier) {
-        return Component.literal(FormattingUtil.formatNumbers(voltage) + " EU/t (" + GTValues.VNF[tier] + "§r)");
+        return power(voltage)
+                .append(Component.translatable("gtceu.universal.padded_parentheses", GTValues.VNF[tier] + "§r"));
     }
 
     public static MutableComponent power(long eut) {
         return Component.literal(FormattingUtil.formatNumbers(eut) + " EU/t");
+    }
+
+    public static MutableComponent energy(long eu) {
+        return Component.literal(FormattingUtil.formatNumbers(eu) + " EU");
     }
 
     public static MutableComponent amps(long amperage) {

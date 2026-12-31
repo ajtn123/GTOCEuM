@@ -13,6 +13,7 @@ import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import dev.gtoceum.core.api.data.tag.GTOTagPrefix;
 import dev.gtoceum.core.common.chemistry.ChamberCharge;
 import dev.gtoceum.core.common.chemistry.ChamberStock;
@@ -149,7 +150,8 @@ public final class ChamberProductsTest {
 
     private void catalystUses(int slot, ItemStack catalyst, long remaining) {
         var stock = ChamberStock.describe(logic, slot);
-        var life = Component.translatable("gtoceum_core.chamber.catalyst_life", catalyst.getHoverName(), remaining);
+        var life = Component.translatable("gtoceum_core.chamber.catalyst_life", catalyst.getHoverName(),
+                FormattingUtil.formatNumbers(remaining));
         if (stock.contains(Component.empty().append(life))) return;
         var ports = logic.previewInputs(slot);
         var recipe = logic.nextTemplate(slot);
@@ -191,7 +193,7 @@ public final class ChamberProductsTest {
         test.assertTrue(panel.size() == 4 && selector.equals(Component.translatable("gtoceum_core.chamber.circuit", 2))
                         && chance.getContents() instanceof TranslatableContents rate
                         && rate.getKey().equals("gtoceum_core.chamber.rate")
-                        && rate.getArgs()[1].equals(ash.chance()) && rate.getArgs()[2].equals(ash.maxChance())
+                        && rate.getArgs()[1].equals("1/9")
                         && row(panel, "yield").getSiblings().size() == 1,
                 "A new lock must replace the catalyst quote with the retained selector, gas and exact ash chance");
         // Start at the boundary of GT's fractional chance accumulator. The next two charges must

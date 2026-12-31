@@ -70,7 +70,7 @@ public final class PalmSizedBank implements IItemUIHolder {
             if (!wallets.has(id)) {
                 sheet.section(1).text(Trade.text("bank.none"));
                 sheet.section(1).button(Trade.text("bank.open"), () -> wallets.open(view.player))
-                        .tip(Trade.text("bank.welcome", Wallets.WELCOME_COINS));
+                        .tip(Trade.text("bank.welcome", Trade.number(Wallets.WELCOME_COINS)));
                 return sheet;
             }
             switch (view.tab) {
@@ -84,7 +84,8 @@ public final class PalmSizedBank implements IItemUIHolder {
         static void money(Sheet sheet, Wallets wallets, UUID id) {
             var section = sheet.section(Trade.text("money"), 2);
             for (var currency : Currency.values()) {
-                section.text(currency.title().copy().append(": " + Trade.number(wallets.amount(id, currency))));
+                section.text(Component.translatable("gtceu.universal.label", currency.title(),
+                        Trade.number(wallets.amount(id, currency))));
             }
         }
 
@@ -125,7 +126,8 @@ public final class PalmSizedBank implements IItemUIHolder {
                 var card = MembershipCard.issue(ArcadeItems.MEMBERSHIP_CARD.asStack(),
                         new MembershipCard.Account(new MembershipCard.Member(id, wallets.name(id)), members));
                 if (!player.getInventory().add(card)) player.drop(card, false);
-            }).enabled(wallets.amount(id, Currency.TECH) >= CARD_PRICE).tip(Trade.text("bank.price", CARD_PRICE));
+            }).enabled(wallets.amount(id, Currency.TECH) >= CARD_PRICE)
+                    .tip(Trade.text("bank.price", Trade.number(CARD_PRICE)));
             customers(sheet.section(Trade.text("bank.share"), 2), wallets, id, shared::contains, customer -> {
                 if (!shared.remove(customer)) shared.add(customer);
             });

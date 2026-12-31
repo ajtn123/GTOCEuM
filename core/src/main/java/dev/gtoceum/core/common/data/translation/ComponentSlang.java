@@ -36,8 +36,8 @@ public final class ComponentSlang {
 
     public static void init() {}
 
-    public static MutableComponent Capacity(String capacity) {
-        return Tx.join(global("gtoceum_tooltips.common.capacity"), Tx.white(Tx.lit(capacity)));
+    public static MutableComponent Capacity(long capacity) {
+        return Tx.join(global("gtoceum_tooltips.common.capacity"), Tx.white(ElectricText.energy(capacity)));
     }
 
     public static MutableComponent RecommendedUseAs(Component other) {
@@ -59,7 +59,7 @@ public final class ComponentSlang {
     }
 
     public static Component UsePerHourLubricant(long cnt) {
-        return global("gtoceum_tooltips.common.use_smb_lubricant_per_hour", cnt);
+        return global("gtoceum_tooltips.common.use_smb_lubricant_per_hour", cnt / 1000);
     }
 
     public static MutableComponent PurifyLevel(int tier) {

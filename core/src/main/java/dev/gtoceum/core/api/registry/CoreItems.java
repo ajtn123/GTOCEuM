@@ -38,6 +38,7 @@ import net.minecraft.world.item.equipment.EquipmentAssets;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.lang.ItemTooltips;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
 import static dev.gtoceum.core.CoreRegistration.REGISTRATE;
 
 /**
@@ -56,7 +57,7 @@ public final class CoreItems {
         return REGISTRATE.item(id, ComponentItem::new)
                 .onRegister(value -> value.attachComponents(new CoverPlaceBehavior(cover)))
                 .onRegister(value -> ItemTooltips.add(value, () -> Component.translatable(
-                        "gtoceum_core.upgrade.amplifier", 1 + 0.5 * tier))).register();
+                        "gtoceum_core.upgrade.amplifier", formatNumbers(1 + 0.5 * tier)))).register();
     }
 
     public static ItemEntry<Item> upgrade(String id, boolean speed) {
@@ -69,7 +70,7 @@ public final class CoreItems {
         return REGISTRATE.item(id, properties -> (Item) new dev.gtoceum.core.common.item.SlotEnhancerItem(properties))
                 .onRegister(item -> ItemTooltips.add(item, () -> Component.translatable("gtoceum_core.slot_enhancer.choose")))
                 .onRegister(item -> ItemTooltips.add(item, () -> Component.translatable("gtoceum_core.slot_enhancer.spend",
-                        dev.gtoceum.core.common.item.SlotEnhancerItem.XP_PER_SLOT)))
+                        formatNumbers(dev.gtoceum.core.common.item.SlotEnhancerItem.XP_PER_SLOT))))
                 .register();
     }
 

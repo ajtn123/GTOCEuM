@@ -36,7 +36,6 @@ import dev.gtoceum.core.api.GTOValues;
 import dev.gtoceum.core.api.machine.part.GTOPartAbility;
 import dev.gtoceum.core.api.machine.part.ItemPartMachine;
 import dev.gtoceum.core.api.registry.model.*;
-import dev.gtoceum.core.api.tooltip.ElectricText;
 import dev.gtoceum.core.api.tooltip.GTOTips;
 import dev.gtoceum.core.api.tooltip.StatKind;
 import dev.gtoceum.core.api.tooltip.TipRole;
@@ -234,8 +233,8 @@ public final class GTOMachines {
                     .tips(Tips.feature(Component.translatable("gtoceum_core.machine.lightning_rod.tooltip.0")))
                     .tips(Tips.warning(Component.translatable("gtoceum_core.machine.lightning_rod.tooltip.1")))
                     .tips(Tips.warning(Component.translatable("gtoceum_core.machine.lightning_rod.tooltip.2")))
-                    .tips(Tips.stat(Component.translatable("gtceu.universal.tooltip.amperage_out", ElectricText.amps(256))))
-                    .tips(Tips.stat(Component.translatable("gtceu.universal.tooltip.voltage_out", ElectricText.voltage(V[tier - 1], tier - 1))))
+                    .tips(Tips.stat(Component.translatable("gtceu.universal.tooltip.amperage_out", FormattingUtil.formatNumbers(256))))
+                    .tips(Tips.stat(Component.translatable("gtceu.universal.tooltip.voltage_out", FormattingUtil.formatNumbers(V[tier - 1]), GTValues.VNF[tier - 1])))
                     .tips(Tips.stat(StatKind.ENERGY_CAPACITY, 24414 * (1L << (2 * tier))))
                     .register(),
             EV, IV, LuV);
@@ -250,7 +249,7 @@ public final class GTOMachines {
                     .hasTESR(true)
                     .tips(Tips.warning(Component.translatable("gtoceum_core.machine.wind_mill_turbine.tooltip.0")))
                     .tips(Tips.bonus(Component.translatable("gtoceum_core.machine.wind_mill_turbine.tooltip.1")))
-                    .tips(Tips.stat(Component.translatable("gtceu.universal.tooltip.voltage_out", ElectricText.voltage(V[tier], tier))))
+                    .tips(Tips.stat(Component.translatable("gtceu.universal.tooltip.voltage_out", FormattingUtil.formatNumbers(V[tier]), GTValues.VNF[tier])))
                     .tips(Tips.stat(StatKind.ENERGY_CAPACITY, V[tier] << 6))
                     .register(),
             ULV, LV, MV, HV);
@@ -361,7 +360,8 @@ public final class GTOMachines {
                             Tips.feature(Component.translatable("gtoceum_core.machine.programmablec_hatch.extra_tooltip.0")),
                             Tips.feature(Component.translatable("gtoceum_core.machine.programmablec_hatch.extra_tooltip.1")),
                             Tips.stat(Component.translatable("gtceu.universal.tooltip.item_storage_capacity", tier * tier)),
-                            Tips.stat(Component.translatable("gtceu.universal.tooltip.fluid_storage_capacity_mult", tier, DualHatchPartMachine.getTankCapacity(DualHatchPartMachine.INITIAL_TANK_CAPACITY, tier))),
+                            Tips.stat(Component.translatable("gtceu.universal.tooltip.fluid_storage_capacity_mult", tier, FormattingUtil.formatNumbers(
+                                    DualHatchPartMachine.getTankCapacity(DualHatchPartMachine.INITIAL_TANK_CAPACITY, tier)))),
                             Tips.stat(Component.translatable("gtoceum_core.machine.programmablec_hatch.extra_tooltip.2")))
                     .allowCoverOnFront(true)
                     .register(),
@@ -518,7 +518,7 @@ public final class GTOMachines {
                     .langValue(GTOValues.VNFR[tier] + " Neutron Accelerator")
                     .allRotation()
                     .abilities(GTOPartAbility.NEUTRON_ACCELERATOR)
-                    .tips(GTOMachineTooltips.NeutronAcceleratorTooltips(V[tier], VNF[tier], (V[tier] << 3) / 10, 2 * V[tier]))
+                    .tips(GTOMachineTooltips.NeutronAcceleratorTooltips(V[tier], VNF[tier], Math.round(V[tier] * 0.8), 2 * V[tier]))
                     .notAllowSharedTooltips()
                     .overlayTieredHullRenderer("neutron_accelerator")
                     .register(),
@@ -1034,9 +1034,9 @@ public final class GTOMachines {
                     .nonYAxisRotation()
                     .recipeType(GTRecipeTypes.DUMMY_RECIPES)
                     .workableTieredHullRenderer(GTCEu.id("block/machines/miner"))
-                    .tips(Tips.requirement(Component.translatable("gtceu.universal.tooltip.uses_per_tick", ElectricText.power(GTValues.VEX[tier - 1]))))
-                    .tips(Tips.requirement(Component.translatable("gtceu.machine.miner.per_block", Math.pow(2, 1 - tier))))
-                    .tips(Tips.stat(Component.translatable("gtceu.universal.tooltip.voltage_in", ElectricText.voltage(GTValues.VEX[tier], tier))))
+                    .tips(Tips.requirement(Component.translatable("gtceu.universal.tooltip.uses_per_tick", FormattingUtil.formatNumbers(GTValues.VEX[tier - 1]))))
+                    .tips(Tips.requirement(Component.translatable("gtceu.machine.miner.per_block", FormattingUtil.formatNumbers(Math.pow(2, 1 - tier)))))
+                    .tips(Tips.stat(Component.translatable("gtceu.universal.tooltip.voltage_in", FormattingUtil.formatNumbers(GTValues.VEX[tier]), GTValues.VNF[tier])))
                     .tips(Tips.stat(Component.translatable("gtceu.universal.tooltip.working_area_max", (int) (8 * Math.pow(2, tier)), (int) (8 * Math.pow(2, tier)))))
                     .register(),
             LV, MV, HV);

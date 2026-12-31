@@ -12,14 +12,14 @@ The files hold texts of GTOCore, so they keep its license (see localization/READ
 import json
 import re
 
-from port import translations
+from port import style, translations
 from port.chemistry import MAGICAL
 from port.common import CORE_JAVA, GTO_GENERATED, GTO_JAVA, HERE, NAMESPACE
 from port.java import string
 from workspace import write_changed
 
 TEXT = r'("(?:[^"\\]|\\.)*")'
-TIERS = [*translations.TIERS]
+TIERS = [*style.TIERS]
 
 
 # GTOCore's texts -----------------------------------------------------------------------------------------------------

@@ -18,6 +18,8 @@ import net.minecraft.server.level.ServerLevel;
 
 import java.util.Map;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 public final class ElevatorModuleMachine extends ElectricMultiblockMachine {
     private final boolean mega;
     private final boolean assemblyLine;
@@ -45,7 +47,7 @@ public final class ElevatorModuleMachine extends ElectricMultiblockMachine {
             // Refresh the countdown once per second instead of searching the entire recipe map on every tick.
             retryAt = now + Math.min(20, wait);
             return ActionResult.fail(Component.translatable("gtoceum_core.space.mining_cooldown",
-                    Math.ceilDiv(wait, 20)), null, io);
+                    formatNumbers(Math.ceilDiv(wait, 20))), null, io);
         }
 
         @Override

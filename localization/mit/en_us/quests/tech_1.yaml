@@ -84,7 +84,7 @@ quests:
     A11012:
       quest_desc:
         - Melt glass dust with the ball mold in the alloy smelter to get a Glass Tube. Add two steel bolts and three copper wires to make a Raw Vacuum Tube.
-        - Sneak and use the raw tube on a pump that has reached its vacuum. The finished tube pops out on top.
+        - Sneak-right-click a pump that has reached its vacuum with the raw tube. The finished tube pops out on top.
     A11013:
       title: Circuit board
       quest_desc:
@@ -116,5 +116,5 @@ quests:
         - Four vacuum tubes, four wrought iron plates and a Bronze Crate. It holds one kind of item in bulk, such as cobblestone, clay or coal.
     A1101A:
       quest_desc:
-        - Use it on a multiblock controller to load the structure. Then sneak and use it there again, and it builds the structure with blocks from your inventory.
-        - Use it in the air to change the options of the loaded structure. It takes a glass pane, four wrought iron plates, a book and a red alloy wire.
+        - Right-click a multiblock controller with it to load the structure. Then sneak-right-click the controller, and it builds the structure with blocks from your inventory.
+        - Right-click the air to change the options of the loaded structure. It takes a glass pane, four wrought iron plates, a book and a red alloy wire.

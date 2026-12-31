@@ -30,6 +30,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 /**
  * Grade 1, the Clarifier: it filters water into grade 1 water at a 70% chance, raised by spending higher grades.
  * Each run clogs the filter a little; past 100, the next run first washes it with air and water into scrap.
@@ -65,7 +67,7 @@ public final class ClarifierPurificationUnitMachine extends WaterPurificationUni
     public List<IWidget> getWidgetsForDisplay(PanelSyncManager syncManager) {
         var widgets = super.getWidgetsForDisplay(syncManager);
         widgets.add(SyncedText.line(syncManager, "clog", () -> !isFormed() ? null :
-                Component.translatable("gtoceum_core.machine.water_purification_unit.clog", count)
+                Component.translatable("gtoceum_core.machine.water_purification_unit.clog", formatNumbers(count))
                         .withStyle(count > Purification.CLOG_LIMIT ? ChatFormatting.RED : ChatFormatting.GRAY)));
         return widgets;
     }

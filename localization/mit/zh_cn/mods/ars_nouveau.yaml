@@ -1,4 +1,20 @@
 # SPDX-License-Identifier: MIT
 ars_nouveau:
+  armor_tier: 盔甲等级
+  dominion_wand:
+    side_sensitive: 链接你点击的那一面
+  enchanting:
+    any_item: 任意适用物品
+    previous_level: 已有上一级附魔的物品
+  glyph:
+    known: 你已经学会了这个魔符
+    unlocked: 已解锁%s
+    unlocked_all: 已解锁所有魔符
+  label: "%s：%s"
+  list_separator: 、
+  redstone_relay:
+    power: 信号强度：%s
   source_cell:
     not_empty: 请先清空魔源元件，再将其拆解。
+  turret:
+    aimed: 炮塔已瞄准 %s, %s, %s

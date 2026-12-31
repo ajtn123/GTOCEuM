@@ -10,21 +10,21 @@ gtoceum_core:
   research:
     void_miner: Requires research in Remote Mining
   space:
-    mining_cooldown: The team's next ore shipment is available in %s s.
+    mining_cooldown: The team's next ore shipment is available in %s seconds
     mining_limit: One ore shipment per team every five minutes across all elevators
   mining:
     title: Mine planning
     header: "%s · Mine planning"
-    open: Use a compass on the controller to plan and start a mine.
-    tool: Sneak-use a compass on terrain to mark the first layer.
-    remote_tip: Mark a site. For other worlds, supply matching Dimension Data in an input bus.
+    open: Right-click the controller with a compass to plan and start a mine
+    tool: Sneak-right-click the terrain with a compass to mark the first layer
+    remote_tip: Mark a site. For other dimensions, supply matching Dimension Data in an input bus.
     outpost_tip: EV · 2 sites · 1 head · 10 mB/t drilling fluid
     regional_tip: ZPM · 8 sites · 2 heads · 25 mB/t drilling fluid per head
     planet_tip: UHV · 24 sites · 4 heads · No drilling fluid
     deep_tip: Sinks a shaft and cuts galleries to actual ore.
-    satellite_tip: ZPM · Use a compass with a planet chip or Dimension Data in your off hand to locate large deposits.
+    satellite_tip: ZPM · Right-click with a compass, with a planet data chip or Dimension Data in your off hand, to locate large deposits
     form: Form the multiblock first.
-    marked: Marked %s. Use the same spot again to clear.
+    marked: Marked %s. Mark the same spot again to clear it.
     unmarked: Mine marker cleared.
     new: New
     pit: Open pit
@@ -33,15 +33,15 @@ gtoceum_core:
     use_mark: Marked site
     front: In front of controller
     beneath: On the drill axis
-    need_mark: Sneak-use a compass on the first block of the site.
+    need_mark: Sneak-right-click the first block of the site with a compass
     pit_hint: The near rim starts two blocks in front of the rig.
     shaft_hint: A central shaft connects galleries on each level.
     pit_unlock: MV and higher can also excavate open pits.
     plan: Review plan
     plan_hint: Save this footprint. Start the excavation separately after reviewing it.
-    preview_rate: Up to %s blocks/s per head. Review before starting.
+    preview_rate: Up to %s blocks/t per head. Review before starting.
     help: Controls
-    help_text: Sneak-use a compass to mark the centre of the top layer. Use a compass on the miner to plan. Set the radius, depth and ore limit. For backfill, place a container of blocks against the selected side of the controller.
+    help_text: Sneak-right-click the middle block of the top layer with a compass to mark it. Right-click the miner with the compass to plan. Set the radius, depth and ore limit. For backfill, place a container of blocks against the selected side of the controller.
     radius: Radius
     depth: Depth
     quota: Ore limit
@@ -77,7 +77,7 @@ gtoceum_core:
     forget_hint: Forgetting a site deletes its cut record. The rig can no longer backfill that pit.
     refresh: Refresh
     size: "%s · %s wide × %s deep"
-    bounds: X %s…%s   Z %s…%s
+    bounds: X %s to %s · Z %s to %s
     bottom: Ends at Y %s · %s cells
     original: At formation · ~%s ore
     yields: "%s ore · %s spoil"
@@ -96,7 +96,7 @@ gtoceum_core:
     exhausted: Excavation complete
     restored: Backfill complete
     satellite_tier: Use a formed, enabled Satellite Control Center at ZPM or higher.
-    satellite_proof: Hold a planet chip or Dimension Data in your off hand, or leave it empty for this world.
+    satellite_proof: Hold a planet data chip or Dimension Data in your off hand, or leave it empty for this dimension
     leads: Potential deposits in %s. Survey on site to verify.
     lead: "%s · %s near %s"
     no_leads: No nearby large deposits predicted.
@@ -109,7 +109,7 @@ gtoceum_core:
       protected: The work face is protected.
       energy: Check power, steam, venting and drilling fluid.
       storage: Waiting for output space
-      fluid: Pump the liquid or check the digital fluid filter.
+      fluid: Pump the liquid or check the Fluid Filter of the Digital Miner
       filter: An excluded ore blocks the route.
       blocked: Clear the obstruction at the work face.
       chunk: Waiting for the working chunk

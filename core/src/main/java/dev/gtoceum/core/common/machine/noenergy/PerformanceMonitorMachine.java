@@ -25,6 +25,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 /** Samples loaded machines within one chunk in each direction, or the ME grid on the rear face. */
 public final class PerformanceMonitorMachine extends MetaMachine {
     private static final int WINDOW = 40;
@@ -107,7 +109,7 @@ public final class PerformanceMonitorMachine extends MetaMachine {
             samples.removeIf(sample -> sample.machine.isRemoved());
             results = samples.size();
             if (player != null) {
-                player.sendSystemMessage(Component.translatable("gtoceum_core.monitor.count", results));
+                player.sendSystemMessage(Component.translatable("gtoceum_core.monitor.count", formatNumbers(results)));
                 samples.sort(Comparator.comparingDouble((Sample s) -> s.timer.averageNanos(now)).reversed());
                 for (var s : samples.subList(0, Math.min(results, 8))) {
                     player.sendSystemMessage(Component.translatable("gtoceum_core.monitor.entry",

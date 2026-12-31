@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.client;
 
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import dev.gtoceum.core.api.research.ResearchNode;
 import dev.gtoceum.core.api.research.ResearchOverview;
 import dev.gtoceum.core.api.research.ResearchOverview.Entry;
@@ -171,7 +172,7 @@ public final class ResearchScreen extends Screen {
         int white = 0xffebf5fc, teal = 0xff70edcd, grey = 0xffabbdcb;
         int pages = Math.ceilDiv(visible().size(), rows);
         if (pages == 0) g.text(font, label("no_match"), left + 6, top + 52, grey);
-        else g.text(font, (page + 1) + " / " + pages, left + 35, bottom - 46, grey);
+        else g.text(font, (page + 1) + "/" + pages, left + 35, bottom - 46, grey);
         if (view.slots().isEmpty()) g.text(font, label("no_center"), left + 8, bottom - 19, grey);
         g.text(font, font.plainSubstrByWidth(title.getString(), w - 103), x, top + 9, white);
         var n = selected.node();
@@ -182,10 +183,10 @@ public final class ResearchScreen extends Screen {
         lines.add(label(selected.unlocked() ? "done" :
                 n.prerequisites().stream().anyMatch(parent -> !entry(parent).unlocked()) ? "parents_pending" :
                 available(selected) ? (missing ? "compute_pending" : "ready") : "points_pending"));
-        lines.add(Component.literal(selected.work() + " / " + selected.required() + " CWU"));
+        lines.add(label("progress", FormattingUtil.formatNumbers(selected.work()),
+                FormattingUtil.formatNumbers(selected.required())));
         for (var need : n.requirements().values().entrySet()) {
-            lines.add(Component.translatable("gtoceum_core.research.tag." + need.getKey().getSerializedName())
-                    .append(" " + view.points().get(need.getKey()) + " / " + need.getValue())
+            lines.add(need.getKey().describe(view.points().get(need.getKey()), need.getValue())
                     .withStyle(view.points().get(need.getKey()) < need.getValue()
                             ? net.minecraft.ChatFormatting.GOLD : net.minecraft.ChatFormatting.GREEN));
         }

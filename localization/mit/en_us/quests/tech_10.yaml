@@ -14,11 +14,11 @@ quests:
     AA1003:
       title: Another sun
       quest_desc:
-        - Only the Assembler Module can make the tier 8 drive. It needs your tier 7 drive, four UV field generators and 16000 mB of Glacial Air. An LV gas collector on circuit 9 gathers that on the spot.
-        - Barnarda C circles another star. Survey it first. It has naquadah and plutonium 239, and even trees.
+        - Only the Assembler Module can make the tier 8 drive. It needs your tier 7 drive, four UV field generators and 16000 mB of glacial air. An LV gas collector on circuit 9 gathers that on the spot.
+        - Barnarda C circles another star. Survey it first. It has naquadah and plutonium-239, and even trees.
     AA1004:
       quest_desc:
-        - This alloy breathes the air of Barnarda C. An EV gas collector on circuit 6 gathers 10000 mB a second there.
+        - This alloy breathes the air of Barnarda C. An EV gas collector on circuit 6 gathers 500 mB/t there.
         - The Alloy Blast Smelter must reach 10800 K, which tritanium coils do. One batch pours 30 ingots and takes 33 minutes and 45 seconds at 491520 EU/t, or 22 minutes and 36.75 seconds with neon, so run several.
     AA101E:
       title: Particle smasher
@@ -33,16 +33,16 @@ quests:
     AA1011:
       title: Space mining and drilling
       quest_desc:
-        - Leave 16 reusable MK I drones in the module and add rocket fuel. In mining mode, set circuit 14 for 20 Alien Algae ore. Your team can receive one mining shipment every 6000 game ticks, five minutes at full speed. All elevators share this limit.
+        - Leave 16 reusable MK I drones in the module and add rocket fuel. In mining mode, set circuit 14 for 20 alien algae ore. Your team can receive one mining shipment every 6000 ticks, five minutes at full speed. All elevators share this limit.
         - In drilling mode, 10000 mB of rocket fuel returns 1000000 mB of gas. Choose circuit 1 for hydrogen, 10 for fluorine or 12 for oxygen. Drilling runs independently of mining shipments.
     AA1022:
       title: Seaweed from Tau Ceti
       quest_desc:
-        - Bioware needs its own growth medium. Extract algae from an algae farm and incubate them with kelp and Alien Algae from your circuit 14 mining shipment.
+        - Bioware needs its own growth medium. Extract algae from an algae farm and incubate them with kelp and alien algae from your circuit 14 mining shipment.
         - Spin and squeeze the broth in zero gravity. Sixteen extracts and 64 stem cells make 1000 mB of raw medium there, and a fluid heater in the cleanroom sterilizes it.
     AA1006:
       quest_desc:
-        - A Biochemical Reaction chamber makes one cell at a time from stem cells, enriched naquadah, mutagen and sterilized medium at 122880 EU/t. Bioware boules return eight each when you cut them.
+        - A Biochemical Reaction Chamber makes one cell at a time from stem cells, enriched naquadah, mutagen and sterilized medium at 122880 EU/t. Bioware boules return eight each when you cut them.
         - Sixteen cells and a quantum star, with helium plasma, oxygen plasma, tin, carbon and beryllium, make 2000 mB of mutated living solder. The gravi-star in the recipe is not used up.
     AA1005:
       quest_desc:
@@ -52,11 +52,11 @@ quests:
       title: UHV components
       quest_desc:
         - An arm takes one UHV, two UV and four ZPM circuits. Every part drinks living solder and high durability compound steel, so keep both tanks full.
-        - Finish a UHV assembler early. Coils, lasers and sample crystals all need one.
+        - Finish a UHV assembler early. Coils, lasers and Sample Crystals all need one.
     AA1008:
       title: UHV emitters and sensors
       quest_desc:
-        - An amprosium frame, a UHV motor, two gravi-stars and two UHV circuits, plus 64 foils each of abyssal alloy and Fluxed Electrum.
+        - An amprosium frame, a UHV motor, two gravi-stars and two UHV circuits, plus 64 foils each of abyssal alloy and fluxed electrum.
         - Put the next pair into a scanner. Two UV scanners merge into one UHV model, just like last time.
     AA1009:
       title: Plans for UEV
@@ -80,7 +80,7 @@ quests:
     AA1012:
       title: Learning from work
       quest_desc:
-        - Set this module on the free side of the elevator, opposite one that works, and put a sample crystal in the holder. It needs no power.
+        - Set this module on the free side of the elevator, opposite one that works, and put a Sample Crystal in the holder. It needs no power.
         - At UV every 18 finished runs make one interstellar engineering point. A powered elevator connector in orbit at the same X and Z doubles that, and lets you ride up for free.
     AA1014:
       quest_desc:
@@ -98,10 +98,10 @@ quests:
       title: Finer than light
       quest_desc:
         - Ultra-fine etching takes 32 mechanics and two optics points. Your scan of the laser diode leaves 983039 CWU. The plant is built from eight UV laser engravers and eight UHV pistons, pumps, arms, emitters and sensors.
-        - The decay hastener makes rutherfordium, which hardens the amprosium silicon. With a lithography mask and a set of lenses the plant etches the wafers, and grade 3 water cuts each into four Nm Chips.
+        - The decay hastener makes rutherfordium, which hardens the amprosium silicon. With a lithography mask and a set of lenses the plant etches the wafers, and grade 3 water cuts each into four nanoscale power ICs.
     AA101F:
       quest_desc:
-        - From here on most technologies record their recipes in living memory, among them the MK IV reactor and all UEV components. A bioware board holds two super cerebrums, two UHV circuits, 32 bioware chips and 64 Nm Chips at 491520 EU/t. The next fusion computer takes one as a part, too.
+        - From here on most technologies record their recipes in living memory, among them the MK IV reactor and all UEV components. A bioware board holds two super cerebrums, two UHV circuits, 32 bioware chips and 64 nanoscale power ICs at 491520 EU/t. The next fusion computer takes one as a part, too.
         - A Biochemical Extraction machine draws a cerebrum from a witch or villager spawn egg and keeps the egg. A sword with Capturing gets you one. Naquadria, mutagen and fast-growing animal cells turn it into a super cerebrum in the incubator. A written matrix can never be wiped.
     AA1013:
       title: A stronger lift
@@ -112,17 +112,17 @@ quests:
       title: UHV energy hatches
       quest_desc:
         - 576 energy points this time. Sampling holders on your turbines and reactors collect them while you work.
-        - Each hatch takes a UHV hull, a pump, two UHV voltage coils and two Nm Chips.
+        - Each hatch takes a UHV hull, a pump, two UHV voltage coils and two nanoscale power ICs.
     AA100A:
       title: 960000000 EU to start
       quest_desc:
-        - Scan your UV fusion computer and 983039 CWU remain. The MK IV takes 16 UEV circuits, four advanced fusion coils, eight 30K space coolant cells and 16 UV field generators.
+        - Scan your UV fusion computer and 983039 CWU remain. The MK IV takes 16 UEV circuits, four advanced fusion coils, eight 30k space coolant cells and 16 UV field generators.
         - Each UHV hatch stores 80000000 EU. Lemurite needs 960000000 to start, so install at least 12.
     AA1017:
       title: A mirror maze
       quest_desc:
-        - Optical technology asks for 128 optics points, and scanning parts gives only a few. The test platform measures laser beams and earns the rest.
-        - A beam of 64 au is worth two points a test, and four times the intensity adds one more. Bounce it through an excitation crystal between semi-reflectors to build it up.
+        - Optical computing technology asks for 128 optics points, and scanning parts gives only a few. The test platform measures laser beams and earns the rest.
+        - A beam with an intensity of 64 is worth two points a test, and four times the intensity adds one more. Bounce it through an excitation crystal between semi-reflectors to build it up.
     AA101A:
       quest_desc:
         - The sixth step of the water line, and the only way to cut optical wafers.
@@ -141,7 +141,7 @@ quests:
       title: GWCA components
       quest_desc:
         - Four NICH parts become one GWCA part with 1024 CWU/t. The processor also takes two UHV field generators, the cooler four UHV pumps.
-        - At full load one processor draws 7864320 EU/t. Pair each with its own cooler and 64 mB of PCB coolant a tick.
+        - At full load one processor draws 7864320 EU/t. Pair each with its own cooler and 64 mB/t of PCB coolant.
     AA1020:
       quest_desc:
         - Lemurite comes from livermorium and naquadria in the new ring. A neutron activator turns it into quantanium with mithril, gadolinium, energetic netherite, quantum stars, quantum eyes and fluix.
@@ -154,9 +154,9 @@ quests:
     AA1019:
       quest_desc:
         - 4194304 bytes. Three crystal components and a UHV field generator, joined with 4608 mB of living solder.
-        - Each component takes 64 bioware chips, 64 optical slices and 32 optical RAM chips.
+        - Each component takes 64 bioware chips, 64 optical dies and 32 optical RAM chips.
     AA1018:
-      title: Optical technology
+      title: Optical computing technology
       quest_desc:
         - Scan a simple optical SoC and 3932159 CWU remain. The processors use fine dubnium wire, and dubnium needs the MK IV reactor.
         - An optical processor is a UV circuit, made two at a time in a single step. Optical assemblies and better need a second robot, which comes with UEV.

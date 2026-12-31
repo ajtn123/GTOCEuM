@@ -13,6 +13,7 @@ import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.SteamHatchPartMachine;
 import com.gregtechceu.gtceu.common.mui.GTMultiblockTextUtil;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.machine.multiblock.part.HeatHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.LargeSteamHatchPartMachine;
@@ -51,7 +52,7 @@ final class SteamCrackerTest {
         bath.tank.setFluidInTank(0, GTMaterials.Glowstone.getFluid(999));
         logic.findAndHandleRecipe();
         helper.assertTrue(logic.isIdle() && feed.getFluidInTank(0).getAmount() == 1000 &&
-                        Component.translatable("gtoceum_core.heat.cracker", 450).equals(logic.getBestFailureReason()),
+                        Component.translatable("gtoceum_core.heat.cracker", "450").equals(logic.getBestFailureReason()),
                 "A partial bath must report its volume and temperature limits, got " + logic.getBestFailureReason());
         bath.tank.setFluidInTank(0, GTMaterials.Glowstone.getFluid(1000));
         helper.assertTrue(bath.temperature() == 500 && cracker.getMaxParallels() == 1, "500 K runs one charge");
@@ -103,8 +104,7 @@ final class SteamCrackerTest {
         feed.setFluidInTank(0, GTMaterials.Naphtha.getFluid(3000));
         // Even a single charge needs two outlets at this temperature. Reject it before paying.
         outlets.getFirst().setFluidInTank(0, GTMaterials.Water.getFluid(1));
-        var full = Component.translatable("gtceu.recipe_logic.insufficient_out").append(": ")
-                .append(FluidRecipeCapability.CAP.getName());
+        var full = FormattingUtil.labeled("gtceu.recipe_logic.insufficient_out", FluidRecipeCapability.CAP.getName());
         var blocked = cracker.getDefinition().getRecipeModifier().getModifier(cracker, naphtha);
         helper.assertTrue(blocked.apply(naphtha) == null && full.equals(blocked.getFailReason()),
                 "The modifier must explain the blocked grade to its caller, got " + blocked.getFailReason());

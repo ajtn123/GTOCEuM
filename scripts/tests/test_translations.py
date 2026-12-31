@@ -55,27 +55,6 @@ class Translations(unittest.TestCase):
             with self.subTest(message=message, english=english), self.assertRaisesRegex(ValueError, message):
                 check(english, chinese)
 
-    def test_numbers_get_separators(self):
-        for raw, written in (('999 of 1024 mB', '999 of 1,024 mB'), ('12345.678', '12,345.678'),
-                             ('§71000 EU', '§71,000 EU'), ('2100000000 EU', '2,100,000,000 EU'),
-                             ('9223372036854775807', '9,223,372,036,854,775,807'), ('MK1000 #1234', 'MK1000 #1234')):
-            with self.subTest(raw):
-                self.assertEqual(translations.numbered('a', raw), written)
-        self.assertEqual(translations.numbered('quests.x.1.quest_desc', ['1500000 点', '1024 个']),
-                         ['1,500,000 点', '1,024 个'])
-        self.assertEqual(translations.numbered('block.gtoceum_core.game_2048', '2048 Game'), '2048 Game')
-
-    def test_names_have_the_colors_of_their_tiers(self):
-        for key, text, colored in (
-                ('block.gtoceum_core.luv_crusher', 'Luv Crusher', '§dLuV§r Crusher'),
-                ('item.gtceu.opv_16a_hatch', 'OpV 16A Hatch', '§9§lOpV§r 16§eA§r Hatch'),
-                ('block.gtoceum_core.iv_hatch_64a', '§9IV§r 64§eA§r 能源仓', '§9IV§r 64§eA§r 能源仓'),
-                ('item.gtoceum_core.robot_mk_4', 'Robot MK IV', 'Robot MK IV'),
-                ('block.gtoceum_core.iv_hatch.tooltip', 'For IV and 4A', 'For IV and 4A'),
-                ('gtoceum_core.gui.iv', 'IV', 'IV')):
-            with self.subTest(key):
-                self.assertEqual(translations.colored(key, text), colored)
-
     def test_keys_go_to_their_own_files(self):
         texts = {'en_us': {'block.a': 'A', 'gtoceum_tooltips.mill.1': 'Mill', 'gtoceum_tooltips.mill.2': ''},
                  'zh_cn': {'block.a': '甲', 'gtoceum_tooltips.mill.1': '磨', 'gtoceum_tooltips.mill.2': ''}}
@@ -86,8 +65,7 @@ class Translations(unittest.TestCase):
 
 
 class LanguageFiles(unittest.TestCase):
-    TEMPLATES = {'en_us': {'research_requirement': 'Needs {name}', 'wireless_replacements': {'Wireless': 'ME'}},
-                 'zh_cn': {'research_requirement': '需要{name}', 'wireless_replacements': {'无线': 'ME'}}}
+    TEMPLATES = {'en_us': {'wireless_replacements': {'Wireless': 'ME'}}, 'zh_cn': {'wireless_replacements': {'无线': 'ME'}}}
     TEXTS = {'en_us': {'block.a': 'A', 'gtoceum_tooltips.mill.1': 'Mill', 'gtoceum_tooltips.mill.2': ''},
              'zh_cn': {'block.a': '甲', 'gtoceum_tooltips.mill.1': '磨', 'gtoceum_tooltips.mill.2': ''}}
     DRILL = {'en_us': {'item.ours.lv_drill': 'LV Drill'}, 'zh_cn': {'item.ours.lv_drill': 'LV 钻头'}}
@@ -162,7 +140,7 @@ class LanguageFiles(unittest.TestCase):
         self.write('gto', 'en_us', {key: 'Wireless Power', 'block.a': None}, name='names')
         files = translations.core_files(self.TEMPLATES, self.TEXTS)
         self.assertEqual(json.loads(files[self.folder / 'gtoceum_core/en_us.json']),
-                         {'block.a': 'A', key: 'ME Power', 'gtoceum_core.research.wireless_power': 'Needs ME Power'})
+                         {'block.a': 'A', key: 'ME Power'})
         self.write('gto', 'en_us', {'block.c': None}, name='names')
         with self.assertRaisesRegex(ValueError, r"no name for \['block.c'\]"):
             translations.core_files(self.TEMPLATES, self.TEXTS)
@@ -171,12 +149,24 @@ class LanguageFiles(unittest.TestCase):
         folder = self.folder / 'mods/ours'
         files = translations.mod_files({'ours': self.DRILL, 'absent': self.DRILL})
         self.assertEqual({path.relative_to(folder).as_posix() for path in files}, {
-            'gradle/localization.gradle', 'src/localization/ours/en_us.json', 'src/localization/ours/zh_cn.json'})
+            'gradle/localization.gradle', 'gradle/localization.json', 'src/localization/ours/en_us.json',
+            'src/localization/ours/zh_cn.json'})
         self.assertEqual(json.loads(files[folder / 'src/localization/ours/zh_cn.json']),
-                         {'item.ours.lv_drill': '§7LV§r 钻头'})
+                         {'item.ours.lv_drill': '§7LV§r钻头'})
+        # A mod without texts of ours gets the format for its own.
+        self.assertEqual({path.name for path in translations.mod_files({})}, {'localization.gradle', 'localization.json'})
         (folder / 'gradle/localization.gradle').unlink()
         with self.assertRaisesRegex(ValueError, r'port-lang[^$]*localization\.gradle'):
             translations.check()
+
+    def test_all_texts_of_a_mod_have_one_format(self):
+        for path, texts in (('src/main/resources/assets/ours/lang/zh_cn.json', {'a': '已有3个', 'b': '旧'}),
+                            ('src/generated/resources/assets/ours/lang/zh_cn.json', {'b': 'ME 接口'})):
+            path = self.folder / 'mods/ours' / path
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps(texts))
+        self.assertEqual(translations.merged('ours', 'zh_cn'),
+                         {'a': '已有 3 个', 'b': '旧', 'item.ours.lv_drill': '§7LV§r钻头'})
 
     def test_added_and_left_out_lines_need_the_machines(self):
         for present in ({}, {'gtoceum_tooltips.mill.1': 'Mill', 'gtoceum_tooltips.mill.2': 'Left out'}):

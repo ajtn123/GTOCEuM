@@ -15,12 +15,14 @@ package dev.gtoceum.core.common.data.machines;
 import appeng.core.definitions.AEBlocks;
 import cc.aoii.chemistry.machine.structure.IndustrialPlant;
 import com.gregtechceu.gtceu.GTCEu;
+import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.data.*;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.GTOValues;
 import dev.gtoceum.core.api.machine.multiblock.*;
@@ -35,7 +37,6 @@ import dev.gtoceum.core.api.pattern.Piece;
 import dev.gtoceum.core.api.pattern.PortKey;
 import dev.gtoceum.core.api.pattern.Structure;
 import dev.gtoceum.core.api.pattern.Symbols;
-import dev.gtoceum.core.api.tooltip.ElectricText;
 import dev.gtoceum.core.api.tooltip.GTOTips;
 import dev.gtoceum.core.api.tooltip.StatKind;
 import dev.gtoceum.core.api.tooltip.TipRole;
@@ -221,7 +222,7 @@ public final class MultiBlockG {
     public static final MachineEntry<MultiblockMachineDefinition> NETHER_REACTOR_CORE = multiblock("nether_reactor_core", "下界反应核", VoidTransporterMachine.create(2, 1920))
             .nonYAxisRotation()
             .recipeTypes(DUMMY_RECIPES)
-            .tips(Tips.stat(Component.translatable("gtceu.universal.tooltip.voltage_in", ElectricText.voltage(VA[EV], EV))))
+            .tips(Tips.stat(Component.translatable("gtceu.universal.tooltip.voltage_in", FormattingUtil.formatNumbers(VA[EV]), GTValues.VNF[EV])))
             .tip(TipRole.CONTROL_RIGHT, "gtoceum_tooltips.common.right_click_the_core_to_send_2")
             .block(() -> ChemicalHelper.getBlock(TagPrefix.block, GTOMaterials.Soularium))
             .structure(definition -> Structure
@@ -238,7 +239,7 @@ public final class MultiBlockG {
     public static final MachineEntry<MultiblockMachineDefinition> VOID_TRANSPORTER = multiblock("void_transporter", "虚空传送器", VoidTransporterMachine.create(0, 480))
             .nonYAxisRotation()
             .recipeTypes(DUMMY_RECIPES)
-            .tips(Tips.stat(Component.translatable("gtceu.universal.tooltip.voltage_in", ElectricText.voltage(VA[HV], HV))))
+            .tips(Tips.stat(Component.translatable("gtceu.universal.tooltip.voltage_in", FormattingUtil.formatNumbers(VA[HV]), GTValues.VNF[HV])))
             .tip(TipRole.CONTROL_RIGHT, "gtoceum_tooltips.common.right_click_obsidian_to_send_it")
             .block(GTOBlocks.REINFORCED_OBSIDIAN)
             .structure(definition -> Structure

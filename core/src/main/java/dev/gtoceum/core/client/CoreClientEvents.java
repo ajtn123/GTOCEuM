@@ -14,6 +14,8 @@ import dev.gtoceum.core.api.lang.ItemTooltips;
 import dev.gtoceum.core.api.research.DataCrystal;
 import dev.gtoceum.core.api.research.ResearchTag;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 @EventBusSubscriber(modid = GtoceumCore.ID, value = Dist.CLIENT)
 public final class CoreClientEvents {
     private static final String ITEM_PREFIX = "item." + GtoceumCore.ID + ".";
@@ -159,11 +161,11 @@ public final class CoreClientEvents {
                 var data = DataCrystal.read(stack);
                 var points = data != null && data.fits(stack) ? data.points() : null;
                 tooltip.add(Component.translatable("gtoceum_core.research.capacity",
-                        points == null ? 0 : points.bytes(), capacity).withStyle(ChatFormatting.AQUA));
+                        formatNumbers(points == null ? 0 : points.bytes()),
+                                formatNumbers(capacity)).withStyle(ChatFormatting.AQUA));
                 if (points != null) {
                     for (var tag : ResearchTag.values()) {
-                        if (points.get(tag) > 0) tooltip.add(Component.translatable(
-                                "gtoceum_core.research.tag." + tag.getSerializedName()).append(" " + points.get(tag)));
+                        if (points.get(tag) > 0) tooltip.add(tag.describe(points.get(tag)));
                     }
                 }
             }

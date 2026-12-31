@@ -2,7 +2,7 @@
   "chapter.0000000000A40000.title": "Tech IV: High voltage",
   "quest.0000000000A41001.quest_desc": [
     "Two stainless steel rods, a magnetic steel rod, four 2x electrum wires and two 2x silver cables.",
-    "One amp of HV carries 512 EU/t. From here on, most of your power goes into the blast furnace and the freezer."
+    "1 A of HV carries 512 EU/t. From here on, most of your power goes into the blast furnace and the freezer."
   ],
   "quest.0000000000A41003.title": "HV components",
   "quest.0000000000A41003.quest_desc": [
@@ -10,7 +10,7 @@
     "Hulls, motors and cables go fast at this tier. Set up a line for stainless steel dust and let it run."
   ],
   "quest.0000000000A41002.quest_desc": [
-    "It burns diesel or light fuel for 512 EU/t. Steam still works, but an HV steam turbine drinks 20,480 mB a second.",
+    "It burns diesel or light fuel for 512 EU/t. Steam still works, but an HV steam turbine uses 1,024 mB/t.",
     "Keep a few batteries in a buffer beside it. Furnaces and freezers start together more often than you expect."
   ],
   "quest.0000000000A41004.title": "Eyes and voices",
@@ -27,12 +27,12 @@
   ],
   "quest.0000000000A41007.title": "A room without dust",
   "quest.0000000000A41007.quest_desc": [
-    "The smallest cleanroom is 5 by 5 by 5 blocks. Walls and floor are plascrete or cleanroom glass. The ceiling is a plascrete edge around eight filter casings, with the controller in the middle.",
-    "It uses 30 EU/t while it cleans and 4 afterward. Send power, items and fluids through machine hulls in the walls. Generators and mufflers do not belong inside."
+    "The smallest cleanroom is 5x5x5 blocks. Walls and floor are plascrete or cleanroom glass. The ceiling is a plascrete edge around eight filter casings, with the controller in the middle.",
+    "It uses 30 EU/t while it cleans and 4 EU/t afterward. Send power, items and fluids through machine hulls in the walls. Generators and mufflers do not belong inside."
   ],
   "quest.0000000000A41008.title": "HV energy hatches",
   "quest.0000000000A41008.quest_desc": [
-    "Dye any glass lens orange in a chemical bath to draw low power chips, then cut them in the cleanroom. The coil is fine black steel wire.",
+    "Dye any glass lens orange in a chemical bath to draw low-power chips, then cut them in the cleanroom. The coil is fine black steel wire.",
     "Each hatch also takes 1,000 mB of liquid sodium potassium. A pair of HV hatches lets a multiblock run EV recipes of up to 1,920 EU/t."
   ],
   "quest.0000000000A41009.quest_desc": [
@@ -46,7 +46,7 @@
   ],
   "quest.0000000000A4101C.title": "Superconductors",
   "quest.0000000000A4101C.quest_desc": [
-    "Field generators are wound with superconducting wire. Smelt a mix of manganese and phosphorus dust and draw the superconductor base on circuit 5 in a wiremill. An assembler turns 16 of them into wire with 1,000 mB of high pressure nitrogen.",
+    "Field generators are wound with superconducting wire. Smelt a mix of manganese and phosphorus dust and draw the superconductor base on circuit 5 in a wiremill. An assembler turns 16 of them into wire with 1,000 mB of high-pressure nitrogen.",
     "The LV Compact Gas Compressor handles 250 mB of nitrogen per batch. For this quest, build the Gas Compressor with steel casings, heatproof casings and invar frames. It compresses all 1,000 mB in one run."
   ],
   "quest.0000000000A4100B.quest_desc": [
@@ -60,7 +60,7 @@
     "Electrolyze lepidolite or fluorite dust for fluorine. Look for fluorite near galena. PTFE pipes carry acids that would eat steel."
   ],
   "quest.0000000000A4100D.quest_desc": [
-    "Install a PTFE Pipe Casing in the center. Replace every Solid Machine Casing with a Chemically Inert PTFE Machine Casing. Keep one coil beside the pipe. Open K to check for exposed steel. The fully lined reactor accepts every reactor recipe and overclocks without waste.",
+    "Install a PTFE Pipe Casing in the center. Replace every Solid Steel Machine Casing with a Chemically Inert PTFE Machine Casing. Keep one coil beside the pipe. Click the K button to check for exposed steel. The fully lined reactor accepts every reactor recipe and overclocks without waste.",
     "On circuit 3, feed 2,160 mB of ethylene, 7,500 mB of oxygen and 100 mB of titanium tetrachloride for 4,320 mB of polyethylene, enough for 30 ingots."
   ],
   "quest.0000000000A4100E.quest_desc": [
@@ -95,10 +95,10 @@
   "quest.0000000000A4101A.title": "Power over ME cable",
   "quest.0000000000A4101A.quest_desc": [
     "Feed a generator into the ME EU Input Interface and its power travels along ME cable, without loss and across every bridge your network has. ME energy hatches and ME EU Output Interfaces take it out again.",
-    "The ME Energy Storage Array keeps a reserve. Build a tower with an odd width of 3 to 11 blocks: tower frames along the edges, tiered glass on the faces and the controller in the middle of the bottom front edge. One LV storage unit inside holds 9,216,000 EU."
+    "The ME Energy Storage Array keeps a reserve. Build a tower with an odd width of 3 to 11 blocks: ME Energy Array Frames along the edges, tiered glass on the faces and the controller in the middle of the bottom front edge. One LV storage unit inside holds 9,216,000 EU."
   ],
   "quest.0000000000A41014.quest_desc": [
-    "Connect two endpoints to the same network. Use one with an empty hand, pick the other from the list and wait for the charge.",
+    "Connect two endpoints to the same network. Right-click one with an empty hand, pick the other from the list and wait for the charge.",
     "A trip costs 8 EU for each block of distance. The network must carry HV or better for it, so feed an HV generator into an ME EU Input Interface."
   ],
   "quest.0000000000A41015.quest_desc": [
@@ -106,8 +106,8 @@
     "By default it only looks. The dye buttons in its window allow it to spend items, one for normal quests and one for repeatable quests."
   ],
   "quest.0000000000A41016.quest_desc": [
-    "Build the Digital Miner around an MV miner. Use an item filter to select ores. From MV on, you can open a pit in front of the machine or sink a shaft below it. To choose a nearby pit site, sneak and use a compass on the ground, then use it on the miner and select the mark.",
-    "For a pit, place a chest of fill blocks against the miner and select that side as the supply. Enable automatic backfill or press Backfill later. Starting early ends the cut. Each placement uses one block from the chest. The miner works from the bottom up and skips caves and anything you’ve built."
+    "Build the Digital Miner around an MV miner. Use an item filter to select ores. From MV on, you can open a pit in front of the machine or sink a shaft below it. To choose a nearby pit site, sneak-right-click the ground with a compass, then right-click the miner with it and select the mark.",
+    "For a pit, place a chest of fill blocks against the miner and select that side as the supply. Enable automatic backfill or press Backfill later. Starting early ends the cut. Each placement uses one block from the chest. The miner works from the bottom up and skips caves and anything you've built."
   ],
   "quest.0000000000A41017.quest_desc": [
     "With a rotor holder, a turbine rotor and a dynamo hatch it makes 1,024 EU/t before the bonus of the rotor. A stronger rotor raises it further.",
@@ -118,7 +118,7 @@
     "Extreme voltage is 2,048 V. Space is close now, and the first rocket is mostly titanium."
   ],
   "quest.0000000000A41019.quest_desc": [
-    "Each run makes 16 motors, pumps or other parts of one kind from the materials of twelve. The circuit number picks the part.",
+    "Each run makes 16 motors, pumps or other parts of one kind from the materials of 12. The circuit number picks the part.",
     "It only makes parts up to the tier of its 18 Component Assembly Line Casings, and the controller takes four LV ones. That is a large bill in field generators, so build it when you need parts by the stack."
   ]
 }

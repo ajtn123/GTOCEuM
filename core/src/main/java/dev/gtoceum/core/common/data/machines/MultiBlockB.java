@@ -466,7 +466,7 @@ public final class MultiBlockB {
             .tips(GTOMachineStories.WaterPurificationPlantTooltips)
             .tips(GTOMachineTooltips.WaterPurificationPlantTooltips)
             .laserTooltips()
-            .fromSourceTooltips("GregTech: New Horizon")
+            .fromSourceTooltips("GregTech: New Horizons")
             .block(GTOBlocks.STERILE_WATER_PLANT_CASING)
             .workableCasingRenderer(cc.aoii.chemistry.Chemistry.id("block/sterile_water_plant_casing"), GTCEu.id("block/multiblock/large_chemical_reactor")).effect("link_range")
             .register();
@@ -483,7 +483,7 @@ public final class MultiBlockB {
             .nonYAxisRotation()
             .tips(GTOMachineStories.OzonationPurificationUnitTooltips)
             .tips(GTOMachineTooltips.OzonationPurificationUnitTooltips)
-            .fromSourceTooltips("GregTech: New Horizon")
+            .fromSourceTooltips("GregTech: New Horizons")
             .block(GTOBlocks.OZONE_CASING)
             .workableCasingRenderer(cc.aoii.chemistry.Chemistry.id("block/ozone_casing"), GTCEu.id("block/multiblock/large_chemical_reactor"))
             .register();
@@ -492,7 +492,7 @@ public final class MultiBlockB {
             .nonYAxisRotation()
             .tips(GTOMachineStories.FlocculationPurificationUnitTooltips)
             .tips(GTOMachineTooltips.FlocculationPurificationUnitTooltips)
-            .fromSourceTooltips("GregTech: New Horizon")
+            .fromSourceTooltips("GregTech: New Horizons")
             .block(GTOBlocks.FLOCCULATION_CASING)
             .workableCasingRenderer(cc.aoii.chemistry.Chemistry.id("block/flocculation_casing"), GTCEu.id("block/multiblock/large_chemical_reactor"))
             .register();
@@ -501,7 +501,7 @@ public final class MultiBlockB {
             .allRotation()
             .tips(GTOMachineStories.PHNeutralizationPurificationUnitTooltips)
             .tips(GTOMachineTooltips.PHNeutralizationPurificationUnitTooltips)
-            .fromSourceTooltips("GregTech: New Horizon")
+            .fromSourceTooltips("GregTech: New Horizons")
             .block(GTOBlocks.STABILIZED_NAQUADAH_WATER_PLANT_CASING)
             .workableCasingRenderer(cc.aoii.chemistry.Chemistry.id("block/stabilized_naquadah_water_plant_casing"), GTCEu.id("block/multiblock/large_chemical_reactor"))
             .register();
@@ -510,7 +510,7 @@ public final class MultiBlockB {
             .allRotation()
             .tips(GTOMachineStories.ExtremeTemperatureFluctuationPurificationUnitTooltips)
             .tips(GTOMachineTooltips.ExtremeTemperatureFluctuationPurificationUnitTooltips)
-            .fromSourceTooltips("GregTech: New Horizon")
+            .fromSourceTooltips("GregTech: New Horizons")
             .block(GTOBlocks.PLASMA_HEATER_CASING)
             .workableCasingRenderer(cc.aoii.chemistry.Chemistry.id("block/plasma_heater_casing"), GTCEu.id("block/multiblock/large_chemical_reactor"))
             .register();
@@ -519,7 +519,7 @@ public final class MultiBlockB {
             .allRotation()
             .tips(GTOMachineStories.HighEnergyLaserPurificationUnitTooltips)
             .tips(GTOMachineTooltips.HighEnergyLaserPurificationUnitTooltips)
-            .fromSourceTooltips("GregTech: New Horizon")
+            .fromSourceTooltips("GregTech: New Horizons")
             .block(GTOBlocks.NAQUADAH_REINFORCED_PLANT_CASING)
             .workableCasingRenderer(cc.aoii.chemistry.Chemistry.id("block/naquadah_reinforced_plant_casing"), GTCEu.id("block/multiblock/large_chemical_reactor"))
             .register();
@@ -528,7 +528,7 @@ public final class MultiBlockB {
             .allRotation()
             .tips(GTOMachineStories.ResidualDecontaminantDegasserPurificationUnitTooltips)
             .tips(GTOMachineTooltips.ResidualDecontaminantDegasserPurificationUnitTooltips)
-            .fromSourceTooltips("GregTech: New Horizon")
+            .fromSourceTooltips("GregTech: New Horizons")
             .block(GTOBlocks.PLASMA_HEATER_CASING)
             .workableCasingRenderer(cc.aoii.chemistry.Chemistry.id("block/plasma_heater_casing"), GTCEu.id("block/multiblock/large_chemical_reactor"))
             .register();
@@ -537,7 +537,7 @@ public final class MultiBlockB {
             .allRotation()
             .tips(GTOMachineStories.AbsoluteBaryonicPerfectionPurificationUnitTooltips)
             .tips(GTOMachineTooltips.AbsoluteBaryonicPerfectionPurificationUnitTooltips)
-            .fromSourceTooltips("GregTech: New Horizon")
+            .fromSourceTooltips("GregTech: New Horizons")
             .block(GTOBlocks.QUARK_EXCLUSION_CASING)
             .workableCasingRenderer(GtoceumCore.id("block/casings/quark_exclusion_casing"), GTCEu.id("block/multiblock/large_chemical_reactor"))
             .register();

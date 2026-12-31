@@ -31,7 +31,7 @@ quests:
     B21007:
       title: Ego
       quest_desc:
-        - Charge a Nature Orb on a pedestal and sneak-use it on the beacon of the Gaia arena. It spends 200000 energy.
+        - Charge a Nature Orb on a pedestal and sneak-right-click the beacon of the Gaia arena with it. It spends 200000 energy.
         - Carry only items from Minecraft, Botania and Extra Botany. Pandora's Box always holds a Hero Medal.
     B21008:
       title: Heroic metals
@@ -40,7 +40,7 @@ quests:
     B21009:
       quest_desc:
         - This station runs the elven trades on 500 mana each, without a gate.
-        - Put it in place of the core of an elven portal frame and it also opens a gate to Alfheim. Opening takes 200000 mana and each tick 500 more. Sneak and use an empty hand to read its state, or switch it off to spend nothing.
+        - Put it in place of the core of an elven portal frame and it also opens a gate to Alfheim. Opening takes 200000 mana, and an open gate uses 500 mana/t. Sneak-right-click with an empty hand to read its state, or switch it off to spend nothing.
     B2100A:
       quest_desc:
         - Drink from the Gjallarhorn, then start the fight with a Gaia Spirit Ingot instead of Terrasteel. This hard Guardian drops the tablet.
@@ -52,16 +52,16 @@ quests:
       title: Relics of fate
       quest_desc:
         - The hard Guardian also drops the Dice of Fate. Roll one to receive a relic you do not have yet.
-        - Each relic binds to its owner, so every traveller needs their own.
+        - Each relic binds to its owner, so every traveler needs their own.
     B2100D:
       title: Arms of heroes
       quest_desc:
         - Forge four of these from your new metals and medals, and Mjöllnir in a rune ritual.
-        - The Void Archives are a rare prize in Vier Reward Bags, with a chance of 1 in 189. A Hero Medal buys fifty bags in an Elven Portal Station with circuit 6.
+        - The Void Archives are a rare prize in Vier Reward Bags, with a chance of 1 in 189. A Hero Medal buys 50 bags in an Elven Portal Station with circuit 6.
     B2100E:
       title: Alfheim
       quest_desc:
-        - Drink the mead, carry or wear all twelve relics and stand in the gate for six seconds. The elves only ask for the relics once, and Botania's own gateway asks for the same.
+        - Drink the mead, carry or wear all 12 relics and stand in the gate for six seconds. The elves only ask for the relics once, and Botania's own gateway asks for the same.
         - The machine's gate brings you back to where you stood.
     B2100F:
       quest_desc:
@@ -80,4 +80,4 @@ quests:
         - Mana Distributors supply mana hatches and stations within 32 or 128 blocks, so no pipes are needed. The Super Mana Tank keeps its contents when you move it.
     B21013:
       quest_desc:
-        - Show the chamber any of the sixteen Botania runes or nine realm runes and it copies nine from one Livingrock. The original is not consumed.
+        - Show the chamber any of the 16 Botania runes or nine realm runes and it copies nine from one Livingrock. The original is not consumed.

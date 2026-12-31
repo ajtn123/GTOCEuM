@@ -37,6 +37,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 public final class DissolvingTankMachine extends CoilCrossRecipeMultiblockMachine {
     private static final String MANIFOLD = "gtoceum_leaching_manifold";
     private static final String EXTENSION = "gtoceum_leaching_extension";
@@ -63,11 +65,12 @@ public final class DissolvingTankMachine extends CoilCrossRecipeMultiblockMachin
             if (tank.missing(true, false, false) != LeachingTank.Missing.NONE) {
                 return Component.translatable("gtoceum_core.leaching.incomplete");
             }
-            return Component.translatable("gtoceum_core.leaching.heat", getTemperature());
+            return Component.translatable("gtoceum_core.leaching.heat", formatNumbers(getTemperature()));
         }));
         lines.add(2, SyncedText.line(sync, "leaching_capacity", () -> !isFormed() ? null : tank.manifold()
-                ? Component.translatable("gtoceum_core.leaching.distributed", getParallelLimit(), threadLimit())
-                : Component.translatable("gtoceum_core.leaching.single", getParallelLimit())));
+                ? Component.translatable("gtoceum_core.leaching.distributed", formatNumbers(getParallelLimit()),
+                threadLimit())
+                : Component.translatable("gtoceum_core.leaching.single", formatNumbers(getParallelLimit()))));
         return lines;
     }
 

@@ -9,8 +9,8 @@ quests:
         - Every MV machine takes a few of these, so keep the furnace busy with aluminium.
     A31002:
       quest_desc:
-        - It makes 128 EU/t and uses 5120 mB of steam a second at full power, four times as much as the LV turbine. Copper cable loses 2 V per block.
-        - An LV transformer turns one amp of MV into four amps of LV, so your old machines can share the new grid.
+        - It makes 128 EU/t and uses 256 mB/t of steam at full power, four times as much as the LV turbine. Copper cable loses 2 V per block.
+        - An LV transformer turns 1 A of MV into 4 A of LV, so your old machines can share the new grid.
     A31003:
       title: MV components
       quest_desc:
@@ -44,7 +44,7 @@ quests:
       title: MV energy hatches
       quest_desc:
         - The sapphire lens draws power chips. The spooler winds the coil from a magnetic steel rod and 16 fine aluminium wires. Each hatch takes one of both.
-        - Two of these in place of the LV hatches let the blast furnace run recipes of up to 480 EU/t. That is 3.75 amps of MV, so build enough turbines first.
+        - Two of these in place of the LV hatches let the blast furnace run recipes of up to 480 EU/t. That is 3.75 A of MV, so build enough turbines first.
     A31009:
       title: Hot chemistry
       quest_desc:
@@ -55,7 +55,7 @@ quests:
         - Brew plants or bio chaff into biomass. On circuit 1, the distillery turns 1000 mB of biomass into 600 mB of ethanol.
         - Set the MV reactor to circuit 1. Supply 1000 mB of ethanol and 2000 mB of sulfuric acid. Leave room for 1000 mB of ethylene and 3000 mB of diluted sulfuric acid.
         - Switch to circuit 4. With the heater at 600 K or hotter, 144 mB of ethylene and 1000 mB of oxygen make 144 mB of liquid polyethylene. Cast it in a solidifier.
-        - For more throughput, build a Large Chemical Reactor with Solid Machine Casings, a Steel Pipe Casing in the center and one heating coil against the pipe. With enough power it handles up to four batches together. Check the large reactor recipes in JEI for steel compatibility.
+        - For more throughput, build a Large Chemical Reactor with Solid Steel Machine Casings, a Steel Pipe Casing in the center and one heating coil against the pipe. With enough power it handles up to four batches together. Check the large reactor recipes in JEI for steel compatibility.
     A3100B:
       title: Small parts
       quest_desc:
@@ -63,7 +63,7 @@ quests:
         - With annealed copper wire, one inductor recipe gives four instead of two.
     A31010:
       quest_desc:
-        - The rig pumps oil, gas or brine from deposits below bedrock. Each deposit covers a square of 8 by 8 chunks, and the controller shows what lies below.
+        - The rig pumps oil, gas or brine from deposits below bedrock. Each deposit covers 8x8 chunks, and the controller shows what lies below.
         - Leave when a deposit is poor. The rig runs on steel casings and four vanadium steel gears.
     A31011:
       quest_desc:
@@ -81,7 +81,7 @@ quests:
       title: The Ancient Reactor
       quest_desc:
         - Iron and ender pearls fuse into pulsating alloy in an alloy smelter. A block of it, four steel plates and four gold plates make the core.
-        - Lay a flat 3 by 3 square in the Overworld with the core in the middle, diamond blocks in the corners and steel blocks on the sides. Use the core with an empty hand to enter the Ancient World. The block you arrive on takes you back.
+        - Lay a flat 3x3 square in the Overworld with the core in the middle, diamond blocks in the corners and steel blocks on the sides. Right-click the core with an empty hand to enter the Ancient World. The block you arrive on takes you back.
     A31015:
       title: Presses from the past
       quest_desc:
@@ -104,7 +104,7 @@ quests:
       quest_desc:
         - One craft gives eight interfaces for a hull, both cores and 576 mB of liquid polyethylene. Two pistons turn one into a storage bus.
         - An import bus empties the output of a machine, an export bus keeps its input filled. A storage bus on a chest shows its contents in the terminal.
-        - To grow Entro crystals, put an Ender Pearl in the Inscriber for Ender Dust and macerate Sky Stone for Sky Stone Dust. Use these dusts in the Entro Seed recipe, then use a seed on a Fluix block. Leave room for clusters to grow.
+        - To grow Entro crystals, put an Ender Pearl in the Inscriber for Ender Dust and macerate Sky Stone for Sky Stone Dust. Use these dusts in the Entro Seed recipe, then right-click a Fluix block with a seed. Leave room for clusters to grow.
     A3101A:
       quest_desc:
         - Mix equal parts of iron, aluminium and chromium dust. The ingots leave the furnace glowing hot, so cool them in a chemical bath with 100 mB of water each.

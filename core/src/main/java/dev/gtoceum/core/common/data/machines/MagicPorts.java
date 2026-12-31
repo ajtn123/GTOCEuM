@@ -59,7 +59,8 @@ public final class MagicPorts {
             (tier, builder) -> builder.langValue(VN[tier] + " Mana Extract Hatch")
                     .allRotation()
                     .abilities(GTOPartAbility.EXTRACT_MANA)
-                    .tooltips(Component.translatable("gtoceum_core.magic.mana_extract_hatch", 4 * V[tier]))
+                    .tooltips(Component.translatable("gtoceum_core.magic.mana_extract_hatch",
+                            FormattingUtil.formatNumbers(4 * V[tier])))
                     .overlayTieredHullRenderer("energy_hatch.input_64a")
                     .register(), GTMachineUtils.ELECTRIC_TIERS);
 
@@ -175,7 +176,7 @@ public final class MagicPorts {
         if (ModList.get().isLoaded("ars_nouveau"))
             bus.addListener((net.neoforged.neoforge.event.AddPackFindersEvent event) ->
                     event.addPackFinders(dev.gtoceum.core.GtoceumCore.id("magic/source"),
-                            net.minecraft.server.packs.PackType.SERVER_DATA, Component.literal("GTOCEuM Source Gems"),
+                            net.minecraft.server.packs.PackType.SERVER_DATA, Component.translatable("pack.gtoceum_core.source_gems"),
                             net.minecraft.server.packs.repository.PackSource.BUILT_IN, true,
                             net.minecraft.server.packs.repository.Pack.Position.TOP));
     }

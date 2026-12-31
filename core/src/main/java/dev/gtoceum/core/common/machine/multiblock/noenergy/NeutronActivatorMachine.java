@@ -233,7 +233,7 @@ public class NeutronActivatorMachine extends WorkableMultiblockMachine implement
         widgets.add(Text.dynamic(() -> Component.translatable("gtoceum_core.machine.height",
                 layers.getIntValue())).asWidget());
         widgets.add(Text.dynamic(() -> Component.translatable("gtoceum_core.machine.duration_multiplier.tooltip",
-                FormattingUtil.formatNumbers(efficiency.getDoubleValue() * 100)).append("%")).asWidget());
+                FormattingUtil.formatNumbers(efficiency.getDoubleValue() * 100) + "%")).asWidget());
         return widgets;
     }
 

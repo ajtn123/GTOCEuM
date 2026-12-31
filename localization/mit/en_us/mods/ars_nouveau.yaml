@@ -1,4 +1,20 @@
 # SPDX-License-Identifier: MIT
 ars_nouveau:
+  armor_tier: Armor tier
+  dominion_wand:
+    side_sensitive: Links the side you click
+  enchanting:
+    any_item: Any compatible item
+    previous_level: Item with the previous level
+  glyph:
+    known: You already know this glyph
+    unlocked: Unlocked %s
+    unlocked_all: Unlocked all glyphs
+  label: "%s: %s"
+  list_separator: ", "
+  redstone_relay:
+    power: "Signal strength: %s"
   source_cell:
     not_empty: Empty the Source cell before disassembling it.
+  turret:
+    aimed: Turret aimed at %s, %s, %s

@@ -2,6 +2,7 @@
 package dev.gtoceum.core.common.command;
 
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.research.TeamResearch;
@@ -11,14 +12,23 @@ import dev.gtoceum.core.api.space.SpaceResources;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.fluids.FluidStack;
+
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
 
 /** Server-side destination and resource lookup. */
 @EventBusSubscriber(modid = GtoceumCore.ID)
 public final class SpaceCommand {
     private SpaceCommand() {}
+
+    private static void add(MutableComponent list, FluidStack fluid) {
+        FormattingUtil.combineComponents(list, Component.translatable("gtoceum_core.chamber.fluid",
+                formatNumbers(fluid.getAmount()), fluid.getHoverName()));
+    }
 
     @SubscribeEvent
     public static void register(RegisterCommandsEvent event) {
@@ -52,16 +62,15 @@ public final class SpaceCommand {
                                         mode, IntegerArgumentType.getInteger(ctx, "drone"),
                                         IntegerArgumentType.getInteger(ctx, "circuit"));
                                 for (var recipe : recipes) {
-                                    var line = Component.empty();
-                                    for (var fluid : RecipeHelper.getInputFluids(recipe))
-                                        line.append(fluid.getAmount() + " mB ").append(fluid.getHoverName()).append(" ");
-                                    line.append("→ ");
+                                    var inputs = Component.empty();
+                                    for (var fluid : RecipeHelper.getInputFluids(recipe)) add(inputs, fluid);
+                                    var outputs = Component.empty();
                                     for (var item : RecipeHelper.getOutputItems(recipe))
-                                        line.append(item.getCount() + "× ").append(item.getHoverName()).append(" ");
-                                    for (var fluid : RecipeHelper.getOutputFluids(recipe))
-                                        line.append(fluid.getAmount() + " mB ").append(fluid.getHoverName()).append(" ");
-                                    line.append(" (" + recipe.duration + " t)");
-                                    source.sendSuccess(() -> line, false);
+                                        FormattingUtil.combineComponents(outputs, Component.translatable(
+                                                "gtoceum_core.chamber.items", formatNumbers(item.getCount()), item.getHoverName()));
+                                    for (var fluid : RecipeHelper.getOutputFluids(recipe)) add(outputs, fluid);
+                                    source.sendSuccess(() -> Component.translatable("gtoceum_core.space.collection",
+                                            inputs, outputs, formatNumbers(recipe.duration)), false);
                                 }
                                 if (recipes.isEmpty()) source.sendFailure(Component.translatable("gtoceum_core.space.no_collection"));
                                 return recipes.size();
@@ -85,7 +94,8 @@ public final class SpaceCommand {
                 for (var recipe : recipes) {
                     for (var stack : RecipeHelper.getOutputFluids(recipe)) {
                         ctx.getSource().sendSuccess(() -> Component.translatable("gtoceum_core.space.gas",
-                                SpaceResources.circuit(recipe), stack.getAmount(), stack.getHoverName()), false);
+                                SpaceResources.circuit(recipe), formatNumbers(stack.getAmount()),
+                                        stack.getHoverName()), false);
                     }
                 }
                 if (recipes.isEmpty()) ctx.getSource().sendSuccess(() ->

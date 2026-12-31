@@ -3,10 +3,8 @@
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes:
-// - Moved from com.gtocore to dev.gtoceum.core. Optional modules use named ports. English texts are in ENGLISH for the language generator.
+// - Moved from com.gtocore to dev.gtoceum.core. Optional modules use named ports.
 package dev.gtoceum.core.api.pattern;
-
-import java.util.Map;
 
 public final class StructureModuleKeys {
 
@@ -80,47 +78,4 @@ public final class StructureModuleKeys {
     public static final ParamKey ME_STORAGE_LAYERS = ParamKey.of(ME_STORAGE_LAYERS_NAME, ME_STORAGE_LAYERS_DESC);
 
     private StructureModuleKeys() {}
-
-    /** The language keys and English texts. */
-    public static final Map<String, String> ENGLISH = Map.ofEntries(
-            Map.entry("gtocore.multiblock.extension", "Extension Module"),
-            Map.entry("gtocore.multiblock.cross_recipe_module", "Cross-Recipe Module"),
-            Map.entry("gtocore.multiblock.cross_recipe_module.desc", "Allows one Thread Hatch and one Overclock Hatch"),
-            Map.entry("gtocore.multiblock.desulfurizer.extension.desc", "Allows input and output hatches, Energy Hatches, Laser Hatches, a Thread Hatch, an Overclock Hatch and an Accelerate Hatch"),
-            Map.entry("gtocore.multiblock.liquefaction_furnace.extension.desc", "Allows input and output hatches, a Parallel Hatch and an Accelerate Hatch"),
-            Map.entry("gtocore.multiblock.reaction_furnace.extension.desc", "Allows input and output hatches, a Parallel Hatch and an Accelerate Hatch"),
-            Map.entry("gtocore.multiblock.nano_phagocytosis_plant.grinding", "Grinding Module"),
-            Map.entry("gtocore.multiblock.nano_phagocytosis_plant.grinding.desc", "Unlocks Isa Mill and Ultra-Fine Grinding recipes; allows input and output hatches"),
-            Map.entry("gtocore.multiblock.molecular_transformer.extension.desc", "Allows input and output hatches, Energy Hatches, Laser Hatches and an Overclock Hatch"),
-            Map.entry("gtocore.multiblock.component_assembler.assembly", "Assembly Extension"),
-            Map.entry("gtocore.multiblock.component_assembler.assembly.desc", "Raises the casing tier cap from IV to UV; allows input and output hatches and an Accelerate Hatch"),
-            Map.entry("gtocore.multiblock.component_assembler.power", "Power Extension"),
-            Map.entry("gtocore.multiblock.component_assembler.power.desc", "Requires the Assembly Extension; allows up to two Laser Hatches and a Parallel Hatch"),
-            Map.entry("gtocore.multiblock.cold_ice_freezer.atomization", "Atomization Condensation Module"),
-            Map.entry("gtocore.multiblock.cold_ice_freezer.atomization.desc", "Unlocks Atomization Condensation recipes; allows up to six Energy Hatches and an Accelerate Hatch"),
-            Map.entry("gtocore.multiblock.processing_plant.extension.desc", "Doubles the parallels per tier; allows input and output hatches, Energy Hatches, a Catalyst Hatch and a Mana Amplifier Hatch"),
-            Map.entry("gtocore.multiblock.dissolving_tank.extension", "Extended Tank"),
-            Map.entry("gtocore.multiblock.dissolving_tank.extension.desc", "Recipes no longer require the input fluid ratio to match; allows up to six Energy Hatches and an Accelerate Hatch"),
-            Map.entry("gtocore.multiblock.crystallization_chamber.extension.desc", "Allows input and output hatches, up to two Energy Hatches and an Accelerate Hatch"),
-            Map.entry("gtocore.multiblock.me_energy_substation.extension.desc", "Doubles the AE energy conversion rate; allows up to four Laser Hatches"),
-            Map.entry("gtocore.multiblock.electric_blast_furnace.extension", "Furnace Extension"),
-            Map.entry("gtocore.multiblock.electric_blast_furnace.extension.desc", "When built, additional input/output hatches, up to 2 energy hatches and 1 acceleration hatch can be installed in it; recipe processing is not affected"),
-            Map.entry("gtocore.multiblock.evaporation_plant.extension", "Heating Extension"),
-            Map.entry("gtocore.multiblock.evaporation_plant.extension.desc", "When built, extra input/output hatches, a parallel hatch and an accelerate hatch can be installed on its casings"),
-            Map.entry("gtocore.multiblock.matter_fabricator.extension", "Restraint Extension"),
-            Map.entry("gtocore.multiblock.matter_fabricator.extension.desc", "When built, extra input/output hatches and an overclock hatch can be installed on its casings"),
-            Map.entry("gtocore.multiblock.petrochemical_plant.extension", "Multithreading Extension"),
-            Map.entry("gtocore.multiblock.petrochemical_plant.extension.desc", "When built, a thread hatch and an overclock hatch can be installed on its casings"),
-            Map.entry("gtocore.multiblock.electric_implosion_compressor.extension", "Laser Containment Extension"),
-            Map.entry("gtocore.multiblock.electric_implosion_compressor.extension.desc", "When built, laser hatches, extra input/output hatches and an overclock hatch can be installed on its casings"),
-            Map.entry("gtocore.multiblock.distillation_tower.layers", "Tower Layers"),
-            Map.entry("gtocore.multiblock.distillation_tower.layers.desc", "Number of extra tower layers between the first tower layer and the top"),
-            Map.entry("gtocore.multiblock.large_distillery.layers", "Distillation layers"),
-            Map.entry("gtocore.multiblock.large_distillery.layers.desc", "Distillation layers between the controller layer and the top, each holding at most one fluid output hatch"),
-            Map.entry("gtocore.multiblock.primitive_distillation_tower.layers", "Tower Layers"),
-            Map.entry("gtocore.multiblock.primitive_distillation_tower.layers.desc", "Number of tower layers between the base and the top"),
-            Map.entry("gtocore.multiblock.advanced_assembly_line.layers", "Assembly Slices"),
-            Map.entry("gtocore.multiblock.advanced_assembly_line.layers.desc", "Number of assembly slices between the controller slice and the end slice"),
-            Map.entry("gtocore.multiblock.me_storage.layers", "Storage Layers"),
-            Map.entry("gtocore.multiblock.me_storage.layers.desc", "Number of storage layers between the front section and the end"));
 }

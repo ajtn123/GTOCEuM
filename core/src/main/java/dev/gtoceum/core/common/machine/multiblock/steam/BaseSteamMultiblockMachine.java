@@ -137,7 +137,7 @@ public class BaseSteamMultiblockMachine extends SteamParallelMultiblockMachine i
         syncManager.syncValue("maxOverclocks", available);
         widgets.add(Flow.row().coverChildren().childPadding(5)
                 .child(new TextWidget<>(Text.dynamic(() -> Component.translatable(OVERCLOCKS)
-                        .append(" (0-" + available.getIntValue() + ")")))
+                        .append(Component.translatable("gtceu.universal.padded_parentheses", "0–" + available.getIntValue()))))
                         .addTooltipElement(Text.lang(OVERCLOCKS_TIP))
                         .addTooltipElement(Text.lang(OVERCLOCKS_UNAVAILABLE)))
                 .child(new TextFieldWidget().setNumbers(() -> 0, available::getIntValue).setDefaultNumber(0)

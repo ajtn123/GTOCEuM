@@ -94,7 +94,8 @@ public final class VillageTradingStationMachine extends MetaMachine implements I
                 var extra = offer.getCostB();
                 if (!extra.isEmpty()) line.append(" + " + extra.getCount() + " × ").append(extra.getHoverName());
                 line.append(" → " + offer.getResult().getCount() + " × ").append(offer.getResult().getHoverName())
-                        .append(" (" + (offer.getMaxUses() - offer.getUses()) + "/" + offer.getMaxUses() + ")");
+                        .append(net.minecraft.network.chat.Component.translatable("gtceu.universal.padded_parentheses",
+                                offer.getMaxUses() - offer.getUses() + "/" + offer.getMaxUses()));
                 tip.addLine(line);
             }
         }

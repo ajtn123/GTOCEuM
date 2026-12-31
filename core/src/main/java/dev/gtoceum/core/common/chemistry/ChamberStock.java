@@ -13,12 +13,15 @@ import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.DualHatchPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.function.Supplier;
+
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
 
 /** A snapshot of this chamber's physical feed alone. It neither chooses a recipe nor reserves shared stock. */
 public final class ChamberStock implements Supplier<List<Component>> {
@@ -53,8 +56,9 @@ public final class ChamberStock implements Supplier<List<Component>> {
 
         Component left(int requested) {
             long count = Math.min(requested, capacity());
-            var amount = Component.translatable(KEY + (fluid ? "fluid" : "items"), available - count * perBatch, name);
-            return Component.translatable(KEY + "residual", count, amount);
+            var amount = Component.translatable(KEY + (fluid ? "fluid" : "items"),
+                    formatNumbers(available - count * perBatch), name);
+            return Component.translatable(KEY + "residual", formatNumbers(count), amount);
         }
     }
 
@@ -93,8 +97,8 @@ public final class ChamberStock implements Supplier<List<Component>> {
                 }
             }
             if (!found) continue;
-            if (!wear.getSiblings().isEmpty()) wear.append(", ");
-            wear.append(Component.translatable(KEY + "catalyst_life", options[0].getHoverName(), uses));
+            FormattingUtil.combineComponents(wear, Component.translatable(KEY + "catalyst_life",
+                    options[0].getHoverName(), formatNumbers(uses)));
         }
         if (wear.getSiblings().isEmpty()) return feed;
         var rows = new ArrayList<Component>(LINES);
@@ -161,7 +165,7 @@ public final class ChamberStock implements Supplier<List<Component>> {
         }
         var rows = new ArrayList<Component>(LINES);
         if (limit != null) {
-            rows.add(Component.translatable(KEY + "feed_limit", limit.name(), limit.capacity()));
+            rows.add(Component.translatable(KEY + "feed_limit", limit.name(), formatNumbers(limit.capacity())));
             if (limit.capacity() > 0) rows.add(limit.left(requested));
         }
         return rows;

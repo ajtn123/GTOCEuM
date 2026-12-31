@@ -7,6 +7,7 @@ package dev.gtoceum.core.common.machine.game;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -120,9 +121,9 @@ public final class SudokuMachine extends GameMachine {
         var info = sheet.section(1);
         info.text(DIFFICULTIES.get(difficulty));
         info.text(VARIANTS.get(variant)).tip(text("sudoku.rule." + variant().name().toLowerCase(Locale.ROOT)));
-        info.text(text("pays", SudokuRules.reward(difficulty(), variant())));
+        info.text(text("pays", number(SudokuRules.reward(difficulty(), variant()))));
         if (status == PLAYING) info.clock(text("time"), started);
-        else info.text(text("time").append(" ").append(duration(finished)));
+        else info.text(FormattingUtil.labeled("gtoceum_core.game.time", duration(finished)));
         var keys = sheet.section(3);
         for (int i = 1; i <= 9; i++) {
             int digit = i;
@@ -141,7 +142,8 @@ public final class SudokuMachine extends GameMachine {
         for (int i = 0; i < DIFFICULTIES.size(); i++) {
             int value = i;
             levels.button(DIFFICULTIES.get(i), (player, times) -> start(player, value, variant)).selected(i == difficulty)
-                    .enabled(i != difficulty).tip(text("pays", SudokuRules.reward(SudokuRules.Difficulty.ALL[i], variant())));
+                    .enabled(i != difficulty)
+                    .tip(text("pays", number(SudokuRules.reward(SudokuRules.Difficulty.ALL[i], variant()))));
         }
         var rules = sheet.section(text("sudoku.variant"), 2);
         for (int i = 0; i < VARIANTS.size(); i++) {
@@ -149,7 +151,7 @@ public final class SudokuMachine extends GameMachine {
             var rule = SudokuVariant.ALL[i];
             rules.button(VARIANTS.get(i), (player, times) -> start(player, difficulty, value)).selected(i == variant)
                     .enabled(i != variant).tip(text("sudoku.rule." + rule.name().toLowerCase(Locale.ROOT)),
-                            text("pays", SudokuRules.reward(difficulty(), rule)));
+                            text("pays", number(SudokuRules.reward(difficulty(), rule))));
         }
     }
 

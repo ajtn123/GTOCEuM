@@ -48,8 +48,8 @@ public final class SokobanMachine extends LevelMachine {
     }
 
     @Override protected void details(Sheet.Section info) {
-        info.text(text("moves_of", number(moves), data().bestMoves()));
-        info.text(text("sokoban.pushes", number(pushes), data().bestPushes()));
+        info.text(text("moves_of", number(moves), number(data().bestMoves())));
+        info.text(text("sokoban.pushes", number(pushes), number(data().bestPushes())));
         info.text(text("keys.move"));
     }
 

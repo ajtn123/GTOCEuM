@@ -26,6 +26,8 @@ import org.jetbrains.annotations.NotNull;
 
 import dev.gtoceum.core.GtoceumCore;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 public final class GTODamageTypes {
 
     private GTODamageTypes() {}
@@ -94,7 +96,8 @@ public final class GTODamageTypes {
         @Override
         public @NotNull Component getLocalizedDeathMessage(@NotNull LivingEntity livingEntity) {
             if (livingEntity instanceof Player player) {
-                return Component.translatable(MACHINE_HEAT_WAVE_MSG_ID, player.getDisplayName(), machineName, temperature);
+                return Component.translatable(MACHINE_HEAT_WAVE_MSG_ID, player.getDisplayName(), machineName,
+                        formatNumbers(temperature));
             }
             return super.getLocalizedDeathMessage(livingEntity);
         }

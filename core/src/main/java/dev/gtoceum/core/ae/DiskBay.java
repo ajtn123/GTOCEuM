@@ -38,6 +38,8 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 /** Store large disk contents in the world. Moving a drive transfers only its identity. */
 public final class DiskBay implements IStorageProvider, MEStorage, INBTSerializable<CompoundTag> {
     static final long UNLIMITED = Long.MAX_VALUE;
@@ -288,7 +290,7 @@ public final class DiskBay implements IStorageProvider, MEStorage, INBTSerializa
             for (var stack : drops) player.getInventory().placeItemBackInInventory(stack);
         }
         IStorageProvider.requestUpdate(host.getMainNode());
-        TerminalAction.tell(player, "disk", usedBytes(), capacity());
+        TerminalAction.tell(player, "disk", formatNumbers(usedBytes()), formatNumbers(capacity()));
     }
 
     void recover(KeyCounter returns, List<ItemStack> drops) {

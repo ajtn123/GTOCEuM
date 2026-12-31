@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.common.machine.multiblock.generator;
 
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -32,7 +33,7 @@ public record ThermalReactorSpec(double passiveLoss, double basePeak, CoolantSpe
 
     /**
      * @param result what the coolant comes back as, if anything
-     * @param flow   the most the reactor takes, in mB per second
+     * @param flow   the most the reactor takes, in mB every 20 ticks
      */
     public record CoolantSpec(Supplier<? extends Fluid> fluid, @Nullable Supplier<? extends Fluid> result, double loss, int flow) {}
 
@@ -91,22 +92,22 @@ public record ThermalReactorSpec(double passiveLoss, double basePeak, CoolantSpe
         var lines = new ArrayList<Component>();
         lines.add(line("loss", number(rated(-1, -1))));
         for (var coolant : coolants) {
-            var multiplier = number(1 / coolant.loss());
-            lines.add(coolant.result() == null ? line("coolant", name(coolant.fluid()), multiplier, coolant.flow()) :
-                    line("coolant_return", name(coolant.fluid()), multiplier, coolant.flow(), name(coolant.result())));
+            String multiplier = number(1 / coolant.loss()), flow = FormattingUtil.formatNumbers(coolant.flow() / 20.0);
+            lines.add(coolant.result() == null ? line("coolant", name(coolant.fluid()), multiplier, flow) :
+                    line("coolant_return", name(coolant.fluid()), multiplier, flow, name(coolant.result())));
         }
         if (boosters.length > 0 && boosters[0].fuelRate() > 0) {
             var names = Component.empty();
             for (var booster : boosters) {
-                if (!names.getSiblings().isEmpty()) names.append(", ");
-                names.append(name(booster.plasma()));
+                FormattingUtil.combineComponents(names, name(booster.plasma()));
             }
             var booster = boosters[0];
-            lines.add(line("matched", number(1 / (1 - booster.reduction())), percent(booster.peak()), booster.loadPerMb()));
+            lines.add(line("matched", number(1 / (1 - booster.reduction())), percent(booster.peak()),
+                    FormattingUtil.formatNumbers(booster.loadPerMb())));
             lines.add(line("matched_plasmas", names));
         } else for (var booster : boosters) {
             lines.add(line("plasma", name(booster.plasma()), number(1 / (1 - booster.reduction())), percent(booster.peak()),
-                    booster.loadPerMb()));
+                    FormattingUtil.formatNumbers(booster.loadPerMb())));
         }
         lines.add(line("heat", percent(SWEET_START), percent(SWEET_END), percent(basePeak)));
         lines.add(line("cap"));

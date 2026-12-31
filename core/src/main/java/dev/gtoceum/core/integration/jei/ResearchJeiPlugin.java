@@ -45,6 +45,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 @JeiPlugin
 public final class ResearchJeiPlugin implements IModPlugin {
     public static final RecipeType<ResearchGuide> TYPE = new RecipeType<>(GtoceumCore.id("research"), ResearchGuide.class);
@@ -143,10 +145,10 @@ public final class ResearchJeiPlugin implements IModPlugin {
             var details = new ArrayList<Component>();
             details.add(node.title());
             for (var parent : node.prerequisites()) details.add(Component.translatable("gtoceum_core.tree.parent", parent.title()));
-            node.requirements().values().forEach((tag, points) -> details.add(
-                    Component.translatable("gtoceum_core.research.tag." + tag.getSerializedName()).append("  " + points)));
+            node.requirements().values().forEach((tag, points) -> details.add(tag.describe(points)));
             details.add(Component.translatable("gtoceum_core.tree.scan", node.scanName()));
-            details.add(Component.translatable("gtoceum_core.tree.work", node.requiredWork(false), node.requiredWork(true)));
+            details.add(Component.translatable("gtoceum_core.tree.work", formatNumbers(node.requiredWork(false)),
+                    formatNumbers(node.requiredWork(true))));
             extras.addText(node.title(), 166, 10).setPosition(3, 2).setTooltip(details);
             if (page.hasSample()) {
                 extras.addText(text("scan"), 57, 10).setPosition(3, 12).setTooltip(node.scanName());
@@ -157,7 +159,8 @@ public final class ResearchJeiPlugin implements IModPlugin {
                 extras.addDrawableWidget(carrier).setPosition(84, 22).setTooltip(text("record"));
             }
             if (page.hasProducts()) extras.addText(text("unlocks"), 48, 10).setPosition(123, 12);
-            extras.addText(text("work", node.requiredWork(false), node.requiredWork(true)), 166, 10)
+            extras.addText(text("work", formatNumbers(node.requiredWork(false)),
+                    formatNumbers(node.requiredWork(true))), 166, 10)
                     .setPosition(3, 44).setTooltip(details);
             extras.addText(text("needs", node.prerequisites().size(), node.requirements().values().size()), 166, 10)
                     .setPosition(3, 57).setTooltip(details);

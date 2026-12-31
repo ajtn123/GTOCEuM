@@ -29,6 +29,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 /** A popup is bound to one slot for its whole lifetime, including when another player opens the plant. */
 final class ChamberPanel {
     private static final String KEY = "gtoceum_core.chamber.";
@@ -38,9 +40,9 @@ final class ChamberPanel {
     static List<IWidget> overview(PanelSyncManager sync, ChamberRecipeLogic logic) {
         var result = new ArrayList<IWidget>();
         result.add(SyncedText.line(sync, "chamber_capacity", () -> Component.translatable(KEY + "capacity",
-                logic.installed(), logic.totalParallels(), logic.heatLimit())));
+                logic.installed(), formatNumbers(logic.totalParallels()), formatNumbers(logic.heatLimit()))));
         result.add(SyncedText.line(sync, "chamber_power", () -> Component.translatable(KEY + "power",
-                logic.usedPower(), logic.ratedPower())));
+                formatNumbers(logic.usedPower()), formatNumbers(logic.ratedPower()))));
         result.add(SyncedText.line(sync, "chamber_nitrogen", () -> reservoir(logic)));
         boolean complex = logic.layout() == ChamberLayout.COMPLEX;
         for (int i = 0; i < logic.layout().size; i++) {
@@ -87,12 +89,13 @@ final class ChamberPanel {
         list.child(SyncedText.line(sync, "job_cost", () -> ChamberInformation.paidCost(logic.batch(slot))));
         list.child(SyncedText.line(sync, "reservoir", () -> reservoir(logic)));
         list.child(SyncedText.line(sync, "gas_needed", () -> logic.requiredNitrogen(slot) == 0 ? null
-                : Component.translatable(KEY + "gas_needed", logic.requiredNitrogen(slot))));
+                : Component.translatable(KEY + "gas_needed", formatNumbers(logic.requiredNitrogen(slot)))));
         list.child(SyncedText.line(sync, "pump", () -> !logic.enabled(slot) ||
                 !ChamberPressure.belowAtmosphere(logic.kpa(slot)) && logic.requiredVacuum(slot) == 0 ? null
-                : Component.translatable(KEY + "pump", logic.reservedVacuum(), logic.vacuum())));
+                : Component.translatable(KEY + "pump", formatNumbers(logic.reservedVacuum()),
+                formatNumbers(logic.vacuum()))));
         list.child(SyncedText.line(sync, "vacuum_needed", () -> logic.requiredVacuum(slot) == 0 ? null
-                : Component.translatable(KEY + "vacuum_needed", logic.requiredVacuum(slot))));
+                : Component.translatable(KEY + "vacuum_needed", formatNumbers(logic.requiredVacuum(slot)))));
         list.child(SyncedText.line(sync, "outputs", () -> ChamberInformation.outputs(logic.batch(slot))));
         list.child(SyncedText.line(sync, "lock", () -> logic.lock(slot).isEmpty()
                 ? Component.translatable(KEY + "automatic")
@@ -138,7 +141,8 @@ final class ChamberPanel {
     }
 
     private static Component reservoir(ChamberRecipeLogic logic) {
-        return Component.translatable(KEY + "reservoir", logic.reservedNitrogen(), logic.nitrogen());
+        return Component.translatable(KEY + "reservoir", formatNumbers(logic.reservedNitrogen()),
+                formatNumbers(logic.nitrogen()));
     }
 
     private static String letter(int slot) {
@@ -156,15 +160,16 @@ final class ChamberPanel {
         var state = Component.translatable(KEY + "state." + logic.state(slot).name().toLowerCase(Locale.ROOT));
         var job = logic.batch(slot);
         return job == null ? state : Component.translatable(KEY + "progress", state,
-                100L * logic.elapsed(slot) / Math.max(1, job.duration), job.parallels);
+                100L * logic.elapsed(slot) / Math.max(1, job.duration), formatNumbers(job.parallels));
     }
 
     private static Component current(GTRecipe job) {
         if (job == null) return null;
-        var line = Component.translatable(KEY + "current", shortName(job.id.toString()), job.getInputEUt().getTotalEU());
+        var line = Component.translatable(KEY + "current", shortName(job.id.toString()),
+                formatNumbers(job.getInputEUt().getTotalEU()));
         int temperature = job.data.getIntOr("vessel_kelvin", 0);
-        if (temperature > 0) line.append(Component.translatable(KEY + "point", temperature,
-                job.data.getIntOr("vessel_kpa", 0)));
+        if (temperature > 0) line.append(Component.translatable(KEY + "point", formatNumbers(temperature),
+                formatNumbers(job.data.getIntOr("vessel_kpa", 0))));
         return line;
     }
 

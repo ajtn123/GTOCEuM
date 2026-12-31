@@ -57,7 +57,7 @@ public final class AlfheimEntry {
         var missing = RELICS.stream().map(CoreRecipes::optionalItem)
                 .filter(item -> item != null && !carried.contains(item)).toList();
         if (!missing.isEmpty()) return Component.translatable("gtoceum_core.alfheim.needs_relics",
-                ComponentUtils.formatList(missing, Component.literal(", "), item -> item.getDefaultInstance().getHoverName()));
+                ComponentUtils.formatList(missing, Component.translatable("gtceu.universal.list_separator"), item -> item.getDefaultInstance().getHoverName()));
         MasterfulPlayerData.getData(player).putBoolean(RELICS_SHOWN, true);
         return null;
     }

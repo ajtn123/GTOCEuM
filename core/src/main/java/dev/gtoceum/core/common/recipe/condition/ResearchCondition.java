@@ -19,6 +19,8 @@ import dev.gtoceum.core.common.data.GTORecipeConditions;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 public final class ResearchCondition extends RecipeCondition<ResearchCondition> {
     public static final MapCodec<ResearchCondition> CODEC = RecordCodecBuilder.mapCodec(i -> RecipeCondition
             .isReverse(i).and(ResearchNode.CODEC.fieldOf("node")
@@ -50,7 +52,7 @@ public final class ResearchCondition extends RecipeCondition<ResearchCondition> 
 
     @Override
     public Component getTooltips() {
-        return Component.translatable("gtoceum_core.research." + node.getSerializedName());
+        return Component.translatable("gtoceum_core.research.required", node.title());
     }
 
     @Override
@@ -60,9 +62,9 @@ public final class ResearchCondition extends RecipeCondition<ResearchCondition> 
             for (var parent : node.prerequisites())
                 tooltip.addLine(Text.lang("gtoceum_core.tree.parent", parent.title()));
             tooltip.addLine(Text.lang("gtoceum_core.tree.scan", node.scanName()));
-            tooltip.addLine(Text.lang("gtoceum_core.tree.work", node.requiredWork(false), node.requiredWork(true)));
-            node.requirements().values().forEach((tag, points) -> tooltip.addLine(Text.comp(
-                    Component.translatable("gtoceum_core.research.tag." + tag.getSerializedName()).append(" " + points))));
+            tooltip.addLine(Text.lang("gtoceum_core.tree.work", formatNumbers(node.requiredWork(false)),
+                    formatNumbers(node.requiredWork(true))));
+            node.requirements().values().forEach((tag, points) -> tooltip.addLine(Text.comp(tag.describe(points))));
             if (ResearchTemplate.requiresTemplate(recipe))
                 tooltip.addLine(Text.lang("gtoceum_core.tree.record", ResearchTemplate.carrier(node).getHoverName()));
             tooltip.addLine(Text.lang("gtoceum_core.tree.command", node.getSerializedName()));

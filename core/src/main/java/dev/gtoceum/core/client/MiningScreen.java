@@ -3,6 +3,7 @@ package dev.gtoceum.core.client;
 
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import dev.gtoceum.core.api.mining.MinePlan;
 import dev.gtoceum.core.api.mining.MiningOrders;
 import dev.gtoceum.core.api.mining.MiningOrders.Action;
@@ -301,7 +302,7 @@ public final class MiningScreen extends Screen {
         line(g, 155, 122, 145, label("unlimited"), MUTED);
         line(g, 9, 173, 292, label(pit ? "feed_hint" : flag("pit") ? "pit_unlock" : "shaft_hint"), GOLD);
         if (text("error").isEmpty()) line(g, 9, 188, 292,
-                label("preview_rate", number(pit ? "pitRate" : "shaftRate") / 2.0), GREEN);
+                label("preview_rate", FormattingUtil.formatNumbers(number(pit ? "pitRate" : "shaftRate") / 40.0)), GREEN);
     }
 
     private void drawSite(GuiGraphicsExtractor g) {
@@ -331,10 +332,14 @@ public final class MiningScreen extends Screen {
         line(g, 101, 50, 196, label("size", label(lower(text("method"))), plan.width(), plan.depth()), GOLD);
         line(g, 101, 63, 196, label("bounds", plan.x() - radius, plan.x() + radius,
                 plan.z() - radius, plan.z() + radius), WHITE);
-        line(g, 101, 76, 196, label("bottom", plan.yAt(plan.end() - 1), plan.volume()), MUTED);
+        line(g, 101, 76, 196, label("bottom", plan.yAt(plan.end() - 1), FormattingUtil.formatNumbers(plan.volume())),
+                MUTED);
         line(g, 101, 89, 196, number("mined") == 0 && number("original") >= 0 ?
-                label("original", number("original")) : label("yields", number("ore"), number("mined") - number("ore")), WHITE);
-        line(g, 101, 102, 196, pit && text("reason").isEmpty() ? label("holes", number("filled"), number("remaining")) :
+                label("original", FormattingUtil.formatNumbers(number("original"))) : label("yields",
+                        FormattingUtil.formatNumbers(number("ore")),
+                                FormattingUtil.formatNumbers(number("mined") - number("ore"))), WHITE);
+        line(g, 101, 102, 196, pit && text("reason").isEmpty() ? label("holes",
+                FormattingUtil.formatNumbers(number("filled")), FormattingUtil.formatNumbers(number("remaining"))) :
                 label("head", plan.xAt(at), plan.yAt(at), plan.zAt(at)), GREEN);
     }
 
@@ -353,7 +358,8 @@ public final class MiningScreen extends Screen {
             g.fill(px, py, px + 5, py + 5, color);
         }
         line(g, 91, 49, 207, flag("surveyed") ? number("tier") >= GTValues.HV ?
-                label("estimate", number("estimate"), number("waste")) : label("sample") :
+                label("estimate", FormattingUtil.formatNumbers(number("estimate")),
+                        FormattingUtil.formatNumbers(number("waste"))) : label("sample") :
                 label("scanning", 100L * number("progress") / plan.end()), GOLD);
         for (int i = 0; i < 4 && 4 * page + i < number("types"); i++) {
             int index = 4 * page + i;

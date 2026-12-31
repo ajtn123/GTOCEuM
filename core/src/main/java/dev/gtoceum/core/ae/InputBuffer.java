@@ -8,6 +8,7 @@
 // is left out.
 package dev.gtoceum.core.ae;
 
+import dev.gtoceum.core.api.machine.multiblock.SyncedText;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -62,10 +63,12 @@ import com.gregtechceu.gtceu.integration.ae2.machine.MEBusPartMachine;
 import com.gregtechceu.gtceu.integration.ae2.slot.ExportOnlyAEFluidList;
 import com.gregtechceu.gtceu.integration.ae2.slot.ExportOnlyAEItemList;
 import com.gregtechceu.gtceu.integration.ae2.slot.ExportOnlyAESlot;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
@@ -277,14 +280,17 @@ final class InputBuffer extends MEBusPartMachine implements ICraftingProvider {
             });
         }
 
-        private String describe() {
-            return stocks().filter(slot -> slot.getConfig() != null || slot.getStock() != null).map(slot -> {
+        private Component describe() {
+            var lines = stocks().filter(slot -> slot.getConfig() != null || slot.getStock() != null).map(slot -> {
                 var config = slot.getConfig();
                 var stock = slot.getStock();
                 var what = config != null ? config.what() : stock.what();
-                return what.getDisplayName().getString() + "  " + (stock == null ? 0 : stock.amount()) + " / "
-                        + (config == null ? 0 : config.amount());
-            }).collect(Collectors.joining("\n"));
+                return Component.translatable("gtceu.universal.label", what.getDisplayName(),
+                        FormattingUtil.formatNumbers(stock == null ? 0 : stock.amount()) + " / "
+                                + FormattingUtil.formatNumbers(config == null ? 0 : config.amount())
+                                + (what instanceof AEFluidKey ? " mB" : ""));
+            }).toList();
+            return ComponentUtils.formatList(lines, Component.literal("\n"));
         }
 
         @Override
@@ -420,8 +426,7 @@ final class InputBuffer extends MEBusPartMachine implements ICraftingProvider {
 
     private static brachy.modularui.screen.ModularPanel<?> settings(PanelSyncManager sync, Slot slot) {
         sync.registerSlotGroup(new SlotGroup("kept_items", 9));
-        var stock = SyncHandlers.string(slot::describe, value -> {});
-        sync.syncValue("stock", stock);
+
         var kept = Flow.row().coverChildren();
         for (int i = 0; i < 9; i++) {
             kept.child(new ItemSlot().slot(SyncHandlers.itemSlot(slot.kept.storage, i).slotGroup("kept_items")));
@@ -440,7 +445,7 @@ final class InputBuffer extends MEBusPartMachine implements ICraftingProvider {
         list.child(toggle(key + "emitter", new BooleanSyncValue(() -> slot.emitter, slot::setEmitter)));
         list.child(toggle(key + "craft", new BooleanSyncValue(() -> slot.craft, slot::setCraft)));
         list.child(Text.lang(key + "stock").asWidget());
-        list.child(Text.dynamic(() -> Component.literal(stock.getStringValue())).asWidget());
+        list.child(SyncedText.line(sync, "stock", slot::describe));
         return PopupPanel.createPopupPanel("input_slot_panel_" + slot.index, 182, 204).child(list.margin(6));
     }
 

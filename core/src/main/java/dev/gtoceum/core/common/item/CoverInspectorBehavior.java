@@ -8,6 +8,7 @@ package dev.gtoceum.core.common.item;
 import com.gregtechceu.gtceu.api.capability.GTCapabilityHelper;
 import com.gregtechceu.gtceu.api.capability.ICoverable;
 import com.gregtechceu.gtceu.api.item.component.IInteractionItem;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import dev.gtoceum.core.common.cover.HeatInterfaceCover;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -28,7 +29,8 @@ public final class CoverInspectorBehavior implements IInteractionItem {
             var side = Component.translatable("gtoceum_core.inspector." + face.getSerializedName());
             var name = cover.getPickItem().getHoverName();
             var line = Component.translatable("gtoceum_core.inspector.face", side, name);
-            if (cover instanceof HeatInterfaceCover contact) line.append(" (" + contact.temperature() + " K)");
+            if (cover instanceof HeatInterfaceCover contact) line.append(Component.translatable(
+                    "gtceu.universal.padded_parentheses", FormattingUtil.formatNumbers(contact.temperature()) + " K"));
             lines.add(line);
         }
         if (lines.isEmpty()) lines.add(Component.translatable("gtoceum_core.inspector.empty"));

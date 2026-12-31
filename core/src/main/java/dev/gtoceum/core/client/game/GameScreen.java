@@ -133,7 +133,7 @@ public final class GameScreen {
         } else if (cell.button) {
             clicked = canvas.button(left, top, width, height, cell.label, cell.enabled, cell.selected);
         } else {
-            var text = cell.clock < 0 ? cell.label : Component.empty().append(cell.label).append(" ").append(time(cell.clock));
+            var text = cell.clock < 0 ? cell.label : Component.translatable("gtceu.universal.label", cell.label, time(cell.clock));
             canvas.text(text, left, top, width, cell.selected ? 0xFF1E5E9E : Canvas.INK);
         }
         if (!cell.tips.isEmpty() && canvas.over(left, top, width, height)) canvas.tooltip(cell.tips);

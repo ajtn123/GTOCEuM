@@ -26,6 +26,7 @@ import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeHandlerList;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.transfer.item.CustomItemStackHandler;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import net.minecraft.network.chat.Component;
@@ -91,7 +92,8 @@ public final class NeutronIrradiationPartMachine extends MultiblockPartMachine i
         var value = new IntSyncValue(this::flux);
         syncManager.syncValue("flux", value);
         var column = Flow.column().coverChildren().padding(4);
-        column.child(new TextWidget<>(Text.dynamic(() -> Component.literal(value.getIntValue() + " eV"))));
+        column.child(new TextWidget<>(Text.dynamic(() ->
+                Component.literal(FormattingUtil.formatNumbers(value.getIntValue()) + " eV"))));
         for (int i = 0; i < progress.length; i += 4) {
             var row = Flow.row().coverChildren();
             for (int j = i; j < Math.min(i + 4, progress.length); j++)

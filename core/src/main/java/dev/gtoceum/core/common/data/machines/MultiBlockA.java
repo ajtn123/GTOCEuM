@@ -1539,7 +1539,7 @@ public final class MultiBlockA {
             .parallelizableTooltips()
             .perfectOCTooltips()
             .moduleTooltips(INPUT_LASER, ACCELERATE_HATCH)
-            .fromSourceTooltips("GregTech: New Horizon")
+            .fromSourceTooltips("GregTech: New Horizons")
             .block(GTOBlocks.HASTELLOY_N_75_CASING)
             .workableCasingRenderer(GtoceumCore.id("block/casings/hastelloy_n_75_casing"), GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
             .register();

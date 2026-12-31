@@ -194,7 +194,8 @@ public final class MachineRegisterUtils {
                         .abilities(ability)
                         .tooltips(Component.translatable("gtceu.universal.tooltip.voltage_" + (io == IO.IN ? "in" : "out"),
                                         FormattingUtil.formatNumbers(V[tier]), VNF[tier]),
-                                Component.translatable("gtceu.universal.tooltip.amperage_" + (io == IO.IN ? "in" : "out"), amps))
+                                Component.translatable("gtceu.universal.tooltip.amperage_" + (io == IO.IN ? "in" : "out"),
+                                        FormattingUtil.formatNumbers(amps)))
                         .renderer(() -> new OverlayTieredMachineRenderer(tier,
                                 GTCEu.id("block/machine/part/energy_" + direction + "_hatch")))
                         .register(), tiersBetween(first, MAX));
@@ -212,7 +213,8 @@ public final class MachineRegisterUtils {
                                 Component.translatable("gtceu.machine.laser_hatch.both.tooltip"),
                                 Component.translatable("gtceu.universal.tooltip.voltage_" + (io == IO.IN ? "in" : "out"),
                                         FormattingUtil.formatNumbers(V[tier]), VNF[tier]),
-                                Component.translatable("gtceu.universal.tooltip.amperage_in", amperage),
+                                Component.translatable("gtceu.universal.tooltip.amperage_in",
+                                        FormattingUtil.formatNumbers(amperage)),
                                 Component.translatable("gtceu.universal.tooltip.energy_storage_capacity",
                                         FormattingUtil.formatNumbers(
                                                 EnergyHatchPartMachine.getHatchEnergyCapacity(tier, amperage))),

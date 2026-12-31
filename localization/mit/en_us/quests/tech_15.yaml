@@ -10,7 +10,7 @@ quests:
         - A fusion core lined with them runs plasma recipes up to 36000 K but no Stellar Forge recipes. Build a second core and leave the uruium coils in the first.
     AF1002:
       quest_desc:
-        - 64 contained exotic matter, 64 essentia matter, 1000 mB of infinity and 100000 mB of high energy quark gluon plasma go into the fusion core at 2013265920 EU/t. Uruium coils are enough for its 32000 K.
+        - 64 contained exotic matter, 64 essentia matter, 1000 mB of infinity and 100000 mB of high-energy quark gluon plasma go into the fusion core at 2013265920 EU/t. Uruium coils are enough for its 32000 K.
         - It is never used up. Rhugnor, hypogen and the Infinity Singularity only borrow it. The core also gives back the 64 containment units.
     AF1003:
       quest_desc:
@@ -25,7 +25,7 @@ quests:
       title: Antimatter rods
       quest_desc:
         - A rod holds a constrainer, 64 to 192 antimatter pellets and 200000 mB of liquid hydrogen. It burns for ten seconds in the Artificial Star.
-        - Neutronium gives 256 amps of MAX, draconium 4096, cosmic neutronium 65536 and infinity 1048576. The constrainer survives nine, eight, seven or six times out of ten. A laser source hatch takes the power out.
+        - Neutronium gives 256 A of MAX, draconium 4096 A, cosmic neutronium 65536 A and infinity 1048576 A. The chance that the constrainer survives is 90%, 80%, 70% and 60%. A laser source hatch takes the power out.
     AF1006:
       title: A universe of your own
       quest_desc:
@@ -96,17 +96,17 @@ quests:
         - The Quantum Force Transformer makes a cosmic ingot from a Cosmic Singularity, a hypercube, an infinity ingot and both dwarf matters at 128849018880 EU/t.
     AF1016:
       quest_desc:
-        - An infinity frame, twelve chaos infinity alloy plates, four nuclear stars, two emitters, two MAX circuits and 64 fine wires each of white dwarf matter, black dwarf matter, shirabon and cosmic.
+        - An infinity frame, 12 chaos infinity alloy plates, four nuclear stars, two emitters, two MAX circuits and 64 fine wires each of white dwarf matter, black dwarf matter, shirabon and cosmic.
     AF1017:
       title: MAX energy hatches
       quest_desc:
         - 28672 energy points and a scan of an OpV hatch leave 14680063 CWU.
-        - Each hatch takes a MAX hull, a pump, a MAX circuit, two Fm Chips, a 60K space coolant cell and two MAX voltage coils.
+        - Each hatch takes a MAX hull, a pump, a MAX circuit, two femtoscale power ICs, a 60k space coolant cell and two MAX voltage coils.
     AF1018:
       title: Wyvern
       quest_desc:
         - A scan of a draconic core leaves 94371824 CWU. This research needs no points.
-        - The core takes 16 draconic cores, 64 annihilation constrainers, four annihilate cores, 32 UIV circuits, 16 draconium swarms and 16 integrated control cores each of UEV, UIV and UXV.
+        - The core takes 16 draconic cores, 64 annihilation constrainers, four annihilation cores, 32 UIV circuits, 16 draconium swarms and 16 integrated control cores each of UEV, UIV and UXV.
     AF1019:
       title: The dragon wakes
       quest_desc:
@@ -116,7 +116,7 @@ quests:
       title: A pocket universe
       quest_desc:
         - The microcosm is the last data carrier. It takes the recipes for chaotic cores, the Hyperdimensional Drone, suprachronal circuits and everything under Create. The Quantum Force Transformer makes one at 4280000000 EU/t from a Cosmic Singularity, 32 MAX circuits, 64 timepieces and 16 swarms each of transcendent metal, eternity and spacetime.
-        - A timepiece takes a 16x spacetime wire and 100 mB of cosmic element, with both dwarf matter swarms in place. One try in four succeeds.
+        - A timepiece takes a 16x spacetime wire and 100 mB of cosmic element, with both dwarf matter swarms in place. The success rate is 25%.
     AF101B:
       title: The chaotic core
       quest_desc:
@@ -131,7 +131,7 @@ quests:
       title: Circuits without chips
       quest_desc:
         - A scan of a supracausal mainframe leaves 188743648 CWU.
-        - With the drone in its bus, the Suprachronal Assembly Line turns a timepiece, spacetime, raw star matter plasma, UU matter and periodicium into a circuit of any tier. The programmed circuit picks the tier. Number 15 makes a MAX circuit in one and a half seconds.
+        - With the drone in its bus, the Suprachronal Assembly Line turns a timepiece, spacetime, raw star matter plasma, UU matter and periodicium into a circuit of any tier. The programmed circuit picks the tier. Number 15 makes a MAX circuit in 1.5 seconds.
     AF101E:
       title: The biggest battery
       quest_desc:
@@ -146,11 +146,11 @@ quests:
       title: The heart of the swarm
       quest_desc:
         - 3840 material points and a scan of a Nano Forge leave 117964792 CWU.
-        - The Swarm Core runs Nano Forge recipes in a twentieth of the time. It takes 16 Suprachronal Assembly Lines, 32 OpV circuits, 16 cosmic neutronium swarms and eight OpV component casings.
+        - The Swarm Core runs Nano Forge recipes at 20x speed. It takes 16 Suprachronal Assembly Lines, 32 OpV circuits, 16 cosmic neutronium swarms and eight OpV component casings.
     AF1023:
       quest_desc:
         - Glass for a Research Data Center. Cosmic neutronium glass allows 4096 CWU/t, this kind 65536.
-        - The fusion core makes it at 88000 K and 8246337208320 EU/t from a black body naquadria supersolid, two infinity dust and exotic catalyst. The Quantum Force Transformer makes the supersolid from an uruium swarm, one time in five.
+        - The fusion core makes it at 88000 K and 8246337208320 EU/t from a black body naquadria supersolid, two infinity dust and exotic catalyst. The Quantum Force Transformer makes the supersolid from an uruium swarm, with a success rate of 20%.
     AF1024:
       quest_desc:
         - Magic and machine meet once more on the Terrestrial Agglomeration Plate. A MAX integrated control core, seven runes of sin and four terrasteel blocks turn a mana tablet endless.
@@ -158,9 +158,9 @@ quests:
     AF1021:
       title: Create
       quest_desc:
-        - A scan of a Mega MAX Battery leaves 15099493376 CWU. At 65536 CWU/t that is three hours and twelve minutes.
+        - A scan of a Mega MAX Battery leaves 15099493376 CWU. At 65536 CWU/t that is 3 hours and 12 minutes.
         - The complex takes one mainframe of every kind you ever built, from the micro processor to the supracausal one. Add a chaotic core, an eternity catalyst, 16 nuclear stars, eternity parts and 8053063680 EU/t.
     AF1020:
       quest_desc:
-        - Four Suprachronal Mainframe Complexes, 16 Mega MAX Batteries, 16 MAX field generators, 512 Fm Wafers and a frame of constrained star matter, joined at 32212254720 EU/t.
+        - Four Suprachronal Mainframe Complexes, 16 Mega MAX Batteries, 16 MAX field generators, 512 femtoscale power IC wafers and a frame of constrained star matter, joined at 32212254720 EU/t.
         - It began with a flint axe. There is no next tier, so the rest is up to you.

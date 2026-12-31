@@ -27,6 +27,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 /**
  * Smelts alloys with mana on top of its energy. Every minute of work it asks for a rune with a redstone signal; a
  * rune not supplied within ten seconds makes it use four times the mana until a later one is.
@@ -62,7 +64,8 @@ public final class ManaAlloyBlastSmelterMachine extends CoilCustomParallelMultib
     }
 
     private Component manaShort() {
-        return Component.translatable("gtoceum_core.machine.mana_alloy_blast_smelter.no_mana", manaPerTick());
+        return Component.translatable("gtoceum_core.machine.mana_alloy_blast_smelter.no_mana",
+                formatNumbers(manaPerTick()));
     }
 
     @Override

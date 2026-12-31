@@ -7,6 +7,7 @@
 // counts on them.
 package dev.gtoceum.core.ae;
 
+import dev.gtoceum.core.api.machine.multiblock.SyncedText;
 import java.util.stream.Collectors;
 
 import appeng.api.config.Actionable;
@@ -179,11 +180,8 @@ abstract class StorageHatch extends NetworkStorageMachine implements DiskBay.Hos
         @Override
         protected void addControls(Flow column, PanelSyncManager sync) {
             super.addControls(column, sync);
-            var amounts = SyncHandlers.string(() -> disk.beyondLong().entrySet().stream().limit(8)
-                    .map(entry -> entry.getKey().getDisplayName().getString() + ": " + entry.getValue())
-                    .collect(Collectors.joining("\n")), value -> {});
-            sync.syncValue("large_amounts", amounts);
-            column.child(Text.dynamic(() -> Component.literal(amounts.getStringValue())).asWidget());
+            SyncedText.lines(sync, "large_amounts", 8, () -> disk.beyondLong().entrySet().stream().limit(8)
+                    .map(entry -> ExportBuffer.amount(entry.getKey(), entry.getValue())).toList()).forEach(column::child);
         }
     }
 

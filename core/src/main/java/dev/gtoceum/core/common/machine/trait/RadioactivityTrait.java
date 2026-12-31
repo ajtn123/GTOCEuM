@@ -27,6 +27,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 /**
  * A multiblock's radiation: a recipe that names a radiation dose runs only while the multiblock's radiation hatches
  * give that dose, within 5 Sv.
@@ -76,6 +78,6 @@ public class RadioactivityTrait extends MachineTrait implements IRecipeLogicModi
     public void addDisplay(List<IWidget> widgets, PanelSyncManager syncManager) {
         var dose = new IntSyncValue(this::getRadioactivity);
         syncManager.syncValue("radioactivity", dose);
-        widgets.add(Text.dynamic(() -> Component.translatable(DOSE, dose.getIntValue())).asWidget());
+        widgets.add(Text.dynamic(() -> Component.translatable(DOSE, formatNumbers(dose.getIntValue()))).asWidget());
     }
 }

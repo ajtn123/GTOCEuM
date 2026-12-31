@@ -6,6 +6,9 @@
 //   that the converter wrote, not Chinese and English strings.
 package dev.gtoceum.core.api.tooltip;
 
+import com.gregtechceu.gtceu.utils.FormattingUtil;
+
+import java.util.Arrays;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
@@ -24,13 +27,14 @@ public final class GTOTips {
         return new TipSpec(body);
     }
 
-    /** A text that several tooltips share. */
+    /** A text that several tooltips share. Numbers in it are written as 1,024. */
     public static MutableComponent global(String key, Object... args) {
-        return Component.translatable(key, args);
+        return Component.translatable(key, Arrays.stream(args)
+                .map(arg -> arg instanceof Number ? FormattingUtil.formatNumbers(arg) : arg).toArray());
     }
 
     public MutableComponent tr(String key, Object... args) {
-        return Component.translatable(key, args);
+        return global(key, args);
     }
 
     public GTOTips heading(Component title) {

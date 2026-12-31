@@ -20,6 +20,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 
 import java.util.function.Consumer;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 /** Places all nine cells, or nothing. Against a pool of the same kind, the new unit lines up with it. */
 public final class LargeManaPoolItem extends BlockItem {
     public LargeManaPoolItem(LargeManaPool block, Properties properties) {
@@ -73,7 +75,7 @@ public final class LargeManaPoolItem extends BlockItem {
                                 Consumer<Component> lines, TooltipFlag flag) {
         super.appendHoverText(stack, context, display, lines, flag);
         lines.accept(Component.translatable("gtoceum_core.mana_pool.capacity",
-                String.format("%,d", ((LargeManaPool) getBlock()).unitCapacity)).withStyle(ChatFormatting.GRAY));
+                formatNumbers(((LargeManaPool) getBlock()).unitCapacity)).withStyle(ChatFormatting.GRAY));
         lines.accept(Component.translatable("gtoceum_core.mana_pool.merging").withStyle(ChatFormatting.GRAY));
     }
 }

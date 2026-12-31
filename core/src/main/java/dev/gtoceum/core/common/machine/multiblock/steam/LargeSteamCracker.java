@@ -19,6 +19,8 @@ import dev.gtoceum.core.common.machine.multiblock.part.HeatHatchPartMachine;
 import dev.gtoceum.core.common.recipe.condition.HeatCondition;
 import net.minecraft.network.chat.Component;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 public final class LargeSteamCracker extends BaseSteamMultiblockMachine {
     private static final String OVERCLOCK_COUNT = "cracker_overclocks";
     private static final String BASE_VOLTAGE = "cracker_voltage";
@@ -63,7 +65,8 @@ public final class LargeSteamCracker extends BaseSteamMultiblockMachine {
     @Override public ModifierFunction getOwnModifier(GTRecipe recipe) {
         int kelvin = temperature();
         if (kelvin < CrackerController.CURVE.minimum()) {
-            return ModifierFunction.cancel(Component.translatable("gtoceum_core.heat.cracker", CrackerController.CURVE.minimum()));
+            return ModifierFunction.cancel(Component.translatable("gtoceum_core.heat.cracker",
+                    formatNumbers(CrackerController.CURVE.minimum())));
         }
         if (recipe.getInputEUt().getTotalEU() > getMaxRecipeVoltage()) {
             return ModifierFunction.cancel(Component.translatable(OVERCLOCKS_UNAVAILABLE));

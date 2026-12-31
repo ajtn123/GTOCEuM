@@ -34,7 +34,7 @@ public final class DysonMachines {
                 formatNumbers(DysonSphere.LIMIT), state.damage(), formatNumbers(state.power()));
         var body = SpaceBody.of(level.dimension());
         return body == null ? sphere : Component.translatable("gtoceum_core.space.dyson_distance", sphere,
-                body.dysonDistance(), formatNumbers(body.launchTicks(200)),
+                formatNumbers(body.dysonDistance()), formatNumbers(body.launchTicks(200)),
                 formatNumbers(state.launches() == 0 ? 0 : body.receiverCWU(state.launches())));
     }
 

@@ -14,6 +14,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 /** Coils melt the charge. A precision cooling section lets several seeds grow in the same cycle. */
 public final class CrystallizationMachine extends CoilCrossRecipeMultiblockMachine {
     private boolean cooling;
@@ -48,7 +50,7 @@ public final class CrystallizationMachine extends CoilCrossRecipeMultiblockMachi
         if (heat != null) return heat;
         // GT records physical parallels separately from sub-tick overclocks and batch mode.
         if (recipe.parallels > getParallelLimit()) {
-            return Component.translatable("gtoceum_core.crystal.need", recipe.parallels);
+            return Component.translatable("gtoceum_core.crystal.need", formatNumbers(recipe.parallels));
         }
         return null;
     }
@@ -58,7 +60,7 @@ public final class CrystallizationMachine extends CoilCrossRecipeMultiblockMachi
         var lines = super.getWidgetsForDisplay(sync);
         lines.addFirst(SyncedText.line(sync, "crystal_capacity", () -> !isFormed() ? null :
                 Component.translatable(cooling ? "gtoceum_core.crystal.precision" : "gtoceum_core.crystal.basic",
-                        getTemperature(), getParallelLimit())));
+                        formatNumbers(getTemperature()), formatNumbers(getParallelLimit()))));
         return lines;
     }
 }

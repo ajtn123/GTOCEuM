@@ -28,6 +28,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 import java.util.Set;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 @EventBusSubscriber(modid = GtoceumCore.ID)
 public final class VoidTransporterMachine extends ElectricMultiblockMachine {
     public static final ResourceKey<Level> VOID = ResourceKey.create(Registries.DIMENSION, GtoceumCore.id("void"));
@@ -141,7 +143,8 @@ public final class VoidTransporterMachine extends ElectricMultiblockMachine {
         if (!isFormed() || player.level() != getLevel() || dimension == getLevel().dimension() ||
                 (id == 2 ? dimension != Level.NETHER : dimension != VOID && dimension != FLAT)) return false;
         if (charge < COST) {
-            player.sendOverlayMessage(Component.translatable("gtoceum_core.transport.charge", charge, COST));
+            player.sendOverlayMessage(Component.translatable("gtoceum_core.transport.charge", formatNumbers(charge),
+                    formatNumbers(COST)));
             return false;
         }
         var target = player.level().getServer().getLevel(dimension);

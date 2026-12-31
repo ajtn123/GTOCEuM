@@ -1,19 +1,24 @@
 # SPDX-License-Identifier: MIT
+dimension:
+  minecraft:
+    overworld: 主世界
+    the_nether: 下界
+    the_end: 末地
 arsmeteorites:
   ritual_desc:
     basic: 放入仪式石板，加入用于选择陨石种类的物品，然后空手右击火盆启动。可加入果荚来移动陨石中心。请在上方留出空间，并在附近提供魔源。
   array:
     automation: 保存设置后，向正对火盆的发射器发送脉冲，装入一块石板并启动仪式。每次召唤前请清空目标区域，受阻的位置仍然消耗魔源。
     basic: 基础
-    capacity: 上限为 %s 魔源/t · 每刻 %s 个位置
+    capacity: 至多 %s 魔源/t · %s 个位置/t
     casting: 陨石正在成形
-    center: 中心 · %s
+    center: 中心：%s
     colossal: 超巨型
-    controls: 用指南针对仪式火盆右击即可设置陨石。每次召唤消耗一块仪式石板。
+    controls: 手持指南针右击仪式火盆即可设置陨石。每次召唤消耗一块仪式石板。
     cost: 每次消耗 %s–%s 魔源
     elongated: 长椭球形
     flat: 扁球形
-    focus: 调谐 · %s
+    focus: 调谐：%s
     fragments: 陨石群
     header: 陨石召唤阵 · %s
     help: 布置说明
@@ -21,12 +26,12 @@ arsmeteorites:
     local: 无需维度数据
     medium: 中型
     offset: 相对火盆的偏移（±32）
-    outcome: "%s · 半径 %s"
-    payment: 已支付魔源 · %s / %s
-    placed: 已放置 %s 格 · 已跳过 %s 格
-    progress: 已检查位置 · %s / %s
-    pylons: 在火盆东、南、西、北各三格处等高放置奥术基座，每座摆上一个 GT 力场发生器。最低等级决定大小上限和速度。
-    ready: 准备就绪，每次消耗一块仪式石板。
+    outcome: "%s · 半径：%s"
+    payment: 已支付魔源：%s / %s
+    placed: 已放置：%s · 已跳过：%s
+    progress: 已检查位置：%s/%s
+    pylons: 在火盆东、南、西、北各三格处等高放置奥术基座，每座摆上一个格雷科技的力场发生器。最低等级决定大小上限和速度。
+    ready: 准备就绪。每次召唤消耗一块仪式石板。
     reusable: 把可重复使用的调谐器放在紧邻火盆的奥术基座上。如需维度数据，另放一座基座。
     rough: 不规则形
     round: 球形
@@ -35,16 +40,16 @@ arsmeteorites:
     small: 小型
     start: 保存并启动
     stone: 普通石质陨石
-    survey: 维度数据 · %s
-    target: X %s   Z %s   ·   请留空至 Y %s
+    survey: 维度数据：%s
+    target: X %s · Z %s · 请留空至 Y %s
     title: 陨石召唤阵
     unknown: 请检查基座
-    unlock: "%s 或更高 · 随机半径 %s–%s"
+    unlock: "%s 或更高 · 随机半径：%s–%s"
     very_large: 巨型
     very_small: 微型
     wait:
       busy: 火盆正在使用中。
-      changed: 调谐器已变更，请确认配方并重新保存。
+      changed: 调谐器已变更。请确认配方并重新保存。
       chunk: 正在等待区块加载。
       duplicate: 火盆旁只应放一个调谐器。
       focus: 请检查调谐器及其配方。
@@ -54,13 +59,13 @@ arsmeteorites:
       recipe: 已暂停，等待原配方恢复。
       source: 正在等待魔源。
       survey: 请在紧邻火盆的奥术基座上放置对应的维度数据。
-      tablet: 请放入陨星仪式石板，或保存设置以供发射器使用。
+      tablet: 请放入陨石之板，或保存设置以供发射器使用
       tier: 请按所需等级配齐四个力场发生器。
     x: X
     z: Z
 tooltip:
   arsmeteorites:
-    survey: 将 %s 的维度记录置于紧邻仪式火盆的奥术基座上。记录不会消耗。
+    survey: 将%s的维度数据放在紧邻仪式火盆的奥术基座上。维度数据不会消耗。
     placement: 陨石不会超出所选尺寸。已被占用的位置仍然消耗魔源。
 item:
   arsmeteorites:

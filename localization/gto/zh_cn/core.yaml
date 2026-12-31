@@ -7,6 +7,7 @@
 # port-lang replaces these words in the names of GTOCore's wireless machines.
 _templates:
   wireless_replacements:
+    无线能源塔: ME 能源阵列
     无线能源: ME 能源
     无线动力: ME 动力
 
@@ -18,14 +19,14 @@ block:
     exp_obelisk: 经验方尖碑
     village_trading_station: 村民交易站
     virtual_coin_miner: 虚拟挖币机
-    lv_trading_station: 泛银河系格雷科技贸易站 Tier 1
-    mv_trading_station: 泛银河系格雷科技贸易站 Tier 2
-    hv_trading_station: 泛银河系格雷科技贸易站 Tier 3
-    ev_trading_station: 泛银河系格雷科技贸易站 Tier 4
-    iv_trading_station: 泛银河系格雷科技贸易站 Tier 5
-    luv_trading_station: 泛银河系格雷科技贸易站 Tier 6
-    zpm_trading_station: 泛银河系格雷科技贸易站 Tier 7
-    uv_trading_station: 泛银河系格雷科技贸易站 Tier 8
+    lv_trading_station: LV泛银河系格雷科技贸易站
+    mv_trading_station: MV泛银河系格雷科技贸易站
+    hv_trading_station: HV泛银河系格雷科技贸易站
+    ev_trading_station: EV泛银河系格雷科技贸易站
+    iv_trading_station: IV泛银河系格雷科技贸易站
+    luv_trading_station: LuV泛银河系格雷科技贸易站
+    zpm_trading_station: ZPM泛银河系格雷科技贸易站
+    uv_trading_station: UV泛银河系格雷科技贸易站
     slot_machine: 老虎机
     wide_slot_machine: 宽幅老虎机
     just_get_10_game_machine: 合成UHV游戏机
@@ -72,18 +73,18 @@ block:
     enchanting_apparatus: 附魔核心站点
     elven_portal: 精灵门站点
     elf_exchange: 精灵交易所
-    advanced_tesseract: 高级超立方体
+    advanced_tesseract: 进阶超立方体
     ancient_reactor_core: 远古反应核
     crafting_cpu_interface: 合成 CPU 接口
     ev_drone_hatch: §5EV§r无人机仓
     hv_drone_hatch: §6HV§r无人机仓
     iv_drone_hatch: §9IV§r无人机仓
     max_parallel_hatch: MAX并行控制仓
-    me_catalyst_pattern_buffer_v2: ME 催化剂样板仓
+    me_catalyst_pattern_buffer_v2: ME催化剂样板总成
     molecular_assembly_factory_pattern_hatch: 分子装配工厂样板仓
     molecular_assembly_factory_pull_pattern_hatch: 分子装配工厂拉取样板仓
     me_wireless_connection_machine: ME无线连接机
-    me_craft_pattern_part_machine: 合成样板仓
+    me_craft_pattern_part_machine: ME合成样板仓
     me_disk_box: ME 磁盘箱子
     me_disk_storage: ME 磁盘存储器
     me_interface_ii: ME 接口 II
@@ -92,10 +93,10 @@ block:
     me_interface_v: ME 接口 V
     me_storage_access_hatch: ME 存储访问仓
     me_super_computer_core: ME 超级计算机核心
-    me_wildcard_pattern_buffer_v2: ME 通配符样板仓
+    me_wildcard_pattern_buffer_v2: ME通配符样板总成
     infinite_resource_provider: 无限资源供应器
     me_big_storage_access_hatch: ME大存储访问仓
-    me_configurable_storage_access_hatch: 可配置存储访问仓
+    me_configurable_storage_access_hatch: ME可配置存储访问仓
     me_energy_access_hatch: ME能源访问仓
     me_energy_substation: ME能源塔
     me_export_buffer_v2: ME输出总成
@@ -113,7 +114,7 @@ block:
     me_void_box: ME虚空箱子
     quest_ae_detector: ME 任务检测器
     mega_se_assembler: 巨型太空电梯组装模块
-    mega_se_assembly_line: 太空电梯装配线
+    mega_se_assembly_line: 巨型太空电梯装配线
     mega_se_mining: 巨型太空电梯资源采集模块
     opv_parallel_hatch: OpV并行控制仓
     road_of_heaven: 通天之路
@@ -133,6 +134,206 @@ block:
     uhv_parallel_hatch: UHV并行控制仓
     uiv_parallel_hatch: UIV并行控制仓
     uxv_parallel_hatch: UXV并行控制仓
+    abs_black_casing: 黑色ABS塑料机械方块
+    abs_blue_casing: 蓝色ABS塑料机械方块
+    abs_brown_casing: 棕色ABS塑料机械方块
+    abs_cyan_casing: 青色ABS塑料机械方块
+    abs_green_casing: 绿色ABS塑料机械方块
+    abs_grey_casing: 灰色ABS塑料机械方块
+    abs_light_bull_casing: 淡蓝色ABS塑料机械方块
+    abs_light_grey_casing: 淡灰色ABS塑料机械方块
+    abs_lime_casing: 黄绿色ABS塑料机械方块
+    abs_magenta_casing: 品红色ABS塑料机械方块
+    abs_orange_casing: 橙色ABS塑料机械方块
+    abs_pink_casing: 粉色ABS塑料机械方块
+    abs_purple_casing: 紫色ABS塑料机械方块
+    abs_red_casing: 红色ABS塑料机械方块
+    abs_white_casing: 白色ABS塑料机械方块
+    abs_yellow_casing: 黄色ABS塑料机械方块
+    abyssalalloy_coil_block: 渊狱合金线圈方块
+    accelerator_rf_chamber_casing_luv: LuV加速器射频仓体机械方块
+    accelerator_rf_chamber_casing_uhv: UHV加速器射频仓体机械方块
+    accelerator_rf_chamber_casing_uv: UV加速器射频仓体机械方块
+    accelerator_rf_chamber_casing_zpm: ZPM加速器射频仓体机械方块
+    advanced_cooler: 进阶冷却器
+    aggregatione_core: 聚合核心
+    analyze_holder: 分析支架
+    annihilate_core: 湮灭核心
+    biochemical_extraction: 生物提取机
+    biochemical_reaction: 生化反应室
+    boss_summoner: Boss召唤器
+    ceres_grunt: 谷神星表皮
+    chain_command_block_broken: 即将打破的连锁命令方块
+    chemical_vapor_deposition: 化学气相沉积系统
+    command_block_broken: 即将打破的命令方块
+    component_assembly_line_casing_ev: EV部件装配线外壳
+    component_assembly_line_casing_hv: HV部件装配线外壳
+    component_assembly_line_casing_iv: IV部件装配线外壳
+    component_assembly_line_casing_luv: LuV部件装配线外壳
+    component_assembly_line_casing_lv: LV部件装配线外壳
+    component_assembly_line_casing_max: MAX部件装配线外壳
+    component_assembly_line_casing_mv: MV部件装配线外壳
+    component_assembly_line_casing_opv: OpV部件装配线外壳
+    component_assembly_line_casing_uev: UEV部件装配线外壳
+    component_assembly_line_casing_uhv: UHV部件装配线外壳
+    component_assembly_line_casing_uiv: UIV部件装配线外壳
+    component_assembly_line_casing_uv: UV部件装配线外壳
+    component_assembly_line_casing_uxv: UXV部件装配线外壳
+    component_assembly_line_casing_zpm: ZPM部件装配线外壳
+    coolant_pip_casing: 冷却剂管道机械方块
+    cooler: 冷却器
+    create_casing: 创造机械方块
+    create_hpca_component: 创造计算组件
+    data_generate_holder: 数据构建支架
+    disassembly: 拆解机
+    electric_cooking: 电力烹饪锅
+    element_copying: 元素复制机
+    enhance_hyper_mechanical_casing: 强化超能机械方块
+    ev_cluster: §5进阶多辊式轧机 III§r
+    ev_rolling: §5进阶辊轧机 III§r
+    ganymede_grunt: 木卫三表皮
+    gas_mega_turbine: 特大燃气涡轮
+    hastelloy_n_75_casing: 哈斯特洛依合金N75防水机械方块
+    hastelloy_n_75_gearbox: 哈斯特洛依合金N75齿轮箱
+    hastelloy_n_75_pipe: 哈斯特洛依合金N75油膜管道
+    heavy_rolling: 重型辊轧机
+    hv_cluster: §6进阶多辊式轧机 II§r
+    hv_digital_miner: §6进阶数字型采矿机 II§r
+    hv_rolling: §6进阶辊轧机 II§r
+    hv_semi_fluid: §6进阶半流质发电机 II§r
+    integral_framework_ev: EV整体框架
+    integral_framework_hv: HV整体框架
+    integral_framework_iv: IV整体框架
+    integral_framework_luv: LuV整体框架
+    integral_framework_lv: LV整体框架
+    integral_framework_max: MAX整体框架
+    integral_framework_mv: MV整体框架
+    integral_framework_opv: OpV整体框架
+    integral_framework_uev: UEV整体框架
+    integral_framework_uhv: UHV整体框架
+    integral_framework_uiv: UIV整体框架
+    integral_framework_ulv: ULV整体框架
+    integral_framework_uv: UV整体框架
+    integral_framework_uxv: UXV整体框架
+    integral_framework_zpm: ZPM整体框架
+    iv_cluster: §9精英多辊式轧机§r
+    iv_rolling: §9精英辊轧机§r
+    kerr_newman_homogenizer: 克尔-纽曼均质仪
+    large_laser_welder: 大型激光焊接器
+    large_rolling: 大型辊轧机
+    law_cleaning_maintenance_hatch: 绝对洁净维护仓
+    law_filter_casing: 绝对洁净过滤器机械方块
+    low_temperature_fuel_pip: 低温燃料管道机械方块
+    luv_cluster: §d精英多辊式轧机 II§r
+    luv_mana_extract_hatch: 导师魔力抽取仓
+    luv_mana_input_hatch: 导师魔力输入仓
+    luv_mana_machine_hull: 导师魔法机器外壳
+    luv_mana_output_hatch: 导师魔力输出仓
+    luv_rolling: §d精英辊轧机 II§r
+    lv_cluster: 基础多辊式轧机§r
+    lv_digital_miner: 基础数字型采矿机§r
+    lv_mana_extract_hatch: 启蒙魔力抽取仓
+    lv_mana_generator: 启蒙魔力发生器
+    lv_mana_input_hatch: 启蒙魔力输入仓
+    lv_mana_machine_hull: 启蒙魔法机器外壳
+    lv_mana_output_hatch: 启蒙魔力输出仓
+    lv_primitive_magic_energy: 基础原始魔法能源吸收器§r
+    lv_rolling: 基础辊轧机§r
+    lv_semi_fluid: 基础半流质发电机§r
+    magica_module: 魔法重构模块
+    matter_fabricator: 物质制造机
+    max_super_wireless_energy_unit: MAX ME能源阵列超级存储单元
+    mega_wiremill: 巨型线材轧机
+    mv_cluster: §b进阶多辊式轧机§r
+    mv_digital_miner: §b进阶数字型采矿机§r
+    mv_rolling: §b进阶辊轧机§r
+    mv_semi_fluid: §b进阶半流质发电机§r
+    naquadriatictaranium_coil_block: 超能硅岩-塔兰金属合金线圈方块
+    neutronium_wire_cutting: 中子丝线切割
+    nyarlathoteps_tentacle: 奈亚拉托提普之触
+    opv_cluster: §9§l传奇多辊式轧机§r
+    opv_rolling: §9§l传奇辊轧机§r
+    oxidation_resistant_hastelloy_n_mechanical_casing: 抗氧化哈斯特洛依合金N机械方块
+    ph_neutralization_purification_unit: pH中和净化装置
+    ph_sensor: pH 传感器
+    physical_vapor_deposition: 物理气相沉积系统
+    plasma_extraction: 等离子体萃取罐
+    pluto_grunt: 冥王星表皮
+    rocket_large_turbine: 大型火箭引擎涡轮
+    rocket_mega_turbine: 特大火箭引擎涡轮
+    saturn_ring_grunt: 土星环碎岩
+    smart_siftering_hub: 智能筛选中枢
+    space_station: 探索者号空间站控制器
+    spatially_transcendent_gravitational_lens_block: 超空间引力透镜方块
+    steam_mega_turbine: 特大蒸汽涡轮
+    steam_pressor: 蒸汽挤压机
+    strengthen_the_base_block: 强化基座方块
+    superconducting_electromagnetism: 超导电磁工厂
+    supercritical_mega_steam_turbine: 特大超临界蒸汽涡轮
+    three_dimensional_printer: 3D打印机
+    titan_grunt: 土卫六表皮
+    titanium_alloy_internal: 钛合金内部框架
+    titanium_alloy_tb6_mechanical_block: 钛合金TB6机械方块
+    uev_cluster: §a史诗多辊式轧机 II§r
+    uev_mana_extract_hatch: 觉醒魔力抽取仓
+    uev_mana_input_hatch: 觉醒魔力输入仓
+    uev_mana_machine_hull: 觉醒魔法机器外壳
+    uev_mana_output_hatch: 觉醒魔力输出仓
+    uev_rolling: §a史诗辊轧机 II§r
+    uhv_cluster: §4史诗多辊式轧机§r
+    uhv_mana_extract_hatch: 启示魔力抽取仓
+    uhv_mana_input_hatch: 启示魔力输入仓
+    uhv_mana_machine_hull: 启示魔法机器外壳
+    uhv_mana_output_hatch: 启示魔力输出仓
+    uhv_rolling: §4史诗辊轧机§r
+    uiv_cluster: §2史诗多辊式轧机 III§r
+    uiv_rolling: §2史诗辊轧机 III§r
+    ulv_semi_fluid: 原始半流质发电机§r
+    uv_cluster: §3终极多辊式轧机§r
+    uv_rolling: §3终极辊轧机§r
+    uxv_cluster: §e史诗多辊式轧机 IV§r
+    uxv_rolling: §e史诗辊轧机 IV§r
+    wireless_data_receiver_hatch: 无线光学数据靶仓
+    wireless_data_transmitter_hatch: 无线光学数据源仓
+    wireless_network_computation_receiver_hatch: 无线网络算力靶仓
+    wireless_network_computation_transmitter_hatch: 无线网络算力源仓
+    wood_distillation: 木化工厂
+    zpm_cluster: §c精英多辊式轧机 III§r
+    zpm_rolling: §c精英辊轧机 III§r
+    advanced_heat_hatch: 进阶导热仓
+    advanced_stellar_containment_casing: 进阶恒星热力容器
+    three_proof_computer_casing: 三防计算机外壳
+    aluminum_alloy_2090_leather_covered_mechanical_block: 铝合金2090蒙皮机械方块
+    aluminum_alloy_8090_leather_covered_mechanical_block: 铝合金8090蒙皮机械方块
+    bioactive_mechanical_casing: 生物活性机械方块
+    biological_mechanical_casing: 生物机械方块
+    blackbody_radiation_protection_mechanical_housing: 黑体防护机械方块
+    boron_carbide_ceramic_radiation_resistant_mechanical_cube: 碳化硼陶瓷耐辐射机械方块
+    cobalt_oxide_ceramic_strong_thermally_conductive_mechanical_block: 氧化钴陶瓷坚固导热机械方块
+    engineering_mechanical_casing: 工程机械方块
+    heretical_mechanical_casing: 邪术机械方块
+    high_strength_support_mechanical_casing: 高强度支撑机械方块
+    hyper_mechanical_casing: 超能机械方块
+    inconel_625_casing: 防震镍铬基合金625机械方块
+    insulation_tile_mechanical_block: 散热管道机械方块
+    lafium_mechanical_casing: 路菲恩机械方块
+    lithium_oxide_ceramic_heat_resistant_shock_resistant_mechanical_cube: 氧化锂陶瓷防热抗震机械方块
+    magnesium_oxide_ceramic_high_temperature_insulation_mechanical_block: 氧化镁陶瓷高温绝缘机械方块
+    naquadah_alloy_casing: 硅岩合金机械方块
+    precision_processing_mechanical_casing: 精密加工机械方块
+    pressure_resistant_housing_mechanical_block: 耐压壳机械方块
+    red_steel_casing: 高气密红钢机械方块
+    source_fiber_mechanical_casing: 魔源纤维机械方块
+    space_elevator_mechanical_casing: 太空电梯机械方块
+    spacecraft_dynamic_protective_mechanical_casing: 航天器防护机械方块
+    strontium_carbonate_ceramic_ray_absorbing_mechanical_cube: 碳酸锶陶瓷射线吸收机械方块
+    titanium_alloy_protective_mechanical_block: 钛合金防护机械方块
+    titanium_nitride_ceramic_impact_resistant_mechanical_block: 氮化钛陶瓷抗冲击机械方块
+    tungsten_alloy_radiation_shielding_mechanical_block: 钨合金辐射屏蔽机械方块
+    zirconia_ceramic_high_strength_bending_resistance_mechanical_block: 氧化锆陶瓷高强度耐弯折机械方块
+    aluminum_alloy_7050_support_casing: 铝合金7050支撑机械方块
+    inconel_625_gearbox: 镍铬基合金625球磨齿轮箱
+    inconel_625_pipe: 镍铬基合金625温和分散管道
 
 ftbultimine:
   shape:
@@ -189,10 +390,10 @@ gtoceum_core:
     titanium: 可用于制作最初的 HV 机器外壳
     field_generator: 提前获得 HV 力场发生器
     free_blocks: 免费续杯
-    sell_energy: 出售 %s 1A %s 分钟的能量
-    buy_energy: 购入 %s 1A %s 分钟的能量
-    moon: 你的团队已发现月球
-    moon_missing: 你的团队需要先发现月球
+    sell_energy: 出售相当于 %s 1 A 电流 %s 分钟的能量
+    buy_energy: 购入相当于 %s 1 A 电流 %s 分钟的能量
+    moon: 你的队伍已发现月球
+    moon_missing: 你的队伍需要先发现月球
     once: 每个钱包仅限一次
     once_used: 已使用
     limited: 游戏时间 %2$s 分钟内限 %1$s 次，剩余 %3$s 次
@@ -206,13 +407,13 @@ gtoceum_core:
     locked: 请先在账户页解锁 %s
     times: 当前可交易：%s 次
     unlimited: 当前可交易：不限次数
-    more: Ctrl：10 次；Ctrl + Shift：100 次
+    more: Ctrl：10 次 · Ctrl + Shift：100 次
     money: 钱包
     no_card: 放入会员卡后即可交易
     not_on_card: 你不在 %s 的会员卡名单上
     no_account: 持卡人没有钱包
-    no_network: 连接你自己的、带有无线能源塔的 ME 网络后即可交易能源
-    network: 网络储存：%s EU
+    no_network: 连接你自己的、带有 ME 能源存储阵列的 ME 网络后即可交易能源
+    network: 网络存储：%s EU
     input: 支出
     output: 获得
     card_slot: 会员卡
@@ -248,7 +449,7 @@ gtoceum_core:
   coke:
     small: 饮用后在工作中的单方块机器上跳跃，可推进其配方进度
     large: 饮用后跳跃，可推进周围 5×5×5 范围内工作中的单方块机器的配方进度
-    tier: 配方电压上限 %s，持续 %s 分钟
+    tier: 配方电压上限为 %s，持续 %s 分钟
   game:
     tab:
       play: 游戏
@@ -307,11 +508,11 @@ gtoceum_core:
       duration: 用时
       stars: 星数
     game_24:
-      range: 1 到 %s
+      range: 1–%s
       cards: 牌面范围
       pays: 每 %2$s 题奖励 %1$s 枚硬币
-      run: 连续：%s / %s
-      reward: 奖励：%s / %s（%s 币）
+      run: 连续：%s/%s
+      reward: 奖励：%s/%s（%s 枚硬币）
       hint:
         _value: 显示答案
         tip: 本题不再计奖，计时也会重新开始
@@ -340,7 +541,7 @@ gtoceum_core:
     slots:
       last: 上次：%s
       bet: 下注：%s
-      limits: 范围 %s 到 %s
+      limits: 范围：%s–%s
       spin: 转动
       insert: 投入硬币
       paylines: 赔付表（%s 条线）
@@ -359,10 +560,10 @@ gtoceum_core:
       veteran: 老兵
       elite: 精锐
       size: "%s×%s，%s 雷"
-      flags: 插旗：%s / %s
+      flags: 插旗：%s/%s
       keys:
-        open: 右键方块翻开
-        flag: 潜行右键插旗
+        open: 右击方块翻开
+        flag: 潜行右击插旗
       unfold:
         _value: 展开盘面
         tip: 机器的东北方需要有空地
@@ -401,10 +602,10 @@ gtoceum_core:
         killer: 每个笼子内的数字之和等于标注值，且不重复
     tip:
       slot_machine:
-        _value: 3 个卷轴、5 条线。手持技师硬币右键投币
+        _value: 3 个卷轴、5 条线。手持技术员币右击投币。
         pay: 排行榜按每枚下注赢得的硬币排名
       wide_slot_machine:
-        _value: 5 个卷轴、9 条线。手持技师硬币右键投币
+        _value: 5 个卷轴、9 条线。手持技术员币右击投币。
         pay: 从最左列起三连及以上中奖
       just_get_10_game_machine:
         _value: 把相连的相同方块合成下一级
@@ -417,7 +618,7 @@ gtoceum_core:
         pay: 每解出 10 题奖励游戏币
       number_puzzle_machine:
         _value: 滑动数字，按顺序排好
-        pay: 奖励 1 到 40 枚游戏币，盘面越大越多
+        pay: 奖励 1–40 枚游戏币，盘面越大越多
       klotski_machine:
         _value: 拖开挡路的方块，让红色方块离开，共 2000 关
         pay: 每 50 星奖励 20 枚游戏币，挑战模式为 10 枚
@@ -438,8 +639,8 @@ gtoceum_core:
         pay: 通关盘面和战役可获得游戏币。地雷会伤人
   slot_enhancer:
     name: "%s（%s）"
-    choose: 使用以选择槽位
-    spend: 潜行使用可增加一个槽位，现有每个槽位需消耗 %s 点经验
+    choose: 右击以选择槽位
+    spend: 潜行右击可增加一个槽位，现有每个槽位需消耗 %s 点经验
     selected: "%s：%s 个槽位，再增加一个需要 %s 点经验"
     no_slot: 没有可扩展的%s槽位
     needs_xp: 需要 %s 点经验，当前有 %s 点
@@ -448,64 +649,64 @@ gtoceum_core:
     ore_byproduct: 挖掘矿石时有 %s%% 的概率改为掉落其一种副产物
   thermal_reactor:
     heat: 堆芯热量：%s%%（%s）
-    multiplier: 发电倍率：×%s
-    coolant: 冷却液：%s
+    multiplier: 发电乘数：x%s
+    coolant: 冷却剂：%s
     passive: 无
     cap:
-      _value: 倍率上限
-      tip: 0 表示以额定倍率运行。更高的上限最多可使反应堆超出额定倍率 25%
+      _value: 乘数上限
+      tip: 0 表示以额定乘数运行。更高的上限最多可使反应堆超出额定乘数 25%。
     zone:
       preheating: 预热
       stable: 稳定
       optimal: 最佳
       overheated: 过热
     tooltip:
-      loss: 能量损耗越低，燃料产能越高：无冷却液时为 ×%s
-      coolant: "%s：×%s，每秒至多消耗 %s mB"
-      coolant_return: "%s：×%s，每秒至多消耗 %s mB，返还%s"
-      plasma: "%s：倍率再 ×%s，峰值效率 %s，每周期每 ×%s 倍率消耗 1 mB"
-      matched: 与燃料匹配的等离子体使倍率再 ×%s，峰值效率 %s，每周期每 ×%s 倍率消耗 1 mB
+      loss: 能量损耗越低，燃料产能越高：无冷却剂时为 x%s
+      coolant: "%s：x%s，至多 %s mB/t"
+      coolant_return: "%s：x%s，至多 %s mB/t，返还%s"
+      plasma: "%s：乘数再 x%s，峰值效率 %s，每周期每 x%s 乘数消耗 1 mB"
+      matched: 与燃料匹配的等离子体使乘数再 x%s，峰值效率 %s，每周期每 x%s 乘数消耗 1 mB
       matched_plasmas: 依次对应 UEV、UXV、OpV、MAX 燃料：%s
-      heat: 堆芯在运行中升温，热量在 %s 至 %s 时效率最佳，最高 %s
-      cap: 倍率受输出仓与界面中的上限限制。功率越低，冷却液消耗越少
+      heat: 堆芯在运行中升温，热量在 %s 至 %s 时效率最佳，最高效率为 %s
+      cap: 乘数受输出仓与界面中的上限限制。功率越低，冷却剂消耗越少。
       safe: 过热只会降低效率
   jei:
-    drone: 最低无人机等级 %s
-    power_module_tier: 能源模块等级 %s
-    component_assembly_casing_tier: 部件装配外壳等级 %s
-    stellar_containment_tier: 恒星约束等级 %s
-    hermetic_casing: 气密外壳等级 %s
-    glass_tier: 玻璃等级 %s
-    machine_casing_tier: 机器外壳等级 %s
-    nano_forge_tier: 纳米锻炉等级 %s
-    filter_casing: 过滤外壳等级 %s
-    grindball: 研磨球等级 %s
-    spool: 线轴等级 %s
-    module: 纳米蜂群模块 %s
-    data_testing_level: 数据测试等级 %s
-    radioactivity: 初始放射性 %s
-    radioactivity_end: 最终放射性 %s
-    FRheat: 裂变热量 %s
-    neutron_flux: 最低中子通量 %s
-    neutron_flux_change: 中子通量变化 %s
-    heat: 产生热量 %s
-    ev_min: 最低能量 %s MeV
-    ev_max: 最高能量 %s MeV
-    evt: 每刻能量变化 %s keV
-    ray_intensity: 射束强度 %s
-    ray_wavelength: 波长 %s
-    ray_polarization: 偏振 %s
-    convertedEnergy: 转换能量 %s EU
+    drone: 最低无人机等级：%s
+    power_module_tier: 动力模块等级：%s
+    component_assembly_casing_tier: 部件装配外壳等级：%s
+    stellar_containment_tier: 恒星约束等级：%s
+    hermetic_casing: 密封机械方块等级：%s
+    glass_tier: 玻璃等级：%s
+    machine_casing_tier: 机器外壳等级：%s
+    nano_forge_tier: 纳米锻炉等级：%s
+    filter_casing: 过滤器机械方块等级：%s
+    grindball: 研磨球等级：%s
+    spool: 线轴等级：%s
+    module: 纳米蜂群模块：%s
+    data_testing_level: 数据测试等级：%s
+    radioactivity: 初始放射性：%s
+    radioactivity_end: 最终放射性：%s
+    FRheat: 裂变热量：%s
+    neutron_flux: 最低中子通量：%s
+    neutron_flux_change: 中子通量变化：%s
+    heat: 产生热量：%s
+    ev_min: 最低能量：%s MeV
+    ev_max: 最高能量：%s MeV
+    evt: 能量变化：%s keV/t
+    ray_intensity: 光束强度：%s
+    ray_wavelength: 波长：%s
+    ray_polarization: 偏振：%s
+    convertedEnergy: 转换能量：%s EU
   jade:
-    vacuum: 真空等级 %s
+    vacuum: 真空等级：%s
     mana_use: 魔力消耗：%s/t
     mana_output: 魔力产出：%s/t
-    vacuum_required: 真空 %s • 需要等级 %s
+    vacuum_required: 真空等级：%s · 需要：%s
   essence: "%s（%s）"
   utilities:
-    cover_inspector: 潜行右键机器或管道，查看六面的覆盖板。
+    cover_inspector: 潜行右击机器或管道，查看六面的覆盖板
   inspector:
-    face: "%s面 — %s"
+    face: "%s面 · %s"
     empty: 未安装覆盖板
     down: 下
     up: 上
@@ -514,7 +715,7 @@ gtoceum_core:
     west: 西
     east: 东
   obelisk:
-    stored: 已储存 %s 经验
+    stored: 已存储 %s 经验
     levels: 等级
     vacuum: 吸收经验球
     deposit: 存入
@@ -524,8 +725,8 @@ gtoceum_core:
   upgrade:
     capped: 升级已达到上限
   oscillator:
-    status: 排出阈值 %s%% • 剩余 %s%% • 点数 %s • 增幅剩余 %s 刻
-    intensity: 电刺激强度 %s%%
+    status: 排出阈值：%s%% · 剩余：%s%% · 点数：%s · 增幅剩余：%s 刻
+    intensity: 电刺激强度：%s%%
   ae:
     card_rate: 搬运总线与 IO 端口 · %s 倍加速权重
     void_box:
@@ -538,7 +739,7 @@ gtoceum_core:
         1: 物质球
         2: 奇点
     storage:
-      tooltip: 连接 ME 磁盘存储。可放入磁盘，潜行空手使用弹出磁盘。
+      tooltip: 连接 ME 磁盘存储器。可放入 ME 存储磁盘，空手潜行右击以弹出磁盘。
       bytes: "%s / %s 字节"
       unlimited: "%s 字节，无上限"
       absorb:
@@ -629,7 +830,7 @@ gtoceum_core:
     turbine:
       high_speed_mode:
         disabled: "高速模式: 关闭"
-        enabled: "高速模式: 打开"
+        enabled: 高速模式：开启
   hatch:
     duration: 配方耗时 %s%%
   issue:
@@ -637,28 +838,28 @@ gtoceum_core:
       desc: 本配方需要搭建%s。
   machine:
     virtual_coin_miner:
-      mined: 累计开采虚拟金币：%s 枚
-      next: 下一枚虚拟金币所需算力：%s CWU
-      limit: 每刻算力上限：
+      mined: 累计挖出虚拟币：%s 枚
+      next: 下一枚虚拟币所需算力：%s CWU
+      limit: CWU/t 上限：
       no_computation: 没有算力
       tip:
-        mines: 消耗算力挖掘虚拟货币，产出锇币
-        dearer: 团队每获得一枚金币，下一枚所需的算力都会增加
-        coolant: 每秒消耗 20 mB 多氯联苯冷却剂
+        mines: 消耗算力挖掘虚拟币，产出锇币
+        dearer: 队伍每挖出一枚虚拟币，下一枚所需的算力都会增加
+        coolant: 消耗 1 mB/t 多氯联苯冷却液
         energy: 每 1 CWU 算力消耗 1920 EU
     creative_heat_source:
       temperature: 温度 (K)
     water_purification_plant:
-      units: 已绑定机器：
-      no_units: 32 格内没有净化单元
+      units: 已链接的净化装置：
+      no_units: 32 格内没有净化装置
       running: "%s：%s EU/t，成功率 %s%%"
       idle: "%s：空闲"
-      range_hidden: 链接范围（已隐藏）：在世界中显示可自动链接净化单元控制器的范围（半径 32 格）
-      range_shown: 链接范围（已显示）：自动链接半径 32 格内的净化单元控制器
+      range_hidden: 链接范围（已隐藏）：自动链接半径 32 格内的净化装置控制器
+      range_shown: 链接范围（已显示）：自动链接半径 32 格内的净化装置控制器
     water_purification_unit:
       success_chance: 成功率：%s%%
       parallel: 并行上限
-      parallel_tip: 1 并行 = 每个周期处理 1 B 水
+      parallel_tip: 1 并行 = 每个周期处理 1000 mB 水
       ph: pH：%s
       temperature: 温度：%s K
       lens: 所需透镜：%s
@@ -681,14 +882,14 @@ gtoceum_core:
         vacuum: 真空负荷调节自动维护仓：提供 4 级真空
         cleanroom: 超净、无菌或绝对洁净负荷调节自动维护仓：提供对应的洁净环境
     steam_parallel_machine:
-      oc: 每次超频会使处理时间减半，蒸汽消耗增至四倍
+      oc: 每次超频使耗时减半，蒸汽消耗增至 4 倍
       oc_amount: 超频次数
-      oc_unavailable: 需要大型蒸汽输入仓，仓室越好，可超频次数越多
+      oc_unavailable: 需要大型蒸汽输入仓。仓室等级越高，可超频次数越多。
     mana_alloy_blast_smelter:
-      no_mana: 每 tick 需要 %s 点魔力
+      no_mana: 需要 %s 魔力/t
       tooltip:
         0: 配方耗时减半，最多并行处理 16 个配方
-        1: 除配方所需电力外，每 tick 消耗 2^机器等级 点魔力
+        1: 除配方所需电力外，另消耗 2^机器等级 魔力/t
         2: 每运行 60 秒会请求一个符文。若 10 秒内未提供，魔力消耗变为 4 倍，直到提供后续请求的符文为止
         3: 需要符文时输出对应的红石信号：1 水、2 火、3 风、4 地、5 春、6 夏、7 秋、8 冬
     large_alchemical_device:
@@ -707,7 +908,7 @@ gtoceum_core:
         1: 拆解：得到附魔书、画布与宝石
         2: 拆解：附魔转为精粹
         3: 拆解：词缀转为精粹
-        4: 彻底粉碎：取回宝石需要回收符印
+        4: 彻底粉碎：取回宝石需要摘除符石
         5: 以精粹书写附魔书
         6: 合并附魔书
         7: 在画布上书写词缀
@@ -724,12 +925,12 @@ gtoceum_core:
         1: 缺少共鸣材料时机器会等待
         2: 记住最近运行的 10 种配方；每升一级，配方耗时更短，并行更多
         3: 没有稳定运行次数时，每完成一次配方都会使时间与共鸣系数波动
-        4: 手持下界之星（每个 5 次）或稳定核心（每个 10000000 次）右键放入，可获得稳定运行次数
+        4: 手持下界之星（每个 5 次）或稳定核心（每个 10000000 次）右击放入，可获得稳定运行次数
       item: 共鸣：%s × %s，每 %s 刻一次
       fluid: 共鸣：%s mB %s，每 %s 刻一次
       missing: 缺少共鸣材料。%s
-      level: 配方等级 %s：%s / %s 次
-      effect: 配方耗时 %s%%，最多并行 %s
+      level: 配方等级 %s：%s/%s 次
+      effect: 耗时：%s%% · 并行数：%s
       stable: 稳定运行次数：%s
       time: 时间系数：×%s
       element: 共鸣系数：×%s
@@ -742,6 +943,32 @@ gtoceum_core:
       invert:
         disabled: 正常红石控制
         enabled: 反转红石控制
+    processing_array:
+      tooltip:
+        0: 玻璃等级限制了内部机器等级
+        1: 并行数由内部机器数量决定
+    processing_plant:
+      parallel_per_tier_formula: 公式：%s × 等级
+      parallel_per_tier_tooltip: 自 ULV 起，电压等级每高 1 级，并行数增加 %s
+    duration_multiplier:
+      tooltip: "耗时乘数: %s"
+    lightning_rod:
+      tooltip:
+        0: 上方的避雷针被闪电击中后产生大量能量
+        1: 一次雷击后的 8 刻内，后续雷击无效。每次雷击有 30%% 概率破坏上方的避雷针。
+        2: 储能已满时机器会爆炸
+    maintenance_hatch:
+      duration_multiplier: 耗时乘数
+    neutron_activator:
+      efficiency: 动能消耗乘数：%s
+    wireless_data_receiver_hatch:
+      tooltip:
+        0: 手持闪存右击无线光学数据源仓和无线光学数据靶仓，将两者绑定
+    wireless_data_transmitter_hatch:
+      tooltip:
+        0: 手持闪存右击无线光学数据源仓和无线光学数据靶仓，将两者绑定
+    recipe:
+      run: "运行%s配方时: "
   multiblock:
     me_energy_substation:
       extension:
@@ -777,13 +1004,51 @@ gtoceum_core:
     magnetic_fluid_generator:
       extension:
         _value: 磁流体加速通道
-        desc: 基础并行提高到64，燃料持续时间翻倍
+        desc: 基础并行数提高到 64，燃料持续时间翻倍
+    combustion_engine:
+      extension:
+        desc: 搭建后进气速度提升至 3 倍，最大输出功率提升至 4 倍，并可在其中额外安装最多 3 个动力仓
   recipe:
     cleanroom_law:
       display_name: 绝对超净间
   space:
     conversion: 需要已供电的空间站高能转换调配舱
     map_here: 当前位置
+  death:
+    attack:
+      blast_furnace:
+        1: 员工 %s 在高炉里顷刻炼化
+        2: 员工 %s 尝试在高炉里蒸桑拿
+  technology:
+    advanced_hyper_reactor: 进阶超能反应堆
+    bioware_data_storage: 生物活性数据存储
+    bioware_supercomputing: 生物活性超算
+    bioware_tech: 生物活性技术
+    component_in_assembly_line: 装配线基础部件
+    component_in_assembly_line1: 装配线进阶部件I
+    component_in_assembly_line2: 装配线进阶部件II
+    component_in_assembly_line3: 装配线进阶部件III
+    component_in_assembly_line4: 装配线进阶部件IV
+    component_in_assembly_line5: 装配线进阶部件V
+    component_in_assembly_line6: 装配线进阶部件VI
+    component_in_assembly_line7: 装配线进阶部件VII
+    component_in_assembly_line8: 装配线进阶部件VIII
+    data_base: 数据库
+    energy_io10: 高压能量输入输出V
+    energy_io11: 高压能量输入输出VI
+    energy_io12: 高压能量输入输出VII
+    energy_io13: 高压能量输入输出VIII
+    energy_io14: 高压能量输入输出IX
+    energy_io6: 高压能量输入输出I
+    energy_io7: 高压能量输入输出II
+    energy_io8: 高压能量输入输出III
+    energy_io9: 高压能量输入输出IV
+    ex_durable_plasma_container: 高耐久等离子体容器
+    high_density_energy_storage: 兰波顿水晶能量存储
+    nanites_massive_production: 纳米蜂群批量复制技术
+    neutron_activator_self_adoption: 中子活化自适应技术
+    laser_engraver: 极细尺度激光导向蚀刻
+    me_advanced_assembly: ME进阶组装
 
 item:
   gtoceum_core:
@@ -861,15 +1126,15 @@ item:
     me_interface_iii_part: ME 接口 III（线缆部件）
     me_interface_iv_part: ME 接口 IV（线缆部件）
     me_interface_v_part: ME 接口 V（线缆部件）
-    speed_card_ii: 加速卡（II）
+    speed_card_ii: 加速卡II
     ex_pattern_buffer_ultra_upgrader: 扩展样板总成Ultra升级器
     ex_pattern_buffer_upgrader: 扩展样板总成升级器
     me_bigint_storage_access_hatch_replacer: ME大存储访问仓替换器
     me_io_port_storage_access_hatch_replacer: ME IO端口仓替换器
     me_storage_access_hatch_replacer: ME存储访问仓替换器
-    speed_card_iii: 加速卡（III）
-    speed_card_iv: 加速卡（IV）
-    speed_card_v: 加速卡（V）
+    speed_card_iii: 加速卡III
+    speed_card_iv: 加速卡IV
+    speed_card_v: 加速卡V
     exchange_storage_monitor: ME 交换存储监控器
     me_pattern_content_sort_machine: ME 样板内容访问终端
     me_2in1_terminal: ME 2合1终端
@@ -902,12 +1167,131 @@ item:
     wireless_facility_terminal: 无线 ME 设施管理终端
     zpm_4a_wireless_energy_receive_cover: ZPM 4A ME 能源接收器
     zpm_wireless_energy_receive_cover: ZPM 1A ME 能源接收器
+    hui_circuit_1:
+      tooltip: §793015 TFLOPS
+    hui_circuit_4:
+      tooltip: §7第 56 个梅森素数
+    coolant_cell_10k: 10k冷却单元
+    coolant_cell_30k: 30k冷却单元
+    coolant_cell_60k: 60k冷却单元
+    space_coolant_cell_10k: 10k空间冷却单元
+    space_coolant_cell_30k: 30k空间冷却单元
+    space_coolant_cell_60k: 60k空间冷却单元
+    bifidobacteriumm_petri_dish: 短双歧杆菌培养皿
+    bioware_circuit_board: 生物活性电路基板
+    bioware_printed_circuit_board: 生物活性印刷电路基板
+    blasting_industrial_components_large: 爆破工业组件（大）
+    blasting_industrial_components_medium: 爆破工业组件（中）
+    blasting_industrial_components_small: 爆破工业组件（小）
+    combined_singularity_0: 特化奇点
+    combined_singularity_1: 超凡奇点
+    combined_singularity_10: 磁力奇点
+    combined_singularity_11: 银河奇点
+    combined_singularity_12: 八角奇点
+    combined_singularity_13: 密文奇点
+    combined_singularity_14: 天使奇点
+    combined_singularity_15: 立方奇点
+    combined_singularity_2: 度量奇点
+    combined_singularity_3: 古远奇点
+    combined_singularity_4: 电气奇点
+    combined_singularity_5: 质子奇点
+    combined_singularity_6: 奇异奇点
+    combined_singularity_7: 本征奇点
+    combined_singularity_8: 量子奇点
+    combined_singularity_9: 炫光奇点
+    contained_kerr_newmann_singularity: 遏制克尔-纽曼黑洞奇点
+    contained_reissner_nordstrom_singularity: 遏制莱斯纳-诺斯特朗黑洞奇点
+    create_ultimate_battery: 创造电池
+    depleted_reactor_mox_dual: 枯竭二联MOX燃料棒
+    depleted_reactor_mox_quad: 枯竭四联MOX燃料棒
+    depleted_reactor_mox_simple: 枯竭MOX燃料棒
+    depleted_reactor_naquadah_dual: 枯竭二联硅岩燃料棒
+    depleted_reactor_naquadah_quad: 枯竭四联硅岩燃料棒
+    depleted_reactor_naquadah_simple: 枯竭硅岩燃料棒
+    depleted_reactor_thorium_dual: 枯竭二联钍燃料棒
+    depleted_reactor_thorium_quad: 枯竭四联钍燃料棒
+    depleted_reactor_thorium_simple: 枯竭钍燃料棒
+    depleted_reactor_uranium_dual: 枯竭二联铀燃料棒
+    depleted_reactor_uranium_quad: 枯竭四联铀燃料棒
+    depleted_reactor_uranium_simple: 枯竭铀燃料棒
+    diamond_crystal_circuit:
+      tooltip: §7晶体电路 · 逻辑
+    dust_blizz: 暴雪粉
+    dust_cryotheum: 凛冰粉
+    electricaly_wired_petri_dish: 电信号培养皿
+    emerald_crystal_circuit:
+      tooltip: §7晶体电路 · 存储
+    eschericia_petri_dish: 大肠杆菌培养皿
+    extended_industrial_components_large: 扩展工业组件（大）
+    extended_industrial_components_medium: 扩展工业组件（中）
+    extended_industrial_components_small: 扩展工业组件（小）
+    extremely_durable_plasma_cell: 高耐久等离子体容器
+    fm_chip: 飞米功率集成电路
+    fm_wafer: 飞米功率集成电路晶圆
+    heartofthesmogus: 内鬼饼干夹烤棉花糖之心
+    heros_soul: 英雄之魂
+    hv_drone: 基础无人机
+    microfocus_x_ray_tube: 微焦点X射线管
+    nafion: Nafion膜
+    nm_chip: 纳米功率集成电路
+    nm_wafer: 纳米功率集成电路晶圆
+    optical_slice: 光学裸片
+    pellet_antimatter: 反物质
+    philosophers_stone: 贤者之石
+    pm_chip: 皮米功率集成电路
+    pm_wafer: 皮米功率集成电路晶圆
+    purify_refined_origin_core_crystal_ore: 净化精炼源核晶矿石
+    purify_refined_remnant_spirit_stone_ore: 净化精炼骸灵石矿石
+    purify_refined_soul_jade_crystal_ore: 净化精炼魂玉晶矿石
+    purify_refined_star_blood_crystal_ore: 净化精炼星血晶矿石
+    reactor_fuel_rod: 空燃料棒
+    reactor_mox_dual: 二联MOX燃料棒
+    reactor_mox_quad: 四联MOX燃料棒
+    reactor_mox_simple: MOX燃料棒
+    reactor_naquadah_dual: 二联硅岩燃料棒
+    reactor_naquadah_quad: 四联硅岩燃料棒
+    reactor_naquadah_simple: 硅岩燃料棒
+    reactor_thorium_dual: 二联钍燃料棒
+    reactor_thorium_quad: 四联钍燃料棒
+    reactor_thorium_simple: 钍燃料棒
+    reactor_uranium_dual: 二联铀燃料棒
+    reactor_uranium_quad: 四联铀燃料棒
+    reactor_uranium_simple: 铀燃料棒
+    ruby_crystal_circuit:
+      tooltip: §7晶体电路 · 控制
+    sapphire_crystal_circuit:
+      tooltip: §7晶体电路 · 转换
+    sic_wide_bandgap_semiconductor_single_crystal: 碳化硅宽禁带半导体单晶硅
+    sic_wide_bandgap_semiconductor_wafer: 碳化硅宽禁带半导体晶圆
+    special_industrial_components_large: 特种工业组件（大）
+    special_industrial_components_medium: 特种工业组件（中）
+    special_industrial_components_small: 特种工业组件（小）
+    spools_jumbo: 巨型线轴
+    spools_large: 大型线轴
+    spools_medium: 中型线轴
+    spools_micro: 微型线轴
+    spools_small: 小型线轴
+    standard_industrial_components_large: 基础工业组件（大）
+    standard_industrial_components_medium: 基础工业组件（中）
+    standard_industrial_components_small: 基础工业组件（小）
+    suprachronal_circuit_max: 上限压超时空电路
+    suprachronal_circuit_uxv: 极顶压超时空电路
+    tcetiedandelions: 鲸鱼座T星E藻类
+    tcetieseaweedextract: 鲸鱼座T星E藻类提取物
+    tier_0_heart: 心脏（萌芽级）
+    tungsten_carbide_reactor_fuel_rod: 空碳化钨燃料棒
+    universal_circuit_max: 上限压通用电路
+    universal_circuit_uxv: 极顶压通用电路
+    x_ray_laser: X射线激光器
+    x_ray_mirror_plate: X射线镜片
+    x_ray_waveguide: X射线导波管
+    ev_drone: 进阶无人机
 
 itemGroup:
   gtoceum_core:
-    block: GTOCEuM 核心 | 方块
-    item: GTOCEuM 核心 | 物品
-    machine: GTOCEuM 核心 | 机器
+    block: GTOCEuM · 方块
+    item: GTOCEuM · 物品
+    machine: GTOCEuM · 机器
 
 key:
   ae2:
@@ -922,3 +1306,145 @@ recipe_category:
 
 affix:
   gtoceum_core:ore: 探矿
+death:
+  attack:
+    drone:
+      _value: "%s被%s的无人机击落了"
+      no_cause: "%s被无人机击落了"
+    blazing_plasma: "%s成为了奔腾炽焱等离子体的一部分"
+material:
+  gtoceum_core:
+    abyssalalloy: 渊狱合金
+    aluminum_alloy_5a06: 铝合金5A06
+    aluminum_reinforced_with_silicon_carbide_particles_pre: 碳化硅颗粒增强铝基复合材料（预）
+    arceusalloy2b: 阿尔宙斯合金2B
+    basic_mfpc: 多功能相变（MFPC）
+    black_dwarf_mtter: 黑矮星物质
+    cas_9_protein: Cas9蛋白
+    cascade_mfpc: 串级相变（Cascade-MFPC）
+    cfc_sic1500_carbon_fiber_reinforced_composite: CFC-SiC1500碳纤维强化复合材料
+    concentration_mixing_hyper_fuel_1: 浓缩混合超能燃料 I
+    concentration_mixing_hyper_fuel_2: 浓缩混合超能燃料 II
+    copper76: 铜-76
+    cosmic_dust_copper_i_kpba_nanotubes: 宇尘分散铜@KPBA纳米管
+    dew_of_the_void: 虚空露水
+    dimension_allyshifted_super_fluid: 维度偏移超流体
+    dimensionallytranscendentcrudecatalyst: 粗制超维度催化剂
+    dimensionallytranscendentexoticcatalyst: 异星超维度催化剂
+    dimensionallytranscendentprosaiccatalyst: 平凡超维度催化剂
+    dimensionallytranscendentresidue: 超维度残留
+    dimensionallytranscendentresplendentcatalyst: 光辉超维度催化剂
+    dimensionallytranscendentstellarcatalyst: 恒星超维度催化剂
+    dispersion_strengthened_copper_pre: 弥散强化铜（预）
+    dragon_soul_medium_raw: 龙魂培养基原液
+    erosion_activate_residue: 活化残渣
+    eschericia_coli: 大肠杆菌
+    essence_medium_raw: 精华培养基原液
+    exciteddtec: 激发的异星超维度催化剂
+    exciteddtsc: 激发的恒星超维度催化剂
+    fgm_tps10_thermal_protection_composite: FGM-TPS10热防护复合陶瓷
+    flyb: 𫓧-镱
+    graphite_copper_composite_pre: 石墨-铜复合材料（预）
+    grcop84: GRCop-84合金
+    hastelloy_n_75: 哈斯特洛依合金N75
+    hastelloyk_243: 哈斯特洛依合金K243
+    hastelloyx_78: 哈斯特洛依合金X78
+    heros_brawlers: 英雄之斗争
+    heros_breach: 英雄之突破
+    heros_splendor: 英雄之辉煌
+    hexaphasecopper: 六相铜
+    hyper_fuel_1: 超能燃料 I
+    hyper_fuel_2: 超能燃料 II
+    hyper_fuel_3: 超能燃料 III
+    hyper_fuel_4: 超能燃料 IV
+    invalidation_basic_mfpc: 失效的多功能相变（MFPC）
+    invalidation_cascade_mfpc: 失效的串级相变（Cascade-MFPC）
+    kfl_4_gene: KLF4基因
+    lumiium: 流明
+    mar_m_200_steel: MAR-M200特种钢
+    myc_gene: MYC 基因
+    nano_gold_deposited_carbon_nanotube_modified_nhs_lipoic_ester_q_dot: 纳米金沉积碳纳米管修饰的NHS-脂肪酰基酯量子点
+    naquadriatictaranium: 超能硅岩-塔兰金属合金
+    oct_4_gene: OCT4基因
+    photonic_kristallite: 光透域
+    positive_electron: 反电子
+    primordialmatter: 流体本源物质
+    quantum_chromo_dynamically_confined_matter: 量子色动力学封闭物质
+    rareearth_mix: 稀土元素合金
+    recycle_basic_mfpc: 回收的多功能相变（MFPC）
+    regenerated_star_vein_active: 再生星脉活性液
+    remnant_erosion_activate: 骸蚀活化液
+    scalm_alloy_s: 斯卡马洛伊-S合金
+    silica_ceramic: 氧化硅岩陶瓷
+    sourcegem: 魔源宝石
+    sox_2_gene: SOX2基因
+    spatialfluid: 扩大化空间流体
+    stainless_steel_15_5ph: 不锈钢15-5PH
+    stainless_steel_gc4: 不锈钢GC4
+    stainless_steel_jbk75: 不锈钢JBK75
+    star_vein_active: 星脉活性液
+    superheavy_h_alloy: 超重元素-重合金
+    superheavy_l_alloy: 超重元素-轻合金
+    t1000_carbon_fiber_tow: T1000碳
+    t1200_carbon_fiber_tow: T1200碳
+    t1500_carbon_fiber_tow: T1500碳
+    t300_carbon_fiber_tow: T300碳
+    t400_carbon_fiber_tow: T400碳
+    t600_carbon_fiber_tow: T600碳
+    t700_carbon_fiber_tow: T700碳
+    t800_carbon_fiber_tow: T800碳
+    t900_carbon_fiber_tow: T900碳
+    taranium_enriched_liquid_helium_3: 浓缩塔兰金属的液氦-3
+    taranium_rich_liquid_helium_4: 富塔兰金属的液氦-4
+    temporalfluid: 富快子时间流体
+    titanium3_carbide_ceramic: 碳化钛陶瓷
+    titanium_tb6: 钛合金TB6
+    titanium_tc11: 钛合金TC11
+    titanium_tc21: 钛合金TC21
+    titanium_ti53311s: 钛合金Ti53311S
+    trinium_compound_front: 凯金化合物泡沫
+    tritium_nanonet_layer: 三钛纳米网状层
+    tungsten_alloy_yg10: 钨合金YG10
+    tungsten_alloy_yw3: 钨合金YW3
+    uhtc_x1000_ultra_high_temperature_composite: UHTC-X1000超高温复合材料
+    uhtc_x2000_ultra_high_temperature_composite: UHTC-X2000超高温复合材料
+    unknowwater: 不明液体
+    vibranium_unstable: 不稳定振金
+    white_dwarf_mtter: 白矮星物质
+    microwave_attenuating_coated_phase_change_microbeads: 微波衰减涂覆的相变微珠
+    aluminum_alloy_2090: 铝合金2090
+    aluminum_alloy_7050: 铝合金7050
+    aluminum_alloy_8090: 铝合金8090
+    beryllium_aluminum_f: 铍铝合金F
+    beryllium_aluminum_z: 铍铝合金Z
+    hastelloy_n: 哈斯特洛依合金N
+    inconel_242: 镍铬基合金242
+    inconel_617: 镍铬基合金617
+    inconel_625: 镍铬基合金625
+    inconel_718: 镍铬基合金718
+    inconel_792: 镍铬基合金792
+    inconel_x750: 镍铬基合金X750
+    indalloy_140: 铋铅合金140
+    scandium_titanium_50_mixture: 钪与钛-50混合物
+    stainless_steel_316: 不锈钢316
+    stainless_steel_420: 不锈钢420
+    structural_steel_45: 结构钢45
+    structural_steel_q690: 结构钢Q690
+    tantalloy_61: 钽钨合金61
+    titanium_5553: 钛合金5553
+    titanium_ti64: 钛合金Ti64
+recipe_type:
+  gtoceum_core:
+    alchemy_cauldron: 炼金坩埚
+    annihilate_generator: 湮灭发电
+    beam_generate: 射线束生成
+    beam_polarize: 射线束偏转
+    cluster: 多辊式轧机
+    f1a1b: 通用
+    manaflow_assemble: 魔力流组装
+    nano_forge: 纳米锻炉
+    rolling: 辊轧机
+tag_prefix:
+  gtoceum_core:
+    glacio_stone: 霜原星%s矿石
+    moon_stone: 月球%s矿石

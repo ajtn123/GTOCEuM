@@ -16,6 +16,8 @@ import dev.gtoceum.core.common.data.GTORecipeConditions;
 import dev.gtoceum.core.common.machine.multiblock.electric.research.LaserComputationTestingPlatformMachine;
 import net.minecraft.network.chat.Component;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 public final class BeamCondition extends RecipeCondition<BeamCondition> {
     public static final MapCodec<BeamCondition> CODEC = RecordCodecBuilder.mapCodec(i -> RecipeCondition.isReverse(i)
             .and(i.group(Codec.LONG.fieldOf("intensity").forGetter((BeamCondition c) -> c.intensity),
@@ -38,7 +40,8 @@ public final class BeamCondition extends RecipeCondition<BeamCondition> {
     @Override public RecipeConditionType<BeamCondition> getType() { return GTORecipeConditions.BEAM.value(); }
     @Override public BeamCondition createTemplate() { return new BeamCondition(); }
     @Override public Component getTooltips() {
-        return Component.translatable("gtoceum_core.beam.required", min, max, intensity);
+        return Component.translatable("gtoceum_core.beam.required", formatNumbers(min), formatNumbers(max),
+                formatNumbers(intensity));
     }
 
     @Override

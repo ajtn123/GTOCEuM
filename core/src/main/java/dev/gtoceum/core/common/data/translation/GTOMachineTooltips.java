@@ -93,7 +93,7 @@ public final class GTOMachineTooltips {
             t.statText(t.tr("gtoceum_tooltips.neutron_accelerator.1", voltage, voltageName));
             t.statText(t.tr("gtoceum_tooltips.neutron_accelerator.2", euConsume));
             t.feature(t.tr("gtoceum_tooltips.neutron_accelerator.3"));
-            t.statText(ComponentSlang.Capacity(String.valueOf(euCapacity)));
+            t.statText(ComponentSlang.Capacity(euCapacity));
         });
     }
 
@@ -240,7 +240,6 @@ public final class GTOMachineTooltips {
         t.attention(t.tr("gtoceum_tooltips.supercomputing.14"));
         t.statText(t.tr("gtoceum_tooltips.supercomputing.15"));
         t.statText(t.tr("gtoceum_tooltips.supercomputing.16"));
-        t.statText(t.tr("gtoceum_tooltips.supercomputing.17"));
 
         t.details(t.tr("gtoceum_tooltips.supercomputing.18"));
         // Tier 1 组件支持

@@ -41,6 +41,27 @@ class TextTests(unittest.TestCase):
             with self.subTest(problem):
                 self.assertEqual([found[:len(problem)] for found in problems(english, chinese)], [problem])
 
+    def test_wordings(self):
+        page = '''### Terms
+
+| English | Chinese | Not |
+| --- | --- | --- |
+| inventory, chance | 物品栏 | 背包, probability |
+| jetpack, Shift + click | 喷气背包 | Shift+ |
+| | 你 | |
+
+## Licensing
+'''
+
+        def problems(english, chinese):
+            return [problem.split('"')[1] for problem in checks.wordings((), lambda: [('key', english, chinese)], page)]
+
+        for english, chinese, found in (('A jetpack in your inventory', '物品栏中的§a喷气§r背包', []), ('Shift + click', '你', []),
+                                        ('Improbability', '', []), ('Probability: %s', '背包', ['Probability', '背包']),
+                                        ('Shift+click', '', ['Shift+']), ('Two probabilitys', '', ['probability'])):
+            with self.subTest(english):
+                self.assertEqual(problems(english, chinese), found)
+
     def test_keys(self):
         code = '''
             Component a = Component.translatable("gtoceum_core.grid.title", 1).append(Text.lang("gtoceum_core.grid." + id));

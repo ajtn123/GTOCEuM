@@ -34,8 +34,8 @@ public final class MachineReadings {
         if (machine instanceof IRecipeLogicMachine host) {
             var logic = host.getRecipeLogic();
             if (logic.getUpgradeDuration() != 1 || logic.getUpgradeEnergy() != 1) {
-                data.putInt("duration", (int) Math.round(logic.getUpgradeDuration() * 100));
-                data.putInt("energy", (int) Math.round(logic.getUpgradeEnergy() * 100));
+                data.putDouble("duration", logic.getUpgradeDuration() * 100);
+                data.putDouble("energy", logic.getUpgradeEnergy() * 100);
             }
             var job = logic.getLastRecipe();
             if (job == null && logic.lastFailedMatches != null && logic.lastFailedMatches.size() == 1)

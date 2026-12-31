@@ -11,7 +11,7 @@ quests:
       quest_desc:
         - Collect one identifiable sample to record it for your team. A block of ore, raw ore, a crushed sample, a gem or a named dust can qualify. The task shows the accepted items and takes nothing.
         - Start anywhere among the 407 catalog entries. The two rows here explain field methods. Round frames mark the 357 field specimens. Open a bundle or shulker box to see its checklist. The Ender Chest below holds seven more optional finds.
-        - The Y ranges give possible vein centres, or the mineral’s height band in a dike. A body may extend past its centre range. The listed biomes are examples of suitable terrain.
+        - The Y ranges give possible vein centers, or the mineral’s height band in a dike. A body may extend past its center range. The listed biomes are examples of suitable terrain.
         - Diamond frames mark three rare pockets. The last four cases hold 47 optional reference samples with rounded square frames. Their notes cover terrain, processing and orbital sources. Tick this page when ready.
     E11002:
       title: Reading the ground
@@ -35,8 +35,8 @@ quests:
       title: Under ultraviolet light
       quest_subtitle: Field methods · Blacklight
       quest_desc:
-        - Obtain a GregTech Blacklight and use it on an exposed ore block. Willemite flashes green, Calcite orange-red and Fluorite violet. The reading leaves the block intact.
-        - Compare two faces in a Fluorescent Zinc Lens. For the violet reaction, try an Oxidised Lead Contact.
+        - Obtain a GregTech Blacklight and right-click an exposed ore block with it. Willemite flashes green, Calcite orange-red and Fluorite violet. The reading leaves the block intact.
+        - Compare two faces in a Fluorescent Zinc Lens. For the violet reaction, try an Oxidized Lead Contact.
     E11006:
       title: Before the final grind
       quest_subtitle: Field methods · Preserving varieties
@@ -53,7 +53,7 @@ quests:
       title: Marking a site
       quest_subtitle: Field methods · Compass and survey
       quest_desc:
-        - Obtain a regular compass. Sneak and use it on the ground to mark a pit centre, then use it on a powered miner. Select the marked site, review the plan and inspect its outline.
+        - Obtain a regular compass. Sneak-right-click the ground with it to mark a pit center, then right-click a powered miner with it. Select the marked site, review the plan and inspect its outline.
         - Survey before starting. LV and MV machines list mineral names from the planned area. A report is a snapshot. Review it again if another miner has worked here.
     E11009:
       title: Cut and refill
@@ -65,13 +65,13 @@ quests:
       title: Reading a density map
       quest_subtitle: Field methods · HV survey
       quest_desc:
-        - Obtain an HV Miner and compare the initial estimate with a fresh survey. The 8 × 8 map helps you choose where to dig. IV and higher machines can also show eight depth slices.
+        - Obtain an HV Miner and compare the initial estimate with a fresh survey. The 8x8 map helps you choose where to dig. IV and higher machines can also show eight depth slices.
         - Rare pockets are omitted from survey totals. Even a familiar deposit deserves a second look.
     E1100B:
       title: Leads from orbit
       quest_subtitle: Field methods · Satellite prospecting
       quest_desc:
-        - Obtain a Satellite Control Center. Use a compass on the formed, enabled controller with Dimension Data or a destination chip in your off hand. Leave the off hand empty for the current world.
+        - Obtain a Satellite Control Center. Form and enable it, then right-click the controller with a compass while your off hand holds Dimension Data or a destination chip. Leave the off hand empty for the current dimension.
         - The satellite predicts industrial deposits. Confirm a lead on the ground before moving equipment. Terrain, previous mining and tiny collectible pockets are beyond the satellite’s report.
     E1100C:
       title: Keeper of the collection
@@ -120,7 +120,7 @@ quests:
       quest_desc:
         - Moon (Moon Craters) · Shocked Crater Ring · Y 14–48 · traces
         - Saturn Ring · Meteorites · outer fringe
-        - Try the rim of a lunar crater before travelling to the Saturn Ring. The Solar Surface also carries small amounts around Tartarite.
+        - Try the rim of a lunar crater before traveling to the Saturn Ring. The Solar Surface also carries small amounts around Tartarite.
     E11106:
       title: Carbonado
       quest_subtitle: Meteorites, elements and curiosities · Variety of Diamond
@@ -366,9 +366,9 @@ quests:
       title: Pyrrhotite
       quest_subtitle: Sulfides and sulfosalts · Mineral species
       quest_desc:
-        - Io · Sulfidised Iron · Y 4–40 · main body
+        - Io · Sulfidized Iron · Y 4–40 · main body
         - Overworld · Nickel Sulfide Keel · Y -38–-10 · bands
-        - Work from the thicker centre toward the thinning margins.
+        - Work from the thicker center toward the thinning margins.
     E1130E:
       title: Marcasite
       quest_subtitle: Sulfides and sulfosalts · Mineral species
@@ -436,7 +436,7 @@ quests:
       title: Oxides and hydroxides
       quest_subtitle: Collection 4 · 24 specimens
       quest_desc:
-        - Look for the two colours of Spinel and for the named varieties of Chrysoberyl. The extremely rare Taaffeite has a separate entry by the field notebook.
+        - Look for the two colors of Spinel and for the named varieties of Chrysoberyl. The extremely rare Taaffeite has a separate entry by the field notebook.
         - Record all 24 specimens in this case, then tick the bundle to seal your collection.
     E11401:
       title: Corundum
@@ -495,15 +495,15 @@ quests:
       title: Cuprite
       quest_subtitle: Oxides and hydroxides · Mineral species
       quest_desc:
-        - Overworld (Badlands) · Oxidised Copper Cap · Y 20–54 · main body
-        - While exploring Oxidised Copper Cap, look for Tenorite and Dioptase in the same deposit.
+        - Overworld (Badlands) · Oxidized Copper Cap · Y 20–54 · main body
+        - While exploring Oxidized Copper Cap, look for Tenorite and Dioptase in the same deposit.
     E1140A:
       title: Tenorite
       quest_subtitle: Oxides and hydroxides · Mineral species
       quest_desc:
-        - Overworld (Badlands) · Oxidised Copper Cap · Y 20–54 · bands
+        - Overworld (Badlands) · Oxidized Copper Cap · Y 20–54 · bands
         - Nether · Antimony Chimney · Y 76–114 · traces
-        - While exploring Oxidised Copper Cap, look for Cuprite and Dioptase in the same deposit.
+        - While exploring Oxidized Copper Cap, look for Cuprite and Dioptase in the same deposit.
     E1140B:
       title: Litharge
       quest_subtitle: Oxides and hydroxides · Mineral species
@@ -580,9 +580,9 @@ quests:
       title: Brucite
       quest_subtitle: Oxides and hydroxides · Mineral species
       quest_desc:
-        - Overworld · Serpentinised Mantle · Y -34–-10 · bands
+        - Overworld · Serpentinized Mantle · Y -34–-10 · bands
         - Ceres · Hydrated Clay Beds · Y -30–8 · bands
-        - While exploring Serpentinised Mantle, look for Lizardite and Antigorite in the same deposit.
+        - While exploring Serpentinized Mantle, look for Lizardite and Antigorite in the same deposit.
     E11417:
       title: Periclase
       quest_subtitle: Oxides and hydroxides · Mineral species
@@ -628,8 +628,8 @@ quests:
       title: Cerussite
       quest_subtitle: Carbonates · Mineral species
       quest_desc:
-        - Overworld · Oxidised Lead Contact · Y 8–38 · bands
-        - While exploring Oxidised Lead Contact, look for Anglesite and Crocoite in the same deposit.
+        - Overworld · Oxidized Lead Contact · Y 8–38 · bands
+        - While exploring Oxidized Lead Contact, look for Anglesite and Crocoite in the same deposit.
     E11505:
       title: Smithsonite
       quest_subtitle: Carbonates · Mineral species
@@ -672,9 +672,9 @@ quests:
       title: Azurite
       quest_subtitle: Carbonates · Mineral species
       quest_desc:
-        - Overworld (Badlands) · Oxidised Copper Cap · Y 20–54 · bands
+        - Overworld (Badlands) · Oxidized Copper Cap · Y 20–54 · bands
         - Mars · Copper Fractures · Y -30–6 · bands
-        - While exploring Oxidised Copper Cap, look for Cuprite and Tenorite in the same deposit.
+        - While exploring Oxidized Copper Cap, look for Cuprite and Tenorite in the same deposit.
 
     # Salts and borates
     E11600:
@@ -774,14 +774,14 @@ quests:
       title: Anglesite
       quest_subtitle: Sulfates and chromates · Mineral species
       quest_desc:
-        - Overworld · Oxidised Lead Contact · Y 8–38 · bands
-        - While exploring Oxidised Lead Contact, look for Cerussite and Crocoite in the same deposit.
+        - Overworld · Oxidized Lead Contact · Y 8–38 · bands
+        - While exploring Oxidized Lead Contact, look for Cerussite and Crocoite in the same deposit.
     E11706:
       title: Crocoite
       quest_subtitle: Sulfates and chromates · Mineral species
       quest_desc:
-        - Overworld · Oxidised Lead Contact · Y 8–38 · traces
-        - While exploring Oxidised Lead Contact, look for Cerussite and Anglesite in the same deposit.
+        - Overworld · Oxidized Lead Contact · Y 8–38 · traces
+        - While exploring Oxidized Lead Contact, look for Cerussite and Anglesite in the same deposit.
     E11707:
       title: Kieserite
       quest_subtitle: Sulfates and chromates · Mineral species
@@ -831,7 +831,7 @@ quests:
       title: Jarosite
       quest_subtitle: Sulfates and chromates · Mineral species
       quest_desc:
-        - Venus · Oxidised Iron Crust · Y 18–46 · bands
+        - Venus · Oxidized Iron Crust · Y 18–46 · bands
         - Mars · Rust Beds · Y 14–50 · bands
         - Expose a vertical section, then follow the mineral-bearing bed sideways.
 
@@ -860,14 +860,14 @@ quests:
       title: Pyromorphite
       quest_subtitle: Phosphates and heavy minerals · Mineral species
       quest_desc:
-        - Overworld · Oxidised Lead Contact · Y 8–38 · bands
-        - While exploring Oxidised Lead Contact, look for Cerussite and Anglesite in the same deposit.
+        - Overworld · Oxidized Lead Contact · Y 8–38 · bands
+        - While exploring Oxidized Lead Contact, look for Cerussite and Anglesite in the same deposit.
     E11804:
       title: Mimetite
       quest_subtitle: Phosphates and heavy minerals · Mineral species
       quest_desc:
-        - Overworld · Oxidised Lead Contact · Y 8–38 · bands
-        - While exploring Oxidised Lead Contact, look for Cerussite and Anglesite in the same deposit.
+        - Overworld · Oxidized Lead Contact · Y 8–38 · bands
+        - While exploring Oxidized Lead Contact, look for Cerussite and Anglesite in the same deposit.
     E11805:
       title: Vanadinite
       quest_subtitle: Phosphates and heavy minerals · Mineral species
@@ -945,7 +945,7 @@ quests:
       quest_desc:
         - Nether · Monazite Seam · Y 18–44 · traces
         - The End · Titanium Laterite · Y 24–60 · traces
-        - Work from the thicker centre toward the thinning margins.
+        - Work from the thicker center toward the thinning margins.
     E11811:
       title: Xenotime-(Y)
       quest_subtitle: Phosphates and heavy minerals · Mineral species
@@ -1175,7 +1175,7 @@ quests:
       quest_subtitle: Ring silicates · Variety of Elbaite
       quest_desc:
         - Alfheim · Mana Tourmalines · Y 22–72 · bands
-        - Keep the multicoloured sample separate from Rubellite. Both can share the Mana Tourmalines vein with a rare Grandidierite pocket.
+        - Keep the multicolored sample separate from Rubellite. Both can share the Mana Tourmalines vein with a rare Grandidierite pocket.
         - Record the named variety before refining. The final dust is Elbaite dust.
     E11B0A:
       title: Dravite
@@ -1193,9 +1193,9 @@ quests:
       title: Dioptase
       quest_subtitle: Ring silicates · Mineral species
       quest_desc:
-        - Overworld (Badlands) · Oxidised Copper Cap · Y 20–54 · traces
+        - Overworld (Badlands) · Oxidized Copper Cap · Y 20–54 · traces
         - Nether · Topaz Cavities · Y 78–114 · traces
-        - While exploring Oxidised Copper Cap, look for Cuprite and Tenorite in the same deposit.
+        - While exploring Oxidized Copper Cap, look for Cuprite and Tenorite in the same deposit.
     E11B0D:
       title: Sugilite
       quest_subtitle: Ring silicates · Mineral species
@@ -1301,7 +1301,7 @@ quests:
       title: Nephrite
       quest_subtitle: Chain silicates · Variety of Tremolite
       quest_desc:
-        - Overworld · Serpentinised Mantle · Y -34–-10 · traces
+        - Overworld · Serpentinized Mantle · Y -34–-10 · traces
         - Ancient World · Buried Anima Leyline · Y -60–-11 · fringe
         - Record the named variety before refining. The final dust is Tremolite dust.
     E11C0F:
@@ -1397,23 +1397,23 @@ quests:
       title: Lizardite
       quest_subtitle: Sheet silicates · Mineral species
       quest_desc:
-        - Overworld · Serpentinised Mantle · Y -34–-10 · bands
+        - Overworld · Serpentinized Mantle · Y -34–-10 · bands
         - Overworld · Soapstone Shear · Y 8–45 · bands
-        - While exploring Serpentinised Mantle, look for Antigorite and Chrysotile in the same deposit.
+        - While exploring Serpentinized Mantle, look for Antigorite and Chrysotile in the same deposit.
     E11D08:
       title: Antigorite
       quest_subtitle: Sheet silicates · Mineral species
       quest_desc:
-        - Overworld · Serpentinised Mantle · Y -34–-10 · bands
+        - Overworld · Serpentinized Mantle · Y -34–-10 · bands
         - Ceres · Altered Ultramafics · Y 0–36 · bands
-        - While exploring Serpentinised Mantle, look for Lizardite and Chrysotile in the same deposit.
+        - While exploring Serpentinized Mantle, look for Lizardite and Chrysotile in the same deposit.
     E11D09:
       title: Chrysotile
       quest_subtitle: Sheet silicates · Mineral species
       quest_desc:
-        - Overworld · Serpentinised Mantle · Y -34–-10 · bands
+        - Overworld · Serpentinized Mantle · Y -34–-10 · bands
         - Ceres · Altered Ultramafics · Y 0–36 · bands
-        - While exploring Serpentinised Mantle, look for Lizardite and Antigorite in the same deposit.
+        - While exploring Serpentinized Mantle, look for Lizardite and Antigorite in the same deposit.
     E11D0A:
       title: Kaolinite
       quest_subtitle: Sheet silicates · Mineral species
@@ -1476,9 +1476,9 @@ quests:
       title: Chrysocolla
       quest_subtitle: Sheet silicates · Mineral species
       quest_desc:
-        - Overworld (Badlands) · Oxidised Copper Cap · Y 20–54 · bands
+        - Overworld (Badlands) · Oxidized Copper Cap · Y 20–54 · bands
         - Mars · Copper Fractures · Y -30–6 · bands
-        - While exploring Oxidised Copper Cap, look for Cuprite and Tenorite in the same deposit.
+        - While exploring Oxidized Copper Cap, look for Cuprite and Tenorite in the same deposit.
 
     # Framework silicates
     E11E00:
@@ -1629,7 +1629,7 @@ quests:
       title: Lead
       quest_subtitle: Native metals and elements · Mineral species
       quest_desc:
-        - Overworld · Oxidised Lead Contact · Y 8–38 · main body
+        - Overworld · Oxidized Lead Contact · Y 8–38 · main body
         - Venus · Lead and Silver Furnace · Y -26–10 · bands
     E11187:
       title: Iron
@@ -1717,7 +1717,7 @@ quests:
       title: Galena
       quest_subtitle: Metal sulfides · Mineral species
       quest_desc:
-        - Overworld · Oxidised Lead Contact · Y 8–38 · main body
+        - Overworld · Oxidized Lead Contact · Y 8–38 · main body
         - Venus · Lead and Silver Furnace · Y -26–10 · main body
     E11287:
       title: Sphalerite
@@ -1773,7 +1773,7 @@ quests:
       title: Iron oxides and corundum
       quest_subtitle: Collection 17 · 17 specimens
       quest_desc:
-        - Trace a band of Magnetite, then check the same formation for vanadium-bearing grains. The three colours of corundum here also have separate records.
+        - Trace a band of Magnetite, then check the same formation for vanadium-bearing grains. The three colors of corundum here also have separate records.
         - Record all 17 specimens, then tick this shulker box to complete the collection.
     E11381:
       title: Hematite
@@ -1900,13 +1900,13 @@ quests:
       title: Magnesite
       quest_subtitle: Salts and ore concentrates · Mineral species
       quest_desc:
-        - Overworld · Serpentinised Mantle · Y -34–-10 · main body
+        - Overworld · Serpentinized Mantle · Y -34–-10 · main body
         - Nether (Basalt Deltas) · Blackstone Contact · Y 22–54 · bands
     E11483:
       title: Malachite
       quest_subtitle: Salts and ore concentrates · Mineral species
       quest_desc:
-        - Overworld (Badlands) · Oxidised Copper Cap · Y 20–54 · main body
+        - Overworld (Badlands) · Oxidized Copper Cap · Y 20–54 · main body
         - Mars · Nitrate Channels · Y 14–50 · bands
     E11484:
       title: Trona
@@ -1938,7 +1938,7 @@ quests:
       title: Fluorite
       quest_subtitle: Salts and ore concentrates · Mineral species
       quest_desc:
-        - Overworld · Oxidised Lead Contact · Y 8–38 · bands
+        - Overworld · Oxidized Lead Contact · Y 8–38 · bands
         - Look around the lead minerals for a violet response to a GregTech Blacklight.
     E11489:
       title: Borax
@@ -1976,7 +1976,7 @@ quests:
       quest_subtitle: Salts and ore concentrates · Mineral species
       quest_desc:
         - Nether · Sulfur Fumarole · Y 12–34 · bands
-        - Venus · Oxidised Iron Crust · Y 18–46 · bands
+        - Venus · Oxidized Iron Crust · Y 18–46 · bands
     E1148F:
       title: Apatite
       quest_subtitle: Salts and ore concentrates · Aggregate
@@ -2019,7 +2019,7 @@ quests:
       title: Quartz, topaz and garnets
       quest_subtitle: Collection 19 · 15 specimens
       quest_desc:
-        - Keep each coloured stone separate. A family recipe may accept several of these gems, but a collection entry needs its own named sample.
+        - Keep each colored stone separate. A family recipe may accept several of these gems, but a collection entry needs its own named sample.
         - Record all 15 specimens, then tick this shulker box to complete the collection.
     E11581:
       title: Amethyst
@@ -2076,7 +2076,7 @@ quests:
       title: Olivine
       quest_subtitle: Quartz, topaz and garnets · Aggregate
       quest_desc:
-        - Overworld · Serpentinised Mantle · Y -34–-10 · main body
+        - Overworld · Serpentinized Mantle · Y -34–-10 · main body
         - The End · Chromite Keel · Y 24–58 · bands
     E1158A:
       title: Grossular
@@ -2744,7 +2744,7 @@ quests:
       title: Andesite
       quest_subtitle: Terrain and prepared samples · Rock or mixture
       quest_desc:
-        - Collect a plain Andesite block from a patch in the Overworld. Compare its grey grains with the nearby Diorite and Granite entries.
+        - Collect a plain Andesite block from a patch in the Overworld. Compare its gray grains with the nearby Diorite and Granite entries.
         - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
     E11D82:
       title: Granite

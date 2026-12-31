@@ -29,6 +29,8 @@ import dev.gtoceum.core.common.machine.multiblock.steam.LargeSteamCracker;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 public final class HeatCondition extends RecipeCondition<HeatCondition> {
     public static final MapCodec<HeatCondition> CODEC = RecordCodecBuilder.mapCodec(i -> RecipeCondition.isReverse(i)
             .and(Codec.intRange(1, Integer.MAX_VALUE).fieldOf("kelvin").forGetter((HeatCondition c) -> c.threshold))
@@ -46,7 +48,8 @@ public final class HeatCondition extends RecipeCondition<HeatCondition> {
     @Override public RecipeConditionType<HeatCondition> getType() { return GTORecipeConditions.HEAT.value(); }
     @Override public HeatCondition createTemplate() { return new HeatCondition(); }
     @Override public Component getTooltips() {
-        return Component.translatable(isReverse ? "gtoceum_core.heat.below" : "gtoceum_core.heat.minimum", threshold);
+        return Component.translatable(isReverse ? "gtoceum_core.heat.below" : "gtoceum_core.heat.minimum",
+                formatNumbers(threshold));
     }
 
     @Override

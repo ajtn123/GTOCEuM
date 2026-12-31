@@ -165,11 +165,11 @@ public final class ArcadeTest {
         tiles.play(view, new int[] {99});
         equal(helper, 0, tiles.balance(), "Moves away from the gap");
         tiles.play(view, new int[] {8});
-        equal(helper, 1, tiles.balance(), "3×3 reward");
+        equal(helper, 1, tiles.balance(), "3x3 reward");
         helper.assertTrue(record(helper, "number_puzzle/0", player.getUUID()) != null, "No time for the number puzzle");
         var rows = Leaderboard.NUMBER_PUZZLE.rows(GameRecords.get(helper.getLevel().getServer()), 0, 0);
         helper.assertTrue(!rows.isEmpty() && rows.getFirst().size() == 2, "The leaderboard does not show the time");
-        helper.assertTrue(setting(tiles, view, "8×8") && tiles.cells().length == 64, "Cannot choose 8×8");
+        helper.assertTrue(setting(tiles, view, "8x8") && tiles.cells().length == 64, "Cannot choose 8x8");
 
         // Coins come out of the balance into the inventory, and others cannot play once the owner forbids it.
         helper.assertTrue(side(tiles, view, "withdraw"), "Cannot take the coins");

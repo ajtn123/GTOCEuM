@@ -22,6 +22,7 @@ import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.data.GCYMBlocks;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import dev.gtoceum.core.api.pattern.GTOPredicates;
 import dev.gtoceum.core.api.pattern.Piece;
 import dev.gtoceum.core.api.pattern.Slot;
@@ -29,7 +30,6 @@ import dev.gtoceum.core.api.pattern.Structure;
 import dev.gtoceum.core.api.pattern.StructureModuleKeys;
 import dev.gtoceum.core.api.pattern.Symbols;
 import dev.gtoceum.core.api.registry.GTORegistration;
-import dev.gtoceum.core.api.tooltip.ElectricText;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
@@ -90,7 +90,7 @@ public final class GeneratorMultiblockRegisters {
                                         .or(autoAbilities(true, true, false)))
                                 .where('D', ability(PartAbility.OUTPUT_ENERGY,
                                         tier == EV ? Stream.of(HV, EV, IV, LuV, ZPM, UV, UHV).mapToInt(Integer::intValue).toArray() : Stream.of(EV, IV, LuV, ZPM, UV, UHV).filter(t -> t >= tier).mapToInt(Integer::intValue).toArray())
-                                        .addTooltips(Component.translatable("gtceu.machine.large_combustion_engine.tooltip.boost_regular", ElectricText.power(V[tier] * 6))))
+                                        .addTooltips(Component.translatable("gtceu.machine.large_combustion_engine.tooltip.boost_regular", FormattingUtil.formatNumbers(V[tier] * 6))))
                                 .where('A', blocks(intake.get()).addTooltips(Component.translatable("gtceu.multiblock.pattern.clear_amount_1")))
                                 .where('Y', controller(definition))
                                 .where('a', blocks(extTurbine.get()))

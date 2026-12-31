@@ -2,6 +2,7 @@
 package dev.gtoceum.core.common.command;
 
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.gregtechceu.gtceu.utils.ResearchManager;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -31,6 +32,9 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 import java.util.TreeMap;
+import java.util.UUID;
+
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
 
 /** The research overview and commands share the same team and queue checks. */
 @EventBusSubscriber(modid = GtoceumCore.ID)
@@ -41,8 +45,9 @@ public final class ResearchCommand {
         return Component.translatable("gtoceum_core.research.command." + key, values);
     }
 
-    private static MutableComponent name(ResearchTag tag) {
-        return Component.translatable("gtoceum_core.research.tag." + tag.getSerializedName());
+    private static Component progress(TeamResearch history, UUID team, ResearchNode node) {
+        return Component.translatable("gtoceum_core.tree.progress", formatNumbers(history.work(team, node)),
+                formatNumbers(node.requiredWork(history, team)));
     }
 
     @SubscribeEvent
@@ -128,12 +133,11 @@ public final class ResearchCommand {
                     parent.title(), parent.getSerializedName()));
         }
         for (var entry : node.requirements().values().entrySet()) {
-            player.sendSystemMessage(name(entry.getKey()).append(" " +
-                    history.points(team).get(entry.getKey()) + "/" + entry.getValue()));
+            player.sendSystemMessage(entry.getKey().describe(history.points(team).get(entry.getKey()), entry.getValue()));
         }
         player.sendSystemMessage(Component.translatable(history.scanned(team, node.discoveryKey())
                 ? "gtoceum_core.tree.scanned" : "gtoceum_core.tree.scan", node.scanName()));
-        player.sendSystemMessage(Component.literal(history.work(team, node) + "/" + node.requiredWork(history, team) + " CWU"));
+        player.sendSystemMessage(progress(history, team, node));
         var names = ResearchTemplate.templates(source.getLevel().recipeAccess().recipeMap())
                 .filter(recipe -> ResearchTemplate.node(recipe) == node).map(ResearchTemplate::exportName).sorted().toList();
         if (!names.isEmpty()) {
@@ -142,7 +146,7 @@ public final class ResearchCommand {
                     ? "gtoceum_core.research.local_template" : "gtoceum_core.research.bank_template", carrier.getHoverName()));
             var options = Component.literal("/gto_research export ");
             for (var name : names) {
-                if (!options.getSiblings().isEmpty()) options.append(", ");
+                if (!options.getSiblings().isEmpty()) options.append(Component.translatable("gtceu.universal.list_separator"));
                 options.append(Component.literal(name).withStyle(style -> style.withUnderlined(true)
                         .withClickEvent(new ClickEvent.SuggestCommand("/gto_research export " + name))));
             }
@@ -158,17 +162,18 @@ public final class ResearchCommand {
         if (team == null) return 0;
         var history = TeamResearch.get(source.getLevel());
         var slots = ResearchQueue.get(source.getLevel()).slots(team);
-        var points = text("points");
-        new TreeMap<>(history.points(team).values())
-                .forEach((tag, amount) -> points.append("  ").append(name(tag)).append(" " + amount));
-        player.sendSystemMessage(points);
+        var points = Component.empty();
+        new TreeMap<>(history.points(team).values()).forEach((tag, amount) ->
+                points.append(points.getSiblings().isEmpty() ? "" : " · ").append(tag.describe(amount)));
+        player.sendSystemMessage(FormattingUtil.labeled("gtoceum_core.research.command.points",
+                points.getSiblings().isEmpty() ? Component.literal("0") : points));
         var nodes = ResearchNode.values();
         player.sendSystemMessage(text("page", page, Math.ceilDiv(nodes.size(), PAGE_SIZE)));
         for (var node : nodes.stream().skip((long) (page - 1) * PAGE_SIZE).limit(PAGE_SIZE).toList()) {
             var status = node.unlocked(history, team) ? Component.translatable("gtoceum_core.tree.done") :
                     !node.prerequisitesMet(history, team) ? text("missing_prerequisites") :
                     history.work(team, node) >= node.requiredWork(history, team) ? text("missing_points") :
-                    Component.literal(history.work(team, node) + "/" + node.requiredWork(history, team) + " CWU");
+                    progress(history, team, node);
             player.sendSystemMessage(text("node", node.title(), node.getSerializedName(), status));
         }
         player.sendSystemMessage(text("centers", slots.size()));
@@ -209,7 +214,7 @@ public final class ResearchCommand {
                 return 0;
             }
             if (center.getEnergyContainer().getEnergyCapacity() < center.getResearchEUt()) {
-                source.sendFailure(text("not_enough_energy", center.getResearchEUt()));
+                source.sendFailure(text("not_enough_energy", formatNumbers(center.getResearchEUt())));
                 return 0;
             }
             if (!queue.start(team, pos, target, TeamResearch.get(level))) {

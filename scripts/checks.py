@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """The checks of `dev.ps1 check-tools`. They need neither a build nor the submodules."""
+import functools
 import json
 import posixpath
 import re
@@ -10,16 +11,17 @@ from decimal import Decimal
 from itertools import accumulate, count
 from pathlib import PurePosixPath
 
-from port import names, translations
+from port import names, style, translations
 from port.common import HERE as CONVERTERS
 from status import MACHINES, snapshot
 from workspace import CORE, ROOT, SCRIPTS, git
 lazy from dev import commands
 
 COVERAGE = 'docs/core/machine-coverage.md'
+TERMS = 'localization/README.md'
 TEXT = {'.gradle', '.in', '.java', '.md', '.mjs', '.ps1', '.py', '.toml', '.yaml', '.yml'}
 CHINESE = re.compile('[\u3400-\u9fff]')
-VALUE = re.compile(r'%(?:(\d+)\$)?s')
+VALUE = re.compile(r'%(?:(\d+)\$)?[,.\d]*[sdf]')
 SCALES = {'thousand': 3, 'million': 6, 'billion': 9, 'trillion': 12, 'quadrillion': 15,
           '亿亿': 16, '万亿': 12, '亿': 8, '万': 4}
 NUMBER = re.compile(rf'(\d[\d,]*(?:\.\d+)?)(?: ?({"|".join(SCALES)}))?')
@@ -45,17 +47,25 @@ def run_tests():
 
 # Each check yields the problems that it finds.
 
+@functools.cache
 def bilingual():
-    """(key, English, Chinese) of all texts, and of each paragraph of a quest."""
-    mods = translations.load()[1]
+    """(key, English, Chinese) of all texts as the game shows them, and of each paragraph of a quest."""
+    mods = {mod.id: {language: translations.merged(mod.id, language) for language in translations.LANGUAGES}
+            for mod in translations.MODS if (ROOT / mod.path / '.git').exists()}  # With their own language files
+    for mod, texts in translations.load()[1].items():
+        if mod not in mods:
+            mods[mod] = {language: {key: style.styled(language, key, text) for key, text in texts[language].items()}
+                         for language in texts}
     for folder in (translations.CORE, translations.TOOLTIPS):  # These also have GTOCore's texts.
         for language, texts in mods[translations.CORE].items():
             texts |= json.loads((translations.LOCALIZATION / folder / f'{language}.json').read_text())
+    rows = []
     for texts in mods.values():
         english, chinese = (texts[language] for language in translations.LANGUAGES)
-        for key, text in english.items():
-            both = text, chinese[key]
-            yield from ((key, *pair) for pair in (zip(*both) if isinstance(text, list) else [both]))
+        for key in (key for key in english if key in chinese):  # Some mods have more keys in one language.
+            both = english[key], chinese[key]
+            rows += ((key, *pair) for pair in (zip(*both) if isinstance(both[0], list) else [both]))
+    return rows
 
 
 def values(text):
@@ -67,7 +77,7 @@ def values(text):
 def numbers(text):
     """The numbers in a text. 2.1 billion is the same as 21 亿."""
     return Counter(Decimal(number.replace(',', '')).scaleb(SCALES.get(scale, 0)).normalize()
-                   for number, scale in NUMBER.findall(re.sub(r'[§&].|%\d+\$s', '', text)))
+                   for number, scale in NUMBER.findall(re.sub(rf'[§&].|{VALUE.pattern}', '', text)))
 
 
 def texts(files, bilingual=bilingual):
@@ -84,8 +94,30 @@ def texts(files, bilingual=bilingual):
                          for one, other in ((ours, theirs), (theirs, ours)))
             yield '{}: English has {}, Chinese {}'.format(key, *different)
         for text in (english, chinese):
-            if '%' in re.sub(r'%%|%(?:\d+\$)?s', '', text) and ('%%' in text or VALUE.search(text)):
+            if '%' in VALUE.sub('', text.replace('%%', '')) and ('%%' in text or VALUE.search(text)):
                 yield f'{key}: the game shows this template as it is. Write %% for a percent sign beside a value.'
+
+
+def terms(page):
+    """Patterns of the right and the wrong wordings in the table of terms."""
+    def pattern(word):
+        # A whole word, or its plural. "Shift+" can stand before anything.
+        end = '(?![a-rt-z])' if word[-1].isalpha() else ''
+        return re.escape(word) if CHINESE.search(word) else f'(?<![A-Za-z]){re.escape(word)}{end}'
+
+    rows = re.findall(r'(?m)^\|(.*)\|(.*)\|(.*)\|$', page[page.index('### Terms'):])[2:]
+    for cells in ([f'{english},{chinese}' for english, chinese, _ in rows], [wrong for *_, wrong in rows]):
+        words = {word.strip() for word in ','.join(cells).split(',') if word.strip()}
+        yield re.compile('|'.join(pattern(word) for word in sorted(words, key=len, reverse=True)), re.I)
+
+
+def wordings(files, bilingual=bilingual, page=None):
+    """No text has a wording that the table of terms replaces."""
+    right, wrong = terms(page or (ROOT / TERMS).read_text())
+    for key, *both in bilingual():
+        for text in both:
+            if found := wrong.search(right.sub(' ', re.sub('§.', '', text))):
+                yield f'{key}: "{found[0]}" is not the wording of the pack. See the terms in {TERMS}.'
 
 
 def keys(files):
@@ -115,7 +147,7 @@ def research(files):
         path = f'localization/gtoceum_core/{language}.json'
         names = json.loads((ROOT / path).read_text())
         yield from (f'{path}: no name for the research node {node}' for node in nodes
-                    if f'gtoceum_core.research.{node}' not in names)
+                    if f'gtoceum_core.technology.{node}' not in names)
 
 
 def converter_outputs(files):
@@ -206,8 +238,8 @@ def check_tools():
     run_tests()
     translations.check()
     files = tracked()
-    problems = [problem for check in (texts, keys, research, converter_outputs, json5, java_licenses, links, mentions,
-                                      machine_decisions) for problem in check(files)]
+    problems = [problem for check in (texts, wordings, keys, research, converter_outputs, json5, java_licenses, links,
+                                      mentions, machine_decisions) for problem in check(files)]
     if problems:
         raise ValueError('\n'.join(problems))
     print('Checked the texts, licenses, links, converter reports and JSON5 files.')

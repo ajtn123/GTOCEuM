@@ -7,6 +7,7 @@ package dev.gtoceum.core.common.item;
 
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.IRecipeLogicMachine;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import dev.gtoceum.core.common.cover.PowerAmplifierCover;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -49,7 +50,8 @@ public final class UpgradeModuleItem extends Item {
         player.giveExperiencePoints(-30970);
         stack.shrink(1);
         player.sendOverlayMessage(Component.translatable("gtoceum_core.upgrade.result",
-                Math.round(100 * logic.getUpgradeDuration()), Math.round(100 * logic.getUpgradeEnergy())));
+                FormattingUtil.formatNumbers(100 * logic.getUpgradeDuration()),
+                FormattingUtil.formatNumbers(100 * logic.getUpgradeEnergy())));
         return InteractionResult.SUCCESS;
     }
 }

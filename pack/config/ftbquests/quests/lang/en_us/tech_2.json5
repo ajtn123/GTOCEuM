@@ -8,8 +8,8 @@
     "Two iron rods, a magnetic iron rod, four copper wires and two tin cables. Pistons, pumps, conveyors and robot arms are all built around it, so make plenty."
   ],
   "quest.0000000000A21003.quest_desc": [
-    "It makes 32 EU/t and uses 1,280 mB of steam a second at full power.",
-    "A Low Pressure Steam Solid Boiler makes 120 mB a second and a High Pressure one 300. With less steam than it needs, the turbine simply runs part of the time."
+    "It makes 32 EU/t and uses 64 mB/t of steam at full power.",
+    "A Low-Pressure Steam Solid Boiler makes 6 mB/t and a High-Pressure one 15 mB/t. With less steam than it needs, the turbine simply runs part of the time."
   ],
   "quest.0000000000A21004.title": "LV components",
   "quest.0000000000A21004.quest_desc": [
@@ -47,11 +47,11 @@
   "quest.0000000000A2100B.title": "Power storage",
   "quest.0000000000A2100B.quest_desc": [
     "Battery alloy is four parts lead and one part antimony. Two of its plates and a tin cable make a Small Battery Hull. A canner fills it with two sodium dust.",
-    "The buffer stores what your turbines make while machines are idle. Each battery inside adds one amp of output."
+    "The buffer stores what your turbines make while machines are idle. Each battery inside adds 1 A of output."
   ],
   "quest.0000000000A2100C.quest_desc": [
     "Invar is two iron and one nickel. Six invar plates around an invar frame make two casings.",
-    "With two energy hatches, two buses and a maintenance hatch, the furnace takes eleven. The controller uses the twelfth."
+    "With two energy hatches, two buses and a maintenance hatch, the furnace takes 11. The controller uses the 12th."
   ],
   "quest.0000000000A2100D.quest_desc": [
     "In the spooler, each coil takes eight 2x cupronickel wires, eight bronze foils and 144 mB of molten tin alloy.",
@@ -69,7 +69,7 @@
   ],
   "quest.0000000000A21010.quest_desc": [
     "Heatproof casings form the floor and the roof, with two rings of coils between them. The controller sits in the middle of the floor's front edge.",
-    "Hatches and buses take the place of casings. Each LV energy hatch draws up to two amps, so feed it with 2x tin cable or thicker."
+    "Hatches and buses take the place of casings. Each LV energy hatch draws up to 2 A, so feed it with 2x tin cable or thicker."
   ],
   "quest.0000000000A21011.quest_desc": [
     "The assembler turns Wood Pulp and 50 mB of glue into a Phenolic Circuit Board. Lay eight silver wires on it by hand, or etch four silver foils in the chemical reactor.",
@@ -81,7 +81,7 @@
   ],
   "quest.0000000000A21013.quest_desc": [
     "Electrolyze sapphire or green sapphire dust. Five dust give two aluminium dust. Bauxite needs MV power.",
-    "Set the input bus to circuit 1 and smelt the dust. It takes 120 EU/t, which is why the furnace has two energy hatches. Keep their cables short, because four amps at 32 V carry only 128 EU/t."
+    "Set the input bus to circuit 1 and smelt the dust. It takes 120 EU/t, which is why the furnace has two energy hatches. Keep their cables short, because 4 A at 32 V carry only 128 EU/t."
   ],
   "quest.0000000000A21014.quest_desc": [
     "Eight aluminium plates make the casing. One more aluminium plate, two wrought iron plates and two copper cables finish the hull.",

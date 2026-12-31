@@ -1,19 +1,24 @@
 # SPDX-License-Identifier: MIT
+dimension:
+  minecraft:
+    overworld: Overworld
+    the_nether: The Nether
+    the_end: The End
 arsmeteorites:
   ritual_desc:
-    basic: Insert a tablet, add a selector for the desired mix and start the brazier with an empty hand. Optional fruit pods shift the centre. Leave space above the brazier and keep Source nearby.
+    basic: Insert a tablet, add a selector for the desired mix and right-click the brazier with an empty hand to start it. Optional fruit pods shift the center. Leave space above the brazier and keep Source nearby.
   array:
     automation: Save the setup. Pulse a dispenser facing the brazier to load one tablet and start a cast. Clear the target area between casts. Blocked positions still cost Source.
     basic: Basic
-    capacity: Up to %s Source/t · %s positions/t
+    capacity: Up to %s source/t · %s positions/t
     casting: Forming the meteorite
-    center: Centre · %s
+    center: "Center: %s"
     colossal: Colossal
-    controls: Use a compass on a Ritual Brazier to plan a meteorite. Each cast uses one tablet.
-    cost: "%s–%s Source per cast"
+    controls: Right-click a Ritual Brazier with a compass to plan a meteorite. Each cast uses one tablet.
+    cost: "%s–%s source per cast"
     elongated: Elongated
     flat: Flattened
-    focus: Attunement · %s
+    focus: "Attunement: %s"
     fragments: Fragment cluster
     header: Meteorite array · %s
     help: Setup
@@ -21,11 +26,11 @@ arsmeteorites:
     local: No survey required
     medium: Medium
     offset: Offset from brazier (±32)
-    outcome: "%s · radius %s"
-    payment: Source paid · %s / %s
-    placed: "%s placed · %s skipped"
-    progress: Positions checked · %s / %s
-    pylons: Place four Arcane Pedestals three blocks north, east, south and west of the brazier at its height. Put a GT field generator on each. The weakest sets the size limit and speed.
+    outcome: "%s · Radius: %s"
+    payment: "Source paid: %s / %s"
+    placed: "Placed: %s · Skipped: %s"
+    progress: "Positions checked: %s/%s"
+    pylons: Place four Arcane Pedestals three blocks north, east, south and west of the brazier at its height. Put a GregTech field generator on each. The weakest sets the size limit and speed.
     ready: Ready. Each cast uses one tablet.
     reusable: Place this reusable attunement on an Arcane Pedestal touching the brazier. Supply a second pedestal for Dimension Data if needed.
     rough: Irregular
@@ -35,11 +40,11 @@ arsmeteorites:
     small: Small
     start: Save and start
     stone: Default stone
-    survey: Dimension Data · %s
-    target: X %s   Z %s   ·   Allow space to Y %s
+    survey: "Dimension Data: %s"
+    target: X %s · Z %s · Allow space to Y %s
     title: Meteorite array
     unknown: Check the pedestals
-    unlock: "%s or higher · random radius %s–%s"
+    unlock: "%s or higher · Random radius: %s–%s"
     very_large: Very large
     very_small: Very small
     wait:
@@ -52,15 +57,15 @@ arsmeteorites:
       off: Remove the redstone signal to run the brazier.
       protected: The array or target is protected.
       recipe: Paused until the original recipe is restored.
-      source: Waiting for Source.
+      source: Waiting for source
       survey: Place matching Dimension Data on an adjacent Arcane Pedestal.
-      tablet: Insert a Meteorites tablet or save for a dispenser.
+      tablet: Insert a Tablet of Meteorites or save for a dispenser
       tier: Install all four pylons at the required tier.
     x: X
     z: Z
 tooltip:
   arsmeteorites:
-    survey: Put the %s dimension record on an Arcane Pedestal touching the brazier. The record stays there.
+    survey: Put the Dimension Data of %s on an Arcane Pedestal touching the brazier. It is not consumed.
     placement: The meteorite stays within the selected size. Occupied positions still cost Source.
 item:
   arsmeteorites:

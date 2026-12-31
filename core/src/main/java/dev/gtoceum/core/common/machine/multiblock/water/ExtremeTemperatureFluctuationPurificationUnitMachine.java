@@ -19,6 +19,8 @@ import net.minecraft.network.chat.Component;
 
 import java.util.List;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 /**
  * Grade 5, Extreme Temperature Fluctuation: the water starts at 298 K. Every second the unit takes up to 100 mB of
  * liquid helium, cooling it by 4 to 6 K per mB, and up to 10 mB of helium plasma, heating it by 80 to 120 K per mB,
@@ -46,7 +48,8 @@ public final class ExtremeTemperatureFluctuationPurificationUnitMachine extends 
 
     @Override
     protected void addReadouts(List<Component> lines) {
-        lines.add(Component.translatable("gtoceum_core.machine.water_purification_unit.temperature", heat));
+        lines.add(Component.translatable("gtoceum_core.machine.water_purification_unit.temperature",
+                formatNumbers(heat)));
     }
 
     private void updateSensors() {

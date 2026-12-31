@@ -21,6 +21,8 @@ import net.minecraft.world.InteractionResult;
 
 import java.util.Set;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 public final class SpaceElevatorMachine extends ElectricMultiblockMachine implements CustomRecipeLogic.Holder {
     private final TierCasings power = new TierCasings(GTORecipeDataKeys.POWER_MODULE_TIER);
 
@@ -65,7 +67,7 @@ public final class SpaceElevatorMachine extends ElectricMultiblockMachine implem
     @Override
     public GTRecipe createCustomRecipe() {
         if (!equipped()) {
-            idle(Component.translatable("gtoceum_core.space.cable", requiredSpools()));
+            idle(Component.translatable("gtoceum_core.space.cable", formatNumbers(requiredSpools())));
             return null;
         }
         return GTRecipeBuilder.ofRaw().duration(400).EUt(GTValues.VA[GTValues.UV]).build();

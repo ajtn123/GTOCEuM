@@ -40,6 +40,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 /** Place the selected preset outward from the front face. Never clear existing terrain or force-load chunks. */
 public final class PlatformDeploymentMachine extends MetaMachine {
     private static final int[] VALUE = {200, 1000, 5000};
@@ -141,7 +143,9 @@ public final class PlatformDeploymentMachine extends MetaMachine {
     private void status(ServerPlayer player) {
         var p = preset();
         player.sendOverlayMessage(Component.translatable("gtoceum_core.platform.status",
-                p.name.replace('_', ' '), p.author, credit[0], p.cost[0], credit[1], p.cost[1], credit[2], p.cost[2]));
+                p.name.replace('_', ' '), p.author, formatNumbers(credit[0]), formatNumbers(p.cost[0]),
+                        formatNumbers(credit[1]), formatNumbers(p.cost[1]), formatNumbers(credit[2]),
+                                formatNumbers(p.cost[2])));
     }
 
     private boolean transfer(ServerPlayer player, ItemStack stack, boolean withdraw) {

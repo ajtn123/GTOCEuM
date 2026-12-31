@@ -6,6 +6,7 @@
 //   GTOCore takes from GTOLib.
 package dev.gtoceum.core.api.tooltip;
 
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import java.util.function.UnaryOperator;
 
 import dev.gtoceum.core.api.lang.TextStyles;
@@ -18,7 +19,7 @@ public final class Tx {
     private Tx() {}
 
     public static MutableComponent lit(Object value) {
-        return Component.literal(String.valueOf(value));
+        return Component.literal(value instanceof Number ? FormattingUtil.formatNumbers(value) : String.valueOf(value));
     }
 
     public static MutableComponent join(Component... parts) {

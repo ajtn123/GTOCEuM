@@ -15,7 +15,7 @@
   ],
   "quest.0000000000A91004.title": "Wetware technology",
   "quest.0000000000A91004.quest_desc": [
-    "It takes 25 biology points and a scan of a wetware processor assembly. Grow four strains of bacteria in the Biochemical Reaction chamber and scan each once, for seven points apiece.",
+    "It takes 25 biology points and a scan of a wetware processor assembly. Grow four strains of bacteria in the Biochemical Reaction Chamber and scan each once, for seven points apiece.",
     "The supercomputer is a UV circuit for only 38,400 EU/t. Retire the crystal mainframes when this line runs."
   ],
   "quest.0000000000A9100A.quest_desc": [
@@ -42,7 +42,7 @@
     "Every UV hatch adds 40,000,000 EU. The metal you are after starts at 600,000,000, so put at least 15 hatches on the ring."
   ],
   "quest.0000000000A91007.quest_desc": [
-    "Two steps in the new ring: plutonium 241 and hydrogen make americium plasma, then that plasma and naquadria make liquid amprosium.",
+    "Two steps in the new ring: plutonium-241 and hydrogen make americium plasma, then that plasma and naquadria make liquid amprosium.",
     "UHV hulls, elevator cables and gravi-stars all wait for it."
   ],
   "quest.0000000000A91008.title": "Gravi-stars",
@@ -66,7 +66,7 @@
   "quest.0000000000A91012.title": "Circuits by the line",
   "quest.0000000000A91012.quest_desc": [
     "All bioware circuits come from this line. You cannot scan its robot yet, so the data center has to work through the full 1,536,000 CWU.",
-    "Two metals are new. Mithril comes from berkelium and potassium in the big ring. Fluxed Electrum needs Astral Silver, which comes from the magic side: a Celestial Condenser makes it from plain silver."
+    "Two metals are new. Mithril comes from berkelium and potassium in the big ring. Fluxed electrum needs astral silver, which comes from the magic side: a Celestial Condenser makes it from plain silver."
   ],
   "quest.0000000000A91013.quest_desc": [
     "It prints bioware and later circuit boards. The controller takes four Chemical Plants, four UV circuit assemblers, 16 UHV circuits and two swarms each of iridium and silver.",
@@ -99,7 +99,7 @@
   ],
   "quest.0000000000A91019.title": "Computing in bulk",
   "quest.0000000000A91019.quest_desc": [
-    "Four advanced components, two UV field generators and four Data Modules become one NICH component with 64 CWU/t. Pair every one with a NICH cooler.",
+    "Four advanced components, two UV field generators and four data modules become one NICH component with 64 CWU/t. Pair every one with a NICH cooler.",
     "A Network Switch joins several arrays into one supply. Each array needs a bridge component before the switch accepts it."
   ],
   "quest.0000000000A9101B.quest_desc": [
@@ -107,12 +107,12 @@
   ],
   "quest.0000000000A9100B.title": "Fuel from a star",
   "quest.0000000000A9100B.quest_desc": [
-    "Scan Stellar Energy Rocket Fuel. The research also takes 180 interstellar engineering points, and surveying everything up to Ganymede plus two tier 6 worlds is enough.",
+    "Scan stellar energy rocket fuel. The research also takes 180 interstellar engineering points, and surveying everything up to Ganymede plus two tier 6 worlds is enough.",
     "Glacio has ostrum, celestine, zircon, lithium, tungsten and platinum. Survey its Monazite Gravel deposits for traces of Force."
   ],
   "quest.0000000000A9100C.title": "Standing on the Sun",
   "quest.0000000000A9100C.quest_desc": [
-    "The rocket needs the shield, made at 491,520 EU/t, and you need a charged Quark-Matter chestplate. The heat drains 2,048 EU a second from it.",
+    "The rocket needs the shield, made at 491,520 EU/t, and you need a charged Quark-Matter chestplate. The heat drains 102.4 EU/t from it.",
     "Drill here for primordial helium and iron plasma. Solar stations work day and night as long as nothing covers their roof."
   ],
   "quest.0000000000A9100D.title": "A station in orbit",
@@ -131,6 +131,6 @@
   ],
   "quest.0000000000A91020.quest_desc": [
     "Nine amprosium plates, two europium cables and two PBI sheets.",
-    "UHV is 2,097,152 V. A single amp takes the whole output of a Large Naquadah Reactor, so build more power first."
+    "UHV is 2,097,152 V. 1 A takes the whole output of a Large Naquadah Reactor, so build more power first."
   ]
 }

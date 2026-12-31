@@ -111,7 +111,8 @@ public final class RecipeDetails {
         var description = tip(pulse.description());
         description.addLine(Text.comp(label("pulse_cost")));
         var caption = label(fluid ? "pulse_fluid" : "pulse_item",
-                fluid ? pulse.fluid().getAmount() : pulse.item().getCount(), pulse.frequency());
+                FormattingUtil.formatNumbers(fluid ? pulse.fluid().getAmount() : pulse.item().getCount()),
+                        FormattingUtil.formatNumbers(pulse.frequency()));
         widget.textComponents.child(line(RecipeMark.RESONANCE, caption, 122).child(ingredient).tooltip(description));
     }
 

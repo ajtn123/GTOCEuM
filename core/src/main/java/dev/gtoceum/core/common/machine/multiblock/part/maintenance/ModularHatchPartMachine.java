@@ -16,6 +16,7 @@ import com.gregtechceu.gtceu.api.transfer.item.CustomItemStackHandler;
 import com.gregtechceu.gtceu.common.machine.trait.CleanroomProviderTrait;
 import com.gregtechceu.gtceu.common.machine.trait.CleanroomReceiverTrait;
 import com.gregtechceu.gtceu.utils.ExtendedUseOnContext;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
@@ -260,7 +261,7 @@ public final class ModularHatchPartMachine extends ACMHatchPartMachine implement
     // Window
 
     private static Component line(String label, Component value) {
-        return Component.translatable(label).append(": ").append(value);
+        return FormattingUtil.labeled(label, value);
     }
 
     private Component gravityReadout() {
@@ -290,7 +291,7 @@ public final class ModularHatchPartMachine extends ACMHatchPartMachine implement
         // A module's setting takes the place of its readout, which keeps the window short enough for small screens
         column.collapseDisabledChildren();
         column.child(SyncedText.line(sync, "temperature", () -> has(HEATER) ? null : line(KEY + "temperature",
-                Component.literal(Math.max(AMBIENT, temperature()) + " K"))));
+                Component.literal(FormattingUtil.formatNumbers(Math.max(AMBIENT, temperature())) + " K"))));
         setting(column, sync, HEATER, () -> kelvin, this::setTemperature, MIN_TEMPERATURE, MAX_TEMPERATURE);
         column.child(SyncedText.line(sync, "gravity", () -> controlsGravity() ? null :
                 line(READ_GRAVITY, gravityReadout())));

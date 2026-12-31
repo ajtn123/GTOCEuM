@@ -5,7 +5,7 @@ quests:
     title: "Tech VII: Ludicrous voltage"
     A71001:
       quest_desc:
-        - Six high-speed steel G, two iridium and one osmium. It smelts at 5000 K and cools in liquid helium.
+        - Six HSS-G, two iridium and one osmium. It smelts at 5000 K and cools in liquid helium.
         - Every LuV component has a shell of it. Bend the plates and join them in a laser welder, or melt the steel into a 3D printer later.
     A71002:
       quest_desc:
@@ -23,7 +23,7 @@ quests:
     A71008:
       title: LuV energy hatches
       quest_desc:
-        - Each hatch takes two HPIC chips, a LuV pump, a 10K coolant cell, two voltage coils and 6000 mB of sodium potassium.
+        - Each hatch takes two HPIC chips, a LuV pump, a 10k coolant cell, two voltage coils and 6000 mB of sodium potassium.
         - The coils are samarium magnets in fine osmiridium wire. Osmiridium is three iridium to one osmium.
     A71009:
       quest_desc:
@@ -72,7 +72,7 @@ quests:
       title: Coils for a small sun
       quest_desc:
         - Each coil block takes 32 2x superconductor wires and 3456 mB of liquid trinium.
-        - Scan the superconductor, a uranium 238 stainless steel target and then a coil block to unlock the fusion reactor. The target comes out of the physical vapor deposition machine.
+        - Scan the superconductor, a uranium-238 stainless steel target and then a coil block to unlock the fusion reactor. The target comes out of the physical vapor deposition machine.
     A7100C:
       quest_desc:
         - Recipes need a large charge before the first run. Every LuV energy hatch adds 10000000 EU to the buffer, up to 160000000 with 16 hatches.
@@ -85,7 +85,7 @@ quests:
     A71010:
       title: Power by laser
       quest_desc:
-        - Scan a laser pipe to unlock it. The Active Transformer joins ordinary hatches and laser hatches, and one pipe carries any number of amps in a straight line without loss.
+        - Scan a laser pipe to unlock it. The Active Transformer joins ordinary hatches and laser hatches, and one pipe carries any amperage in a straight line without loss.
         - Laser pipes do not bend. Where you need a corner, place another transformer.
     A71011:
       quest_desc:
@@ -102,7 +102,7 @@ quests:
         - Move your extractors, wiremills and benders in here and take the old rows apart.
     A71014:
       quest_desc:
-        - The third step of the water line. Feed it poly aluminium chloride in amounts that divide evenly by 100000 mB, since every full 100000 mB adds 10% to the success rate and leftovers reduce it.
+        - The third step of the water line. Feed it polyaluminium chloride in amounts that divide evenly by 100000 mB, since every full 100000 mB adds 10% to the success rate and leftovers reduce it.
         - Ozonation comes before it and makes the grade 2 water it needs.
     A71015:
       quest_desc:

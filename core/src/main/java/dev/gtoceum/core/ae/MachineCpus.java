@@ -21,6 +21,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 /** One interface per controller. A face-connected bank replaces the old fixed multiblock footprint. */
 final class MachineCpus implements ICraftingCpuProvider {
     private final NetworkMachine host;
@@ -161,7 +163,8 @@ final class MachineCpus implements ICraftingCpuProvider {
     void describe(ServerPlayer player) {
         refresh();
         if (specs.threads() == 0) TerminalAction.tell(player, "structure");
-        else TerminalAction.tell(player, "cpu", specs.bytes(), specs.processors() + 1, specs.threads(),
+        else TerminalAction.tell(player, "cpu", formatNumbers(specs.bytes()), formatNumbers(specs.processors() + 1),
+                formatNumbers(specs.threads()),
                 cpus.stream().filter(ManagedCpu::isBusy).count());
     }
 }

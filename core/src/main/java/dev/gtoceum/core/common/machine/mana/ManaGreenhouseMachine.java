@@ -22,6 +22,8 @@ import net.minecraft.network.chat.Component;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 /** Runs energy recipes on mana, 1 mana for each EU. Overclocking only spends the same mana sooner. */
 public final class ManaGreenhouseMachine extends NoEnergyMultiblockMachine {
     public static final RecipeModifier ON_MANA = (machine, recipe) -> {
@@ -30,7 +32,8 @@ public final class ManaGreenhouseMachine extends NoEnergyMultiblockMachine {
         if (energy <= 0) return ModifierFunction.IDENTITY;
         long rate = ManaHatches.rate(ManaHatches.inputs(greenhouse));
         if (energy > rate) {
-            return ModifierFunction.cancel(Component.translatable("gtoceum_core.machine.mana_greenhouse.rate", energy, rate));
+            return ModifierFunction.cancel(Component.translatable("gtoceum_core.machine.mana_greenhouse.rate",
+                    formatNumbers(energy), formatNumbers(rate)));
         }
         int hatch = greenhouse.getParallelHatch().map(part -> part.getCurrentParallel()).orElse(1);
         int limit = (int) Math.min(hatch, rate / energy);

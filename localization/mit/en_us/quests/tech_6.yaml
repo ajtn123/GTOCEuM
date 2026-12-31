@@ -27,8 +27,8 @@ quests:
         - Both need iridium rods. Iridium smelts at 4500 K, exactly what RTM alloy coils allow, and draws 7680 EU/t.
     A61005:
       quest_desc:
-        - High-speed steel wire on tungsten carbide foil and mica, bound with 144 mB of liquid tungsten at 7680 EU/t.
-        - The limit rises to 5400 K. High-speed steel S and naquadah smelt at 5000 K, the superconductor of IV field generators at 5200 K.
+        - HSS-G wire on tungsten carbide foil and mica, bound with 144 mB of liquid tungsten at 7680 EU/t.
+        - The limit rises to 5400 K. HSS-S and naquadah smelt at 5000 K, the superconductor of IV field generators at 5200 K.
     A61006:
       quest_desc:
         - A quantum star, two double tungsten steel plates, two IV circuits and four 4x samarium iron arsenic oxide wires. That superconductor smelts at 5200 K and cools in liquid helium.
@@ -78,14 +78,14 @@ quests:
       title: Show it to the scanner
       quest_desc:
         - Three cheap scans open the next doors. The Data Access Hatch unlocks the Data Bank, the IV energy hatch unlocks LuV hatches and a Computer Monitor unlocks computation.
-        - Scan each new machine once as you build it. Repeats of the same material earn only a sixteenth.
+        - Scan each new machine once as you build it. Repeats of the same material earn only 1/16 of the points.
     A6100F:
       quest_desc:
         - The End has naquadah ore. Smelt the dust at 5000 K and 7680 EU/t, and cool each ingot in 500 mB of liquid helium. Half of the helium comes back.
         - Naquadah wafers yield 4 MPIC wafers each, and the next coils are made of it.
     A61010:
       quest_desc:
-        - It runs 64 smelts at once in half the time, as long as liquid blaze flows in. At IV it drinks 80 mB a second.
+        - It runs 64 smelts at once in half the time, as long as liquid blaze flows in. At IV it uses 4 mB/t.
         - Four IV field generators are a lot to pay. High-speed steel and naquadah by the stack pay them back.
     A61011:
       quest_desc:
@@ -102,7 +102,7 @@ quests:
         - It suits every machine that has no large version yet.
     A61014:
       quest_desc:
-        - Lapotronic capacitors inside a palladium shell hold the reserve of a whole factory. Its hatches come in 16 and 64 amps.
+        - Lapotronic capacitors inside a palladium shell hold the reserve of a whole factory. Its hatches come in 16 A and 64 A.
         - If your power already travels through the ME network, enlarge the ME Energy Storage Array instead.
     A61015:
       title: Ceres
@@ -120,12 +120,12 @@ quests:
         - The controller takes an EV alloy smelter and four tantalum carbide plates, smelted at 4120 K.
     A61018:
       quest_desc:
-        - High octane gasoline or diesel gives 8192 EU/t here. With a 4 A dynamo hatch and 80 mB of liquid oxygen a second it gives 32768 EU/t.
+        - High octane gasoline or diesel gives 8192 EU/t here. With a 4 A dynamo hatch and 4 mB/t of liquid oxygen it gives 32768 EU/t.
         - One engine runs the whole assembly line. Reserve the other power sources for coils and fusion.
     A61019:
       quest_desc:
         - Nine plates of rhodium-plated palladium, two niobium titanium cables and two PTFE sheets. Mix three palladium with one rhodium at 7680 EU/t.
-        - Ludicrous voltage is 32768 V. High-speed steel S and samarium magnets are the next materials your line will ask for.
+        - Ludicrous voltage is 32768 V. HSS-S and samarium magnets are the next materials your line will ask for.
     A6101A:
       quest_desc:
         - Fuel components inside set how many rods burn at once, but they run hotter when they touch each other. Cooling components only count where they touch fuel.

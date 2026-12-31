@@ -26,6 +26,8 @@ import top.theillusivec4.curios.api.CuriosApi;
 import java.util.List;
 import java.util.UUID;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 /** Spends XP on one more permanent Curios slot. The item is not used up. */
 public final class SlotEnhancerItem extends Item {
     public static final int XP_PER_SLOT = 2000;
@@ -56,7 +58,7 @@ public final class SlotEnhancerItem extends Item {
             CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putInt(SELECTED, next));
             int count = Slots.count(user, SLOTS.get(next));
             user.sendOverlayMessage(Component.translatable("gtoceum_core.slot_enhancer.selected",
-                    slotName(SLOTS.get(next)), count, count * XP_PER_SLOT));
+                    slotName(SLOTS.get(next)), count, formatNumbers(count * XP_PER_SLOT)));
             return InteractionResult.SUCCESS;
         }
         var slot = SLOTS.get(selected(stack));
@@ -64,7 +66,8 @@ public final class SlotEnhancerItem extends Item {
         int cost = count * XP_PER_SLOT, xp = experience(user);
         if (count == 0 || xp < cost) {
             user.sendOverlayMessage(count == 0 ? Component.translatable("gtoceum_core.slot_enhancer.no_slot", slotName(slot))
-                    : Component.translatable("gtoceum_core.slot_enhancer.needs_xp", cost, xp));
+                    : Component.translatable("gtoceum_core.slot_enhancer.needs_xp", formatNumbers(cost),
+                    formatNumbers(xp)));
             return InteractionResult.FAIL;
         }
         user.giveExperiencePoints(-cost);

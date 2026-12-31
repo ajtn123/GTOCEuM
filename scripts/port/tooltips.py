@@ -10,8 +10,8 @@ import functools
 import json
 import re
 
-from port import translations
-from port.java import Source, split_args
+from port import style, translations
+from port.java import Source, add_import, split_args
 from workspace import write_changed
 
 NAMESPACE = 'gtoceum_tooltips'
@@ -46,6 +46,14 @@ VALUES = {
     'SteamCrackingPerformance.efficiencyPercent(batches)': '95',
     'GTORules.SCAN_DURATION.get() / 20': '15',
     'GTORules.ENERGY_DATA_WARMUP.get() / 20': '45',
+}
+# A number that a text gets, where GTOCore passes it as text or without GTOTips, which writes it as 1,024
+NUMBERS = {
+    'Capacity(String capacity)': 'Capacity(long capacity)',
+    'Tx.white(Tx.lit(capacity))': 'Tx.white(ElectricText.energy(capacity))',
+    'ComponentSlang.Capacity(String.valueOf(euCapacity))': 'ComponentSlang.Capacity(euCapacity)',
+    'Component.translatable("gtceu.machine.fusion_reactor.capacity", eut)':
+        't.tr("gtceu.machine.fusion_reactor.capacity", eut)',
 }
 
 CHANGES = [
@@ -157,7 +165,7 @@ class Wording:
         if stale := self.changes.keys() - self.applied:
             raise ValueError(f'The YAML names lines GTOCore no longer has: {sorted(stale)}')
         for index, locale in enumerate(('en_us', 'zh_cn')):
-            data = {key: self.texts[key][index] for key in sorted(used, key=natural)}
+            data = {key: style.styled(locale, key, self.texts[key][index]) for key in sorted(used, key=natural)}
             write_changed(self.folder / f'{locale}.json', json.dumps(data, indent=2, ensure_ascii=False) + '\n')
 
 
@@ -209,6 +217,10 @@ def translation(source, text, wording):
         return story + next((name for start, name in reversed(prefixes) if start < pos), 'general')
 
     text = wording.convert(text, scope_of)
+    # GTOCore states an hour's lubricant. The engines take a thousandth of it every 72 ticks.
+    text = text.replace('use_smb_lubricant_per_hour", cnt)', 'use_smb_lubricant_per_hour", cnt / 1000)')
+    for old, new in NUMBERS.items():
+        text = text.replace(old, new)
     text = re.sub(r'\bof\("[a-z0-9_]+", ', 'of(', text)
     text = re.sub(r'\bof\(prefix, ', 'of(', text)
     # GTOCore builds a key from the texts here; the port passes the key.
@@ -224,7 +236,15 @@ def inline(text, wording):
     text = re.sub(r'\.attribute\(\s*GTOAttributes\.ORDER_\w+,\s*', '.tips(', text)
     ported = re.sub(r'\bGTOAttributes\.([A-Z_]+)\b', r'StatKind.\1', text)
     ported = re.sub(r'Tips\.energy\((StatKind\.\w+, [^\n]*), \w+\)\)(?=\n)', r'Tips.stat(\1))', ported)
-    return ported
+    # GregTech's texts have the unit, and the name of the voltage as a second value.
+    call, value = r'(Component\.translatable\("gtceu\.[\w.]+", )', r'((?:[^(),]|\([^()]*\))+)'
+    fixed = re.sub(rf'{call}ElectricText\.(?:power|amps)\({value}\)\)', r'\1FormattingUtil.formatNumbers(\2))', ported)
+    fixed = re.sub(rf'{call}ElectricText\.voltage\({value}, {value}\)\)',
+                   r'\1FormattingUtil.formatNumbers(\2), GTValues.VNF[\3])', fixed)
+    if fixed != ported:
+        for name in ('com.gregtechceu.gtceu.api.GTValues', 'com.gregtechceu.gtceu.utils.FormattingUtil'):
+            fixed = add_import(fixed, name)
+    return fixed
 
 
 def members(text):

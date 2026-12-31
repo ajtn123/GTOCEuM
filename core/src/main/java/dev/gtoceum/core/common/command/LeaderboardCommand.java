@@ -44,8 +44,8 @@ public final class LeaderboardCommand {
     private static int show(CommandContext<CommandSourceStack> context, Leaderboard board, int page, int sub) {
         var source = context.getSource();
         var title = Component.empty().append(board.title());
-        if (!board.pages().isEmpty()) title.append(" - ").append(board.pages().get(page - 1));
-        if (!board.subs().isEmpty()) title.append(" - ").append(board.subs().get(sub - 1));
+        if (!board.pages().isEmpty()) title.append(" · ").append(board.pages().get(page - 1));
+        if (!board.subs().isEmpty()) title.append(" · ").append(board.subs().get(sub - 1));
         source.sendSuccess(() -> title, false);
         var rows = board.rows(GameRecords.get(source.getServer()), page - 1, sub - 1);
         if (rows.isEmpty()) {
@@ -64,7 +64,7 @@ public final class LeaderboardCommand {
     private static Component line(List<Component> cells) {
         var line = Component.empty();
         for (int i = 0; i < cells.size(); i++) {
-            if (i > 0) line.append(" | ");
+            if (i > 0) line.append(" · ");
             line.append(cells.get(i));
         }
         return line;

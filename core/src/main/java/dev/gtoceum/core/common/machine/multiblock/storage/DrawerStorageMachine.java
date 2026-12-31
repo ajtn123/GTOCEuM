@@ -23,6 +23,8 @@ import net.minecraft.world.InteractionResult;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 public final class DrawerStorageMachine extends MultiblockMEStorageMachine {
     private final List<ISubscription> listeners = new ArrayList<>();
     private final Bank items = new Bank();
@@ -130,8 +132,10 @@ public final class DrawerStorageMachine extends MultiblockMEStorageMachine {
                 limit(true, 0);
             }
             player.sendOverlayMessage(Component.translatable("gtoceum_core.drawer.status",
-                    usedTypes(false), items.types(itemLimit), items.perType(itemLimit, casingFactor),
-                    usedTypes(true), fluids.types(fluidLimit), fluids.perType(fluidLimit, casingFactor)));
+                    usedTypes(false), formatNumbers(items.types(itemLimit)),
+                            formatNumbers(items.perType(itemLimit, casingFactor)),
+                    usedTypes(true), formatNumbers(fluids.types(fluidLimit)),
+                            formatNumbers(fluids.perType(fluidLimit, casingFactor))));
         }
         return InteractionResult.SUCCESS;
     }

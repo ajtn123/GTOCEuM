@@ -14,6 +14,7 @@ import com.gregtechceu.gtceu.api.misc.EnergyContainerList;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.gregtechceu.gtceu.utils.GTUtil;
 import cc.aoii.chemistry.electrochemistry.IonMembrane;
 import dev.gtoceum.core.api.machine.multiblock.IOwnRecipeModifier;
@@ -72,8 +73,8 @@ public final class FlowFuelCellGenerator extends ElectrochemicalMachine implemen
             var membrane = dischargeMembrane();
             long rate = recipe.getOutputEUt().getTotalEU();
             if (membrane == null) {
-                return ModifierFunction.cancel(Component.translatable("gtceu.recipe_logic.insufficient_in")
-                        .append(" — ").append(Component.translatable("block.gregtech_chemistry.semipermeable_membrane_hatch")));
+                return ModifierFunction.cancel(FormattingUtil.labeled("gtceu.recipe_logic.insufficient_in",
+                        Component.translatable("block.gregtech_chemistry.semipermeable_membrane_hatch")));
             }
             if (rate <= 0) return ModifierFunction.cancel(Component.translatable("gtceu.recipe_logic.insufficient_fuel"));
             cap = FlowCells.dischargeLimit(getMaxVoltage(), rate, membrane.fuelcellParallel(), hatch.remaining(membrane));

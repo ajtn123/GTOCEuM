@@ -89,7 +89,7 @@ public abstract class GameMachine extends MetaMachine implements IMuiMachine, Ga
     /** The game day and time of a record. */
     static Component day(long time) {
         long hour = time % 24000;
-        return text("day", time / 24000 + 1, "%02d:%02d".formatted(hour / 1000, hour % 1000 * 60 / 1000));
+        return text("day", number(time / 24000 + 1), "%02d:%02d".formatted(hour / 1000, hour % 1000 * 60 / 1000));
     }
 
     // Balance

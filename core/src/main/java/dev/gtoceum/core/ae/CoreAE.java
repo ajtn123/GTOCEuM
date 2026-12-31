@@ -129,7 +129,7 @@ public final class CoreAE {
         appeng.api.config.PowerUnit.setFePerEu(() -> com.gregtechceu.gtceu.api.capability.compat.FeCompat.ratio(false));
         // The upstream AE2 fallback lacks the brushable block needed by the Ancient World.
         bus.addListener((AddPackFindersEvent event) -> event.addPackFinders(id("ae_progression"),
-                PackType.SERVER_DATA, Component.literal("GTOCEuM AE2"), PackSource.BUILT_IN, true, Pack.Position.TOP));
+                PackType.SERVER_DATA, Component.translatable("pack.gtoceum_core.ae2"), PackSource.BUILT_IN, true, Pack.Position.TOP));
         AncientDeposit.register(bus, AncientWorld.DIMENSION,
                 () -> AEBlocks.SKY_STONE_BLOCK.block(), () -> AEBlocks.SUSPICIOUS_SKY_STONE.block());
         ITEMS.registerSimpleBlockItem(REACTOR);

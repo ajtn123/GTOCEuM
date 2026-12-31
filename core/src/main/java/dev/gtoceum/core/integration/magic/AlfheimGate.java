@@ -29,6 +29,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 /**
  * Opens a gate to Alfheim when a machine stands where the Alfheim Portal block does in Botania's frame. It draws on
  * the machine's mana and on the pools under nearby Natura Pylons. Loaded only with Masterful Botany installed.
@@ -41,7 +43,8 @@ public final class AlfheimGate extends MachineTrait {
         OFF, WRONG_WORLD, DISABLED, NO_FRAME, NO_MANA, OPEN;
 
         public Component text(long available) {
-            return Component.translatable("gtoceum_core.alfheim.gate." + name().toLowerCase(Locale.ROOT), available, OPENING);
+            return Component.translatable("gtoceum_core.alfheim.gate." + name().toLowerCase(Locale.ROOT),
+                    formatNumbers(available), formatNumbers(OPENING));
         }
     }
 

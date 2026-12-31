@@ -100,7 +100,7 @@ public final class MultiBlockD {
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.COSMOS_SIMULATION_RECIPES)
             .tips(GTOMachineTooltips.EyeOfHarmonyTooltips)
-            .fromSourceTooltips("GregTech: New Horizon")
+            .fromSourceTooltips("GregTech: New Horizons")
             .block(GTBlocks.HIGH_POWER_CASING)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("eye_of_harmony").build())
@@ -475,7 +475,7 @@ public final class MultiBlockD {
             .tips(Tips.bonus(GTOTips.global("gtoceum_tooltips.common.the_number_of_nano_swarms_in")),
                     Tips.formula(GTOTips.global("gtoceum_tooltips.common.formula_number_of_nano_swarms_2")))
             .laserTooltips()
-            .fromSourceTooltips("GregTech: New Horizon")
+            .fromSourceTooltips("GregTech: New Horizons")
             .block(GTOBlocks.NAQUADAH_ALLOY_CASING)
             .structure(NanoForgeMachine::structure)
             .workableCasingRenderer(GtoceumCore.id("block/casings/hyper_mechanical_casing"), GTCEu.id("block/multiblock/gcym/large_assembler"))
@@ -487,7 +487,7 @@ public final class MultiBlockD {
             .tips(GTOMachineStories.IsaMillTooltips)
             .perfectOCTooltips()
             .perfectOverclock()
-            .fromSourceTooltips("GregTech: New Horizon")
+            .fromSourceTooltips("GregTech: New Horizons")
             .block(GTOBlocks.INCONEL_625_CASING)
             .structure(definition -> Structure
                     .root(MultiBlockFileReader.piece("isa_mill").build())
@@ -513,7 +513,7 @@ public final class MultiBlockD {
             .tips(GTOMachineStories.NeutronActivatorTooltips)
             .tips(GTOMachineTooltips.NeutronActivatorTooltips)
             .parallelizableTooltips()
-            .fromSourceTooltips("GregTech: New Horizon")
+            .fromSourceTooltips("GregTech: New Horizons")
             .recipeTypes(GTORecipeTypes.NEUTRON_ACTIVATOR_RECIPES)
             .block(GTBlocks.CASING_STAINLESS_CLEAN)
             .structure(definition -> {
@@ -973,7 +973,7 @@ public final class MultiBlockD {
     public static final MachineEntry<MultiblockMachineDefinition> GOD_FORGE = multiblock("god_forge", "诸神之锻炉", GodForgeMachine::new)
             .nonYAxisRotation()
             .recipeTypes(GTRecipeTypes.DUMMY_RECIPES)
-            .fromSourceTooltips("GregTech: New Horizon")
+            .fromSourceTooltips("GregTech: New Horizons")
             .block(GTOBlocks.TRANSCENDENTALLY_AMPLIFIED_MAGNETIC_CONFINEMENT_CASING)
             .structure(GodForgeMachine::getStructure)
             .workableCasingRenderer(GtoceumCore.id("block/transcendentally_amplified_magnetic_confinement_casing"), GTCEu.id("block/multiblock/fusion_reactor")).effect("god_forge")

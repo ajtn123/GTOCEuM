@@ -7,6 +7,7 @@
 # port-lang replaces these words in the names of GTOCore's wireless machines.
 _templates:
   wireless_replacements:
+    Wireless Energy Tower: ME Energy Array
     Wireless Energy: ME Energy
     Wireless Dynamo: ME Dynamo
 
@@ -18,14 +19,14 @@ block:
     exp_obelisk: Experience Obelisk
     village_trading_station: Village Trading Station
     virtual_coin_miner: Virtual Coin Miner
-    lv_trading_station: Pan-Galactic Greg Technology Trading Station Tier 1
-    mv_trading_station: Pan-Galactic Greg Technology Trading Station Tier 2
-    hv_trading_station: Pan-Galactic Greg Technology Trading Station Tier 3
-    ev_trading_station: Pan-Galactic Greg Technology Trading Station Tier 4
-    iv_trading_station: Pan-Galactic Greg Technology Trading Station Tier 5
-    luv_trading_station: Pan-Galactic Greg Technology Trading Station Tier 6
-    zpm_trading_station: Pan-Galactic Greg Technology Trading Station Tier 7
-    uv_trading_station: Pan-Galactic Greg Technology Trading Station Tier 8
+    lv_trading_station: LV Pan-Galactic Greg Technology Trading Station
+    mv_trading_station: MV Pan-Galactic Greg Technology Trading Station
+    hv_trading_station: HV Pan-Galactic Greg Technology Trading Station
+    ev_trading_station: EV Pan-Galactic Greg Technology Trading Station
+    iv_trading_station: IV Pan-Galactic Greg Technology Trading Station
+    luv_trading_station: LuV Pan-Galactic Greg Technology Trading Station
+    zpm_trading_station: ZPM Pan-Galactic Greg Technology Trading Station
+    uv_trading_station: UV Pan-Galactic Greg Technology Trading Station
     slot_machine: Slot Machine
     wide_slot_machine: Wide Slot Machine
     just_get_10_game_machine: Just Get UHV Game Machine
@@ -83,7 +84,7 @@ block:
     molecular_assembly_factory_pattern_hatch: Molecular Assembly Factory Pattern Hatch
     molecular_assembly_factory_pull_pattern_hatch: Molecular Assembly Factory Pull Pattern Hatch
     me_wireless_connection_machine: ME Wireless Connection Machine
-    me_craft_pattern_part_machine: ME Craft Pattern Hatch
+    me_craft_pattern_part_machine: ME Crafting Pattern Hatch
     me_disk_box: ME Disk Box
     me_disk_storage: ME Disk Storage
     me_interface_ii: ME Interface II
@@ -95,12 +96,12 @@ block:
     me_wildcard_pattern_buffer_v2: ME Wildcard Pattern Buffer
     infinite_resource_provider: Infinite Resource Provider
     me_big_storage_access_hatch: ME Big Storage Access Hatch
-    me_configurable_storage_access_hatch: Configurable Storage Access Hatch
+    me_configurable_storage_access_hatch: ME Configurable Storage Access Hatch
     me_energy_access_hatch: ME Energy Access Hatch
     me_energy_substation: ME Energy Substation
     me_export_buffer_v2: ME Export Buffer
-    me_extend_pattern_buffer_ultra_v2: ME Extend Pattern Buffer Ultra
-    me_extend_pattern_buffer_v2: ME Extend Pattern Buffer
+    me_extend_pattern_buffer_ultra_v2: ME Extended Pattern Buffer Ultra
+    me_extend_pattern_buffer_v2: ME Extended Pattern Buffer
     me_input_buffer_part_machine_v2: ME Pattern-Configurable Input Buffer
     me_io_storage_access_hatch: ME IO Port Hatch
     me_muffler_hatch_v2: ME Muffler Hatch
@@ -108,13 +109,13 @@ block:
     me_requestable_input_hatch_machine_v2: ME Requestable Input Hatch
     me_tag_filter_input_bus_v2: ME Tag Filter Input Bus
     me_tag_filter_input_hatch_v2: ME Tag Filter Input Hatch
-    me_tag_filter_stock_bus_v2: ME Tag Filter Stock Bus
-    me_tag_filter_stock_hatch_v2: ME Tag Filter Stock Hatch
+    me_tag_filter_stock_bus_v2: ME Tag Filter Stocking Input Bus
+    me_tag_filter_stock_hatch_v2: ME Tag Filter Stocking Input Hatch
     me_void_box: ME Void Box
     quest_ae_detector: ME Quest Detector
-    mega_se_assembler: Mega Space Elevator Assembler
+    mega_se_assembler: Mega Space Elevator Assembler Module
     mega_se_assembly_line: Mega Space Elevator Assembly Line
-    mega_se_mining: Mega Space Elevator Mining
+    mega_se_mining: Mega Space Elevator Resource Collection Module
     opv_parallel_hatch: OpV Parallel Control Hatch
     road_of_heaven: Road Of Heaven
     stellar_computing_components: Stellar Computing Components
@@ -133,6 +134,206 @@ block:
     uhv_parallel_hatch: UHV Parallel Control Hatch
     uiv_parallel_hatch: UIV Parallel Control Hatch
     uxv_parallel_hatch: UXV Parallel Control Hatch
+    abs_black_casing: Black ABS Casing
+    abs_blue_casing: Blue ABS Casing
+    abs_brown_casing: Brown ABS Casing
+    abs_cyan_casing: Cyan ABS Casing
+    abs_green_casing: Green ABS Casing
+    abs_grey_casing: Gray ABS Casing
+    abs_light_bull_casing: Light Blue ABS Casing
+    abs_light_grey_casing: Light Gray ABS Casing
+    abs_lime_casing: Lime ABS Casing
+    abs_magenta_casing: Magenta ABS Casing
+    abs_orange_casing: Orange ABS Casing
+    abs_pink_casing: Pink ABS Casing
+    abs_purple_casing: Purple ABS Casing
+    abs_red_casing: Red ABS Casing
+    abs_white_casing: White ABS Casing
+    abs_yellow_casing: Yellow ABS Casing
+    abyssalalloy_coil_block: Abyssal Alloy Coil Block
+    accelerator_rf_chamber_casing_luv: LuV Accelerator RF Chamber Casing
+    accelerator_rf_chamber_casing_uhv: UHV Accelerator RF Chamber Casing
+    accelerator_rf_chamber_casing_uv: UV Accelerator RF Chamber Casing
+    accelerator_rf_chamber_casing_zpm: ZPM Accelerator RF Chamber Casing
+    advanced_cooler: Advanced Cooler
+    aggregatione_core: Aggregation Core
+    analyze_holder: Analysis Holder
+    annihilate_core: Annihilation Core
+    biochemical_extraction: Biochemical Extractor
+    biochemical_reaction: Biochemical Reaction Chamber
+    boss_summoner: Boss Summoner
+    ceres_grunt: Ceres Regolith
+    chain_command_block_broken: Nearly Broken Chain Command Block
+    chemical_vapor_deposition: Chemical Vapor Deposition System
+    command_block_broken: Nearly Broken Command Block
+    component_assembly_line_casing_ev: EV Component Assembly Line Casing
+    component_assembly_line_casing_hv: HV Component Assembly Line Casing
+    component_assembly_line_casing_iv: IV Component Assembly Line Casing
+    component_assembly_line_casing_luv: LuV Component Assembly Line Casing
+    component_assembly_line_casing_lv: LV Component Assembly Line Casing
+    component_assembly_line_casing_max: MAX Component Assembly Line Casing
+    component_assembly_line_casing_mv: MV Component Assembly Line Casing
+    component_assembly_line_casing_opv: OpV Component Assembly Line Casing
+    component_assembly_line_casing_uev: UEV Component Assembly Line Casing
+    component_assembly_line_casing_uhv: UHV Component Assembly Line Casing
+    component_assembly_line_casing_uiv: UIV Component Assembly Line Casing
+    component_assembly_line_casing_uv: UV Component Assembly Line Casing
+    component_assembly_line_casing_uxv: UXV Component Assembly Line Casing
+    component_assembly_line_casing_zpm: ZPM Component Assembly Line Casing
+    coolant_pip_casing: Coolant Pipe Casing
+    cooler: Cooler
+    create_casing: Creation Casing
+    create_hpca_component: Creative HPCA Component
+    data_generate_holder: Data Generation Holder
+    disassembly: Disassembler
+    electric_cooking: Electric Cooking Pot
+    element_copying: Element Copier
+    enhance_hyper_mechanical_casing: Enhanced Hyper Machine Casing
+    ev_cluster: §5Advanced Cluster Mill III§r
+    ev_rolling: §5Advanced Rolling Mill III§r
+    ganymede_grunt: Ganymede Regolith
+    gas_mega_turbine: Mega Gas Turbine
+    hastelloy_n_75_casing: Hastelloy N75 Casing
+    hastelloy_n_75_gearbox: Hastelloy N75 Gearbox
+    hastelloy_n_75_pipe: Hastelloy N75 Pipe
+    heavy_rolling: Heavy Rolling Mill
+    hv_cluster: §6Advanced Cluster Mill II§r
+    hv_digital_miner: §6Advanced Digital Miner II§r
+    hv_rolling: §6Advanced Rolling Mill II§r
+    hv_semi_fluid: §6Advanced Semi Fluid Generator II§r
+    integral_framework_ev: EV Integral Framework
+    integral_framework_hv: HV Integral Framework
+    integral_framework_iv: IV Integral Framework
+    integral_framework_luv: LuV Integral Framework
+    integral_framework_lv: LV Integral Framework
+    integral_framework_max: MAX Integral Framework
+    integral_framework_mv: MV Integral Framework
+    integral_framework_opv: OpV Integral Framework
+    integral_framework_uev: UEV Integral Framework
+    integral_framework_uhv: UHV Integral Framework
+    integral_framework_uiv: UIV Integral Framework
+    integral_framework_ulv: ULV Integral Framework
+    integral_framework_uv: UV Integral Framework
+    integral_framework_uxv: UXV Integral Framework
+    integral_framework_zpm: ZPM Integral Framework
+    iv_cluster: §9Elite Cluster Mill§r
+    iv_rolling: §9Elite Rolling Mill§r
+    kerr_newman_homogenizer: Kerr-Newman Homogenizer
+    large_laser_welder: Large Laser Welder
+    large_rolling: Large Rolling Mill
+    law_cleaning_maintenance_hatch: Absolute Clean Maintenance Hatch
+    law_filter_casing: Absolute Clean Filter Casing
+    low_temperature_fuel_pip: Low Temperature Fuel Pipe Casing
+    luv_cluster: §dElite Cluster Mill II§r
+    luv_mana_extract_hatch: Magister Mana Extract Hatch
+    luv_mana_input_hatch: Magister Mana Input Hatch
+    luv_mana_machine_hull: Magister Mana Machine Hull
+    luv_mana_output_hatch: Magister Mana Output Hatch
+    luv_rolling: §dElite Rolling Mill II§r
+    lv_cluster: Basic Cluster Mill§r
+    lv_digital_miner: Basic Digital Miner§r
+    lv_mana_extract_hatch: Enlightened Mana Extract Hatch
+    lv_mana_generator: Enlightened Mana Generator
+    lv_mana_input_hatch: Enlightened Mana Input Hatch
+    lv_mana_machine_hull: Enlightened Mana Machine Hull
+    lv_mana_output_hatch: Enlightened Mana Output Hatch
+    lv_primitive_magic_energy: Basic Primitive Magic Energy Absorber
+    lv_rolling: Basic Rolling Mill§r
+    lv_semi_fluid: Basic Semi Fluid Generator§r
+    magica_module: Magic Reconstruction Module
+    matter_fabricator: Matter Fabricator
+    max_super_wireless_energy_unit: MAX ME Energy Array Super Storage Unit
+    mega_wiremill: Mega Wiremill
+    mv_cluster: §bAdvanced Cluster Mill§r
+    mv_digital_miner: §bAdvanced Digital Miner§r
+    mv_rolling: §bAdvanced Rolling Mill§r
+    mv_semi_fluid: §bAdvanced Semi Fluid Generator§r
+    naquadriatictaranium_coil_block: Naquadriatic Taranium Coil Block
+    neutronium_wire_cutting: Neutronium Wire Cutter
+    nyarlathoteps_tentacle: Nyarlathotep's Tentacle
+    opv_cluster: §9§lLegendary Cluster Mill§r
+    opv_rolling: §9§lLegendary Rolling Mill§r
+    oxidation_resistant_hastelloy_n_mechanical_casing: Oxidation-Resistant Hastelloy N Machine Casing
+    ph_neutralization_purification_unit: pH Neutralization Purification Unit
+    ph_sensor: pH Sensor
+    physical_vapor_deposition: Physical Vapor Deposition System
+    plasma_extraction: Plasma Extraction Tank
+    pluto_grunt: Pluto Regolith
+    rocket_large_turbine: Large Rocket Engine Turbine
+    rocket_mega_turbine: Mega Rocket Engine Turbine
+    saturn_ring_grunt: Saturn Ring Regolith
+    smart_siftering_hub: Smart Sifting Hub
+    space_station: Explorer Space Station Controller
+    spatially_transcendent_gravitational_lens_block: Spatially Transcendent Gravitational Lens Block
+    steam_mega_turbine: Mega Steam Turbine
+    steam_pressor: Steam Press
+    strengthen_the_base_block: Reinforced Base Block
+    superconducting_electromagnetism: Superconducting Electromagnetic Factory
+    supercritical_mega_steam_turbine: Mega Supercritical Steam Turbine
+    three_dimensional_printer: 3D Printer
+    titan_grunt: Titan Regolith
+    titanium_alloy_internal: Titanium Alloy Internal Frame
+    titanium_alloy_tb6_mechanical_block: Titanium Alloy TB6 Machine Casing
+    uev_cluster: §aEpic Cluster Mill II§r
+    uev_mana_extract_hatch: Awakened Mana Extract Hatch
+    uev_mana_input_hatch: Awakened Mana Input Hatch
+    uev_mana_machine_hull: Awakened Mana Machine Hull
+    uev_mana_output_hatch: Awakened Mana Output Hatch
+    uev_rolling: §aEpic Rolling Mill II§r
+    uhv_cluster: §4Epic Cluster Mill§r
+    uhv_mana_extract_hatch: Revelation Mana Extract Hatch
+    uhv_mana_input_hatch: Revelation Mana Input Hatch
+    uhv_mana_machine_hull: Revelation Mana Machine Hull
+    uhv_mana_output_hatch: Revelation Mana Output Hatch
+    uhv_rolling: §4Epic Rolling Mill§r
+    uiv_cluster: §2Epic Cluster Mill III§r
+    uiv_rolling: §2Epic Rolling Mill III§r
+    ulv_semi_fluid: Primitive Semi Fluid Generator§r
+    uv_cluster: §3Ultimate Cluster Mill§r
+    uv_rolling: §3Ultimate Rolling Mill§r
+    uxv_cluster: §eEpic Cluster Mill IV§r
+    uxv_rolling: §eEpic Rolling Mill IV§r
+    wireless_data_receiver_hatch: Wireless Optical Data Reception Hatch
+    wireless_data_transmitter_hatch: Wireless Optical Data Transmission Hatch
+    wireless_network_computation_receiver_hatch: Wireless Network Computation Reception Hatch
+    wireless_network_computation_transmitter_hatch: Wireless Network Computation Transmission Hatch
+    wood_distillation: Wood Distillation Plant
+    zpm_cluster: §cElite Cluster Mill III§r
+    zpm_rolling: §cElite Rolling Mill III§r
+    advanced_heat_hatch: Advanced Heat Hatch
+    advanced_stellar_containment_casing: Advanced Stellar Containment Casing
+    three_proof_computer_casing: Three-Proof Computer Casing
+    aluminum_alloy_2090_leather_covered_mechanical_block: Aluminium Alloy 2090 Leather Covered Machine Casing
+    aluminum_alloy_8090_leather_covered_mechanical_block: Aluminium Alloy 8090 Leather Covered Machine Casing
+    bioactive_mechanical_casing: Bioactive Machine Casing
+    biological_mechanical_casing: Biological Machine Casing
+    blackbody_radiation_protection_mechanical_housing: Blackbody Radiation Protection Machine Casing
+    boron_carbide_ceramic_radiation_resistant_mechanical_cube: Boron Carbide Ceramic Radiation-Resistant Machine Casing
+    cobalt_oxide_ceramic_strong_thermally_conductive_mechanical_block: Cobalt Oxide Ceramic Strong Thermally Conductive Machine Casing
+    engineering_mechanical_casing: Engineering Machine Casing
+    heretical_mechanical_casing: Heretical Machine Casing
+    high_strength_support_mechanical_casing: High-Strength Support Machine Casing
+    hyper_mechanical_casing: Hyper Machine Casing
+    inconel_625_casing: Inconel 625 Casing
+    insulation_tile_mechanical_block: Insulation Tile Machine Casing
+    lafium_mechanical_casing: Lafium Machine Casing
+    lithium_oxide_ceramic_heat_resistant_shock_resistant_mechanical_cube: Lithium Oxide Ceramic Heat-Resistant Shock-Resistant Machine Casing
+    magnesium_oxide_ceramic_high_temperature_insulation_mechanical_block: Magnesium Oxide Ceramic High-Temperature Insulation Machine Casing
+    naquadah_alloy_casing: Naquadah Alloy Casing
+    precision_processing_mechanical_casing: Precision Processing Machine Casing
+    pressure_resistant_housing_mechanical_block: Pressure-Resistant Housing Machine Casing
+    red_steel_casing: Red Steel Casing
+    source_fiber_mechanical_casing: Source Fiber Machine Casing
+    space_elevator_mechanical_casing: Space Elevator Machine Casing
+    spacecraft_dynamic_protective_mechanical_casing: Spacecraft Dynamic Protective Machine Casing
+    strontium_carbonate_ceramic_ray_absorbing_mechanical_cube: Strontium Carbonate Ceramic Ray Absorbing Machine Casing
+    titanium_alloy_protective_mechanical_block: Titanium Alloy Protective Machine Casing
+    titanium_nitride_ceramic_impact_resistant_mechanical_block: Titanium Nitride Ceramic Impact-Resistant Machine Casing
+    tungsten_alloy_radiation_shielding_mechanical_block: Tungsten Alloy Radiation Shielding Machine Casing
+    zirconia_ceramic_high_strength_bending_resistance_mechanical_block: Zirconia Ceramic High-Strength Bending Resistance Machine Casing
+    aluminum_alloy_7050_support_casing: Aluminium Alloy 7050 Support Casing
+    inconel_625_gearbox: Inconel 625 Gearbox
+    inconel_625_pipe: Inconel 625 Pipe
 
 ftbultimine:
   shape:
@@ -172,7 +373,7 @@ gtoceum_core:
       buy: Buy energy
     item:
       sword: Sword of Courage
-      shield: Shield of Valour
+      shield: Shield of Valor
       bow: Bow of the Fearless
     unlocks: Unlocks the trades for %s
     deposit: Put this coin into the wallet
@@ -206,12 +407,12 @@ gtoceum_core:
     locked: Unlock %s on the Account page first
     times: "Possible now: %s times"
     unlimited: "Possible now: any number of times"
-    more: "Ctrl: 10 times. Ctrl + Shift: 100 times"
+    more: "Ctrl: 10 times · Ctrl + Shift: 100 times"
     money: Wallet
     no_card: Put in a membership card to trade
     not_on_card: You are not on %s's card
     no_account: The card holder has no wallet
-    no_network: Connect your own ME network with a Wireless Energy Tower to trade energy
+    no_network: Connect your own ME network with an ME Energy Storage Array to trade energy
     network: "Stored in the network: %s EU"
     input: You give
     output: You get
@@ -307,11 +508,11 @@ gtoceum_core:
       duration: Time
       stars: Stars
     game_24:
-      range: 1 to %s
+      range: 1–%s
       cards: Cards
       pays: Pays %s coins for each %s puzzles
-      run: "Run: %s of %s"
-      reward: "Reward: %s of %s (%s coins)"
+      run: "Run: %s/%s"
+      reward: "Reward: %s/%s (%s coins)"
       hint:
         _value: Show answer
         tip: This puzzle then pays nothing, and the timed run starts again
@@ -340,7 +541,7 @@ gtoceum_core:
     slots:
       last: "Last win: %s"
       bet: "Bet: %s"
-      limits: From %s to %s
+      limits: "Limits: %s–%s"
       spin: Spin
       insert: Insert coins
       paylines: Pay table (%s lines)
@@ -359,10 +560,10 @@ gtoceum_core:
       veteran: Veteran
       elite: Elite
       size: "%s×%s, %s mines"
-      flags: "Flags: %s of %s"
+      flags: "Flags: %s/%s"
       keys:
-        open: Use a cell to open it
-        flag: Sneak and use for a flag
+        open: Right-click a cell to open it
+        flag: Sneak-right-click to place a flag
       unfold:
         _value: Lay out board
         tip: Needs free ground north-east of the machine
@@ -401,10 +602,10 @@ gtoceum_core:
         killer: The digits in a cage add up to its number and do not repeat
     tip:
       slot_machine:
-        _value: 3 reels and 5 lines. Use technician coins on it to pay in
+        _value: 3 reels and 5 lines. Right-click it with technician coins to pay in.
         pay: The records tab ranks players by what they won for each coin bet
       wide_slot_machine:
-        _value: 5 reels and 9 lines. Use technician coins on it to pay in
+        _value: 5 reels and 9 lines. Right-click it with technician coins to pay in.
         pay: Three or more of a kind from the left pay
       just_get_10_game_machine:
         _value: Merge groups of equal tiles into the next tier
@@ -417,7 +618,7 @@ gtoceum_core:
         pay: Pays game coins for each 10 puzzles
       number_puzzle_machine:
         _value: Slide the numbers into order
-        pay: Pays 1 to 40 game coins, more for larger boards
+        pay: Pays 1–40 game coins, more for larger boards
       klotski_machine:
         _value: Drag blocks out of the way of the red one. 2000 levels
         pay: Each 50 stars pay 20 game coins, or 10 in Challenge
@@ -438,8 +639,8 @@ gtoceum_core:
         pay: Clear boards and campaign levels for game coins. Mines hurt
   slot_enhancer:
     name: "%s (%s)"
-    choose: Use to choose a slot
-    spend: Sneak and use to spend %s XP points for each slot you have on one more
+    choose: Right-click to choose a slot
+    spend: Sneak-right-click to add a slot for %s XP points per slot you have
     selected: "%s: %s slots. One more costs %s XP points"
     no_slot: You have no %s slot to add to
     needs_xp: Needs %s XP points. You have %s
@@ -461,8 +662,8 @@ gtoceum_core:
       overheated: Overheated
     tooltip:
       loss: "The less energy it loses, the more the fuel gives: ×%s without a coolant"
-      coolant: "%s: ×%s, up to %s mB per second"
-      coolant_return: "%s: ×%s, up to %s mB per second, comes back as %s"
+      coolant: "%s: x%s, up to %s mB/t"
+      coolant_return: "%s: x%s, up to %s mB/t, comes back as %s"
       plasma: "%s: ×%s on top and a peak efficiency of %s, 1 mB per ×%s each cycle"
       matched: The plasma that suits the fuel gives ×%s on top and a peak efficiency of %s, 1 mB per ×%s each cycle
       matched_plasmas: "For UEV, UXV, OpV and MAX fuel: %s"
@@ -470,42 +671,42 @@ gtoceum_core:
       cap: The output hatches and the cap in its window hold the multiplier down. Less power takes less coolant
       safe: An overheated core only loses efficiency
   jei:
-    drone: Minimum drone tier %s
-    power_module_tier: Power module tier %s
-    component_assembly_casing_tier: Component assembly casing tier %s
-    stellar_containment_tier: Stellar containment tier %s
-    hermetic_casing: Hermetic casing tier %s
-    glass_tier: Glass tier %s
-    machine_casing_tier: Machine casing tier %s
-    nano_forge_tier: Nano forge tier %s
-    filter_casing: Filter casing tier %s
-    grindball: Grinding ball tier %s
-    spool: Spool tier %s
-    module: Nanite module %s
-    data_testing_level: Data testing level %s
-    radioactivity: Initial radioactivity %s
-    radioactivity_end: Final radioactivity %s
-    FRheat: Fission heat %s
-    neutron_flux: Minimum neutron flux %s
-    neutron_flux_change: Neutron flux change %s
-    heat: Heat gain %s
-    ev_min: Minimum energy %s MeV
-    ev_max: Maximum energy %s MeV
-    evt: Energy change %s keV/t
-    ray_intensity: Beam intensity %s
-    ray_wavelength: Wavelength %s
-    ray_polarization: Polarization %s
-    convertedEnergy: Converted energy %s EU
+    drone: "Minimum drone tier: %s"
+    power_module_tier: "Power module tier: %s"
+    component_assembly_casing_tier: "Component assembly casing tier: %s"
+    stellar_containment_tier: "Stellar containment tier: %s"
+    hermetic_casing: "Hermetic Casing tier: %s"
+    glass_tier: "Glass tier: %s"
+    machine_casing_tier: "Machine casing tier: %s"
+    nano_forge_tier: "Nano Forge tier: %s"
+    filter_casing: "Filter Casing tier: %s"
+    grindball: "Grinding ball tier: %s"
+    spool: "Spool tier: %s"
+    module: "Nanite module: %s"
+    data_testing_level: "Data testing level: %s"
+    radioactivity: "Initial radioactivity: %s"
+    radioactivity_end: "Final radioactivity: %s"
+    FRheat: "Fission heat: %s"
+    neutron_flux: "Minimum neutron flux: %s"
+    neutron_flux_change: "Neutron flux change: %s"
+    heat: "Heat gain: %s"
+    ev_min: "Minimum energy: %s MeV"
+    ev_max: "Maximum energy: %s MeV"
+    evt: "Energy change: %s keV/t"
+    ray_intensity: "Beam intensity: %s"
+    ray_wavelength: "Wavelength: %s"
+    ray_polarization: "Polarization: %s"
+    convertedEnergy: "Converted energy: %s EU"
   jade:
-    vacuum: Vacuum tier %s
+    vacuum: "Vacuum tier: %s"
     mana_use: "Mana use: %s/t"
     mana_output: "Mana output: %s/t"
-    vacuum_required: Vacuum %s • Required tier %s
+    vacuum_required: "Vacuum tier: %s · Required: %s"
   essence: "%s (%s)"
   utilities:
-    cover_inspector: Sneak-use on a machine or pipe to inspect all six faces.
+    cover_inspector: Sneak-right-click a machine or pipe to inspect all six faces
   inspector:
-    face: "%s — %s"
+    face: "%s · %s"
     empty: No covers installed
     down: Bottom
     up: Top
@@ -524,10 +725,10 @@ gtoceum_core:
   upgrade:
     capped: This upgrade is at its limit
   oscillator:
-    status: Drain at %s%% • Remaining %s%% • Points %s • Boost %s ticks
-    intensity: Stimulation intensity %s%%
+    status: "Drain at: %s%% · Remaining: %s%% · Points: %s · Boost: %s ticks"
+    intensity: "Stimulation intensity: %s%%"
   ae:
-    card_rate: Transfer buses and I/O ports · %s× card weight
+    card_rate: Transfer buses and IO ports · %sx card weight
     void_box:
       0: Destroys the marked items and fluids that the network sends here, or everything while nothing is marked
       1: Can condense them into matter balls or singularities
@@ -538,7 +739,7 @@ gtoceum_core:
         1: Matter balls
         2: Singularities
     storage:
-      tooltip: Attach to an ME Disk Storage. Accepts drives. Sneak-use with an empty hand to eject the drive.
+      tooltip: Attach to an ME Disk Storage. Accepts ME Storage Disks. Sneak-right-click with an empty hand to eject the disk.
       bytes: "%s / %s bytes"
       unlimited: "%s bytes, no limit"
       absorb:
@@ -644,7 +845,7 @@ gtoceum_core:
       tip:
         mines: Mines virtual coins with computation and pays Osmium Coins
         dearer: Each coin that your team mines takes more computation than the one before
-        coolant: Uses 20 mB of PCB Coolant each second
+        coolant: Uses 1 mB/t of PCB Coolant
         energy: Uses 1920 EU for each CWU
     creative_heat_source:
       temperature: Temperature (K)
@@ -653,25 +854,25 @@ gtoceum_core:
       no_units: No purification unit within 32 blocks
       running: "%s: %s EU/t, success chance %s%%"
       idle: "%s: idle"
-      range_hidden: "Link range (hidden): shows in the world where purification unit controllers are linked automatically (radius 32 blocks)"
-      range_shown: "Link range (shown): purification unit controllers within 32 blocks are linked automatically"
+      range_hidden: "Link range (hidden): Purification Unit controllers within 32 blocks are linked automatically"
+      range_shown: "Link range (shown): Purification Unit controllers within 32 blocks are linked automatically"
     water_purification_unit:
       success_chance: "Success chance: %s%%"
       parallel: Parallel limit
-      parallel_tip: 1 parallel = 1 B of water per cycle
+      parallel_tip: 1 parallel = 1000 mB of water per cycle
       ph: "pH: %s"
       temperature: "Temperature: %s K"
       lens: "Lens wanted: %s"
       fluid: "Fluid wanted: %s"
       amount: "%s, %s mB"
-      no_fluid: none
+      no_fluid: None
       catalysts: "Combination for this cycle: %s, %s"
       clog: "Filter blockage: %s (stops above 100 until washed)"
     modular_maintenance:
       modules: Modules
       temperature: Temperature
-      gravity_default: set by the dimension
-      no_cleanroom: none
+      gravity_default: Set by the dimension
+      no_cleanroom: None
       set:
         temperature: Set temperature (K)
         gravity: Set gravity
@@ -683,12 +884,12 @@ gtoceum_core:
     steam_parallel_machine:
       oc: Each overclock halves the time and takes four times the steam
       oc_amount: Overclocks
-      oc_unavailable: Needs a large steam input hatch. The better the hatch, the more overclocks
+      oc_unavailable: Needs a Large Steam Input Hatch. The better the hatch, the more overclocks.
     mana_alloy_blast_smelter:
-      no_mana: Needs %s mana per tick
+      no_mana: Needs %s mana/t
       tooltip:
         0: Halves recipe duration and runs up to 16 recipes in parallel
-        1: Uses 2^(machine tier) mana per tick on top of the recipe's energy
+        1: Uses 2^(machine tier) mana/t on top of the recipe's energy
         2: Asks for a rune after every 60 seconds of work. Each rune not supplied within 10 seconds makes mana use 4 times higher until one is
         3: "Emits a redstone signal for the rune: 1 Water, 2 Fire, 3 Air, 4 Earth, 5 Spring, 6 Summer, 7 Autumn, 8 Winter"
     large_alchemical_device:
@@ -724,12 +925,12 @@ gtoceum_core:
         1: It waits when the resonance ingredient is missing
         2: Learns the last 10 recipes it ran. Each level shortens a recipe and runs more of it at once
         3: Finishing a recipe shifts the time and resonance factors, unless a stable operation is left
-        4: Right click with Nether Stars (5 stable operations each) or Stabilizer Cores (10000000 each) to put them in
+        4: Right-click with Nether Stars (5 stable operations each) or Stabilizer Cores (10000000 each) to put them in
       item: "Resonance: %s × %s every %s ticks"
       fluid: "Resonance: %s mB %s every %s ticks"
       missing: Missing resonance. %s
-      level: "Recipe level %s: %s / %s operations"
-      effect: Recipe time %s%%, up to %s at once
+      level: "Recipe level %s: %s/%s operations"
+      effect: "Duration: %s%% · At once: %s"
       stable: "Stable operations: %s"
       time: "Time factor: ×%s"
       element: "Resonance factor: ×%s"
@@ -742,31 +943,57 @@ gtoceum_core:
       invert:
         disabled: Normal redstone control
         enabled: Inverted redstone control
+    processing_array:
+      tooltip:
+        0: The glass tier limits the tier of the machines inside
+        1: The number of machines inside sets the parallels
+    processing_plant:
+      parallel_per_tier_formula: "Formula: %s × tier"
+      parallel_per_tier_tooltip: From ULV on, each voltage tier adds %s parallels
+    duration_multiplier:
+      tooltip: "Duration multiplier: %s"
+    lightning_rod:
+      tooltip:
+        0: When lightning strikes the lightning rod above, it generates a large amount of energy
+        1: Strikes in the 8 ticks after a strike do not count. Each strike has a 30%% chance of breaking the lightning rod above.
+        2: The machine explodes if its energy storage is full
+    maintenance_hatch:
+      duration_multiplier: Duration multiplier
+    neutron_activator:
+      efficiency: "Kinetic energy use multiplier: %s"
+    wireless_data_receiver_hatch:
+      tooltip:
+        0: Right-click a Wireless Optical Data Transmission Hatch and a Wireless Optical Data Reception Hatch with a data stick to link them
+    wireless_data_transmitter_hatch:
+      tooltip:
+        0: Right-click a Wireless Optical Data Transmission Hatch and a Wireless Optical Data Reception Hatch with a data stick to link them
+    recipe:
+      run: "When running the %s recipe:"
   multiblock:
     me_energy_substation:
       extension:
         desc: Doubles the AE per EU and allows laser hatches
     large_alchemical_device:
       extension:
-        _value: Extension module
+        _value: Extension Module
         desc: Shortens recipes to 1%% of their duration
     mana_condenser:
       standard_form:
-        _value: Standard form
+        _value: Standard Form
         desc: Works in every dimension except Alfheim
       alfheim_form:
-        _value: Alfheim form
+        _value: Alfheim Form
         desc: Works only in Alfheim
     neutron_vortex:
       energy_receiver:
-        _value: Energy receiver
+        _value: Energy Receiver
         desc: Enables electric neutron control
         locked: Install the receiver and stop processing to switch modes
         electric: Electric neutron control
         kinetic: Kinetic neutron control
     integrated_ore_processor:
       extension:
-        _value: Ore processing extension
+        _value: Ore Processing Extension
         desc: Install the extension for eight parallel recipe lines
         repeat: Repeated recipes allowed
         distinct: Distinct recipes only
@@ -777,13 +1004,51 @@ gtoceum_core:
     magnetic_fluid_generator:
       extension:
         _value: Magnetohydrodynamic Accelerator Channel
-        desc: Raises base parallelism to 64 and doubles fuel duration
+        desc: Raises the base parallels to 64 and doubles the fuel duration
+    combustion_engine:
+      extension:
+        desc: Takes in air 3x as fast, raises the maximum power output to 4x and takes up to 3 additional dynamo hatches
   recipe:
     cleanroom_law:
       display_name: Absolute Clean
   space:
-    conversion: Requires a powered orbital energy conversion module
+    conversion: Requires a powered Space Station High-Energy Conversion and Dispensing Module
     map_here: You are here
+  death:
+    attack:
+      blast_furnace:
+        1: Employee %s melted in a blast furnace
+        2: Employee %s tried to have a sauna in a blast furnace
+  technology:
+    advanced_hyper_reactor: Advanced Hyper Reactor
+    bioware_data_storage: Bioware Data Storage
+    bioware_supercomputing: Bioware Supercomputing
+    bioware_tech: Bioware Technology
+    component_in_assembly_line: Basic Components in the Assembly Line
+    component_in_assembly_line1: Advanced Components in the Assembly Line I
+    component_in_assembly_line2: Advanced Components in the Assembly Line II
+    component_in_assembly_line3: Advanced Components in the Assembly Line III
+    component_in_assembly_line4: Advanced Components in the Assembly Line IV
+    component_in_assembly_line5: Advanced Components in the Assembly Line V
+    component_in_assembly_line6: Advanced Components in the Assembly Line VI
+    component_in_assembly_line7: Advanced Components in the Assembly Line VII
+    component_in_assembly_line8: Advanced Components in the Assembly Line VIII
+    data_base: Database
+    energy_io10: High Voltage Energy Input/Output V
+    energy_io11: High Voltage Energy Input/Output VI
+    energy_io12: High Voltage Energy Input/Output VII
+    energy_io13: High Voltage Energy Input/Output VIII
+    energy_io14: High Voltage Energy Input/Output IX
+    energy_io6: High Voltage Energy Input/Output I
+    energy_io7: High Voltage Energy Input/Output II
+    energy_io8: High Voltage Energy Input/Output III
+    energy_io9: High Voltage Energy Input/Output IV
+    ex_durable_plasma_container: Extremely Durable Plasma Container
+    high_density_energy_storage: Lapotron Crystal Energy Storage
+    nanites_massive_production: Nanites Mass Production Technology
+    neutron_activator_self_adoption: Neutron Activator Self-Adaptation Technology
+    laser_engraver: Ultra-Fine Scale Laser-Guided Etching
+    me_advanced_assembly: ME Advanced Assembly
 
 item:
   gtoceum_core:
@@ -861,15 +1126,15 @@ item:
     me_interface_iii_part: ME Interface III (Cable Part)
     me_interface_iv_part: ME Interface IV (Cable Part)
     me_interface_v_part: ME Interface V (Cable Part)
-    speed_card_ii: Acceleration Card (II)
+    speed_card_ii: Acceleration Card II
     ex_pattern_buffer_ultra_upgrader: Extended Pattern Buffer Ultra Upgrader
     ex_pattern_buffer_upgrader: Extended Pattern Buffer Upgrader
     me_bigint_storage_access_hatch_replacer: ME Big Storage Access Hatch Replacer
     me_io_port_storage_access_hatch_replacer: ME IO Port Hatch Replacer
     me_storage_access_hatch_replacer: ME Storage Access Hatch Replacer
-    speed_card_iii: Acceleration Card (III)
-    speed_card_iv: Acceleration Card (IV)
-    speed_card_v: Acceleration Card (V)
+    speed_card_iii: Acceleration Card III
+    speed_card_iv: Acceleration Card IV
+    speed_card_v: Acceleration Card V
     exchange_storage_monitor: ME Exchange Storage Monitor
     me_pattern_content_sort_machine: ME Pattern Content Access Terminal
     me_2in1_terminal: ME 2-in-1 Terminal
@@ -902,12 +1167,131 @@ item:
     wireless_facility_terminal: Wireless ME Facility Management Terminal
     zpm_4a_wireless_energy_receive_cover: ZPM 4A ME Energy Receiver
     zpm_wireless_energy_receive_cover: ZPM 1A ME Energy Receiver
+    hui_circuit_1:
+      tooltip: §793015 TFLOPS
+    hui_circuit_4:
+      tooltip: §7The 56th Mersenne Prime
+    coolant_cell_10k: 10k Coolant Cell
+    coolant_cell_30k: 30k Coolant Cell
+    coolant_cell_60k: 60k Coolant Cell
+    space_coolant_cell_10k: 10k Space Coolant Cell
+    space_coolant_cell_30k: 30k Space Coolant Cell
+    space_coolant_cell_60k: 60k Space Coolant Cell
+    bifidobacteriumm_petri_dish: Bifidobacterium Petri Dish
+    bioware_circuit_board: Bioware Circuit Board
+    bioware_printed_circuit_board: Bioware Printed Circuit Board
+    blasting_industrial_components_large: Blasting Industrial Components (Large)
+    blasting_industrial_components_medium: Blasting Industrial Components (Medium)
+    blasting_industrial_components_small: Blasting Industrial Components (Small)
+    combined_singularity_0: Specialized Singularity
+    combined_singularity_1: Extraordinary Singularity
+    combined_singularity_10: Magnetic Singularity
+    combined_singularity_11: Galactic Singularity
+    combined_singularity_12: Octagonal Singularity
+    combined_singularity_13: Cryptic Singularity
+    combined_singularity_14: Angelic Singularity
+    combined_singularity_15: Cubic Singularity
+    combined_singularity_2: Metric Singularity
+    combined_singularity_3: Ancient Singularity
+    combined_singularity_4: Electric Singularity
+    combined_singularity_5: Proton Singularity
+    combined_singularity_6: Exotic Singularity
+    combined_singularity_7: Eigen Singularity
+    combined_singularity_8: Quantum Singularity
+    combined_singularity_9: Dazzling Singularity
+    contained_kerr_newmann_singularity: Contained Kerr-Newman Singularity
+    contained_reissner_nordstrom_singularity: Contained Reissner-Nordström Singularity
+    create_ultimate_battery: Creative Battery
+    depleted_reactor_mox_dual: Depleted Dual MOX Fuel Rod
+    depleted_reactor_mox_quad: Depleted Quad MOX Fuel Rod
+    depleted_reactor_mox_simple: Depleted MOX Fuel Rod
+    depleted_reactor_naquadah_dual: Depleted Dual Naquadah Fuel Rod
+    depleted_reactor_naquadah_quad: Depleted Quad Naquadah Fuel Rod
+    depleted_reactor_naquadah_simple: Depleted Naquadah Fuel Rod
+    depleted_reactor_thorium_dual: Depleted Dual Thorium Fuel Rod
+    depleted_reactor_thorium_quad: Depleted Quad Thorium Fuel Rod
+    depleted_reactor_thorium_simple: Depleted Thorium Fuel Rod
+    depleted_reactor_uranium_dual: Depleted Dual Uranium Fuel Rod
+    depleted_reactor_uranium_quad: Depleted Quad Uranium Fuel Rod
+    depleted_reactor_uranium_simple: Depleted Uranium Fuel Rod
+    diamond_crystal_circuit:
+      tooltip: §7Crystal Circuit · Logic
+    dust_blizz: Blizz Dust
+    dust_cryotheum: Cryotheum Dust
+    electricaly_wired_petri_dish: Electrically Wired Petri Dish
+    emerald_crystal_circuit:
+      tooltip: §7Crystal Circuit · Storage
+    eschericia_petri_dish: Escherichia Coli Petri Dish
+    extended_industrial_components_large: Extended Industrial Components (Large)
+    extended_industrial_components_medium: Extended Industrial Components (Medium)
+    extended_industrial_components_small: Extended Industrial Components (Small)
+    extremely_durable_plasma_cell: Extremely Durable Plasma Container
+    fm_chip: Femtoscale Power IC
+    fm_wafer: Femtoscale Power IC Wafer
+    heartofthesmogus: Heart of the Smogus
+    heros_soul: Hero's Soul
+    hv_drone: Basic Drone
+    microfocus_x_ray_tube: Microfocus X-Ray Tube
+    nafion: Nafion Membrane
+    nm_chip: Nanoscale Power IC
+    nm_wafer: Nanoscale Power IC Wafer
+    optical_slice: Optical Die
+    pellet_antimatter: Antimatter Pellet
+    philosophers_stone: Philosopher's Stone
+    pm_chip: Picoscale Power IC
+    pm_wafer: Picoscale Power IC Wafer
+    purify_refined_origin_core_crystal_ore: Purified Refined Origin Core Crystal Ore
+    purify_refined_remnant_spirit_stone_ore: Purified Refined Remnant Spirit Stone Ore
+    purify_refined_soul_jade_crystal_ore: Purified Refined Soul Jade Crystal Ore
+    purify_refined_star_blood_crystal_ore: Purified Refined Star Blood Crystal Ore
+    reactor_fuel_rod: Empty Fuel Rod
+    reactor_mox_dual: Dual MOX Fuel Rod
+    reactor_mox_quad: Quad MOX Fuel Rod
+    reactor_mox_simple: MOX Fuel Rod
+    reactor_naquadah_dual: Dual Naquadah Fuel Rod
+    reactor_naquadah_quad: Quad Naquadah Fuel Rod
+    reactor_naquadah_simple: Naquadah Fuel Rod
+    reactor_thorium_dual: Dual Thorium Fuel Rod
+    reactor_thorium_quad: Quad Thorium Fuel Rod
+    reactor_thorium_simple: Thorium Fuel Rod
+    reactor_uranium_dual: Dual Uranium Fuel Rod
+    reactor_uranium_quad: Quad Uranium Fuel Rod
+    reactor_uranium_simple: Uranium Fuel Rod
+    ruby_crystal_circuit:
+      tooltip: §7Crystal Circuit · Control
+    sapphire_crystal_circuit:
+      tooltip: §7Crystal Circuit · Conversion
+    sic_wide_bandgap_semiconductor_single_crystal: SiC Wide Bandgap Semiconductor Single Crystal
+    sic_wide_bandgap_semiconductor_wafer: SiC Wide Bandgap Semiconductor Wafer
+    special_industrial_components_large: Special Industrial Components (Large)
+    special_industrial_components_medium: Special Industrial Components (Medium)
+    special_industrial_components_small: Special Industrial Components (Small)
+    spools_jumbo: Jumbo Spool
+    spools_large: Large Spool
+    spools_medium: Medium Spool
+    spools_micro: Micro Spool
+    spools_small: Small Spool
+    standard_industrial_components_large: Standard Industrial Components (Large)
+    standard_industrial_components_medium: Standard Industrial Components (Medium)
+    standard_industrial_components_small: Standard Industrial Components (Small)
+    suprachronal_circuit_max: Maximum Voltage Suprachronal Circuit
+    suprachronal_circuit_uxv: Ultra Extreme Voltage Suprachronal Circuit
+    tcetiedandelions: T Ceti E Algae
+    tcetieseaweedextract: T Ceti E Algae Extract
+    tier_0_heart: Heart (Sprout)
+    tungsten_carbide_reactor_fuel_rod: Empty Tungsten Carbide Fuel Rod
+    universal_circuit_max: Maximum Voltage Universal Circuit
+    universal_circuit_uxv: Ultra Extreme Voltage Universal Circuit
+    x_ray_laser: X-Ray Laser
+    x_ray_mirror_plate: X-Ray Mirror Plate
+    x_ray_waveguide: X-Ray Waveguide
+    ev_drone: Advanced Drone
 
 itemGroup:
   gtoceum_core:
-    block: GTOCEuM Core | Blocks
-    item: GTOCEuM Core | Items
-    machine: GTOCEuM Core | Machines
+    block: GTOCEuM Blocks
+    item: GTOCEuM Items
+    machine: GTOCEuM Machines
 
 key:
   ae2:
@@ -922,3 +1306,145 @@ recipe_category:
 
 affix:
   gtoceum_core:ore: Prospecting
+death:
+  attack:
+    drone:
+      _value: "%s was shot down by %s's drone."
+      no_cause: "%s was shot down by a drone."
+    blazing_plasma: "%s became a part of the blazing plasma."
+material:
+  gtoceum_core:
+    abyssalalloy: Abyssal Alloy
+    aluminum_alloy_5a06: Aluminium Alloy 5A06
+    aluminum_reinforced_with_silicon_carbide_particles_pre: Aluminum Reinforced with Silicon Carbide Particles (Precursor)
+    arceusalloy2b: Arceus Alloy 2B
+    basic_mfpc: Basic Mfpc
+    black_dwarf_mtter: Black Dwarf Matter
+    cas_9_protein: Cas9 Protein
+    cascade_mfpc: Cascade Mfpc
+    cfc_sic1500_carbon_fiber_reinforced_composite: CFC-SiC1500 Carbon Fiber Reinforced Composite
+    concentration_mixing_hyper_fuel_1: Concentrated Mixed Hyper Fuel I
+    concentration_mixing_hyper_fuel_2: Concentrated Mixed Hyper Fuel II
+    copper76: Copper-76
+    cosmic_dust_copper_i_kpba_nanotubes: Cosmic Dust Copper@KPBA Nanotubes
+    dew_of_the_void: Dew of the Void
+    dimension_allyshifted_super_fluid: Dimensionally Shifted Superfluid
+    dimensionallytranscendentcrudecatalyst: Crude Dimensionally Transcendent Catalyst
+    dimensionallytranscendentexoticcatalyst: Exotic Dimensionally Transcendent Catalyst
+    dimensionallytranscendentprosaiccatalyst: Prosaic Dimensionally Transcendent Catalyst
+    dimensionallytranscendentresidue: Dimensionally Transcendent Residue
+    dimensionallytranscendentresplendentcatalyst: Resplendent Dimensionally Transcendent Catalyst
+    dimensionallytranscendentstellarcatalyst: Stellar Dimensionally Transcendent Catalyst
+    dispersion_strengthened_copper_pre: Dispersion Strengthened Copper (Precursor)
+    dragon_soul_medium_raw: Raw Dragon Soul Medium
+    erosion_activate_residue: Erosion Activation Residue
+    eschericia_coli: Escherichia Coli
+    essence_medium_raw: Raw Essence Medium
+    exciteddtec: Excited Exotic Dimensionally Transcendent Catalyst
+    exciteddtsc: Excited Stellar Dimensionally Transcendent Catalyst
+    fgm_tps10_thermal_protection_composite: FGM-TPS10 Thermal Protection Composite
+    flyb: Flerovium-Ytterbium
+    graphite_copper_composite_pre: Graphite Copper Composite (Precursor)
+    grcop84: GRCop-84
+    hastelloy_n_75: Hastelloy N75
+    hastelloyk_243: Hastelloy K243
+    hastelloyx_78: Hastelloy X78
+    heros_brawlers: Hero's Brawl
+    heros_breach: Hero's Breach
+    heros_splendor: Hero's Splendor
+    hexaphasecopper: Hexaphase Copper
+    hyper_fuel_1: Hyper Fuel I
+    hyper_fuel_2: Hyper Fuel II
+    hyper_fuel_3: Hyper Fuel III
+    hyper_fuel_4: Hyper Fuel IV
+    invalidation_basic_mfpc: Invalidated Basic MFPC
+    invalidation_cascade_mfpc: Invalidated Cascade MFPC
+    kfl_4_gene: KLF4 Gene
+    lumiium: Lumium
+    mar_m_200_steel: MAR-M200 Steel
+    myc_gene: MYC Gene
+    nano_gold_deposited_carbon_nanotube_modified_nhs_lipoic_ester_q_dot: Nano Gold Deposited Carbon Nanotube Modified NHS Lipoic Ester Quantum Dot
+    naquadriatictaranium: Naquadriatic Taranium
+    oct_4_gene: OCT4 Gene
+    photonic_kristallite: Photonic Crystallite
+    positive_electron: Positron
+    primordialmatter: Primordial Matter
+    quantum_chromo_dynamically_confined_matter: Quantum Chromodynamically Confined Matter
+    rareearth_mix: Rare Earth Mix
+    recycle_basic_mfpc: Recycled Basic MFPC
+    regenerated_star_vein_active: Regenerated Active Star Vein Fluid
+    remnant_erosion_activate: Remnant Erosion Activator
+    scalm_alloy_s: Scalmalloy-S
+    silica_ceramic: Naquadah Oxide Ceramic
+    sourcegem: Source Gem
+    sox_2_gene: SOX2 Gene
+    spatialfluid: Spatial Fluid
+    stainless_steel_15_5ph: Stainless Steel 15-5PH
+    stainless_steel_gc4: Stainless Steel GC4
+    stainless_steel_jbk75: Stainless Steel JBK75
+    star_vein_active: Active Star Vein Fluid
+    superheavy_h_alloy: Superheavy Alloy (Heavy)
+    superheavy_l_alloy: Superheavy Alloy (Light)
+    t1000_carbon_fiber_tow: T1000 Carbon
+    t1200_carbon_fiber_tow: T1200 Carbon
+    t1500_carbon_fiber_tow: T1500 Carbon
+    t300_carbon_fiber_tow: T300 Carbon
+    t400_carbon_fiber_tow: T400 Carbon
+    t600_carbon_fiber_tow: T600 Carbon
+    t700_carbon_fiber_tow: T700 Carbon
+    t800_carbon_fiber_tow: T800 Carbon
+    t900_carbon_fiber_tow: T900 Carbon
+    taranium_enriched_liquid_helium_3: Taranium-Enriched Liquid Helium-3
+    taranium_rich_liquid_helium_4: Taranium-Rich Liquid Helium-4
+    temporalfluid: Temporal Fluid
+    titanium3_carbide_ceramic: Titanium Carbide Ceramic
+    titanium_tb6: Titanium TB6
+    titanium_tc11: Titanium TC11
+    titanium_tc21: Titanium TC21
+    titanium_ti53311s: Titanium Ti53311S
+    trinium_compound_front: Trinium Compound Froth
+    tritium_nanonet_layer: Tritanium Nanonet Layer
+    tungsten_alloy_yg10: Tungsten Alloy YG10
+    tungsten_alloy_yw3: Tungsten Alloy YW3
+    uhtc_x1000_ultra_high_temperature_composite: UHTC-X1000 Ultra High Temperature Composite
+    uhtc_x2000_ultra_high_temperature_composite: UHTC-X2000 Ultra High Temperature Composite
+    unknowwater: Unknown Liquid
+    vibranium_unstable: Unstable Vibranium
+    white_dwarf_mtter: White Dwarf Matter
+    microwave_attenuating_coated_phase_change_microbeads: Microwave-Attenuating Coated Phase Change Microbeads
+    aluminum_alloy_2090: Aluminium Alloy 2090
+    aluminum_alloy_7050: Aluminium Alloy 7050
+    aluminum_alloy_8090: Aluminium Alloy 8090
+    beryllium_aluminum_f: Beryllium Aluminium F
+    beryllium_aluminum_z: Beryllium Aluminium Z
+    hastelloy_n: Hastelloy N
+    inconel_242: Inconel 242
+    inconel_617: Inconel 617
+    inconel_625: Inconel 625
+    inconel_718: Inconel 718
+    inconel_792: Inconel 792
+    inconel_x750: Inconel X750
+    indalloy_140: Indalloy 140
+    scandium_titanium_50_mixture: Scandium Titanium-50 Mixture
+    stainless_steel_316: Stainless Steel 316
+    stainless_steel_420: Stainless Steel 420
+    structural_steel_45: Structural Steel 45
+    structural_steel_q690: Structural Steel Q690
+    tantalloy_61: Tantalloy 61
+    titanium_5553: Titanium 5553
+    titanium_ti64: Titanium Ti64
+recipe_type:
+  gtoceum_core:
+    alchemy_cauldron: Alchemy Cauldron
+    annihilate_generator: Annihilation Generator
+    beam_generate: Beam Generation
+    beam_polarize: Beam Polarization
+    cluster: Cluster Mill
+    f1a1b: General
+    manaflow_assemble: Mana Flow Assembly
+    nano_forge: Nano Forge
+    rolling: Rolling Mill
+tag_prefix:
+  gtoceum_core:
+    glacio_stone: Glacio %s Ore
+    moon_stone: Moon %s Ore

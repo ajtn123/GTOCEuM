@@ -28,6 +28,8 @@ import snownee.jade.api.IWailaClientRegistration;
 import snownee.jade.api.IWailaCommonRegistration;
 import snownee.jade.api.config.IPluginConfig;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 final class TargetDetails {
     private static final Identifier BLOCK = GtoceumCore.id("block_properties");
     private static final Identifier NETWORK = GtoceumCore.id("network_diagnostics");
@@ -55,8 +57,8 @@ final class TargetDetails {
             var state = block.getBlockState();
             float hardness = state.getDestroySpeed(block.getLevel(), block.getPosition());
             tooltip.add(Component.translatable("gtoceum_core.jade.block_properties", hardness < 0
-                    ? Component.translatable("gtoceum_core.jade.unbreakable") : Float.toString(hardness),
-                    block.getBlock().getExplosionResistance()));
+                    ? Component.translatable("gtoceum_core.jade.unbreakable") : formatNumbers(hardness),
+                    formatNumbers(block.getBlock().getExplosionResistance())));
         }
     }
 
@@ -77,9 +79,10 @@ final class TargetDetails {
         @Override public void appendTooltip(ITooltip tooltip, BlockAccessor target, IPluginConfig config) {
             if (!target.showDetails() || !(target.getServerData().get(NETWORK.toString()) instanceof CompoundTag data)) return;
             if (data.contains("nodes"))
-                tooltip.add(Component.translatable("gtoceum_core.jade.nodes", data.getIntOr("nodes", 0)));
+                tooltip.add(Component.translatable("gtoceum_core.jade.nodes",
+                        formatNumbers(data.getIntOr("nodes", 0))));
             if (data.contains("mounts")) tooltip.add(Component.translatable("gtoceum_core.jade.mounts",
-                    data.getIntOr("mounts", 0), data.getLongOr("changes", 0L)));
+                    formatNumbers(data.getIntOr("mounts", 0)), formatNumbers(data.getLongOr("changes", 0L))));
             if (data.contains("nanos")) tooltip.add(Component.translatable("gtoceum_core.jade.timing",
                     String.format(java.util.Locale.ROOT, "%.2f", data.getLongOr("nanos", 0L) / 1000.0)));
         }
@@ -114,7 +117,8 @@ final class TargetDetails {
             long amount = target.getServerData().getLongOr(STOCK.toString(), -1L);
             if (amount < 0) return;
             boolean fluid = target instanceof BlockAccessor block && block.getBlock() instanceof LiquidBlock;
-            tooltip.add(Component.translatable(fluid ? "gtoceum_core.jade.stock_fluid" : "gtoceum_core.jade.stock", amount));
+            tooltip.add(Component.translatable(fluid ? "gtoceum_core.jade.stock_fluid" : "gtoceum_core.jade.stock",
+                    formatNumbers(amount)));
         }
     }
 }

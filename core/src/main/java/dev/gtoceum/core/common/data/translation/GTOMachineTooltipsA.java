@@ -274,7 +274,7 @@ public final class GTOMachineTooltipsA {
 
     public static final TipSpec KuangbiaoGiantNuclearFusionReactorEnergyStorageTooltip(long eut) {
         return GTOTips.of(t -> t.statText(Tx.join(
-                Component.translatable("gtceu.machine.fusion_reactor.capacity", eut),
+                t.tr("gtceu.machine.fusion_reactor.capacity", eut),
                 Tx.rainbowFast(t.tr("gtoceum_tooltips.kuangbiao_giant_nuclear_fusion_reactor_energy_storage.1")))));
     }
 

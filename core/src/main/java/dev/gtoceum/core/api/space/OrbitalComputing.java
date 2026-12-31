@@ -22,6 +22,7 @@ import dev.gtoceum.core.common.data.GTORecipeTypes;
 import net.minecraft.world.level.ItemLike;
 
 import static com.gregtechceu.gtceu.api.GTValues.*;
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
 import static dev.gtoceum.core.api.registry.MachineRegisterUtils.machine;
 
 public final class OrbitalComputing {
@@ -51,13 +52,15 @@ public final class OrbitalComputing {
                         GTGuiTextures.HPCA_DAMAGED_ADVANCED_COMPUTATION_COMPONENT,
                         new HPCAComputationProviderTrait(VA[standby], VA[peak], true, false, cwu, cooling)))
                 .tier(peak).allRotation().abilities(PartAbility.HPCA_COMPONENT).notAllowSharedTooltips()
-                .tooltipsKey("gtoceum_core.space.processor", cwu, VA[standby], VA[peak], cooling).register();
+                .tooltipsKey("gtoceum_core.space.processor", formatNumbers(cwu), formatNumbers(VA[standby]),
+                        formatNumbers(VA[peak]), formatNumbers(cooling)).register();
         var cooler = machine(name + "_cooling_components", null, info ->
                 new HPCAComponentPartMachine(info, true, GTGuiTextures.HPCA_ACTIVE_COOLER_COMPONENT,
                         GTGuiTextures.HPCA_ACTIVE_COOLER_COMPONENT,
                         new HPCACoolantProviderTrait(VA[standby], VA[standby], false, false, cooling, fluid, true)))
                 .tier(standby).allRotation().abilities(PartAbility.HPCA_COMPONENT).notAllowSharedTooltips()
-                .tooltipsKey("gtoceum_core.space.cooler", cooling, fluid, VA[standby]).register();
+                .tooltipsKey("gtoceum_core.space.cooler", formatNumbers(cooling), formatNumbers(fluid),
+                        formatNumbers(VA[standby])).register();
         return new Pair(processor, cooler);
     }
 

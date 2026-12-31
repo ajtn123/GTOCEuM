@@ -103,9 +103,11 @@ public final class ResonanceFlowerMachine extends WorkableMultiblockMachine impl
     public record Pulse(ItemStack item, FluidStack fluid, int frequency) {
         public Component description() {
             return item.isEmpty() ? Component.translatable("gtoceum_core.machine.resonance_flower.fluid",
-                    fluid.getAmount(), fluid.getHoverName(), frequency) :
+                    FormattingUtil.formatNumbers(fluid.getAmount()), fluid.getHoverName(),
+                            FormattingUtil.formatNumbers(frequency)) :
                     Component.translatable("gtoceum_core.machine.resonance_flower.item",
-                            item.getCount(), item.getHoverName(), frequency);
+                            FormattingUtil.formatNumbers(item.getCount()), item.getHoverName(),
+                                    FormattingUtil.formatNumbers(frequency));
         }
     }
 
@@ -331,7 +333,8 @@ public final class ResonanceFlowerMachine extends WorkableMultiblockMachine impl
         sync.syncValue("resonanceElement", elements);
         widgets.add(Text.dynamic(() -> text("level", level.getIntValue(), FormattingUtil.formatNumbers(progress.getLongValue()),
                 FormattingUtil.formatNumbers(requirement(level.getIntValue())))).asWidget());
-        widgets.add(Text.dynamic(() -> text("effect", Math.round(durationFactor(level.getIntValue()) * 100),
+        widgets.add(Text.dynamic(() -> text("effect",
+                FormattingUtil.formatNumbers(durationFactor(level.getIntValue()) * 100),
                 FormattingUtil.formatNumbers(Math.min(Integer.MAX_VALUE, parallel(level.getIntValue()))))).asWidget());
         widgets.add(Text.dynamic(() -> text("stable", FormattingUtil.formatNumbers(stable.getIntValue()))).asWidget());
         widgets.add(Text.dynamic(() -> text("time", decimal(times.getDoubleValue()))).asWidget());

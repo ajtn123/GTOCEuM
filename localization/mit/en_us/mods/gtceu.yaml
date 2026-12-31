@@ -1,4 +1,12 @@
 # SPDX-License-Identifier: MIT
+behavior:
+  terminal:
+    controller_loaded: Controller information loaded
+    no_controller: No controller information loaded
+command:
+  gtceu:
+    place_vein:
+      invalid: "Unknown vein: %s"
 dimension:
   minecraft:
     overworld: Overworld
@@ -7,7 +15,7 @@ dimension:
 behaviour:
   infinite_spray_can:
     color: "Color: %s"
-    tooltip: §7Right-click a block to paint it. Sneak and right-click the air to choose a color, or sneak and scroll to cycle.
+    tooltip: §7Right-click a block to paint it. Sneak-right-click the air to choose a color, or sneak and scroll to cycle.
   nano_saber:
     blade: "Active blade: %s attack damage, %s-block reach, and %s of the target's max health after armor. Otherwise 30%% of the damage."
     disabled: "%s: energy blade off"
@@ -26,16 +34,18 @@ block:
 config:
   gtceu:
     option:
-      autoIOInterval: autoIOInterval
-      generatorDurationMultiplier: generatorDurationMultiplier
+      autoIOInterval: Auto I/O Interval
+      generatorDurationMultiplier: Generator Duration Multiplier
 cover:
+  machine_controller:
+    machine_not_controllable: Machine not controllable
   nbt_filter:
     info:
       0: Matches the item's component data, written as SNBT, e.g. §6{"minecraft:damage":5}§r.
       1: "Off: the item must contain the written data. On: its data must be exactly equal."
     strict: Exact Match
   recipe_handler_control:
-    status: "Recipe Handling: %s, Redstone: %s"
+    status: "Recipe handling: %s · Redstone: %s"
 entity:
   gtceu:
     rubber_chest_boat: Rubber Chest Boat
@@ -43,6 +53,30 @@ entity:
 gtceu:
   autobuild:
     available_blocks: "Available for this build (inventory, cells and ME):"
+  computer_monitor_cover:
+    argument:
+      count: count
+      cpu: CPU number
+      end_index: end index
+      index: index
+      line: line
+      redstone_power: redstone power
+      slot: slot
+      start_index: start index
+    error:
+      output_too_long: Output too long
+      position: "%s:%s: %s"
+    item:
+      bound_data_item: data item bound to a player
+      data_item: data item
+      filter: filter
+      redstone_link: redstone link
+  creative:
+    energy:
+      choose_tier: Click to choose the voltage tier
+      double_amperage: Click to double the amperage
+      halve_amperage: Shift + click to halve it
+      quadruple_amperage: Ctrl + click to quadruple it
   diagnosis:
     cannot_start:
       _value: "Cannot start a recipe: %s"
@@ -65,6 +99,10 @@ gtceu:
       empty: Empty, %s slots
     title: Flowchart
   gui:
+    fluid_lock:
+      locked_fluid: Locked Fluid
+    me_config:
+      amount: Amount
     part_positions:
       hide: Click to hide the part positions
       hint: Shows for 30 seconds where hatches, buses and other parts can go
@@ -79,21 +117,82 @@ gtceu:
       items: "Items: %s"
       side: "%s side (%s)"
       top: Top
+  jade:
+    ticks: "%s t"
+  jei:
+    ore_vein_diagram:
+      above_bottom: "%s above the bottom"
+      any_dimension: Any
+      below_top: "%s below the top"
+      height_range: "%s to %s"
   machine:
+    me_pattern_buffer:
+      group: "%s · Circuit %s"
     recipe_lock:
       disabled: "Recipe Lock: Disabled. The machine runs any recipe its inputs match; click to lock it to one."
       enabled: "Recipe Lock: Enabled. The machine runs only the recipe it held when locked, or the next one it finds."
+  multiblock:
+    output_line:
+      fluid: "%s: %s (%s mB/t)"
+      fluid_average: "%s: ≈ %s (≈ %s mB/t)"
+    pattern:
+      min_tier: §6Must be at least tier %s
+      rotor_holder_tier: §6Can only be of tier %s
+      snow: Can be snow
+    preview:
+      flip: Flip the structure
+      key: "Pattern symbol: %s"
+      layers: "Shown layers: left-click for one more, right-click for one less, middle-click for all"
+      show_in_world: Show the preview in the world
+    show_error_pos:
+      tooltip: Highlight the position in the world
+  pattern_error:
+    all_of: "Needs all of:"
+    any_of: "Needs any of:"
+    missing_part: "Missing one of these parts: "
+    not_together: "%s can't be used together with %s"
+    one_of: "Needs only one of:"
+    turned_sideways: The controller must not be turned sideways
+  predicate_error:
+    charcoal:
+      too_small: The pit must be at least 1x3x1 inside
+  prospector:
+    bedrock_ore_vein: "%s (%s%%) · %s/s (%s%% left)"
+    fluid_vein: "%s · %s mB/t (%s%% left)"
   recipe:
     mana_input_per_tick: "Mana input: %s/t"
     mana_output_per_tick: "Mana output: %s/t"
   structure_preview:
     fly: "Hover and use your movement keys to fly: jump and sneak go up and down, sprint goes faster. Drag to turn, scroll to zoom."
+  terminal:
+    clear_multi: Unbind the controller
+    clear_preference: Reset the chosen blocks and the size
+    controller_bound: Bound to the controller at %s, %s, %s
+    minimum_parts: Use the minimum number of hatches, buses and other limited parts
+    network_bound: Bound to the Wireless Access Point at %s, %s, %s in %s
+  text_module:
+    graphics: "Graphics components:"
+    placeholder_text: "Placeholder text:"
+    processed_text: "Processed text:"
+  tooltip:
+    fluid_amount: "Fluid Amount: %s"
+    player_name:
+      placeholder_processor: Placeholder Processor
+      unknown: Unknown
   top:
     tick_time:
       max: " (slowest %s)"
+  universal:
+    label: "%s: %s"
+    list_separator: ", "
+    position: "X: %s, Y: %s, Z: %s"
 item:
   gtceu:
     coated_turbine_rotor: "%s Coated %s Turbine Rotor"
+    tool:
+      behavior:
+        prospecting:
+          found: "Found: %s"
 key:
   category:
     gtceu:
@@ -115,3 +214,19 @@ module:
 ore_vein:
   gtceu:
     cooperite: Cooperite
+pack:
+  gtceu:
+    ae2_machines: GregTech ME Machines
+    default_ore_veins: GregTech Default Ore Veins
+    dynamic_assets:
+      _value: GregTech Generated Assets
+      description: Generated when the game loads
+    dynamic_data:
+      _value: GregTech Generated Data
+      description: Generated when the game loads
+tile:
+  gtceu:
+    brittle_charcoal:
+      tooltip:
+        0: Made by the Charcoal Pile Igniter
+        1: Drops 1–3 Charcoal when mined

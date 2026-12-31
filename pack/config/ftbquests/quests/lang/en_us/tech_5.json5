@@ -31,7 +31,7 @@
     "Fit the tier 1 drive at the engineering station. The drive decides which fuel the rocket burns and adds 1,000 mB to its tank."
   ],
   "quest.0000000000A51009.quest_desc": [
-    "Mix 1,000 mB of oxygen with 1,000 mB of dimethylhydrazine for 3,000 mB of Rocket Fuel. Ammonia, methanol and hypochlorous acid lead to dimethylhydrazine.",
+    "Mix 1,000 mB of oxygen with 1,000 mB of dimethylhydrazine for 3,000 mB of rocket fuel. Ammonia, methanol and hypochlorous acid lead to dimethylhydrazine.",
     "A launch with this drive burns 1,000 mB. Take the fuel for the way back in the cells, and store 16,000 mB more for the lunar survey."
   ],
   "quest.0000000000A5100A.title": "Dressed for vacuum",
@@ -46,7 +46,7 @@
   ],
   "quest.0000000000A5100C.quest_desc": [
     "In zero gravity an HV chemical bath turns an ender eye and 250 mB of radon into a quantum eye. Each takes 230,400 EU, and one large cadmium battery holds enough for six.",
-    "Radon forms in a large chemical reactor from plutonium 239, uranium 238 dust and air. You get the plutonium back as dust."
+    "Radon forms in a large chemical reactor from plutonium-239, uranium-238 dust and air. You get the plutonium back as dust."
   ],
   "quest.0000000000A5100D.quest_desc": [
     "It takes an HV field generator: a quantum eye, two stainless steel plates, two HV circuits and four 4x mercury barium calcium cuprate wires.",
@@ -59,7 +59,7 @@
   ],
   "quest.0000000000A5100F.title": "One small step",
   "quest.0000000000A5100F.quest_desc": [
-    "Run the survey on circuit 1 with the satellite, the chip, the tier 1 drive and 16,000 mB of Rocket Fuel. Scan the recorded chip in an MV or better scanner to open the Moon for your team, then put the drive back into the rocket.",
+    "Run the survey on circuit 1 with the satellite, the chip, the tier 1 drive and 16,000 mB of rocket fuel. Scan the recorded chip in an MV or better scanner to open the Moon for your team, then put the drive back into the rocket.",
     "The Moon has neodymium, bauxite and uranium ores. A fluid drilling rig finds helium and helium-3 there."
   ],
   "quest.0000000000A51020.title": "The red planet",
@@ -95,7 +95,7 @@
     "Each hatch takes 2,000 mB of liquid sodium potassium. Two of them run IV recipes in your multiblocks."
   ],
   "quest.0000000000A51014.quest_desc": [
-    "It burns diesel for 2,048 EU/t. With a 4 A dynamo hatch it also takes 20 mB of oxygen a second and gives 6,144 EU/t. It needs 1 mB of lubricant every 3.6 seconds and free air at its intakes.",
+    "It burns diesel for 2,048 EU/t. With a 4 A dynamo hatch it also takes 1 mB/t of oxygen and gives 6,144 EU/t. It needs 1 mB of lubricant every 72 ticks and free air at its intakes.",
     "A Large Gas Turbine is the other good choice. It starts at 4,096 EU/t before the rotor bonus and burns methane or benzene."
   ],
   "quest.0000000000A51015.title": "The platinum metals",
@@ -108,12 +108,12 @@
     "The coils take vanadium steel foil and liquid nichrome, and they allow 4,500 K."
   ],
   "quest.0000000000A51017.quest_desc": [
-    "High-speed steel G is five tungsten steel, two molybdenum, one chromium and one vanadium, smelted at 4,200 K.",
+    "HSS-G is five tungsten steel, two molybdenum, one chromium and one vanadium, smelted at 4,200 K.",
     "It becomes the next set of coils, and its gears hold the rotor of an IV turbine."
   ],
   "quest.0000000000A51013.quest_desc": [
     "A nether star sits between two double titanium plates, two EV circuits and four 4x uranium triplatinum wires.",
-    "Uranium triplatinum is one uranium 238 to three platinum. It smelts at 4,400 K, so it needs RTM alloy coils."
+    "Uranium triplatinum is one uranium-238 to three platinum. It smelts at 4,400 K, so it needs RTM alloy coils."
   ],
   "quest.0000000000A51018.quest_desc": [
     "It shows up to 16 kinds of items straight from your network to a multiblock and takes only what a recipe needs.",
@@ -126,8 +126,8 @@
   ],
   "quest.0000000000A5101A.title": "Remote Mining Controller",
   "quest.0000000000A5101A.quest_desc": [
-    "Four MV Digital Miners make the Deep Geological Drill II used in this controller. Supply drilling fluid. Sneak and use a compass on the ground to mark a site. Use it on the controller, set radius and depth, then plan and survey the site. From HV on, check estimated reserves and the heatmap before pressing Start.",
-    "For a mine in another dimension, run a World Data Scanner there with a data stick, 64 piles of dust, 1,000 mB of PCB coolant and 64,000 mB of air. Check JEI for the right dust, air and circuit. Leave the reusable Dimension Data in the controller’s item input bus."
+    "Four MV Digital Miners make the Deep Geological Drill II used in this controller. Supply drilling fluid. Sneak-right-click the ground with a compass to mark a site. Right-click the controller with it, set radius and depth, then plan and survey the site. From HV on, check estimated reserves and the heatmap before pressing Start.",
+    "For a mine in another dimension, run a World Data Scanner there with a data stick, 64 piles of dust, 1,000 mB of PCB coolant and 64,000 mB of air. Check JEI for the right dust, air and circuit. Leave the reusable Dimension Data in the controller's item input bus."
   ],
   "quest.0000000000A5101B.title": "Clean water",
   "quest.0000000000A5101B.quest_desc": [

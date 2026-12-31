@@ -323,7 +323,8 @@ public final class MinesweeperMachine extends GameMachine {
             int value = preset.ordinal();
             var button = presets.button(DIFFICULTIES.get(value), () -> choose(value, 0)).selected(value == difficulty).enabled(value != difficulty);
             if (preset.custom()) button.tip(size(customWidth, customHeight, customMines), text("no_reward"));
-            else button.tip(size(preset.width(), preset.height(), preset.mineCount()), text("pays", preset.maxReward()));
+            else button.tip(size(preset.width(), preset.height(), preset.mineCount()),
+                    text("pays", number(preset.maxReward())));
         }
         var custom = sheet.section(text("minesweeper.custom_size", customWidth, customHeight, customMines), 7);
         steps(custom, "minesweeper.width", SIDE_STEPS, step -> resize(customWidth + step, customHeight, customMines));
@@ -340,7 +341,8 @@ public final class MinesweeperMachine extends GameMachine {
                 levels.button(Component.literal((done ? "✔" : "") + level.index()), () -> choose(-1, target))
                         .selected(difficulty < 0 && campaignLevel == i)
                         .tip(size(level.width(), level.height(), level.minesCount()),
-                                text(done ? "minesweeper.cleared" : "minesweeper.first_clear", MinesweeperCampaign.rewardForLevel(i)))
+                                text(done ? "minesweeper.cleared" : "minesweeper.first_clear",
+                                        number(MinesweeperCampaign.rewardForLevel(i))))
                         .enabled(MinesweeperCampaign.isUnlocked(cleared, i), text("locked"));
             }
         }

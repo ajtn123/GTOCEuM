@@ -21,6 +21,7 @@ import com.gregtechceu.gtceu.api.machine.mui.MachineUIPanel;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableItemStackHandler;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.MaintenanceHatchPartMachine;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -38,6 +39,8 @@ import brachy.modularui.widgets.textfield.TextFieldWidget;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Supplier;
+
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
 
 /**
  * A load regulating auto maintenance hatch: fully automatic, with a recipe duration multiplier between the difficulty
@@ -142,7 +145,7 @@ public class ACMHatchPartMachine extends MaintenanceHatchPartMachine {
                                 .value(duration)
                                 .addTooltipElement(Text.lang(DURATION_TOOLTIP))))
                 .child(new TextWidget<>(Text.dynamic(() -> Component.translatable(
-                        "gtceu.maintenance.configurable_time", time.getValue()))));
+                        "gtceu.maintenance.configurable_time", formatNumbers(time.getValue())))));
         addReadouts(column, syncManager);
         mainWidget.child(column);
     }
@@ -151,6 +154,6 @@ public class ACMHatchPartMachine extends MaintenanceHatchPartMachine {
     protected void addReadouts(Flow column, PanelSyncManager syncManager) {}
 
     protected static TextWidget<?> readout(String label, Supplier<Component> value) {
-        return new TextWidget<>(Text.dynamic(() -> Component.translatable(label).append(": ").append(value.get())));
+        return new TextWidget<>(Text.dynamic(() -> FormattingUtil.labeled(label, value.get())));
     }
 }

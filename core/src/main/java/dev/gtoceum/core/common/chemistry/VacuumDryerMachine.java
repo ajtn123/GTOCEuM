@@ -22,6 +22,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 /** The two modes share heat and utilities. Each paid recipe records only the fittings it used. */
 public final class VacuumDryerMachine extends CoilCrossRecipeMultiblockMachine {
     private static final String TRAYS = "gtoceum_drying_trays";
@@ -143,7 +145,8 @@ public final class VacuumDryerMachine extends CoilCrossRecipeMultiblockMachine {
             return Component.translatable("gtoceum_core.dryer.vacuum", vacuumTier(), required);
         }));
         lines.add(2, SyncedText.line(sync, "dryer_capacity", () -> !isFormed() ? null :
-                Component.translatable("gtoceum_core.dryer.capacity", getTemperature(), getParallelLimit(), threadLimit())));
+                Component.translatable("gtoceum_core.dryer.capacity", formatNumbers(getTemperature()),
+                        formatNumbers(getParallelLimit()), threadLimit())));
         return lines;
     }
 

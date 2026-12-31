@@ -21,6 +21,8 @@ import org.exodusstudio.stellaris.common.entities.vehicles.RocketEntity;
 import java.util.Arrays;
 import java.util.List;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 /** Survey planning only. The underlying Stellaris menu and server retain control of travel. */
 public final class StarMapScreen extends Screen {
     private List<Boolean> researchStatus = List.of();
@@ -167,8 +169,8 @@ public final class StarMapScreen extends Screen {
         var body = selected;
         g.text(font, Component.translatable(body.translationKey()), x, y, INK);
         y += 15;
-        g.text(font, label("map_radius", body.stellarDistance() / 100.0), x, y, DIM);
-        g.text(font, label("map_power", body.receiverCWU(100000)), x, y + 11, DIM);
+        g.text(font, label("map_radius", formatNumbers(body.stellarDistance() / 100.0)), x, y, DIM);
+        g.text(font, label("map_power", formatNumbers(body.receiverCWU(100000))), x, y + 11, DIM);
         y += 25;
         var lines = new java.util.ArrayList<Component>();
         if (body == SpaceBody.of(player.level().dimension())) lines.add(label("map_here"));

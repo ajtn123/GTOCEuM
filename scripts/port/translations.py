@@ -7,33 +7,25 @@ quests.<chapter file>.<last six digits of the quest ID>. The other keys are tran
 
 This module writes the language files of core, together with the names that names.py has saved from GTOCore, those of the
 quests, the changed lines of GTOCore's machine tooltips, and the texts of the mods. A mod's own build merges those with
-the texts that it has already.
+the texts that it has already. style.py gives all of them the same format.
 """
 import json
 import re
 from collections import defaultdict
-from decimal import Decimal
 
+from port import style
 from workspace import MODS, PACK, ROOT, SCRIPTS, write_changed
 
 lazy from ruamel.yaml import YAML, YAMLError  # Only dev.py's uv environment has the package.
 
 LOCALIZATION = ROOT / 'localization'
 CORE = 'gtoceum_core'
-MERGE = SCRIPTS / 'port/localization.gradle'  # Each mod in mods/ that has texts here gets a copy.
+MERGE = SCRIPTS / 'port/localization.gradle'  # Each mod in mods/ gets a copy.
 QUESTS = PACK / 'config/ftbquests/quests'
 LANGUAGES = ('en_us', 'zh_cn')
 TOOLTIPS = 'gtoceum_tooltips'
 # Folder -> the license in the first line of its files
 LICENSES = {'mit': 'MIT', 'gto': 'PolyForm-Noncommercial-1.0.0 AND CC-BY-NC-SA-4.0'}
-NAME = re.compile(r'(?:block|item)\.\w+\.([\w/]+)')  # The key of a block's or item's name
-# GregTech's colors of the voltage tiers
-TIERS = {'ULV': '§8', 'LV': '§7', 'MV': '§b', 'HV': '§6', 'EV': '§5', 'IV': '§9', 'LuV': '§d', 'ZPM': '§c', 'UV': '§3',
-         'UHV': '§4', 'UEV': '§a', 'UIV': '§2', 'UXV': '§e', 'OpV': '§9§l', 'MAX': '§c§l'}
-TIER = re.compile(rf'(?i)(?<![a-z0-9_§])(?<!§.)({"|".join(sorted(TIERS, key=len, reverse=True))})(?![a-z0-9_])')
-AMPS = re.compile(r'(?<![A-Za-z0-9§])(\d+)A(?![A-Za-z0-9_])')
-# A number after color codes, but not one inside a name such as MK1000
-NUMBER = re.compile(r'(?a)((?:[§&].)+|(?<![\w.#]))(\d{4,}(?:\.\d+)?)')
 WRITTEN_NUMBER = re.compile(r'\d,\d{3}(?!\d)|\d ?(?:thousand|[mb]illion|trillion|quadrillion|[万亿])')
 ROUNDED_NUMBER = re.compile(
     r'(?i)\b(?:about|around|roughly|nearly|almost|approximately) (?:an? |one |two |three |half )*(?:\d|second|minute|hour)|'
@@ -121,13 +113,6 @@ def check_texts(texts):
             raise ValueError(f'{key} has no text')
 
 
-def numbered(key, text):
-    """The text with thousands separators in its numbers, 1,024 for 1024. The names of blocks and items stay."""
-    if isinstance(text, list):
-        return [numbered(key, paragraph) for paragraph in text]
-    return text if NAME.fullmatch(key) else NUMBER.sub(lambda match: f'{match[1]}{Decimal(match[2]):,}', text)
-
-
 def load():
     """{language: {name: template}} and {mod ID: {language: {key: text}}} of all the files. The quests are with core."""
     templates = {language: {} for language in LANGUAGES}
@@ -143,21 +128,16 @@ def load():
             mods[mod][language][key] = text
     for texts in mods.values():
         check_texts(texts)
-    return templates, {mod: {language: {key: numbered(key, text) for key, text in entries.items()}
-                             for language, entries in texts.items()} for mod, texts in mods.items()}
+    return templates, dict(mods)
 
 
-def colored(key, text):
-    """The name of a block or item with GregTech's colors: a voltage tier that its ID also has, and amperes. This also
-    corrects the case of the tier. Other names may have IV as a numeral."""
-    if not (name := NAME.fullmatch(key)):
-        return text
-    words, tiers = set(re.split('[_/]', name[1])), {tier.lower(): tier for tier in TIERS}
+def dump(texts):
+    return json.dumps(texts, ensure_ascii=False, indent=2) + '\n'
 
-    def color(match):
-        tier = match[1].lower()
-        return f'{TIERS[tiers[tier]]}{tiers[tier]}§r' if tier in words else match[0]
-    return AMPS.sub(r'\1§eA§r', TIER.sub(color, text))
+
+def styled(language, texts):
+    """The content of a language file with these texts."""
+    return dump({key: style.styled(language, key, text) for key, text in texts.items()})
 
 
 def merged(mod, language):
@@ -165,12 +145,11 @@ def merged(mod, language):
     folder = ROOT / next(entry.path for entry in MODS if entry.id == mod)
     paths = [*sorted(folder.glob(f'src/*/resources/assets/{mod}/lang/{language}.json')),
              folder / f'src/localization/{mod}/{language}.json']
-    return {key: text for path in paths if path.is_file()
-            for key, text in json.loads(path.read_text(encoding='utf-8')).items()}
-
-
-def dump(texts):
-    return json.dumps(texts, ensure_ascii=False, indent=2) + '\n'
+    texts = {}
+    for path in paths:
+        if path.is_file():
+            texts |= json.loads(path.read_text(encoding='utf-8'))
+    return {key: style.styled(language, key, text) if isinstance(text, str) else text for key, text in texts.items()}
 
 
 def core_texts(texts):
@@ -183,33 +162,28 @@ def core_files(templates, texts):
     files = {}
     for language, entries in texts.items():
         names, own, template = json.loads(names_file(language).read_text()), core_texts(entries), templates[language]
-        if '{name}' not in template['research_requirement']:
-            raise ValueError('research_requirement needs {name}')
         if missing := [key for key, name in names.items() if not name and key not in own]:
             raise ValueError(f'GTOCore has no name for {missing}. Write them in localization/mit/.')
         for key in (key for key in names if 'wireless_' in key and names[key]):
             # GTOCEuM calls the wireless power of GTOCore its grid.
             for old, new in template['wireless_replacements'].items():
                 names[key] = names[key].replace(old, new)
-        technology = f'{CORE}.technology.'
-        names |= {key.replace(technology, f'{CORE}.research.', 1): template['research_requirement'].format(name=name)
-                  for key, name in names.items() if key.startswith(technology)}
-        files[LOCALIZATION / CORE / f'{language}.json'] = dump(
-            {key: colored(key, text) for key, text in sorted((names | own).items())})
+        files[LOCALIZATION / CORE / f'{language}.json'] = styled(language, dict(sorted((names | own).items())))
     return files
 
 
 def mod_files(mods):
-    """{path: content} of the texts for the mods whose submodules are checked out, and of the script that merges them."""
+    """{path: content} for the mods whose submodules are checked out: their texts, the format of all their texts, and the
+    script that adds both in their builds."""
     files = {}
     for mod in MODS:
         folder = ROOT / mod.path
-        if mod.id not in mods or not (folder / '.git').exists():
+        if not (folder / '.git').exists():
             continue
         files[folder / 'gradle/localization.gradle'] = MERGE.read_text()
-        for language, texts in mods[mod.id].items():
-            files[folder / 'src/localization' / mod.id / f'{language}.json'] = dump(
-                {key: colored(key, text) for key, text in sorted(texts.items())})
+        files[folder / 'gradle/localization.json'] = style.dump()
+        for language, texts in mods.get(mod.id, {}).items():
+            files[folder / 'src/localization' / mod.id / f'{language}.json'] = styled(language, dict(sorted(texts.items())))
     return files
 
 
@@ -259,6 +233,7 @@ def quest_files(texts):
     check_ids(chapters, groups)
     files = {}
     for language, entries in texts.items():
+        entries = {key: style.styled(language, key, text) for key, text in entries.items() if key.startswith('quests.')}
         titles = {key: value for key, value in entries.items() if key.startswith('quests.chapter_groups.')}
         if groups:
             data = {}
@@ -284,7 +259,7 @@ def quest_files(texts):
                 raise ValueError(f'Chapter {name} has no such quests or texts: {sorted(left)}. '
                                  "A quest's key is the last six digits of its ID.")
             files[QUESTS / 'lang' / language / f'{name}.json5'] = dump(data)
-        if unknown := {key.split('.')[1] for key in entries if key.startswith('quests.')} - chapters.keys() - {'chapter_groups'}:
+        if unknown := {key.split('.')[1] for key in entries} - chapters.keys() - {'chapter_groups'}:
             raise ValueError(f'No chapter file for {sorted(unknown)}')
     if unknown := set((QUESTS / 'lang').rglob('*.json5')) - files.keys():
         raise ValueError(f'No chapter owns {sorted(map(str, unknown))}')
@@ -298,7 +273,7 @@ def tooltip_files(texts):
         path = LOCALIZATION / TOOLTIPS / f'{language}.json'
         data = json.loads(path.read_text())
         data |= {key: text for key, text in entries.items() if text and key in data}
-        files[path] = dump(data)
+        files[path] = styled(language, data)
     return files
 
 

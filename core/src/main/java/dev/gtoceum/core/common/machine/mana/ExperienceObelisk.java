@@ -38,6 +38,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.fluids.FluidStack;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
 import static net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE;
 
 public final class ExperienceObelisk extends MetaMachine implements IMuiMachine {
@@ -145,7 +146,8 @@ public final class ExperienceObelisk extends MetaMachine implements IMuiMachine 
         var all = new brachy.modularui.value.BoolValue(false);
         var collect = new BooleanSyncValue(() -> vacuum, value -> { vacuum = value; setChanged(); }).allowC2S();
         var grid = Flow.column().coverChildren().center();
-        grid.child(Text.dynamic(() -> Component.translatable(KEY + "stored", balance.getIntValue())).asWidget());
+        grid.child(Text.dynamic(() -> Component.translatable(KEY + "stored",
+                formatNumbers(balance.getIntValue()))).asWidget());
         grid.child(Flow.row().coverChildren()
                 .child(new TextFieldWidget().setNumbers(1, Integer.MAX_VALUE).value(amount).size(56, 16))
                 .child(new ToggleButton().size(16).value(levels)).child(Text.lang(KEY + "levels").asWidget())

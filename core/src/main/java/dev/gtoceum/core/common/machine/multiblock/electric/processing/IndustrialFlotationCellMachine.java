@@ -37,6 +37,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 /** The roof adds jobs, while the aerator also increases the parallel capacity of each job. */
 public final class IndustrialFlotationCellMachine extends CrossRecipeMultiblockMachine
         implements IOwnRecipeModifier, ThreadedRecipeLogic.ThreadPolicy {
@@ -123,7 +125,8 @@ public final class IndustrialFlotationCellMachine extends CrossRecipeMultiblockM
                 line.aerator() ? "gtoceum_core.flotation.aerated" : "gtoceum_core.flotation.roof",
                 line.cells(), FlotationLine.MAX_CELLS)));
         lines.add(1, SyncedText.line(sync, "flotation_capacity", () -> !isFormed() ? null :
-                Component.translatable("gtoceum_core.flotation.capacity", threadLimit(), getParallelLimit(),
+                Component.translatable("gtoceum_core.flotation.capacity", threadLimit(),
+                        formatNumbers(getParallelLimit()),
                         Component.translatable(repeated ? "options.on" : "options.off"))));
         return lines;
     }

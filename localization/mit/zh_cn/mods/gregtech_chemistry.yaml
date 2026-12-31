@@ -25,7 +25,7 @@ death:
 gregtech_chemistry:
   catalyst:
     1: 普通输入总线会消耗整个催化剂。
-    2: 催化剂仓每次消耗 1 点耐久度。
+    2: 催化剂仓每批次消耗催化剂 1 点耐久度
     3: 催化剂样板总成不会消耗催化剂。
   exchange:
     output: 冷却剂 + 一种蒸汽
@@ -33,7 +33,7 @@ gregtech_chemistry:
     start: 预热期间 · %s mB %s
     warm: 连续运行 %s 秒后 · %s mB %s
   hatch:
-    catalyst: 每批次每种所需催化剂仅消耗 1 点耐久，不受并行数影响。
+    catalyst: 每批次每种所需催化剂仅消耗 1 点耐久度，不受并行数影响
     dedicated: 同时只能连接一台控制器。
   ions:
     ANIMIUM: 灵铵离子 (−1)
@@ -54,8 +54,8 @@ gregtech_chemistry:
     filter_press: 分离浆液中的固体。晶浆压滤后的母液可送回蒸发器。
     retort: 加热碳酸盐粉末释放二氧化碳。降温加压后可将气体和氧化物送回反应。
   membrane:
-    duration: 处理时间 × %s
-    energy: 功率 × %s
+    duration: 耗时乘数：%s
+    energy: 耗能乘数：%s
   reactor:
     current: 当前批次 · %s K · %s kPa
     defaults: 自动调节温度和压力
@@ -74,12 +74,12 @@ gregtech_chemistry:
     steel: 钢制 · %s K · %s kPa · 最多 4 并行
     temperature: 温度（K）
     title: 反应釜工况
-    walls: 剩余钢制外壳 · %s
+    walls: 剩余钢制外壳：%s
   thermal_tower:
     baths: 每个导热仓需至少装有 1000 mB 流体，底部导热仓温度需达到 400 K。
   vessel:
     cold: 温度过低
-    fastest: "%s 最快设置为 %s K、%s kPa"
+    fastest: "%s：最快工况为 %s K、%s kPa"
     high_pressure: 压力过高
     hint: 放入粉末以预览反应
     hot: 温度过高
@@ -87,14 +87,14 @@ gregtech_chemistry:
     liquid_hint: 注入溶液以预览反应
     low_pressure: 压力过低
     pressure: 下一批的绝对压力（%s–%s kPa）。降低压力有利于分解，提高压力有利于碳酸化。
-    preview: 基础消耗  %s 刻 · %s EU/t
-    rating: 加热器上限 %s K · 绝对压力 %s–%s kPa
+    preview: 基础消耗：%s 刻 · %s EU/t
+    rating: 加热器上限：%s K · 绝对压力：%s–%s kPa
     temperature: 下一批的温度（%s–%s K）。升温可提高速度，同时增加功率消耗。
     vacuum: 下一批的绝对压力（%s–%s kPa）。降低压力可加快蒸发。
     window: "%s–%s K · %s–%s kPa"
 itemGroup:
   gregtech_chemistry:
-    equipment: 格雷化工设备
+    equipment: 格雷科技化工
 material:
   gregtech_chemistry:
     astrum_liquidus: 星辉液
@@ -109,6 +109,7 @@ material:
 pack:
   gregtech_chemistry:
     standalone: 格雷科技化工独立版控制器
+    stellaris: 格雷科技化工：Stellaris
 recipe_type:
   gregtech_chemistry:
     compact_gas_compressor: 紧凑型气体压缩机

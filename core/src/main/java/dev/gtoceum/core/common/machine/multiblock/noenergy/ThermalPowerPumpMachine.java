@@ -17,6 +17,7 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.gregtechceu.gtceu.utils.GTUtil;
 
 import net.minecraft.network.chat.Component;
@@ -67,8 +68,7 @@ public final class ThermalPowerPumpMachine extends WorkableMultiblockMachine
         }
         production = (int) Math.min(inputFluidAmount(GTMaterials.Steam.getFluid()), production);
         if (production <= 0) {
-            idle(Component.translatable("gtceu.recipe_logic.insufficient_in").append(": ")
-                    .append(FluidRecipeCapability.CAP.getName()));
+            idle(FormattingUtil.labeled("gtceu.recipe_logic.insufficient_in", FluidRecipeCapability.CAP.getName()));
             return null;
         }
         return GTRecipeBuilder.ofRaw().duration(20)

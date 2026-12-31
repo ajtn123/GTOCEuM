@@ -7,6 +7,7 @@ package dev.gtoceum.core.common.machine.game;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -24,7 +25,7 @@ public final class NumberPuzzleMachine extends GameMachine {
 
     static Component size(int ordinal) {
         int size = NumberPuzzleRules.sizeOf(ordinal);
-        return Component.literal(size + "×" + size);
+        return Component.literal(size + "x" + size);
     }
 
     @Override protected Board board() { return Board.NUMBER_PUZZLE; }
@@ -49,7 +50,7 @@ public final class NumberPuzzleMachine extends GameMachine {
         var lines = sheet.section(1);
         lines.text(text("moves", number(moves)));
         if (status == PLAYING) lines.clock(text("time"), started);
-        else lines.text(text("time").append(" ").append(duration(finished)));
+        else lines.text(FormattingUtil.labeled("gtoceum_core.game.time", duration(finished)));
         sheet.section(1).button(text("restart"), (player, times) -> start(player, size));
     }
 
@@ -57,7 +58,8 @@ public final class NumberPuzzleMachine extends GameMachine {
         var section = sheet.section(text("size"), 3);
         for (var difficulty : NumberPuzzleRules.Difficulty.ALL) {
             section.button(size(difficulty.ordinal()), (player, times) -> start(player, difficulty.size()))
-                    .selected(size == difficulty.size()).enabled(size != difficulty.size()).tip(text("pays", difficulty.reward()));
+                    .selected(size == difficulty.size()).enabled(size != difficulty.size())
+                    .tip(text("pays", number(difficulty.reward())));
         }
     }
 

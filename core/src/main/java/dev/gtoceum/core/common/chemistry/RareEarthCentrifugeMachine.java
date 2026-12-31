@@ -21,6 +21,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
+
 /** All six feeds run on the original separator. A researched cascade can run them at the glass limit. */
 public final class RareEarthCentrifugeMachine extends CrossRecipeMultiblockMachine
         implements ITierCasingMachine, ThreadedRecipeLogic.ThreadPolicy {
@@ -94,7 +96,8 @@ public final class RareEarthCentrifugeMachine extends CrossRecipeMultiblockMachi
         var lines = super.getWidgetsForDisplay(sync);
         lines.add(0, SyncedText.line(sync, "rotor_banks", () -> !isFormed() ? null :
                 Component.translatable("gtoceum_core.cascade.capacity", cascade.gearboxes(),
-                        RareEarthCascade.MAX_BANKS * RareEarthCascade.BANK_SIZE, threadLimit(), getParallelLimit())));
+                        RareEarthCascade.MAX_BANKS * RareEarthCascade.BANK_SIZE, threadLimit(),
+                                formatNumbers(getParallelLimit()))));
         lines.add(1, SyncedText.line(sync, "cascade_windows", () -> !isFormed() ? null : Component.translatable(
                 cascade.module() ? "gtoceum_core.cascade.installed" : "gtoceum_core.cascade.open",
                 cascade.windows(), RareEarthCascade.WINDOWS, cascade.glassTier())));

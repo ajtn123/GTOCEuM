@@ -90,7 +90,7 @@ public final class Game24Machine extends GameMachine {
         var lines = sheet.section(1);
         if (runStart > 0) lines.clock(text("time"), runStart);
         lines.text(text("game_24.run", runSolved, RUN));
-        lines.text(text("game_24.reward", rewardProgress, RUN, range().runReward()));
+        lines.text(text("game_24.reward", rewardProgress, RUN, number(range().runReward())));
         var buttons = sheet.section(1);
         buttons.button(text("game_24.hint"), this::hint).enabled(!hinted && result != SOLVED).tip(text("game_24.hint.tip"));
         buttons.button(text("game_24.next"), (player, times) -> next(player));
@@ -101,7 +101,8 @@ public final class Game24Machine extends GameMachine {
         for (int i = 0; i < RANGES.size(); i++) {
             int value = i;
             section.button(RANGES.get(i), (player, times) -> setRange(player, value)).selected(range == i)
-                    .enabled(range != i).tip(text("game_24.pays", Game24Rules.DrawRange.ALL[i].runReward(), RUN));
+                    .enabled(range != i)
+                    .tip(text("game_24.pays", number(Game24Rules.DrawRange.ALL[i].runReward()), RUN));
         }
     }
 
