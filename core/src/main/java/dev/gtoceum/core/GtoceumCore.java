@@ -85,6 +85,7 @@ public final class GtoceumCore {
         WirelessReceivers.init();
         dev.gtoceum.core.common.world.LargeExplosion.register();
         GTOBlocks.init();
+        dev.gtoceum.core.common.building.BuildingBlocks.init(modBus);
         GTOFluids.init();
         GTOEffects.init(modBus);
         GTORecipeTypes.init();

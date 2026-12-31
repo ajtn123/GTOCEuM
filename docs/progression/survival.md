@@ -133,7 +133,7 @@ Treasure chests in dungeons, igloos and shipwrecks can hold copper coins: one to
 
 ## Jobs without a route
 
-The survival audit lists 59 Core jobs with no route. It fails on an unclassified gap.
+The survival audit lists 59 Core jobs outside the building catalog with no route. It fails on an unclassified gap.
 
 | Jobs | Reason |
 | ---: | --- |
@@ -141,6 +141,11 @@ The survival audit lists 59 Core jobs with no route. It fails on an unclassified
 | 36 | Three Integrated Ore Processor programs each for the block and raw forms of the six process materials listed above |
 | 15 | Three programs each for raw Alien Algae, Bloodstone, Starmetal, Uruium and Vibranium |
 | 7 | Items made from command blocks |
+
+The `building base block` group lists one-way [building recipes](../ARCHITECTURE.md#building-blocks)
+whose only missing input is the registered source block in the catalog. The building GameTest checks
+the output and quantity using that block at the crafting table or stonecutter. The survival graph still
+requires a route to the source before counting the recipe as reachable.
 
 The [chemistry route comparison](routes.md#compare-two-runs) also checks feeds outside
 Core. It finds the same 34 historical jobs without a first supply up to MAX in both packs.

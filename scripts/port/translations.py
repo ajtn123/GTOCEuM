@@ -13,6 +13,7 @@ import json
 import re
 from collections import defaultdict
 
+from building import building_forms
 from port import style
 from workspace import MODS, PACK, ROOT, SCRIPTS, write_changed
 
@@ -157,11 +158,25 @@ def core_texts(texts):
     return {key: text for key, text in texts.items() if not key.startswith(('quests.', TOOLTIPS + '.'))}
 
 
+def building_names(template):
+    """Expand only the forms enabled per family. Names can change without changing saved block IDs."""
+    result = {}
+    names, forms = template['building_names'], template['building_forms']
+    for name, form, path, _ in building_forms():
+        key = f'block.{CORE}.{path}'
+        if key in result:
+            raise ValueError(f'Duplicate building block {path}')
+        result[key] = forms[form].format(name=names[name])
+    return result
+
+
 def core_files(templates, texts):
     """{path: content} of core's language files: the names from GTOCore, and the texts from the YAML, which win."""
     files = {}
     for language, entries in texts.items():
         names, own, template = json.loads(names_file(language).read_text()), core_texts(entries), templates[language]
+        if 'building_names' in template:
+            names |= building_names(template)
         if missing := [key for key, name in names.items() if not name and key not in own]:
             raise ValueError(f'GTOCore has no name for {missing}. Write them in localization/mit/.')
         for key in (key for key in names if 'wireless_' in key and names[key]):

@@ -1,0 +1,439 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core;
+
+import dev.gtoceum.core.common.building.BuildingBlocks;
+import dev.gtoceum.core.common.building.BuildingFamily;
+import dev.gtoceum.core.common.building.BuildingFamily.Form;
+import dev.gtoceum.core.common.building.QuarterSlabBlock;
+import dev.gtoceum.core.common.building.VerticalSlabBlock;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.HoneycombItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.item.crafting.StonecutterRecipe;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FireBlock;
+import net.minecraft.world.level.block.SimpleWaterloggedBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WeatheringCopper;
+import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.Half;
+import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.level.block.state.properties.StairsShape;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.Shapes;
+
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
+final class BuildingBlocksTest {
+    private static final TagKey<Block> QUARTERS = TagKey.create(Registries.BLOCK, GtoceumCore.id("quarter_slabs"));
+
+    private BuildingBlocksTest() {}
+
+    static void check(GameTestHelper h) {
+        checkSources(h);
+        var level = h.getLevel();
+        var manager = level.getServer().getRecipeManager();
+        var pos = h.absolutePos(new BlockPos(1, 1, 1));
+        int count = 0;
+        int cuts = 0;
+        int crafts = 0;
+        for (var entry : BuildingBlocks.entries()) {
+            var block = entry.block();
+            var item = block.asItem();
+            var id = entry.id();
+            h.assertTrue(BuiltInRegistries.BLOCK.getValue(id) == block && BuiltInRegistries.ITEM.getValue(id) == item &&
+                    Block.byItem(item) == block, "Block and item for " + id);
+            h.assertTrue(id.equals(item.components().get(DataComponents.ITEM_MODEL)), "Item model for " + id);
+            var state = block.defaultBlockState();
+            drops(h, state, pos, 1);
+            switch (entry.form()) {
+                case WALL -> h.assertTrue(state.is(BlockTags.WALLS), "Wall connection tag for " + id);
+                case BUTTON -> h.assertTrue(state.is(BlockTags.BUTTONS), "Button tag for " + id);
+                case PRESSURE_PLATE -> h.assertTrue(state.is(BlockTags.PRESSURE_PLATES), "Plate tag for " + id);
+                case STAIRS -> h.assertTrue(state.is(BlockTags.STAIRS), "Stair tag for " + id);
+                case SLAB -> {
+                    h.assertTrue(state.is(BlockTags.SLABS), "Slab tag for " + id);
+                    drops(h, state.setValue(SlabBlock.TYPE, SlabType.DOUBLE), pos, 2);
+                }
+                case VERTICAL_SLAB -> drops(h, state.setValue(VerticalSlabBlock.DOUBLE, true), pos, 2);
+                case QUARTER_SLAB -> h.assertTrue(block instanceof QuarterSlabBlock && state.is(QUARTERS),
+                        "Quarter slab tag and behavior for " + id);
+                case SHELF -> h.assertTrue(BlockEntityType.SHELF.isValid(state), "Shelf inventory for " + id);
+                default -> {}
+            }
+            if (entry.source() == Blocks.REDSTONE_BLOCK) {
+                for (var variant : block.getStateDefinition().getPossibleStates()) {
+                    for (var side : Direction.values()) {
+                        h.assertTrue(variant.isSignalSource() && variant.getSignal(level, pos, side) == 15,
+                                "Constant redstone output for " + variant);
+                    }
+                }
+            }
+            if (entry.source() instanceof WeatheringCopper copper) {
+                var waxed = HoneycombItem.getWaxed(state).orElseThrow();
+                h.assertTrue(waxed.is(find("waxed_" + id.getPath())) && !(waxed.getBlock() instanceof WeatheringCopper),
+                        "Wax " + id);
+                if (copper.getAge() != WeatheringCopper.WeatherState.OXIDIZED) {
+                    var next = WeatheringCopper.getNext(block).orElseThrow();
+                    h.assertTrue(WeatheringCopper.getPrevious(next).orElseThrow() == block, "Scrape " + id);
+                }
+            }
+            var inputs = entry.family().inputs();
+            if (entry.form() != Form.BLOCK && entry.family().forms().contains(Form.BLOCK)) {
+                inputs = List.of(entry.family().id(Form.BLOCK));
+            }
+            int before = cuts + crafts;
+            for (int i = 0; i < inputs.size(); i++) {
+                var input = inputs.get(i);
+                if (!BuiltInRegistries.ITEM.containsKey(input)) continue;
+                String suffix = i == 0 ? "" : "_from_" + input.toString().replace(':', '_');
+                var recipeId = id.withPrefix("building/").withSuffix(suffix);
+                var recipe = manager.byKey(ResourceKey.create(Registries.RECIPE, recipeId)).orElseThrow(
+                        () -> new IllegalStateException("Missing recipe " + recipeId)).value();
+                if (recipe instanceof StonecutterRecipe cutting) {
+                    var in = new SingleRecipeInput(new ItemStack(BuiltInRegistries.ITEM.getValue(input)));
+                    var result = cutting.assemble(in);
+                    int amount = switch (entry.form()) {
+                        case SLAB, VERTICAL_SLAB -> 2;
+                        case QUARTER_SLAB -> 4;
+                        default -> 1;
+                    };
+                    h.assertTrue(cutting.matches(in, level) && result.is(item) && result.getCount() == amount,
+                            "One-way cut " + recipeId);
+                    ++cuts;
+                } else {
+                    h.assertTrue(recipe.getType() == RecipeType.CRAFTING, "No machine route for " + id);
+                    var wood = new ItemStack(BuiltInRegistries.ITEM.getValue(input));
+                    var stick = new ItemStack(Items.STICK);
+                    var in = switch (entry.form()) {
+                        case BARK -> CraftingInput.of(2, 2, List.of(wood, wood, wood, wood));
+                        case FENCE -> CraftingInput.of(3, 2, List.of(wood, stick, wood, wood, stick, wood));
+                        case FENCE_GATE -> CraftingInput.of(3, 2, List.of(stick, wood, stick, stick, wood, stick));
+                        default -> throw new IllegalStateException("Unexpected crafting recipe " + id);
+                    };
+                    var match = manager.getRecipeFor(RecipeType.CRAFTING, in, level).orElseThrow();
+                    var result = match.value().assemble(in);
+                    int amount = entry.form() == Form.FENCE_GATE ? 1 : 3;
+                    h.assertTrue(match.id().identifier().equals(recipeId) && result.is(item) && result.getCount() == amount,
+                            "Crafting recipe shadowed or wrong output " + recipeId + " by " + match.id());
+                    ++crafts;
+                }
+            }
+            h.assertTrue(cuts + crafts > before, "No usable source item for " + id);
+            count++;
+        }
+        h.assertTrue(find("smooth_stone_stairs") != Blocks.AIR && find("smooth_stone_wall") != Blocks.AIR,
+                "Vanilla building families present");
+        h.assertTrue(!BuiltInRegistries.BLOCK.containsKey(GtoceumCore.id("smooth_stone_slab")),
+                "Keep the original smooth stone slab");
+        woodcutting(h);
+        verticalSlabs(h, pos);
+        quarterSlabs(h, pos);
+        waterAndFire(h, pos);
+        furnace(h, pos, "oak_vertical_slab", 150);
+        furnace(h, pos, "oak_quarter_slab", 100);
+        copperControls(h, pos);
+        var wall = find("stone_wall");
+        for (var state : Blocks.COBBLESTONE_WALL.getStateDefinition().getPossibleStates()) {
+            var copy = wall.withPropertiesOf(state);
+            h.assertTrue(Shapes.equal(state.getShape(level, pos), copy.getShape(level, pos)) &&
+                    Shapes.equal(state.getCollisionShape(level, pos), copy.getCollisionShape(level, pos)),
+                    "Wall geometry for " + copy);
+        }
+        GtoceumCore.LOGGER.info("Checked {} building blocks, their items, drops, {} cutting and {} crafting recipes",
+                count, cuts, crafts);
+        h.succeed();
+    }
+
+    private static void drops(GameTestHelper h, BlockState state, BlockPos pos, int expected) {
+        var stacks = Block.getDrops(state, h.getLevel(), pos, null);
+        h.assertTrue(stacks.size() == 1 && stacks.getFirst().is(state.getBlock().asItem()) &&
+                stacks.getFirst().getCount() == expected, "Self-drop x" + expected + " for " + state);
+    }
+
+    private static Block find(String name) {
+        return BuiltInRegistries.BLOCK.getValue(GtoceumCore.id(name));
+    }
+
+    private static void woodcutting(GameTestHelper h) {
+        var level = h.getLevel();
+        var manager = level.getServer().getRecipeManager();
+        var items = BuiltInRegistries.ITEM;
+        int loaded = 0;
+        for (var cut : BuildingFamily.WOODCUTS) {
+            var key = ResourceKey.create(Registries.RECIPE, cut.recipeId());
+            var recipe = manager.byKey(key);
+            if (!items.containsKey(cut.input()) || !items.containsKey(cut.result())) {
+                h.assertTrue(recipe.isEmpty(), "Skip missing wood materials for " + key);
+                continue;
+            }
+            var name = cut.result().getPath();
+            h.assertTrue(!name.endsWith("_planks") && !name.endsWith("_hanging_sign") &&
+                    !name.endsWith("_door") && !name.endsWith("_fence_gate"), "Protected wood recipe " + key);
+            var input = new SingleRecipeInput(new ItemStack(items.getValue(cut.input())));
+            var result = items.getValue(cut.result());
+            var cutting = (StonecutterRecipe) recipe.orElseThrow(() -> new IllegalStateException("Missing " + key)).value();
+            var stack = cutting.assemble(input);
+            h.assertTrue(cutting.matches(input, level) && stack.is(result) && stack.getCount() == cut.count(),
+                    "Wood cut " + key);
+            var matches = manager.stonecutterRecipes().selectByInput(input.item()).entries().stream()
+                    .map(entry -> entry.recipe().recipe().orElseThrow())
+                    .filter(holder -> holder.value().assemble(input).is(result)).map(holder -> holder.id()).toList();
+            h.assertTrue(matches.equals(List.of(key)), "Stonecutter should show " + key + " once, got " + matches);
+            ++loaded;
+        }
+        h.assertTrue(loaded > 0, "Woodcuts available for vanilla wood");
+        GtoceumCore.LOGGER.info("Checked {} additional wood recipes in the stonecutter menu", loaded);
+    }
+
+    private static void furnace(GameTestHelper h, BlockPos pos, String name, int ticks) {
+        var level = h.getLevel();
+        var previous = level.getBlockState(pos);
+        level.setBlock(pos, Blocks.FURNACE.defaultBlockState(), Block.UPDATE_CLIENTS);
+        var furnace = (FurnaceBlockEntity) level.getBlockEntity(pos);
+        try {
+            var fuel = new ItemStack(find(name), 2);
+            h.assertTrue(furnace.canPlaceItem(1, fuel)
+                    && !furnace.canPlaceItem(1, new ItemStack(find("warped_quarter_slab")))
+                    && !furnace.canPlaceItem(1, new ItemStack(find("stone_vertical_slab"))), "Fuel slot for " + name);
+            furnace.setItem(0, new ItemStack(Items.POTATO));
+            furnace.setItem(1, fuel);
+            for (int tick = 1; tick <= 200; tick++) {
+                AbstractFurnaceBlockEntity.serverTick(level, pos, level.getBlockState(pos), furnace);
+                h.assertTrue(furnace.getItem(1).getCount() == (tick <= ticks ? 1 : 0),
+                        "Fuel consumption at tick " + tick + " for " + name);
+            }
+            h.assertTrue(furnace.getItem(2).is(Items.BAKED_POTATO), "Cook a potato with two " + name);
+        } finally {
+            furnace.clearContent();
+            level.setBlock(pos, previous, Block.UPDATE_CLIENTS);
+        }
+    }
+
+    private static void waterAndFire(GameTestHelper h, BlockPos pos) {
+        var level = h.getLevel();
+        int waterloggable = 0, combustible = 0, spreading = 0;
+        var fuels = new EnumMap<Form, Map<Integer, Integer>>(Form.class);
+        for (var entry : BuildingBlocks.entries()) {
+            var state = entry.block().defaultBlockState();
+            var material = entry.source().defaultBlockState();
+            var face = Direction.UP;
+            var id = entry.id();
+            int ticks = new ItemStack(entry.block()).getBurnTime(RecipeType.SMELTING, level.fuelValues());
+            if (ticks > 0) fuels.computeIfAbsent(entry.form(), key -> new TreeMap<>()).merge(ticks, 1, Integer::sum);
+            if (entry.form() == Form.VERTICAL_SLAB || entry.form() == Form.QUARTER_SLAB) {
+                var slabId = entry.family().woodenSlab();
+                int expected = 0;
+                if (slabId != null) {
+                    var slab = new ItemStack(BuiltInRegistries.ITEM.getValue(slabId));
+                    h.assertTrue(!slab.isEmpty() && Block.byItem(slab.getItem()) instanceof SlabBlock,
+                            "Horizontal wood slab " + slabId + " for " + id);
+                    if (!slab.is(ItemTags.NON_FLAMMABLE_WOOD)) {
+                        expected = slab.getBurnTime(RecipeType.SMELTING, level.fuelValues());
+                        if (entry.form() == Form.QUARTER_SLAB && expected > 0) expected = 100;
+                    }
+                }
+                h.assertTrue(ticks == expected, "Fuel for " + id + ": expected " + expected + ", got " + ticks);
+            }
+            if (entry.source() == Blocks.NETHER_BRICKS && entry.form() == Form.FENCE_GATE) {
+                h.assertTrue(state.is(BlockTags.FENCE_GATES) && ticks == 0, "Nether brick gate connects without burning");
+            }
+            if (state.isFlammable(level, pos, face)) combustible++;
+            if (state.getFireSpreadSpeed(level, pos, face) > 0) spreading++;
+            switch (entry.form()) {
+                case STAIRS, SLAB, VERTICAL_SLAB, QUARTER_SLAB, WALL, PANE, FENCE, SHELF -> {
+                    h.assertTrue(entry.block() instanceof SimpleWaterloggedBlock &&
+                            state.hasProperty(BlockStateProperties.WATERLOGGED), "Waterlogging for " + id);
+                    var wet = state.setValue(BlockStateProperties.WATERLOGGED, true);
+                    h.assertTrue(wet.getFluidState().is(Fluids.WATER) && !wet.isFlammable(level, pos, face)
+                            && wet.getFlammability(level, pos, face) == 0 && wet.getFireSpreadSpeed(level, pos, face) == 0
+                            && !wet.ignitedByLava(level, pos, face), "Water suppresses fire for " + id);
+                    ++waterloggable;
+                }
+                default -> {}
+            }
+            // Wooden buttons and plates use the vanilla controls' own fire behavior.
+            if (entry.form() == Form.BUTTON || entry.form() == Form.PRESSURE_PLATE) continue;
+            h.assertTrue(state.isFlammable(level, pos, face) == material.isFlammable(level, pos, face)
+                    && state.getFlammability(level, pos, face) == material.getFlammability(level, pos, face)
+                    && state.getFireSpreadSpeed(level, pos, face) == material.getFireSpreadSpeed(level, pos, face),
+                    "Dry fire behavior for " + id);
+        }
+        for (String wood : List.of("oak", "bamboo_mosaic", "crimson", "warped")) {
+            boolean burns = wood.equals("oak") || wood.equals("bamboo_mosaic");
+            var vertical = new ItemStack(find(wood + "_vertical_slab"));
+            var quarter = new ItemStack(find(wood + "_quarter_slab"));
+            h.assertTrue(vertical.getBurnTime(RecipeType.SMELTING, level.fuelValues()) == (burns ? 150 : 0) &&
+                    quarter.getBurnTime(RecipeType.SMELTING, level.fuelValues()) == (burns ? 100 : 0),
+                    "Wood fuel times for " + wood);
+        }
+        var previous = level.getBlockState(pos);
+        var fire = (FireBlock) Blocks.FIRE;
+        try {
+            for (var name : List.of("oak_vertical_slab", "oak_quarter_slab", "white_wool_stairs", "white_wool_slab",
+                    "hay_wall", "coal_quarter_slab", "dried_kelp_slab", "stone_wall", "crimson_wall", "warped_quarter_slab")) {
+                var block = find(name);
+                boolean burns = !name.equals("stone_wall") && !name.equals("crimson_wall") && !name.equals("warped_quarter_slab");
+                var dry = block.defaultBlockState();
+                level.setBlock(pos, dry, Block.UPDATE_CLIENTS);
+                var container = (SimpleWaterloggedBlock) block;
+                h.assertTrue(fire.canCatchFire(level, pos, Direction.NORTH) == burns, "Dry " + name);
+                h.assertTrue(container.placeLiquid(level, pos, dry, Fluids.WATER.getSource(false)), "Fill " + name);
+                var wet = level.getBlockState(pos);
+                h.assertTrue(wet.getFluidState().is(Fluids.WATER) && !fire.canCatchFire(level, pos, Direction.NORTH)
+                        && wet.getFireSpreadSpeed(level, pos, Direction.NORTH) == 0, "Wet " + name);
+                h.assertTrue(container.pickupBlock(null, level, pos, wet).is(Items.WATER_BUCKET)
+                        && level.getFluidState(pos).isEmpty() && fire.canCatchFire(level, pos, Direction.NORTH) == burns,
+                        "Drain " + name);
+            }
+        } finally {
+            level.setBlock(pos, previous, Block.UPDATE_CLIENTS);
+        }
+        GtoceumCore.LOGGER.info("Building materials: {} waterloggable, {} flammable, {} spread fire, fuel ticks by form {}",
+                waterloggable, combustible, spreading, fuels);
+    }
+
+    /** Check the finished registries independently of the order in which mods registered their blocks. */
+    private static void checkSources(GameTestHelper h) {
+        int expected = 0;
+        for (var family : BuildingFamily.load()) {
+            var name = family.name();
+            h.assertTrue(!name.contains("red_nether_brick") && !name.contains("red_nether_tile")
+                    && !name.contains("petrified_oak"), "Excluded legacy family " + name);
+            h.assertTrue(!family.forms().contains(Form.STAIRS) || family.forms().contains(Form.QUARTER_SLAB),
+                    "Quarter slab for every new stair family " + family.name());
+            boolean available = family.inputs().stream().anyMatch(BuiltInRegistries.BLOCK::containsKey);
+            for (var form : family.forms()) {
+                var id = family.id(form);
+                h.assertTrue(BuiltInRegistries.BLOCK.containsKey(id) == available
+                                && BuiltInRegistries.ITEM.containsKey(id) == available,
+                        "Registration for " + id + " must follow the source registry " + family.inputs());
+                if (available) expected++;
+            }
+        }
+        h.assertTrue(expected == BuildingBlocks.entries().size(), "One entry for every available building form");
+    }
+
+    private static void copperControls(GameTestHelper h, BlockPos pos) {
+        var level = h.getLevel();
+        var before = level.getBlockState(pos);
+        try {
+            for (var suffix : List.of("_button", "_pressure_plate")) {
+                var pressed = find("copper" + suffix).defaultBlockState().setValue(BlockStateProperties.POWERED, true);
+                var aged = WeatheringCopper.getNext(pressed.getBlock()).orElseThrow().withPropertiesOf(pressed);
+                var waxed = HoneycombItem.getWaxed(aged).orElseThrow();
+                for (var state : List.of(pressed, aged, waxed)) {
+                    level.setBlock(pos, state, Block.UPDATE_CLIENTS);
+                    h.assertTrue(state.getValue(BlockStateProperties.POWERED)
+                            && level.getBlockTicks().hasScheduledTick(pos, state.getBlock()),
+                            "Schedule a release after changing copper state " + state);
+                }
+            }
+        } finally {
+            level.setBlock(pos, before, Block.UPDATE_CLIENTS);
+        }
+    }
+
+    private static void quarterSlabs(GameTestHelper h, BlockPos pos) {
+        var level = h.getLevel();
+        var piece = find("stone_quarter_slab");
+        h.assertTrue(piece instanceof QuarterSlabBlock, "Existing stone stairs have a quarter slab");
+        for (var state : piece.getStateDefinition().getPossibleStates()) {
+            var shape = state.getShape(level, pos);
+            var half = state.getValue(StairBlock.HALF);
+            int eighths = switch (state.getValue(StairBlock.SHAPE)) {
+                case STRAIGHT -> 2;
+                case OUTER_LEFT, OUTER_RIGHT -> 1;
+                case INNER_LEFT, INNER_RIGHT -> 3;
+            };
+            double volume = shape.toAabbs().stream().mapToDouble(b -> b.getXsize() * b.getYsize() * b.getZsize()).sum();
+            h.assertTrue(volume == eighths / 8.0 && shape.min(Direction.Axis.Y) == (half == Half.BOTTOM ? 0 : 0.5)
+                    && Shapes.equal(shape, state.getCollisionShape(level, pos)), "Tread geometry for " + state);
+            drops(h, state, pos, 1);
+        }
+        var before = level.getBlockState(pos);
+        var north = level.getBlockState(pos.north());
+        var south = level.getBlockState(pos.south());
+        try {
+            for (var half : Half.values()) {
+                level.setBlock(pos, Blocks.WATER.defaultBlockState(), Block.UPDATE_CLIENTS);
+                var hit = new BlockHitResult(pos.getCenter(), half == Half.BOTTOM ? Direction.UP : Direction.DOWN, pos, false);
+                var context = new BlockPlaceContext(level, null, InteractionHand.MAIN_HAND, new ItemStack(piece), hit);
+                var straight = piece.getStateForPlacement(context);
+                h.assertTrue(straight.getValue(StairBlock.HALF) == half && straight.getValue(StairBlock.WATERLOGGED)
+                        && straight.getValue(StairBlock.FACING) == Direction.NORTH, "Waterlogged quarter slab " + half);
+                level.setBlock(pos, straight, Block.UPDATE_CLIENTS);
+                for (var shape : StairsShape.values()) {
+                    if (shape == StairsShape.STRAIGHT) continue;
+                    boolean outer = shape == StairsShape.OUTER_LEFT || shape == StairsShape.OUTER_RIGHT;
+                    boolean left = shape == StairsShape.OUTER_LEFT || shape == StairsShape.INNER_LEFT;
+                    var neighborPos = outer ? pos.north() : pos.south();
+                    var neighbor = find("granite_quarter_slab").defaultBlockState()
+                            .setValue(StairBlock.FACING, left ? Direction.WEST : Direction.EAST);
+                    level.setBlock(neighborPos, neighbor.setValue(StairBlock.HALF, half), Block.UPDATE_ALL);
+                    h.assertTrue(level.getBlockState(pos).getValue(StairBlock.SHAPE) == shape, "Joined " + half + " " + shape);
+                    level.setBlock(neighborPos, Blocks.STONE_STAIRS.withPropertiesOf(neighbor).setValue(StairBlock.HALF, half),
+                            Block.UPDATE_ALL);
+                    h.assertTrue(level.getBlockState(pos).getValue(StairBlock.SHAPE) == shape, "Joined vanilla stair " + shape);
+                    level.setBlock(neighborPos, neighbor.setValue(StairBlock.HALF, half == Half.TOP ? Half.BOTTOM : Half.TOP),
+                            Block.UPDATE_ALL);
+                    h.assertTrue(level.getBlockState(pos).getValue(StairBlock.SHAPE) == StairsShape.STRAIGHT,
+                            "Separate opposite halves");
+                    level.setBlock(neighborPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+                }
+            }
+        } finally {
+            level.setBlock(pos.north(), north, Block.UPDATE_CLIENTS);
+            level.setBlock(pos.south(), south, Block.UPDATE_CLIENTS);
+            level.setBlock(pos, before, Block.UPDATE_CLIENTS);
+        }
+    }
+
+    private static void verticalSlabs(GameTestHelper h, BlockPos pos) {
+        var level = h.getLevel();
+        var slab = find("raw_iron_vertical_slab");
+        var before = level.getBlockState(pos);
+        try {
+            for (Direction side : Direction.Plane.HORIZONTAL) {
+                level.setBlock(pos, Blocks.WATER.defaultBlockState(), 2);
+                var hit = new BlockHitResult(pos.getCenter(), side, pos, false);
+                var context = new BlockPlaceContext(level, null, InteractionHand.MAIN_HAND, new ItemStack(slab), hit);
+                var first = slab.getStateForPlacement(context);
+                h.assertTrue(first.getValue(VerticalSlabBlock.FACING) == side.getOpposite() &&
+                        first.getValue(BlockStateProperties.WATERLOGGED), "Submerged vertical slab " + side);
+                level.setBlock(pos, first, 2);
+                var second = new BlockPlaceContext(level, null, InteractionHand.MAIN_HAND, new ItemStack(slab), hit);
+                var both = slab.getStateForPlacement(second);
+                h.assertTrue(second.replacingClickedOnBlock() && both.getValue(VerticalSlabBlock.DOUBLE) &&
+                        both.getFluidState().isEmpty(), "Double vertical slab " + side);
+            }
+        } finally {
+            level.setBlock(pos, before, 2);
+        }
+    }
+}

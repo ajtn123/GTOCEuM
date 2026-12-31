@@ -1,0 +1,178 @@
+// SPDX-License-Identifier: MIT
+package dev.gtoceum.core.client.building;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.gregtechceu.gtceu.api.block.MaterialBlock;
+import com.gregtechceu.gtceu.client.color.GTBlockTint;
+import com.gregtechceu.gtceu.client.color.GTItemTints;
+import com.gregtechceu.gtceu.data.pack.GTDynamicResourcePack;
+import com.gregtechceu.gtceu.data.pack.event.RegisterDynamicResourcesEvent;
+import dev.gtoceum.core.GtoceumCore;
+import dev.gtoceum.core.common.building.BuildingBlocks;
+import dev.gtoceum.core.common.building.BuildingFamily;
+import dev.gtoceum.core.common.building.BuildingFamily.Entry;
+import dev.gtoceum.core.common.building.BuildingFamily.Form;
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.resources.ResourceProvider;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/** Rebuild after GT and Mineralogy. Only IDs are stored in the mod, so resource packs still own the pixels. */
+@EventBusSubscriber(modid = GtoceumCore.ID, value = Dist.CLIENT)
+public final class BuildingModels {
+    private final ResourceProvider vanilla = Minecraft.getInstance().getVanillaPackResources().asProvider();
+    private final BuildingSurface.Resolver resolver = new BuildingSurface.Resolver(Minecraft.getInstance().getResourceManager());
+    private final Map<BuildingFamily, BuildingSurface> surfaces = new HashMap<>();
+    private final Map<String, JsonObject> templates = new HashMap<>();
+    private final Map<Model, Identifier> models = new HashMap<>();
+
+    private record Model(BuildingSurface surface, String shape) {}
+
+    private BuildingModels() {}
+
+    @SubscribeEvent
+    public static void colors(RegisterColorHandlersEvent.BlockTintSources event) {
+        for (var entry : BuildingBlocks.entries()) {
+            if (entry.source() instanceof MaterialBlock material) {
+                GTBlockTint tint = (state, level, pos, index) -> material.material.getLayerARGB(index);
+                event.register(tint.toSources(), entry.block());
+            }
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void generate(RegisterDynamicResourcesEvent event) {
+        GTDynamicResourcePack.addNamespace(GtoceumCore.ID);
+        var generator = new BuildingModels();
+        for (var entry : BuildingBlocks.entries()) {
+            if (entry.source() instanceof MaterialBlock material) {
+                GTItemTints.register((stack, index) -> material.material.getLayerARGB(index), entry.block());
+            }
+            generator.emit(entry);
+        }
+        GtoceumCore.LOGGER.info("Loaded {} shared building models for {} families", generator.models.size(),
+                generator.surfaces.size());
+    }
+
+    private void emit(Entry entry) {
+        var surface = surfaces.computeIfAbsent(entry.family(), family -> resolver.resolve(entry));
+        if (entry.form() == Form.VERTICAL_SLAB) {
+            var half = model(surface, entry, "vertical_slab");
+            var variants = new JsonObject();
+            variants.add("double=true", variant(model(surface, entry, "cube_bottom_top"), 0));
+            int turn = 0;
+            for (String facing : new String[] {"north", "east", "south", "west"}) {
+                variants.add("double=false,facing=" + facing, variant(half, turn));
+                turn += 90;
+            }
+            var state = new JsonObject();
+            state.add("variants", variants);
+            GTDynamicResourcePack.addBlockState(entry.id(), state);
+            GTDynamicResourcePack.addClientItem(entry.id(), half);
+            return;
+        }
+        String reference = switch (entry.form()) {
+            case BLOCK -> "stone";
+            case BARK, PILLAR -> "oak_wood";
+            case STAIRS, QUARTER_SLAB -> "stone_stairs";
+            case SLAB -> "stone_slab";
+            case WALL -> "stone_brick_wall";
+            case FENCE -> "oak_fence";
+            case FENCE_GATE -> "oak_fence_gate";
+            case BUTTON -> "stone_button";
+            case PRESSURE_PLATE -> "stone_pressure_plate";
+            case PANE -> "glass_pane";
+            case SHELF -> "oak_shelf";
+            default -> throw new IllegalStateException("Missing profile for " + entry.id());
+        };
+        // Match the installed version's rotations, UV locks, multipart joins and powered selectors.
+        JsonObject state = template("blockstates/" + reference).deepCopy();
+        bind(state, entry, surface);
+        GTDynamicResourcePack.addBlockState(entry.id(), state);
+        String inventory = switch (entry.form()) {
+            case WALL, BUTTON, FENCE, SHELF -> reference + "_inventory";
+            case PANE -> "glass_pane_side";
+            default -> reference;
+        };
+        var item = entry.form() == Form.PANE ? model(surface, entry, "pane_inventory")
+                : resolve(surface, entry, inventory);
+        GTDynamicResourcePack.addClientItem(entry.id(), item);
+    }
+
+    private JsonObject template(String path) {
+        return templates.computeIfAbsent(path, p -> BuildingSurface.read(vanilla,
+                Identifier.withDefaultNamespace(p + ".json")));
+    }
+
+    private void bind(JsonElement element, Entry entry, BuildingSurface surface) {
+        if (element.isJsonArray()) {
+            for (var item : element.getAsJsonArray()) bind(item, entry, surface);
+        } else if (element.isJsonObject()) {
+            var json = element.getAsJsonObject();
+            if (json.has("model")) {
+                String path = Identifier.parse(json.get("model").getAsString()).getPath();
+                json.addProperty("model", resolve(surface, entry, path.substring("block/".length())).toString());
+            } else {
+                for (var child : json.entrySet()) bind(child.getValue(), entry, surface);
+            }
+        }
+    }
+
+    private Identifier resolve(BuildingSurface surface, Entry entry, String path) {
+        String shape;
+        if (entry.form() == Form.PILLAR) shape = "pillar";
+        else if (path.equals("stone")) shape = "cube_bottom_top";
+        else {
+            var parent = template("models/block/" + path).get("parent").getAsString();
+            shape = Identifier.parse(parent).getPath().substring("block/".length());
+            if (entry.form() == Form.QUARTER_SLAB) shape = "quarter_" + shape;
+        }
+        return model(surface, entry, shape);
+    }
+
+    private static JsonObject variant(Identifier id, int rotation) {
+        var json = new JsonObject();
+        json.addProperty("model", id.toString());
+        if (rotation != 0) json.addProperty("y", rotation);
+        return json;
+    }
+
+    /** Hundreds of materials use the same two grey sprites. Bake the geometry once per surface, not per color. */
+    private Identifier model(BuildingSurface surface, Entry entry, String shape) {
+        return models.computeIfAbsent(new Model(surface, shape), key -> {
+            var id = GtoceumCore.id("block/building/" + entry.family().name() + "/" + shape);
+            var first = surface.layers().getFirst();
+            JsonObject json;
+            if (shape.equals("pillar") || shape.equals("vertical_slab") || shape.startsWith("quarter_")
+                    || surface.layers().size() > 1 || first.tint() >= 0) {
+                json = BuildingGeometry.make(surface, shape);
+            } else {
+                json = new JsonObject();
+                var textures = new JsonObject();
+                if (shape.equals("pane_inventory")) {
+                    json.addProperty("parent", "minecraft:item/generated");
+                    BuildingSurface.bind(textures, "layer0", first.side());
+                } else {
+                    json.addProperty("parent", "minecraft:block/" + shape);
+                    for (String slot : new String[] {"texture", "side", "wall", "pane", "edge", "all", "particle"}) {
+                        BuildingSurface.bind(textures, slot, first.side());
+                    }
+                    BuildingSurface.bind(textures, "top", first.top());
+                    BuildingSurface.bind(textures, "end", first.top());
+                    BuildingSurface.bind(textures, "bottom", first.bottom());
+                }
+                json.add("textures", textures);
+            }
+            GTDynamicResourcePack.addBlockModel(id, json);
+            return id;
+        });
+    }
+}

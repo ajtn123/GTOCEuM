@@ -193,6 +193,55 @@ and the two height profiles in the Nether debris vein.
 
 **Converted and handwritten files** are side by side. The header of a converted file names its converter in `scripts/port/`. Change the converter, not the file. [Porting](PORTING.md)
 
+### Building blocks
+
+[families.tsv](../core/src/building/families.tsv) lists the forms Core supplies. Each line gives the stable
+ID stem, source block IDs, forms, sprite IDs and mining tags. List the preferred source first. A second source
+adds another way to make the same item. If none of the sources are registered, Core skips the entire line.
+Only the block registry establishes availability. Leftover resources in a mod can supply a sprite.
+For example, Core cuts `stellaris:mars_stone` into `gtoceum_core:mars_cobblestone` using the existing
+`stellaris:block/mars_cobblestone` sprite. Include `block` and its shapes on the same line to make those
+shapes from the new block.
+
+[BuildingBlocks](../core/src/main/java/dev/gtoceum/core/common/building/BuildingBlocks.java) registers blocks and
+items after the material registries. [building.gradle](../core/gradle/building.gradle) generates one-way recipes,
+loot tables, tags and copper data maps at build time. The crafting table makes six-sided wood, fences and gates.
+The stonecutter makes the remaining forms. A full block yields two horizontal or vertical slabs, or four
+quarter slabs. Breaking a double slab returns both pieces.
+
+[woodcuts.tsv](../core/src/building/woodcuts.tsv) adds single-input stonecutter recipes for existing wooden
+building blocks, six-sided wood and fences. Each line gives the source item, output item and output count.
+The recipe loads only when both items exist. The stonecutter also strips logs and six-sided wood without
+producing wood dust. Keep the existing routes for making planks, hanging signs, doors and fence gates.
+Hanging signs still need chains. GregTech can recover two wood dust from one oak door or fence gate.
+Cutting either from one plank would double the dust yield.
+
+A `quarter_slab` is a half-height, half-depth tread. [QuarterSlabBlock](../core/src/main/java/dev/gtoceum/core/common/building/QuarterSlabBlock.java)
+inherits stair facing, top or bottom placement, waterlogging and corner joins. Corners bend with neighboring
+stairs and quarter slabs. It drops one piece in every shape. Use `gtoceum_core:quarter_slabs` to target this
+shape specifically. Include a quarter slab for every family with existing or new stairs.
+
+Red nether bricks and petrified oak are legacy exceptions. Leave both families and their proposed finishes
+out of the building plan and registry. The original Minecraft blocks and recipes stay available.
+
+[BuildingFire](../core/src/main/java/dev/gtoceum/core/common/building/BuildingFire.java) uses the source
+block's ignition and spread rules for placed building shapes. Water suppresses both until drained.
+For furnace fuel, [WoodenSlabItem](../core/src/main/java/dev/gtoceum/core/common/building/WoodenSlabItem.java)
+looks up the matching horizontal slab at use time. A wooden vertical slab burns for the same duration,
+and a wooden quarter slab burns for 100 ticks if that slab is fuel. Non-flammable wood stays excluded.
+Both shapes use their own tags to avoid accepting them in ordinary slab recipes. The nether brick gate
+has the block tag for connections, without the fuel item tag.
+
+[BuildingModels](../core/src/main/java/dev/gtoceum/core/client/building/BuildingModels.java) builds models
+on each client resource reload. The sprite field accepts one ID, a comma-separated side/top/bottom triple, or
+`material` for a GT material's layers and tints. Minecraft and installed mods supply the sprites.
+
+Add each family name to `localization/mit/{en_us,zh_cn}/building.yaml` and run `port-lang`. Run
+`verify-core building_blocks` for the Core dependencies and `verify-pack --reuse` for the staged pack.
+To check block states, inventory models and material colors without opening a world, run
+`runClient -Pgame_run_root=<staged pack directory> -Pverify_building=true` through the development script.
+The test logs its counts and closes the client.
+
 ## Scripts
 
 `dev.ps1` starts `scripts/dev.py` through [uv](https://docs.astral.sh/uv/). Tasks that `dev.py` does not know go to core's Gradle.

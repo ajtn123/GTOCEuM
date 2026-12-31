@@ -1,0 +1,1514 @@
+# SPDX-License-Identifier: MIT
+# Family names for the registry in core/src/building/families.tsv.
+itemGroup.gtoceum_core.building: GTOCEuM Building Blocks
+block.gtoceum_core.basalt_bricks: Basalt Bricks
+block.gtoceum_core.cracked_basalt_bricks: Cracked Basalt Bricks
+block.gtoceum_core.mossy_basalt_bricks: Mossy Basalt Bricks
+block.gtoceum_core.mars_red_stone_bricks: Mars Red Stone Bricks
+
+_templates:
+  building_forms:
+    block: '{name}'
+    bark: '{name}'
+    stairs: '{name} Stairs'
+    slab: '{name} Slab'
+    vertical_slab: '{name} Vertical Slab'
+    quarter_slab: '{name} Quarter Slab'
+    wall: '{name} Wall'
+    pillar: '{name} Pillar'
+    button: '{name} Button'
+    pressure_plate: '{name} Pressure Plate'
+    fence: '{name} Fence'
+    fence_gate: '{name} Fence Gate'
+    pane: '{name} Pane'
+    shelf: '{name} Shelf'
+  building_names:
+    stone: Stone
+    cobblestone: Cobblestone
+    mossy_cobblestone: Mossy Cobblestone
+    smooth_stone: Smooth Stone
+    stone_bricks: Stone Brick
+    cracked_stone_bricks: Cracked Stone Brick
+    mossy_stone_bricks: Mossy Stone Brick
+    granite: Granite
+    polished_granite: Polished Granite
+    diorite: Diorite
+    polished_diorite: Polished Diorite
+    andesite: Andesite
+    polished_andesite: Polished Andesite
+    deepslate: Deepslate
+    cobbled_deepslate: Cobbled Deepslate
+    polished_deepslate: Polished Deepslate
+    deepslate_bricks: Deepslate Brick
+    cracked_deepslate_bricks: Cracked Deepslate Brick
+    deepslate_tiles: Deepslate Tile
+    cracked_deepslate_tiles: Cracked Deepslate Tile
+    tuff: Tuff
+    polished_tuff: Polished Tuff
+    tuff_bricks: Tuff Brick
+    blackstone: Blackstone
+    gilded_blackstone: Gilded Blackstone
+    polished_blackstone: Polished Blackstone
+    polished_blackstone_bricks: Polished Blackstone Brick
+    cracked_polished_blackstone_bricks: Cracked Polished Blackstone Brick
+    basalt: Basalt
+    smooth_basalt: Smooth Basalt
+    polished_basalt: Polished Basalt
+    sandstone: Sandstone
+    smooth_sandstone: Smooth Sandstone
+    cut_sandstone: Cut Sandstone
+    red_sandstone: Red Sandstone
+    smooth_red_sandstone: Smooth Red Sandstone
+    cut_red_sandstone: Cut Red Sandstone
+    prismarine: Prismarine
+    dark_prismarine: Dark Prismarine
+    prismarine_bricks: Prismarine Brick
+    quartz: Quartz
+    smooth_quartz: Smooth Quartz
+    quartz_bricks: Quartz Brick
+    raw_nether_quartz: Raw Nether Quartz
+    end_stone: End Stone
+    end_stone_bricks: End Stone Brick
+    purpur: Purpur
+    calcite: Calcite
+    raw_calcite: Raw Calcite
+    dripstone: Dripstone
+    amethyst: Amethyst
+    raw_amethyst: Raw Amethyst
+    obsidian: Obsidian
+    crying_obsidian: Crying Obsidian
+    brick: Brick
+    packed_mud: Packed Mud
+    mud_bricks: Mud Brick
+    resin: Resin
+    resin_bricks: Resin Brick
+    netherrack: Netherrack
+    nether_bricks: Nether Brick
+    cracked_nether_bricks: Cracked Nether Brick
+    magma: Magma
+    bone: Bone
+    nether_wart: Nether Wart
+    warped_wart: Warped Wart
+    copper: Copper
+    cut_copper: Cut Copper
+    exposed_copper: Exposed Copper
+    exposed_cut_copper: Exposed Cut Copper
+    weathered_copper: Weathered Copper
+    weathered_cut_copper: Weathered Cut Copper
+    oxidized_copper: Oxidized Copper
+    oxidized_cut_copper: Oxidized Cut Copper
+    waxed_copper: Waxed Block of Copper
+    waxed_cut_copper: Waxed Cut Copper
+    waxed_exposed_copper: Waxed Exposed Copper
+    waxed_exposed_cut_copper: Waxed Exposed Cut Copper
+    waxed_weathered_copper: Waxed Weathered Copper
+    waxed_weathered_cut_copper: Waxed Weathered Cut Copper
+    waxed_oxidized_copper: Waxed Oxidized Copper
+    waxed_oxidized_cut_copper: Waxed Oxidized Cut Copper
+    raw_copper: Raw Copper
+    iron: Iron
+    raw_iron: Raw Iron
+    iron_plating: Iron Plating
+    gold: Gold
+    raw_gold: Raw Gold
+    netherite: Netherite
+    diamond: Diamond
+    raw_diamond: Raw Diamond
+    emerald: Emerald
+    raw_emerald: Raw Emerald
+    lapis: Lapis Lazuli
+    raw_lapis: Raw Lapis
+    coal: Coal
+    raw_coal: Raw Coal
+    redstone: Redstone
+    raw_redstone: Raw Redstone
+    oak: Oak
+    spruce: Spruce
+    birch: Birch
+    jungle: Jungle
+    acacia: Acacia
+    dark_oak: Dark Oak
+    mangrove: Mangrove
+    cherry: Cherry
+    pale_oak: Pale Oak
+    bamboo: Bamboo
+    bamboo_mosaic: Bamboo Mosaic
+    crimson: Crimson
+    warped: Warped
+    terracotta: Terracotta
+    white_terracotta: White Terracotta
+    light_gray_terracotta: Light Gray Terracotta
+    gray_terracotta: Gray Terracotta
+    black_terracotta: Black Terracotta
+    brown_terracotta: Brown Terracotta
+    red_terracotta: Red Terracotta
+    orange_terracotta: Orange Terracotta
+    yellow_terracotta: Yellow Terracotta
+    lime_terracotta: Lime Terracotta
+    green_terracotta: Green Terracotta
+    cyan_terracotta: Cyan Terracotta
+    light_blue_terracotta: Light Blue Terracotta
+    blue_terracotta: Blue Terracotta
+    purple_terracotta: Purple Terracotta
+    magenta_terracotta: Magenta Terracotta
+    pink_terracotta: Pink Terracotta
+    glass: Glass
+    white_stained_glass: White Stained Glass
+    light_gray_stained_glass: Light Gray Stained Glass
+    gray_stained_glass: Gray Stained Glass
+    black_stained_glass: Black Stained Glass
+    brown_stained_glass: Brown Stained Glass
+    red_stained_glass: Red Stained Glass
+    orange_stained_glass: Orange Stained Glass
+    yellow_stained_glass: Yellow Stained Glass
+    lime_stained_glass: Lime Stained Glass
+    green_stained_glass: Green Stained Glass
+    cyan_stained_glass: Cyan Stained Glass
+    light_blue_stained_glass: Light Blue Stained Glass
+    blue_stained_glass: Blue Stained Glass
+    purple_stained_glass: Purple Stained Glass
+    magenta_stained_glass: Magenta Stained Glass
+    pink_stained_glass: Pink Stained Glass
+    tinted_glass: Tinted Glass
+    white_concrete: White Concrete
+    light_gray_concrete: Light Gray Concrete
+    gray_concrete: Gray Concrete
+    black_concrete: Black Concrete
+    brown_concrete: Brown Concrete
+    red_concrete: Red Concrete
+    orange_concrete: Orange Concrete
+    yellow_concrete: Yellow Concrete
+    lime_concrete: Lime Concrete
+    green_concrete: Green Concrete
+    cyan_concrete: Cyan Concrete
+    light_blue_concrete: Light Blue Concrete
+    blue_concrete: Blue Concrete
+    purple_concrete: Purple Concrete
+    magenta_concrete: Magenta Concrete
+    pink_concrete: Pink Concrete
+    white_wool: White Wool
+    light_gray_wool: Light Gray Wool
+    gray_wool: Gray Wool
+    black_wool: Black Wool
+    brown_wool: Brown Wool
+    red_wool: Red Wool
+    orange_wool: Orange Wool
+    yellow_wool: Yellow Wool
+    lime_wool: Lime Wool
+    green_wool: Green Wool
+    cyan_wool: Cyan Wool
+    light_blue_wool: Light Blue Wool
+    blue_wool: Blue Wool
+    purple_wool: Purple Wool
+    magenta_wool: Magenta Wool
+    pink_wool: Pink Wool
+    snow: Snow
+    ice: Ice
+    packed_ice: Packed Ice
+    packed_ice_bricks: Packed Ice Brick
+    blue_ice: Blue Ice
+    polished_packed_ice: Polished Packed Ice
+    iced_magma: Iced Magma
+    glowstone: Glowstone
+    shroomlight: Shroomlight
+    ochre_froglight: Ochre Froglight
+    verdant_froglight: Verdant Froglight
+    pearlescent_froglight: Pearlescent Froglight
+    honeycomb: Honeycomb
+    dried_kelp: Dried Kelp
+    hay: Hay Bale
+    rice_bale: Rice Bale
+    straw_bale: Straw Bale
+    certus_quartz: Certus Quartz
+    smooth_certus_quartz: Smooth Certus Quartz
+    cut_certus_quartz: Cut Certus Quartz
+    chiseled_certus_quartz: Chiseled Certus Quartz
+    certus_quartz_bricks: Certus Quartz Brick
+    certus_quartz_pillar: Certus Quartz Pillar
+    raw_certus_quartz: Raw Certus Quartz
+    ae2_sky_stone: Sky Stone
+    smooth_sky_stone: Smooth Sky Stone
+    ae2_sky_stone_brick: Sky Stone Brick
+    ae2_sky_stone_small_brick: Small Sky Stone Brick
+    fluix: Fluix
+    quartz_glass: Quartz Glass
+    quartz_vibrant_glass: Vibrant Quartz Glass
+    red_granite: Red Granite
+    red_granite_cobblestone: Red Granite Cobblestone
+    mossy_red_granite_cobblestone: Mossy Red Granite Cobblestone
+    polished_red_granite: Polished Red Granite
+    red_granite_bricks: Red Granite Brick
+    cracked_red_granite_bricks: Cracked Red Granite Brick
+    mossy_red_granite_bricks: Mossy Red Granite Brick
+    small_red_granite_bricks: Small Red Granite Brick
+    square_red_granite_bricks: Square Red Granite Brick
+    marble: Marble
+    marble_cobblestone: Marble Cobblestone
+    mossy_marble_cobblestone: Mossy Marble Cobblestone
+    polished_marble: Polished Marble
+    marble_bricks: Marble Brick
+    cracked_marble_bricks: Cracked Marble Brick
+    mossy_marble_bricks: Mossy Marble Brick
+    small_marble_bricks: Small Marble Brick
+    square_marble_bricks: Square Marble Brick
+    light_concrete: Light Concrete
+    light_concrete_cobblestone: Light Concrete Cobblestone
+    mossy_light_concrete_cobblestone: Mossy Light Concrete Cobblestone
+    polished_light_concrete: Polished Light Concrete
+    light_concrete_bricks: Light Concrete Brick
+    cracked_light_concrete_bricks: Cracked Light Concrete Brick
+    mossy_light_concrete_bricks: Mossy Light Concrete Brick
+    small_light_concrete_bricks: Small Light Concrete Brick
+    square_light_concrete_bricks: Square Light Concrete Brick
+    dark_concrete: Dark Concrete
+    dark_concrete_cobblestone: Dark Concrete Cobblestone
+    mossy_dark_concrete_cobblestone: Mossy Dark Concrete Cobblestone
+    polished_dark_concrete: Polished Dark Concrete
+    dark_concrete_bricks: Dark Concrete Brick
+    cracked_dark_concrete_bricks: Cracked Dark Concrete Brick
+    mossy_dark_concrete_bricks: Mossy Dark Concrete Brick
+    small_dark_concrete_bricks: Small Dark Concrete Brick
+    square_dark_concrete_bricks: Square Dark Concrete Brick
+    rubber: Rubber Wood
+    treated_wood: Treated Wood
+    petrified_foam: Petrified Foam
+    reinforced_stone: Reinforced Stone
+    firebricks: Firebricks
+    coke_oven_bricks: Coke Oven Brick
+    star_stone_1: Star Stone I
+    star_stone_2: Star Stone II
+    star_stone_3: Star Stone III
+    star_stone_4: Star Stone IV
+    star_stone_5: Star Stone V
+    star_stone_6: Star Stone VI
+    star_stone_7: Star Stone VII
+    star_stone_8: Star Stone VIII
+    star_stone_9: Star Stone IX
+    star_stone_10: Star Stone X
+    star_stone_11: Star Stone XI
+    star_stone_12: Star Stone XII
+    black_large_metal_sheet: Black Large Metal Sheet
+    black_metal_sheet: Black Metal Sheet
+    black_studs: Black Studs
+    blue_large_metal_sheet: Blue Large Metal Sheet
+    blue_metal_sheet: Blue Metal Sheet
+    blue_studs: Blue Studs
+    brown_large_metal_sheet: Brown Large Metal Sheet
+    brown_metal_sheet: Brown Metal Sheet
+    brown_studs: Brown Studs
+    cyan_large_metal_sheet: Cyan Large Metal Sheet
+    cyan_metal_sheet: Cyan Metal Sheet
+    cyan_studs: Cyan Studs
+    gray_large_metal_sheet: Gray Large Metal Sheet
+    gray_metal_sheet: Gray Metal Sheet
+    gray_studs: Gray Studs
+    green_large_metal_sheet: Green Large Metal Sheet
+    green_metal_sheet: Green Metal Sheet
+    green_studs: Green Studs
+    light_blue_large_metal_sheet: Light Blue Large Metal Sheet
+    light_blue_metal_sheet: Light Blue Metal Sheet
+    light_blue_studs: Light Blue Studs
+    light_gray_large_metal_sheet: Light Gray Large Metal Sheet
+    light_gray_metal_sheet: Light Gray Metal Sheet
+    light_gray_studs: Light Gray Studs
+    lime_large_metal_sheet: Lime Large Metal Sheet
+    lime_metal_sheet: Lime Metal Sheet
+    lime_studs: Lime Studs
+    magenta_large_metal_sheet: Magenta Large Metal Sheet
+    magenta_metal_sheet: Magenta Metal Sheet
+    magenta_studs: Magenta Studs
+    orange_large_metal_sheet: Orange Large Metal Sheet
+    orange_metal_sheet: Orange Metal Sheet
+    orange_studs: Orange Studs
+    pink_large_metal_sheet: Pink Large Metal Sheet
+    pink_metal_sheet: Pink Metal Sheet
+    pink_studs: Pink Studs
+    purple_large_metal_sheet: Purple Large Metal Sheet
+    purple_metal_sheet: Purple Metal Sheet
+    purple_studs: Purple Studs
+    red_large_metal_sheet: Red Large Metal Sheet
+    red_metal_sheet: Red Metal Sheet
+    red_studs: Red Studs
+    white_large_metal_sheet: White Large Metal Sheet
+    white_metal_sheet: White Metal Sheet
+    white_studs: White Studs
+    yellow_large_metal_sheet: Yellow Large Metal Sheet
+    yellow_metal_sheet: Yellow Metal Sheet
+    yellow_studs: Yellow Studs
+    archwood: Archwood
+    sourcestone: Sourcestone
+    sourcestone_alternating: Sourcestone Alternating
+    sourcestone_basketweave: Sourcestone Basketweave
+    sourcestone_large_bricks: Sourcestone Large Brick
+    sourcestone_mosaic: Sourcestone Mosaic
+    sourcestone_small_bricks: Sourcestone Small Brick
+    smooth_sourcestone: Smooth Sourcestone
+    smooth_sourcestone_alternating: Smooth Sourcestone Alternating
+    smooth_sourcestone_basketweave: Smooth Sourcestone Basketweave
+    smooth_sourcestone_large_bricks: Smooth Sourcestone Large Brick
+    smooth_sourcestone_mosaic: Smooth Sourcestone Mosaic
+    smooth_sourcestone_small_bricks: Smooth Sourcestone Small Brick
+    gilded_sourcestone_alternating: Gilded Sourcestone Alternating
+    gilded_sourcestone_basketweave: Gilded Sourcestone Basketweave
+    gilded_sourcestone_large_bricks: Gilded Sourcestone Large Brick
+    gilded_sourcestone_mosaic: Gilded Sourcestone Mosaic
+    gilded_sourcestone_small_bricks: Gilded Sourcestone Small Brick
+    smooth_gilded_sourcestone_alternating: Smooth Gilded Sourcestone Alternating
+    smooth_gilded_sourcestone_basketweave: Smooth Gilded Sourcestone Basketweave
+    smooth_gilded_sourcestone_large_bricks: Smooth Gilded Sourcestone Large Brick
+    smooth_gilded_sourcestone_mosaic: Smooth Gilded Sourcestone Mosaic
+    smooth_gilded_sourcestone_small_bricks: Smooth Gilded Sourcestone Small Brick
+    source_gem: Source Gem
+    echo: Echo
+    sculk: Sculk Wood
+    silence: Silence Wood
+    gloom_sculk_pack: Gloom Sculk Pack
+    gloomstone: Gloomstone
+    echolith: Echolith
+    polished_echolith: Polished Echolith
+    echolith_brick: Echolith Brick
+    chimestone: Chimestone
+    polished_chimestone: Polished Chimestone
+    echo_slade: Echo Slade
+    pollished_echo_slade: Polished Echo Slade
+    echo_slade_brick: Echo Slade Brick
+    echo_tuff: Echo Tuff
+    pollished_echo_tuff: Polished Echo Tuff
+    echo_tuff_brick: Echo Tuff Brick
+    resonant_gneiss: Resonant Gneiss
+    polished_resonant_gneiss: Polished Resonant Gneiss
+    resonant_gneiss_brick: Resonant Gneiss Brick
+    siltstone_of_soul: Siltstone of Soul
+    polished_siltstone_of_soul: Polished Siltstone of Soul
+    siltstone_of_soul_bricks: Siltstone of Soul Brick
+    soulchalk: Soulchalk
+    polished_soulchalk: Polished Soulchalk
+    soulchalk_brick: Soulchalk Brick
+    sculkstone: Sculk Stone
+    cobbled_sculkstone: Cobbled Sculk Stone
+    sculk_stone_bricks: Sculk Stone Brick
+    block_of_resonant_quarz: Resonant Quartz
+    world_of_silence_sculk: Sculk
+    world_of_silence_silence: Silence
+    magnesite: Magnesite
+    gloom_sculk: Gloom Sculk
+    potent_sculk: Potent Sculk
+    lunar: Lunar
+    lunar_rock: Lunar Rock
+    moon_stone: Moon Stone
+    moon_cobblestone: Moon Cobblestone
+    polished_moon_stone: Polished Moon Stone
+    moon_stone_bricks: Moon Stone Brick
+    moon_cracked_stone_bricks: Cracked Moon Stone Brick
+    desh: Desh
+    raw_desh: Raw Desh
+    desh_plating: Desh Plating
+    titanium: Titanium
+    raw_titanium: Raw Titanium
+    titanium_plating: Titanium Plating
+    novite: Novite
+    raw_novite: Raw Novite
+    moon_deepslate: Moon Deepslate
+    mars_stone: Mars Stone
+    mars_red_canyon_stone: Mars Red Canyon Stone
+    mars_red_cliff_stone: Mars Red Cliff Stone
+    mars_weathered_stone: Mars Weathered Stone
+    mars_regolith: Mars Regolith
+    mars_regolith_bricks: Mars Regolith Brick
+    ash_stone: Ash Stone
+    casus_astrum_stone: Casus Astrum Stone
+    dark_cobblestone: Dark Cobblestone
+    astrum_vitreus: Astrum Vitreus
+    meteorite: Meteorite
+    ceres_stone: Ceres Stone
+    enceladus_stone: Enceladus Stone
+    ganymede_stone: Ganymede Stone
+    glacio_stone: Glacio Stone
+    io_stone: Io Stone
+    mercury_stone: Mercury Stone
+    permafrost: Permafrost
+    pluto_stone: Pluto Stone
+    saturn_ring_stone: Saturn Ring Stone
+    sky_stone: Sky Stone (Far Orbits)
+    titan_stone: Titan Stone
+    venus_sandstone: Venus Sandstone
+    venus_stone: Venus Stone
+    metamorphic_desert_stone: Metamorphic Desert Stone
+    metamorphic_desert_cobblestone: Metamorphic Desert Cobblestone
+    metamorphic_desert_bricks: Metamorphic Desert Brick
+    metamorphic_forest_stone: Metamorphic Forest Stone
+    metamorphic_forest_cobblestone: Metamorphic Forest Cobblestone
+    metamorphic_forest_bricks: Metamorphic Forest Brick
+    metamorphic_fungal_stone: Metamorphic Fungal Stone
+    metamorphic_fungal_cobblestone: Metamorphic Fungal Cobblestone
+    metamorphic_fungal_bricks: Metamorphic Fungal Brick
+    metamorphic_mesa_stone: Metamorphic Mesa Stone
+    metamorphic_mesa_cobblestone: Metamorphic Mesa Cobblestone
+    metamorphic_mesa_bricks: Metamorphic Mesa Brick
+    metamorphic_mountain_stone: Metamorphic Mountain Stone
+    metamorphic_mountain_cobblestone: Metamorphic Mountain Cobblestone
+    metamorphic_mountain_bricks: Metamorphic Mountain Brick
+    metamorphic_plains_stone: Metamorphic Plains Stone
+    metamorphic_plains_cobblestone: Metamorphic Plains Cobblestone
+    metamorphic_plains_bricks: Metamorphic Plains Brick
+    metamorphic_swamp_stone: Metamorphic Swamp Stone
+    metamorphic_swamp_cobblestone: Metamorphic Swamp Cobblestone
+    metamorphic_swamp_bricks: Metamorphic Swamp Brick
+    metamorphic_taiga_stone: Metamorphic Taiga Stone
+    metamorphic_taiga_cobblestone: Metamorphic Taiga Cobblestone
+    metamorphic_taiga_bricks: Metamorphic Taiga Brick
+    blaze_quartz: Blaze Quartz
+    dark_quartz: Dark Quartz
+    elf_quartz: Elf Quartz
+    lavender_quartz: Lavender Quartz
+    mana_quartz: Mana Quartz
+    red_quartz: Red Quartz
+    shimmer_quartz: Shimmer Quartz
+    sunny_quartz: Sunny Quartz
+    elementium_quartz: Elementium Quartz
+    elementium_quartz_bricks: Elementium Quartz Brick
+    smooth_elementium_quartz: Smooth Elementium Quartz
+    gaia_quartz: Gaia Quartz
+    gaia_quartz_bricks: Gaia Quartz Brick
+    smooth_gaia_quartz: Smooth Gaia Quartz
+    livingrock: Livingrock
+    polished_livingrock: Polished Livingrock
+    livingrock_bricks: Livingrock Brick
+    mossy_livingrock_bricks: Mossy Livingrock Brick
+    cracked_livingrock_bricks: Cracked Livingrock Brick
+    livingrock_slate: Livingrock Slate
+    corporea: Corporea
+    corporea_brick: Corporea Brick
+    shimmerrock: Shimmerrock
+    black_pavement: Black Pavement
+    blue_pavement: Blue Pavement
+    green_pavement: Green Pavement
+    red_pavement: Red Pavement
+    white_pavement: White Pavement
+    yellow_pavement: Yellow Pavement
+    livingwood: Livingwood
+    botania_livingwood: Livingwood Bark
+    mossy_livingwood: Mossy Livingwood Plank
+    stripped_livingwood: Stripped Livingwood
+    dreamwood: Dreamwood
+    botania_dreamwood: Dreamwood Bark
+    mossy_dreamwood: Mossy Dreamwood Plank
+    stripped_dreamwood: Stripped Dreamwood
+    botania_bifrost: Bifrost
+    black_iridescent: Black Iridescent
+    blue_iridescent: Blue Iridescent
+    brown_iridescent: Brown Iridescent
+    cyan_iridescent: Cyan Iridescent
+    gray_iridescent: Gray Iridescent
+    green_iridescent: Green Iridescent
+    light_blue_iridescent: Light Blue Iridescent
+    light_gray_iridescent: Light Gray Iridescent
+    lime_iridescent: Lime Iridescent
+    magenta_iridescent: Magenta Iridescent
+    orange_iridescent: Orange Iridescent
+    pink_iridescent: Pink Iridescent
+    purple_iridescent: Purple Iridescent
+    red_iridescent: Red Iridescent
+    white_iridescent: White Iridescent
+    yellow_iridescent: Yellow Iridescent
+    botania_dry: Dry
+    botania_golden: Golden
+    botania_infernal: Infernal
+    botania_infused: Infused
+    botania_mutated: Mutated
+    botania_scorched: Scorched
+    botania_sealing: Sealing
+    shimmerwood: Shimmerwood
+    botania_thunderous: Thunderous
+    botania_vivid: Vivid
+    dragonstone: Dragonstone
+    raw_dragonstone: Raw Dragonstone
+    elementium: Elementium
+    raw_elementium: Raw Elementium
+    mana_diamond: Mana Diamond
+    raw_mana_diamond: Raw Mana Diamond
+    manasteel: Manasteel
+    raw_manasteel: Raw Manasteel
+    terrasteel: Terrasteel
+    aerialite: Aerialite
+    orichalcos: Orichalcos
+    photonium: Photonium
+    shadowium: Shadowium
+    alfsteel: Alfsteel
+    tatami: Tatami
+    entro: Entro
+    silicon: Silicon
+    abs: Abs
+    boron_oxygen_framework: Boron Oxygen Framework
+    bpdc_ni_ppy_hydrogel: Bpdc Ni Ppy Hydrogel
+    carbon_nanotubes: Carbon Nanotubes
+    ce_ox_poly_dopamine_reinforced_polytetrafluoroethylene: Ce Ox Poly Dopamine Reinforced Polytetrafluoroethylene
+    cetane: Cetane
+    fullerene_polymer_matrix_pulp: Fullerene Polymer Matrix Pulp
+    kevlar: Kevlar
+    metallochaperone_biomaterial: Metallochaperone Biomaterial
+    nanocrack_regulated_self_humidifying_composite_material: Nanocrack Regulated Self Humidifying Composite Material
+    pedot: Pedot
+    perfluorosulfonic_acid_polytetrafluoroethylene_copolymer: Perfluorosulfonic Acid Polytetrafluoroethylene Copolymer
+    polous_polyolefin_sulfonate: Polous Polyolefin Sulfonate
+    poly_dopamine: Poly Dopamine
+    poly_vinyl_bpy_rhenium_carbonyl_hexafluorophosphate: Poly Vinyl Bpy Rhenium Carbonyl Hexafluorophosphate
+    polyacrylamide: Polyacrylamide
+    polyacrylic_acid: Polyacrylic Acid
+    polyacrylonitrile: Polyacrylonitrile
+    polyetheretherketone: Polyetheretherketone
+    polyimide: Polyimide
+    polypyrrole: Polypyrrole
+    polystyrene: Polystyrene
+    polysulfone: Polysulfone
+    polysulfone_polyvinylpyrrolidone_blend: Polysulfone Polyvinylpyrrolidone Blend
+    polyvinyl_alcohol: Polyvinyl Alcohol
+    polyvinylidene_fluoride: Polyvinylidene Fluoride
+    radox: Radox
+    sdbhic_resin: Sdbhic Resin
+    sulfonated_polyether_ether_ketone: Sulfonated Polyether Ether Ketone
+    titanium_dioxide_nanotubes: Titanium Dioxide Nanotubes
+    zylon: Zylon
+    mineral_adamite: Adamite
+    mineral_raw_adamite: Raw Adamite
+    mineral_adularia: Adularia
+    mineral_raw_adularia: Raw Adularia
+    mineral_aegirine: Aegirine
+    mineral_raw_aegirine: Raw Aegirine
+    mineral_agate: Agate
+    mineral_raw_agate: Raw Agate
+    mineral_alexandrite: Alexandrite
+    mineral_raw_alexandrite: Raw Alexandrite
+    mineral_amazonite: Amazonite
+    mineral_raw_amazonite: Raw Amazonite
+    mineral_amber: Amber
+    mineral_raw_amber: Raw Amber
+    mineral_amblygonite: Amblygonite
+    mineral_raw_amblygonite: Raw Amblygonite
+    mineral_ametrine: Ametrine
+    mineral_raw_ametrine: Raw Ametrine
+    mineral_analcime: Analcime
+    mineral_raw_analcime: Raw Analcime
+    mineral_anatase: Anatase
+    mineral_raw_anatase: Raw Anatase
+    mineral_andalusite: Andalusite
+    mineral_raw_andalusite: Raw Andalusite
+    mineral_anglesite: Anglesite
+    mineral_raw_anglesite: Raw Anglesite
+    mineral_aquamarine: Aquamarine
+    mineral_raw_aquamarine: Raw Aquamarine
+    mineral_aragonite: Aragonite
+    mineral_raw_aragonite: Raw Aragonite
+    mineral_azurite: Azurite
+    mineral_raw_azurite: Raw Azurite
+    mineral_benitoite: Benitoite
+    mineral_raw_benitoite: Raw Benitoite
+    mineral_beryl: Beryl
+    mineral_raw_beryl: Raw Beryl
+    mineral_bronzite: Bronzite
+    mineral_raw_bronzite: Raw Bronzite
+    mineral_brookite: Brookite
+    mineral_raw_brookite: Raw Brookite
+    mineral_carbonado: Carbonado
+    mineral_raw_carbonado: Raw Carbonado
+    mineral_carnelian: Carnelian
+    mineral_raw_carnelian: Raw Carnelian
+    mineral_cats_eye: Cats Eye
+    mineral_raw_cats_eye: Raw Cats Eye
+    mineral_cavansite: Cavansite
+    mineral_raw_cavansite: Raw Cavansite
+    mineral_cerussite: Cerussite
+    mineral_raw_cerussite: Raw Cerussite
+    mineral_chalcanthite: Chalcanthite
+    mineral_raw_chalcanthite: Raw Chalcanthite
+    mineral_chalcedony: Chalcedony
+    mineral_raw_chalcedony: Raw Chalcedony
+    mineral_chlorapatite: Chlorapatite
+    mineral_raw_chlorapatite: Raw Chlorapatite
+    mineral_chrysoberyl: Chrysoberyl
+    mineral_raw_chrysoberyl: Raw Chrysoberyl
+    mineral_chrysocolla: Chrysocolla
+    mineral_raw_chrysocolla: Raw Chrysocolla
+    mineral_chrysoprase: Chrysoprase
+    mineral_raw_chrysoprase: Raw Chrysoprase
+    mineral_citrine: Citrine
+    mineral_raw_citrine: Raw Citrine
+    mineral_cobalt_bearing_spinel: Cobalt Bearing Spinel
+    mineral_raw_cobalt_bearing_spinel: Raw Cobalt Bearing Spinel
+    mineral_coesite: Coesite
+    mineral_raw_coesite: Raw Coesite
+    mineral_cordierite: Cordierite
+    mineral_raw_cordierite: Raw Cordierite
+    mineral_corundum: Corundum
+    mineral_raw_corundum: Raw Corundum
+    mineral_crocoite: Crocoite
+    mineral_raw_crocoite: Raw Crocoite
+    mineral_cuprite: Cuprite
+    mineral_raw_cuprite: Raw Cuprite
+    mineral_danburite: Danburite
+    mineral_raw_danburite: Raw Danburite
+    mineral_demantoid: Demantoid
+    mineral_raw_demantoid: Raw Demantoid
+    mineral_desert_rose: Desert Rose
+    mineral_raw_desert_rose: Raw Desert Rose
+    mineral_diaspore: Diaspore
+    mineral_raw_diaspore: Raw Diaspore
+    mineral_diopside: Diopside
+    mineral_raw_diopside: Raw Diopside
+    mineral_dioptase: Dioptase
+    mineral_raw_dioptase: Raw Dioptase
+    mineral_dravite: Dravite
+    mineral_raw_dravite: Raw Dravite
+    mineral_dumortierite: Dumortierite
+    mineral_raw_dumortierite: Raw Dumortierite
+    mineral_elbaite: Elbaite
+    mineral_raw_elbaite: Raw Elbaite
+    mineral_enstatite: Enstatite
+    mineral_raw_enstatite: Raw Enstatite
+    mineral_epidote: Epidote
+    mineral_raw_epidote: Raw Epidote
+    mineral_fluorapatite: Fluorapatite
+    mineral_raw_fluorapatite: Raw Fluorapatite
+    mineral_fluorite: Fluorite
+    mineral_raw_fluorite: Raw Fluorite
+    mineral_forsterite: Forsterite
+    mineral_raw_forsterite: Raw Forsterite
+    mineral_grandidierite: Grandidierite
+    mineral_raw_grandidierite: Raw Grandidierite
+    mineral_heliodor: Heliodor
+    mineral_raw_heliodor: Raw Heliodor
+    mineral_hemimorphite: Hemimorphite
+    mineral_raw_hemimorphite: Raw Hemimorphite
+    mineral_hiddenite: Hiddenite
+    mineral_raw_hiddenite: Raw Hiddenite
+    mineral_hokutolite: Hokutolite
+    mineral_raw_hokutolite: Raw Hokutolite
+    mineral_jadeite: Jadeite
+    mineral_raw_jadeite: Raw Jadeite
+    mineral_kernite: Kernite
+    mineral_raw_kernite: Raw Kernite
+    mineral_kunzite: Kunzite
+    mineral_raw_kunzite: Raw Kunzite
+    mineral_labradorite: Labradorite
+    mineral_raw_labradorite: Raw Labradorite
+    mineral_larimar: Larimar
+    mineral_raw_larimar: Raw Larimar
+    mineral_milky_quartz: Milky Quartz
+    mineral_raw_milky_quartz: Raw Milky Quartz
+    mineral_mimetite: Mimetite
+    mineral_raw_mimetite: Raw Mimetite
+    mineral_moissanite: Moissanite
+    mineral_raw_moissanite: Raw Moissanite
+    mineral_moonstone: Moonstone
+    mineral_raw_moonstone: Raw Moonstone
+    mineral_morganite: Morganite
+    mineral_raw_morganite: Raw Morganite
+    mineral_moss_agate: Moss Agate
+    mineral_raw_moss_agate: Raw Moss Agate
+    mineral_natrolite: Natrolite
+    mineral_raw_natrolite: Raw Natrolite
+    mineral_nephrite: Nephrite
+    mineral_raw_nephrite: Raw Nephrite
+    mineral_onyx: Onyx
+    mineral_raw_onyx: Raw Onyx
+    mineral_painite: Painite
+    mineral_raw_painite: Raw Painite
+    mineral_peridot: Peridot
+    mineral_raw_peridot: Raw Peridot
+    mineral_petalite: Petalite
+    mineral_raw_petalite: Raw Petalite
+    mineral_prehnite: Prehnite
+    mineral_raw_prehnite: Raw Prehnite
+    mineral_proustite: Proustite
+    mineral_raw_proustite: Raw Proustite
+    mineral_pyrargyrite: Pyrargyrite
+    mineral_raw_pyrargyrite: Raw Pyrargyrite
+    mineral_pyromorphite: Pyromorphite
+    mineral_raw_pyromorphite: Raw Pyromorphite
+    mineral_quartz: Mineralogy Quartz
+    mineral_raw_quartz: Raw Mineralogy Quartz
+    mineral_raw_acanthite: Raw Acanthite
+    mineral_raw_actinolite: Raw Actinolite
+    mineral_raw_alabandite: Raw Alabandite
+    mineral_raw_albite: Raw Albite
+    mineral_raw_allanite_ce: Raw Allanite Ce
+    mineral_raw_anhydrite: Raw Anhydrite
+    mineral_raw_ankerite: Raw Ankerite
+    mineral_raw_annite: Raw Annite
+    mineral_raw_anorthite: Raw Anorthite
+    mineral_raw_anthophyllite: Raw Anthophyllite
+    mineral_raw_antigorite: Raw Antigorite
+    mineral_raw_argentite: Raw Argentite
+    mineral_raw_arsenopyrite: Raw Arsenopyrite
+    mineral_raw_atacamite: Raw Atacamite
+    mineral_raw_augite: Raw Augite
+    mineral_raw_autunite: Raw Autunite
+    mineral_raw_baddeleyite: Raw Baddeleyite
+    mineral_raw_bismuthinite: Raw Bismuthinite
+    mineral_raw_boehmite: Raw Boehmite
+    mineral_raw_bournonite: Raw Bournonite
+    mineral_raw_brochantite: Raw Brochantite
+    mineral_raw_brucite: Raw Brucite
+    mineral_raw_bunsenite: Raw Bunsenite
+    mineral_raw_calaverite: Raw Calaverite
+    mineral_raw_carnallite: Raw Carnallite
+    mineral_raw_carnotite: Raw Carnotite
+    mineral_raw_chert: Raw Chert
+    mineral_raw_chlorargyrite: Raw Chlorargyrite
+    mineral_raw_chrysotile: Raw Chrysotile
+    mineral_raw_clinochlore: Raw Clinochlore
+    mineral_raw_colemanite: Raw Colemanite
+    mineral_raw_columbite_fe: Raw Columbite Fe
+    mineral_raw_covellite: Raw Covellite
+    mineral_raw_cristobalite: Raw Cristobalite
+    mineral_raw_cubanite: Raw Cubanite
+    mineral_raw_digenite: Raw Digenite
+    mineral_raw_dolomite: Raw Dolomite
+    mineral_raw_enargite: Raw Enargite
+    mineral_raw_epsomite: Raw Epsomite
+    mineral_raw_erythrite: Raw Erythrite
+    mineral_raw_fayalite: Raw Fayalite
+    mineral_raw_ferberite: Raw Ferberite
+    mineral_raw_franklinite: Raw Franklinite
+    mineral_raw_gibbsite: Raw Gibbsite
+    mineral_raw_glauconite: Raw Glauconite
+    mineral_raw_glaucophane: Raw Glaucophane
+    mineral_raw_greenockite: Raw Greenockite
+    mineral_raw_halloysite: Raw Halloysite
+    mineral_raw_hausmannite: Raw Hausmannite
+    mineral_raw_hedenbergite: Raw Hedenbergite
+    mineral_raw_hubnerite: Raw Hubnerite
+    mineral_raw_hydrozincite: Raw Hydrozincite
+    mineral_raw_jarosite: Raw Jarosite
+    mineral_raw_kamacite: Raw Kamacite
+    mineral_raw_kaolinite: Raw Kaolinite
+    mineral_raw_kieserite: Raw Kieserite
+    mineral_raw_lepidocrocite: Raw Lepidocrocite
+    mineral_raw_leucite: Raw Leucite
+    mineral_raw_litharge: Raw Litharge
+    mineral_raw_lizardite: Raw Lizardite
+    mineral_raw_magnesio_hornblende: Raw Magnesio Hornblende
+    mineral_raw_marcasite: Raw Marcasite
+    mineral_raw_melanterite: Raw Melanterite
+    mineral_raw_microcline: Raw Microcline
+    mineral_raw_millerite: Raw Millerite
+    mineral_raw_monazite_ce: Raw Monazite Ce
+    mineral_raw_montmorillonite: Raw Montmorillonite
+    mineral_raw_mordenite: Raw Mordenite
+    mineral_raw_muscovite: Raw Muscovite
+    mineral_raw_nepheline: Raw Nepheline
+    mineral_raw_nickeline: Raw Nickeline
+    mineral_raw_nitratine: Raw Nitratine
+    mineral_raw_orpiment: Raw Orpiment
+    mineral_raw_orthoclase: Raw Orthoclase
+    mineral_raw_palygorskite: Raw Palygorskite
+    mineral_raw_pectolite: Raw Pectolite
+    mineral_raw_periclase: Raw Periclase
+    mineral_raw_perovskite: Raw Perovskite
+    mineral_raw_phlogopite: Raw Phlogopite
+    mineral_raw_phosphorite: Raw Phosphorite
+    mineral_raw_pigeonite: Raw Pigeonite
+    mineral_raw_polyhalite: Raw Polyhalite
+    mineral_raw_pyrophyllite: Raw Pyrophyllite
+    mineral_raw_pyrrhotite: Raw Pyrrhotite
+    mineral_raw_red_beryl: Raw Red Beryl
+    mineral_red_beryl: Red Beryl
+    mineral_raw_rhodochrosite: Raw Rhodochrosite
+    mineral_rhodochrosite: Rhodochrosite
+    mineral_raw_rhodonite: Raw Rhodonite
+    mineral_rhodonite: Rhodonite
+    mineral_raw_riebeckite: Raw Riebeckite
+    mineral_raw_rose_quartz: Raw Rose Quartz
+    mineral_rose_quartz: Rose Quartz
+    mineral_raw_rubellite: Raw Rubellite
+    mineral_rubellite: Rubellite
+    mineral_raw_sal_ammoniac: Raw Sal Ammoniac
+    mineral_raw_sanidine: Raw Sanidine
+    mineral_sanidine: Sanidine
+    mineral_raw_sardonyx: Raw Sardonyx
+    mineral_sardonyx: Sardonyx
+    mineral_raw_schorl: Raw Schorl
+    mineral_schorl: Schorl
+    mineral_raw_schreibersite: Raw Schreibersite
+    mineral_raw_scorodite: Raw Scorodite
+    mineral_scorodite: Scorodite
+    mineral_raw_selenite: Raw Selenite
+    mineral_selenite: Selenite
+    mineral_raw_sepiolite: Raw Sepiolite
+    mineral_raw_siderite: Raw Siderite
+    mineral_raw_sillimanite: Raw Sillimanite
+    mineral_sillimanite: Sillimanite
+    mineral_raw_smithsonite: Raw Smithsonite
+    mineral_smithsonite: Smithsonite
+    mineral_raw_spinel: Raw Spinel
+    mineral_spinel: Spinel
+    mineral_raw_stannite: Raw Stannite
+    mineral_raw_staurolite: Raw Staurolite
+    mineral_raw_stishovite: Raw Stishovite
+    mineral_stishovite: Stishovite
+    mineral_raw_stolzite: Raw Stolzite
+    mineral_stolzite: Stolzite
+    mineral_raw_strontianite: Raw Strontianite
+    mineral_raw_sugilite: Raw Sugilite
+    mineral_sugilite: Sugilite
+    mineral_raw_sunstone: Raw Sunstone
+    mineral_sunstone: Sunstone
+    mineral_raw_sylvanite: Raw Sylvanite
+    mineral_raw_taaffeite: Raw Taaffeite
+    mineral_taaffeite: Taaffeite
+    mineral_raw_taenite: Raw Taenite
+    mineral_raw_tanzanite: Raw Tanzanite
+    mineral_tanzanite: Tanzanite
+    mineral_raw_tenorite: Raw Tenorite
+    mineral_raw_thenardite: Raw Thenardite
+    mineral_raw_tigers_eye: Raw Tigers Eye
+    mineral_tigers_eye: Tigers Eye
+    mineral_raw_titanite: Raw Titanite
+    mineral_titanite: Titanite
+    mineral_raw_tremolite: Raw Tremolite
+    mineral_tremolite: Tremolite
+    mineral_raw_tridymite: Raw Tridymite
+    mineral_raw_troilite: Raw Troilite
+    mineral_raw_tsavorite: Raw Tsavorite
+    mineral_tsavorite: Tsavorite
+    mineral_raw_turquoise: Raw Turquoise
+    mineral_turquoise: Turquoise
+    mineral_raw_ulexite: Raw Ulexite
+    mineral_raw_vanadinite: Raw Vanadinite
+    mineral_vanadinite: Vanadinite
+    mineral_raw_variscite: Raw Variscite
+    mineral_variscite: Variscite
+    mineral_raw_vermiculite: Raw Vermiculite
+    mineral_raw_vesuvianite: Raw Vesuvianite
+    mineral_vesuvianite: Vesuvianite
+    mineral_raw_vivianite: Raw Vivianite
+    mineral_vivianite: Vivianite
+    mineral_raw_watermelon_tourmaline: Raw Watermelon Tourmaline
+    mineral_watermelon_tourmaline: Watermelon Tourmaline
+    mineral_raw_wavellite: Raw Wavellite
+    mineral_raw_willemite: Raw Willemite
+    mineral_willemite: Willemite
+    mineral_raw_witherite: Raw Witherite
+    mineral_raw_wolframite: Raw Wolframite
+    mineral_raw_wollastonite: Raw Wollastonite
+    mineral_raw_wurtzite: Raw Wurtzite
+    mineral_raw_xenotime_y: Raw Xenotime Y
+    mineral_xenotime_y: Xenotime Y
+    mineral_raw_zoisite: Raw Zoisite
+    almandine: Almandine
+    raw_almandine: Raw Almandine
+    aluminium: Aluminium
+    raw_aluminium: Raw Aluminium
+    americium: Americium
+    andradite: Andradite
+    annealed_copper: Annealed Copper
+    antimony: Antimony
+    apatite: Apatite
+    raw_apatite: Raw Apatite
+    astatine: Astatine
+    battery_alloy: Battery Alloy
+    berkelium: Berkelium
+    beryllium: Beryllium
+    raw_beryllium: Raw Beryllium
+    bismuth: Bismuth
+    bismuth_bronze: Bismuth Bronze
+    black_bronze: Black Bronze
+    black_steel: Black Steel
+    blue_alloy: Blue Alloy
+    blue_steel: Blue Steel
+    blue_topaz: Blue Topaz
+    raw_blue_topaz: Raw Blue Topaz
+    bohrium: Bohrium
+    borosilicate_glass: Borosilicate Glass
+    brass: Brass
+    bronze: Bronze
+    calcium: Calcium
+    californium: Californium
+    carbon: Carbon
+    charcoal: Charcoal
+    chromium: Chromium
+    cinnabar: Cinnabar
+    raw_cinnabar: Raw Cinnabar
+    cobalt: Cobalt
+    raw_cobalt: Raw Cobalt
+    cobalt_brass: Cobalt Brass
+    coke: Coke
+    copernicium: Copernicium
+    cupronickel: Cupronickel
+    curium: Curium
+    damascus_steel: Damascus Steel
+    darmstadtium: Darmstadtium
+    dubnium: Dubnium
+    duranium: Duranium
+    echo_shard: Echo Shard
+    einsteinium: Einsteinium
+    electrum: Electrum
+    ender_pearl: Ender Pearl
+    enriched_naquadah: Enriched Naquadah
+    raw_enriched_naquadah: Raw Enriched Naquadah
+    enriched_naquadah_trinium_europium_duranide: Enriched Naquadah Trinium Europium Duranide
+    epoxy: Epoxy
+    europium: Europium
+    fermium: Fermium
+    flerovium: Flerovium
+    flint: Flint
+    gallium_arsenide: Gallium Arsenide
+    gallium: Gallium
+    germanium: Germanium
+    graphene: Graphene
+    graphite: Graphite
+    raw_graphite: Raw Graphite
+    green_sapphire: Green Sapphire
+    raw_green_sapphire: Raw Green Sapphire
+    grossular: Grossular
+    raw_grossular: Raw Grossular
+    hafnium: Hafnium
+    hassium: Hassium
+    hastelloy_c_276: Hastelloy C 276
+    hastelloy_x: Hastelloy X
+    hsla_steel: Hsla Steel
+    hsse: Hsse
+    hssg: Hssg
+    hsss: Hsss
+    incoloy_ma_956: Incoloy Ma 956
+    indium: Indium
+    raw_indium: Raw Indium
+    indium_gallium_phosphide: Indium Gallium Phosphide
+    indium_tin_barium_titanium_cuprate: Indium Tin Barium Titanium Cuprate
+    invar: Invar
+    iridium: Iridium
+    kanthal: Kanthal
+    lawrencium: Lawrencium
+    lazurite: Lazurite
+    raw_lazurite: Raw Lazurite
+    lead: Lead
+    raw_lead: Raw Lead
+    livermorium: Livermorium
+    lutetium: Lutetium
+    magnalium: Magnalium
+    magnesium_diboride: Magnesium Diboride
+    magnetic_iron: Magnetic Iron
+    magnetic_neodymium: Magnetic Neodymium
+    magnetic_samarium: Magnetic Samarium
+    magnetic_steel: Magnetic Steel
+    malachite: Malachite
+    raw_malachite: Raw Malachite
+    manganese: Manganese
+    manganese_phosphide: Manganese Phosphide
+    maraging_steel_300: Maraging Steel 300
+    mendelevium: Mendelevium
+    mercury_barium_calcium_cuprate: Mercury Barium Calcium Cuprate
+    molybdenum: Molybdenum
+    raw_molybdenum: Raw Molybdenum
+    molybdenum_disilicide: Molybdenum Disilicide
+    monazite: Monazite
+    raw_monazite: Raw Monazite
+    moscovium: Moscovium
+    naquadah_alloy: Naquadah Alloy
+    naquadah: Naquadah
+    raw_naquadah: Raw Naquadah
+    naquadria: Naquadria
+    neodymium: Neodymium
+    raw_neodymium: Raw Neodymium
+    nether_star: Nether Star
+    neutronium: Neutronium
+    nichrome: Nichrome
+    nickel: Nickel
+    raw_nickel: Raw Nickel
+    nickel_zinc_ferrite: Nickel Zinc Ferrite
+    nihonium: Nihonium
+    niobium: Niobium
+    niobium_nitride: Niobium Nitride
+    niobium_titanium: Niobium Titanium
+    nobelium: Nobelium
+    oganesson: Oganesson
+    olivine: Olivine
+    raw_olivine: Raw Olivine
+    opal: Opal
+    raw_opal: Raw Opal
+    osmiridium: Osmiridium
+    osmium: Osmium
+    palladium: Palladium
+    raw_palladium: Raw Palladium
+    platinum: Platinum
+    raw_platinum: Raw Platinum
+    plutonium_239: Plutonium 239
+    raw_plutonium_239: Raw Plutonium 239
+    plutonium_241: Plutonium 241
+    polonium: Polonium
+    polybenzimidazole: Polybenzimidazole
+    polycaprolactam: Polycaprolactam
+    polyethylene: Polyethylene
+    polyphenylene_sulfide: Polyphenylene Sulfide
+    polytetrafluoroethylene: Polytetrafluoroethylene
+    polyvinyl_butyral: Polyvinyl Butyral
+    polyvinyl_chloride: Polyvinyl Chloride
+    potin: Potin
+    pyrope: Pyrope
+    raw_pyrope: Raw Pyrope
+    quartzite: Quartzite
+    raw_quartzite: Raw Quartzite
+    raw_alunite: Raw Alunite
+    raw_asbestos: Raw Asbestos
+    raw_barite: Raw Barite
+    raw_basaltic_mineral_sand: Raw Basaltic Mineral Sand
+    raw_bastnasite: Raw Bastnasite
+    raw_bauxite: Raw Bauxite
+    raw_bentonite: Raw Bentonite
+    raw_borax: Raw Borax
+    raw_bornite: Raw Bornite
+    raw_cassiterite: Raw Cassiterite
+    raw_cassiterite_sand: Raw Cassiterite Sand
+    raw_chalcocite: Raw Chalcocite
+    raw_chalcopyrite: Raw Chalcopyrite
+    raw_chromite: Raw Chromite
+    raw_cobaltite: Raw Cobaltite
+    raw_cooperite: Raw Cooperite
+    raw_diatomite: Raw Diatomite
+    raw_electrotine: Raw Electrotine
+    raw_fullers_earth: Raw Fullers Earth
+    raw_galena: Raw Galena
+    raw_garnet_sand: Raw Garnet Sand
+    raw_garnierite: Raw Garnierite
+    raw_glauconite_sand: Raw Glauconite Sand
+    raw_goethite: Raw Goethite
+    raw_granitic_mineral_sand: Raw Granitic Mineral Sand
+    raw_gypsum: Raw Gypsum
+    raw_hematite: Raw Hematite
+    raw_ilmenite: Raw Ilmenite
+    raw_kyanite: Raw Kyanite
+    raw_lepidolite: Raw Lepidolite
+    raw_lithium: Raw Lithium
+    raw_magnesite: Raw Magnesite
+    raw_magnetite: Raw Magnetite
+    raw_mica: Raw Mica
+    raw_molybdenite: Raw Molybdenite
+    raw_oilsands: Raw Oilsands
+    raw_pentlandite: Raw Pentlandite
+    raw_pitchblende: Raw Pitchblende
+    raw_pollucite: Raw Pollucite
+    raw_powellite: Raw Powellite
+    raw_pyrite: Raw Pyrite
+    raw_pyrochlore: Raw Pyrochlore
+    raw_pyrolusite: Raw Pyrolusite
+    raw_realgar: Raw Realgar
+    realgar: Realgar
+    raw_red_garnet: Raw Red Garnet
+    red_garnet: Red Garnet
+    raw_rock_salt: Raw Rock Salt
+    rock_salt: Rock Salt
+    raw_rubidium: Raw Rubidium
+    raw_ruby: Raw Ruby
+    ruby: Ruby
+    raw_rutile: Raw Rutile
+    rutile: Rutile
+    raw_salt: Raw Salt
+    salt: Salt
+    raw_saltpeter: Raw Saltpeter
+    raw_sapphire: Raw Sapphire
+    sapphire: Sapphire
+    raw_scheelite: Raw Scheelite
+    raw_silver: Raw Silver
+    silver: Silver
+    raw_soapstone: Raw Soapstone
+    raw_sodalite: Raw Sodalite
+    sodalite: Sodalite
+    raw_spessartine: Raw Spessartine
+    spessartine: Spessartine
+    raw_sphalerite: Raw Sphalerite
+    raw_spodumene: Raw Spodumene
+    raw_stibnite: Raw Stibnite
+    raw_sulfur: Raw Sulfur
+    raw_talc: Raw Talc
+    raw_tantalite: Raw Tantalite
+    raw_tellurium: Raw Tellurium
+    raw_tetrahedrite: Raw Tetrahedrite
+    raw_thorium: Raw Thorium
+    thorium: Thorium
+    raw_tin: Raw Tin
+    tin: Tin
+    raw_topaz: Raw Topaz
+    topaz: Topaz
+    raw_trona: Raw Trona
+    raw_tungsten: Raw Tungsten
+    tungsten: Tungsten
+    raw_uraninite: Raw Uraninite
+    raw_vanadium_magnetite: Raw Vanadium Magnetite
+    raw_wulfenite: Raw Wulfenite
+    raw_yellow_garnet: Raw Yellow Garnet
+    yellow_garnet: Yellow Garnet
+    raw_yellow_limonite: Raw Yellow Limonite
+    raw_zeolite: Raw Zeolite
+    raw_zincite: Raw Zincite
+    red_alloy: Red Alloy
+    red_steel: Red Steel
+    reinforced_epoxy_resin: Reinforced Epoxy Resin
+    rhenium: Rhenium
+    rhodium: Rhodium
+    rhodium_plated_palladium: Rhodium Plated Palladium
+    roentgenium: Roentgenium
+    rose_gold: Rose Gold
+    rtm_alloy: Rtm Alloy
+    gtceu_rubber: Rubber
+    ruridit: Ruridit
+    ruthenium: Ruthenium
+    ruthenium_trinium_americium_neutronate: Ruthenium Trinium Americium Neutronate
+    samarium: Samarium
+    samarium_iron_arsenic_oxide: Samarium Iron Arsenic Oxide
+    seaborgium: Seaborgium
+    silicone_rubber: Silicone Rubber
+    soldering_alloy: Soldering Alloy
+    stainless_steel: Stainless Steel
+    steel: Steel
+    stellite_100: Stellite 100
+    sterling_silver: Sterling Silver
+    styrene_butadiene_rubber: Styrene Butadiene Rubber
+    sugar: Sugar
+    tantalum: Tantalum
+    tantalum_carbide: Tantalum Carbide
+    technetium: Technetium
+    tennessine: Tennessine
+    tin_alloy: Tin Alloy
+    titanium_carbide: Titanium Carbide
+    titanium_tungsten_carbide: Titanium Tungsten Carbide
+    trinium: Trinium
+    tritanium: Tritanium
+    tungsten_carbide: Tungsten Carbide
+    tungsten_steel: Tungsten Steel
+    ultimet: Ultimet
+    uranium_235: Uranium 235
+    uranium_238: Uranium 238
+    uranium_rhodium_dinaquadide: Uranium Rhodium Dinaquadide
+    uranium_triplatinum: Uranium Triplatinum
+    uvarovite: Uvarovite
+    vanadium: Vanadium
+    vanadium_gallium: Vanadium Gallium
+    vanadium_steel: Vanadium Steel
+    watertight_steel: Watertight Steel
+    wrought_iron: Wrought Iron
+    yttrium_barium_cuprate: Yttrium Barium Cuprate
+    yttrium: Yttrium
+    zeron_100: Zeron 100
+    zinc: Zinc
+    abyssalalloy: Abyssalalloy
+    adamantine: Adamantine
+    adamantium: Adamantium
+    alduorite: Alduorite
+    alumina_ceramic: Alumina Ceramic
+    alumina_fiber_reinforced_aluminum_matrix_composite: Alumina Fiber Reinforced Aluminum Matrix Composite
+    aluminium_bronze: Aluminium Bronze
+    aluminum_alloy_2090: Aluminum Alloy 2090
+    aluminum_alloy_5a06: Aluminum Alloy 5A06
+    aluminum_alloy_7050: Aluminum Alloy 7050
+    aluminum_alloy_8090: Aluminum Alloy 8090
+    aluminum_oxynitride_glass_ceramic: Aluminum Oxynitride Glass Ceramic
+    aluminum_reinforced_with_silicon_carbide_particles: Aluminum Reinforced With Silicon Carbide Particles
+    amprosium: Amprosium
+    arceusalloy2b: Arceusalloy2B
+    artherium_tin: Artherium Tin
+    astral_silver: Astral Silver
+    astral_titanium: Astral Titanium
+    astrium: Astrium
+    attuned_tengam: Attuned Tengam
+    awakened_draconium: Awakened Draconium
+    babbitt_alloy: Babbitt Alloy
+    barium_titanate_ceramic: Barium Titanate Ceramic
+    basic_mfpc: Basic Mfpc
+    bedrockium: Bedrockium
+    beryllium_aluminium_alloy: Beryllium Aluminium Alloy
+    beryllium_aluminum_f: Beryllium Aluminum F
+    beryllium_aluminum_z: Beryllium Aluminum Z
+    black_dwarf_mtter: Black Dwarf Mtter
+    black_titanium: Black Titanium
+    blazecube: Blazecube
+    boron_carbide_ceramics: Boron Carbide Ceramics
+    boron_carbide_composite_protective_ceramic: Boron Carbide Composite Protective Ceramic
+    boron_doped_diamond: Boron Doped Diamond
+    borosilicate_fiber_reinforced_aluminum_matrix_composite: Borosilicate Fiber Reinforced Aluminum Matrix Composite
+    calcium_oxide_ceramic: Calcium Oxide Ceramic
+    calorite: Calorite
+    raw_calorite: Raw Calorite
+    carbon_fiber_epoxy_composite: Carbon Fiber Epoxy Composite
+    carbon_fiber_peek_composite: Carbon Fiber Peek Composite
+    carbon_fiber_phenolic_resin_composite: Carbon Fiber Phenolic Resin Composite
+    carbon_fiber_polyimide_composite: Carbon Fiber Polyimide Composite
+    carbon_fiber_polyphenylene_sulfide_composite: Carbon Fiber Polyphenylene Sulfide Composite
+    carbon_fiber_reinforced_epoxy_composite: Carbon Fiber Reinforced Epoxy Composite
+    carbon_nanotube_reinforced_aluminum_matrix_composite: Carbon Nanotube Reinforced Aluminum Matrix Composite
+    carbon_nanotube_reinforced_nickel_matrix_composite: Carbon Nanotube Reinforced Nickel Matrix Composite
+    cascade_mfpc: Cascade Mfpc
+    celenegil: Celenegil
+    celestial_tungsten: Celestial Tungsten
+    ceruclase: Ceruclase
+    cfc_sic1500_carbon_fiber_reinforced_composite: Cfc Sic1500 Carbon Fiber Reinforced Composite
+    chaos: Chaos
+    chaos_infinity_alloy: Chaos Infinity Alloy
+    chromatic_glass: Chromatic Glass
+    cinobite: Cinobite
+    cobalt_manganese_gallium_heusler_alloy: Cobalt Manganese Gallium Heusler Alloy
+    cobalt_oxide_ceramic: Cobalt Oxide Ceramic
+    conductive_alloy: Conductive Alloy
+    copper_alloy: Copper Alloy
+    cosmic: Cosmic
+    cosmic_neutronium: Cosmic Neutronium
+    cruptix: Cruptix
+    crystal_matrix: Crystal Matrix
+    cubic_zirconia: Cubic Zirconia
+    dalisenite: Dalisenite
+    dark_steel: Dark Steel
+    depleted_uranium_alloy: Depleted Uranium Alloy
+    dispersion_strengthened_copper: Dispersion Strengthened Copper
+    draconium: Draconium
+    duranium_alloy: Duranium Alloy
+    echoite: Echoite
+    eglin_steel: Eglin Steel
+    electronic_grade_silicon: Electronic Grade Silicon
+    end_steel: End Steel
+    enderite: Enderite
+    enderium: Enderium
+    raw_enderium: Raw Enderium
+    energetic_alloy: Energetic Alloy
+    energetic_netherite: Energetic Netherite
+    eternity: Eternity
+    etrium: Etrium
+    fall_king: Fall King
+    fgm_tps10_thermal_protection_composite: Fgm Tps10 Thermal Protection Composite
+    fiberglass_reinforced_plastic: Fiberglass Reinforced Plastic
+    fluxed_electrum: Fluxed Electrum
+    gaia: Gaia
+    gaiasteel: Gaiasteel
+    germanium_tungsten_nitride: Germanium Tungsten Nitride
+    graphite_copper_composite: Graphite Copper Composite
+    grcop84: Grcop84
+    grisium: Grisium
+    haderoth: Haderoth
+    hastelloy_n_75: Hastelloy N 75
+    hastelloy_n: Hastelloy N
+    hastelloyk_243: Hastelloyk 243
+    hastelloyx_78: Hastelloyx 78
+    heavy_quark_degenerate_matter: Heavy Quark Degenerate Matter
+    herbs: Herbs
+    hexaphasecopper: Hexaphasecopper
+    high_durability_compound_steel: High Durability Compound Steel
+    high_entropy_shape_memory_alloy: High Entropy Shape Memory Alloy
+    high_temperature_shape_memory_alloy: High Temperature Shape Memory Alloy
+    hikarium: Hikarium
+    hydroxyapatite_ceramic: Hydroxyapatite Ceramic
+    hypogen: Hypogen
+    ignatius: Ignatius
+    inconel_242: Inconel 242
+    inconel_617: Inconel 617
+    inconel_625: Inconel 625
+    inconel_718: Inconel 718
+    inconel_792: Inconel 792
+    inconel_x750: Inconel X750
+    indalloy_140: Indalloy 140
+    infinity: Infinity
+    infuscolium: Infuscolium
+    infused_gold: Infused Gold
+    raw_infused_gold: Raw Infused Gold
+    invalidation_basic_mfpc: Invalidation Basic Mfpc
+    invalidation_cascade_mfpc: Invalidation Cascade Mfpc
+    jasper: Jasper
+    raw_jasper: Raw Jasper
+    kalendrite: Kalendrite
+    lafium: Lafium
+    laurenium: Laurenium
+    laureril: Laureril
+    lead_magnesium_niobate_shape_piezoelectric_ceramic: Lead Magnesium Niobate Shape Piezoelectric Ceramic
+    lead_zirconate_titanate_shape_piezoelectric_ceramic: Lead Zirconate Titanate Shape Piezoelectric Ceramic
+    legendarium: Legendarium
+    lemurite: Lemurite
+    lithium_oxide_ceramics: Lithium Oxide Ceramics
+    livingclay: Livingclay
+    livingsteel: Livingsteel
+    lumiium: Lumiium
+    magmatter: Magmatter
+    magnesium_oxide_ceramic: Magnesium Oxide Ceramic
+    magnetic_controlled_shape_memory_alloy: Magnetic Controlled Shape Memory Alloy
+    magneto_resonatic: Magneto Resonatic
+    magnetohydrodynamically_constrained_star_matter: Magnetohydrodynamically Constrained Star Matter
+    mar_m_200_steel: Mar M 200 Steel
+    metallic_hydrogen: Metallic Hydrogen
+    mithril: Mithril
+    raw_mithril: Raw Mithril
+    moon_goddess_titanium: Moon Goddess Titanium
+    nano_scale_aluminum: Nano Scale Aluminum
+    nano_scale_silicon_carbide: Nano Scale Silicon Carbide
+    nano_scale_tungsten: Nano Scale Tungsten
+    nano_strengthened_shape_memory_alloy: Nano Strengthened Shape Memory Alloy
+    naquadriatictaranium: Naquadriatictaranium
+    nickel_titanium_tin_heusler_alloy: Nickel Titanium Tin Heusler Alloy
+    nitinol_50_shape_memory_alloy: Nitinol 50 Shape Memory Alloy
+    nitinol_a: Nitinol A
+    odyssey_nano_superalloy: Odyssey Nano Superalloy
+    orichalcum: Orichalcum
+    raw_orichalcum: Raw Orichalcum
+    origin_core_crystal: Origin Core Crystal
+    raw_origin_core_crystal: Raw Origin Core Crystal
+    original_bronze: Original Bronze
+    ostrum: Ostrum
+    raw_ostrum: Raw Ostrum
+    oxide_dispersion_strengthened_nickel_base_superalloy: Oxide Dispersion Strengthened Nickel Base Superalloy
+    oxide_dispersion_strengthened_nickel_based_alloy: Oxide Dispersion Strengthened Nickel Based Alloy
+    periodicium: Periodicium
+    phosphorus_doped_diamond: Phosphorus Doped Diamond
+    photonic_kristallite: Photonic Kristallite
+    pikyonium: Pikyonium
+    platinum_manganese_antimony_heusler_alloy: Platinum Manganese Antimony Heusler Alloy
+    platinum_rhodium_alloy: Platinum Rhodium Alloy
+    pulsating_alloy: Pulsating Alloy
+    quantanium: Quantanium
+    quantum_chromo_dynamically_confined_matter: Quantum Chromo Dynamically Confined Matter
+    quantum_metal: Quantum Metal
+    quartz_fiber_reinforced_silica: Quartz Fiber Reinforced Silica
+    quicksilver: Quicksilver
+    radiation_shielding_high_density_tungsten_steel: Radiation Shielding High Density Tungsten Steel
+    rareearth_mix: Rareearth Mix
+    raw_adamantine_compounds: Raw Adamantine Compounds
+    raw_alien_algae: Raw Alien Algae
+    raw_bloodstone: Raw Bloodstone
+    raw_celestine: Raw Celestine
+    raw_force: Raw Force
+    raw_gaia_core: Raw Gaia Core
+    raw_gnome_crystal: Raw Gnome Crystal
+    raw_nether_ember: Raw Nether Ember
+    raw_perditio_crystal: Raw Perditio Crystal
+    raw_rare_earth_metal: Raw Rare Earth Metal
+    raw_remnant_spirit_stone: Raw Remnant Spirit Stone
+    remnant_spirit_stone: Remnant Spirit Stone
+    raw_salamander_crystal: Raw Salamander Crystal
+    raw_soul_jade_crystal: Raw Soul Jade Crystal
+    soul_jade_crystal: Soul Jade Crystal
+    raw_sourcegem: Raw Sourcegem
+    raw_star_blood_crystal: Raw Star Blood Crystal
+    star_blood_crystal: Star Blood Crystal
+    raw_starmetal: Raw Starmetal
+    starmetal: Starmetal
+    raw_sylph_crystal: Raw Sylph Crystal
+    raw_tartarite: Raw Tartarite
+    raw_thaumium: Raw Thaumium
+    thaumium: Thaumium
+    raw_trinium_compound: Raw Trinium Compound
+    raw_undine_crystal: Raw Undine Crystal
+    raw_uruium: Raw Uruium
+    uruium: Uruium
+    raw_vibranium: Raw Vibranium
+    vibranium: Vibranium
+    raw_zircon: Raw Zircon
+    reactor_steel: Reactor Steel
+    redstone_alloy: Redstone Alloy
+    resonarium: Resonarium
+    runerock: Runerock
+    ruthenium_iron_silicon_heusler_alloy: Ruthenium Iron Silicon Heusler Alloy
+    sanguinite: Sanguinite
+    scalm_alloy_s: Scalm Alloy S
+    shirabon: Shirabon
+    silica_carbon_composite: Silica Carbon Composite
+    silica_ceramic: Silica Ceramic
+    silicon_carbide: Silicon Carbide
+    silicon_carbide_fiber_reinforced_nickel_based_composite: Silicon Carbide Fiber Reinforced Nickel Based Composite
+    silicon_carbide_fiber_reinforced_titanium_matrix_composite: Silicon Carbide Fiber Reinforced Titanium Matrix Composite
+    silicon_doped_diamond: Silicon Doped Diamond
+    silicon_nitride_ceramic: Silicon Nitride Ceramic
+    soul_crystal: Soul Crystal
+    soularium: Soularium
+    spacetime: Spacetime
+    stainless_steel_15_5ph: Stainless Steel 15 5Ph
+    stainless_steel_316: Stainless Steel 316
+    stainless_steel_420: Stainless Steel 420
+    stainless_steel_gc4: Stainless Steel Gc4
+    stainless_steel_jbk75: Stainless Steel Jbk75
+    starlite_steel: Starlite Steel
+    stellite: Stellite
+    strontium_carbonate_ceramic: Strontium Carbonate Ceramic
+    structural_steel_45: Structural Steel 45
+    structural_steel_q690: Structural Steel Q690
+    sunnarium: Sunnarium
+    superheavy_h_alloy: Superheavy H Alloy
+    superheavy_l_alloy: Superheavy L Alloy
+    superheavy_mix: Superheavy Mix
+    tairitsu: Tairitsu
+    tanmolyium: Tanmolyium
+    tantalloy_61: Tantalloy 61
+    taranium: Taranium
+    tellurate_ceramics: Tellurate Ceramics
+    thermal_conductive_alloy: Thermal Conductive Alloy
+    thulium_hexaboride_ceramics: Thulium Hexaboride Ceramics
+    titan_precision_steel: Titan Precision Steel
+    titanium3_carbide_ceramic: Titanium3 Carbide Ceramic
+    titanium_50: Titanium 50
+    titanium_5553: Titanium 5553
+    titanium_dioxide_nanotube_reinforced_titanium_matrix_composite: Titanium Dioxide Nanotube Reinforced Titanium Matrix Composite
+    titanium_nitride_ceramic: Titanium Nitride Ceramic
+    titanium_steel_composite: Titanium Steel Composite
+    titanium_tb6: Titanium Tb6
+    titanium_tc11: Titanium Tc11
+    titanium_tc21: Titanium Tc21
+    titanium_ti53311s: Titanium Ti53311S
+    titanium_ti64: Titanium Ti64
+    titansteel: Titansteel
+    transcendent_metal: Transcendent Metal
+    transition_mix: Transition Mix
+    tricalcium_phosphate_ceramic: Tricalcium Phosphate Ceramic
+    trinaquadalloy: Trinaquadalloy
+    trinium_titanium: Trinium Titanium
+    tungsten_alloy_yg10: Tungsten Alloy Yg10
+    tungsten_alloy_yw3: Tungsten Alloy Yw3
+    tungsten_fiber_reinforced_cobalt_based_composite: Tungsten Fiber Reinforced Cobalt Based Composite
+    tungsten_tetraboride_ceramics: Tungsten Tetraboride Ceramics
+    uelibrium: Uelibrium
+    uhtc_x1000_ultra_high_temperature_composite: Uhtc X1000 Ultra High Temperature Composite
+    uhtc_x2000_ultra_high_temperature_composite: Uhtc X2000 Ultra High Temperature Composite
+    ultra_high_purity_silicon: Ultra High Purity Silicon
+    ultra_lightweight_composite_steel: Ultra Lightweight Composite Steel
+    vibramantium: Vibramantium
+    vibrant_alloy: Vibrant Alloy
+    white_dwarf_mtter: White Dwarf Mtter
+    white_wax: White Wax
+    wide_bandgap_semiconductor_grade_diamond: Wide Bandgap Semiconductor Grade Diamond
+    woods_glass: Woods Glass
+    zirconia_ceramic: Zirconia Ceramic
+    zirconia_nickel_base_graded_composite: Zirconia Nickel Base Graded Composite
+    zirconium_carbide: Zirconium Carbide
+    zirconium_diboride: Zirconium Diboride
+    bamboo_wood: Bamboo Wood
+    stripped_bamboo_wood: Stripped Bamboo Wood
+    mars_red_stone_bricks: Mars Red Stone Brick
+    mars_cobblestone: Mars Cobblestone
+    bifrost_wood: Bifrost Wood
+    black_iridescent_wood: Black Iridescent Wood
+    blue_iridescent_wood: Blue Iridescent Wood
+    brown_iridescent_wood: Brown Iridescent Wood
+    cyan_iridescent_wood: Cyan Iridescent Wood
+    gray_iridescent_wood: Gray Iridescent Wood
+    green_iridescent_wood: Green Iridescent Wood
+    light_blue_iridescent_wood: Light Blue Iridescent Wood
+    light_gray_iridescent_wood: Light Gray Iridescent Wood
+    lime_iridescent_wood: Lime Iridescent Wood
+    magenta_iridescent_wood: Magenta Iridescent Wood
+    orange_iridescent_wood: Orange Iridescent Wood
+    pink_iridescent_wood: Pink Iridescent Wood
+    purple_iridescent_wood: Purple Iridescent Wood
+    red_iridescent_wood: Red Iridescent Wood
+    white_iridescent_wood: White Iridescent Wood
+    yellow_iridescent_wood: Yellow Iridescent Wood
+    dry_wood: Dry Wood
+    golden_wood: Golden Wood
+    infernal_wood: Infernal Wood
+    infused_wood: Infused Wood
+    mutated_wood: Mutated Wood
+    scorched_wood: Scorched Wood
+    sealing_wood: Sealing Wood
+    thunderous_wood: Thunderous Wood
+    vivid_wood: Vivid Wood
+    cobbled_basalt: Cobbled Basalt
+    mossy_cobbled_basalt: Mossy Cobbled Basalt
+    chiseled_basalt: Chiseled Basalt
+    basalt_bricks: Basalt Brick
+    cracked_basalt_bricks: Cracked Basalt Brick
+    mossy_basalt_bricks: Mossy Basalt Brick
+    smooth_red_granite: Smooth Red Granite
+    smooth_marble: Smooth Marble
+    smooth_light_concrete: Smooth Light Concrete
+    smooth_dark_concrete: Smooth Dark Concrete

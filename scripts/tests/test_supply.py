@@ -8,6 +8,7 @@ from audit.supply import source_sets
 from audit.survival import (
     AMPROSIUM_JOBS, BLACKLIGHT_JOBS, check_amprosium, check_blacklight, check_first_chemistry, check_inputs,
     milestones, solve, unresolved_core)
+from building import building_recipes
 
 
 def research_graph():
@@ -167,6 +168,42 @@ class SupplyTest(unittest.TestCase):
         edge.update(path='mixer/indium', inputs=inputs)
         with self.assertRaisesRegex(ValueError, 'Unclassified'):
             unresolved_core(graph, {}, set())
+
+    def test_extra_woodcuts_leave_planks_chains_and_doors_alone(self):
+        prefix = 'building/woodcutting/'
+        routes = {k: v for k, v in building_recipes().items() if k.startswith(prefix)}
+        for source, result in [('oak_planks', 'oak_slab'), ('oak_planks', 'oak_trapdoor'),
+                               ('oak_log', 'oak_wood'), ('oak_log', 'stripped_oak_log'),
+                               ('oak_wood', 'stripped_oak_wood')]:
+            self.assertEqual(routes[prefix + f'minecraft/{source}/minecraft/{result}'],
+                             ('minecraft:' + source, 'minecraft:' + result))
+        pairs = set(routes.values())
+        self.assertEqual(len(routes), len(pairs))
+        for source, result in pairs:
+            self.assertFalse(result.endswith(('_planks', '_hanging_sign', '_door', '_fence_gate')), result)
+            self.assertNotIn((result, source), pairs)
+
+    def test_missing_building_material_is_reported_without_granting_the_block(self):
+        path = 'building/ash_stone_slab'
+        material, cutter = 'stellaris:ash_stone', 'minecraft:stonecutter'
+        edge = dict(path=path, inputs=[[material]], outputs=[CORE + 'ash_stone_slab'])
+        graph = dict(recipes=[edge], requirements={}, stations={path: [[cutter]]}, environment=[cutter],
+                     sources={}, research={}, items={material, cutter, *edge['outputs']})
+        known, done = solve(graph)
+        self.assertEqual(unresolved_core(graph, known, done), ({'building base block': [path]}, {}))
+        self.assertNotIn(material, known)
+        self.assertNotIn(edge['outputs'][0], known)
+        graph['environment'].append(material)
+        self.assertEqual(unresolved_core(graph, *solve(graph)), ({}, {}))
+        with self.assertRaisesRegex(ValueError, 'Unclassified'):
+            unresolved_core(graph, {}, set())  # Neither the source nor the station is available.
+        with self.assertRaisesRegex(ValueError, 'Unclassified'):
+            unresolved_core(dict(graph, items=set()), known, done)
+        for change in (dict(inputs=[['minecraft:stone']]), dict(path='mixer/ash_stone_slab'),
+                       dict(path='building/unknown'),
+                       dict(outputs=[CORE + 'unrelated']), dict(inputs=[[material], ['minecraft:stick']])):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'Unclassified'):
+                unresolved_core(dict(graph, recipes=[edge | change]), known, done)
 
     def test_batch_costs_and_coproducts(self):
         def amount(key, n, chance=10000):

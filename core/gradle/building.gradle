@@ -1,0 +1,162 @@
+// SPDX-License-Identifier: MIT
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
+
+// Source of truth for the registry, the data pack and port-lang. Do not check in thousands of JSON files.
+def families = file('src/building/families.tsv')
+def woodcuts = file('src/building/woodcuts.tsv')
+// Five mining tags already have entries from port-blocks. Merge those at build time, leaving its files intact.
+def miningTags = ['mineable/axe', 'mineable/shovel', 'mineable/pickaxe', 'needs_diamond_tool', 'needs_stone_tool']
+        .collectEntries { name ->
+            String path = "minecraft/tags/block/${name}"
+            [(path): file("src/main/resources/data/${path}.json")]
+        }
+sourceSets.main.resources.exclude(miningTags.keySet().collect { "data/${it}.json".toString() })
+def buildingData = layout.buildDirectory.file('generated/building/data.zip')
+def generateBuildingData = tasks.register('generateBuildingData') {
+    inputs.file(families)
+    inputs.file(woodcuts)
+    inputs.files(miningTags.values())
+    outputs.file(buildingData)
+    doLast {
+        def tags = [:].withDefault { new LinkedHashSet<String>() }
+        def waxables = [:], oxidizables = [:]
+        def forms = ['stairs', 'slab', 'vertical_slab', 'quarter_slab', 'wall', 'pillar', 'block', 'bark', 'shelf',
+                     'fence', 'fence_gate', 'button', 'pressure_plate', 'pane']
+        def ids = new HashSet<String>()
+        def cuts = new HashSet<String>()
+        def output = buildingData.get().asFile
+        output.parentFile.mkdirs()
+        new ZipOutputStream(new BufferedOutputStream(new FileOutputStream(output))).withCloseable { zip ->
+            def write = { String path, Map value ->
+                def entry = new ZipEntry("data/${path}.json")
+                entry.time = 0
+                zip.putNextEntry(entry)
+                zip.write(JsonOutput.toJson(value).getBytes('UTF-8'))
+                zip.closeEntry()
+            }
+            def exists = { String item -> [type: 'neoforge:registered', value: item] }
+            def cutting = { String input, String result, int count ->
+                if (input == result || !cuts.add("${input}>${result}".toString()) ||
+                        cuts.contains("${result}>${input}".toString())) {
+                    throw new GradleException("Invalid or duplicate cut: ${input} -> ${result}")
+                }
+                [type: 'minecraft:stonecutting', ingredient: input, result: [id: result, count: count]]
+            }
+            families.eachLine('UTF-8') { line ->
+                if (line.isBlank() || line.startsWith('#')) return
+                def (stem, sources, names, texture, mining) = line.split('\t')
+                def inputs = sources.split(',')
+                def wood = inputs[0].endsWith('_planks')
+                def metal = stem.endsWith('copper') || stem in ['iron', 'gold', 'netherite', 'desh', 'titanium', 'novite']
+                def uncut = stem.endsWith('_bricks') ? stem.dropRight(1) : stem
+                for (String form : names.split(',')) {
+                    String path = form in ['block', 'bark'] ? stem : "${uncut}_${form}"
+                    String id = "gtoceum_core:${path}"
+                    if (!(form in forms) || !ids.add(id)) throw new GradleException("Bad building form or duplicate: ${id}")
+                    def half = form in ['slab', 'vertical_slab']
+                    // Require both input and output in the current mod set. Alternative inputs are one-way.
+                    def materials = 'block' in names.split(',') && form != 'block' ? ["gtoceum_core:${stem}"] : inputs
+                    materials.eachWithIndex { String input, int i ->
+                        def recipe = ['neoforge:conditions': [exists(input), exists(id)]]
+                        if (form == 'bark') {
+                            recipe += [type: 'minecraft:crafting_shaped', category: 'building', pattern: ['##', '##'],
+                                       key: ['#': input], result: [id: id, count: 3]]
+                        } else if (wood && form in ['fence', 'fence_gate']) {
+                            boolean gate = form == 'fence_gate'
+                            recipe += [type: 'minecraft:crafting_shaped', category: 'building',
+                                       pattern: gate ? ['s#s', 's#s'] : ['#s#', '#s#'],
+                                       key: ['#': input, s: 'minecraft:stick'], result: [id: id, count: gate ? 1 : 3]]
+                        } else {
+                            int amount = form == 'quarter_slab' ? 4 : half ? 2 : 1
+                            recipe += cutting(input, id, amount)
+                        }
+                        def name = i == 0 ? path : "${path}_from_${input.replace(':', '_')}"
+                        write("gtoceum_core/recipe/building/${name}", recipe)
+                    }
+                    def functions = []
+                    if (half) {
+                        def twice = form == 'slab' ? [type: 'double'] : ['double': 'true']
+                        functions << [function: 'minecraft:set_count', count: 2, conditions: [
+                            [condition: 'minecraft:block_state_property', block: id, properties: twice]]]
+                    }
+                    functions << [function: 'minecraft:explosion_decay']
+                    def drop = [type: 'minecraft:item', name: id, functions: functions]
+                    write("gtoceum_core/loot_table/blocks/${path}", ['neoforge:conditions': [exists(id)],
+                            type: 'minecraft:block', pools: [[rolls: 1, entries: [drop]]]])
+
+                    def both = { String ns, String tag ->
+                        tags["${ns}/tags/block/${tag}".toString()] << id
+                        tags["${ns}/tags/item/${tag}".toString()] << id
+                    }
+                    if (mining != '-') for (String tool : mining.split(',')) {
+                        tags["minecraft/tags/block/${tool}".toString()] << id
+                    }
+                    switch (form) {
+                        case 'stairs': both('minecraft', wood ? 'wooden_stairs' : 'stairs'); break
+                        case 'slab': both('minecraft', wood ? 'wooden_slabs' : 'slabs'); break
+                        case 'vertical_slab': both('gtoceum_core', 'vertical_slabs'); break
+                        case 'quarter_slab': both('gtoceum_core', 'quarter_slabs'); break
+                        case 'wall': both('minecraft', 'walls'); break
+                        case 'fence': both('minecraft', 'wooden_fences'); break
+                        case 'fence_gate':
+                            // The block tag connects walls. The item tag also makes the gate furnace fuel.
+                            tags['minecraft/tags/block/fence_gates'] << id
+                            if (wood) tags['minecraft/tags/item/fence_gates'] << id
+                            break
+                        case 'shelf': both('minecraft', 'wooden_shelves'); break
+                        case 'button': both('minecraft', wood ? 'wooden_buttons' : metal ? 'buttons' : 'stone_buttons'); break
+                        case 'pressure_plate':
+                            if (wood) both('minecraft', 'wooden_pressure_plates')
+                            else if (metal) tags['minecraft/tags/block/pressure_plates'] << id
+                            else tags['minecraft/tags/block/stone_pressure_plates'] << id
+                            break
+                        case 'pane': both('c', 'glass_panes'); break
+                    }
+                    if (inputs[0] ==~ /minecraft:(exposed_|weathered_|oxidized_)?(cut_)?copper(_block)?/ && stem != 'raw_copper') {
+                        waxables[id] = [waxed: "gtoceum_core:waxed_${path}"]
+                        def stages = ['', 'exposed_', 'weathered_', 'oxidized_']
+                        int stage = stages.findLastIndexOf { path.startsWith(it) }
+                        if (stage < 3) {
+                            String next = stages[stage + 1] + path.substring(stages[stage].length())
+                            oxidizables[id] = [next_oxidation_stage: "gtoceum_core:${next}"]
+                        }
+                    }
+                }
+            }
+            // Additional routes to existing woodwork and to building items with shaped crafting recipes.
+            woodcuts.eachLine('UTF-8') { line ->
+                if (line.isBlank() || line.startsWith('#')) return
+                def (input, result, count) = line.split('\t')
+                if (result ==~ /.*_(planks|hanging_sign|door|fence_gate)/) {
+                    throw new GradleException("Use the existing recipe for ${result}")
+                }
+                def path = "${input}/${result}".replace(':', '/')
+                def recipe = ['neoforge:conditions': [exists(input), exists(result)]]
+                write("gtoceum_core/recipe/building/woodcutting/${path}", recipe + cutting(input, result, count as int))
+            }
+            miningTags.each { name, original ->
+                def tag = new JsonSlurper().parse(original)
+                tag.values.addAll(tags.get(name).collect { [id: it, required: false] })
+                tags.remove(name)
+                write(name, tag)
+            }
+            tags.each { name, values -> write(name, [values: values.collect { [id: it, required: false] }]) }
+            [waxables: waxables, oxidizables: oxidizables].each { name, values ->
+                values.each { from, to ->
+                    if (!ids.contains(to.values().first().toString())) throw new GradleException("Missing ${name} for ${from}")
+                }
+                write("neoforge/data_maps/block/${name}", [values: values])
+            }
+        }
+        logger.lifecycle("Generated building data for ${ids.size()} blocks and ${cuts.size()} stonecutter recipes")
+    }
+}
+
+tasks.named('processResources', ProcessResources) {
+    dependsOn generateBuildingData
+    from([families, woodcuts]) { into 'building' }
+    from(zipTree(buildingData))
+}

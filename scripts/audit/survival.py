@@ -8,6 +8,7 @@ from audit.electrochemistry import check_cells
 from audit.graph import (
     COLORS, CORE, GT, MC, UNLIMITED, bill, constraints, group, resolve, tier_voltage, without_machines, without_recipes,
     without_sources)
+from building import building_recipes
 
 MAGIC = [CORE + 'unstable_gaia_soul', 'fluid/' + CORE + 'the_water_from_the_well_of_wisdom', CORE + 'laureril_ingot',
          'botania:life_essence', 'botania:terrasteel_ingot', 'extrabotany:photonium_ingot',
@@ -262,6 +263,7 @@ def unresolved_core(graph, known, done):
         'operator': {MC + 'command_block', CORE + 'command_block_core'},
         'unverified drops': {MC + 'player_head'},
     }
+    building = building_recipes()
     groups = defaultdict(list)
     magic_gaps = defaultdict(list)
     for edge in graph['recipes']:
@@ -272,6 +274,13 @@ def unresolved_core(graph, known, done):
                   if known.keys().isdisjoint(choices) for k in choices}
         if path.startswith('integrated_ore_processor/') and len(absent) == 1 and absent <= UNAVAILABLE_ORES:
             reason = 'unsupported ore form'
+        elif path in building:
+            # The GameTest crafts the variant from its registered source. Keep that source's own
+            # availability visible, without granting it or excusing other missing inputs or stations.
+            source, result = building[path]
+            valid = (absent == {source} and source in graph['items'] and [source] in edge['inputs']
+                     and edge['outputs'] == [result] and path not in graph['requirements'])
+            reason = 'building base block' if valid else None
         else:
             reason = next((name for name, keys in classes.items() if keys & absent), None)
         if not reason:
