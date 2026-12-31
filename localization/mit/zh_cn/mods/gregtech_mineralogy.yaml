@@ -234,7 +234,7 @@ material:
     yellow_limonite:
       ore: 褐铁矿
 mineralogy:
-  collectible: 稀有藏品 · %1$s中每 %2$s 处约有一处可能含晶簇
+  collectible: 稀有藏品 · %1$s · 每 %2$s 处矿床有一处
   hint:
     dreamwood: 在绿色玛瑙矿囊末端寻找天河石。
     lead: 用黑光灯照射萤石，可见紫色荧光。
@@ -242,7 +242,7 @@ mineralogy:
   kind:
     organic: 有机宝石
     rocks: 岩石
-  pocket: 稀有%1$s晶簇 · 每 %2$s 处矿床约一处 · %3$s–%4$s 块
+  pocket: 稀有%1$s晶簇 · 每 %2$s 处矿床有一处 · %3$s–%4$s 块
   district: 可形成大型矿床。微量矿物和收藏矿物仅见于普通矿脉。
   region:
     boost: Y=%s 处为以下生物群系时，权重增加 %s

@@ -550,7 +550,7 @@ gtoceum_core:
       running: 运行中
       stopped: 已停止
       big:
-        tooltip: 阵列容量无上限时，单种资源可存储超过 9.2E18
+        tooltip: 阵列容量无上限时，单种资源可存储超过 9223372036854775807
       io:
         tooltip: 将自身内容移入网络，或将网络内容移入自身，完成后停止
       configurable:
@@ -783,10 +783,7 @@ gtoceum_core:
       display_name: 绝对超净间
   space:
     conversion: 需要已供电的空间站高能转换调配舱
-    map_barnarda: 巴纳德星系
     map_here: 当前位置
-    map_proxima_centauri: 比邻星系
-    map_solar: 太阳系
 
 item:
   gtoceum_core:

@@ -42,7 +42,7 @@
   "quest.0000000000A71018.title": "Light in glass",
   "quest.0000000000A71018.quest_desc": [
     "Vapor deposition lays a germanium core into a silica tube. The drawing tower pulls the preform into 64 rough fibers on circuit 1, and each run uses up a micro spool. Laminate the fibers with ethyl acrylate. Eight of them make one block of cable.",
-    "The first pull takes about an hour. Coils above 5,000 K speed it up, and every extra layer of the tower multiplies the effect. With naquadah coils, 96 layers finish in half a minute."
+    "With HSS-G coils and the smallest tower of 16 layers, a pull lasts 1 hour, 42 minutes and 2.75 seconds. Coils above 5,000 K speed it up, and every extra layer of the tower multiplies the effect. With naquadah coils, 96 layers finish in 34.25 seconds."
   ],
   "quest.0000000000A71006.quest_desc": [
     "It serves every data stick inside to all the assembly lines you connect with optical cable. One set of blueprints is enough for the whole factory.",
@@ -71,7 +71,7 @@
     "Scan the superconductor, a uranium 238 stainless steel target and then a coil block to unlock the fusion reactor. The target comes out of the physical vapor deposition machine."
   ],
   "quest.0000000000A7100C.quest_desc": [
-    "Recipes need a large charge before the first run. Every LuV energy hatch adds 10 million EU to the buffer, up to 160 million with 16 hatches.",
+    "Recipes need a large charge before the first run. Every LuV energy hatch adds 10,000,000 EU to the buffer, up to 160,000,000 with 16 hatches.",
     "Start with helium plasma from deuterium and tritium, then make europium and duranium. Keep the ring fed, since it loses its heat while idle and has to charge again."
   ],
   "quest.0000000000A7100F.title": "The chemical plant",
@@ -81,7 +81,7 @@
   ],
   "quest.0000000000A71010.title": "Power by laser",
   "quest.0000000000A71010.quest_desc": [
-    "Scan a laser pipe to unlock it. The Active Transformer joins ordinary hatches and laser hatches, and one pipe carries thousands of amps in a straight line without loss.",
+    "Scan a laser pipe to unlock it. The Active Transformer joins ordinary hatches and laser hatches, and one pipe carries any number of amps in a straight line without loss.",
     "Laser pipes do not bend. Where you need a corner, place another transformer."
   ],
   "quest.0000000000A71011.quest_desc": [

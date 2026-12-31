@@ -24,7 +24,7 @@ gtoceum_core:
     deep_tip: Sinks a shaft and cuts galleries to actual ore.
     satellite_tip: ZPM · Use a compass with a planet chip or Dimension Data in your off hand to locate large deposits.
     form: Form the multiblock first.
-    marked: Marked %s at %s. Use the same spot again to clear.
+    marked: Marked %s. Use the same spot again to clear.
     unmarked: Mine marker cleared.
     new: New
     pit: Open pit

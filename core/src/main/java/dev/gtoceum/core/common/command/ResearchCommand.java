@@ -16,6 +16,7 @@ import dev.gtoceum.core.api.research.ResearchTemplate;
 import dev.gtoceum.core.api.research.TeamResearch;
 import dev.gtoceum.core.common.machine.electric.DataExportMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.research.DataCenter;
+import dev.gtoceum.core.utils.Places;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -173,10 +174,8 @@ public final class ResearchCommand {
         player.sendSystemMessage(text("centers", slots.size()));
         int index = 0;
         for (var slot : slots) {
-            var pos = slot.position();
-            player.sendSystemMessage(Component.literal("#" + (++index) + " " + pos.dimension().identifier() +
-                    " " + pos.pos().toShortString() + "  ").append(slot.target().map(ResearchNode::title)
-                            .orElseGet(() -> text("idle"))));
+            player.sendSystemMessage(Component.translatable("gtoceum_core.tree.center", ++index, Places.text(slot.position()),
+                    slot.target().map(ResearchNode::title).orElseGet(() -> text("idle"))));
         }
         return 1;
     }

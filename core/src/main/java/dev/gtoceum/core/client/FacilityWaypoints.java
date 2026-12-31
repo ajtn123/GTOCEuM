@@ -3,6 +3,7 @@ package dev.gtoceum.core.client;
 
 import appeng.client.gui.me.FacilityScreen;
 import com.gregtechceu.gtceu.integration.map.WaypointManager;
+import dev.gtoceum.core.utils.Places;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
@@ -27,7 +28,7 @@ public final class FacilityWaypoints {
         var client = Minecraft.getInstance();
         if (client.level == null || client.player == null) return;
         boolean active = WaypointManager.toggleWaypoint(KEY, name.getString(), 0x62e3c7, target.dimension(), target.pos());
-        var message = label(active ? "pinned" : "unpinned", name, target.dimension().identifier().toString(), target.pos().toShortString());
+        var message = label(active ? "pinned" : "unpinned", name, Places.text(target));
         if (client.screen == null) client.gui.setOverlayMessage(message, false);
         else client.player.sendSystemMessage(message);
     }

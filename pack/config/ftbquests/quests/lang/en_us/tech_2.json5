@@ -28,7 +28,7 @@
   "quest.0000000000A21007.title": "Ore processing",
   "quest.0000000000A21007.quest_desc": [
     "Grind ore, wash the crushed ore, grind it again and centrifuge the dust. The later steps add byproducts.",
-    "Washing crushed iron ore with circuit 1 gives nickel dust about one time in three. You will need nickel for invar and cupronickel."
+    "Washing crushed iron ore with circuit 1 gives nickel dust one time in three. You will need nickel for invar and cupronickel."
   ],
   "quest.0000000000A21008.title": "Molten materials",
   "quest.0000000000A21008.quest_desc": [

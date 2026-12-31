@@ -74,7 +74,7 @@ quests:
     A51010:
       quest_desc:
         - Bathe six scheelite dust in 2000 mB of hydrochloric acid and electrolyze the tungstic acid for tungsten. Mix it with steel dust.
-        - Tungsten steel smelts at 3000 K and 1920 EU/t. Helium on circuit 2 shortens the melt by a third.
+        - Tungsten steel smelts at 3000 K and 1920 EU/t. Helium on circuit 2 shortens the melt by 33%.
     A51012:
       title: EV emitters and sensors
       quest_desc:
@@ -99,7 +99,7 @@ quests:
         - Each hatch takes 2000 mB of liquid sodium potassium. Two of them run IV recipes in your multiblocks.
     A51014:
       quest_desc:
-        - It burns diesel for 2048 EU/t. With a 4 A dynamo hatch it also takes 20 mB of oxygen a second and gives 6144 EU/t. It needs a little lubricant and free air at its intakes.
+        - It burns diesel for 2048 EU/t. With a 4 A dynamo hatch it also takes 20 mB of oxygen a second and gives 6144 EU/t. It needs 1 mB of lubricant every 3.6 seconds and free air at its intakes.
         - A Large Gas Turbine is the other good choice. It starts at 4096 EU/t before the rotor bonus and burns methane or benzene.
     A51015:
       title: The platinum metals

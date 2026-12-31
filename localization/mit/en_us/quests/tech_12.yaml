@@ -14,7 +14,7 @@ quests:
     AC1003:
       quest_desc:
         - 16 end crystals, 16 popped chorus fruit, 2304 mB of liquid adamantine and 10000 mB of transcending matter, set off by a naquadria charge at 31457280 EU/t.
-        - Condense the plasma and you have metal for 16 ingots. Keep a little plasma aside, because the magnets of this tier need it.
+        - Condense the plasma and you have metal for 16 ingots. Keep some plasma aside, because each ingot of attuned tengam, the magnetic metal of this tier, takes 144 mB in a chemical reactor.
     AC1005:
       quest_desc:
         - An autoclave in zero gravity coats a gravi-star with 288 mB of adamantine at 491520 EU/t.
@@ -34,21 +34,21 @@ quests:
     AC1008:
       title: Making bedrock
       quest_desc:
-        - In the Stellar Forge a naquadria charge crushes 1024 stone dust into one compressed stone dust. One run in a hundred also leaves a bedrockium nugget.
+        - In the Stellar Forge a naquadria charge crushes 1024 stone dust into one compressed stone dust. Each run also has a 1% chance to leave a bedrockium nugget.
         - The SPS machine melts 128 of those with 100000 mB of transcending matter, thulium and copernicium into a single bedrockium dust. Nine make a block, and a compressor at 31457280 EU/t turns the block into bedrock.
     AC1009:
       title: The bedrock rig
       quest_desc:
-        - Four bedrock drills go into the rig and two more run it, so save up six blocks of bedrock. On circuit 1 two drills raise four bedrockium dust every 20 seconds, and they hardly wear. Each higher circuit doubles both numbers.
-        - The rig needs bedrock nine blocks below its controller and breaks it in one run out of ten, so keep spares. Research takes 64 mechanics points and a scan of a drill.
+        - Four bedrock drills go into the rig and two more run it, so save up six blocks of bedrock. On circuit 1 two drills raise four bedrockium dust every 20 seconds, and a run has a 0.1% chance to wear them out. Each higher circuit doubles both numbers.
+        - The rig needs bedrock nine blocks below its controller and each run has a 10% chance to break it, so keep spares. Research takes 64 mechanics points and a scan of a drill.
     AC100B:
       title: Super mutated solder
       quest_desc:
         - UIV parts are joined with super mutated living solder. An autoclave brews 10000 mB from these two piles and as much ordinary living solder at 7864320 EU/t.
-        - Incubate an Essence Seed with Sky Stone Dust, a tiny pile of nether star dust, 100 mB of biomass and 10 mB of Sterilized Growth Medium at 180 Sv for Space Essence. The SPS makes draconium dirt from netherrack dust, end stone dust and a drop of dragon’s breath.
+        - Incubate an Essence Seed with Sky Stone Dust, a tiny pile of nether star dust, 100 mB of biomass and 10 mB of Sterilized Growth Medium at 180 Sv for Space Essence. The SPS makes draconium dirt from netherrack dust, end stone dust and 10 mB of dragon’s breath.
     AC100C:
       quest_desc:
-        - About one purified jasper dust in seven gives up raw tengam in an electromagnetic separator. Wash it and separate it once more at 7864320 EU/t.
+        - In an electromagnetic separator, a purified jasper dust has a 10% chance to give up one raw tengam dust and a 5% chance for another. Wash it and separate it once more at 7864320 EU/t.
         - Split the result into small piles before you polarize it. A whole dust takes 125829120 EU/t, a small pile only 31457280. Put the dust back together and react it with magnetic samarium, infuscolium plasma and nitrogen plasma.
     AC1012:
       quest_desc:
@@ -74,7 +74,7 @@ quests:
       title: Plans for UXV
       quest_desc:
         - One unstable star, two emitters, two UIV circuits and 128 fine echoite wires.
-        - Scan it and 28799998 CWU remain. Glaze the data center with taranium glass first. It then accepts 512 CWU/t and finishes in 47 minutes.
+        - Scan it and 28799998 CWU remain. Glaze the data center with taranium glass first. It then accepts 512 CWU/t and finishes in 46 minutes and 52.5 seconds.
     AC1011:
       title: UIV energy hatches
       quest_desc:

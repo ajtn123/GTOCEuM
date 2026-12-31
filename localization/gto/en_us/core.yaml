@@ -550,7 +550,7 @@ gtoceum_core:
       running: Running
       stopped: Stopped
       big:
-        tooltip: Stores more than 9.2E18 of one resource when the array has no limit
+        tooltip: Stores more than 9223372036854775807 of one resource when the array has no limit
       io:
         tooltip: Moves its contents to the network, or the network's contents here, and then stops
       configurable:
@@ -783,10 +783,7 @@ gtoceum_core:
       display_name: Absolute Clean
   space:
     conversion: Requires a powered orbital energy conversion module
-    map_barnarda: Barnarda
     map_here: You are here
-    map_proxima_centauri: Proxima Centauri
-    map_solar: Solar System
 
 item:
   gtoceum_core:

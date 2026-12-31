@@ -2,6 +2,7 @@
 package dev.gtoceum.core.api.space;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
@@ -35,7 +36,13 @@ public enum SpaceBody {
     SOLAR_SURFACE(7, 256, 512),
     BARNARDA_C("stellaris_far_orbits", 8, Galaxy.BARNARDA, 48, 96);
 
-    public enum Galaxy { SOLAR, PROXIMA_CENTAURI, BARNARDA, NONE }
+    public enum Galaxy {
+        SOLAR, PROXIMA_CENTAURI, BARNARDA, NONE;
+
+        public Component displayName() {
+            return Component.translatable("gtoceum_core.galaxy." + name().toLowerCase(Locale.ROOT));
+        }
+    }
 
     private static final Map<ResourceKey<Level>, SpaceBody> BY_LEVEL = new HashMap<>();
     static {

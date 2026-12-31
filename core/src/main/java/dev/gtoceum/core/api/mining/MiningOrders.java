@@ -8,6 +8,7 @@ import com.gregtechceu.gtceu.api.machine.feature.IRecipeLogicMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.electric.BedrockOreMinerMachine;
 import com.gregtechceu.gtceu.common.machine.owner.MachineOwner;
 import dev.gtoceum.core.GtoceumCore;
+import dev.gtoceum.core.utils.Places;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
@@ -125,7 +126,7 @@ public final class MiningOrders {
                 message(player, "unmarked");
             } else {
                 MARKS.put(player, target);
-                message(player, "marked", target.dimension().identifier(), pos.toShortString());
+                message(player, "marked", Places.text(target));
             }
             return;
         }
@@ -284,7 +285,8 @@ public final class MiningOrders {
         if (mark != null) {
             var target = rig.level.getServer().getLevel(mark.dimension());
             if (target != null) tag.putInt("markDepth", mark.pos().getY() - target.getMinY() + 1);
-            tag.putString("mark", mark.dimension().identifier() + "  " + mark.pos().toShortString());
+            tag.putString("markWorld", mark.dimension().identifier().toString());
+            tag.putLong("mark", mark.pos().asLong());
         }
         tag.putInt("pitDepth", rig.machine.getBlockPos().getY() - rig.level.getMinY());
         tag.putInt("shaftRate", rig.credit(false));

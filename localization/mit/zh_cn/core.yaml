@@ -5,6 +5,31 @@
 _templates:
   research_requirement: 需要研究 {name}
 
+dimension:
+  gtoceum_core:
+    ancient_world: 远古世界
+    flat: 超平坦世界
+    void: 虚空世界
+  masterfulbotany:
+    alfheim: 亚尔夫海姆
+  stellaris:
+    earth_orbit: 地球轨道
+    moon: 月球
+    mars: 火星
+  world_of_silence:
+    otherside: 异界
+
+planet:
+  stellaris:
+    earth: 地球
+    earth_orbit: 地球轨道
+    moon: 月球
+    mars: 火星
+
+biome:
+  stellaris:
+    red_desert: 红色沙漠
+
 block:
   gtoceum_core:
     digestion_tank: 消解釜盖
@@ -94,6 +119,7 @@ ftbquests:
       research: 研究科技
 
 gtoceum_core:
+  place: "%s [%s]"
   subtitle:
     electric_implosion_compressor: 聚爆压缩机砰砰作响
     dimensionally_transcendent_plasma_forge: 等离子体轰鸣
@@ -529,15 +555,17 @@ gtoceum_core:
     no_port: 请看向队伍的 ME 电力接口或接收器。
     priority: 电网优先级 %s
     facility_hint: Shift + 右键切换地图标记
-    pinned: 已标记 %s • %s [%s]
-    unpinned: 已取消标记 %s • %s [%s]
+    pinned: 已标记 %s · %s
+    unpinned: 已取消标记 %s · %s
     map: 世界地图
     array: ME 储能阵列
     pin: 标记
     unpin: 取消标记
     count: "%s 座存储阵列    第 %s / %s 页"
     empty: 没有可用的能源存储阵列。请看向已连接的 ME 电力接口。
-    flow: ME 电网 · 最近 20 刻    输入 %s EU    输出 %s EU
+    flow: ME 电网 · 最近 20 刻 · 输入 %s EU · 输出 %s EU
+    tower: "%s · %s · %s EU/t · %s"
+    offline: 离线
   gui:
     flux:
       average: 报告平均仓室通量
@@ -657,8 +685,8 @@ gtoceum_core:
     discovered: "%s（等级 %s）已发现"
     drive: 需要 %s 级或更高级的火箭引擎
     dyson_access: 需要独占当前星系的戴森球
-    dyson_distance: "   距离 %s   每次发射 %s 刻   %s CWU/t"
-    dyson_status: "%s   已发射 %s/%s   损坏 %s%%   %s EU/t"
+    dyson_distance: "%s · 距离 %s · 每次发射 %s 刻 · %s CWU/t"
+    dyson_status: "%s · 已发射 %s / %s · 损坏 %s%% · %s EU/t"
     foreign: 该空间站属于其他团队
     gas: 电路 %s — %s mB %s
     hazard_help: 请穿戴密封太空服。土星环需要已充电的纳米或夸克胸甲。太阳表面及其轨道需要已充电的夸克胸甲。
@@ -695,6 +723,7 @@ gtoceum_core:
     unknown: "%s（等级 %s）未发现"
     workspace: 需要相邻的已供电轨道空间站对接舱
   tree:
+    center: "#%s · %s · %s"
     templates: 配方模板
     find_template: 按产物、配方 ID 或科技搜索
     template_locked: 未解锁
@@ -727,6 +756,8 @@ gtoceum_core:
 
 item:
   gtoceum_core:
+    dimension_data:
+      of: 维度数据（%s）
     debris_deflector: 碎片偏转器
     frozen_pearl: 冰冻珍珠
     gregtech_terminal: 格雷科技™ 标准配发合成终端

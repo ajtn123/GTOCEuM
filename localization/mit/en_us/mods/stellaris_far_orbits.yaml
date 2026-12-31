@@ -1,4 +1,46 @@
 # SPDX-License-Identifier: MIT
+dimension:
+  stellaris_far_orbits:
+    ceres: Ceres
+    ceres_orbit: Ceres Orbit
+    ganymede: Ganymede
+    ganymede_orbit: Ganymede Orbit
+    io: Io
+    io_orbit: Io Orbit
+    enceladus: Enceladus
+    enceladus_orbit: Enceladus Orbit
+    titan: Titan
+    titan_orbit: Titan Orbit
+    pluto: Pluto
+    pluto_orbit: Pluto Orbit
+    barnarda_c: Barnarda C
+    barnarda_c_orbit: Barnarda C Orbit
+    saturn_ring: Saturn Ring
+    solar_surface: Solar Surface
+    solar_surface_orbit: Solar Surface Orbit
+    glacio: Glacio
+    glacio_orbit: Glacio Orbit
+    venus: Venus
+    venus_orbit: Venus Orbit
+    mercury: Mercury
+    mercury_orbit: Mercury Orbit
+biome:
+  stellaris_far_orbits:
+    barnarda_c_biome: Barnarda C Surface
+    ceres_biome: Ceres Surface
+    enceladus_biome: Enceladus Surface
+    ganymede_biome: Ganymede Surface
+    glacio_ice_peaks: Glacio Ice Peaks
+    glacio_snowy_barrens: Glacio Snowy Barrens
+    infernal_venus_barrens: Infernal Venus Barrens
+    io_biome: Io Surface
+    mercury_deltas: Mercury Deltas
+    pluto_biome: Pluto Surface
+    saturn_ring_biome: Saturn Ring
+    solar_surface_biome: Solar Surface
+    solar_surface_tartarite_biome: Solar Tartarite Field
+    titan_biome: Titan Surface
+    venus_wastelands: Venus Wastelands
 itemGroup:
   stellaris_far_orbits: Far Orbits
 block:

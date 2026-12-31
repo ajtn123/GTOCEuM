@@ -48,7 +48,7 @@ gtoceum_core:
       desc: Higher values receive multiblock outputs first
 ```
 
-Write numbers as plain digits, such as `2100000000`. `port-lang` writes them as 1,024 and, from a million on, as 2.1 billion or 21 亿. In the name of a block or item it leaves the numbers alone, and gives a voltage tier and amperes GregTech's colors, so write `LV` without a color code.
+Write the exact value from the code, never a rounded one such as "about an hour", and write it as plain digits, such as `2100000000`. `port-lang` adds the separators, 2,100,000,000. In the name of a block or item it leaves the numbers alone, and gives a voltage tier and amperes GregTech's colors, so write `LV` without a color code.
 
 Write texts without quotes. Numbers, IDs and words such as `No` need none either. YAML only needs quotes around a text that
 

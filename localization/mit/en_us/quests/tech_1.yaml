@@ -80,7 +80,7 @@ quests:
     A11011:
       quest_desc:
         - Two Bronze Drums, four bronze pipes, a Bricked Bronze Casing and two small bronze gears.
-        - It needs steam and about a minute of running to build a full vacuum. Once it stops, the vacuum leaks away twice as fast.
+        - It needs steam and 60 seconds of running to build a full vacuum. Once it stops, the vacuum leaks away twice as fast.
     A11012:
       quest_desc:
         - Melt glass dust with the ball mold in the alloy smelter to get a Glass Tube. Add two steel bolts and three copper wires to make a Raw Vacuum Tube.

@@ -22,6 +22,9 @@ gtoceum_tooltips:
     1: Uses EU to summon an Apotheosis invader that suits the owner's world tier
   chemical_energy_devourer:
     1: "Provide 320mB/s of §eLiquid Oxygen§r, consuming §adouble§r fuel to produce up to "
+  clarifier_purification_unit:
+    2: Backflushing takes 10000 mB of air for each point of blockage and 200000 to 299000 mB of water
+    5: Purified water of the same grade, 10% of the output, increases probability by 15%
   common:
     when_this_hatch_is_not_installed: §mWhen this hatch is not installed, for every 4 times power used, machine duration ×50%§r
   computational_data_holder:
@@ -54,8 +57,11 @@ gtoceum_tooltips:
     4: Supplied directly by the storage of the connected ME network
     5: Startup energy is taken from the connected ME network before a recipe starts; no power is drawn while running
     6:
-    8: Base startup energy with circuit 1 is about 2.1×10^16 EU
-    20: Each recipe start consumes 1024KB of Hydrogen and of Helium from the input hatches
+    8: Base startup energy with circuit 1 is 21110623243468800 EU
+    17: 1024000 mB of Cosmic Element
+    18: 1024000000 mB of Hydrogen
+    19: 1024000000 mB of Helium
+    20: Each start takes the hydrogen and the helium from the input hatches
   fast_neutron_breeder:
     8: If the temperature exceeds 2098K, the recipe fails and the reactor stays off until it cools down.
     17: When neutron flux is E (keV), with N Iridium Neutron Reflectors in the input buses, neutron flux increases by (EN)^0.5 keV per second
@@ -126,6 +132,8 @@ gtoceum_tooltips:
     14:
   neutron_vortex:
     2: With the Energy Acceptor Section built, sneak-use the idle controller with an empty hand to switch the Energy Acceptor on or off
+  ozonation_purification_unit:
+    4: Purified water of the same grade, 10% of the output, increases probability by 15%
   performance_monitor_machine:
     1: Lists the nearby machines, or the devices of the ME grid at its rear, that took the most time over a recent window
     2: Use an empty hand to measure machines, or sneak-use to measure the ME grid

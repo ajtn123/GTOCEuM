@@ -34,11 +34,11 @@ quests:
       title: The Research Data Center
       quest_desc:
         - Scan the Data Bank to unlock it. Then open /gto_research tree, pick a technology and assign it to the center.
-        - With HSS-S glass it works through 16 CWU/t, and every better glass doubles that. It drinks 100 mB of PCB coolant a second. Recorded recipes stored in its hatches make it a little faster.
+        - With HSS-S glass it works through 16 CWU/t, and every better glass doubles that. It drinks 100 mB of PCB coolant a second. Every recorded recipe stored in its hatches makes it 1% faster.
     A81008:
       title: UV circuits
       quest_desc:
-        - Scan a crystal supercomputer first. That leaves 12287 CWU, less than a minute of work for the center.
+        - Scan a crystal supercomputer first. That leaves 12287 CWU, 38.4 seconds of work for a center with 16 CWU/t.
         - Each mainframe takes two supercomputers, 32 RAM chips, two HPIC chips and 1000 mB of neon plasma. Fuse boron plasma with calcium plasma for the neon.
     A81009:
       title: A longer study

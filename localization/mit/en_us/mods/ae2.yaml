@@ -1,4 +1,9 @@
 # SPDX-License-Identifier: MIT
+dimension:
+  minecraft:
+    overworld: Overworld
+    the_nether: The Nether
+    the_end: The End
 gui:
   ae2:
     CraftingCycle: Crafting cycle (click an ID to copy)  %s
@@ -25,6 +30,15 @@ gui:
     units:
       eu: EU
     FacilityAll: All
+    FacilityLocation: "%s [%s]"
+    FacilitySide: "%s · %s"
+    side:
+      north: North
+      south: South
+      west: West
+      east: East
+      up: Top
+      down: Bottom
   tooltips:
     ae2:
       BlockingAnyContent: Wait until the destination inventory is empty before sending inputs.

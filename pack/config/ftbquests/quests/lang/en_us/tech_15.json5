@@ -26,7 +26,7 @@
   "quest.0000000000AF1006.title": "A universe of your own",
   "quest.0000000000AF1006.quest_desc": [
     "65,536 data points, 65,536 energy points, 16,536 biology points and 6,536 optics points. A scan of recursively folded negative space then leaves 471,859,168 CWU.",
-    "Connect the Eye to an ME Energy Storage Array and give it a World Data Scanner record and a programmed circuit from 1 to 4. A run takes 1,024,000 mB of cosmic element, 1,024,000,000 mB each of hydrogen and helium and, on circuit 1, about 21 quadrillion EU. Twelve draconium rods pay for that. Each step up doubles the speed and costs eight times as much."
+    "Connect the Eye to an ME Energy Storage Array and give it a World Data Scanner record and a programmed circuit from 1 to 4. A run takes 1,024,000 mB of cosmic element, 1,024,000,000 mB each of hydrogen and helium and, on circuit 1, 21,110,623,243,468,800 EU. Twelve draconium rods pay for that. Each step up doubles the speed and costs eight times as much."
   ],
   "quest.0000000000AF1007.quest_desc": [
     "Start with the Overworld, then the Moon, then the End. The Eye needs 17 runs plus four for each tier before it takes on the next worlds, and those cost more. From tier 3 every run leaves 65,536 mB of raw star matter plasma per tier.",
@@ -39,7 +39,7 @@
   ],
   "quest.0000000000AF1009.quest_desc": [
     "Put a spacetime catalyst into a fusion core with infinity coils. A hypercube, 100 mB of spacetime and 144 mB of tennessine give 144 mB at 36,000 K, exactly one ingot.",
-    "Every MAX component is made of it. A single motor takes about 16 ingots."
+    "Every MAX component is made of it. The parts of a single motor take 16 ingots."
   ],
   "quest.0000000000AF100A.quest_desc": [
     "64 Energium Crystals, infinity and quantum metal make 10,000 mB of rhugnor at 36,000 K and 8,053,063,680 EU/t. Rhugnor, dragon blood and a block of confined matter make as much hypogen.",
@@ -111,7 +111,7 @@
   ],
   "quest.0000000000AF101A.title": "A pocket universe",
   "quest.0000000000AF101A.quest_desc": [
-    "The microcosm is the last data carrier. It takes the recipes for chaotic cores, the Hyperdimensional Drone, suprachronal circuits and everything under Create. The Quantum Force Transformer makes one at 4.28 billion EU/t from a Cosmic Singularity, 32 MAX circuits, 64 timepieces and 16 swarms each of transcendent metal, eternity and spacetime.",
+    "The microcosm is the last data carrier. It takes the recipes for chaotic cores, the Hyperdimensional Drone, suprachronal circuits and everything under Create. The Quantum Force Transformer makes one at 4,280,000,000 EU/t from a Cosmic Singularity, 32 MAX circuits, 64 timepieces and 16 swarms each of transcendent metal, eternity and spacetime.",
     "A timepiece takes a 16x spacetime wire and 100 mB of cosmic element, with both dwarf matter swarms in place. One try in four succeeds."
   ],
   "quest.0000000000AF101B.title": "The chaotic core",

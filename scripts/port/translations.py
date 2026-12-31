@@ -32,12 +32,12 @@ TIERS = {'ULV': '§8', 'LV': '§7', 'MV': '§b', 'HV': '§6', 'EV': '§5', 'IV':
          'UHV': '§4', 'UEV': '§a', 'UIV': '§2', 'UXV': '§e', 'OpV': '§9§l', 'MAX': '§c§l'}
 TIER = re.compile(rf'(?i)(?<![a-z0-9_§])(?<!§.)({"|".join(sorted(TIERS, key=len, reverse=True))})(?![a-z0-9_])')
 AMPS = re.compile(r'(?<![A-Za-z0-9§])(\d+)A(?![A-Za-z0-9_])')
-# A number after color codes, but not one inside a name such as MK1000, and the space between it and a Chinese word
-NUMBER = re.compile(r'(?a)((?:[§&].)+|(?<![\w.#]))(\d{4,}(?:\.\d+)?)( (?=[\u3400-\u9fff]))?')
+# A number after color codes, but not one inside a name such as MK1000
+NUMBER = re.compile(r'(?a)((?:[§&].)+|(?<![\w.#]))(\d{4,}(?:\.\d+)?)')
 WRITTEN_NUMBER = re.compile(r'\d,\d{3}(?!\d)|\d ?(?:thousand|[mb]illion|trillion|quadrillion|[万亿])')
-# The words for powers of ten
-SCALES = {'en_us': {15: 'quadrillion', 12: 'trillion', 9: 'billion', 6: 'million'},
-          'zh_cn': {16: '亿亿', 12: '万亿', 8: '亿', 4: '万'}}
+ROUNDED_NUMBER = re.compile(
+    r'(?i)\b(?:about|around|roughly|nearly|almost|approximately) (?:an? |one |two |three |half )*(?:\d|second|minute|hour)|'
+    r'(?:(?<!节)约有?|将近|接近) ?[\d一二两三四五六七八九十半]|\d[^，。；]{0,3}(?:左右|上下)|\d ?[×x] ?10\^|\de\+?\d')
 # An unquoted text with " #" in it
 CUT_TEXT = re.compile(r'''^\s*(?:- |[^\s#"'][^"']*?: )(?![\s"'|>]).* #''')
 
@@ -114,24 +114,18 @@ def check_texts(texts):
         for part in (part for t in both for part in (t if isinstance(t, list) else [t])):
             if written := WRITTEN_NUMBER.search(part):
                 raise ValueError(f'{key}: write the number with "{written[0]}" as plain digits. port-lang formats it.')
+            if rounded := ROUNDED_NUMBER.search(part):
+                raise ValueError(f'{key}: write the exact value from the code instead of "{rounded[0]}"')
         # A key without a text leaves out a tooltip line of GTOCore.
         if not isinstance(text, list) and not all(both) and (any(both) or not key.startswith(TOOLTIPS + '.')):
             raise ValueError(f'{key} has no text')
 
 
-def numbered(key, text, language):
-    """The text with its numbers as readers write them: 1,024 for 1024. From a million on, a number with up to three
-    digits before its zeros has a word, 2.1 billion or 21 亿 for 2100000000. The names of blocks and items stay."""
-    def write(match):
-        codes, digits, space = match.groups(default='')
-        number = Decimal(digits)
-        if number < 10**6 or len(digits.rstrip('0')) > 3:
-            return f'{codes}{number:,}{space}'
-        power, word = next((power, word) for power, word in SCALES[language].items() if number >= 10**power)
-        return f'{codes}{number.scaleb(-power).normalize():f} {word}'
+def numbered(key, text):
+    """The text with thousands separators in its numbers, 1,024 for 1024. The names of blocks and items stay."""
     if isinstance(text, list):
-        return [NUMBER.sub(write, paragraph) for paragraph in text]
-    return text if NAME.fullmatch(key) else NUMBER.sub(write, text)
+        return [numbered(key, paragraph) for paragraph in text]
+    return text if NAME.fullmatch(key) else NUMBER.sub(lambda match: f'{match[1]}{Decimal(match[2]):,}', text)
 
 
 def load():
@@ -142,12 +136,14 @@ def load():
         data = read(path, LICENSES[folder])
         templates[language] |= data.pop('_templates', {})
         for key, text in flatten(data):
-            if other := origins.get((language, key)):
+            other, same = origins.setdefault((language, key), (path, text))
+            # Two mods can need the same name, such as that of a vanilla world.
+            if key in mods[mod][language] or same != text:
                 raise ValueError(f'{key} is in both {other} and {path}')
-            mods[mod][language][key], origins[language, key] = text, path
+            mods[mod][language][key] = text
     for texts in mods.values():
         check_texts(texts)
-    return templates, {mod: {language: {key: numbered(key, text, language) for key, text in entries.items()}
+    return templates, {mod: {language: {key: numbered(key, text) for key, text in entries.items()}
                              for language, entries in texts.items()} for mod, texts in mods.items()}
 
 

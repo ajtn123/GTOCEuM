@@ -10,7 +10,7 @@
   ],
   "quest.0000000000AC1003.quest_desc": [
     "16 end crystals, 16 popped chorus fruit, 2,304 mB of liquid adamantine and 10,000 mB of transcending matter, set off by a naquadria charge at 31,457,280 EU/t.",
-    "Condense the plasma and you have metal for 16 ingots. Keep a little plasma aside, because the magnets of this tier need it."
+    "Condense the plasma and you have metal for 16 ingots. Keep some plasma aside, because each ingot of attuned tengam, the magnetic metal of this tier, takes 144 mB in a chemical reactor."
   ],
   "quest.0000000000AC1005.quest_desc": [
     "An autoclave in zero gravity coats a gravi-star with 288 mB of adamantine at 491,520 EU/t.",
@@ -30,21 +30,21 @@
   ],
   "quest.0000000000AC1008.title": "Making bedrock",
   "quest.0000000000AC1008.quest_desc": [
-    "In the Stellar Forge a naquadria charge crushes 1,024 stone dust into one compressed stone dust. One run in a hundred also leaves a bedrockium nugget.",
+    "In the Stellar Forge a naquadria charge crushes 1,024 stone dust into one compressed stone dust. Each run also has a 1% chance to leave a bedrockium nugget.",
     "The SPS machine melts 128 of those with 100,000 mB of transcending matter, thulium and copernicium into a single bedrockium dust. Nine make a block, and a compressor at 31,457,280 EU/t turns the block into bedrock."
   ],
   "quest.0000000000AC1009.title": "The bedrock rig",
   "quest.0000000000AC1009.quest_desc": [
-    "Four bedrock drills go into the rig and two more run it, so save up six blocks of bedrock. On circuit 1 two drills raise four bedrockium dust every 20 seconds, and they hardly wear. Each higher circuit doubles both numbers.",
-    "The rig needs bedrock nine blocks below its controller and breaks it in one run out of ten, so keep spares. Research takes 64 mechanics points and a scan of a drill."
+    "Four bedrock drills go into the rig and two more run it, so save up six blocks of bedrock. On circuit 1 two drills raise four bedrockium dust every 20 seconds, and a run has a 0.1% chance to wear them out. Each higher circuit doubles both numbers.",
+    "The rig needs bedrock nine blocks below its controller and each run has a 10% chance to break it, so keep spares. Research takes 64 mechanics points and a scan of a drill."
   ],
   "quest.0000000000AC100B.title": "Super mutated solder",
   "quest.0000000000AC100B.quest_desc": [
     "UIV parts are joined with super mutated living solder. An autoclave brews 10,000 mB from these two piles and as much ordinary living solder at 7,864,320 EU/t.",
-    "Incubate an Essence Seed with Sky Stone Dust, a tiny pile of nether star dust, 100 mB of biomass and 10 mB of Sterilized Growth Medium at 180 Sv for Space Essence. The SPS makes draconium dirt from netherrack dust, end stone dust and a drop of dragon’s breath."
+    "Incubate an Essence Seed with Sky Stone Dust, a tiny pile of nether star dust, 100 mB of biomass and 10 mB of Sterilized Growth Medium at 180 Sv for Space Essence. The SPS makes draconium dirt from netherrack dust, end stone dust and 10 mB of dragon’s breath."
   ],
   "quest.0000000000AC100C.quest_desc": [
-    "About one purified jasper dust in seven gives up raw tengam in an electromagnetic separator. Wash it and separate it once more at 7,864,320 EU/t.",
+    "In an electromagnetic separator, a purified jasper dust has a 10% chance to give up one raw tengam dust and a 5% chance for another. Wash it and separate it once more at 7,864,320 EU/t.",
     "Split the result into small piles before you polarize it. A whole dust takes 125,829,120 EU/t, a small pile only 31,457,280. Put the dust back together and react it with magnetic samarium, infuscolium plasma and nitrogen plasma."
   ],
   "quest.0000000000AC1012.quest_desc": [
@@ -52,7 +52,7 @@
   ],
   "quest.0000000000AC100A.quest_desc": [
     "Vaporize bedrockium with xenon, then wash, spin and heat it into bedrock gas. The gas opens up stone residue, and its metal ends in dusty liquid helium-3. Each taranium dust costs four bedrockium dusts.",
-    "Fuse the refined helium-3 with hydrogen. It takes 1.2 billion EU to start, so give a MK IV reactor all 16 energy hatches. Ferment the condensed helium with activated carbon in your best fermenter, because the recipe lasts 200,000 ticks at 2 EU/t."
+    "Fuse the refined helium-3 with hydrogen. It takes 1,200,000,000 EU to start, so give a MK IV reactor all 16 energy hatches. Ferment the condensed helium with activated carbon in your best fermenter, because the recipe lasts 200,000 ticks at 2 EU/t."
   ],
   "quest.0000000000AC100D.quest_desc": [
     "Infuscolium parts, a long attuned tengam rod, 128 fine adamantine wires, two amprosium cables and 1,152 mB each of taranium and super mutated solder.",
@@ -70,7 +70,7 @@
   "quest.0000000000AC1010.title": "Plans for UXV",
   "quest.0000000000AC1010.quest_desc": [
     "One unstable star, two emitters, two UIV circuits and 128 fine echoite wires.",
-    "Scan it and 28,799,998 CWU remain. Glaze the data center with taranium glass first. It then accepts 512 CWU/t and finishes in 47 minutes."
+    "Scan it and 28,799,998 CWU remain. Glaze the data center with taranium glass first. It then accepts 512 CWU/t and finishes in 46 minutes and 52.5 seconds."
   ],
   "quest.0000000000AC1011.title": "UIV energy hatches",
   "quest.0000000000AC1011.quest_desc": [
@@ -80,11 +80,11 @@
   "quest.0000000000AC1013.title": "Fusion MK V",
   "quest.0000000000AC1013.quest_desc": [
     "Scan the MK IV computer and only 3,932,159 CWU remain. It takes no points.",
-    "The controller needs 16 UIV circuits, 16 UHV field generators and eight unstable stars. Every energy hatch now stores 160 million EU, twice as much as before."
+    "The controller needs 16 UIV circuits, 16 UHV field generators and eight unstable stars. Every energy hatch now stores 160,000,000 EU, twice as much as before."
   ],
   "quest.0000000000AC1014.quest_desc": [
     "React adamantine dust with bedrock gas and hydrochloric acid. The unstable vibranium settles when you fuse it with liquid adamantium.",
-    "It takes 1.8 billion EU to start, so fit the MK V reactor with at least 12 energy hatches. Condense the plasma and cast it."
+    "It takes 1,800,000,000 EU to start, so fit the MK V reactor with at least 12 energy hatches. Condense the plasma and cast it."
   ],
   "quest.0000000000AC1015.title": "Bending time",
   "quest.0000000000AC1015.quest_desc": [
@@ -127,7 +127,7 @@
   "quest.0000000000AC101E.title": "A sip of atmosphere",
   "quest.0000000000AC101E.quest_desc": [
     "Build it on a space station and it draws 256,000 mB of the air of the planet below every two seconds. With a vacuum freezer in the input bus the air arrives liquid.",
-    "The Rocket Assembler builds it around a tier 7 drive at 4.19 million EU/t. Research takes 2,048 interstellar and 108 mechanics points."
+    "The Rocket Assembler builds it around a tier 7 drive at 4,190,000 EU/t. Research takes 2,048 interstellar and 108 mechanics points."
   ],
   "quest.0000000000AC101F.title": "The first swarm",
   "quest.0000000000AC101F.quest_desc": [

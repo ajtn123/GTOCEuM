@@ -30,7 +30,7 @@ quests:
       title: A universe of your own
       quest_desc:
         - 65536 data points, 65536 energy points, 16536 biology points and 6536 optics points. A scan of recursively folded negative space then leaves 471859168 CWU.
-        - Connect the Eye to an ME Energy Storage Array and give it a World Data Scanner record and a programmed circuit from 1 to 4. A run takes 1024000 mB of cosmic element, 1024000000 mB each of hydrogen and helium and, on circuit 1, about 21000000000000000 EU. Twelve draconium rods pay for that. Each step up doubles the speed and costs eight times as much.
+        - Connect the Eye to an ME Energy Storage Array and give it a World Data Scanner record and a programmed circuit from 1 to 4. A run takes 1024000 mB of cosmic element, 1024000000 mB each of hydrogen and helium and, on circuit 1, 21110623243468800 EU. Twelve draconium rods pay for that. Each step up doubles the speed and costs eight times as much.
     AF1007:
       quest_desc:
         - Start with the Overworld, then the Moon, then the End. The Eye needs 17 runs plus four for each tier before it takes on the next worlds, and those cost more. From tier 3 every run leaves 65536 mB of raw star matter plasma per tier.
@@ -43,7 +43,7 @@ quests:
     AF1009:
       quest_desc:
         - Put a spacetime catalyst into a fusion core with infinity coils. A hypercube, 100 mB of spacetime and 144 mB of tennessine give 144 mB at 36000 K, exactly one ingot.
-        - Every MAX component is made of it. A single motor takes about 16 ingots.
+        - Every MAX component is made of it. The parts of a single motor take 16 ingots.
     AF100A:
       quest_desc:
         - 64 Energium Crystals, infinity and quantum metal make 10000 mB of rhugnor at 36000 K and 8053063680 EU/t. Rhugnor, dragon blood and a block of confined matter make as much hypogen.

@@ -7,6 +7,7 @@ import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
 import com.gregtechceu.gtceu.common.machine.owner.MachineOwner;
+import com.gregtechceu.gtceu.common.recipe.condition.DimensionCondition;
 import dev.gtoceum.core.api.recipe.DimensionRecords;
 import dev.gtoceum.core.api.space.SatelliteCenter;
 import dev.gtoceum.core.api.space.SpaceBody;
@@ -68,7 +69,7 @@ final class GeologicalSurveys {
         LAST_SCAN.put(player, now);
         var origin = mark != null && mark.dimension() == target.dimension() ? mark.pos() : machine.getBlockPos();
         var leads = OreDistricts.nearby(target, origin);
-        player.sendSystemMessage(label("leads", target.dimension().identifier()).withStyle(ChatFormatting.GOLD));
+        player.sendSystemMessage(label("leads", DimensionCondition.getDimensionName(target.dimension())).withStyle(ChatFormatting.GOLD));
         if (leads.isEmpty()) player.sendSystemMessage(label("no_leads"));
         for (var prospect : leads) {
             player.sendSystemMessage(label("lead", label(prospect.size()), prospect.primary().getLocalizedOreName(),

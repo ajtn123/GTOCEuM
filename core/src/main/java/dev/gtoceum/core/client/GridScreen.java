@@ -2,7 +2,9 @@
 package dev.gtoceum.core.client;
 
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.common.recipe.condition.DimensionCondition;
 import com.gregtechceu.gtceu.integration.map.WaypointManager;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import dev.gtoceum.core.common.wireless.energy.GridOverview;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -12,6 +14,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.Identifier;
 import net.neoforged.fml.ModList;
 
 import java.math.BigInteger;
@@ -66,7 +69,8 @@ public final class GridScreen extends Screen {
         rows = Math.max(1, (h - 83) / 32);
         String selected = worlds.get(world);
         button(left + 5, top + 5, 20, "<", () -> go(world - 1));
-        button(left + 27, top + 5, w - 144, selected, () -> go(world + 1));
+        button(left + 27, top + 5, w - 144, selected.isEmpty() ? "—" :
+                DimensionCondition.getDimensionName(Identifier.parse(selected)).getString(), () -> go(world + 1));
         button(left + w - 115, top + 5, 20, ">", () -> go(world + 1));
         button(left + w - 93, top + 5, 65, Component.translatable("gtoceum_core.tree.refresh").getString(),
                 () -> minecraft.player.connection.sendCommand("gto_grid map"));
@@ -151,8 +155,7 @@ public final class GridScreen extends Screen {
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         g.fillGradient(left, top, left + w, top + h, 0xff10273b, 0xff07121f);
         int x = left + 8, y = top + 50, width = w - 16;
-        var flow = Component.translatable("gtoceum_core.grid.flow", view.input(), view.output());
-        g.text(font, font.plainSubstrByWidth(flow.getString(), width), x, top + 31, 0xff62e3c7);
+        g.text(font, font.plainSubstrByWidth(view.flow().getString(), width), x, top + 31, 0xff62e3c7);
         if (chart > 0) chart(g, mouseX, mouseY);
         width -= chart == 0 ? 0 : chart + 6;
         if (WaypointManager.isActive() && !towers.isEmpty()) width -= 56;
@@ -167,13 +170,13 @@ public final class GridScreen extends Screen {
             var cap = new BigInteger(t.capacity());
             int fill = cap.signum() == 0 ? 0 : new BigInteger(t.stored()).min(cap).multiply(BigInteger.valueOf(width)).divide(cap).intValue();
             String tier = t.tier() < 0 ? "—" : GTValues.VN[t.tier()];
-            g.text(font, font.plainSubstrByWidth(tier + "  " + t.position(), width), x, y, 0xffeaf5ff);
+            g.text(font, font.plainSubstrByWidth(tier + " · " + t.position(), width), x, y, 0xffeaf5ff);
             g.fill(x, y + 11, x + width, y + 14, 0xff304f63);
             g.fill(x, y + 11, x + fill, y + 14, 0xff62e3c7);
-            String text = t.stored() + " / " + t.capacity() + " EU";
+            String text = t.contents();
             g.text(font, font.plainSubstrByWidth(text, width), x, y + 17, 0xffa8cbdf);
             if (mouseX >= x && mouseX < x + width && mouseY >= y && mouseY < y + 30)
-                g.setTooltipForNextFrame(font, Component.literal(text + "   " + t.throughput() + " EU/t"), mouseX, mouseY);
+                g.setTooltipForNextFrame(font, Component.literal(text + " · " + FormattingUtil.formatNumbers(t.throughput()) + " EU/t"), mouseX, mouseY);
             y += 32;
         }
         String count = Component.translatable("gtoceum_core.grid.count", towers.size(), page + 1, pages).getString();

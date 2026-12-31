@@ -5,6 +5,7 @@ import dev.gtoceum.core.api.research.ResearchNode;
 import dev.gtoceum.core.api.research.ResearchOverview;
 import dev.gtoceum.core.api.research.ResearchOverview.Entry;
 import dev.gtoceum.core.api.research.ResearchTemplate;
+import dev.gtoceum.core.utils.Places;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -149,8 +150,8 @@ public final class ResearchScreen extends Screen {
         });
         if (!view.slots().isEmpty()) {
             var center = view.slots().get(slot);
-            var target = center.target().map(n -> n.title().getString()).orElse("—");
-            button(x, bottom - 24, w - 135, Component.literal("#" + (slot + 1) + "  " + center.location() + "  " + target), () -> {
+            var target = center.target().map(ResearchNode::title).orElseGet(() -> Component.literal("—"));
+            button(x, bottom - 24, w - 135, label("center", slot + 1, Places.text(center.location()), target), () -> {
                 slot = (slot + 1) % view.slots().size();
                 rebuildWidgets();
             });

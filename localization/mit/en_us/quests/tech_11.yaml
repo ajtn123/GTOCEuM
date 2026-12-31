@@ -24,7 +24,7 @@ quests:
     AB1005:
       quest_desc:
         - Eight ingredients melt into this alloy, among them promethium, mendelevium and naquadria. A batch yields 27 ingots at 14400 K and 7864320 EU/t.
-        - It takes 20 minutes, or 14 with neon.
+        - It takes 20 minutes and 15 seconds, or 13 minutes and 34.05 seconds with neon.
     AB1006:
       quest_desc:
         - Hastelloy X-78 parts, an energetic netherite rod, 128 fine titansteel wires, two mithril cables and 1152 mB of bohrium.
@@ -53,7 +53,7 @@ quests:
       title: UEV emitters and sensors
       quest_desc:
         - A quantanium frame, a UEV motor, two gravi-stars, two UEV circuits and 64 foils each of titansteel and dalisenite.
-        - Dalisenite smelts for 21 hours at IV power. Give the smelter all the voltage you have and start early.
+        - Dalisenite smelts for 20 hours, 55 minutes and 30 seconds at IV power. Give the smelter all the voltage you have and start early.
     AB1014:
       quest_desc:
         - Put 16 MK III drones made from UEV parts on the MK III lift. In mining mode, circuit 26 brings back 60 Uruium ore and circuit 27 brings back 64 Bloodstone ore. Both draw on the same team shipment limit.
@@ -89,12 +89,12 @@ quests:
     AB100F:
       title: Hyper reactor
       quest_desc:
-        - Hyper Fuel I with a little argon plasma gives 8388608 EU/t, one full amp of UEV. Later fuels reach UXV, OpV and finally MAX in the same machine.
+        - 8 mB of Hyper Fuel I and 4 mB of argon plasma give 8388608 EU/t for ten seconds, one full amp of UEV. Later fuels reach UXV, OpV and finally MAX in the same machine.
         - Study atomic energy excitation first for 128 energy points, then the reactor itself for 512. Both want a scan of your Large Naquadah Reactor and leave 11796478 and 3932159 CWU.
     AB1016:
       title: Overclocked research
       quest_desc:
-        - Later research runs into the tens of millions of CWU. With these two, a data center doubles its limit when the network offers three times as much, and quadruples it at nine times.
+        - Later research takes up to 37748736000 CWU. With these two, a data center doubles its limit when the network offers three times as much, and quadruples it at nine times.
         - They take 384 biology and 2048 computation points. Scan a biocomputer casing, then an optical computing channel.
     AB1015:
       title: A living generator
@@ -103,7 +103,7 @@ quests:
         - The research takes 128 biology and 300 energy points and a scan of a heart cell cluster.
     AB1017:
       quest_desc:
-        - Polymerize the raw fiber in a cleanroom at 7864320 EU/t, then bake it in a reaction furnace. Baking takes 13 minutes a dust at MV power, so overclock it.
+        - Polymerize the raw fiber in a cleanroom at 7864320 EU/t, then bake it in a reaction furnace. Baking takes 13 minutes and 20 seconds a dust at MV power, so overclock it.
     AB1018:
       quest_desc:
         - The Stellar Forge makes 16 ingots a run from 24 bloodstone dust, liquid orichalcum, tin, antimony, iron, mercury and a naquadria charge at 31457280 EU/t.

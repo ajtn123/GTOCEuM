@@ -24,7 +24,7 @@ gtoceum_core:
     deep_tip: 开凿竖井和巷道，采掘地层中实际存在的矿石。
     satellite_tip: ZPM · 副手持行星芯片或维度数据，主手用指南针右键定位大型矿床。
     form: 请先完成多方块结构。
-    marked: 已标记 %s 的 %s。再次标记同一位置可取消。
+    marked: 已标记 %s。再次标记同一位置可取消。
     unmarked: 已清除矿区标记。
     new: 新建
     pit: 露天矿

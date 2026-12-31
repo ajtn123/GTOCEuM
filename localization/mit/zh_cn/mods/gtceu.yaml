@@ -1,4 +1,9 @@
 # SPDX-License-Identifier: MIT
+dimension:
+  minecraft:
+    overworld: 主世界
+    the_nether: 下界
+    the_end: 末地
 behaviour:
   infinite_spray_can:
     color: 颜色：%s

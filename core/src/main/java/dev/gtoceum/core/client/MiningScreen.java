@@ -6,6 +6,7 @@ import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import dev.gtoceum.core.api.mining.MinePlan;
 import dev.gtoceum.core.api.mining.MiningOrders;
 import dev.gtoceum.core.api.mining.MiningOrders.Action;
+import dev.gtoceum.core.utils.Places;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -65,6 +66,9 @@ public final class MiningScreen extends Screen {
     private String text(String key) { return data.getStringOr(key, ""); }
     private boolean flag(String key) { return data.getBooleanOr(key, false); }
     private int number(String key) { return data.getIntOr(key, 0); }
+    private Component place(String world, String pos) {
+        return Places.text(Identifier.parse(text(world)), BlockPos.of(data.getLongOr(pos, 0)));
+    }
 
     private void update(CompoundTag next) {
         data = next;
@@ -163,14 +167,14 @@ public final class MiningScreen extends Screen {
             marked = !marked;
             depth = Math.min(depth, depthLimit());
             rebuildWidgets();
-        }).active = pit && !flag("remote") && !text("mark").isEmpty();
+        }).active = pit && !flag("remote") && !text("markWorld").isEmpty();
         numberBox(75, 76, 42, radius, 3, v -> radius = v);
         numberBox(75, 97, 42, depth, 3, v -> depth = v);
         numberBox(75, 118, 73, quota, 8, v -> quota = v);
         feedControls(149);
         var review = button(8, 202, 140, label("plan"), () -> send(Action.PLAN));
         review.setTooltip(Tooltip.create(label("plan_hint")));
-        review.active = !marked || !text("mark").isEmpty();
+        review.active = !marked || !text("markWorld").isEmpty();
         button(151, 202, 82, label("help"), () -> { help = true; rebuildWidgets(); });
     }
 
@@ -286,7 +290,7 @@ public final class MiningScreen extends Screen {
     }
 
     private void drawDraft(GuiGraphicsExtractor g) {
-        line(g, 9, 54, 292, marked && !text("mark").isEmpty() ? Component.literal(text("mark")) :
+        line(g, 9, 54, 292, marked && !text("markWorld").isEmpty() ? place("markWorld", "mark") :
                 label(marked ? "need_mark" : pit ? "pit_hint" : "shaft_hint"), MUTED);
         line(g, 9, 80, 63, label("radius"), WHITE);
         line(g, 9, 101, 63, label("depth"), WHITE);
@@ -301,7 +305,7 @@ public final class MiningScreen extends Screen {
     }
 
     private void drawSite(GuiGraphicsExtractor g) {
-        line(g, 9, 31, 292, Component.literal(text("world") + "  " + plan.x() + ", " + plan.y() + ", " + plan.z()), WHITE);
+        line(g, 9, 31, 292, place("world", "origin"), WHITE);
         g.fill(left + 7, top + 44, left + 303, top + 121, 0xff0b1b23);
         if (report) drawReport(g);
         else drawSection(g);

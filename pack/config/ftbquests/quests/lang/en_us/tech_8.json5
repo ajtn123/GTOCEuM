@@ -30,11 +30,11 @@
   "quest.0000000000A81007.title": "The Research Data Center",
   "quest.0000000000A81007.quest_desc": [
     "Scan the Data Bank to unlock it. Then open /gto_research tree, pick a technology and assign it to the center.",
-    "With HSS-S glass it works through 16 CWU/t, and every better glass doubles that. It drinks 100 mB of PCB coolant a second. Recorded recipes stored in its hatches make it a little faster."
+    "With HSS-S glass it works through 16 CWU/t, and every better glass doubles that. It drinks 100 mB of PCB coolant a second. Every recorded recipe stored in its hatches makes it 1% faster."
   ],
   "quest.0000000000A81008.title": "UV circuits",
   "quest.0000000000A81008.quest_desc": [
-    "Scan a crystal supercomputer first. That leaves 12,287 CWU, less than a minute of work for the center.",
+    "Scan a crystal supercomputer first. That leaves 12,287 CWU, 38.4 seconds of work for a center with 16 CWU/t.",
     "Each mainframe takes two supercomputers, 32 RAM chips, two HPIC chips and 1,000 mB of neon plasma. Fuse boron plasma with calcium plasma for the neon."
   ],
   "quest.0000000000A81009.title": "A longer study",
@@ -66,11 +66,11 @@
   "quest.0000000000A8100E.title": "A bigger ring",
   "quest.0000000000A8100E.quest_desc": [
     "The precision assembler makes the coils in a cleanroom. The controller takes 16 UV circuits, 16 LuV field generators and 96 UHPIC chips.",
-    "Every ZPM hatch adds 20 million EU to the starting charge, so 16 of them store 320 million."
+    "Every ZPM hatch adds 20,000,000 EU to the starting charge, so 16 of them store 320,000,000."
   ],
   "quest.0000000000A81010.title": "Metals from the second ring",
   "quest.0000000000A81010.quest_desc": [
-    "Titanium and duranium fuse into tritanium, arsenic and ruthenium into darmstadtium. Both want a charge of 200 million EU, more than the first reactor can hold."
+    "Titanium and duranium fuse into tritanium, arsenic and ruthenium into darmstadtium. Both want a charge of 200,000,000 EU, more than the first reactor can hold."
   ],
   "quest.0000000000A8101C.quest_desc": [
     "Each one takes a basic component, four UV circuits and a ZPM field generator and gives 16 CWU/t.",

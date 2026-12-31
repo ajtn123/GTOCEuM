@@ -1,4 +1,9 @@
 # SPDX-License-Identifier: MIT
+dimension:
+  minecraft:
+    overworld: 主世界
+    the_nether: 下界
+    the_end: 末地
 gui:
   ae2:
     CraftingCycle: 合成循环（点击复制 ID）  %s
@@ -25,6 +30,15 @@ gui:
     units:
       eu: EU
     FacilityAll: 全部
+    FacilityLocation: "%s [%s]"
+    FacilitySide: "%s · %s"
+    side:
+      north: 北面
+      south: 南面
+      west: 西面
+      east: 东面
+      up: 顶面
+      down: 底面
   tooltips:
     ae2:
       BlockingAnyContent: 目标库存为空时才发送材料。

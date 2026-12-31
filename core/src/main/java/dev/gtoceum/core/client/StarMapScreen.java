@@ -20,7 +20,6 @@ import org.exodusstudio.stellaris.common.entities.vehicles.RocketEntity;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.Locale;
 
 /** Survey planning only. The underlying Stellaris menu and server retain control of travel. */
 public final class StarMapScreen extends Screen {
@@ -68,9 +67,8 @@ public final class StarMapScreen extends Screen {
         for (var galaxy : SpaceBody.Galaxy.values()) {
             var first = bodies.stream().filter(b -> b.galaxy() == galaxy).findFirst();
             if (first.isEmpty()) continue;
-            var name = label("map_" + galaxy.name().toLowerCase(Locale.ROOT));
             int size = (w - 42) / 3;
-            var tab = addRenderableWidget(Button.builder(name, b -> {
+            var tab = addRenderableWidget(Button.builder(galaxy.displayName(), b -> {
                 selected = first.get();
                 rebuildWidgets();
             }).bounds(x, top + 5, size, 18).build());

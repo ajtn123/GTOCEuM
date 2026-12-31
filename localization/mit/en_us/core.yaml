@@ -5,6 +5,31 @@
 _templates:
   research_requirement: Requires research in {name}
 
+dimension:
+  gtoceum_core:
+    ancient_world: Ancient World
+    flat: Flat World
+    void: Void World
+  masterfulbotany:
+    alfheim: Alfheim
+  stellaris:
+    earth_orbit: Earth Orbit
+    moon: Moon
+    mars: Mars
+  world_of_silence:
+    otherside: Otherside
+
+planet:
+  stellaris:
+    earth: Earth
+    earth_orbit: Earth Orbit
+    moon: Moon
+    mars: Mars
+
+biome:
+  stellaris:
+    red_desert: Red Desert
+
 block:
   gtoceum_core:
     digestion_tank: Digestion Lid
@@ -94,6 +119,7 @@ ftbquests:
       research: Research technology
 
 gtoceum_core:
+  place: "%s [%s]"
   subtitle:
     electric_implosion_compressor: Implosion press thumps
     dimensionally_transcendent_plasma_forge: Plasma roars
@@ -529,15 +555,17 @@ gtoceum_core:
     no_port: Look at your team's ME power port or receiver.
     priority: Grid priority %s
     facility_hint: Shift + right-click to toggle the map pin
-    pinned: Pinned %s • %s [%s]
-    unpinned: Unpinned %s • %s [%s]
+    pinned: Pinned %s · %s
+    unpinned: Unpinned %s · %s
     map: World map
     array: ME storage array
     pin: Pin
     unpin: Unpin
     count: Arrays %s    Page %s / %s
     empty: No active storage arrays. Look at a connected ME power port.
-    flow: ME grid · last 20 ticks    In %s EU    Out %s EU
+    flow: ME grid · last 20 ticks · in %s EU · out %s EU
+    tower: "%s · %s · %s EU/t · %s"
+    offline: Offline
   gui:
     flux:
       average: Report the average hatch flux
@@ -657,8 +685,8 @@ gtoceum_core:
     discovered: "%s (tier %s) — discovered"
     drive: Requires a tier %s or higher rocket drive
     dyson_access: Requires exclusive use of this galaxy's Dyson sphere
-    dyson_distance: "   Distance %s   %s ticks per launch   %s CWU/t"
-    dyson_status: "%s   %s/%s launches   %s%% damage   %s EU/t"
+    dyson_distance: "%s · Distance %s · %s ticks per launch · %s CWU/t"
+    dyson_status: "%s · %s / %s launches · %s%% damage · %s EU/t"
     foreign: This station belongs to another team
     gas: Circuit %s — %s mB of %s
     hazard_help: Wear a sealed suit. Saturn Ring needs powered NanoMuscle or QuarkTech chest armor. The Solar Surface and its orbit require powered QuarkTech.
@@ -695,6 +723,7 @@ gtoceum_core:
     unknown: "%s (tier %s) — undiscovered"
     workspace: Requires an adjacent docking module on a powered orbital station
   tree:
+    center: "#%s · %s · %s"
     templates: Templates
     find_template: Search by output, recipe ID or technology
     template_locked: Locked
@@ -727,6 +756,8 @@ gtoceum_core:
 
 item:
   gtoceum_core:
+    dimension_data:
+      of: Dimension Data (%s)
     debris_deflector: Debris Deflector
     frozen_pearl: Frozen Pearl
     gregtech_terminal: GregTech™ Standard Issue Crafting Terminal

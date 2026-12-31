@@ -15,25 +15,27 @@ import dev.gtoceum.core.api.pattern.Structure;
 import dev.gtoceum.core.api.pattern.Symbols;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 
 import static com.gregtechceu.gtceu.api.machine.multiblock.PartAbility.*;
 import static com.gregtechceu.gtceu.api.multiblock.Predicates.*;
+import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
 import static dev.gtoceum.core.api.registry.MachineRegisterUtils.multiblock;
 
 public final class DysonMachines {
     private DysonMachines() {}
     public static void init() {}
 
-    public static net.minecraft.network.chat.Component status(net.minecraft.server.level.ServerLevel level) {
+    public static Component status(ServerLevel level) {
         var state = DysonSphere.get(level).state(level);
-        var line = net.minecraft.network.chat.Component.translatable("gtoceum_core.space.dyson_status",
-                SpaceBody.galaxyOf(level.dimension()).name(), state.launches(), DysonSphere.LIMIT,
-                state.damage(), state.power());
+        var sphere = Component.translatable("gtoceum_core.space.dyson_status",
+                SpaceBody.galaxyOf(level.dimension()).displayName(), formatNumbers(state.launches()),
+                formatNumbers(DysonSphere.LIMIT), state.damage(), formatNumbers(state.power()));
         var body = SpaceBody.of(level.dimension());
-        if (body != null) line.append(net.minecraft.network.chat.Component.translatable(
-                "gtoceum_core.space.dyson_distance", body.dysonDistance(), body.launchTicks(200),
-                state.launches() == 0 ? 0 : body.receiverCWU(state.launches())));
-        return line;
+        return body == null ? sphere : Component.translatable("gtoceum_core.space.dyson_distance", sphere,
+                body.dysonDistance(), formatNumbers(body.launchTicks(200)),
+                formatNumbers(state.launches() == 0 ? 0 : body.receiverCWU(state.launches())));
     }
 
     public static final MachineEntry<MultiblockMachineDefinition> SILO = register(false);

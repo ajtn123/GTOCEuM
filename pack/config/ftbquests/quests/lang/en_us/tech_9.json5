@@ -36,10 +36,10 @@
     "This research asks for 256 energy points. Every kind of battery and energy orb pays some on its first scan.",
     "For the rest, scan an engraved lapotron chip to unlock the Energy Sampling Holder. It fits into mega turbines and large reactors and collects points while they run above 4,194,304 EU/t."
   ],
-  "quest.0000000000A91006.title": "A spark of 600 million",
+  "quest.0000000000A91006.title": "600,000,000 EU to start",
   "quest.0000000000A91006.quest_desc": [
     "The MK III controller takes 16 UHV circuits, 16 ZPM field generators, four Fusion Coil Blocks and 16 double americium plates.",
-    "Every UV hatch adds 40 million EU. The metal you are after starts at 600 million, so put at least 15 hatches on the ring."
+    "Every UV hatch adds 40,000,000 EU. The metal you are after starts at 600,000,000, so put at least 15 hatches on the ring."
   ],
   "quest.0000000000A91007.quest_desc": [
     "Two steps in the new ring: plutonium 241 and hydrogen make americium plasma, then that plasma and naquadria make liquid amprosium.",

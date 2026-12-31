@@ -22,6 +22,9 @@ gtoceum_tooltips:
     1: 消耗电力召唤与所有者世界等级相符的神化入侵者
   chemical_energy_devourer:
     1: 提供320mB/s的§a液态氧§r，并消耗§4双倍§r燃料以产生
+  clarifier_purification_unit:
+    2: 反冲洗时每点堵塞消耗10000mB空气，另需200000至299000mB水
+    5: 输入相当于产量10%的同等级净化水可提升15%
   common:
     when_this_hatch_is_not_installed: §m不安装本仓时，功率每乘以4，机器耗时×50%§r
   computational_data_holder:
@@ -54,8 +57,11 @@ gtoceum_tooltips:
     4: 由所连接ME网络的储能直接供给
     5: 配方启动前从所连接的ME网络扣除启动耗能，运行期间不再耗电
     6:
-    8: 1号电路的基础启动耗能约为2.1×10^16 EU
-    20: 每次启动配方从输入仓消耗氢氦各1024KB
+    8: 1号电路的基础启动耗能为21110623243468800 EU
+    17: 1024000 mB 宇宙素
+    18: 1024000000 mB 氢
+    19: 1024000000 mB 氦
+    20: 每次启动配方时，从输入仓扣除氢和氦
   fast_neutron_breeder:
     8: 温度超过2098K时配方失败，反应堆冷却前无法运行。
     17: 中子通量为E(keV)时，在输入总线内放入N个铱中子反射板后，中子通量每秒增加 (EN)^0.5 keV
@@ -126,6 +132,8 @@ gtoceum_tooltips:
     14:
   neutron_vortex:
     2: 搭建能源接收段后，在机器空闲时空手潜行右键主机以开关能源接收器
+  ozonation_purification_unit:
+    4: 输入相当于产量10%的同等级净化水可提升15%
   performance_monitor_machine:
     1: 列出附近的机器或背面所连ME网络的设备中，最近一段时间平均耗时最高的几个
     2: 空手右键监测机器，空手潜行右键监测ME网络

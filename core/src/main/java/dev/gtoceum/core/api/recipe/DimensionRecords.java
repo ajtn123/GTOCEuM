@@ -4,6 +4,7 @@ package dev.gtoceum.core.api.recipe;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
+import com.gregtechceu.gtceu.common.recipe.condition.DimensionCondition;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import net.minecraft.core.component.DataComponents;
@@ -34,8 +35,8 @@ public final class DimensionRecords {
         var data = new CompoundTag();
         data.putString("dimension", dimension.identifier().toString());
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(data));
-        stack.set(DataComponents.ITEM_NAME, Component.translatable("item.gtoceum_core.dimension_data")
-                .append(" (" + dimension.identifier() + ")"));
+        stack.set(DataComponents.ITEM_NAME, Component.translatable("item.gtoceum_core.dimension_data.of",
+                DimensionCondition.getDimensionName(dimension)));
         return stack;
     }
 

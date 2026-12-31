@@ -42,7 +42,7 @@ quests:
     B1100A:
       quest_desc:
         - Build the plate on its Livingrock and lapis platform. Put a Spark on it and another on a nearby pool.
-        - One ingot needs half a pool of mana, so fill the pool first.
+        - One ingot needs 500000 mana, half of a full pool, so fill the pool first.
     B1100B:
       quest_desc:
         - Build the Livingwood frame around the core. Place two pools nearby with a Natura Pylon above each, then use the wand on the core.

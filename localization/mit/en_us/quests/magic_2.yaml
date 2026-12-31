@@ -57,7 +57,7 @@ quests:
       title: Arms of heroes
       quest_desc:
         - Forge four of these from your new metals and medals, and Mjöllnir in a rune ritual.
-        - The Void Archives are a rare prize in Vier Reward Bags, about 1 in 189. A Hero Medal buys fifty bags in an Elven Portal Station with circuit 6.
+        - The Void Archives are a rare prize in Vier Reward Bags, with a chance of 1 in 189. A Hero Medal buys fifty bags in an Elven Portal Station with circuit 6.
     B2100E:
       title: Alfheim
       quest_desc:

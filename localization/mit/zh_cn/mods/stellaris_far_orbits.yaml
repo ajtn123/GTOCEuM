@@ -1,4 +1,46 @@
 # SPDX-License-Identifier: MIT
+dimension:
+  stellaris_far_orbits:
+    ceres: 谷神星
+    ceres_orbit: 谷神星轨道
+    ganymede: 木卫三
+    ganymede_orbit: 木卫三轨道
+    io: 木卫一
+    io_orbit: 木卫一轨道
+    enceladus: 土卫二
+    enceladus_orbit: 土卫二轨道
+    titan: 土卫六
+    titan_orbit: 土卫六轨道
+    pluto: 冥王星
+    pluto_orbit: 冥王星轨道
+    barnarda_c: 巴纳德C
+    barnarda_c_orbit: 巴纳德C轨道
+    saturn_ring: 土星环
+    solar_surface: 太阳表面
+    solar_surface_orbit: 太阳表面轨道
+    glacio: 霜原星
+    glacio_orbit: 霜原星轨道
+    venus: 金星
+    venus_orbit: 金星轨道
+    mercury: 水星
+    mercury_orbit: 水星轨道
+biome:
+  stellaris_far_orbits:
+    barnarda_c_biome: 巴纳德C地表
+    ceres_biome: 谷神星地表
+    enceladus_biome: 土卫二地表
+    ganymede_biome: 木卫三地表
+    glacio_ice_peaks: 霜原星冰峰
+    glacio_snowy_barrens: 霜原星积雪荒地
+    infernal_venus_barrens: 金星炽热荒地
+    io_biome: 木卫一地表
+    mercury_deltas: 水星三角洲
+    pluto_biome: 冥王星地表
+    saturn_ring_biome: 土星环
+    solar_surface_biome: 太阳表面
+    solar_surface_tartarite_biome: 太阳溶火之石原
+    titan_biome: 土卫六地表
+    venus_wastelands: 金星荒原
 itemGroup:
   stellaris_far_orbits: 远轨
 block:

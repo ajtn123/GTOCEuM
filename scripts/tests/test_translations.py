@@ -48,22 +48,22 @@ class Translations(unittest.TestCase):
                 ({'a': ''}, {'a': ''}, 'no text'),
                 ({'a': '1,024 mB'}, {'a': '1024 mB'}, 'plain digits'),
                 ({'q.quest_desc': ['2100000000 EU']}, {'q.quest_desc': ['21 亿 EU']}, '"1 亿" as plain digits'),
+                ({'a': 'Takes about an hour'}, {'a': '需要 1 小时'}, 'exact value from the code instead of "about an hour"'),
+                ({'a': 'Takes 60 seconds'}, {'a': '大约 60 秒'}, 'exact value from the code instead of "约 6"'),
+                ({'a': '2.1×10^16 EU'}, {'a': '2.1×10^16 EU'}, 'exact value from the code'),
                 ({'gtoceum_tooltips.mill.1': ''}, {'gtoceum_tooltips.mill.1': '甲'}, 'no text')):
             with self.subTest(message=message, english=english), self.assertRaisesRegex(ValueError, message):
                 check(english, chinese)
 
-    def test_numbers_are_written_for_the_reader(self):
-        for raw, english, chinese in (
-                ('999 of 1024 mB', '999 of 1,024 mB', '999 of 1,024 mB'), ('12345.678', '12,345.678', '12,345.678'),
-                ('§71000 EU', '§71,000 EU', '§71,000 EU'), ('1024000', '1,024,000', '1,024,000'),
-                ('2100000000 EU', '2.1 billion EU', '21 亿 EU'), ('4190000 EU', '4.19 million EU', '419 万 EU'),
-                ('21000000000000000', '21 quadrillion', '2.1 亿亿'), ('MK1000 #1234', 'MK1000 #1234', 'MK1000 #1234')):
+    def test_numbers_get_separators(self):
+        for raw, written in (('999 of 1024 mB', '999 of 1,024 mB'), ('12345.678', '12,345.678'),
+                             ('§71000 EU', '§71,000 EU'), ('2100000000 EU', '2,100,000,000 EU'),
+                             ('9223372036854775807', '9,223,372,036,854,775,807'), ('MK1000 #1234', 'MK1000 #1234')):
             with self.subTest(raw):
-                self.assertEqual([translations.numbered('a', raw, language) for language in translations.LANGUAGES],
-                                 [english, chinese])
-        self.assertEqual(translations.numbered('quests.x.1.quest_desc', ['1500000 点', '1024 个'], 'zh_cn'),
-                         ['150 万点', '1,024 个'])
-        self.assertEqual(translations.numbered('block.gtoceum_core.game_2048', '2048 Game', 'en_us'), '2048 Game')
+                self.assertEqual(translations.numbered('a', raw), written)
+        self.assertEqual(translations.numbered('quests.x.1.quest_desc', ['1500000 点', '1024 个']),
+                         ['1,500,000 点', '1,024 个'])
+        self.assertEqual(translations.numbered('block.gtoceum_core.game_2048', '2048 Game'), '2048 Game')
 
     def test_names_have_the_colors_of_their_tiers(self):
         for key, text, colored in (

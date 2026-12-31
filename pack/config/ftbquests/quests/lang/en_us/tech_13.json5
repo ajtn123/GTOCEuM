@@ -13,7 +13,7 @@
   ],
   "quest.0000000000AD1004.quest_desc": [
     "Hastelloy X-78, tritanium, tungsten carbide, niobium nitride and four rare metals give 19 ingots at 17,200 K.",
-    "A batch takes 18 minutes at UXV power, or 12 with krypton."
+    "A batch takes 17 minutes and 48.75 seconds at UXV power, or 11 minutes and 56.05 seconds with krypton."
   ],
   "quest.0000000000AD1005.quest_desc": [
     "The Stellar Forge makes 1,000 mB a run from liquid Force, titanium, cobalt, copper and tritium with a naquadria charge at 31,457,280 EU/t.",
@@ -52,12 +52,12 @@
   "quest.0000000000AD1007.title": "UXV components",
   "quest.0000000000AD1007.quest_desc": [
     "An arm takes one UXV, two UIV and four UEV circuits.",
-    "Solder has become the bottleneck. These four parts and the motors inside them use almost 30,000 mB, and every 10,000 mB costs 64 draconium dirt."
+    "Solder has become the bottleneck. These four parts, with the motors and the piston inside them, use 29,952 mB, and every 10,000 mB costs 64 draconium dirt."
   ],
   "quest.0000000000AD1008.title": "UXV emitters and sensors",
   "quest.0000000000AD1008.quest_desc": [
     "A vibranium frame, a UXV motor, two unstable stars, two UXV circuits and 64 foils each of naquadria taranium and titan precision steel.",
-    "The steel needs three elemental crystals and smelts for 85 minutes a batch at UV power. Start it early."
+    "The steel needs three elemental crystals and smelts for 1 hour, 25 minutes and 24 seconds a batch at UV power. Start it early."
   ],
   "quest.0000000000AD100D.quest_desc": [
     "Nine legendary metals meet in the forge, 576 mB each, lit by a leptonic charge and a cell of neutron plasma. The cell takes 1,000 mB each of liquid neutronium and heavy lepton mixture.",
@@ -66,12 +66,12 @@
   "quest.0000000000AD101B.title": "Computing with stars",
   "quest.0000000000AD101B.quest_desc": [
     "Four GWCA processors, two UIV field generators and four Data Modules become one Stellar processor with 16,384 CWU/t.",
-    "Three of them fill an array, each beside its own cooler. The research of this tier reaches hundreds of millions of CWU."
+    "Three of them fill an array, each beside its own cooler. The research of this tier takes up to 1,280,000,000 CWU."
   ],
   "quest.0000000000AD100E.title": "Plans for OpV",
   "quest.0000000000AD100E.quest_desc": [
     "One unstable star, two emitters, two UXV circuits and 128 fine legendarium wires.",
-    "255,999,984 CWU remain after the scan. With quark glass in the data center and 9,216 CWU/t on the network, overclocking finishes in 52 minutes."
+    "255,999,984 CWU remain after the scan. With quark glass in the data center and 9,216 CWU/t on the network, overclocking finishes in 52 minutes and 5 seconds."
   ],
   "quest.0000000000AD100F.title": "UXV energy hatches",
   "quest.0000000000AD100F.quest_desc": [
@@ -85,7 +85,7 @@
   ],
   "quest.0000000000AD1011.quest_desc": [
     "Every launch adds 2,147,483,648 EU/t, sixteen amps of UXV. Everyone in the galaxy shares one sphere, and one receiver at a time may tap it.",
-    "It needs a computation hatch above the controller and a trickle of gelid cryotheum. Modules wear out. Above 60% damage the power falls until the next launch repairs the sphere. /gto_space dyson shows how it is doing."
+    "It needs a computation hatch above the controller and gelid cryotheum, each second as many mB as the square root of the launches. Modules wear out. Above 60% damage the power falls until the next launch repairs the sphere. /gto_space dyson shows how it is doing."
   ],
   "quest.0000000000AD1013.quest_desc": [
     "Blow up ten degenerate rhenium dust with a leptonic charge to get quark gluon plasma, then spin it into heavy quarks, light quarks and gluons.",

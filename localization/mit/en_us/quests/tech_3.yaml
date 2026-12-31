@@ -44,7 +44,7 @@ quests:
       title: MV energy hatches
       quest_desc:
         - The sapphire lens draws power chips. The spooler winds the coil from a magnetic steel rod and 16 fine aluminium wires. Each hatch takes one of both.
-        - Two of these in place of the LV hatches let the blast furnace run recipes of up to 480 EU/t. That is almost four amps of MV, so build enough turbines first.
+        - Two of these in place of the LV hatches let the blast furnace run recipes of up to 480 EU/t. That is 3.75 amps of MV, so build enough turbines first.
     A31009:
       title: Hot chemistry
       quest_desc:

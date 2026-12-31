@@ -17,8 +17,6 @@ import dev.gtoceum.core.api.space.SpaceBody.Galaxy;
 import dev.gtoceum.core.common.data.GTORecipeConditions;
 import net.minecraft.network.chat.Component;
 
-import java.util.Locale;
-
 public final class GalaxyCondition extends RecipeCondition<GalaxyCondition> {
     public static final MapCodec<GalaxyCondition> CODEC = RecordCodecBuilder.mapCodec(i -> RecipeCondition
             .isReverse(i).and(Codec.STRING.xmap(Galaxy::valueOf, Galaxy::name).fieldOf("galaxy")
@@ -40,8 +38,7 @@ public final class GalaxyCondition extends RecipeCondition<GalaxyCondition> {
 
     @Override
     public Component getTooltips() {
-        return Component.translatable("gtoceum_core.condition.galaxy", Component.translatable(
-                "gtoceum_core.galaxy." + galaxy.name().toLowerCase(Locale.ROOT)));
+        return Component.translatable("gtoceum_core.condition.galaxy", galaxy.displayName());
     }
 
     @Override

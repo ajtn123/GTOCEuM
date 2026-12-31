@@ -14,6 +14,7 @@ import dev.gtoceum.core.api.research.TeamResearch;
 import dev.gtoceum.core.api.space.PlanetDiscovery;
 import dev.gtoceum.core.api.space.SpaceBody;
 import dev.gtoceum.core.api.space.SpaceHazards;
+import dev.gtoceum.core.utils.Places;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -71,16 +72,18 @@ public final class METeleportationEndpointMachine extends MetaMachine implements
                 && CoreAE.permitsRemoteAccess(getMainNode().getNode().getGrid(), player);
     }
 
-    String address() {
-        return (label.isBlank() ? "" : label + " · ") + getLevel().dimension().identifier().getPath()
-                + " [" + getBlockPos().toShortString() + "]";
+    Component address() {
+        var place = Places.text(getLevel().dimension().identifier(), getBlockPos());
+        return label.isBlank() ? place : Component.literal(label + " · ").append(place);
     }
 
     public List<METeleportationEndpointMachine> destinations(ServerPlayer player) {
         if (!near(player)) return List.of();
         return getMainNode().getNode().getGrid().getActiveMachines(METeleportationEndpointMachine.class).stream()
                 .filter(other -> other != this && other.accessible(player))
-                .sorted(Comparator.comparing(METeleportationEndpointMachine::address)).toList();
+                .sorted(Comparator.comparing((METeleportationEndpointMachine other) -> other.label)
+                        .thenComparing(other -> other.getLevel().dimension().identifier())
+                        .thenComparing(METeleportationEndpointMachine::getBlockPos)).toList();
     }
 
     public long fare(METeleportationEndpointMachine target) {
@@ -102,7 +105,7 @@ public final class METeleportationEndpointMachine extends MetaMachine implements
         if (context.getPlayer() instanceof ServerPlayer player && near(player)) {
             label = stack.getOrDefault(DataComponents.CUSTOM_NAME, Component.empty()).getString(32);
             setChanged();
-            player.sendOverlayMessage(Component.literal(address()));
+            player.sendOverlayMessage(address());
         }
         return InteractionResult.SUCCESS;
     }

@@ -32,7 +32,7 @@
   "quest.0000000000AE1009.title": "Awakening",
   "quest.0000000000AE1009.quest_desc": [
     "One charge turns ten double heavy quark plates into 2,000 mB of high energy quark gluon plasma. Vibranium and infuscolium swarms freeze that into 20 protective platings, and a second charge crushes them into 2,000 mB of confined matter.",
-    "Fuse confined matter with liquid draconium, 125 mB of each. The start takes 2.1 billion EU, so the MK V ring needs at least 14 energy hatches."
+    "Fuse confined matter with liquid draconium, 125 mB of each. The start takes 2,100,000,000 EU, so the MK V ring needs at least 14 energy hatches."
   ],
   "quest.0000000000AE1011.title": "Playing with quanta",
   "quest.0000000000AE1011.quest_desc": [
@@ -45,7 +45,7 @@
   ],
   "quest.0000000000AE1026.quest_desc": [
     "Mix a resonating gem with nitrogen and helium plasma for the crude catalyst. The Shock Device refines it three times, each time with five more plasmas, up to the exotic grade. A charge then excites 10,000 mB at once.",
-    "In the Quantum Force Transformer 100 mB of it, a draconium swarm and an entangled singularity become a quantum anomaly one time in ten. The ultimate forge keeps the anomaly and makes temporal matter from kinetic matter and awakened draconium plasma. Temporal matter, void matter and crude catalyst give dark matter."
+    "In the Quantum Force Transformer, 100 mB of it, a draconium swarm and an entangled singularity have a 10% chance of becoming a quantum anomaly. The ultimate forge keeps the anomaly and makes temporal matter from kinetic matter and awakened draconium plasma. Temporal matter, void matter and crude catalyst give dark matter."
   ],
   "quest.0000000000AE1024.title": "Blueprints in obsidian",
   "quest.0000000000AE1024.quest_desc": [
@@ -60,7 +60,7 @@
     "An arm takes one OpV, two UXV and four UIV circuits. The pump needs a large pipe of heavy quark degenerate matter."
   ],
   "quest.0000000000AE1006.quest_desc": [
-    "18 lumiium, 8 silver and 4 sunnarium dust melt into 30 ingots at 17,800 K. At UHV power that takes five hours, or three hours and twenty minutes with neon.",
+    "18 lumiium, 8 silver and 4 sunnarium dust melt into 30 ingots at 17,800 K. At UHV power that takes 5 hours and 22.5 seconds, or 3 hours, 21 minutes and 15.05 seconds with neon.",
     "Every tier above UHV at least halves the time. An emitter and a sensor use 32 ingots between them."
   ],
   "quest.0000000000AE1007.title": "OpV emitters and sensors",
@@ -70,7 +70,7 @@
   "quest.0000000000AE100A.title": "Plans for MAX",
   "quest.0000000000AE100A.quest_desc": [
     "A draconium frame, one unstable star, two emitters, two OpV circuits and 128 fine awakened draconium wires.",
-    "614,399,936 CWU remain after the scan. With draconium glass in the data center and 18,432 CWU/t on the network, overclocking finishes in 63 minutes."
+    "614,399,936 CWU remain after the scan. With draconium glass in the data center and 18,432 CWU/t on the network, overclocking finishes in 62 minutes and 30 seconds."
   ],
   "quest.0000000000AE100B.title": "OpV energy hatches",
   "quest.0000000000AE100B.quest_desc": [
@@ -91,7 +91,7 @@
     "The last probe takes an Ultimate Battery, 64 Atomic Archives, two OpV emitters, two sensors, a field generator and a cosmic neutronium swarm. That swarm needs the third stage of the Nano Forge, with draconium swarms inside, the left extension and the advanced right one. Start a large stock now. The Eye of Harmony will want 1,024,000 mB at a time."
   ],
   "quest.0000000000AE100F.quest_desc": [
-    "The MK V ring fuses 2,000 mB of crystal matrix and 1,000 mB of cosmic neutronium into 64 mB of infinity. This start takes 2.1 billion EU as well.",
+    "The MK V ring fuses 2,000 mB of crystal matrix and 1,000 mB of cosmic neutronium into 64 mB of infinity. This start takes 2,100,000,000 EU as well.",
     "For one more charge and a vibrant crystal, the Stellar Forge makes a whole ingot and 10 mB from the same amounts."
   ],
   "quest.0000000000AE1010.title": "Higher dimensions",

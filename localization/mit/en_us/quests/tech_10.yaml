@@ -19,7 +19,7 @@ quests:
     AA1004:
       quest_desc:
         - This alloy breathes the air of Barnarda C. An EV gas collector on circuit 6 gathers 10000 mB a second there.
-        - The Alloy Blast Smelter must reach 10800 K, which tritanium coils do. One batch pours 30 ingots and takes 34 minutes, or 23 with neon, so run several.
+        - The Alloy Blast Smelter must reach 10800 K, which tritanium coils do. One batch pours 30 ingots and takes 33 minutes and 45 seconds at 491520 EU/t, or 22 minutes and 36.75 seconds with neon, so run several.
     AA101E:
       title: Particle smasher
       quest_desc:
@@ -33,7 +33,7 @@ quests:
     AA1011:
       title: Space mining and drilling
       quest_desc:
-        - Leave 16 reusable MK I drones in the module and add rocket fuel. In mining mode, set circuit 14 for 20 Alien Algae ore. Your team can receive one mining shipment every 6000 game ticks, about five minutes at full speed. All elevators share this limit.
+        - Leave 16 reusable MK I drones in the module and add rocket fuel. In mining mode, set circuit 14 for 20 Alien Algae ore. Your team can receive one mining shipment every 6000 game ticks, five minutes at full speed. All elevators share this limit.
         - In drilling mode, 10000 mB of rocket fuel returns 1000000 mB of gas. Choose circuit 1 for hydrogen, 10 for fluorine or 12 for oxygen. Drilling runs independently of mining shipments.
     AA1022:
       title: Seaweed from Tau Ceti
@@ -62,7 +62,7 @@ quests:
       title: Plans for UEV
       quest_desc:
         - One gravi-star, two emitters and 128 fine wires of the UHV superconductor.
-        - After the scan 3119999 CWU remain, which takes 41 minutes at 64 CWU/t. Your computers matter as much as your power plants now.
+        - After the scan 3119999 CWU remain, which takes 40 minutes and 37.5 seconds at 64 CWU/t. Your computers matter as much as your power plants now.
     AA100D:
       title: Bioware technology
       quest_desc:
@@ -114,7 +114,7 @@ quests:
         - 576 energy points this time. Sampling holders on your turbines and reactors collect them while you work.
         - Each hatch takes a UHV hull, a pump, two UHV voltage coils and two Nm Chips.
     AA100A:
-      title: Nearly a billion
+      title: 960000000 EU to start
       quest_desc:
         - Scan your UV fusion computer and 983039 CWU remain. The MK IV takes 16 UEV circuits, four advanced fusion coils, eight 30K space coolant cells and 16 UV field generators.
         - Each UHV hatch stores 80000000 EU. Lemurite needs 960000000 to start, so install at least 12.

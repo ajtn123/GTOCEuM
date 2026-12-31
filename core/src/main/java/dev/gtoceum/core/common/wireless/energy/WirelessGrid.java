@@ -9,7 +9,9 @@ import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.integration.ae2.machine.feature.IGridConnectedMachine;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import dev.gtoceum.core.ae.CoreAE;
+import dev.gtoceum.core.utils.Places;
 import net.minecraft.server.level.ServerPlayer;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableEnergyContainer;
 import com.gregtechceu.gtceu.common.machine.owner.MachineOwner;
@@ -165,11 +167,11 @@ public final class WirelessGrid implements IGridService, IGridServiceProvider {
         var lines = new ArrayList<Component>();
         if (active(node) == null) return lines;
         var view = overview(node);
-        lines.add(Component.translatable("gtoceum_core.grid.flow", view.input(), view.output()));
+        lines.add(view.flow());
         for (var tower : view.towers())
-            lines.add(Component.literal(tower.world() + " [" + tower.position() + "] " + tower.stored() + "/" +
-                    tower.capacity() + " EU, " + tower.throughput() + " EU/t, " +
-                    (tower.tier() < 0 ? "offline" : GTValues.VN[tower.tier()])));
+            lines.add(Component.translatable("gtoceum_core.grid.tower", Places.text(tower.location()), tower.contents(),
+                    FormattingUtil.formatNumbers(tower.throughput()),
+                    tower.tier() < 0 ? Component.translatable("gtoceum_core.grid.offline") : GTValues.VN[tower.tier()]));
         return lines;
     }
 
