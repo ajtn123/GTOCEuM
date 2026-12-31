@@ -14,7 +14,7 @@ quests:
         - Hulls, motors and cables go fast at this tier. Set up a line for stainless steel dust and let it run.
     A41002:
       quest_desc:
-        - It burns diesel or light fuel for 512 EU/t. Steam still works, but an HV steam turbine drinks 20,480 mB a second.
+        - It burns diesel or light fuel for 512 EU/t. Steam still works, but an HV steam turbine drinks 20480 mB a second.
         - Keep a few batteries in a buffer beside it. Furnaces and freezers start together more often than you expect.
     A41004:
       title: Eyes and voices
@@ -26,7 +26,7 @@ quests:
         - Two robot arms, two conveyors and two HV circuits. With 480 EU/t it makes surface-mounted parts and the pieces of an ME crafting system.
     A41006:
       quest_desc:
-        - On circuit 1, a reactor joins 1,000 mB of ethylene and 2,000 mB of chlorine into vinyl chloride. Air turns that into liquid PVC without any heater.
+        - On circuit 1, a reactor joins 1000 mB of ethylene and 2000 mB of chlorine into vinyl chloride. Air turns that into liquid PVC without any heater.
         - Aluminium cable needs a thin PVC sheet, and so does everything that runs on EV.
     A41007:
       title: A room without dust
@@ -37,7 +37,7 @@ quests:
       title: HV energy hatches
       quest_desc:
         - Dye any glass lens orange in a chemical bath to draw low power chips, then cut them in the cleanroom. The coil is fine black steel wire.
-        - Each hatch also takes 1,000 mB of liquid sodium potassium. A pair of HV hatches lets a multiblock run EV recipes of up to 1,920 EU/t.
+        - Each hatch also takes 1000 mB of liquid sodium potassium. A pair of HV hatches lets a multiblock run EV recipes of up to 1920 EU/t.
     A41009:
       quest_desc:
         - Put a circuit assembler into the cleanroom. Two microprocessor assemblies, four diodes, four memory chips, fine electrum wire and blue alloy bolts make one supercomputer.
@@ -50,22 +50,22 @@ quests:
     A4101C:
       title: Superconductors
       quest_desc:
-        - Field generators are wound with superconducting wire. Smelt a mix of manganese and phosphorus dust and draw the superconductor base on circuit 5 in a wiremill. An assembler turns 16 of them into wire with 1,000 mB of high pressure nitrogen.
-        - The LV Compact Gas Compressor handles 250 mB of nitrogen per batch. For this quest, build the Gas Compressor with steel casings, heatproof casings and invar frames. It compresses all 1,000 mB in one run.
+        - Field generators are wound with superconducting wire. Smelt a mix of manganese and phosphorus dust and draw the superconductor base on circuit 5 in a wiremill. An assembler turns 16 of them into wire with 1000 mB of high pressure nitrogen.
+        - The LV Compact Gas Compressor handles 250 mB of nitrogen per batch. For this quest, build the Gas Compressor with steel casings, heatproof casings and invar frames. It compresses all 1000 mB in one run.
     A4100B:
       quest_desc:
-        - The furnace melts 64 silicon dust, eight phosphorus dust and two small piles of gallium arsenide under 8,000 mB of nitrogen. That takes ten minutes at 480 EU/t.
+        - The furnace melts 64 silicon dust, eight phosphorus dust and two small piles of gallium arsenide under 8000 mB of nitrogen. That takes ten minutes at 480 EU/t.
         - Cut it in the cleanroom into 32 wafers. The laser engraver turns each one into four finished wafers, where plain silicon gives one.
     A4100C:
       title: A tougher plastic
       quest_desc:
-        - On circuit 1, combine 1,000 mB of methane and 6,000 mB of chlorine for 1,000 mB of chloroform. In an HV reactor, 2,000 mB of chloroform and 4,000 mB of hydrofluoric acid give 1,000 mB of tetrafluoroethylene.
-        - Make two batches of tetrafluoroethylene. On circuit 1, the ordinary reactor turns 144 mB of it and 1,000 mB of oxygen into 216 mB of liquid PTFE. Eight runs give enough for 12 ingots.
+        - On circuit 1, combine 1000 mB of methane and 6000 mB of chlorine for 1000 mB of chloroform. In an HV reactor, 2000 mB of chloroform and 4000 mB of hydrofluoric acid give 1000 mB of tetrafluoroethylene.
+        - Make two batches of tetrafluoroethylene. On circuit 1, the ordinary reactor turns 144 mB of it and 1000 mB of oxygen into 216 mB of liquid PTFE. Eight runs give enough for 12 ingots.
         - Electrolyze lepidolite or fluorite dust for fluorine. Look for fluorite near galena. PTFE pipes carry acids that would eat steel.
     A4100D:
       quest_desc:
         - Install a PTFE Pipe Casing in the center. Replace every Solid Machine Casing with a Chemically Inert PTFE Machine Casing. Keep one coil beside the pipe. Open K to check for exposed steel. The fully lined reactor accepts every reactor recipe and overclocks without waste.
-        - On circuit 3, feed 2,160 mB of ethylene, 7,500 mB of oxygen and 100 mB of titanium tetrachloride for 4,320 mB of polyethylene, enough for 30 ingots.
+        - On circuit 3, feed 2160 mB of ethylene, 7500 mB of oxygen and 100 mB of titanium tetrachloride for 4320 mB of polyethylene, enough for 30 ingots.
     A4100E:
       quest_desc:
         - Titanium leaves the blast furnace as a hot ingot. The vacuum freezer cools it in 144 ticks at 480 EU/t. Use two MV energy hatches or one HV hatch.
@@ -79,8 +79,8 @@ quests:
         - Build it as tall as the recipe with the most fluids needs.
     A41010:
       quest_desc:
-        - Smelt five ilmenite dust with one carbon dust to get three rutile dust. Feed all three to a reactor with two carbon dust and 4,000 mB of chlorine for 1,000 mB of titanium tetrachloride. Both steps release carbon monoxide.
-        - In a furnace with kanthal coils, two magnesium dust and 1,000 mB of the tetrachloride give a hot titanium ingot. Electrolyze the magnesium chloride to get magnesium and chlorine back.
+        - Smelt five ilmenite dust with one carbon dust to get three rutile dust. Feed all three to a reactor with two carbon dust and 4000 mB of chlorine for 1000 mB of titanium tetrachloride. Both steps release carbon monoxide.
+        - In a furnace with kanthal coils, two magnesium dust and 1000 mB of the tetrachloride give a hot titanium ingot. Electrolyze the magnesium chloride to get magnesium and chlorine back.
     A41011:
       quest_desc:
         - Two maintenance hatches, two HV robot arms, four HV circuits and a hull. It keeps a multiblock in repair by itself.
@@ -89,7 +89,7 @@ quests:
       title: Crafting on demand
       quest_desc:
         - Encode a recipe on a blank pattern, put it into the provider and set the provider against a machine or a molecular assembler. Crafting storage lets the network plan the job.
-        - Blank patterns take 1,920 EU/t in an EV assembler. At 480 EU/t, three manasteel plates make one in the HV assembler, if you have started on magic.
+        - Blank patterns take 1920 EU/t in an EV assembler. At 480 EU/t, three manasteel plates make one in the HV assembler, if you have started on magic.
     A41013:
       title: Wireless access
       quest_desc:
@@ -99,7 +99,7 @@ quests:
       title: Power over ME cable
       quest_desc:
         - Feed a generator into the ME EU Input Interface and its power travels along ME cable, without loss and across every bridge your network has. ME energy hatches and ME EU Output Interfaces take it out again.
-        - "The ME Energy Storage Array keeps a reserve. Build a tower with an odd width of 3 to 11 blocks: tower frames along the edges, tiered glass on the faces and the controller in the middle of the bottom front edge. One LV storage unit inside holds 9,216,000 EU."
+        - "The ME Energy Storage Array keeps a reserve. Build a tower with an odd width of 3 to 11 blocks: tower frames along the edges, tiered glass on the faces and the controller in the middle of the bottom front edge. One LV storage unit inside holds 9216000 EU."
     A41014:
       quest_desc:
         - Connect two endpoints to the same network. Use one with an empty hand, pick the other from the list and wait for the charge.
@@ -114,12 +114,12 @@ quests:
         - For a pit, place a chest of fill blocks against the miner and select that side as the supply. Enable automatic backfill or press Backfill later. Starting early ends the cut. Each placement uses one block from the chest. The miner works from the bottom up and skips caves and anything you’ve built.
     A41017:
       quest_desc:
-        - With a rotor holder, a turbine rotor and a dynamo hatch it makes 1,024 EU/t before the bonus of the rotor. A stronger rotor raises it further.
+        - With a rotor holder, a turbine rotor and a dynamo hatch it makes 1024 EU/t before the bonus of the rotor. A stronger rotor raises it further.
         - It returns distilled water for your boilers. Keep the space in front of the rotor clear.
     A41018:
       quest_desc:
         - Eight titanium plates make the casing. A ninth plate, two polyethylene sheets and two aluminium cables finish the hull.
-        - Extreme voltage is 2,048 V. Space is close now, and the first rocket is mostly titanium.
+        - Extreme voltage is 2048 V. Space is close now, and the first rocket is mostly titanium.
     A41019:
       quest_desc:
         - Each run makes 16 motors, pumps or other parts of one kind from the materials of twelve. The circuit number picks the part.

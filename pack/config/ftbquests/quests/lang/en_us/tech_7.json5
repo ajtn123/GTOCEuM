@@ -71,7 +71,7 @@
     "Scan the superconductor, a uranium 238 stainless steel target and then a coil block to unlock the fusion reactor. The target comes out of the physical vapor deposition machine."
   ],
   "quest.0000000000A7100C.quest_desc": [
-    "Recipes need a large charge before the first run. Every LuV energy hatch adds 10,000,000 EU to the buffer, up to 160,000,000 with 16 hatches.",
+    "Recipes need a large charge before the first run. Every LuV energy hatch adds 10 million EU to the buffer, up to 160 million with 16 hatches.",
     "Start with helium plasma from deuterium and tritium, then make europium and duranium. Keep the ring fed, since it loses its heat while idle and has to charge again."
   ],
   "quest.0000000000A7100F.title": "The chemical plant",

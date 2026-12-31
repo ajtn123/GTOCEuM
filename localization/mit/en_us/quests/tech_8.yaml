@@ -6,7 +6,7 @@ quests:
     A81001:
       quest_desc:
         - Osmiridium parts, a magnetic samarium rod, 64 fine europium wires and two vanadium gallium cables. The line also drinks 576 mB of liquid MAR-M200 steel now.
-        - Each motor takes 30 seconds at 122,880 EU/t. Two LuV energy hatches allow recipes one tier higher, so you can start before you own a ZPM hatch.
+        - Each motor takes 30 seconds at 122880 EU/t. Two LuV energy hatches allow recipes one tier higher, so you can start before you own a ZPM hatch.
     A81002:
       title: ZPM components
       quest_desc:
@@ -20,7 +20,7 @@ quests:
       title: Thinking power
       quest_desc:
         - From here on research costs computation, counted in CWU. The HPCA produces it with nine component slots.
-        - Four computation components give 16 CWU/t and need the cooling of four active coolers. Feed the array with PCB coolant and up to 153,600 EU/t, and keep the ninth slot for the next step.
+        - Four computation components give 16 CWU/t and need the cooling of four active coolers. Feed the array with PCB coolant and up to 153600 EU/t, and keep the ninth slot for the next step.
     A81006:
       title: The Sample Analysis Station
       quest_desc:
@@ -38,20 +38,20 @@ quests:
     A81008:
       title: UV circuits
       quest_desc:
-        - Scan a crystal supercomputer first. That leaves 12,287 CWU, less than a minute of work for the center.
-        - Each mainframe takes two supercomputers, 32 RAM chips, two HPIC chips and 1,000 mB of neon plasma. Fuse boron plasma with calcium plasma for the neon.
+        - Scan a crystal supercomputer first. That leaves 12287 CWU, less than a minute of work for the center.
+        - Each mainframe takes two supercomputers, 32 RAM chips, two HPIC chips and 1000 mB of neon plasma. Fuse boron plasma with calcium plasma for the neon.
     A81009:
       title: A longer study
       quest_desc:
         - The generator takes two emitters, a quantum star and 128 fine uranium rhodium dinaquadide wires.
-        - Scanning it saves four fifths of the work for the UV components. The other 307,199 CWU keep a 16 CWU/t center busy for 16 minutes.
+        - Scanning it saves four fifths of the work for the UV components. The other 307199 CWU keep a 16 CWU/t center busy for 16 minutes.
     A8100B:
       quest_desc:
-        - Each hatch takes two UHPIC chips, a ZPM pump, a 30K coolant cell, two voltage coils and 8,000 mB of sodium potassium.
+        - Each hatch takes two UHPIC chips, a ZPM pump, a 30K coolant cell, two voltage coils and 8000 mB of sodium potassium.
     A8100C:
       quest_desc:
-        - 2x trinium wire on mica and enriched naquadah foil, bound with liquid naquadah at 122,880 EU/t.
-        - They reach 9,001 K. Naquadria needs 9,000.
+        - 2x trinium wire on mica and enriched naquadah foil, bound with liquid naquadah at 122880 EU/t.
+        - They reach 9001 K. Naquadria needs 9000.
     A8100D:
       quest_desc:
         - The waste from your enriched naquadah line still holds naquadria. Distill it, turn the solution into naquadria sulfate and reduce that with hydrogen in the blast furnace.
@@ -64,17 +64,17 @@ quests:
     A8101E:
       title: Special ceramics
       quest_desc:
-        - The reaction furnace turns titanium dust and nitrogen into titanium nitride ceramic dust. The isostatic press forms nine of it into a blank with 1,000 mB of epoxy, and the sintering furnace fires the blank.
-        - A forge hammer at 7,680 EU/t breaks each block into four dust, and an extruder makes one plate from two. Every coil of the next fusion ring takes two plates and a High Calculation Workstation.
+        - The reaction furnace turns titanium dust and nitrogen into titanium nitride ceramic dust. The isostatic press forms nine of it into a blank with 1000 mB of epoxy, and the sintering furnace fires the blank.
+        - A forge hammer at 7680 EU/t breaks each block into four dust, and an extruder makes one plate from two. Every coil of the next fusion ring takes two plates and a High Calculation Workstation.
     A8100E:
       title: A bigger ring
       quest_desc:
         - The precision assembler makes the coils in a cleanroom. The controller takes 16 UV circuits, 16 LuV field generators and 96 UHPIC chips.
-        - Every ZPM hatch adds 20,000,000 EU to the starting charge, so 16 of them store 320,000,000.
+        - Every ZPM hatch adds 20000000 EU to the starting charge, so 16 of them store 320000000.
     A81010:
       title: Metals from the second ring
       quest_desc:
-        - Titanium and duranium fuse into tritanium, arsenic and ruthenium into darmstadtium. Both want a charge of 200,000,000 EU, more than the first reactor can hold.
+        - Titanium and duranium fuse into tritanium, arsenic and ruthenium into darmstadtium. Both want a charge of 200000000 EU, more than the first reactor can hold.
     A8101C:
       quest_desc:
         - Each one takes a basic component, four UV circuits and a ZPM field generator and gives 16 CWU/t.
@@ -90,7 +90,7 @@ quests:
       title: Wet ore processing
       quest_desc:
         - Scan an IV macerator to unlock both machines. Grind ore with soapstone or aluminium balls, float the ground ore into froth and dry it in the Vacuum Drying Furnace. For enriched naquadah froth, feed the mill 16 raw naquadah or 16 naquadah ore blocks.
-        - 4,000 mB of platinum froth give 64 platinum and 32 each of iridium, osmium and palladium, without the long acid chain.
+        - 4000 mB of platinum froth give 64 platinum and 32 each of iridium, osmium and palladium, without the long acid chain.
     A81015:
       title: Regional Mining Controller
       quest_desc:
@@ -99,7 +99,7 @@ quests:
     A8100A:
       title: Room for bigger samples
       quest_desc:
-        - The first crystal holds 4,096 bytes, this one 131,072. A single mechanics point takes 1,024 bytes and a biology point 4,096, so you will need the space.
+        - The first crystal holds 4096 bytes, this one 131072. A single mechanics point takes 1024 bytes and a biology point 4096, so you will need the space.
         - Build a second ZPM scanner when you can. Two of them are merged into the first UV scanner.
     A81016:
       title: Worlds past Jupiter
@@ -114,7 +114,7 @@ quests:
     A81018:
       quest_desc:
         - "Fill a rod with one element and add a pinch of the next heavier one: a uranium 238 rod with one neptunium dust comes back with nine. Start the pile with a neutron source, let iridium reflectors raise the flux and use graphite to lower it."
-        - More flux means faster work and more heat. At 2,098 K the run is lost, so cool it with distilled water, liquid nitrogen or, best of all, liquid helium.
+        - More flux means faster work and more heat. At 2098 K the run is lost, so cool it with distilled water, liquid nitrogen or, best of all, liquid helium.
     A81019:
       title: Living material
       quest_desc:
@@ -123,7 +123,7 @@ quests:
     A8101A:
       title: Wetware
       quest_desc:
-        - A neuro processing unit is 16 stem cells on a wetware board, kept alive by 250 mB of medium. It costs 80,000 EU/t.
+        - A neuro processing unit is 16 stem cells on a wetware board, kept alive by 250 mB of medium. It costs 80000 EU/t.
         - Together with a crystal CPU and a nano CPU chip it becomes two LuV circuits. The bigger wetware machines wait for research in the next chapter.
     A8101B:
       quest_desc:
@@ -132,4 +132,4 @@ quests:
     A8101D:
       quest_desc:
         - Nine darmstadtium plates, two yttrium barium cuprate cables and two PBI sheets.
-        - UV is 524,288 V, enough to build an elevator into space.
+        - UV is 524288 V, enough to build an elevator into space.

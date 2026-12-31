@@ -66,11 +66,11 @@
   "quest.0000000000A8100E.title": "A bigger ring",
   "quest.0000000000A8100E.quest_desc": [
     "The precision assembler makes the coils in a cleanroom. The controller takes 16 UV circuits, 16 LuV field generators and 96 UHPIC chips.",
-    "Every ZPM hatch adds 20,000,000 EU to the starting charge, so 16 of them store 320,000,000."
+    "Every ZPM hatch adds 20 million EU to the starting charge, so 16 of them store 320 million."
   ],
   "quest.0000000000A81010.title": "Metals from the second ring",
   "quest.0000000000A81010.quest_desc": [
-    "Titanium and duranium fuse into tritanium, arsenic and ruthenium into darmstadtium. Both want a charge of 200,000,000 EU, more than the first reactor can hold."
+    "Titanium and duranium fuse into tritanium, arsenic and ruthenium into darmstadtium. Both want a charge of 200 million EU, more than the first reactor can hold."
   ],
   "quest.0000000000A8101C.quest_desc": [
     "Each one takes a basic component, four UV circuits and a ZPM field generator and gives 16 CWU/t.",

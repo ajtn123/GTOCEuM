@@ -20,7 +20,7 @@ quests:
         - Drop furnace fuel near an Endoflame. Bind it to a Mana Spreader with the Wand of the Forest and aim the spreader at a pool.
     B11005:
       quest_desc:
-        - Drop items into a filled Mana Pool to infuse them. The pool also powers machines later in this chapter. With a Dimension Catalyst beneath the pool, one iron ingot and 2,000 mana yield one Nether Quartz.
+        - Drop items into a filled Mana Pool to infuse them. The pool also powers machines later in this chapter. With a Dimension Catalyst beneath the pool, one iron ingot and 2000 mana yield one Nether Quartz.
     B11006:
       title: Infused materials
       quest_desc:
@@ -75,7 +75,7 @@ quests:
         - It makes Runerock, Thaumium and other alloys that the native blocks do not.
     B11012:
       quest_desc:
-        - The cauldron needs a Heat Hatch. Lava reaches 1,300 K in an Advanced Heat Hatch, which is enough for Herbs. Molten metals go higher.
+        - The cauldron needs a Heat Hatch. Lava reaches 1300 K in an Advanced Heat Hatch, which is enough for Herbs. Molten metals go higher.
     B11013:
       quest_desc:
-        - Set circuit 5 and supply a Runerock Plate, Thaumium, White Wax, Infused Gold and Herbs. Each ingot takes 10,000 mana.
+        - Set circuit 5 and supply a Runerock Plate, Thaumium, White Wax, Infused Gold and Herbs. Each ingot takes 10000 mana.

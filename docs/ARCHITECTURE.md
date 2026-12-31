@@ -6,7 +6,7 @@
 | `mods/` | Forks and add-ons as submodules, each with its own build |
 | `resources/pastoral-compat/` | The resource pack with textures for the pack's mods, a submodule |
 | `pack/` | The packwiz pack: pinned mods, settings and quests |
-| `localization/` | All texts as YAML, and the language files made from them |
+| `localization/` | Our texts as YAML, also those for the mods in `mods/`, and the language files made from them |
 | `scripts/` | The commands behind `dev.ps1` |
 | `docs/` | [This documentation](README.md) |
 | `local/` | Ignored by Git: reference checkouts in `local/original/`, built libraries in `local/maven/`, test instances and logs |

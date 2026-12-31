@@ -4,6 +4,7 @@ import re
 from zipfile import ZipFile
 
 import licenses
+from port import translations
 from workspace import CORE, MODS, ROOT, SCRIPTS, WRAPPER, gradle, logged
 
 
@@ -25,7 +26,8 @@ def build_mods(tests=False):
 
 
 def build():
-    """Builds all projects, compiles core's GameTests and checks the licenses of the JARs."""
+    """Builds all projects, compiles core's GameTests and checks the texts and the licenses of the JARs."""
+    translations.check()
     build_mods(tests=True)
     run('core', 'build', 'gameTestClasses')
     licenses.check([core_jar(), *(jar(mod) for mod in MODS if mod.side)])

@@ -2,7 +2,7 @@
 """Ports GTOCore's blocks (GTOBlocks) that need no block class of their own, with their models, loot and tags.
 
 Hermetic casings, coils and cleanroom filters use GregTech Modern 8's templates. A block without a generated model in
-GTOCore gets one of core's panel textures. The names come with `dev.ps1 port-lang`.
+GTOCore gets one of core's panel textures. The names come with `dev.ps1 port-names`.
 """
 import json
 import re

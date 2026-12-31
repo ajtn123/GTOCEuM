@@ -408,10 +408,10 @@ gtoceum_core:
         pay: Three or more of a kind from the left pay
       just_get_10_game_machine:
         _value: Merge groups of equal tiles into the next tier
-        pay: Pays game coins for points above 1,000
+        pay: Pays game coins for points above 1000
       game_2048_machine:
         _value: Slide the board to merge equal tiers
-        pay: Pays game coins for points above 2,000
+        pay: Pays game coins for points above 2000
       game_24_machine:
         _value: Make 24 from four cards. Each puzzle has an answer
         pay: Pays game coins for each 10 puzzles
@@ -419,19 +419,19 @@ gtoceum_core:
         _value: Slide the numbers into order
         pay: Pays 1 to 40 game coins, more for larger boards
       klotski_machine:
-        _value: Drag blocks out of the way of the red one. 2,000 levels
+        _value: Drag blocks out of the way of the red one. 2000 levels
         pay: Each 50 stars pay 20 game coins, or 10 in Challenge
       tetris_machine:
         _value: Stack falling pieces and fill rows
-        pay: Pays game coins for points above 1,000
+        pay: Pays game coins for points above 1000
       slidey_machine:
         _value: Drag bars so that they fall and fill rows
-        pay: Pays game coins for points above 1,000
+        pay: Pays game coins for points above 1000
       sudoku_machine:
         _value: Six difficulties and eight sets of rules
         pay: Pays game coins, more for harder puzzles
       sokoban_machine:
-        _value: Push every box onto a goal. 1,000 levels
+        _value: Push every box onto a goal. 1000 levels
         pay: Each 50 stars pay 200 game coins
       minesweeper_core:
         _value: Lays out a board on the ground. Friends can help
@@ -644,7 +644,7 @@ gtoceum_core:
         mines: Mines virtual coins with computation and pays Osmium Coins
         dearer: Each coin that your team mines takes more computation than the one before
         coolant: Uses 20 mB of PCB Coolant each second
-        energy: Uses 1,920 EU for each CWU
+        energy: Uses 1920 EU for each CWU
     creative_heat_source:
       temperature: Temperature (K)
     water_purification_plant:
@@ -675,7 +675,7 @@ gtoceum_core:
         temperature: Set temperature (K)
         gravity: Set gravity
       slot:
-        temperature: "Electric Heater: sets the temperature from 273 to 4,800 K. Without one, the hatch takes in heat through its front face"
+        temperature: "Electric Heater: sets the temperature from 273 to 4800 K. Without one, the hatch takes in heat through its front face"
         gravity: "Gravity Load Regulating Auto Maintenance Hatch: sets the gravity from 0 to 100. Without one, gravity follows the dimension"
         vacuum: "Vacuum Load Regulating Auto Maintenance Hatch: provides a tier 4 vacuum"
         cleanroom: "Cleanroom, Sterile or Absolute Clean Load Regulating Auto Maintenance Hatch: provides that cleanroom"
@@ -723,7 +723,7 @@ gtoceum_core:
         1: It waits when the resonance ingredient is missing
         2: Learns the last 10 recipes it ran. Each level shortens a recipe and runs more of it at once
         3: Finishing a recipe shifts the time and resonance factors, unless a stable operation is left
-        4: Right click with Nether Stars (5 stable operations each) or Stabilizer Cores (10,000,000 each) to put them in
+        4: Right click with Nether Stars (5 stable operations each) or Stabilizer Cores (10000000 each) to put them in
       item: "Resonance: %s × %s every %s ticks"
       fluid: "Resonance: %s mB %s every %s ticks"
       missing: Missing resonance. %s

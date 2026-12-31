@@ -15,7 +15,7 @@ gtoceum_tooltips:
   beam_semi_reflector:
     2: 空手右键一个面来选择反射方向，潜行右键以5%为单位调节反射率
   bio_oscillation_electric_stimulator:
-    4: 强度100%时，一次刺激消耗1,000组织点数；耗能为该组织标注的刺激耗能，并随强度降低而降低。空手潜行右键调节强度
+    4: 强度100%时，一次刺激消耗1000组织点数；耗能为该组织标注的刺激耗能，并随强度降低而降低。空手潜行右键调节强度
   bio_oscillation_generator:
     6: 培养液营养可用率初始为100%，每秒降低0.1%，低于设定阈值后培养液会被清空并输出对应废液。空手潜行右键调节阈值
   boss_summoner:
@@ -138,7 +138,7 @@ gtoceum_tooltips:
     extreme_electric_furnace:
       2: 从矿石熔炼到合金制备，电能热转化效率突破99.9%
   thermodynamic_analysis_platform_machine:
-    11: 分析期间，热力学分析平台消耗§f122,880 EU/t§r
+    11: 分析期间，热力学分析平台消耗§f122880 EU/t§r
   vault:
     2: 使用一个保险库仓连接ME网络来存取内部资源
   vault_hatch:
@@ -148,7 +148,7 @@ gtoceum_tooltips:
     4:
   void_fluid_drilling_rig:
     1: 在输入总线中放入维度数据来设置钻取维度
-    2: 需要ZPM电压，最低122,880 EU/t的功率
+    2: 需要ZPM电压，最低122880 EU/t的功率
     4:
   wireless_dimension_repeater:
     1: 显示所连接ME网络的储能与能量流动

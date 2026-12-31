@@ -191,7 +191,7 @@ def port():
         path = f'pattern/bio_oscillation_generator/{name}.mbs'
         mbs.copy(GTO_RESOURCES / path, RESOURCES / 'gtoceum_core' / path)
     wording = tooltips.Wording(ROOT / 'localization' / tooltips.NAMESPACE,
-                               translations.tooltip_changes(translations.load()[1]))
+                               translations.tooltip_changes(translations.load()[1][translations.CORE]))
     files = converted(wording)
     compile_and_leave_out(files, blame)
     prune_tooltips(files)

@@ -4,7 +4,7 @@ Rules for adding files and publishing builds. The [notices](../NOTICE.md) say wh
 
 ## Adding a file
 
-- **Your own work** is MIT in this repository. In a fork or add-on it has that project's license.
+- **Your own work** is MIT in this repository. In a fork or add-on it has that project's license, also the texts that `port-lang` copies there.
 - **Source files** start with an SPDX header. `check-tools` requires one in core's Java files.
 - **Files ported from GTOCore** keep GTOCore's license. The header names the source file and revision, GTO's Required Notice, the license and the changes. [Example](../core/src/main/java/dev/gtoceum/core/api/machine/part/IRadiationHatch.java)
 - **Files without comments**, such as JSON, need a row in the notices that covers their folder.

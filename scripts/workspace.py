@@ -24,6 +24,7 @@ WRAPPER = 'gradlew.bat' if os.name == 'nt' else 'gradlew'
 
 class Mod(NamedTuple):
     path: str
+    id: str
     jar: str  # In build/libs. Its sources, Javadoc and raw JARs do not count.
     side: str = 'both'  # Where the pack needs it.
     published: bool = False  # Goes to local/maven, because other projects compile against it.
@@ -33,18 +34,18 @@ class Mod(NamedTuple):
 
 # The mods that are submodules, in the order they are built.
 MODS = [
-    Mod('mods/modularui', 'modularui-*.jar', side='', published=True),  # Is inside GregTech Modern's JAR.
-    Mod('mods/gregtech-modern', 'gtceu-26.1.2-*.jar', published=True),
-    Mod('mods/gregtech-chemistry', 'gregtech-chemistry-*.jar', tested=True),
-    Mod('mods/gregtech-mineralogy', 'gregtech-mineralogy-*.jar', tested=True),
-    Mod('mods/applied-energistics-2', 'appliedenergistics2-*-gto.jar', published=True,
+    Mod('mods/modularui', 'modularui', 'modularui-*.jar', side='', published=True),  # Is inside GregTech Modern's JAR.
+    Mod('mods/gregtech-modern', 'gtceu', 'gtceu-26.1.2-*.jar', published=True),
+    Mod('mods/gregtech-chemistry', 'gregtech_chemistry', 'gregtech-chemistry-*.jar', tested=True),
+    Mod('mods/gregtech-mineralogy', 'gregtech_mineralogy', 'gregtech-mineralogy-*.jar', tested=True),
+    Mod('mods/applied-energistics-2', 'ae2', 'appliedenergistics2-*-gto.jar', published=True,
         replaces='applied-energistics-2.pw.toml'),
     # Ars Meteorites reads Ars Nouveau's shaded JAR, which publishing also builds.
-    Mod('mods/ars-nouveau', 'ars_nouveau-26.1.2-*-gto.jar', published=True),
-    Mod('mods/cozyui-modern', 'cozyui-modern-26.1.2-*.jar', side='client', tested=True),
-    Mod('mods/betterp2p', 'betterp2p-*.jar'),
-    Mod('mods/ars-meteorites', 'arsmeteorites-26.1.2-*.jar'),
-    Mod('mods/stellaris-far-orbits', 'stellaris-far-orbits-*.jar'),
+    Mod('mods/ars-nouveau', 'ars_nouveau', 'ars_nouveau-26.1.2-*-gto.jar', published=True),
+    Mod('mods/cozyui-modern', 'cozyui_modern', 'cozyui-modern-26.1.2-*.jar', side='client', tested=True),
+    Mod('mods/betterp2p', 'betterp2p', 'betterp2p-*.jar'),
+    Mod('mods/ars-meteorites', 'arsmeteorites', 'arsmeteorites-26.1.2-*.jar'),
+    Mod('mods/stellaris-far-orbits', 'stellaris_far_orbits', 'stellaris-far-orbits-*.jar'),
 ]
 
 

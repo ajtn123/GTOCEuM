@@ -2,7 +2,7 @@
 """Runs the converters in the order in which they need each other's results."""
 from importlib import import_module
 
-from port import language, machine_models, translations
+from port import machine_models, names, translations
 from port.common import GTO_JAVA, GTOCORE
 from status import port_diff
 
@@ -21,18 +21,22 @@ STEPS = {
 
 
 def port(steps=()):
-    """Runs the steps and then the language files, and shows what changed in the ported content."""
+    """Runs the steps, saves GTOCore's names of the ported content, converts the texts and shows what changed."""
     if not GTO_JAVA.is_dir():
         raise ValueError(f'No GTOCore checkout in {GTOCORE}. `.\\dev.ps1 refs` shows where it belongs.')
-    if not steps:  # port-lang also refreshes the Mineralogy chapter from the installed catalog.
-        from port import mineralogy
-        if (mineralogy.CATALOG / 'minerals.json').exists():
-            from port import mineralogy_quests
-            mineralogy_quests.port()
-    translations.port()
     for step in steps:
         import_module(f'port.{step}').port()
         if step == 'machines':
             machine_models.port()
-    language.port()
+    names.port()
+    translations.port()
     return port_diff()
+
+
+def port_lang():
+    """Converts the texts, after it has refreshed the Mineralogy chapter from the catalog in the submodule."""
+    from port import mineralogy
+    if (mineralogy.CATALOG / 'minerals.json').exists():
+        from port import mineralogy_quests
+        mineralogy_quests.port()
+    translations.port()

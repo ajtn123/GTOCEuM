@@ -19,7 +19,7 @@
   ],
   "quest.0000000000AA101E.title": "Particle smasher",
   "quest.0000000000AA101E.quest_desc": [
-    "Collide curium with helium plasma to make einsteinium, then fuse that with sodium in the MK III ring for orichalcum plasma. The ring needs 600,000,000 EU to start it.",
+    "Collide curium with helium plasma to make einsteinium, then fuse that with sodium in the MK III ring for orichalcum plasma. The ring needs 600 million EU to start it.",
     "Research takes 768 material points and a scan of a ZPM field generator. The same collider makes mendelevium and bohrium for the next tier."
   ],
   "quest.0000000000AA100C.title": "Laboratory in orbit",
@@ -30,7 +30,7 @@
   "quest.0000000000AA1011.title": "Space mining and drilling",
   "quest.0000000000AA1011.quest_desc": [
     "Leave 16 reusable MK I drones in the module and add rocket fuel. In mining mode, set circuit 14 for 20 Alien Algae ore. Your team can receive one mining shipment every 6,000 game ticks, about five minutes at full speed. All elevators share this limit.",
-    "In drilling mode, 10,000 mB of rocket fuel returns 1,000,000 mB of gas. Choose circuit 1 for hydrogen, 10 for fluorine or 12 for oxygen. Drilling runs independently of mining shipments."
+    "In drilling mode, 10,000 mB of rocket fuel returns 1 million mB of gas. Choose circuit 1 for hydrogen, 10 for fluorine or 12 for oxygen. Drilling runs independently of mining shipments."
   ],
   "quest.0000000000AA1022.title": "Seaweed from Tau Ceti",
   "quest.0000000000AA1022.quest_desc": [
@@ -113,7 +113,7 @@
   "quest.0000000000AA100A.title": "Nearly a billion",
   "quest.0000000000AA100A.quest_desc": [
     "Scan your UV fusion computer and 983,039 CWU remain. The MK IV takes 16 UEV circuits, four advanced fusion coils, eight 30K space coolant cells and 16 UV field generators.",
-    "Each UHV hatch stores 80,000,000 EU. Lemurite needs 960,000,000 to start, so install at least 12."
+    "Each UHV hatch stores 80 million EU. Lemurite needs 960 million to start, so install at least 12."
   ],
   "quest.0000000000AA1017.title": "A mirror maze",
   "quest.0000000000AA1017.quest_desc": [

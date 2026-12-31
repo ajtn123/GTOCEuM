@@ -52,7 +52,7 @@
   ],
   "quest.0000000000AC100A.quest_desc": [
     "Vaporize bedrockium with xenon, then wash, spin and heat it into bedrock gas. The gas opens up stone residue, and its metal ends in dusty liquid helium-3. Each taranium dust costs four bedrockium dusts.",
-    "Fuse the refined helium-3 with hydrogen. It takes 1,200,000,000 EU to start, so give a MK IV reactor all 16 energy hatches. Ferment the condensed helium with activated carbon in your best fermenter, because the recipe lasts 200,000 ticks at 2 EU/t."
+    "Fuse the refined helium-3 with hydrogen. It takes 1.2 billion EU to start, so give a MK IV reactor all 16 energy hatches. Ferment the condensed helium with activated carbon in your best fermenter, because the recipe lasts 200,000 ticks at 2 EU/t."
   ],
   "quest.0000000000AC100D.quest_desc": [
     "Infuscolium parts, a long attuned tengam rod, 128 fine adamantine wires, two amprosium cables and 1,152 mB each of taranium and super mutated solder.",
@@ -80,11 +80,11 @@
   "quest.0000000000AC1013.title": "Fusion MK V",
   "quest.0000000000AC1013.quest_desc": [
     "Scan the MK IV computer and only 3,932,159 CWU remain. It takes no points.",
-    "The controller needs 16 UIV circuits, 16 UHV field generators and eight unstable stars. Every energy hatch now stores 160,000,000 EU, twice as much as before."
+    "The controller needs 16 UIV circuits, 16 UHV field generators and eight unstable stars. Every energy hatch now stores 160 million EU, twice as much as before."
   ],
   "quest.0000000000AC1014.quest_desc": [
     "React adamantine dust with bedrock gas and hydrochloric acid. The unstable vibranium settles when you fuse it with liquid adamantium.",
-    "It takes 1,800,000,000 EU to start, so fit the MK V reactor with at least 12 energy hatches. Condense the plasma and cast it."
+    "It takes 1.8 billion EU to start, so fit the MK V reactor with at least 12 energy hatches. Condense the plasma and cast it."
   ],
   "quest.0000000000AC1015.title": "Bending time",
   "quest.0000000000AC1015.quest_desc": [
@@ -127,7 +127,7 @@
   "quest.0000000000AC101E.title": "A sip of atmosphere",
   "quest.0000000000AC101E.quest_desc": [
     "Build it on a space station and it draws 256,000 mB of the air of the planet below every two seconds. With a vacuum freezer in the input bus the air arrives liquid.",
-    "The Rocket Assembler builds it around a tier 7 drive at 4,190,000 EU/t. Research takes 2,048 interstellar and 108 mechanics points."
+    "The Rocket Assembler builds it around a tier 7 drive at 4.19 million EU/t. Research takes 2,048 interstellar and 108 mechanics points."
   ],
   "quest.0000000000AC101F.title": "The first swarm",
   "quest.0000000000AC101F.quest_desc": [

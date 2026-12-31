@@ -142,7 +142,7 @@ gtoceum_core:
     mana_station: Runs on Botania mana instead of energy and does not overclock
     elven_portal:
       0: Trades with the elves for the mana a portal takes. Batches above one stack need the Elf Exchange
-      1: In place of the Elven Gateway Core in its frame, opens a gate to Alfheim for 200,000 mana and 500 mana each tick
+      1: In place of the Elven Gateway Core in its frame, opens a gate to Alfheim for 200000 mana and 500 mana each tick
       2: Also draws on Mana Pools under Natura Pylons within 5 blocks. Sneak and use an empty hand to check the gate
     mana_generator: Converts 1 EU into 1 mana
     primitive_magic_energy: Converts 1 mana into 1 EU while enabled with an End Crystal above
@@ -151,9 +151,9 @@ gtoceum_core:
     any: Any purity
     exclude: Exclude matches
   jei:
-    spacetime_power: Fit the Large Crystallization Chamber (gtceu:large_autoclave) with a 16 A OpV energy hatch and a standard OpV energy hatch. The second hatch raises the recipe tier to MAX. Supply 8,053,063,680 EU/t.
-    eternity_power: Fit the Large Chemical Bath with a 16 A OpV energy hatch and a standard OpV energy hatch. Both are needed for MAX at 8,053,063,680 EU/t. The first eternity dust also needs an Infinity Singularity.
-    singularity_power: Fit a 64 A OpV ME Energy Hatch and a standard OpV energy hatch on the Quantum Force Transformer. The second hatch raises the recipe tier to MAX. Supply 32,212,254,720 EU/t.
+    spacetime_power: Fit the Large Crystallization Chamber (gtceu:large_autoclave) with a 16 A OpV energy hatch and a standard OpV energy hatch. The second hatch raises the recipe tier to MAX. Supply 8053063680 EU/t.
+    eternity_power: Fit the Large Chemical Bath with a 16 A OpV energy hatch and a standard OpV energy hatch. Both are needed for MAX at 8053063680 EU/t. The first eternity dust also needs an Infinity Singularity.
+    singularity_power: Fit a 64 A OpV ME Energy Hatch and a standard OpV energy hatch on the Quantum Force Transformer. The second hatch raises the recipe tier to MAX. Supply 32212254720 EU/t.
     hot_ingot_power: The Vacuum Freezer needs only 120 EU/t. Follow the hot ingot back to its raw materials for the high-current steps. One OpV hatch alone cannot unlock MAX recipes.
     research: Technology research
     tree: View team research
@@ -212,7 +212,7 @@ gtoceum_core:
     air_vent: Collects 200 mB of local air each second while this face is unobstructed.
     heat_interface: Connect this face to a heater or heat pipe. Capacity increases with machine tier.
     heat_detector_cover: Outputs a redstone signal from stored heat. Use a screwdriver to invert it.
-    steam_pump: Transfers up to 1,000,000 mB/t of steam. Other fluids stay in the tank.
+    steam_pump: Transfers up to 1000000 mB/t of steam. Other fluids stay in the tank.
     grass_harvester: Use on grass, ferns or seagrass to harvest seeds and occasional vegetables.
   multiblock:
     industrial_flotation_cell:
@@ -416,7 +416,7 @@ gtoceum_core:
     hazard: Unsafe destination. Check your suit, oxygen and environmental protection.
   upgrade:
     amplifier: Up to %s× speed at proportionally higher EU/t. One per electric machine.
-    levels: Requires level 10. Each use spends up to 30,970 XP.
+    levels: Requires level 10. Each use spends up to 30970 XP.
     result: Duration %s%% • EU/t %s%%
   slaughter:
     filter: Skip drops with custom data
@@ -452,7 +452,7 @@ gtoceum_core:
       allow: Allow
       deny: Deny
       hint: Click to add · Shift to replace · Ctrl to copy
-      limit: This filter would exceed 1,024 characters.
+      limit: This filter would exceed 1024 characters.
       empty: No matching tags
     preferences:
       empty: No matching rows
@@ -548,7 +548,7 @@ gtoceum_core:
       desc: Higher values receive multiblock outputs first
   heat:
     below: Thermal contact below %s K
-    cracker: Keep at least 1,000 mB at %s K or hotter in the thermal contact.
+    cracker: Keep at least 1000 mB at %s K or hotter in the thermal contact.
     minimum: Thermal contact or coil at least %s K
   line:
     center: Encapsulator address saved
@@ -631,7 +631,7 @@ gtoceum_core:
     gas: Circuit %s — %s mB of %s
     hazard_help: Wear a sealed suit. Saturn Ring needs powered NanoMuscle or QuarkTech chest armor. The Solar Surface and its orbit require powered QuarkTech.
     hazard_ring: Ring radiation! Seal your suit and power a NanoMuscle or QuarkTech chestplate (512 EU/s).
-    hazard_solar: Solar exposure! Seal your suit and power a QuarkTech chestplate (2,048 EU/s).
+    hazard_solar: Solar exposure! Seal your suit and power a QuarkTech chestplate (2048 EU/s).
     hazard_temperature: Extreme temperature! Seal your suit or enter a pressurized room.
     lift: Requires a running elevator with a tier %s power module or better
     mana_pool: Place a Mana Pool with free space two blocks below the controller
@@ -639,7 +639,7 @@ gtoceum_core:
     map_crew: Installed drive  T%s
     map_equipped: Drive and modules ready
     map_home: Home world
-    map_launch: Scan satellite, blank chip and 16,000 mB of %s. Scan the returned chip.
+    map_launch: Scan satellite, blank chip and 16000 mB of %s. Scan the returned chip.
     map_no_quests: See /gto_research tree for prerequisites.
     map_power: Full sphere  %s CWU/t
     map_progression: Space research
@@ -648,7 +648,7 @@ gtoceum_core:
     map_research_pending: ○ %s
     map_ring: Sealed suit + NanoMuscle or QuarkTech chest (512 EU/s)
     map_seal: Carry a sealed suit and oxygen.
-    map_solar_suit: Sealed suit + QuarkTech chest (2,048 EU/s)
+    map_solar_suit: Sealed suit + QuarkTech chest (2048 EU/s)
     map_survey: Survey circuit %s  ·  T%s drive
     map_team: Team surveys  %s / %s
     module: Requires %s

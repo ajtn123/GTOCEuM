@@ -15,29 +15,29 @@ quests:
     A6101C:
       title: An IV workshop
       quest_desc:
-        - Each takes two IV circuits. The assembler makes coils and superconducting wire at 7,680 EU/t.
+        - Each takes two IV circuits. The assembler makes coils and superconducting wire at 7680 EU/t.
         - The cutter needs a tungsten carbide blade and slices HPIC wafers. The spooler winds the voltage coils of IV energy hatches.
     A61003:
       quest_desc:
-        - A nether star and 1,250 mB of radon in an orbital chemical bath. Each star takes 921,600 EU, so bring more than one battery.
+        - A nether star and 1250 mB of radon in an orbital chemical bath. Each star takes 921600 EU, so bring more than one battery.
         - IV emitters, sensors and field generators all use one.
     A61004:
       title: IV emitters and sensors
       quest_desc:
-        - Both need iridium rods. Iridium smelts at 4,500 K, exactly what RTM alloy coils allow, and draws 7,680 EU/t.
+        - Both need iridium rods. Iridium smelts at 4500 K, exactly what RTM alloy coils allow, and draws 7680 EU/t.
     A61005:
       quest_desc:
-        - High-speed steel wire on tungsten carbide foil and mica, bound with 144 mB of liquid tungsten at 7,680 EU/t.
-        - The limit rises to 5,400 K. High-speed steel S and naquadah smelt at 5,000 K, the superconductor of IV field generators at 5,200 K.
+        - High-speed steel wire on tungsten carbide foil and mica, bound with 144 mB of liquid tungsten at 7680 EU/t.
+        - The limit rises to 5400 K. High-speed steel S and naquadah smelt at 5000 K, the superconductor of IV field generators at 5200 K.
     A61006:
       quest_desc:
-        - A quantum star, two double tungsten steel plates, two IV circuits and four 4x samarium iron arsenic oxide wires. That superconductor smelts at 5,200 K and cools in liquid helium.
+        - A quantum star, two double tungsten steel plates, two IV circuits and four 4x samarium iron arsenic oxide wires. That superconductor smelts at 5200 K and cools in liquid helium.
         - Keep one of the two. Scanning it opens the first recipes of the assembly line.
     A6101B:
       title: IV circuit assembler
       quest_desc:
-        - Quantum processors need 2,400 EU/t, so this tier also starts with its circuit assembler. It takes an IV emitter and two LuV circuits.
-        - Build those two as nanoprocessor mainframes. The cleanroom makes one at 1,920 EU/t from two supercomputers, two aluminium frames, 16 inductors, 32 capacitors and 16 RAM chips.
+        - Quantum processors need 2400 EU/t, so this tier also starts with its circuit assembler. It takes an IV emitter and two LuV circuits.
+        - Build those two as nanoprocessor mainframes. The cleanroom makes one at 1920 EU/t from two supercomputers, two aluminium frames, 16 inductors, 32 capacitors and 16 RAM chips.
     A6101D:
       quest_desc:
         - The more data a sample holds, the more power its scan takes. Everything you study in this chapter needs an IV scanner.
@@ -45,7 +45,7 @@ quests:
     A61007:
       quest_desc:
         - Grow a qubit wafer from a nano CPU wafer, two quantum eyes and 288 mB of gallium arsenide, and cut it into four chips.
-        - The board is fiber-reinforced now and is etched in the cleanroom. Each craft at 2,400 EU/t makes two EV circuits.
+        - The board is fiber-reinforced now and is etched in the cleanroom. Each craft at 2400 EU/t makes two EV circuits.
     A61008:
       quest_desc:
         - Two assemblies, eight diodes, four NOR chips, 16 RAM chips and 32 fine platinum wires. It is a LuV circuit and replaces the nanoprocessor mainframe.
@@ -53,17 +53,17 @@ quests:
     A61009:
       title: IV energy hatches
       quest_desc:
-        - An HPIC wafer grows from an MPIC wafer with indium gallium phosphide and vanadium gallium. Cut it at 7,680 EU/t into two chips. The coil is fine iridium wire.
-        - Two IV hatches carry the 30,720 EU/t that every LuV component asks for.
+        - An HPIC wafer grows from an MPIC wafer with indium gallium phosphide and vanadium gallium. Cut it at 7680 EU/t into two chips. The coil is fine iridium wire.
+        - Two IV hatches carry the 30720 EU/t that every LuV component asks for.
     A6100A:
       quest_desc:
-        - Diaminobenzidine and diphenyl isophthalate react at 7,680 EU/t into 1,008 mB of PBI and return their phenol. Both start with benzene, and the first also needs ammonia.
+        - Diaminobenzidine and diphenyl isophthalate react at 7680 EU/t into 1008 mB of PBI and return their phenol. Both start with benzene, and the first also needs ammonia.
         - It is the plastic of advanced surface-mounted parts and of the pipes that carry the worst acids.
     A6100B:
       title: Smaller parts, faster circuits
       quest_desc:
         - One advanced part does the work of four, and circuits made with them take half the time.
-        - The assembler needs 3,840 EU/t. Move your processors over one at a time and keep the old lines for the lower tiers.
+        - The assembler needs 3840 EU/t. Move your processors over one at a time and keep the old lines for the lower tiers.
     A6100C:
       title: The assembly line
       quest_desc:
@@ -81,7 +81,7 @@ quests:
         - Scan each new machine once as you build it. Repeats of the same material earn only a sixteenth.
     A6100F:
       quest_desc:
-        - The End has naquadah ore. Smelt the dust at 5,000 K and 7,680 EU/t, and cool each ingot in 500 mB of liquid helium. Half of the helium comes back.
+        - The End has naquadah ore. Smelt the dust at 5000 K and 7680 EU/t, and cool each ingot in 500 mB of liquid helium. Half of the helium comes back.
         - Naquadah wafers yield 4 MPIC wafers each, and the next coils are made of it.
     A61010:
       quest_desc:
@@ -107,7 +107,7 @@ quests:
     A61015:
       title: Ceres
       quest_desc:
-        - Four EV sensors, four EV field generators and 16 dense desh plates, assembled at 7,680 EU/t. The fuel is monomethylhydrazine with nitric acid.
+        - Four EV sensors, four EV field generators and 16 dense desh plates, assembled at 7680 EU/t. The fuel is monomethylhydrazine with nitric acid.
         - Ceres has ostrum, tungsten ores and borax. Its deposits hold radon, krypton, xenon and neon, so your chemical bath never waits for radon again.
     A61016:
       title: Faster ME machines
@@ -117,16 +117,16 @@ quests:
     A61017:
       quest_desc:
         - It melts the dusts of an alloy straight into liquid, so you skip the mixer, the furnace and the extractor. The gas recipes finish sooner here too.
-        - The controller takes an EV alloy smelter and four tantalum carbide plates, smelted at 4,120 K.
+        - The controller takes an EV alloy smelter and four tantalum carbide plates, smelted at 4120 K.
     A61018:
       quest_desc:
-        - High octane gasoline or diesel gives 8,192 EU/t here. With a 4 A dynamo hatch and 80 mB of liquid oxygen a second it gives 32,768 EU/t.
+        - High octane gasoline or diesel gives 8192 EU/t here. With a 4 A dynamo hatch and 80 mB of liquid oxygen a second it gives 32768 EU/t.
         - One engine runs the whole assembly line. Reserve the other power sources for coils and fusion.
     A61019:
       quest_desc:
-        - Nine plates of rhodium-plated palladium, two niobium titanium cables and two PTFE sheets. Mix three palladium with one rhodium at 7,680 EU/t.
-        - Ludicrous voltage is 32,768 V. High-speed steel S and samarium magnets are the next materials your line will ask for.
+        - Nine plates of rhodium-plated palladium, two niobium titanium cables and two PTFE sheets. Mix three palladium with one rhodium at 7680 EU/t.
+        - Ludicrous voltage is 32768 V. High-speed steel S and samarium magnets are the next materials your line will ask for.
     A6101A:
       quest_desc:
         - Fuel components inside set how many rods burn at once, but they run hotter when they touch each other. Cooling components only count where they touch fuel.
-        - Feed it plenty of distilled water and it gives steam back. Above 1,500 K it takes damage, so watch the first run.
+        - Feed it plenty of distilled water and it gives steam back. Above 1500 K it takes damage, so watch the first run.

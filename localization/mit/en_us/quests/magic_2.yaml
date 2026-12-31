@@ -6,12 +6,12 @@ quests:
     B21001:
       title: More Gaia Spirits
       quest_desc:
-        - Put Guardian spirits into a Gaia Core. The Alchemy Cauldron turns it into an Unstable Gaia Soul at 1,600 K, hotter than lava, so put molten metal in the Advanced Heat Hatch.
+        - Put Guardian spirits into a Gaia Core. The Alchemy Cauldron turns it into an Unstable Gaia Soul at 1600 K, hotter than lava, so put molten metal in the Advanced Heat Hatch.
         - A Mana Pool Station or Mana Infuser then turns the soul into spirits.
     B21002:
       quest_desc:
         - Place the Mana-Infuser of Masterful Botany on its Shimmerrock and gold platform and supply it with sparks. It is not the GregTech multiblock of the same name.
-        - One ingot needs 1,500,000 mana.
+        - One ingot needs 1500000 mana.
     B21003:
       title: Nine realms
       quest_desc:
@@ -31,7 +31,7 @@ quests:
     B21007:
       title: Ego
       quest_desc:
-        - Charge a Nature Orb on a pedestal and sneak-use it on the beacon of the Gaia arena. It spends 200,000 energy.
+        - Charge a Nature Orb on a pedestal and sneak-use it on the beacon of the Gaia arena. It spends 200000 energy.
         - Carry only items from Minecraft, Botania and Extra Botany. Pandora's Box always holds a Hero Medal.
     B21008:
       title: Heroic metals
@@ -40,7 +40,7 @@ quests:
     B21009:
       quest_desc:
         - This station runs the elven trades on 500 mana each, without a gate.
-        - Put it in place of the core of an elven portal frame and it also opens a gate to Alfheim. Opening takes 200,000 mana and each tick 500 more. Sneak and use an empty hand to read its state, or switch it off to spend nothing.
+        - Put it in place of the core of an elven portal frame and it also opens a gate to Alfheim. Opening takes 200000 mana and each tick 500 more. Sneak and use an empty hand to read its state, or switch it off to spend nothing.
     B2100A:
       quest_desc:
         - Drink from the Gjallarhorn, then start the fight with a Gaia Spirit Ingot instead of Terrasteel. This hard Guardian drops the tablet.
@@ -69,7 +69,7 @@ quests:
         - In the Nether it barters gold with Piglins instead. Circuit 1 accepts everything, circuit 2 turns away enchanted and other special items.
     B21010:
       quest_desc:
-        - The elves ask for 32 Hero Medals, with circuit 7. One stone makes a slot enhancer, which can add a charm, necklace or ring slot for 2,000 experience points per slot you already have.
+        - The elves ask for 32 Hero Medals, with circuit 7. One stone makes a slot enhancer, which can add a charm, necklace or ring slot for 2000 experience points per slot you already have.
     B21011:
       title: Transmutation
       quest_desc:

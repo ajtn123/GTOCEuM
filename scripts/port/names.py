@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: MIT
-"""Writes core's language files, localization/gtoceum_core/{en_us,zh_cn}.json.
+"""Saves the names that core takes from GTOCore, localization/gto/{en_us,zh_cn}/names.json.
 
 GTOCore keeps its texts in code: the calls that register materials carry the Chinese names, and data/lang has
 addCNEN(key, Chinese, English) calls. The names of items, blocks, machines and recipe types come from GTOCore's
-generated language files. The YAML texts that translations.py reads win over all of them. An English material name
-follows GregTech Modern's rule (each word of the ID capitalized) unless GTOCore gives one.
+generated language files. An English material name follows GregTech Modern's rule (each word of the ID capitalized)
+unless GTOCore gives one. translations.py converts these names and the YAML texts into core's language files, so only
+this step needs the GTOCore checkout.
 
 The files hold texts of GTOCore, so they keep its license (see localization/README.md).
 """
@@ -15,11 +16,10 @@ from port import translations
 from port.chemistry import MAGICAL
 from port.common import CORE_JAVA, GTO_GENERATED, GTO_JAVA, HERE, NAMESPACE
 from port.java import string
-from workspace import ROOT, write_changed
+from workspace import write_changed
 
-OUT = ROOT / 'localization/gtoceum_core'  # Core's build packs the JSON files into its JAR.
 TEXT = r'("(?:[^"\\]|\\.)*")'
-TIERS = ['ULV', 'LV', 'MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV', 'UHV', 'UEV', 'UIV', 'UXV', 'OpV', 'MAX']
+TIERS = [*translations.TIERS]
 
 
 # GTOCore's texts -----------------------------------------------------------------------------------------------------
@@ -49,7 +49,7 @@ def spoken(name):
     return ' '.join(word.capitalize() for word in name.split('_'))
 
 
-def research(generated, templates):
+def technologies(generated):
     nodes = set(re.findall(r'ResearchNode\.register\("(\w+)"', core('api/research/ResearchBranches.java')))
     for key, texts in generated.items():
         name = key.rpartition('.')[2]
@@ -57,8 +57,6 @@ def research(generated, templates):
             yield key.replace('gtocore.', f'{NAMESPACE}.', 1), texts
         elif key.startswith('gtocore.technode.') and name in nodes:
             yield f'{NAMESPACE}.technology.{name}', texts
-            yield f'{NAMESPACE}.research.{name}', tuple(
-                template['research_requirement'].format(name=text) for template, text in zip(templates, texts))
 
 
 def materials():
@@ -142,7 +140,7 @@ def fluids(generated):
         yield f'material.{NAMESPACE}.{name}', generated.get(f'fluid.gtocore.{name}')
         yield f'block.{NAMESPACE}.{name}', generated.get(f'block.gtocore.{name}')
     for name in re.findall(r'\.register\("([a-z0-9_]+)"', core('common/data/GTOEffects.java')):
-        yield f'effect.{NAMESPACE}.{name}', generated[f'effect.gtocore.{name}']
+        yield f'effect.{NAMESPACE}.{name}', generated.get(f'effect.gtocore.{name}')
 
 
 def recipe_types(generated):
@@ -152,32 +150,22 @@ def recipe_types(generated):
         yield f'recipe_type.{NAMESPACE}.{name}', generated.get(f'gtceu.{name}')
 
 
+def registered():
+    """The names of what core registers. This needs no GTOCore checkout."""
+    return {key for names in (materials(), items({}), blocks({}), machines({}), fluids({}), recipe_types({}))
+            for key, _ in names}
+
+
 def port():
-    templates, own = ([data[language] for language in translations.LANGUAGES] for data in translations.load())
-    if any('{name}' not in template['research_requirement'] for template in templates):
-        raise ValueError('research_requirement needs {name}')
-    english, chinese = map(translations.core_texts, own)
-    own = {key: (text, chinese[key]) for key, text in english.items()}
     generated = generated_texts()
     texts = generated | written_texts()
     names = {}
-    for entries in (research(generated, templates), materials(), tag_prefixes(texts),
-                    keys_in_code(texts), items(generated), blocks(generated), machines(generated), fluids(generated),
-                    recipe_types(generated)):
+    for entries in (technologies(generated), materials(), tag_prefixes(texts), keys_in_code(texts), items(generated),
+                    blocks(generated), machines(generated), fluids(generated), recipe_types(generated)):
         for key, pair in entries:
-            if pair:
-                names.setdefault(key, pair)
-            elif key not in own and key not in names:
-                raise ValueError(f'GTOCore has no name for {key}. Write one in localization/mit/.')
-    # GTOCEuM calls the wireless power of GTOCore its grid.
-    for index, template in enumerate(templates):
-        for key in (key for key in names if 'wireless_' in key):
-            pair = list(names[key])
-            for old, new in template['wireless_replacements'].items():
-                pair[index] = pair[index].replace(old, new)
-            names[key] = tuple(pair)
-    names = dict(sorted((names | own).items()))
+            if not names.get(key):
+                names[key] = pair
     for index, language in enumerate(translations.LANGUAGES):
-        data = {key: pair[index] for key, pair in names.items()}
-        write_changed(OUT / f'{language}.json', json.dumps(data, ensure_ascii=False, indent=2) + '\n')
-    print(f'{len(names)} names and texts of core in each language')
+        data = {key: pair[index] if pair else None for key, pair in sorted(names.items())}
+        write_changed(translations.names_file(language), json.dumps(data, ensure_ascii=False, indent=2) + '\n')
+    print(f"{len(names)} of core's names from GTOCore in each language, {list(names.values()).count(None)} without a text")

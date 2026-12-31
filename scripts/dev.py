@@ -129,7 +129,8 @@ def commands():
     with_timeout(command)
 
     port = 'port.pipeline:port'
-    cli.add('port-lang', port, 'convert the texts in localization/')
+    cli.add('port-lang', 'port.pipeline:port_lang', 'convert the texts in localization/, also for the mods in mods/')
+    cli.add('port-names', port, 'save the names that core takes from GTOCore in localization/gto/')
     command = cli.add('port-mineralogy', 'port.mineralogy:port', 'regenerate the LGPL ore catalog in Mineralogy')
     command.add_argument('--check', action='store_true', help='compare the catalog without changing any files')
     cli.add('port-all', port, 'convert Core except meteorites, leaving the separate Mineralogy catalog alone', steps=STEPS)

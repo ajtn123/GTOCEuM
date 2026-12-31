@@ -2,7 +2,7 @@
 """Ports GTOCore's items (GTOItems) that need no item class of their own, with their models and tags.
 
 Item definitions and tags are data here. GregTech's tags, which GTOCore names in its code, come from GregTech Modern
-8's CustomTags. The names come with `dev.ps1 port-lang`.
+8's CustomTags. The names come with `dev.ps1 port-names`.
 """
 import json
 import re

@@ -84,8 +84,9 @@ both addons' catalogs alone.
 | `port-machines` | Machine definitions, tooltips, structures and models. It runs core's data generation, so it needs Java. |
 | `port-recipes` | Recipes and research |
 | `port-ae` | AE2 recipes and research |
-| `port-lang` | The [YAML texts](../localization/README.md) into language files |
+| `port-names` | GTOCore's names of the ported content into `localization/gto/<language>/names.json`, then the same as `port-lang` |
 | `port-all` | All of these in order |
+| `port-lang` | The [YAML texts](../localization/README.md) into language files. It needs no GTOCore checkout. |
 | `port-meteorites` | Meteorites, after a full `verify-pack`, because it needs the pack's registries |
 
 - **Never edit a converted file.** Its header names the converter in `scripts/port/`. Rules for single recipes are in `recipe_rewrites.py`.
@@ -96,7 +97,7 @@ both addons' catalogs alone.
 
 ### Language files
 
-Texts come from the YAML in `localization/` and from GTOCore's names: materials from their builders, prefixes and tooltips from `addCNEN` calls, the rest from its generated language files. A text in the YAML wins. GTO-Translations corrects 317 English names but is not used. It would need a folder of its own.
+Texts come from the YAML in `localization/` and from GTOCore's names, which `port-names` and every converter above it save: materials from their builders, prefixes and tooltips from `addCNEN` calls, the rest from its generated language files. A text in the YAML wins. GTO-Translations corrects 317 English names but is not used. It would need a folder of its own.
 
 Machine tooltips are written inside GTOCore's Java files. `port-machines` moves them to `localization/gtoceum_tooltips/`. `localization/gto/<language>/tooltips.yaml` holds each line that must differ because the machine works differently here, and a key without text drops the line. After changing a text, `port-lang` is enough. After dropping a line or removing an entry, run `port-machines`. `verify-core gto_machine_tooltips` checks them all.
 

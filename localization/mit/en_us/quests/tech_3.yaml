@@ -9,7 +9,7 @@ quests:
         - Every MV machine takes a few of these, so keep the furnace busy with aluminium.
     A31002:
       quest_desc:
-        - It makes 128 EU/t and uses 5,120 mB of steam a second at full power, four times as much as the LV turbine. Copper cable loses 2 V per block.
+        - It makes 128 EU/t and uses 5120 mB of steam a second at full power, four times as much as the LV turbine. Copper cable loses 2 V per block.
         - An LV transformer turns one amp of MV into four amps of LV, so your old machines can share the new grid.
     A31003:
       title: MV components
@@ -52,9 +52,9 @@ quests:
         - The front and bottom of the heater give no heat, and the block in front of it must stay empty.
     A3100A:
       quest_desc:
-        - Brew plants or bio chaff into biomass. On circuit 1, the distillery turns 1,000 mB of biomass into 600 mB of ethanol.
-        - Set the MV reactor to circuit 1. Supply 1,000 mB of ethanol and 2,000 mB of sulfuric acid. Leave room for 1,000 mB of ethylene and 3,000 mB of diluted sulfuric acid.
-        - Switch to circuit 4. With the heater at 600 K or hotter, 144 mB of ethylene and 1,000 mB of oxygen make 144 mB of liquid polyethylene. Cast it in a solidifier.
+        - Brew plants or bio chaff into biomass. On circuit 1, the distillery turns 1000 mB of biomass into 600 mB of ethanol.
+        - Set the MV reactor to circuit 1. Supply 1000 mB of ethanol and 2000 mB of sulfuric acid. Leave room for 1000 mB of ethylene and 3000 mB of diluted sulfuric acid.
+        - Switch to circuit 4. With the heater at 600 K or hotter, 144 mB of ethylene and 1000 mB of oxygen make 144 mB of liquid polyethylene. Cast it in a solidifier.
         - For more throughput, build a Large Chemical Reactor with Solid Machine Casings, a Steel Pipe Casing in the center and one heating coil against the pipe. With enough power it handles up to four batches together. Check the large reactor recipes in JEI for steel compatibility.
     A3100B:
       title: Small parts
@@ -91,12 +91,12 @@ quests:
       title: ME processors
       quest_desc:
         - A laser engraver prints the circuits and keeps the press. Use a gold plate for logic, a Certus Quartz plate for calculation and a diamond plate for engineering.
-        - Smelt silicon dust in a blast furnace at 2,273 K. Make a plate from the cooled GregTech ingot, then engrave it with the Silicon Press to get Printed Silicon.
+        - Smelt silicon dust in a blast furnace at 2273 K. Make a plate from the cooled GregTech ingot, then engrave it with the Silicon Press to get Printed Silicon.
         - In the circuit assembler, one print, one printed silicon, redstone, a vacuum tube and 144 mB of soldering alloy make a processor.
     A31017:
       title: Your first ME network
       quest_desc:
-        - Set an arc generator to circuit 2. A Certus Quartz crystal, Nether Quartz, redstone dust and 1,000 mB of water make two Fluix crystals. Circuit 1 charges a single Certus Quartz crystal.
+        - Set an arc generator to circuit 2. A Certus Quartz crystal, Nether Quartz, redstone dust and 1000 mB of water make two Fluix crystals. Circuit 1 charges a single Certus Quartz crystal.
         - The energy acceptor feeds EU into the network, one AE for each EU. The controller and the drive need an MV assembler, fluix plates and vanadium steel.
         - Join them with cable, put the cell into the drive and open the terminal. Channels are unlimited here, so one line of cable can serve every machine.
     A31018:
@@ -108,7 +108,7 @@ quests:
     A3101A:
       quest_desc:
         - Mix equal parts of iron, aluminium and chromium dust. The ingots leave the furnace glowing hot, so cool them in a chemical bath with 100 mB of water each.
-        - With 16 of these coils the furnace reaches 2,700 K. The ceramic for plastic boards needs that heat, and so does titanium in the next chapter.
+        - With 16 of these coils the furnace reaches 2700 K. The ceramic for plastic boards needs that heat, and so does titanium in the next chapter.
     A3100C:
       title: Alumina ceramic
       quest_desc:
@@ -117,7 +117,7 @@ quests:
     A3100D:
       quest_desc:
         - A polyethylene sheet, four copper foils and 250 mB of sulfuric acid make the board. Etch it with two ceramic flakes and 250 mB of iron(III) chloride.
-        - Iron dust and 3,000 mB of hydrochloric acid give 1,000 mB of the chloride.
+        - Iron dust and 3000 mB of hydrochloric acid give 1000 mB of the chloride.
     A3101E:
       title: MV circuit assembler
       quest_desc:

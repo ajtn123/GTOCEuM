@@ -1,35 +1,68 @@
 # SPDX-License-Identifier: MIT
 """Converts the texts written for GTOCEuM, localization/<license>/<language>/**/*.yaml, into language files.
 
-The two folders keep licenses and languages apart. How the texts are split into files below them makes no difference. A
-quest's texts are at quests.<chapter file>.<last six digits of the quest ID>. The other keys are translation keys. This
-module writes the quests' language files and the changed lines of GTOCore's machine tooltips. language.py merges the
-other texts with GTOCore's.
+The two folders keep licenses and languages apart. mods/<mod ID>.yaml below them has the texts that GTOCEuM adds to a mod
+in mods/. How the other texts are split into files makes no difference. A quest's texts are at
+quests.<chapter file>.<last six digits of the quest ID>. The other keys are translation keys.
+
+This module writes the language files of core, together with the names that names.py has saved from GTOCore, those of the
+quests, the changed lines of GTOCore's machine tooltips, and the texts of the mods. A mod's own build merges those with
+the texts that it has already.
 """
 import json
 import re
+from collections import defaultdict
+from decimal import Decimal
 
-from workspace import PACK, ROOT, write_changed
+from workspace import MODS, PACK, ROOT, SCRIPTS, write_changed
 
 lazy from ruamel.yaml import YAML, YAMLError  # Only dev.py's uv environment has the package.
 
 LOCALIZATION = ROOT / 'localization'
+CORE = 'gtoceum_core'
+MERGE = SCRIPTS / 'port/localization.gradle'  # Each mod in mods/ that has texts here gets a copy.
 QUESTS = PACK / 'config/ftbquests/quests'
 LANGUAGES = ('en_us', 'zh_cn')
 TOOLTIPS = 'gtoceum_tooltips'
 # Folder -> the license in the first line of its files
 LICENSES = {'mit': 'MIT', 'gto': 'PolyForm-Noncommercial-1.0.0 AND CC-BY-NC-SA-4.0'}
+NAME = re.compile(r'(?:block|item)\.\w+\.([\w/]+)')  # The key of a block's or item's name
+# GregTech's colors of the voltage tiers
+TIERS = {'ULV': '§8', 'LV': '§7', 'MV': '§b', 'HV': '§6', 'EV': '§5', 'IV': '§9', 'LuV': '§d', 'ZPM': '§c', 'UV': '§3',
+         'UHV': '§4', 'UEV': '§a', 'UIV': '§2', 'UXV': '§e', 'OpV': '§9§l', 'MAX': '§c§l'}
+TIER = re.compile(rf'(?i)(?<![a-z0-9_§])(?<!§.)({"|".join(sorted(TIERS, key=len, reverse=True))})(?![a-z0-9_])')
+AMPS = re.compile(r'(?<![A-Za-z0-9§])(\d+)A(?![A-Za-z0-9_])')
+# A number after color codes, but not one inside a name such as MK1000, and the space between it and a Chinese word
+NUMBER = re.compile(r'(?a)((?:[§&].)+|(?<![\w.#]))(\d{4,}(?:\.\d+)?)( (?=[\u3400-\u9fff]))?')
+WRITTEN_NUMBER = re.compile(r'\d,\d{3}(?!\d)|\d ?(?:thousand|[mb]illion|trillion|quadrillion|[万亿])')
+# The words for powers of ten
+SCALES = {'en_us': {15: 'quadrillion', 12: 'trillion', 9: 'billion', 6: 'million'},
+          'zh_cn': {16: '亿亿', 12: '万亿', 8: '亿', 4: '万'}}
 # An unquoted text with " #" in it
 CUT_TEXT = re.compile(r'''^\s*(?:- |[^\s#"'][^"']*?: )(?![\s"'|>]).* #''')
 
 
+def names_file(language):
+    """The names that core takes from GTOCore. names.py writes them."""
+    return LOCALIZATION / 'gto' / language / 'names.json'
+
+
 def sources():
-    """(license folder, language, path) of each YAML file."""
+    """(license folder, language, ID of the mod that gets the texts, path) of each YAML file."""
+    mods = {mod.id for mod in MODS}
     for path in sorted(LOCALIZATION.rglob('*.y*ml')):
         folders = path.relative_to(LOCALIZATION).parts[:-1]
         if path.suffix != '.yaml' or len(folders) < 2 or folders[0] not in LICENSES or folders[1] not in LANGUAGES:
             raise ValueError(f'{path}: texts belong in localization/<license>/<language>/, in .yaml files')
-        yield *folders[:2], path
+        license, language, *rest = folders
+        if rest[:1] != ['mods']:
+            yield license, language, CORE, path
+        elif license == 'gto':
+            raise ValueError(f"{path}: the licenses of the mods in mods/ do not allow GTOCore's texts")
+        elif len(rest) > 1 or path.stem not in mods:
+            raise ValueError(f'{path}: name the file after the ID of a mod in mods/, one of {sorted(mods)}')
+        else:
+            yield license, language, path.stem, path
 
 
 def check_source(path, source, license):
@@ -78,28 +111,101 @@ def check_texts(texts):
             # YAML reads "- Note: text" as a key with a text.
             if not all(isinstance(paragraph, str) and paragraph for paragraph in text + chinese[key]):
                 raise ValueError(f'{key} has an empty paragraph, or one with ": " that needs quotes')
+        for part in (part for t in both for part in (t if isinstance(t, list) else [t])):
+            if written := WRITTEN_NUMBER.search(part):
+                raise ValueError(f'{key}: write the number with "{written[0]}" as plain digits. port-lang formats it.')
         # A key without a text leaves out a tooltip line of GTOCore.
-        elif not all(both) and (any(both) or not key.startswith(TOOLTIPS + '.')):
+        if not isinstance(text, list) and not all(both) and (any(both) or not key.startswith(TOOLTIPS + '.')):
             raise ValueError(f'{key} has no text')
 
 
+def numbered(key, text, language):
+    """The text with its numbers as readers write them: 1,024 for 1024. From a million on, a number with up to three
+    digits before its zeros has a word, 2.1 billion or 21 亿 for 2100000000. The names of blocks and items stay."""
+    def write(match):
+        codes, digits, space = match.groups(default='')
+        number = Decimal(digits)
+        if number < 10**6 or len(digits.rstrip('0')) > 3:
+            return f'{codes}{number:,}{space}'
+        power, word = next((power, word) for power, word in SCALES[language].items() if number >= 10**power)
+        return f'{codes}{number.scaleb(-power).normalize():f} {word}'
+    if isinstance(text, list):
+        return [NUMBER.sub(write, paragraph) for paragraph in text]
+    return text if NAME.fullmatch(key) else NUMBER.sub(write, text)
+
+
 def load():
-    """{language: {name: template}} and {language: {key: text}} of all the files."""
-    templates, texts, origins = ({language: {} for language in LANGUAGES} for _ in range(3))
-    for folder, language, path in sources():
+    """{language: {name: template}} and {mod ID: {language: {key: text}}} of all the files. The quests are with core."""
+    templates = {language: {} for language in LANGUAGES}
+    mods, origins = defaultdict(lambda: {language: {} for language in LANGUAGES}), {}
+    for folder, language, mod, path in sources():
         data = read(path, LICENSES[folder])
         templates[language] |= data.pop('_templates', {})
         for key, text in flatten(data):
-            if key in texts[language]:
-                raise ValueError(f'{key} is in both {origins[language][key]} and {path}')
-            texts[language][key], origins[language][key] = text, path
-    check_texts(texts)
-    return templates, texts
+            if other := origins.get((language, key)):
+                raise ValueError(f'{key} is in both {other} and {path}')
+            mods[mod][language][key], origins[language, key] = text, path
+    for texts in mods.values():
+        check_texts(texts)
+    return templates, {mod: {language: {key: numbered(key, text, language) for key, text in entries.items()}
+                             for language, entries in texts.items()} for mod, texts in mods.items()}
+
+
+def colored(key, text):
+    """The name of a block or item with GregTech's colors: a voltage tier that its ID also has, and amperes. This also
+    corrects the case of the tier. Other names may have IV as a numeral."""
+    if not (name := NAME.fullmatch(key)):
+        return text
+    words, tiers = set(re.split('[_/]', name[1])), {tier.lower(): tier for tier in TIERS}
+
+    def color(match):
+        tier = match[1].lower()
+        return f'{TIERS[tiers[tier]]}{tiers[tier]}§r' if tier in words else match[0]
+    return AMPS.sub(r'\1§eA§r', TIER.sub(color, text))
+
+
+def dump(texts):
+    return json.dumps(texts, ensure_ascii=False, indent=2) + '\n'
 
 
 def core_texts(texts):
     """The texts of one language for core's own language file."""
     return {key: text for key, text in texts.items() if not key.startswith(('quests.', TOOLTIPS + '.'))}
+
+
+def core_files(templates, texts):
+    """{path: content} of core's language files: the names from GTOCore, and the texts from the YAML, which win."""
+    files = {}
+    for language, entries in texts.items():
+        names, own, template = json.loads(names_file(language).read_text()), core_texts(entries), templates[language]
+        if '{name}' not in template['research_requirement']:
+            raise ValueError('research_requirement needs {name}')
+        if missing := [key for key, name in names.items() if not name and key not in own]:
+            raise ValueError(f'GTOCore has no name for {missing}. Write them in localization/mit/.')
+        for key in (key for key in names if 'wireless_' in key and names[key]):
+            # GTOCEuM calls the wireless power of GTOCore its grid.
+            for old, new in template['wireless_replacements'].items():
+                names[key] = names[key].replace(old, new)
+        technology = f'{CORE}.technology.'
+        names |= {key.replace(technology, f'{CORE}.research.', 1): template['research_requirement'].format(name=name)
+                  for key, name in names.items() if key.startswith(technology)}
+        files[LOCALIZATION / CORE / f'{language}.json'] = dump(
+            {key: colored(key, text) for key, text in sorted((names | own).items())})
+    return files
+
+
+def mod_files(mods):
+    """{path: content} of the texts for the mods whose submodules are checked out, and of the script that merges them."""
+    files = {}
+    for mod in MODS:
+        folder = ROOT / mod.path
+        if mod.id not in mods or not (folder / '.git').exists():
+            continue
+        files[folder / 'gradle/localization.gradle'] = MERGE.read_text()
+        for language, texts in mods[mod.id].items():
+            files[folder / 'src/localization' / mod.id / f'{language}.json'] = dump(
+                {key: colored(key, text) for key, text in sorted(texts.items())})
+    return files
 
 
 def tooltip_changes(texts):
@@ -156,7 +262,7 @@ def quest_files(texts):
                 if key not in titles:
                     raise ValueError(f'Missing chapter group title {key} in {language}')
                 data[f'chapter_group.{group}.title'] = titles.pop(key)
-            files[QUESTS / 'lang' / language / 'chapter_group.json5'] = json.dumps(data, ensure_ascii=False, indent=2) + '\n'
+            files[QUESTS / 'lang' / language / 'chapter_group.json5'] = dump(data)
         if titles:
             raise ValueError(f'Unknown chapter group texts: {sorted(titles)}')
         for name, chapter in sorted(chapters.items()):
@@ -172,7 +278,7 @@ def quest_files(texts):
             if left:
                 raise ValueError(f'Chapter {name} has no such quests or texts: {sorted(left)}. '
                                  "A quest's key is the last six digits of its ID.")
-            files[QUESTS / 'lang' / language / f'{name}.json5'] = json.dumps(data, ensure_ascii=False, indent=2) + '\n'
+            files[QUESTS / 'lang' / language / f'{name}.json5'] = dump(data)
         if unknown := {key.split('.')[1] for key in entries if key.startswith('quests.')} - chapters.keys() - {'chapter_groups'}:
             raise ValueError(f'No chapter file for {sorted(unknown)}')
     if unknown := set((QUESTS / 'lang').rglob('*.json5')) - files.keys():
@@ -187,7 +293,7 @@ def tooltip_files(texts):
         path = LOCALIZATION / TOOLTIPS / f'{language}.json'
         data = json.loads(path.read_text())
         data |= {key: text for key, text in entries.items() if text and key in data}
-        files[path] = json.dumps(data, ensure_ascii=False, indent=2) + '\n'
+        files[path] = dump(data)
     return files
 
 
@@ -198,27 +304,27 @@ def unported_tooltips(texts):
             if key.startswith(TOOLTIPS + '.') and bool(text) != (key in ported)]
 
 
+def converted():
+    """{path: content} of all converted files, and the tooltip lines that need port-machines."""
+    templates, mods = load()
+    texts = mods[CORE]
+    return (core_files(templates, texts) | quest_files(texts) | tooltip_files(texts) | mod_files(mods),
+            unported_tooltips(texts))
+
+
 def check():
-    """Raises an error if a language file does not match the YAML. Core's files also have texts from the GTOCore
-    checkout, so only the texts from the YAML are compared there."""
-    texts = load()[1]
-    stale = [str(path) for path, content in (quest_files(texts) | tooltip_files(texts)).items()
-             if not path.is_file() or path.read_text() != content]
-    for language, entries in texts.items():
-        path = LOCALIZATION / 'gtoceum_core' / f'{language}.json'
-        data = json.loads(path.read_text())
-        stale += [f'{path}: {key}' for key, text in core_texts(entries).items() if data.get(key) != text]
-    if stale:
+    """Raises an error if a converted file does not match the YAML."""
+    files, lines = converted()
+    if stale := [str(path) for path, content in files.items() if not path.is_file() or path.read_text() != content]:
         raise ValueError('\n'.join(['Run .\\dev.ps1 port-lang. These do not match the YAML texts:', *stale]))
-    if lines := unported_tooltips(texts):
+    if lines:
         raise ValueError(f'Run .\\dev.ps1 port-machines for these tooltip lines: {lines}')
 
 
 def port():
-    texts = load()[1]
-    files = quest_files(texts) | tooltip_files(texts)
+    files, lines = converted()
     for path, content in files.items():
         write_changed(path, content)
-    print(f'{len(files)} language files of the quests and machine tooltips')
-    if lines := unported_tooltips(texts):
+    print(f'{len(files)} files with the texts of core, the quests, the machine tooltips and the mods')
+    if lines:
         print(f'Run .\\dev.ps1 port-machines for these tooltip lines: {lines}')

@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest import mock
 
 from port import translations
+from workspace import Mod
 
 HEADER = '# SPDX-License-Identifier: MIT\n'
 
@@ -45,9 +46,35 @@ class Translations(unittest.TestCase):
                 ({'q.quest_desc': ['A', '']}, {'q.quest_desc': ['甲', '乙']}, 'empty paragraph'),
                 ({'q.quest_desc': [{'Note': 'A'}]}, {'q.quest_desc': ['甲']}, 'needs quotes'),
                 ({'a': ''}, {'a': ''}, 'no text'),
+                ({'a': '1,024 mB'}, {'a': '1024 mB'}, 'plain digits'),
+                ({'q.quest_desc': ['2100000000 EU']}, {'q.quest_desc': ['21 亿 EU']}, '"1 亿" as plain digits'),
                 ({'gtoceum_tooltips.mill.1': ''}, {'gtoceum_tooltips.mill.1': '甲'}, 'no text')):
             with self.subTest(message=message, english=english), self.assertRaisesRegex(ValueError, message):
                 check(english, chinese)
+
+    def test_numbers_are_written_for_the_reader(self):
+        for raw, english, chinese in (
+                ('999 of 1024 mB', '999 of 1,024 mB', '999 of 1,024 mB'), ('12345.678', '12,345.678', '12,345.678'),
+                ('§71000 EU', '§71,000 EU', '§71,000 EU'), ('1024000', '1,024,000', '1,024,000'),
+                ('2100000000 EU', '2.1 billion EU', '21 亿 EU'), ('4190000 EU', '4.19 million EU', '419 万 EU'),
+                ('21000000000000000', '21 quadrillion', '2.1 亿亿'), ('MK1000 #1234', 'MK1000 #1234', 'MK1000 #1234')):
+            with self.subTest(raw):
+                self.assertEqual([translations.numbered('a', raw, language) for language in translations.LANGUAGES],
+                                 [english, chinese])
+        self.assertEqual(translations.numbered('quests.x.1.quest_desc', ['1500000 点', '1024 个'], 'zh_cn'),
+                         ['150 万点', '1,024 个'])
+        self.assertEqual(translations.numbered('block.gtoceum_core.game_2048', '2048 Game', 'en_us'), '2048 Game')
+
+    def test_names_have_the_colors_of_their_tiers(self):
+        for key, text, colored in (
+                ('block.gtoceum_core.luv_crusher', 'Luv Crusher', '§dLuV§r Crusher'),
+                ('item.gtceu.opv_16a_hatch', 'OpV 16A Hatch', '§9§lOpV§r 16§eA§r Hatch'),
+                ('block.gtoceum_core.iv_hatch_64a', '§9IV§r 64§eA§r 能源仓', '§9IV§r 64§eA§r 能源仓'),
+                ('item.gtoceum_core.robot_mk_4', 'Robot MK IV', 'Robot MK IV'),
+                ('block.gtoceum_core.iv_hatch.tooltip', 'For IV and 4A', 'For IV and 4A'),
+                ('gtoceum_core.gui.iv', 'IV', 'IV')):
+            with self.subTest(key):
+                self.assertEqual(translations.colored(key, text), colored)
 
     def test_keys_go_to_their_own_files(self):
         texts = {'en_us': {'block.a': 'A', 'gtoceum_tooltips.mill.1': 'Mill', 'gtoceum_tooltips.mill.2': ''},
@@ -59,25 +86,37 @@ class Translations(unittest.TestCase):
 
 
 class LanguageFiles(unittest.TestCase):
+    TEMPLATES = {'en_us': {'research_requirement': 'Needs {name}', 'wireless_replacements': {'Wireless': 'ME'}},
+                 'zh_cn': {'research_requirement': '需要{name}', 'wireless_replacements': {'无线': 'ME'}}}
     TEXTS = {'en_us': {'block.a': 'A', 'gtoceum_tooltips.mill.1': 'Mill', 'gtoceum_tooltips.mill.2': ''},
              'zh_cn': {'block.a': '甲', 'gtoceum_tooltips.mill.1': '磨', 'gtoceum_tooltips.mill.2': ''}}
+    DRILL = {'en_us': {'item.ours.lv_drill': 'LV Drill'}, 'zh_cn': {'item.ours.lv_drill': 'LV 钻头'}}
 
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.folder = Path(folder.name)
-        patch = mock.patch.multiple(translations, LOCALIZATION=self.folder, load=lambda: ({}, self.TEXTS),
-                                    quest_files=lambda texts: {})
+        for name in ('ours', 'absent'):
+            (self.folder / 'mods' / name).mkdir(parents=True)
+        (self.folder / 'mods/ours/.git').touch()
+        patch = mock.patch.multiple(
+            translations, LOCALIZATION=self.folder, ROOT=self.folder, quest_files=lambda texts: {},
+            MODS=[Mod(f'mods/{id}', id, f'{id}-*.jar') for id in ('ours', 'absent')],
+            load=lambda: (self.TEMPLATES, {translations.CORE: self.TEXTS, 'ours': self.DRILL, 'absent': self.DRILL}))
         patch.start()
         self.addCleanup(patch.stop)
         for language, other, mill, block in (('en_us', "GTOCore's", 'Mill', 'A'), ('zh_cn', '原文', '磨', '甲')):
+            self.write('gto', language, {'block.b': other}, name='names')
             self.write('gtoceum_core', language, {'block.a': block, 'block.b': other})
             self.write('gtoceum_tooltips', language,
                        {'gtoceum_tooltips.mill.1': mill, 'gtoceum_tooltips.mill.3': other})
+        for path, content in translations.mod_files({'ours': self.DRILL}).items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content)
 
-    def write(self, namespace, language, texts):
-        path = self.folder / namespace / f'{language}.json'
-        path.parent.mkdir(exist_ok=True)
+    def write(self, namespace, language, texts, name=''):
+        path = self.folder / namespace / language / f'{name}.json' if name else self.folder / namespace / f'{language}.json'
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(texts, ensure_ascii=False, indent=2) + '\n')
 
     def test_folders_keep_licenses_and_languages_apart(self):
@@ -87,11 +126,17 @@ class LanguageFiles(unittest.TestCase):
             path.touch()
             return path
 
-        good = [('gto', 'zh_cn', add('gto/zh_cn/core.yaml')), ('mit', 'en_us', add('mit/en_us/quests/tech_1.yaml'))]
+        good = [('gto', 'zh_cn', translations.CORE, add('gto/zh_cn/core.yaml')),
+                ('mit', 'en_us', 'ours', add('mit/en_us/mods/ours.yaml')),
+                ('mit', 'en_us', translations.CORE, add('mit/en_us/quests/tech_1.yaml'))]
         self.assertEqual(list(translations.sources()), good)
-        for name in ('mit/en_us.yaml', 'mit/quests/en_us/a.yaml', 'mine/en_us/a.yaml', 'mit/en_us/a.yml', 'a.yaml'):
+        places = '<license>/<language>'
+        for name, message in (
+                ('mit/en_us.yaml', places), ('mit/quests/en_us/a.yaml', places), ('mine/en_us/a.yaml', places),
+                ('mit/en_us/a.yml', places), ('a.yaml', places), ('gto/en_us/mods/ours.yaml', "GTOCore's texts"),
+                ('mit/en_us/mods/theirs.yaml', 'after the ID'), ('mit/en_us/mods/ours/a.yaml', 'after the ID')):
             path = add(name)
-            with self.subTest(name), self.assertRaisesRegex(ValueError, '<license>/<language>'):
+            with self.subTest(name), self.assertRaisesRegex(ValueError, message):
                 list(translations.sources())
             path.unlink()
 
@@ -106,9 +151,31 @@ class LanguageFiles(unittest.TestCase):
         self.assertEqual(json.loads(files[self.folder / 'gtoceum_tooltips/zh_cn.json']),
                          {'gtoceum_tooltips.mill.1': '磨', 'gtoceum_tooltips.mill.3': '原文'})
 
-    def test_stale_core_texts_are_named(self):
-        self.write('gtoceum_core', 'en_us', {'block.a': 'Old', 'block.b': "GTOCore's"})
-        with self.assertRaisesRegex(ValueError, r'port-lang[^$]*block\.a'):
+    def test_stale_core_texts_are_errors(self):
+        for texts in ({'block.a': 'Old', 'block.b': "GTOCore's"}, {'block.a': 'A', 'block.b': 'Old'}, {'block.a': 'A'}):
+            self.write('gtoceum_core', 'en_us', texts)
+            with self.assertRaisesRegex(ValueError, r'port-lang[^$]*gtoceum_core.en_us\.json'):
+                translations.check()
+
+    def test_names_from_gtocore(self):
+        key = 'gtoceum_core.technology.wireless_power'
+        self.write('gto', 'en_us', {key: 'Wireless Power', 'block.a': None}, name='names')
+        files = translations.core_files(self.TEMPLATES, self.TEXTS)
+        self.assertEqual(json.loads(files[self.folder / 'gtoceum_core/en_us.json']),
+                         {'block.a': 'A', key: 'ME Power', 'gtoceum_core.research.wireless_power': 'Needs ME Power'})
+        self.write('gto', 'en_us', {'block.c': None}, name='names')
+        with self.assertRaisesRegex(ValueError, r"no name for \['block.c'\]"):
+            translations.core_files(self.TEMPLATES, self.TEXTS)
+
+    def test_mods_get_their_texts_and_the_script(self):
+        folder = self.folder / 'mods/ours'
+        files = translations.mod_files({'ours': self.DRILL, 'absent': self.DRILL})
+        self.assertEqual({path.relative_to(folder).as_posix() for path in files}, {
+            'gradle/localization.gradle', 'src/localization/ours/en_us.json', 'src/localization/ours/zh_cn.json'})
+        self.assertEqual(json.loads(files[folder / 'src/localization/ours/zh_cn.json']),
+                         {'item.ours.lv_drill': '§7LV§r 钻头'})
+        (folder / 'gradle/localization.gradle').unlink()
+        with self.assertRaisesRegex(ValueError, r'port-lang[^$]*localization\.gradle'):
             translations.check()
 
     def test_added_and_left_out_lines_need_the_machines(self):
