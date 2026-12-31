@@ -241,6 +241,8 @@ Minecraft and three Botania panes. [GlassBlocks](../core/src/main/java/dev/gtoce
 lets dry glass shapes transmit skylight, including double slabs. Tinted glass keeps its light blocking.
 Cut industrial glass is decorative and stays out of the machine casing tier map. The processing plates for
 glass, chromatic glass, elf glass and mana glass remain separate items. Use panes to build windows.
+All panes join the `c:glass_panes` block tag. Only Core's tinted glass and two AE2 quartz glass panes
+also join the item tag. This preserves the existing ingredients for GT terminals and ULV solar panels.
 
 [ChromaticGlass](../core/src/main/java/dev/gtoceum/core/client/building/ChromaticGlass.java) animates
 the active GT masks on the client. The original `gtoceum_core:chromatic_glass_block` and all six shapes

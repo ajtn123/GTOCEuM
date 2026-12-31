@@ -24,6 +24,7 @@ import net.minecraft.world.item.HoneycombItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
@@ -47,6 +48,7 @@ import net.minecraft.world.level.block.state.properties.StairsShape;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.Shapes;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
 import java.util.EnumMap;
 import java.util.EnumSet;
@@ -357,6 +359,7 @@ final class BuildingBlocksTest {
             families++;
         }
         var paneTag = TagKey.create(Registries.BLOCK, Identifier.parse("c:glass_panes"));
+        var paneIngredient = TagKey.create(Registries.ITEM, paneTag.location());
         for (var entry : BuildingBlocks.entries()) {
             if (!entry.family().glass()) continue;
             var block = entry.block();
@@ -365,6 +368,12 @@ final class BuildingBlocksTest {
                                 pane.attachsTo(Blocks.GLASS_PANE.defaultBlockState(), false) &&
                                 pane.attachsTo(block.defaultBlockState(), false),
                         "Pane geometry and tags for " + entry.id());
+                boolean component = switch (BuiltInRegistries.BLOCK.getKey(entry.source()).toString()) {
+                    case "minecraft:tinted_glass", "ae2:quartz_glass", "ae2:quartz_vibrant_glass" -> true;
+                    default -> false;
+                };
+                h.assertTrue(new ItemStack(block).is(paneIngredient) == component,
+                        "GT terminal and solar panel ingredients for " + entry.id());
             }
             h.assertTrue(!block.defaultBlockState().hasBlockEntity() &&
                     BlockMap.GLASSMAP.values().stream().noneMatch(value -> value.get() == block),
@@ -387,6 +396,28 @@ final class BuildingBlocksTest {
                 "Independent items for " + plateName + " and " + paneName);
         h.assertTrue(Block.getDrops(pane.defaultBlockState(), h.getLevel(), pos, null).stream()
                         .noneMatch(drop -> drop.is(plate)), "No processing plate from " + paneName);
+        var level = h.getLevel();
+        var player = FakePlayerFactory.getMinecraft(level);
+        var hand = InteractionHand.MAIN_HAND;
+        var held = player.getItemInHand(hand);
+        var before = level.getBlockState(pos);
+        var support = level.getBlockState(pos.below());
+        var hit = new BlockHitResult(pos.getBottomCenter(), Direction.UP, pos.below(), false);
+        try {
+            level.setBlock(pos.below(), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+            player.setItemInHand(hand, new ItemStack(plate));
+            plate.useOn(new UseOnContext(player, hand, hit));
+            h.assertTrue(level.isEmptyBlock(pos) && player.getItemInHand(hand).is(plate),
+                    "The crafting plate must stay in hand: " + plateName);
+            player.setItemInHand(hand, new ItemStack(pane));
+            pane.asItem().useOn(new UseOnContext(player, hand, hit));
+            h.assertTrue(level.getBlockState(pos).is(pane), "Window placement for " + paneName);
+        } finally {
+            player.setItemInHand(hand, held);
+            level.setBlock(pos, before, Block.UPDATE_CLIENTS);
+            level.setBlock(pos.below(), support, Block.UPDATE_CLIENTS);
+        }
     }
 
     /** Check the finished registries independently of the order in which mods registered their blocks. */

@@ -113,7 +113,14 @@ def generateBuildingData = tasks.register('generateBuildingData') {
                             else if (metal) tags['minecraft/tags/block/pressure_plates'] << id
                             else tags['minecraft/tags/block/stone_pressure_plates'] << id
                             break
-                        case 'pane': both('c', 'glass_panes'); break
+                        case 'pane':
+                            tags['c/tags/block/glass_panes'] << id
+                            // Keep the original GT terminal and ULV solar panel ingredients. Industrial
+                            // and storage glass panes are decorative, even when connected to a normal pane.
+                            if (stem in ['tinted_glass', 'quartz_glass', 'quartz_vibrant_glass']) {
+                                tags['c/tags/item/glass_panes'] << id
+                            }
+                            break
                     }
                     if (inputs[0] ==~ /minecraft:(exposed_|weathered_|oxidized_)?(cut_)?copper(_block)?/ && stem != 'raw_copper') {
                         waxables[id] = [waxed: "gtoceum_core:waxed_${path}"]
