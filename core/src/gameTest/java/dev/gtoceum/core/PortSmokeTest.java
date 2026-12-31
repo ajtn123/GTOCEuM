@@ -743,11 +743,6 @@ public final class PortSmokeTest {
                     Identifier.parse("world_of_silence:warden_hearth"))).isPresent(),
                     "Sculk Flint and Steel must remain craftable");
         }
-        if (ModList.get().isLoaded("factory_blocks") && !ModList.get().isLoaded("chipped")) {
-            var recipe = ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath("factory_blocks", "mason_table"));
-            helper.assertFalse(server.getRecipeManager().byKey(recipe).isPresent(),
-                "Factory Blocks' Chipped recipes need Chipped");
-        }
     }
 
     // Reloads the datapacks as /reload does, and checks that the reload completes.

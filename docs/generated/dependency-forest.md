@@ -6,11 +6,11 @@ Read from a mod down to its required dependencies. `+` marks a bundled mod suppl
 
 Use **Required by** to check direct dependents before removal. **Optional integrations** lists installed mods that the row declares optional. Empty columns do not rule out recipe, quest or code dependencies. Minecraft, NeoForge and non-mod Java libraries are omitted.
 
-Pack index `0109d83bf7a6`. Regenerate with `.\dev.ps1 audit-dependencies` after `.\dev.ps1 verify-pack` and `.\dev.ps1 verify-logins`.
+Pack index `129b09190519`. Regenerate with `.\dev.ps1 audit-dependencies` after `.\dev.ps1 verify-pack` and `.\dev.ps1 verify-logins`.
 
 ## Client forest
 
-125 staged JARs · 135 mod IDs including core · 80 required links · without a mod ID: `I18nUpdateMod-3.8.0-all.jar`
+124 staged JARs · 134 mod IDs including core · 80 required links · without a mod ID: `I18nUpdateMod-3.8.0-all.jar`
 
 ```text
 advancementdisable
@@ -87,7 +87,6 @@ extrabotany
 │   └── patchouli
 ├── curios
 └── patchouli
-factory_blocks
 farmersdelight
 fastbench
 └── placebo
@@ -186,9 +185,8 @@ toastcontrol
 toolbelt
 world_of_silence
 xaerominimap
-└── + xaerolib
 xaeroworldmap
-└── xaerolib
+└── + xaerolib
 ```
 
 ## Client lookup
@@ -243,7 +241,6 @@ xaeroworldmap
 | Explorer's Compass | `explorerscompass` | — | — | `ExplorersCompass-26.1-3.3.0-neoforge.jar` |
 | ExtendedAE | `extendedae` | — | `ae2wtlib`, `jei` | `ExtendedAE-26.1-1.1.3-neoforge.jar` |
 | Extra Botany Revived | `extrabotany` | — | `jei` | `ExtraBotany-26.1.2-1.0.4-NeoForge.jar` |
-| Factory Blocks | `factory_blocks` | — | — | `factory_blocks-neoforge-1.4.2+mc26.1.2.jar` |
 | Farmer's Delight Neoforged | `farmersdelight` | — | — | `FarmersDelight-Neoforged-MC26.1.2-FD1.3.4-5.jar` |
 | Fast Suite | `fastsuite` | — | — | `FastSuite-26.1.2-7.0.0.jar` |
 | Fast Workbench | `fastbench` | — | — | `FastWorkbench-26.1.2-10.0.0.jar` |
@@ -329,11 +326,11 @@ xaeroworldmap
 | World Of Silence | `world_of_silence` | — | — | `world_of_silence-1.8.0-neoforge-26.1.2.jar` |
 | Xaero's Minimap | `xaerominimap` | — | `openpartiesandclaims`, `xaeroworldmap` | `xaerominimap-neoforge-26.1.2-26.6.2.jar` |
 | Xaero's World Map | `xaeroworldmap` | — | `openpartiesandclaims`, `xaerominimap` | `xaeroworldmap-neoforge-26.1.2-1.47.2.jar` |
-| XaeroLib | `xaerolib` | `xaeroworldmap` | — | `xaerominimap-neoforge-26.1.2-26.6.2.jar > xaerolib-neoforge-26.1.2-1.8.5.jar` |
+| XaeroLib | `xaerolib` | `xaeroworldmap` | — | `xaeroworldmap-neoforge-26.1.2-1.47.2.jar > xaerolib-neoforge-26.1.2-1.8.5.jar` |
 
 ## Server forest
 
-98 staged JARs · 104 mod IDs including core · 69 required links
+97 staged JARs · 103 mod IDs including core · 69 required links
 
 ```text
 advancementdisable
@@ -391,7 +388,6 @@ extrabotany
 │   └── patchouli
 ├── curios
 └── patchouli
-factory_blocks
 farmersdelight
 fastbench
 └── placebo
@@ -517,7 +513,6 @@ xaeroworldmap
 | Explorer's Compass | `explorerscompass` | — | — | `ExplorersCompass-26.1-3.3.0-neoforge.jar` |
 | ExtendedAE | `extendedae` | — | `ae2wtlib`, `jei` | `ExtendedAE-26.1-1.1.3-neoforge.jar` |
 | Extra Botany Revived | `extrabotany` | — | `jei` | `ExtraBotany-26.1.2-1.0.4-NeoForge.jar` |
-| Factory Blocks | `factory_blocks` | — | — | `factory_blocks-neoforge-1.4.2+mc26.1.2.jar` |
 | Farmer's Delight Neoforged | `farmersdelight` | — | — | `FarmersDelight-Neoforged-MC26.1.2-FD1.3.4-5.jar` |
 | Fast Suite | `fastsuite` | — | — | `FastSuite-26.1.2-7.0.0.jar` |
 | Fast Workbench | `fastbench` | — | — | `FastWorkbench-26.1.2-10.0.0.jar` |

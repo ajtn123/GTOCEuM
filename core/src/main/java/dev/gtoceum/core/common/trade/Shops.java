@@ -245,7 +245,6 @@ public final class Shops {
     private void supplies() {
         shop("supplies");
         shelf("free");
-        add(gift(item("factory_blocks:factory", 64)).note("free_blocks"));
         for (var color : DyeColor.values()) add(gift(item("minecraft:" + color.getName() + "_concrete", 64)).note("free_blocks"));
         shelf("flowers");
         for (var color : DyeColor.values()) add(sale(item("botania:" + color.getName() + "_mystical_flower", 16), 16));

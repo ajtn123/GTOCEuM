@@ -30,10 +30,7 @@ They work in import and export buses, I/O ports and ExtendedAE's buses. Differen
 
 ## Infinity cells
 
-[Infinity cells](../../core/src/main/java/dev/gtoceum/core/ae/InfinityCells.java) give one resource without end. They are made in an EV assembler from a 1M component and four EV Rock Crushers:
-
-- **Concrete** in 16 colors: four EV Macerators, four Infinite Water Covers and 9,216 mB of the dye
-- **Factory Blocks:** 64 Iron Farms and six villagers of Easy Villagers
+[Infinity cells](../../core/src/main/java/dev/gtoceum/core/ae/InfinityCells.java) each supply one of the 16 concrete colors without limit. Make one in an EV Assembler with a 1M component, four EV Rock Crushers, four EV Macerators, four Infinite Water Covers and 9,216 mB of the matching dye.
 
 ## Terminals and parts
 

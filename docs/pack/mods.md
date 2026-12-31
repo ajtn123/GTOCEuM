@@ -91,7 +91,6 @@ Core changes these files while they load, in `LegacyDataFixes`, `RecipeFixes` an
 | Mod | Fix |
 | --- | --- |
 | NeoForge 26.1.2.130 | `HolderSetNamedMixin` makes tag listeners thread-safe. Loading GregTech's vein tags crashed now and then. |
-| Factory Blocks 1.4.2 | Its two recipes for Chipped only load with Chipped. |
 | Apothic Enchanting 2.1.0 | An old list file in `loot_modifiers` is skipped. |
 | Apothic Attributes 3.1.0 | The missing caption for the dodge sound |
 | OpenBlocks Elevator 1.16.4 | Two broken language files are completed (Czech, British English). |

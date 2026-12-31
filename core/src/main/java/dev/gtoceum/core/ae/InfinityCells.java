@@ -19,7 +19,6 @@ import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.utils.RegistriesUtils;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import static dev.gtoceum.core.common.data.GTORecipeTypes.ASSEMBLER_RECIPES;
@@ -35,8 +34,6 @@ public final class InfinityCells {
             String name = color.getName() + "_concrete";
             add(items, name, "minecraft:" + name);
         }
-        if (ModList.get().isLoaded("factory_blocks") && ModList.get().isLoaded("easy_villagers"))
-            add(items, "factory", "factory_blocks:factory");
     }
 
     private static void add(DeferredRegister.Items items, String name, String resource) {
@@ -62,15 +59,6 @@ public final class InfinityCells {
                     .inputItems(GTItems.COVER_INFINITE_WATER.asItem(), 4)
                     .inputFluids(GTMaterials.DYE_MATERIALS.get(color).getFluid(64 * GTValues.L))
                     .outputItems(CELLS.get(name).item.get())
-                    .duration(400).EUt(GTValues.VA[GTValues.EV]).save(CoreRecipes.output());
-        }
-        if (CELLS.containsKey("factory")) {
-            ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("infinity_factory_cell"))
-                    .inputItems(component)
-                    .inputItems(GTMachines.ROCK_CRUSHER[GTValues.EV].asItem(), 4)
-                    .inputItems(RegistriesUtils.getItem("easy_villagers:iron_farm"), 64)
-                    .inputItems(RegistriesUtils.getItem("easy_villagers:villager"), 6)
-                    .outputItems(CELLS.get("factory").item.get())
                     .duration(400).EUt(GTValues.VA[GTValues.EV]).save(CoreRecipes.output());
         }
     }

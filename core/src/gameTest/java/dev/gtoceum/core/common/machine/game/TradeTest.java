@@ -221,9 +221,9 @@ public final class TradeTest {
         equal(helper, Shops.all(helper.getLevel().registryAccess()).stream().flatMap(shop -> shop.shelves().stream())
                 .mapToInt(shelf -> shelf.trades().size()).sum(), trades, "Trades on all pages");
 
-        // Goods of installed mods are on sale.
+        // The free concrete and goods from installed mods are still available.
         for (var good : List.of("botania:mana_cookie", "botania:white_mystical_flower", "stellaris:space_suit_oxygen_module_tier_1",
-                "apotheosis:gem_dust", "apotheosis:godforged_pearl", "factory_blocks:factory", "jumbofurnace:jumbo_furnace")) {
+                "apotheosis:gem_dust", "apotheosis:godforged_pearl", "minecraft:white_concrete", "jumbofurnace:jumbo_furnace")) {
             var wanted = Identifier.parse(good);
             if (!ModList.get().isLoaded(wanted.getNamespace())) continue;
             helper.assertTrue(Shops.all(helper.getLevel().registryAccess()).stream().flatMap(shop -> shop.shelves().stream())

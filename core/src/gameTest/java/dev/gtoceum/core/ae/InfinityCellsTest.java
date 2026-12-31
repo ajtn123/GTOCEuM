@@ -30,7 +30,7 @@ final class InfinityCellsTest {
                 .byType(GTORecipeTypes.ASSEMBLER_RECIPES.get()).stream()
                 .map(holder -> (GTRecipe) holder.value())
                 .filter(recipe -> recipe.id.getPath().contains("infinity_")).toList();
-        var colors = new HashSet<DyeColor>();
+        var expectedCells = new HashSet<Item>();
         for (var color : DyeColor.values()) {
             var name = color.getName() + "_concrete";
             var cell = item("gtoceum_core:infinity_" + name + "_cell");
@@ -72,30 +72,12 @@ final class InfinityCellsTest {
                                 fluids.getFirst().content()))[0].getAmount() == 64 * 144,
                         "Correct dye fluid and quantity for " + name);
             }
-            colors.add(color);
+            expectedCells.add(cell);
         }
-        helper.assertTrue(colors.size() == 16, "All concrete colors covered");
-
-        var mods = net.neoforged.fml.ModList.get();
-        if (mods.isLoaded("factory_blocks") && mods.isLoaded("easy_villagers")) {
-            var cell = item("gtoceum_core:infinity_factory_cell");
-            var target = item("factory_blocks:factory");
-            helper.assertTrue(cell instanceof com.glodblock.github.extendedae.common.items.ItemInfinityCell
-                    && AEItemKey.of(target).equals(((com.glodblock.github.extendedae.common.items.ItemInfinityCell) cell).getRecord()),
-                    "Optional Factory cell resource mapping");
-            var recipe = recipes.stream().filter(r -> r.id.getPath().endsWith("/infinity_factory_cell"))
-                    .findFirst().orElseThrow();
-            var villager = helper.spawn(net.minecraft.world.entity.EntityType.VILLAGER, 3, 3, 3);
-            var player = net.neoforged.neoforge.common.util.FakePlayerFactory.get(helper.getLevel(),
-                    new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "Villager-Test"));
-            de.maxhenkel.easyvillagers.events.VillagerEvents.pickUp(villager, player);
-            var captured = player.getMainHandItem();
-            helper.assertTrue(villager.isRemoved() && captured.is(item("easy_villagers:villager"))
-                    && recipe.getInputContents(ItemRecipeCapability.CAP).stream().anyMatch(input -> {
-                        var ingredient = ItemRecipeCapability.CAP.of(input.content());
-                        return ingredient.count() == 6 && ingredient.ingredient().test(captured);
-                    }), "The Factory recipe accepts the six villagers obtainable through pickup");
-        }
+        helper.assertTrue(expectedCells.size() == 16, "All concrete colors covered");
+        var registered = new HashSet<Item>();
+        InfinityCells.forEach((cell, resource) -> registered.add(cell));
+        helper.assertTrue(registered.equals(expectedCells), "One infinity cell for each concrete color");
     }
 
     private static Item item(String id) {

@@ -202,8 +202,7 @@ def milestones(graph):
                                 CORE + 'me_teleportation_endpoint': 2, 'ae2:quantum_ring': 16,
                                 'ae2:quantum_link': 2, 'ae2:quantum_entangled_singularity': 2}),
         ('ME expansion', 'EV', False, one(*group(CORE, 'speed_card_iii me_interface_iii_part '
-                                            'me_pattern_content_sort_machine infinity_factory_cell '
-                                            'infinity_white_concrete_cell'))),
+                                            'me_pattern_content_sort_machine infinity_white_concrete_cell'))),
         ('Moon', 'EV', False, {**one(GT + 'ev_electric_motor', CORE + 'moon_data_chip', CORE + 'rocket_drive_1',
                                     *group('stellaris:', 'engineering_station rocket rocket_launch_pad '
                                            'space_suit_helmet space_suit_chestplate space_suit_leggings '

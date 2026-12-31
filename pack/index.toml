@@ -549,11 +549,6 @@ hash = "1de95d500b210c671eddfcafcb823f5cf0f14438738e673eb95e2287b5192d8c"
 metafile = true
 
 [[files]]
-file = "mods/factory-blocks.pw.toml"
-hash = "4baea99089a1bb4d0e7d41a67d376fe28ba572b5c1aac99ce86be40ebe69cd87"
-metafile = true
-
-[[files]]
 file = "mods/farmers-delight-neoforged.pw.toml"
 hash = "4a2278fa12c5e144f86436680c5c18269d228f5f0df4f241245b3ce19ca59976"
 metafile = true
