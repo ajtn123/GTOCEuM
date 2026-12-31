@@ -20,8 +20,9 @@ MACHINES = f'{ASSETS}/models/block/machine/'
 # Core registers these four machines separately and supplies their own model variants.
 OWNED_ELSEWHERE = {'me_catalyst_pattern_buffer_v2', 'me_wildcard_pattern_buffer_v2', 'me_teleportation_endpoint',
                    'mana_to_source_converter'} | HATCHES
-# Machines with the look of a vanilla block
-VANILLA = {'redstone_timer': 'repeater', 'crafting_station': 'crafting_table'}
+# Machines with the look of a vanilla block, and how far to turn it. The arrow of a repeater points north, but the
+# timer's output is at its back.
+VANILLA = {'redstone_timer': ('repeater_1tick', 180), 'crafting_station': ('crafting_table', 0)}
 CONTROLLERS = f'{NAMESPACE}:block/controllers/'
 STATUS = {'idle': '', 'working': '_active', 'waiting': '_waiting', 'suspend': '_paused'}
 
@@ -90,12 +91,14 @@ def copy():
         path = PurePosixPath(file)
         if path.parent == PurePosixPath(MACHINES):
             states[path.stem] = controller_states(model)
+            if path.stem in VANILLA and VANILLA[path.stem][1]:
+                model['variants']['']['y'] = VANILLA[path.stem][1]
         elif file.startswith(MACHINES):
             controller_art(path.parent.name, model, states[path.parent.name].get(path.stem))
             if path.name == 'part_0.json':
                 part_art(path.parent.name, model)
             if path.name == 'part_0.json' and path.parent.name in VANILLA:
-                model = {'parent': f'minecraft:block/{VANILLA[path.parent.name]}'}
+                model = {'parent': f'minecraft:block/{VANILLA[path.parent.name][0]}'}
         elif file.startswith(f'{ASSETS}/models/item/'):
             cabinet_item(path.stem, model)
         out.json(RESOURCES / file, model)

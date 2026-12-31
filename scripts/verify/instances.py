@@ -7,10 +7,11 @@ from pack import staging
 from workspace import PACK, ROOT, staged_run
 
 EULA = ROOT / 'mods/stellaris-far-orbits/run/server/eula.txt'
-MODEL_PROBLEMS = tuple(marker + owner + ':' for owner in ('gtceu', 'gtoceum_core', 'gregtech_chemistry')
-                       for marker in ('Failed to load model ', 'Missing block model: ', 'Missing textures in model ',
-                                      'Missing item model for location ', "Missing model for variant: 'Block{",
-                                      "Missing FluidModel for fluid '"))
+MODEL_PROBLEMS = ('Missing block model: minecraft:block/',  # No mod of the pack refers to a missing one.
+                  *(marker + owner + ':' for owner in ('gtceu', 'gtoceum_core', 'gregtech_chemistry')
+                    for marker in ('Failed to load model ', 'Missing block model: ', 'Missing textures in model ',
+                                   'Missing item model for location ', "Missing model for variant: 'Block{",
+                                   "Missing FluidModel for fluid '")))
 
 
 def staged_pack(reuse, build_local):

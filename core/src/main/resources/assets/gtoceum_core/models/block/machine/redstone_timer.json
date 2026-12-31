@@ -9,7 +9,8 @@
   ],
   "variants": {
     "": {
-      "model": "gtoceum_core:block/machine/redstone_timer/part_0"
+      "model": "gtoceum_core:block/machine/redstone_timer/part_0",
+      "y": 180
     }
   }
 }
