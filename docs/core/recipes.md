@@ -25,6 +25,12 @@ checks the inputs, products and slot limits before registration. Special reactio
 forward only. Count them separately from the named routes above. An electrode can have
 only an ion transfer on one side and needs a compatible partner in the operating cell.
 
+With the pack's default mods, 2,294 special programs are available across 42 process types.
+GT8 adds 59 Large Chemical Reactor copies. Five electrodes have no item or fluid output of
+their own, so the [production export](../progression/routes.md) includes 2,289 parents and
+the 59 copies. The machine lookup test also covers the five electrodes. Installed materials,
+wood types and optional mods can change these numbers.
+
 The [pack converter](../../scripts/port/chemical_specials.py) preserves dimensions, research,
 item components, circuits and optional mod bindings when it declares special recipes.
 The [special reaction test](../../core/src/gameTest/java/dev/gtoceum/core/SpecialChemistryTest.java)

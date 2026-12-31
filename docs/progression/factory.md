@@ -55,6 +55,9 @@ the lined layout. Some of these need later feeds. A standard MV tank holds
 32,000 mB, an HV one 64,000 mB. A partial lining still has the steel limits.
 The [live test](../../core/src/gameTest/java/dev/gtoceum/core/LargeReactorTest.java)
 checks a steel pipe behind new walls and a single exposed wall during a paid charge.
+After the retrofit it runs both four-fluid recipes and verifies the amount in each tank.
+The [survival audit](survival.md#stages) checks all the other rated batches against the
+same tank sizes during `verify-pack`.
 
 ### Commissioning the Chemical Plant
 
@@ -155,10 +158,10 @@ and the energy cost when the chance of each random drop is halved.
 
 | First supply chosen for the UHV stage | EU | Machine ticks | EU with drop chances halved |
 | --- | ---: | ---: | ---: |
-| Plutonium-241 target | 123,248,766,880,343 | 261,564,775,019 | 131,651,086,671,175 |
-| Plutonium-239 target | 116,139,716,512,343 | 232,766,830,965 | 117,432,985,935,175 |
-| Lutetium and chromium fusion | 57,563,183,428,847 | 24,972,006,752,663 | 96,301,403,566,159 |
-| Curium targets supplied by the Super Particle Collider | 15,586,213,426,671 | 223,036,796,517 | 16,878,353,294,443 |
+| Plutonium-241 target | 123,280,795,882,935 | 261,575,578,352 | 131,683,119,384,967 |
+| Plutonium-239 target | 116,171,745,514,935 | 232,777,634,298 | 117,465,018,648,967 |
+| Lutetium and chromium fusion | 57,595,212,503,439 | 24,972,017,956,816 | 96,333,436,351,951 |
+| Curium targets supplied by the Super Particle Collider | 15,618,242,474,575 | 223,047,599,350 | 16,910,386,047,147 |
 
 Plutonium-239 saves about 6% of the energy and 11% of the work. Removing both
 plutonium targets shifts the load to 1,016,910 lutetium and chromium fusion
@@ -177,7 +180,7 @@ times during this stage.
 
 The curium route spent 87% less energy and 15% fewer machine ticks at UHV
 than the default. Including all stages up to and including UHV, the two
-factories spent 18.82 and 128.41 trillion EU respectively. These are modeled
+factories spent 18.86 and 128.44 trillion EU respectively. These are modeled
 bills. Compare the available collider, power and ore processing capacity
 before choosing a layout.
 
