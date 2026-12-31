@@ -8,6 +8,7 @@ import com.gregtechceu.gtceu.api.recipe.condition.RecipeConditionType;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.gtoceum.core.api.machine.multiblock.TierCasings;
 import dev.gtoceum.core.common.data.GTORecipeConditions;
 import net.minecraft.network.chat.Component;
 
@@ -45,7 +46,8 @@ public final class SpaceWorkspaceCondition extends RecipeCondition<SpaceWorkspac
         if (tier == -3) return Component.translatable("gtoceum_core.space.conversion");
         if (tier == -2) return Component.translatable("gtoceum_core.space.dyson_access");
         if (tier == -1) return Component.translatable("gtoceum_core.space.probe_sky");
-        return Component.translatable(tier == 0 ? "gtoceum_core.space.workspace" : "gtoceum_core.space.lift", tier);
+        if (tier == 0) return Component.translatable("gtoceum_core.space.workspace");
+        return Component.translatable("gtoceum_core.space.lift", TierCasings.mark(tier));
     }
 
     @Override

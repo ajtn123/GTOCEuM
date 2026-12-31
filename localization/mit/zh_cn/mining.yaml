@@ -45,10 +45,10 @@ gtoceum_core:
     radius: 半径
     depth: 深度
     quota: 矿石上限
-    limit: 最大 %s · 宽度 %s
+    limit: 最大：%s · 宽度：%s
     depth_limit: 最深 %s 层
     unlimited: 0 表示不限
-    supply: 供料面 · %s
+    supply: 供料面：%s
     up: 顶面
     down: 底面
     north: 北面
@@ -68,7 +68,7 @@ gtoceum_core:
     fill_now: 结束采矿
     fill_warning: 回填会结束本次采矿。点击“结束采矿”确认。
     fill_hint: 结束采矿，从坑底向上回填。只填补本次开挖留下的空位，每处消耗一个供料容器中的方块。
-    quota_set: 矿石上限 · %s
+    quota_set: 矿石上限：%s
     quota_hint: 达到指定矿石方块数时暂停。点击切换剩余配额。
     priority: 移至队首
     outline: 显示边界
@@ -80,12 +80,12 @@ gtoceum_core:
     bounds: X %s 至 %s · Z %s 至 %s
     bottom: 终点 Y %s · 共 %s 格
     original: 生成时约有 %s 格矿石
-    yields: 矿石 %s 格 · 废石 %s 格
-    holes: 已填 %s 格 · 待填 %s 格
+    yields: 矿石：%s 格 · 废石：%s 格
+    holes: 已填：%s 格 · 待填：%s 格
     head: 工作面 %s, %s, %s
-    estimate: 矿石 %s 格 · 围岩 %s 格
+    estimate: 取样 · 矿石：%s 格 · 围岩：%s 格
     sample: 岩芯样本
-    scanning: 勘探中 · %s%%
+    scanning: 勘探中：%s%%
     sample_hint: 仅反映勘探时的情况，不含收藏矿物
     all_depths: 全部地层
     slice: 第 %s/8 层

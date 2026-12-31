@@ -63,6 +63,14 @@ public final class BallHatchPartMachine extends MultiblockPartMachine implements
         return 0;
     }
 
+    public static ItemStack grindBall(int tier) {
+        return switch (tier) {
+            case 1 -> GTOItems.GRINDBALL_SOAPSTONE.asStack();
+            case 2 -> GTOItems.GRINDBALL_ALUMINIUM.asStack();
+            default -> ItemStack.EMPTY;
+        };
+    }
+
     public ItemStack getBall() {
         return inventory.storage.getStackInSlot(0);
     }

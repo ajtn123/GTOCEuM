@@ -70,7 +70,7 @@ GregTech supplies silicon dust, ingots, blocks and plates. The pack removes the 
 | ME Muffler Hatch | Takes a muffler hatch of LuV or higher, and 4 to 16 Integrated Control Cores for a higher chance. Above 100% it returns whole extra copies. Its front can be blocked. |
 | Big Storage Access Hatch | More than 64 bits of one resource, for an array without a limit |
 | ME IO Port Hatch | Moves the whole array into the network, or the other way, and stops. |
-| Configurable Storage Access Hatch | Limits or reserves up to 81 resources. |
+| ME Configurable Storage Access Hatch | Limits or reserves up to 81 resources. |
 | ME Energy Substation, Access Hatch | Turns the substation's EU into AE. Each glass tier adds 30%. The extension doubles it and allows laser hatches. |
 | ME Void Box | Destroys marked resources, or all while none is marked. It can make matter balls or singularities of them. |
 | Infinite Resource Provider | Supplies the resources of 18 infinity cells. It needs ExtendedAE. |

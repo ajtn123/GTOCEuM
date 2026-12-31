@@ -209,7 +209,7 @@ public final class MultiblockBuilder {
 
     private MultiblockBuilder steamTips(int parallels, double duration) {
         return tips(Tips.stat(StatKind.PARALLEL, parallels),
-                Tips.stat(StatKind.TIME_MULTIPLIER, FormattingUtil.formatNumber2Places(duration) + "x"));
+                Tips.stat(StatKind.TIME_MULTIPLIER, FormattingUtil.formatNumbers(duration) + "x"));
     }
 
     public MultiblockBuilder largeSteamRuleTooltips() {

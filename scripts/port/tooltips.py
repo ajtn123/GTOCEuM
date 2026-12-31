@@ -221,12 +221,17 @@ def translation(source, text, wording):
     text = text.replace('use_smb_lubricant_per_hour", cnt)', 'use_smb_lubricant_per_hour", cnt / 1000)')
     for old, new in NUMBERS.items():
         text = text.replace(old, new)
+    text = text.replace('Tx.lit(", ")', 'Component.translatable("gtceu.universal.list_separator")')
+    # GTOCore writes "Iron[ZPM]: -1.0%" piece by piece.
+    text = re.sub(r'Tx\.join\(\s*(Component\.translatable\("material\." \+ material\)),\s*'
+                  r'Tx\.lit\("\[" \+ (MATERIAL_TIER_MAP\.get\(material\)) \+ "\]: -" \+ reduction \+ "%"\)\)',
+                  r't.tr("gtoceum_core.tip.nanites", \1, \2, reduction)', text)
     text = re.sub(r'\bof\("[a-z0-9_]+", ', 'of(', text)
     text = re.sub(r'\bof\(prefix, ', 'of(', text)
     # GTOCore builds a key from the texts here; the port passes the key.
     text = re.sub(r'(void steamCrackerTooltip\(GTOTips tips, TipRole role, )String cn, String en, (.*?\) \{)'
                   r'.*?\n    \}', r'\1String key, \2\n        tips.dynamic(role, () -> '
-                  r'Component.translatable(key, arguments.get()));\n    }', text, flags=re.S)
+                  r'tips.tr(key, arguments.get()));\n    }', text, flags=re.S)
     return text
 
 

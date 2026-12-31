@@ -212,7 +212,7 @@ public final class Trade {
             lines.add(text("prizes"));
             for (var prize : prizes) {
                 lines.add(line(prize.stack).copy().append(Component.translatable("gtceu.universal.padded_parentheses",
-                        FormattingUtil.formatNumber2Places(100.0 * prize.weight / total) + "%")));
+                        FormattingUtil.formatChance(prize.weight, total))));
             }
         }
         if (context == null) return lines;

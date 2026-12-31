@@ -8,7 +8,7 @@ The pack's own balance rules and the checks behind them. `.\dev.ps1 audit-balanc
 | --- | --- |
 | Botania's creative items | Each Terra Plate recipe also takes **one MAX Integrated Control Core**. The pool and tablet still cost 1,000,000 mana, the Corporea Spark and the four platforms 500,000. [`RecipeFixes`](../../core/src/main/java/dev/gtoceum/core/RecipeFixes.java) changes the recipes while they load and keeps their IDs. |
 | Orbital machines | The Planetary Gas Collector, Space 3D Printer and Space Station Energy Conversion Module come from the Rocket Assembler with Laser Space Engineering. |
-| Drives and elevators | The tier 7 drive needs Super Rocket Tech. The elevator controller, assembler module and resource collection module need Space Elevator, the probe receiver Space Probe Surface Reception. |
+| Drives and elevators | The tier 7 drive needs Super Rocket Tech. The elevator controller, assembler module and resource collection module need Space Elevator, the probe receiver Space Probe Reception Technology. |
 | Really Max Battery | The assembler module's recipe stays open without Ultimate Battery II, as in GTOCore. It needs a tier 3 power module and 8,388,608 EU/t. |
 | Moon | Optional. All assembly recipes and research nodes can be reached without it, but Earth orbit is needed. |
 | AE2 | The first cell, controller and bridge pair need the Ancient World. Creative Energy Cells that players craft give no power. |

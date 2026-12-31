@@ -97,7 +97,7 @@ The **Anima Tree Leyline** in the [Ancient World](ae2.md#ancient-world) and in A
 **Source Energy Catalyst Crystal**
 
 1. Crush the ores and wash them with 1,000 mB of Well of Wisdom water. Half of the washes give Source Spirit Debris or Star Debris Sand. Pure Origin Core dust gives Holy Root Mycelium in the Electromagnetic Separator (10%).
-2. Archwood in the Wood Distillation multiblock gives gaseous mana. 100,000 mB freeze to 1,000 mB of liquid mana.
+2. Archwood in the Wood Distillation Plant gives gaseous mana. 100,000 mB freeze to 1,000 mB of liquid mana.
 3. Exquisite Mana Diamond and Source Gem with liquid mana make 64 seeds in the Autoclave. The Crystallization Chamber (3,200 K) grows Mana Crystals.
 4. Mixers make Source Energy Extract and the Origin Core Energy Body, an EV Autoclave the embryo and the MV Dehydrator the crystal.
 
@@ -134,7 +134,7 @@ Tests: `magic_stations`, `magic_smelter`, `magic_chamber`, `magic_greenhouse`, `
 - **Star Stone** has twelve grades. The Celestial Condenser makes the first from Shimmerrock and raises it. Grades VIII to XII need starlight, which only an orbit has.
 - **Resonance Flower:** wants an extra item at a steady beat, however many recipes run. It remembers its last ten recipes. Each level makes a recipe faster, up to ten times from level 64. A finished recipe changes time and amount at random, unless stable operations are left: use Nether Stars (5) or Stabilizer Cores (10,000,000). Circuit 32 rolls again cheaply.
 - **Cosmic Celestial Spire of Convergence:** runs condenser recipes in parallel with 100 times the light and no open sky. Sneak-use it for up to four levels, each with 32 times the light for 16 times the mana.
-- **Magica Module:** the fourth module of the [nanite center](production.md#nanites). It turns Runerock nanites into contaminable ones and Unstable Gaia Souls. GTOCore has no recipe for it, so the pack adds one like the others.
+- **Magic Reconstruction Module:** the fourth module of the [nanite center](production.md#nanites). It turns Runerock nanites into contaminated ones and Unstable Gaia Souls. GTOCore has no recipe for it, so the pack adds one like the others.
 - **Primordial Reconstructor:** works on Apotheosis equipment. The circuit selects one of 14 modes:
 
 | Circuit | Mode |

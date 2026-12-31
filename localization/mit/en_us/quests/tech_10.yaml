@@ -5,7 +5,7 @@ quests:
     title: "Tech X: Ultra high voltage"
     AA1001:
       quest_desc:
-        - The cable of your elevator. First make cycloparaphenylene in a large chemical reactor at 1966080 EU/t. Two UV energy hatches carry that.
+        - The cable of your elevator. First make cycloparaphenylene in a Large Chemical Reactor at 1966080 EU/t. Two UV energy hatches carry that.
         - The materials factory in orbit turns it into nanotubes with methane, and keeps the rhenium plate you put in as a mold. A loom winds 16 fine wires onto each spool, so plan for 512 ingots.
     AA1002:
       quest_desc:
@@ -14,7 +14,7 @@ quests:
     AA1003:
       title: Another sun
       quest_desc:
-        - Only the Assembler Module can make the tier 8 drive. It needs your tier 7 drive, four UV field generators and 16000 mB of glacial air. An LV gas collector on circuit 9 gathers that on the spot.
+        - Only the Assembler Module can make the tier 8 drive. It needs your tier 7 drive, four UV field generators and 16000 mB of Glacio air. An LV gas collector on circuit 9 gathers that on the spot.
         - Barnarda C circles another star. Survey it first. It has naquadah and plutonium-239, and even trees.
     AA1004:
       quest_desc:
@@ -52,7 +52,7 @@ quests:
       title: UHV components
       quest_desc:
         - An arm takes one UHV, two UV and four ZPM circuits. Every part drinks living solder and high durability compound steel, so keep both tanks full.
-        - Finish a UHV assembler early. Coils, lasers and Sample Crystals all need one.
+        - Finish a UHV assembler early. Coils, lasers and sample crystals all need one.
     AA1008:
       title: UHV emitters and sensors
       quest_desc:
@@ -80,7 +80,7 @@ quests:
     AA1012:
       title: Learning from work
       quest_desc:
-        - Set this module on the free side of the elevator, opposite one that works, and put a Sample Crystal in the holder. It needs no power.
+        - Set this module on the free side of the elevator, opposite one that works, and put a sample crystal in the holder. It needs no power.
         - At UV every 18 finished runs make one interstellar engineering point. A powered elevator connector in orbit at the same X and Z doubles that, and lets you ride up for free.
     AA1014:
       quest_desc:
@@ -97,8 +97,8 @@ quests:
     AA1021:
       title: Finer than light
       quest_desc:
-        - Ultra-fine etching takes 32 mechanics and two optics points. Your scan of the laser diode leaves 983039 CWU. The plant is built from eight UV laser engravers and eight UHV pistons, pumps, arms, emitters and sensors.
-        - The decay hastener makes rutherfordium, which hardens the amprosium silicon. With a lithography mask and a set of lenses the plant etches the wafers, and grade 3 water cuts each into four nanoscale power ICs.
+        - Ultra-fine engraving takes 32 mechanics and two optics points. Your scan of the laser diode leaves 983039 CWU. The plant is built from eight UV laser engravers and eight UHV pistons, pumps, arms, emitters and sensors.
+        - The decay hastener makes rutherfordium, which hardens the amprosium silicon. With a lithography mask and a set of lenses the plant engraves the wafers, and grade 3 water cuts each into four nanoscale power ICs.
     AA101F:
       quest_desc:
         - From here on most technologies record their recipes in living memory, among them the MK IV reactor and all UEV components. A bioware board holds two super cerebrums, two UHV circuits, 32 bioware chips and 64 nanoscale power ICs at 491520 EU/t. The next fusion computer takes one as a part, too.

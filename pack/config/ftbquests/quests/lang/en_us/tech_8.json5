@@ -20,11 +20,11 @@
   ],
   "quest.0000000000A81006.title": "The Sample Analysis Station",
   "quest.0000000000A81006.quest_desc": [
-    "It empties your Sample Crystals and books the points for the whole team. The upload costs power and computation.",
+    "It empties your sample crystals and books the points for the whole team. The upload costs power and computation.",
     "Put the transmitter on the HPCA and the receiver on the station, then join them with optical cable. The holder has to face the same way as the controller."
   ],
   "quest.0000000000A81005.quest_desc": [
-    "This belongs in the ninth slot. With a Sample Crystal inside, it adds the square root of the array's output every five seconds: 4 computation points at 16 CWU/t.",
+    "This belongs in the ninth slot. With a sample crystal inside, it adds the square root of the array's output every five seconds: 4 computation points at 16 CWU/t.",
     "The next research needs 120 computation points and 14 data storage points. Scan a 1M and a 4M ME Storage Component for the second kind."
   ],
   "quest.0000000000A81007.title": "The Research Data Center",
@@ -78,7 +78,7 @@
   ],
   "quest.0000000000A81012.title": "Tier IV upgrades",
   "quest.0000000000A81012.quest_desc": [
-    "Four plain Acceleration Cards and a UV circuit make the card. Four ME Interfaces III and a UV circuit make the interface."
+    "Four plain acceleration cards and a UV circuit make the card. Four ME Interfaces III and a UV circuit make the interface."
   ],
   "quest.0000000000A81013.quest_desc": [
     "64 recipes at once, four times the LuV hatch. Put the first one on the machine that holds everything else up."
@@ -91,7 +91,7 @@
   "quest.0000000000A81015.title": "Regional Mining Controller",
   "quest.0000000000A81015.quest_desc": [
     "Four large miners each of EV, IV and LuV go into the Regional Mining Controller. Supply drilling fluid and plan up to eight marked sites. For each other dimension, leave matching Dimension Data from the World Data Scanner in an item input bus.",
-    "Survey each site and press Start to dig. From IV on, switch between depth slices on the heatmap to find rich layers. Set an ore quota to pause the job when you have enough. Leave room in storage for the rock you dig out."
+    "Survey each site and press \"Start\" to dig. From IV on, switch between depth slices on the heatmap to find rich layers. Set an ore quota to pause the job when you have enough. Leave room in storage for the rock you dig out."
   ],
   "quest.0000000000A8100A.title": "Room for bigger samples",
   "quest.0000000000A8100A.quest_desc": [

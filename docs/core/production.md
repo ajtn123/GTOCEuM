@@ -45,9 +45,9 @@ assembly voltage and build time. The structure still determines how much work th
 | Crystallization Chamber | LV hull and pump, MV circuit and regulators, two Cupronickel coils and gold pipes |
 | Large Cracking Bank | Four LuV field generators, two UV circuits and two Naquadah springs. Leave the center slot empty and install the GT8 Cracking Unit in front. |
 | Precision Cooling Section | LuV hull, pump, sensors and field generators, Naquadah springs and a UV circuit |
-| Chemical Vapor Deposition | HV hull, circuit and regulators, PTFE and Tungsten Carbide pipes |
+| Chemical Vapor Deposition System | HV hull, circuit and regulators, PTFE and Tungsten Carbide pipes |
 | Chemical Plant | Two LuV circuits and motors, inert and pipe casings, environment control research |
-| High Temperature Reaction Hub | Heatproof casings, coils, UHV pumps, field generators and sensors, UIV circuits, coolant cells and ceramic flakes |
+| High-Temperature Reaction Hub | Heatproof casings, coils, UHV pumps, field generators and sensors, UIV circuits, coolant cells and ceramic flakes |
 | Giant Electrochemical Workstation | Four UEV circuits, paired voltage coils, emitters, fine wires, plates and Enderite wire |
 
 Two recipes require an earlier controller as a **reusable input**. Keep a Chemical Plant

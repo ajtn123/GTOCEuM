@@ -7,6 +7,7 @@ package dev.gtoceum.core.ae;
 
 import java.util.List;
 import java.util.function.Consumer;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import appeng.api.upgrades.TransferSpeed;
 import appeng.api.upgrades.Upgrades;
 import appeng.core.definitions.AEBlocks;
@@ -52,7 +53,8 @@ public final class AccelerationCard extends UpgradeCardItem implements TransferS
 
     @Override public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
                                           Consumer<Component> lines, TooltipFlag flags) {
-        lines.accept(Component.translatable("gtoceum_core.ae.card_rate", TransferSpeed.multiplier(tier)));
+        lines.accept(Component.translatable("gtoceum_core.ae.card_rate",
+                FormattingUtil.formatNumbers(TransferSpeed.multiplier(tier))));
         lines.accept(Component.translatable("gtoceum_core.ae.card_limit"));
         super.appendHoverText(stack, context, display, lines, flags);
     }

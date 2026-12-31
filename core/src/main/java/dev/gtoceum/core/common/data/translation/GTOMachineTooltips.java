@@ -778,9 +778,7 @@ public final class GTOMachineTooltips {
         t.control(t.tr("gtoceum_tooltips.nanites_integrated_processing_center.1"));
         t.bonus(t.tr("gtoceum_tooltips.nanites_integrated_processing_center.2"));
         t.feature(t.tr("gtoceum_tooltips.nanites_integrated_processing_center.3"));
-        MATERIAL_MAP.forEach((material, reduction) -> t.statText(Tx.join(
-                Component.translatable("material." + material),
-                Tx.lit("[" + MATERIAL_TIER_MAP.get(material) + "]: -" + reduction + "%"))));
+        MATERIAL_MAP.forEach((material, reduction) -> t.statText(t.tr("gtoceum_core.tip.nanites", Component.translatable("material." + material), MATERIAL_TIER_MAP.get(material), reduction)));
     });
 
     public static final TipSpec NanitesModuleTooltips = GTOTips.of(t -> {
@@ -883,7 +881,7 @@ public final class GTOMachineTooltips {
 
     public static final TipSpec DisassemblyTooltips = GTOTips.of(t -> {
         t.heading(t.tr("gtoceum_tooltips.disassembly.1"));
-        Component comma = Tx.lit(", ");
+        Component comma = Component.translatable("gtceu.universal.list_separator");
         t.feature(Tx.join(
                 t.tr("gtoceum_tooltips.disassembly.2"),
                 Component.translatable("recipe_type.gtceu.assembler"),

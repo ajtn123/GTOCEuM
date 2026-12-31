@@ -31,7 +31,10 @@ class Style(unittest.TestCase):
         for text, expected in (
                 ('High Pressure Steam Miner', 'High-Pressure Steam Miner'), ('Ultra High Power IC', 'Ultra-High-Power IC'),
                 ('Lightly Hydro Cracked Gas', 'Lightly Hydro-Cracked Gas'), ('%s Coated %s Rotor', '%s-Coated %s Rotor'),
-                ('Low Power', 'Low Power'), ('High Voltage Coil', 'High Voltage Coil'),
+                ('Hyper Stable Self Healing Adhesive', 'Hyper-Stable Self-Healing Adhesive'), ('Nano Scale Power IC', 'Nanoscale Power IC'),
+                ('Electronic Grade Silicon', 'Electronic-Grade Silicon'), ('Ultra Fine Grinding', 'Ultra-Fine Grinding'),
+                ('Low Power', 'Low Power'), ('High Voltage Coil', 'High Voltage Coil'), ('Non Fluid', 'Non-Fluid'),
+                ('Ultra Low Voltage', 'Ultra Low Voltage'),
                 ('Aluminium Reinforced with Silicon Carbide', 'Aluminium Reinforced with Silicon Carbide')):
             self.check(ENGLISH, 'material.a.b', (text, expected))
 
@@ -54,7 +57,8 @@ class Style(unittest.TestCase):
                    ("Shows the 'Auto' mode of the machine's part", 'Shows the "Auto" mode of the machine\'s part'))
         self.check(CHINESE, 'a', ('选择"全部", 然后保存(可选)', '选择“全部”，然后保存（可选）'), ('类型: 「输入」', '类型：“输入”'),
                    ('请稍候...', '请稍候……'), ('您的机器', '你的机器'), ('倍率 = (1 + 等级) × 2', '倍率 = (1 + 等级) × 2'),
-                   ('光照 = min(灯, 16)', '光照 = min(灯, 16)'), ('log₂(容量)²', 'log₂(容量)²'))
+                   ('光照 = min(灯, 16)', '光照 = min(灯, 16)'), ('log₂(容量)²', 'log₂(容量)²'), ('水量 (mB) × 2', '水量 (mB) × 2'),
+                   ('在 (0.5, 2) 处绘制', '在 (0.5, 2) 处绘制'))
 
     def test_one_sentence_has_no_period(self):
         for language, one, several, line in (
@@ -64,6 +68,8 @@ class Style(unittest.TestCase):
             self.check(language, 'a', (one, one), (one + period, one), (several, several + period), (line, line))
             self.check(language, 'quests.tech_1.A11001.quest_desc', (one + period, one + period))
         self.check(ENGLISH, 'gtoceum_tooltips.story.mill.1', ('It turned. Then it', 'It turned. Then it'))
+        self.check(ENGLISH, 'a', ('Heats to 273 K. Then it stops', 'Heats to 273 K. Then it stops.'),
+                   ('Has %s K. Needs %s K', 'Has %s K. Needs %s K.'), ('Pattern A. Terminal', 'Pattern A. Terminal'))
 
     def test_chinese_texts_have_spaces_and_names_have_none(self):
         self.check(CHINESE, 'a',

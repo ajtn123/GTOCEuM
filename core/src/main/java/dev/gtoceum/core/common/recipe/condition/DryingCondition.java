@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.common.recipe.condition;
 
+import brachy.modularui.api.drawable.Text;
+import brachy.modularui.screen.RichTooltip;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeCondition;
 import com.gregtechceu.gtceu.api.recipe.condition.RecipeConditionType;
+import com.gregtechceu.gtceu.api.recipe.gui.RecipeUIModifier;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -35,6 +38,17 @@ public final class DryingCondition extends RecipeCondition<DryingCondition> {
     @Override
     public Component getTooltips() {
         return Component.translatable(trays ? "gtoceum_core.dryer.trinium" : "gtoceum_core.dryer.required");
+    }
+
+    /** The whole rule is too long for the page. */
+    @Override
+    public RecipeUIModifier modifyUI() {
+        return (recipe, widget) -> {
+            var rule = new RichTooltip();
+            rule.addLine(Text.comp(getTooltips()));
+            widget.textComponents.child(Text.lang("gtoceum_core.dryer.tier").asWidget().tooltip(rule));
+            if (trays) widget.textComponents.child(Text.lang("gtoceum_core.dryer.need.trays", 1).asWidget().tooltip(rule));
+        };
     }
 
     @Override

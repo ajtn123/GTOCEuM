@@ -46,7 +46,7 @@ def core(path):
 
 
 def spoken(name):
-    return ' '.join(word.capitalize() for word in name.split('_'))
+    return ' '.join(word.capitalize() for word in re.split('[_-]', name))
 
 
 def technologies(generated):
@@ -60,7 +60,7 @@ def technologies(generated):
 
 
 def materials():
-    call = re.compile(rf'\b(?:material|magicMaterial)\("([a-z0-9_]+)",\s*{TEXT}(?:,\s*{TEXT})?,')
+    call = re.compile(rf'\b(?:material|magicMaterial)\("([a-z0-9_-]+)",\s*{TEXT}(?:,\s*{TEXT})?,')
     ore = re.compile(rf'\boreMaterial\(OreMaterial\.([A-Z0-9_]+),\s*{TEXT}\)')
     files = sorted((CORE_JAVA / 'common/data/material').glob('*.java'))
     for path in [*files, CORE_JAVA / 'ae/AEMaterials.java']:
@@ -98,7 +98,7 @@ def keys_in_code(texts):
 def items(generated):
     source = core('common/data/GTOItems.java')
     names = re.findall(r'\b(?:item|builder|battery|drone|rotor|ulvCover|amplifier|upgrade|chargerCover|utilityCover|'
-                       r'fieldTool|insulation)\("([a-z0-9_]+)"', source)
+                       r'fieldTool|insulation|slotEnhancer)\("([a-z0-9_]+)"', source)
     # CoreItems.circuits registers <name>_<tier> for each tier between two of GregTech's.
     for name, low, high in re.findall(r'\bcircuits\("([a-z0-9_]+)", GTValues\.(\w+), GTValues\.(\w+)', source):
         names += [f'{name}_{tier.lower()}' for tier in TIERS[TIERS.index(low):TIERS.index(high) + 1]]
@@ -139,6 +139,7 @@ def fluids(generated):
     for name in MAGICAL:
         yield f'material.{NAMESPACE}.{name}', generated.get(f'fluid.gtocore.{name}')
         yield f'block.{NAMESPACE}.{name}', generated.get(f'block.gtocore.{name}')
+    yield f'fluid.{NAMESPACE}.liquid_aether', generated.get('fluid.gtocore.liquid_aether')
     for name in re.findall(r'\.register\("([a-z0-9_]+)"', core('common/data/GTOEffects.java')):
         yield f'effect.{NAMESPACE}.{name}', generated.get(f'effect.gtocore.{name}')
 

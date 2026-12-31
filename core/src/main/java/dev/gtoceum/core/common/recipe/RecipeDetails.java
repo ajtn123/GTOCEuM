@@ -91,13 +91,12 @@ public final class RecipeDetails {
 
     public static void drawing(GTRecipe recipe, GTRecipeViewerWidget widget) {
         coil(recipe, widget);
-        int tier = recipe.data.getIntOr(SPOOL, 0);
-        if (tier <= 0) return;
-        var spool = SpoolHatchPartMachine.spool(tier);
-        var row = line(RecipeMark.SPOOL, label("spool", tier), 122).tooltip(tip(label("spool_hatch")));
-        if (!spool.isEmpty()) row.child(RecipeViewerSlotWidget.create(ItemStack.class)
-                .recipeSlotRole(RecipeSlotRole.RENDER_ONLY).value(spool));
-        widget.textComponents.child(row);
+        var spool = SpoolHatchPartMachine.spool(recipe.data.getIntOr(SPOOL, 0));
+        if (spool.isEmpty()) return;
+        widget.textComponents.child(line(RecipeMark.SPOOL, label("spool", spool.getHoverName()), 122)
+                .tooltip(tip(label("spool_hatch")))
+                .child(RecipeViewerSlotWidget.create(ItemStack.class)
+                        .recipeSlotRole(RecipeSlotRole.RENDER_ONLY).value(spool)));
     }
 
     public static void resonance(GTRecipe recipe, GTRecipeViewerWidget widget) {

@@ -90,7 +90,7 @@ public final class MagicMaterial {
 
         Aether = magicMaterial("aether", "以太", b -> b
                 .gas()
-                .liquid(new FluidBuilder().translation("fluid.gtocore.liquid_aether"))
+                .liquid(new FluidBuilder().translation("fluid.gtoceum_core.liquid_aether"))
                 .color(0xfbedff)
                 .iconSet(BRIGHT)
                 .flags(DISABLE_MATERIAL_RECIPES)

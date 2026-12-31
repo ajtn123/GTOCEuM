@@ -4,10 +4,12 @@ package dev.gtoceum.core.api.machine.multiblock;
 import dev.gtoceum.core.common.block.BlockMap;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
 
+import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.api.multiblock.pattern.PatternState;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Block;
@@ -30,7 +32,7 @@ import java.util.function.Supplier;
  */
 public final class TierCasings {
 
-    public static final String NOT_SATISFIED = "gtoceum_core.issue.block_tier_not_satisfies.desc";
+    private static final String NOT_SATISFIED = "gtoceum_core.issue.block_tier_not_satisfies.desc";
 
     private static final Map<String, Int2ObjectMap<Supplier<?>>> MAPS = Map.ofEntries(
             Map.entry(GTORecipeDataKeys.GLASS_TIER, BlockMap.GLASSMAP),
@@ -57,6 +59,27 @@ public final class TierCasings {
             if (!MAPS.containsKey(key)) throw new IllegalArgumentException("No tier blocks for " + key);
         }
         this.keys = keys;
+    }
+
+    /** Writes a tier like the names of its blocks do: as a voltage tier, as a mark or, without either, as a number. */
+    public static String tierName(String key, Number tier) {
+        return switch (key) {
+            case GTORecipeDataKeys.GLASS_TIER, GTORecipeDataKeys.MACHINE_CASING_TIER,
+                 GTORecipeDataKeys.HERMETIC_CASING_TIER, GTORecipeDataKeys.INTEGRAL_FRAMEWORK_TIER,
+                 GTORecipeDataKeys.COMPONENT_ASSEMBLY_CASING_TIER -> GTValues.VN[tier.intValue()];
+            case GTORecipeDataKeys.POWER_MODULE_TIER -> mark(tier.intValue());
+            default -> FormattingUtil.formatNumbers(tier);
+        };
+    }
+
+    public static String mark(int tier) {
+        return "MK " + FormattingUtil.toRomanNumeral(tier);
+    }
+
+    /** The reason for a recipe that asks for a higher tier than the structure has. */
+    public static Component notSatisfied(String key, int required, int tier) {
+        return Component.translatable(NOT_SATISFIED,
+                Component.translatable("gtoceum_core.jei." + key, tierName(key, tier)), tierName(key, required));
     }
 
     private static synchronized Reference2IntOpenHashMap<Block> blockTiers(String key) {
@@ -109,7 +132,7 @@ public final class TierCasings {
             int required = recipe.data.getIntOr(key, 0);
             int tier = tiers.getInt(key);
             if (required > tier) {
-                RecipeLogic.putFailureReason(machine, recipe, Component.translatable(NOT_SATISFIED, required, tier));
+                RecipeLogic.putFailureReason(machine, recipe, notSatisfied(key, required, tier));
                 return false;
             }
         }

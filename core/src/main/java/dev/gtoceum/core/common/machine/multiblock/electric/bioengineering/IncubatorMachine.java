@@ -9,6 +9,7 @@
 package dev.gtoceum.core.common.machine.multiblock.electric.bioengineering;
 
 import dev.gtoceum.core.api.machine.multiblock.TierCasingMultiblockMachine;
+import dev.gtoceum.core.api.machine.multiblock.TierCasings;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
 import dev.gtoceum.core.common.machine.trait.RadioactivityTrait;
 
@@ -32,8 +33,6 @@ import java.util.List;
  * tier their recipes may ask for, and their recipes may need a radiation dose from their radiation hatches.
  */
 public final class IncubatorMachine extends TierCasingMultiblockMachine {
-
-    public static final String BLOCK_TIER = "gtoceum_core.idle_reason.block_tier_not_satisfies";
 
     private final RadioactivityTrait radioactivityTrait;
     private int cleanroomTier = 1;
@@ -77,7 +76,8 @@ public final class IncubatorMachine extends TierCasingMultiblockMachine {
     public @Nullable GTRecipe doModifyRecipe(GTRecipe recipe) {
         int required = recipe.data.getIntOr(GTORecipeDataKeys.FILTER_CASING, 0);
         if (required > cleanroomTier) {
-            RecipeLogic.putFailureReason(this, recipe, Component.translatable(BLOCK_TIER));
+            RecipeLogic.putFailureReason(this, recipe,
+                    TierCasings.notSatisfied(GTORecipeDataKeys.FILTER_CASING, required, cleanroomTier));
             return null;
         }
         return super.doModifyRecipe(recipe);

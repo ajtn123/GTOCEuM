@@ -129,7 +129,7 @@ Multipliers, flows, peaks and plasma are GTOCore's. The heat curve, warm-up time
 | Rarity Forge | Turns three pieces of Apotheosis salvage and gem dust into the next grade, and upgrades pairs of gems. |
 | Recycler, mufflers | A scrap box gives one result. Nine machines recover a product through their muffler. |
 | Molecular Assembly Factory | One job at ULV and four per tier from LV. Its hatches hold 18 patterns. One takes AE crafting jobs, the other keeps a stock. |
-| Advanced Fusion Reactor MK-I | Stores 10 million EU per energy hatch, doubled by each of four modules. It keeps its startup heat between jobs. |
+| Advanced Fusion Reactor MK I | Stores 10 million EU per energy hatch, doubled by each of four modules. It keeps its startup heat between jobs. |
 
 **Water purification.** The plant runs cycles of two minutes and powers its team's units within 32 blocks. It needs 1,000 EU to start. A unit treats as much water as the energy pays for, up to the limit in its window. The window and the portable scanner show the chance and what the unit wants.
 

@@ -72,12 +72,12 @@ quests:
     A6100D:
       title: A recipe on a data stick
       quest_desc:
-        - Scan the IV field generator with a Sample Crystal. Put a blank data stick into the powered Recipe Exporter, look at it and run /gto_research export electric_motor_luv.
+        - Scan the IV field generator with a sample crystal. Put a blank data stick into the powered Recipe Exporter, look at it and run /gto_research export electric_motor_luv.
         - Place the written stick in a Data Access Hatch, which replaces one grating in any slice but the first. Every recipe of the line needs its own stick.
     A6100E:
       title: Show it to the scanner
       quest_desc:
-        - Three cheap scans open the next doors. The Data Access Hatch unlocks the Data Bank, the IV energy hatch unlocks LuV hatches and a Computer Monitor unlocks computation.
+        - Three cheap scans open the next doors. The Data Access Hatch unlocks the Data Bank, the IV energy hatch unlocks LuV hatches and a computer monitor cover unlocks computation.
         - Scan each new machine once as you build it. Repeats of the same material earn only 1/16 of the points.
     A6100F:
       quest_desc:

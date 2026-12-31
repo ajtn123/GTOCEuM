@@ -26,17 +26,17 @@ quests:
         - Never let it run dry. When water reaches a hot, empty boiler, the boiler explodes. Let it cool down first.
     A11006:
       quest_desc:
-        - Two furnaces, six small bronze pipes and a Bricked Bronze Casing. Three copper and one tin ingot now give four bronze.
+        - Two furnaces, six small bronze pipes and a Bricked Bronze Hull. Three copper and one tin ingot now give four bronze.
         - Steam machines vent out of their back. If a block covers the vent, the machine stops. The steam also burns anyone standing behind it.
     A11007:
       title: Steam workshop
       quest_desc:
-        - The forge hammer beats three ingots into two plates. By hand that takes four. It also turns Hot Iron Ingots into wrought iron.
-        - The compressor presses fireclay for bricks and Wood Pulp for circuit boards.
+        - The forge hammer beats three ingots into two plates. By hand that takes four. It also turns hot iron ingots into wrought iron.
+        - The compressor presses fireclay for bricks and wood pulp for circuit boards.
     A11008:
       quest_desc:
-        - It takes two diamonds. You get twice as much crushed ore here as with a forge hammer. Grind planks into Wood Pulp for circuit boards.
-        - With two more diamonds, build a Low Pressure Steam Miner and pipe in steam. Use a regular compass on the miner. Set the shaft radius and depth, plan the site and survey it. The core report lists minerals. Press Start to dig below the machine.
+        - It takes two diamonds. You get twice as much crushed ore here as with a forge hammer. Grind planks into wood pulp for circuit boards.
+        - With two more diamonds, build a Low Pressure Steam Miner and pipe in steam. Use a regular compass on the miner. Set the shaft radius and depth, plan the site and survey it. The core report lists minerals. Press "Start" to dig below the machine.
     A11009:
       quest_desc:
         - Mix brick dust and clay dust into fireclay, compress it and fire it in a furnace. Four single bricks make a block.
@@ -47,7 +47,7 @@ quests:
         - Each ingot takes two coal or charcoal and 90 seconds, but no power. Up to five wall blocks can be Primitive Blast Furnace Hatches if you want to automate it.
     A1100B:
       quest_desc:
-        - A vanilla Blast Furnace heats iron into Hot Iron Ingots. Hammer each one twice in the crafting grid to get wrought iron.
+        - A vanilla blast furnace heats iron into hot iron ingots. Hammer each one twice in the crafting grid to get wrought iron.
         - The Primitive Blast Furnace turns wrought iron into steel in 40 seconds instead of 90.
     A1100C:
       quest_desc:
@@ -56,47 +56,47 @@ quests:
     A1100D:
       quest_desc:
         - Twenty-five Coke Oven Bricks around an empty center, with the controller in the middle of one side. The controller takes four more.
-        - Press clay and sand in a Brick Wooden Form, smelt the result and join four pieces into a block. The oven bakes coal into coke and logs into charcoal. Its creosote preserves wood and can run a generator.
+        - Press clay and sand in a brick wooden form, smelt the result and join four pieces into a block. The oven bakes coal into coke and logs into charcoal. Its creosote preserves wood and can run a generator.
     A1100E:
       title: Brick kiln
       quest_desc:
         - Build it from Firebricks, Bricks and Stone Bricks. Items go in and out through steam buses.
-        - One coal turns eight fireclay dust straight into two Firebricks, and eight batches fire at once. Compressed Coke Clay becomes Coke Oven Bricks the same way.
+        - One coal turns eight fireclay dust straight into two Firebricks, and eight batches fire at once. Compressed coke clay becomes Coke Oven Bricks the same way.
     A1100F:
       title: Casting molds
       quest_desc:
-        - Four steel plates, a hammer and a file make an Empty Mold. Craft it together with a hammer. The hammer's place in the grid decides the shape.
+        - Four steel plates, a hammer and a file make an empty mold. Craft it together with a hammer. The hammer's place in the grid decides the shape.
         - Molds are never used up. In the alloy smelter, the ball mold shapes glass tubes and the plate mold shapes rubber sheets.
     A1101B:
       title: Glass and an extractor
       quest_desc:
         - A furnace no longer turns sand into glass. Grind sand and flint in the mortar and mix eight quartz sand with one flint dust. The alloy smelter melts the mix into glass with a block mold.
-        - The extractor takes one block of glass. It draws raw rubber out of Sticky Resin.
+        - The extractor takes one block of glass. It draws raw rubber out of sticky resin.
     A11010:
       title: Rubber and cables
       quest_desc:
-        - Cut down a rubber tree. Its logs usually drop Sticky Resin. The extractor turns one resin into three raw rubber pulp, and the alloy smelter makes rubber from three of them and one sulfur dust.
+        - Cut down a rubber tree. Its logs usually drop sticky resin. The extractor turns one resin into three raw rubber pulp, and the alloy smelter makes rubber from three of them and one sulfur dust.
         - Red alloy is one copper and four redstone. Cut a red alloy plate into wire and wrap it in a rubber sheet.
     A11011:
       quest_desc:
-        - Two Bronze Drums, four bronze pipes, a Bricked Bronze Casing and two small bronze gears.
+        - Two Bronze Drums, four bronze pipes, a Bricked Bronze Hull and two small bronze gears.
         - It needs steam and 60 seconds of running to build a full vacuum. Once it stops, the vacuum leaks away twice as fast.
     A11012:
       quest_desc:
-        - Melt glass dust with the ball mold in the alloy smelter to get a Glass Tube. Add two steel bolts and three copper wires to make a Raw Vacuum Tube.
+        - Melt glass dust with the ball mold in the alloy smelter to get a glass tube. Add two steel bolts and three copper wires to make a raw vacuum tube.
         - Sneak-right-click a pump that has reached its vacuum with the raw tube. The finished tube pops out on top.
     A11013:
       title: Circuit board
       quest_desc:
-        - Compress Wood Pulp into a Wood Plank, coat it with two Sticky Resin and lay eight copper wires on it.
-        - Two resistors take two Sticky Resin, two paper, two copper wires and one coal or charcoal dust.
+        - Compress wood pulp into a wood plank, coat it with two sticky resin and lay eight copper wires on it.
+        - Two resistors take two sticky resin, two paper, two copper wires and one coal or charcoal dust.
     A11014:
       quest_desc:
         - Two resistors, two vacuum tubes, a steel plate and three red alloy cables on a printed board.
         - Nearly every LV machine takes two, so make a batch. The next chapter starts here.
     A11015:
       quest_desc:
-        - Eight wrought iron plates make the casing. Two pressed Wood Planks, one more wrought iron plate and two red alloy cables finish the hull.
+        - Eight wrought iron plates make the casing. Two pressed wood planks, one more wrought iron plate and two red alloy cables finish the hull.
         - ULV machines work at 8 EU/t. You can skip them, but they take over a lot of hand work before your first turbine.
     A11017:
       title: ULV parts
@@ -110,7 +110,7 @@ quests:
     A11018:
       quest_desc:
         - Place it next to a running vacuum pump and pick circuit 1 with the button at the left of its window. Picking a circuit costs no item.
-        - It then makes two vacuum tubes from one Glass Tube, one steel bolt and two copper wires.
+        - It then makes two vacuum tubes from one glass tube, one steel bolt and two copper wires.
     A11019:
       quest_desc:
         - Four vacuum tubes, four wrought iron plates and a Bronze Crate. It holds one kind of item in bulk, such as cobblestone, clay or coal.

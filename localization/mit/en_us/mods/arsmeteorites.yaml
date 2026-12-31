@@ -6,9 +6,9 @@ dimension:
     the_end: The End
 arsmeteorites:
   ritual_desc:
-    basic: Insert a tablet, add a selector for the desired mix and right-click the brazier with an empty hand to start it. Optional fruit pods shift the center. Leave space above the brazier and keep Source nearby.
+    basic: Insert a tablet, add a selector for the desired mix and right-click the brazier with an empty hand to start it. Optional fruit pods shift the center. Leave space above the brazier and keep source nearby.
   array:
-    automation: Save the setup. Pulse a dispenser facing the brazier to load one tablet and start a cast. Clear the target area between casts. Blocked positions still cost Source.
+    automation: Save the setup. Pulse a dispenser facing the brazier to load one tablet and start a cast. Clear the target area between casts. Blocked positions still cost source.
     basic: Basic
     capacity: Up to %s source/t · %s positions/t
     casting: Forming the meteorite
@@ -19,34 +19,34 @@ arsmeteorites:
     elongated: Elongated
     flat: Flattened
     focus: "Attunement: %s"
-    fragments: Fragment cluster
-    header: Meteorite array · %s
+    fragments: Fragment Cluster
+    header: "Meteorite Array: %s"
     help: Setup
     large: Large
     local: No survey required
     medium: Medium
     offset: Offset from brazier (±32)
     outcome: "%s · Radius: %s"
-    payment: "Source paid: %s / %s"
+    payment: "Source Paid: %s / %s"
     placed: "Placed: %s · Skipped: %s"
-    progress: "Positions checked: %s/%s"
+    progress: "Positions Checked: %s/%s"
     pylons: Place four Arcane Pedestals three blocks north, east, south and west of the brazier at its height. Put a GregTech field generator on each. The weakest sets the size limit and speed.
     ready: Ready. Each cast uses one tablet.
     reusable: Place this reusable attunement on an Arcane Pedestal touching the brazier. Supply a second pedestal for Dimension Data if needed.
     rough: Irregular
     round: Round
-    save: Save setup
+    save: Save Setup
     setup: Place one attunement on an Arcane Pedestal touching the brazier. Omit it for stone. Put the matching Dimension Data on another adjacent pedestal for space recipes.
     small: Small
-    start: Save and start
-    stone: Default stone
+    start: Save and Start
+    stone: Default Stone
     survey: "Dimension Data: %s"
-    target: X %s · Z %s · Allow space to Y %s
-    title: Meteorite array
+    target: "X: %s, Z: %s · Allow space to Y %s"
+    title: Meteorite Array
     unknown: Check the pedestals
-    unlock: "%s or higher · Random radius: %s–%s"
-    very_large: Very large
-    very_small: Very small
+    unlock: "%s or higher · Random Radius: %s–%s"
+    very_large: Very Large
+    very_small: Very Small
     wait:
       busy: The brazier is already in use.
       changed: Attunement changed. Check the new mix and save again.
@@ -66,7 +66,7 @@ arsmeteorites:
 tooltip:
   arsmeteorites:
     survey: Put the Dimension Data of %s on an Arcane Pedestal touching the brazier. It is not consumed.
-    placement: The meteorite stays within the selected size. Occupied positions still cost Source.
+    placement: The meteorite stays within the selected size. Occupied positions still cost source.
 item:
   arsmeteorites:
     meteorite_attunement: Meteorite Attunement

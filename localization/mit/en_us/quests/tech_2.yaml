@@ -45,12 +45,12 @@ quests:
         - Electrolyze salt for sodium and chlorine. Sapphire dust gives aluminium, which you need at the end of this chapter.
     A2100A:
       quest_desc:
-        - It winds wires into coils. With circuit 1, a magnetic iron rod and 16 fine steel wires become a Low Voltage Coil.
+        - It winds wires into coils. With circuit 1, a magnetic iron rod and 16 fine steel wires become an LV voltage coil.
         - The heating coils of the blast furnace are wound here too.
     A2100B:
       title: Power storage
       quest_desc:
-        - Battery alloy is four parts lead and one part antimony. Two of its plates and a tin cable make a Small Battery Hull. A canner fills it with two sodium dust.
+        - Battery alloy is four parts lead and one part antimony. Two of its plates and a tin cable make a small battery hull. A canner fills it with two sodium dust.
         - The buffer stores what your turbines make while machines are idle. Each battery inside adds 1 A of output.
     A2100C:
       quest_desc:
@@ -63,8 +63,8 @@ quests:
     A2100E:
       title: Buses and energy hatches
       quest_desc:
-        - In the assembler, a hull, a Wooden Crate and 576 mB of glue make a bus. Circuit 1 gives the input bus, circuit 2 the output bus. Centrifuge six Sticky Resin for enough glue.
-        - Make two energy hatches from hulls, Low Voltage Coils and tin cables. A multiblock whose only energy hatches are two of the same tier runs recipes one tier higher.
+        - In the assembler, a hull, a Wooden Crate and 576 mB of glue make a bus. Circuit 1 gives the input bus, circuit 2 the output bus. Centrifuge six sticky resin for enough glue.
+        - Make two energy hatches from hulls, LV voltage coils and tin cables. A multiblock whose only energy hatches are two of the same tier runs recipes one tier higher.
     A2100F:
       title: Upkeep and exhaust
       quest_desc:
@@ -76,7 +76,7 @@ quests:
         - Hatches and buses take the place of casings. Each LV energy hatch draws up to 2 A, so feed it with 2x tin cable or thicker.
     A21011:
       quest_desc:
-        - The assembler turns Wood Pulp and 50 mB of glue into a Phenolic Circuit Board. Lay eight silver wires on it by hand, or etch four silver foils in the chemical reactor.
+        - The assembler turns wood pulp and 50 mB of glue into a phenolic circuit board. Lay eight silver wires on it by hand, or etch four silver foils in the chemical reactor.
         - Each diode takes fine copper wire, gallium arsenide and molten glass. Three basic circuits go in as well.
     A21012:
       quest_desc:

@@ -69,7 +69,7 @@ quests:
     AD101B:
       title: Computing with stars
       quest_desc:
-        - Four GWCA processors, two UIV field generators and four data modules become one Stellar processor with 16384 CWU/t.
+        - Four GWCA processors, two UIV field generators and four data modules become one stellar processor with 16384 CWU/t.
         - Three of them fill an array, each beside its own cooler. The research of this tier takes up to 1280000000 CWU.
     AD100E:
       title: Plans for OpV
@@ -128,7 +128,7 @@ quests:
       title: Forging matter itself
       quest_desc:
         - Four Stellar Forges in one shell, with four UXV sensors, 16 UXV circuits and a Transcendent MAX Battery. It makes proto matter and corporeal matter from UU matter at 503316480 EU/t.
-        - Research takes 8000 material points and a scan of the ultimate stellar containment casing, then 23592956 CWU.
+        - Research takes 8000 material points and a scan of an Ultimate Stellar Containment Casing, then 23592956 CWU.
     AD101C:
       title: Blood of the dragon
       quest_desc:

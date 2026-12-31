@@ -8,12 +8,12 @@ gtoceum_tooltips:
   absolute_baryonic_perfection_purification_unit:
     1: Put §bQuark Releasing Catalysts§r into the input bus to run
     2: Takes in the catalysts in the input bus every 20 ticks and stops for this cycle after success
-    3: Each catalyst taken in also uses 144 mB of §bQuark Gluon Plasma§r
+    3: Each catalyst taken in also uses 144 mB of §bquark gluon plasma§r
     4: When the recipe ends, all wrong catalysts return to the output slots
     5: They are kept for the next cycle when the output slots are full
     6: A slot holding several catalysts is taken in as a whole
     9: In each cycle, a different pair of Quark Releasing Catalysts identifies the isolated quarks and completes the recipe
-    10: If the last two catalysts are the right pair, Stable Baryonic Matter is output at once
+    10: If the last two catalysts are the right pair, stable baryonic matter is output at once
     11: The order of the two catalysts does not matter
     12: The two right catalysts return to the output slots unaligned
   advanced_assembly_line:
@@ -22,22 +22,22 @@ gtoceum_tooltips:
   advanced_infinite_driller:
     1: With dimensional technology and unbreakable drill heads, it relentlessly draws every drop of blood from the planet
     2: Startup and Temperature
-    3: Must be heated up first with Liquid Blaze or Liquid Blazecube
+    3: Must be heated up first with liquid blaze or liquid blazecube
     4: Heating takes temperature^1.3 mB of it every 5 ticks
-    5: Each time, Liquid Blaze adds 1 K and Liquid Blazecube adds 1000 K
+    5: Each time, liquid blaze adds 1 K and liquid blazecube adds 1000 K
     6: A higher temperature gives a higher efficiency
     7: Above 10000 K, the drill head melts
-    8: "Heat while running: |temperature - 2000| / 2000 K every 5 ticks"
+    8: "Heat while Running: |temperature - 2000| / 2000 K every 5 ticks"
     10: Cooling takes 20000 mB of one coolant every 5 ticks
     11: "Distilled Water: 1 K each time"
     12: "Liquid Oxygen: 2 K each time"
     13: "Liquid Helium: 4 K each time"
-    14: Put a Neutronium drill head into an input bus
+    14: Put a neutronium drill head into an input bus
   algae_farm:
     1: Base Output
     2: Every 10 seconds, uses 5000–9900 mB of water and outputs 1–9 random algae
     3: Yield Boosts
-    4: 10000 mB of Fermented Biomass → 10–99 algae
+    4: 10000 mB of fermented biomass → 10–99 algae
     5: n algae of one kind → only that kind, and n / 4 times as many
   beam_access_hatch:
     1: Lets high-energy beam rays into the machine
@@ -63,18 +63,19 @@ gtoceum_tooltips:
     10: Growth every 20 ticks = 4 × 2^(tissue tier - 1) × nutrient availability / (saturation factor + nutrient availability)
     11: An energy control module of tier 2 multiplies the power by 1.2, one of tier 3 by 1.5
   biochemical_extraction:
-    3: Every 20 ticks it takes 1000 mB of Nutrient Distillation and then sends a redstone pulse
-    4: After 5 seconds of continuous running it takes 1000 mB of Concentrated Cloud Seed
-    5: After 15 seconds of continuous running it takes 1000 mB of Fire Water
-    6: After 20 seconds of continuous running it takes 1000 mB of Vapor of Levity
+    1: Operating Mechanism
+    3: Every 20 ticks it takes 1000 mB of nutrient distillation and then sends a redstone pulse
+    4: After 5 seconds of continuous running it takes 1000 mB of concentrated cloud seed
+    5: After 15 seconds of continuous running it takes 1000 mB of fire water
+    6: After 20 seconds of continuous running it takes 1000 mB of vapor of levity
     7: If a required fluid is missing, the recipe is interrupted
-    8: Nutrient Distillation can be put in together with the other fluids at any time
-    9: After these 20 seconds the recipe makes its output. From then on it only takes 50 mB/t of Nutrient Distillation.
+    8: Nutrient distillation can be put in together with the other fluids at any time
+    9: After these 20 seconds the recipe makes its output. From then on it only takes 50 mB/t of nutrient distillation.
     10: ME Start Delay (Experimental)
     11: After the structure forms, the machine waits until all of its ME parts are online
     12: It waits at most 5 seconds. Meanwhile nothing is consumed and the continuous running time is kept.
   blaze_blast_furnace:
-    1: Needs 2^(voltage tier - 2) / 2 mB/t of §6Liquid Blaze§r, at least 0.5 mB/t
+    1: Needs 2^(voltage tier - 2) / 2 mB/t of §6liquid blaze§r, at least 0.5 mB/t
     2: Takes the first portion as soon as a recipe starts
   block_conversion_room:
     1: Converts random blocks inside the machine every 20 ticks
@@ -86,33 +87,36 @@ gtoceum_tooltips:
     1: Install it on chemical plants and similar machines to monitor reactions that use catalysts
     2: Each time the machine runs a recipe with a catalyst, the Catalysis Sampling Holder records its total efficiency
     3: Total efficiency = duration × energy of the recipe / (standard duration × standard energy)
-    4: Afterwards, (total efficiency × parallels × original recipe tier) Catalysis research points are written into the sample crystal inside
+    4: Afterwards, (total efficiency × parallels × original recipe tier) catalysis research points are written into the Sample Crystal inside
   chemical_energy_devourer:
-    1: "Provide 16 mB/t of §eLiquid Oxygen§r and use §adouble§r fuel to produce up to "
-    2: "Also provide 24 mB/t of §eDinitrogen Tetroxide§r and use §afour times§r the fuel to produce up to "
+    1: "Provide 16 mB/t of §eliquid oxygen§r and use §adouble§r fuel to produce up to "
+    2: "Also provide 24 mB/t of §edinitrogen tetroxide§r and use §afour times§r the fuel to produce up to "
   chemical_factory:
-    1: Each coil tier above Cupronickel reduces energy use and duration by 5%
+    1: Each coil tier above cupronickel reduces energy use and duration by 5%
   chemical_vapor_deposition:
-    2: "Duration multiplier: 0.8 × 0.4^((coil temperature - 5400) / 9000)"
+    2: "Duration Multiplier: 0.8 × 0.4^((coil temperature - 5400) / 9000)"
     3: Set by the voltage tier
     4: "Formula: 4^(voltage tier - 1)"
   clarifier_purification_unit:
     1: The filters clog as water passes through
     2: Backflushing takes 10000 mB of air for each point of blockage and 200000–299000 mB of water
     3: Backflushing outputs waste
-    4: "Base chance: 70%"
+    4: "Base Success Rate: 70%"
     5: Purified water of the same grade, 10% of the output, adds 15%
     6: Each grade higher adds another 5%, up to 100% with grade 4
   cold_ice_freezer:
-    1: Needs 2^(voltage tier - 2) / 2 mB/t of §bLiquid Ice§r, at least 0.5 mB/t
+    1: Needs 2^(voltage tier - 2) / 2 mB/t of §bliquid ice§r, at least 0.5 mB/t
     2: Takes the first portion as soon as a recipe starts
   common:
     0_9_hermetic_mechanical_casing_tier: 0.9^(Hermetic Casing tier)
     a_torrent_of_plasma_rushes_forward: A torrent of plasma rushes forward with majestic energy
     accelerate_machine: Overclocks the machine further
-    after_installing_this_hatch_the_overclocking: With this hatch, every 4x in power multiplies the duration by as little as %s%%
+    after_installing_this_hatch_the_overclocking: With this hatch, every 4x in power multiplies the duration by as little as 1/%s
+    can_hold_atomic_archive_and_lower: Can hold §2Atomic Archives§r and lower-tier data storage media
+    can_hold_miniature_universe_and_lower: Can hold the §dMicrocosm§r and lower-tier data storage media
+    can_hold_obsidian_matrix_and_lower: Can hold the §6Obsidian Matrix§r and lower-tier data storage media
     connected_to_the_exhaust_pipe_of: Takes in the smoke of a muffler hatch whose exhaust faces it
-    deplition_rate_0: "Depletion rate: 0"
+    deplition_rate_0: "Depletion Rate: 0%"
     determined_by_recipe_type: Set by the recipe type
     each_rotor_holder_above_s_adds: Each rotor holder tier above %s adds 10%% efficiency and doubles the EU/t
     explode: explosion
@@ -124,18 +128,19 @@ gtoceum_tooltips:
     hermetic_mechanical_casing_tier_4: Hermetic Casing tier × 4
     number_of_fuel_components: Number of fuel components
     operation_duration_adjustment_range_s_100: The duration can be set from %s%% to 100%%
-    output_probability: Output Chance
-    parallelism_of_x2_for_the_same: "Parallels: 2 for each robot with the same recipe"
+    output_probability: Success Rate
+    parallelism_of_x2_for_the_same: 2 for each robot with the same recipe
+    purify_level: "Purified Water Grade: "
     recommended_use_it_to: "Recommended for "
     requires_the_corresponding_fluid_to_be: Needs the matching fluid in an input hatch
     right_click_obsidian_to_send_it: Right-click the obsidian to travel to the Void World, or crying obsidian to travel to the Flat World
     right_click_the_core_to_send_2: Right-click the core to travel to the Nether
-    the_number_of_nano_swarms_in: The number of nanites in the machine, doubled for each tier that the machine is above the recipe
+    the_number_of_nano_swarms_in: The number of nano swarms in the machine, doubled for each tier that the machine is above the recipe
     unconditionally_accelerates_machine_operation_speed: Speeds up the machine under all conditions
-    use_smb_lubricant_per_hour: Uses %s mB of Lubricant every 72 ticks
+    use_smb_lubricant_per_hour: Uses %s mB of lubricant every 72 ticks
     void_energy_generated_from_generator_machine: §cVoids the energy that the generator makes§r
     when_the_accelerate_hatch_tier_is: Each tier that the Accelerate Hatch is below the voltage tier of the recipe adds 20% to the duration
-    when_this_hatch_is_not_installed: §mWithout this hatch, every 4x in power multiplies the duration by 50%§r
+    when_this_hatch_is_not_installed: §mWithout this hatch, every 4x in power multiplies the duration by 1/2§r
   component_assembler:
     1: "The upgraded structure supports recipes up to "
     2: " and Accelerate Hatches"
@@ -144,7 +149,7 @@ gtoceum_tooltips:
     1: Plasma Condenser recipes need the Plasma Condenser mode and the Plasma Condensing Wings
   computational_data_holder:
     1: Install it on computers or supercomputing centers to sample their computation
-    2: Every 5 seconds, √(maximum CWU/t) Computation research points are written into the sample crystal inside
+    2: Every 5 seconds, √(maximum CWU/t) computation research points are written into the Sample Crystal inside
   crystal_exciter:
     2: Uses energy to excite the crystals
   culturing_tank:
@@ -155,26 +160,29 @@ gtoceum_tooltips:
     4: Each data hatch slot adds 0.01% and each installed recipe data 1% to this limit, as separate factors
     5: Limit = 16 × 2^(glass tier - 6) × (1 + slots × 0.0001) × (1 + recipe data × 0.01) CWU/t
     6: Use /gto_research tree to open the tech tree and /gto_research export to record a recipe
-    7: §7When idle, each data or optical hatch uses §f1920 EU/t§7
-    8: §7When connected, each data or optical hatch uses §f30720 EU/t§7
-    9: Research doubles the energy use and takes 5 mB/t of PCB Coolant
+    7: §7Normally uses §f1920 EU/t§7 per data or optical hatch
+    8: §7With an Optical Data Reception Hatch, uses §f30720 EU/t§7 per data or optical hatch
+    9: Research doubles the energy use and takes 5 mB/t of PCB coolant
   data_export_machine:
     1: Writes recipe data unlocked in the tech tree onto Data Sticks and other data carriers. Pick the recipe with /gto_research export.
     2: Writing takes 7680 EU/t for a short time
   data_form_testing_plant_machine:
     5: Put in the input items of the recipe and set circuit 1 to start testing
     9: Provided AE materials are consumed. Each insertion resets the testing progress and raises the fragmentation level.
+    10: The recipe's data density capacity determines the maximum amount of AE material data accepted during testing
     11: The fragmentation level sets the duration of the analysis stage
     12: "Each insertion raises the fragmentation level by: type increase + min(ceil(initial capacity / bytes written) - 1, 60)"
     13: Below one byte, the second part is always 60
     14: The type increase is 0 if the input is the same as the previous one
     15: It is 2 for an input that was not there before, and 15 for one that was there earlier
     16: The analysis stage starts when the input stops or the whole data density capacity is filled
+    18: Converts test results into data storage research points and writes them to the Sample Crystal in the Data Storage Sampling Holder
     19: Data Storage research points = floor(0.1 × log₂(initial capacity)² × recorded inputs × fill ratio²)
     20: Fill ratio = bytes written / initial capacity. Recorded inputs are those of the testing stage.
     21: The analysis stage takes (20 + fragmentation level) seconds at the EU/t of the testing stage
   data_holder_universal:
     1: About Sampling Holders
+    2: Collects domain experiment or operational data and writes research points into a Sample Crystal
     3: Must be installed on a matching multiblock to take effect
   digital_miner:
     2: Cuts shafts and galleries to actual ore blocks
@@ -208,7 +216,8 @@ gtoceum_tooltips:
     3:
     4: Needs charged drones in a Drone Hatch
   dyson_sphere_receiving_station:
-    2: Needs Gelid Cryotheum as a coolant
+    1: Starts working after launching Dyson Swarm Modules
+    2: Needs gelid cryotheum as a coolant
     3: The number of launched modules sets the power output and the computation needed
     4: Each launch adds 1 A MAX of power
     5: Damage
@@ -225,10 +234,10 @@ gtoceum_tooltips:
     7: Ion Membrane
     11: If the reaction produces several ions, the ion membrane only has to let one of them pass
     12: The kinds of ion membranes multiply the duration and the energy use differently
-    13: "Membrane durability per total reaction: ⌈√parallels⌉ in an Ion Membrane Hatch, ⌈parallels^0.25⌉ in an Advanced Ion Membrane Hatch"
+    13: "Membrane Durability per Total Reaction: ⌈√parallels⌉ in an Ion Membrane Hatch, ⌈parallels^0.25⌉ in an Advanced Ion Membrane Hatch"
   energy_data_holder:
     1: Install it on power generators to sample their stability and output
-    2: For each run with an output of UEV or more, (power tier - 10)² Energy research points are written into the sample crystal inside
+    2: For each run with an output of UEV or more, (power tier - 10)² energy research points are written into the Sample Crystal inside
   engraving_laser_plant:
     1: Runs Laser Welder recipes at 5x speed
   excitation_crystal:
@@ -238,12 +247,12 @@ gtoceum_tooltips:
   extreme_temperature_fluctuation_purification_unit:
     1: "One heating cycle: heat the water above 10000 K, then cool it below 10 K"
     2: Every recipe starts at 298 K
-    3: Takes up to 0.5 mB/t of Helium Plasma and 5 mB/t of Liquid Helium
+    3: Takes up to 0.5 mB/t of helium plasma and 5 mB/t of liquid helium
     4: Each heating cycle raises the success rate by 33%
     5: Temperature
-    6: Each 1 mB of Helium Plasma raises the temperature by 80–120 K
-    7: Each 1 mB of Liquid Helium lowers the temperature by 4–6 K
-    8: Above 12500 K, the recipe fails and outputs Supercritical Steam
+    6: Each 1 mB of helium plasma raises the temperature by 80–120 K
+    7: Each 1 mB of liquid helium lowers the temperature by 4–6 K
+    8: Above 12500 K, the recipe fails and outputs supercritical steam
   eye_of_harmony:
     3: Needs more EU than any normal supply can give
     4: Takes its energy straight from the connected ME network
@@ -256,9 +265,9 @@ gtoceum_tooltips:
     13: Programmed circuits set the overclocking. Without a circuit of 1–4, the machine does not run.
     14: "Circuit 1: no overclocking"
     15: "Circuits 2–4: 1–3 overclocks"
-    17: 1024000 mB of Cosmic Element
-    18: 1024000000 mB of Hydrogen
-    19: 1024000000 mB of Helium
+    17: 1024000 mB of cosmic element
+    18: 1024000000 mB of hydrogen
+    19: 1024000000 mB of helium
     20: Each start takes the hydrogen and the helium from the input hatches
     23: The simulation tier starts at 1. It rises by 1 after 17 + 4 × tier starts of recipes at that tier.
   fast_neutron_breeder:
@@ -266,7 +275,7 @@ gtoceum_tooltips:
     3: Each recipe needs a minimum neutron flux
     4: Particle sources and running recipes raise the neutron flux
     5: The higher the neutron flux, the faster the reactor heats up
-    6: Graphite Dust absorbs neutron flux
+    6: Graphite dust absorbs neutron flux
     7: Coolants lower the temperature
     8: Above 2098 K, the recipe fails and the reactor stays off until it cools down
     9: Recipes
@@ -281,7 +290,7 @@ gtoceum_tooltips:
     18: Starts at 298 K, critical above 2098 K
     19: Every 20 ticks a recipe heats the reactor by H = K × 1.27 × (E / 100)^1.88, where K is the heat value of the recipe
     20: "Coolants lower it by C K per mB: Distilled Water 1, Liquid Nitrogen 4, Liquid Helium 80"
-    21: They leave as Steam, gaseous Nitrogen and gaseous Helium
+    21: They leave as steam, gaseous nitrogen and gaseous helium
     22: Every 20 ticks, all particle sources and graphite in the input buses are used up, but no more coolant than needed
     23: So the temperature changes by H - C × M every 20 ticks, where M is the coolant used in mB
   fishing_farm:
@@ -299,14 +308,14 @@ gtoceum_tooltips:
     4: "Temperature: starts at 298 K and falls by 1 K every 20 ticks while idle. Above 1500 K, the reactor takes damage and stops when fully damaged."
     5: "Heating: without cooling, the temperature rises by base heat × (adjacent fuel components + 1) every 20 ticks. The recipe page shows the base heat."
     6: "Cooling: works when the input covers the demand. Demand = base heat × parallels × temperature / 1500. Limit = (cooling components - adjacent pairs of them / 3) × 8."
-    7: Each unit of demand takes 40 mB/t of Distilled Water or 1 mB/t of Sodium Potassium
+    7: Each unit of demand takes 40 mB/t of distilled water or 1 mB/t of sodium potassium
     8: An input of n times the demand speeds the recipe up by n times
     9: "Distilled Water becomes Steam: output = input × min(160, 160 / 1.4^(373 - temperature))"
-    10: Sodium Potassium becomes the same amount of Hot Sodium Potassium up to 825 K, or of Supercritical Sodium Potassium above 825 K
+    10: Sodium potassium becomes the same amount of hot sodium potassium up to 825 K, or of supercritical sodium potassium above 825 K
   flocculation_purification_unit:
-    1: Needs Polyaluminium Chloride to run
+    1: Needs polyaluminium chloride to run
     2: Outputs recyclable Flocculation Waste Solution
-    3: Takes all Polyaluminium Chloride in its input hatches every 20 ticks
+    3: Takes all polyaluminium chloride in its input hatches every 20 ticks
     4: Each 100000 mB of it raises the success rate by 10%
     5: "If the total is not a multiple of 100000 mB, the success rate falls:"
     6: Success rate × 2^(-10 × overflow ratio)
@@ -319,7 +328,7 @@ gtoceum_tooltips:
     8: Base duration of storage = 1 second × duration multiplier of the ion membrane
     9: The kinds of ion membranes multiply the duration and the energy use differently
     10: Their fuel efficiency also multiplies the heat value of the fuel, and so the energy that is stored
-    11: "Membrane durability per total reaction: ⌈√parallels⌉ in an Ion Membrane Hatch, ⌈parallels^0.25⌉ in an Advanced Ion Membrane Hatch"
+    11: "Membrane Durability per Total Reaction: ⌈√parallels⌉ in an Ion Membrane Hatch, ⌈parallels^0.25⌉ in an Advanced Ion Membrane Hatch"
     12: This mode has no limit on parallels
     13: Put an ion membrane that lets the paired ions pass into the Ion Membrane Hatch in the middle of the top. It is locked during reactions.
     15: Release also needs an ion membrane in the hatch, but any kind works
@@ -359,7 +368,7 @@ gtoceum_tooltips:
     10: "Circuit 8: Crusher → Ore Washer → Macerator → Electromagnetic Separator"
     11: Unlocks 8 threads
   intelligent_scanning_management_platform:
-    1: Consumes items from an ME network to scan them and write the scan data to a sample crystal
+    1: Consumes items from an ME network to scan them and write the scan data to a Sample Crystal
     2: Set scan targets in the slots of the ME proxy, or turn on its auto-pull to scan whatever the team has not learned
     3:
     4:
@@ -372,7 +381,7 @@ gtoceum_tooltips:
     11:
     12:
     13:
-    14: Put sample crystals into the machine. Each scan uses one.
+    14: Put Sample Crystals into the machine. Each scan uses one.
     15: Each scan uses up 1 of the item
     16: Each run takes %s seconds at (8 × scanned bytes + 8) EU/t
     17: Each run scans only one target of the same material
@@ -388,17 +397,17 @@ gtoceum_tooltips:
     6: Only one overclock module can be installed
     7:
   large_algae_farm:
-    1: "Energy use: (voltage of its tier / 2) EU/t"
+    1: "Energy Use: (voltage of its tier / 2) EU/t"
     2: The duration is fixed. Overclocking does not shorten it.
     3: A higher voltage tier makes the algae grow faster
-    4: Each cycle takes 1 mB of Biomass for every algae in the input and for every new one
+    4: Each cycle takes 1 mB of biomass for every algae in the input and for every new one
     6: The algae grow once per cycle of 10 seconds
     7: Each time, the number of an algae grows in an S-curve that depends on its capacity and weight
     8: "Note: each algae gains most from lamps of its complementary color"
     9: Growth = x(cap - x)(1 - f) / (x + f(cap - x))
     10: where x is the current number
     11: "cap is the capacity: 4^glass tier × weight"
-    12: "f is the growth factor. The smaller it is, the faster they grow: f = 0.1 + 0.9 × e^(-(voltage tier + 1) × absorption / 2)"
+    12: "f is the growth factor; the smaller it is, the faster they grow: f = 0.1 + 0.9 × e^(-(voltage tier + 1) × absorption / 2)"
     13: Light and Weight
     14: The light sets the growth rate of the algae
     15: Halide lamps of each color give extra light to the algae that absorb this color, and raise their weight
@@ -420,8 +429,8 @@ gtoceum_tooltips:
     5: Does not convert the same block twice
     6: With a §6Conversion Simulate Card§r in the controller and a Block Bus in the structure, it converts the blocks in the Block Bus
   large_combustion:
-    1: Provide 4 mB/t of §eLiquid Oxygen§r and use §adouble§r fuel to produce up to %s EU/t
-    2: Provide 1 mB/t of §eOxygen§r and use §adouble§r fuel to produce up to %s EU/t
+    1: Provide 4 mB/t of §eliquid oxygen§r and use §adouble§r fuel to produce up to %s EU/t
+    2: Provide 1 mB/t of §eoxygen§r and use §adouble§r fuel to produce up to %s EU/t
     3: Raises the parallels and the maximum power to §e4x§r
     4: Takes in air §e3§r times as fast
   large_culturing_tank:
@@ -430,13 +439,15 @@ gtoceum_tooltips:
     1: Grows trees and ordinary crops
     2: Runs without sunlight
   large_space_station:
+    6: Needs exactly one §bcore module§r
+    7: §bExpansion modules§r can only be installed in fixed positions
     8: Click the highlight button at the bottom left of the GUI to show the right positions in the world
     9: Runs on 7680 EU/t
     10: Each expansion module adds to the use of energy and fluids
     11: "Fixed use:"
-    12: 0.75 mB/t × (1 + expansion modules) of Distilled Water
-    13: 0.5 mB/t × (1 + expansion modules) of Rocket Fuel
-    14: 5 mB/t × (1 + expansion modules) of Air
+    12: 0.75 mB/t × (1 + expansion modules) of distilled water
+    13: 0.5 mB/t × (1 + expansion modules) of rocket fuel
+    14: 5 mB/t × (1 + expansion modules) of air
     15: The extra energy depends on the kinds and numbers of expansion modules
   large_steam_circuit_assembler:
     1: Only runs GT circuit recipes
@@ -453,12 +464,13 @@ gtoceum_tooltips:
     6: (JEI shows the base efficiency of 40%)
   large_steam_solar_boiler:
     4: It will stop when the water supply is insufficient
+    5: Usable Size
     6: "Width: 5"
-    7: "Length: 5 to 31"
+    7: "Length: 5–31"
   large_turbine:
     1: "Speed: 2x"
-    2: "Turbine efficiency: +20%"
-    3: "Rotor wear: 2x"
+    2: "Turbine Efficiency: +20%"
+    3: "Rotor Wear: 2x"
   laser_computation_testing_platform_machine:
     3: It can also allow various miscellaneous production lines to gain the ability to harness ultra-high energy, resulting in an epic leap in productivity
     5: Send beams that meet the requirements into the Beam Access Hatch, and the machine tests photon computation
@@ -466,7 +478,7 @@ gtoceum_tooltips:
     7: Optics research points per test = log₄(beam intensity) - 1
     8: Adjustable Semi Reflectors can send a beam through an Excitation Crystal many times. With the right reflectivity, this resonator makes the beam strong enough for the test.
   lava_furnace:
-    2: §7Each cobblestone or stone gives §c1000 mB§7 of Lava
+    2: §7Each cobblestone or stone gives §c1000 mB§7 of lava
   leap_forward_one_blast_furnace:
     2: The height of the structure sets the base parallels
     3: Each layer of Steel Frames gives 2 parallels
@@ -477,12 +489,12 @@ gtoceum_tooltips:
   magnetic_fluid_generator:
     1: The glass tier limits the tier of the Laser Source Hatch
     2: The heat value of the plasma sets the output
-    3: "Base parallels: 16"
+    3: "Base Parallels: 16"
     4: Outputs its energy through a Laser Source Hatch
     5: With Hermetic Casings above LuV, the efficiency is multiplied by Hermetic Casing tier / 4
     6: Each tier of the Laser Source Hatch above LV doubles the parallels
     7: Doubles the efficiency
-    8: "Base parallels: 64"
+    8: "Base Parallels: 64"
     9: Each tier of the Laser Source Hatch above LV triples the parallels instead
     10: Each overclock multiplies the output by 4, without more parallels
     11: More overclocks yield less energy per unit of fuel
@@ -500,9 +512,9 @@ gtoceum_tooltips:
     3: Can use more dynamo hatches
     4: Takes a Rotor Hatch, which puts its rotors into empty rotor holders
     5: "Speed: 3x"
-    6: "Turbine efficiency: +30%"
-    7: "Rotor wear: 3x"
-    8: Each coil tier above Cupronickel speeds up the start of the rotors by 20%
+    6: "Turbine Efficiency: +30%"
+    7: "Rotor Wear: 3x"
+    8: Each coil tier above cupronickel speeds up the start of the rotors by 20%
     9:
     10:
     11:
@@ -523,13 +535,13 @@ gtoceum_tooltips:
     7: "The Integral Framework tier sets the threads: ULV 1, LV 4, then 4 more per tier (MV 8, …)"
   nanites_integrated_processing_center:
     1: Each module unlocks its own recipes
-    2: Nanites in the controller lower the chance of pollution
-    3: "The minimum voltage and the reduction for each kind of nanites:"
+    2: Nano swarms in the controller lower the chance of pollution
+    3: "The minimum voltage and the reduction for each kind of nano swarm:"
   nanites_module:
-    1: Must be installed on a Nanites Integrated Processing Center to work
+    1: Must be installed on a Nano Integrated Processing Center to work
   nano_forge:
-    2: Nanites in the controller set the nanite tier
-    4: The lower of the structure tier and the nanite tier counts. Without nanites, the machine does not run.
+    2: Nano swarms in the controller set the swarm tier
+    4: The lower of the structure tier and the swarm tier counts. Without nano swarms, the machine does not run.
   neutron_accelerator:
     1: "Max Input Voltage: %s EU/t (%s§r)"
     2: "Max Energy Use: %s EU/t"
@@ -540,11 +552,11 @@ gtoceum_tooltips:
     4: "Efficiency: 0.95^(number of extra pipes)"
     5: Neutron Kinetic Energy
     6: While no Neutron Accelerator runs, it falls by §e3.6 keV/t§r
-    7: Each Graphite or Beryllium Dust in the input absorbs §e10 MeV§r at once
+    7: Each graphite or beryllium dust in the input absorbs §e10 MeV§r at once
   neutron_irradiation_chamber:
     1: Needs no energy. Particle sources give its Neutron Irradiation Hatches their neutron flux.
     2: Every 20 ticks it takes the particle sources in its input and spreads their flux evenly over the Neutron Irradiation Hatches
-    3: "Lower the flux: Graphite Dust -1000 eV, small pile -250 eV, tiny pile -100 eV"
+    3: "Lower the flux: graphite dust -1000 eV, small pile -250 eV, tiny pile -100 eV"
     4: "Raise the flux: antimony-beryllium +10 eV, plutonium-beryllium +100 eV, californium-252 +1000 eV"
     5: Takes one Neutron Sensor at most. It reports the lowest flux of the hatches by default, or the average when switched, in MeV.
   neutron_irradiation_part_machine:
@@ -557,27 +569,27 @@ gtoceum_tooltips:
     4: When it is on, energy supplies the neutron kinetic energy of the recipe
   ozonation_purification_unit:
     1: Ozone consumption = input water amount / 10000 mB
-    2: "More than 1024000 mB of Ozone in the input hatches causes an "
-    3: 0–1024000 mB of Ozone give an output chance of 0–80%
+    2: "More than 1024000 mB of ozone in the input hatches causes an "
+    3: 0–1024000 mB of ozone give a success rate of 0–80%
     4: Purified water of the same grade, 10% of the output, adds 15%
     5: The next higher grade adds another 5%
   pcb_factory:
-    2: Nanites in the controller set the nanite tier
-    4: The lower of the structure tier and the nanite tier counts. Without nanites, the machine runs at tier 1.
+    2: Nano swarms in the controller set the swarm tier
+    4: The lower of the structure tier and the swarm tier counts. Without nano swarms, the machine runs at tier 1.
   performance_monitor_machine:
     1: Lists the nearby machines, or the devices of the ME network behind it, that took the most time lately
     2: Right-click with an empty hand to measure machines, sneak-right-click to measure the ME network
   ph_neutralization_purification_unit:
     1: Each cycle starts at a random pH of 4.5–9.5
     2: A pH Sensor reads the current pH and outputs a redstone signal
-    3: Takes all Sodium Hydroxide and Hydrochloric Acid in its input every 20 ticks
+    3: Takes all sodium hydroxide and hydrochloric acid in its input every 20 ticks
     4: The recipe succeeds if the pH is 7.00 ± 0.05 at the end of the cycle
     5: Otherwise it fails
     6: pH Adjustment
     7: "Each Sodium Hydroxide Dust: pH +0.01"
-    8: "Each 10 mB of Hydrochloric Acid: pH -0.01"
+    8: "Each 10 mB of hydrochloric acid: pH -0.01"
   physical_vapor_deposition:
-    2: "Duration multiplier: √(1 / glass tier)"
+    2: "Duration Multiplier: √(1 / glass tier)"
     3: Set by the voltage tier
     4: "Formula: 4^(voltage tier - 1)"
   planetary_gas_collector:
@@ -585,13 +597,13 @@ gtoceum_tooltips:
     2: In a space station of the Earth, it collects gases of the Overworld, the Nether and the End
     3: In a space station of another planet, it collects the gases of its atmosphere
   plasma_condenser:
-    2: "Duration multiplier: 1 / 1.1^glass tier"
+    2: "Duration Multiplier: 1 / 1.1^glass tier"
   polymerization_reactor:
-    1: Each coil tier above Cupronickel reduces energy use and duration by 5%
+    1: Each coil tier above cupronickel reduces energy use and duration by 5%
   precision_assembler:
     1: The machine casing tier limits the recipe tier
   primitive_distillation_tower:
-    1: Operation Mechanism
+    1: Operating Mechanism
     2: A higher temperature at the bottom and a longer time without a break speed up the recipes a lot
     3: Up to 11 layers. Each fluid product needs an output hatch at its height.
     4: A layer can do without an output hatch, but then its product is lost
@@ -600,7 +612,7 @@ gtoceum_tooltips:
     8:
   processing_plant:
     1: The tier of the small machine must match the energy hatch. §bTwo energy hatches§r raise it by one.
-    2: Only a Cleanroom gives it a clean environment, not a Cleaning Maintenance Hatch
+    2: Only a cleanroom gives it a clean environment, not a Cleaning Maintenance Hatch
     4: Recipe tier = the lower one of the small machine and the whole structure
     5: Doubles the parallels
   radiation_hatch:
@@ -615,16 +627,16 @@ gtoceum_tooltips:
     2: At the start, the Degassing Control Hatch outputs a redstone signal. The machine takes all materials in its input every 20 ticks.
     3: The signal shows what is needed
     5: "1, 3, 5, 7, 9: ozone aeration with noble gases"
-    6: "In this order: 10000 mB of Helium, 8000 mB of Neon, 6000 mB of Argon, 4000 mB of Krypton, 2000 mB of Xenon"
+    6: "In this order: 10000 mB of helium, 8000 mB of neon, 6000 mB of argon, 4000 mB of krypton, 2000 mB of xenon"
     7: "2, 4, 6, 8, 10: superconductive deionization"
     8: Needs 1000 mB of the liquid superconductor of IV, LuV, ZPM, UV or UHV, in this order
     9: "11, 13, 15: gravitational differential vacuum extraction"
-    10: Needs 2000 mB of liquid Amprosium
+    10: Needs 2000 mB of liquid amprosium
     11: "12, 14: Seldonian precipitation"
     12: Put nothing in
     13: "0: machine overload"
     14: In rare cases the machine overloads and outputs no signal
-    15: To prevent damage, put in 10000 mB of Liquid Helium
+    15: To prevent damage, put in 10000 mB of liquid helium
     16: Any fluid that the signal does not ask for makes the recipe fail
   road_of_heaven:
     2: Takes up to 64 expansion modules
@@ -635,8 +647,8 @@ gtoceum_tooltips:
   rotor_hatch:
     1: Rotors differ in their efficiency and durability
   scan_station_machine:
-    1: Turns the data in sample crystals into research points for the whole team
-    2: Each sample crystal takes the same time and energy, no matter how much data it holds
+    1: Turns the data in Sample Crystals into research points for the whole team
+    2: Each Sample Crystal takes the same time and energy, no matter how much data it holds
   sensor:
     2: "Normal: 0 below the minimum and above the maximum, and a signal that grows from 1 to 15 in between"
     3: "Inverted: 15 below the minimum and above the maximum, and a signal that falls from 15 to 1 in between"
@@ -652,7 +664,7 @@ gtoceum_tooltips:
     9: Bosses such as the Ender Dragon and the Wither cannot be spawned
     10: Sweeping weapons such as swords and knives in its input are used. The first one kills the mobs.
     11: Each weapon adds its attack damage to the attack damage of the machine. Without weapons, the damage of a bare hand counts.
-    12: "Duration of each run: max(60, 600 - attack damage) ticks"
+    12: "Duration of Each Run: max(60, 600 - attack damage) ticks"
     13: Distinct input buses only use the weapons inside themselves
     14: Outputs XP into an output hatch
   solar_storm_aggregation_reactor:
@@ -676,9 +688,9 @@ gtoceum_tooltips:
   space_station:
     7: Runs on 1920 EU/t
     8: "Fixed use every 10 seconds:"
-    12: While running, it takes Distilled Water from its input hatches every 20 ticks and sends it through the supply hatches at the docking ports to connected §bPhotovoltaic Sail Controllers§r
+    12: While running, it takes distilled water from its input hatches every 20 ticks and sends it through the supply hatches at the docking ports to connected §bPhotovoltaic Sail Controllers§r
     13: Every 20 ticks each hatch supplies §b8 mB§r. The GUI can set 0–1000 mB, and 0 stops the supply.
-    14: The supply shares the Distilled Water with the recipe, so the hatches may get nothing when it runs short
+    14: The supply shares the distilled water with the recipe, so the hatches may get nothing when it runs short
   stellar_forge:
     2: Energy hatches do not limit the recipe tier, and continuous running pays off
     3: From the second recipe in a row, the duration is reduced by 50%
@@ -782,7 +794,7 @@ gtoceum_tooltips:
     fission_reactor:
       2: No one is sure whether it infringes intellectual property, but it does work well
     flocculation_purification_unit:
-      1: The third step of water purification uses a flocculant (in this case, Polyaluminium Chloride) to remove microscopic contaminants
+      1: The third step of water purification uses a flocculant (in this case, polyaluminium chloride) to remove microscopic contaminants
       2: such as dust, microplastics and other pollutants, by making the particles suspended in the solution gather into larger clumps for further filtering
     gemini_containment_system:
       3: Industrial application of the Pauli exclusion principle, ensuring every package is flawless
@@ -795,7 +807,7 @@ gtoceum_tooltips:
       6: "Safety first, keep the alarm bells ringing: always follow the operating procedures"
     giant_sintering_furnace:
       4: The higher the coil temperature, the faster it runs
-      5: "Duration multiplier: log(900) / log(coil temperature)"
+      5: "Duration Multiplier: log(900) / log(coil temperature)"
     gravity_bending_device:
       5: Space slightly distorts during operation, and light shows gravitational lensing around the device
       6: Moving in the strong gravitational field feels like traveling through spacetime
@@ -823,6 +835,7 @@ gtoceum_tooltips:
       4: Now the company's pipes have been flowing non-stop — way better than Minecraft's infinite water!
     integrated_assembler:
       1: The essence of GTO Universe Group's spacetime engineering, breaking the dimensional limits of assembly
+      2: Suprachronal assembly units linearly arranged like cross-dimensional conveyor belts
       5: "\"Make the complex simple, make the impossible routine\" — GTO's design philosophy"
     integrated_vapor_deposition_system:
       1: Atomic-level coating sanctuary, where materials perform a dance of rebirth in the gaseous state
@@ -842,6 +855,7 @@ gtoceum_tooltips:
       1: GTO Universe Group's space station has been successfully operating for many years
     large_steam_circuit_assembler:
       2: With only steam power and mechanical transmission, it still multiplies the output of circuits
+      3: Perhaps magic? There's no other reasonable explanation.
     large_steam_solar_boiler:
       2: But ancient methods can't make high-tech solar panels, so we just lay them out flat to get by
       3: It's free anyway, so no one complains about it
@@ -925,9 +939,11 @@ gtoceum_tooltips:
     photovoltaic_plant:
       1: Solar photovoltaic power generation is one of the company's research directions
       2: The technology of the %s photovoltaic plant was first tested by employees
+      4: Technicians accidentally discovered it can efficiently collect mana
       5: The improved %s is widely used in another capacity
     photovoltaic_sail:
       1: The solar wings of the Explorer Space Station were adapted from the technology of the %s photovoltaic plant
+      3: The cost is constant heating, so the sails depend on distilled water supplied by the space station for cooling
     plasma_condenser:
       1: GTO engineers made a major breakthrough in plasma control, solving long-standing stability issues
       2: By generating extreme cryogenic fields, they condensed high-temperature plasma into a manageable liquid
@@ -986,6 +1002,8 @@ gtoceum_tooltips:
       4: The company sent A317 the full set of albums as a commendation, but that couldn't save the child from a spanking
     void_fluid_drill:
       1: The Void Fluid Drill is another masterpiece of GregTech in the void field
+    water_purification_plant:
+      3: To this end, the Group's engineers designed a complete purification process, with the plant coordinating timing and power while eight purification stages work in succession
     wood_distillation:
       1: An industrial model of green chemistry, transforming wood fibers into myriad chemical materials
       6: Sustainable chemistry
@@ -1005,7 +1023,7 @@ gtoceum_tooltips:
     10: Every 10 ticks it falls by (factor - 0.4)² / 50 × 0.8 / ln(factor + 60), but not below 0.8
     11: Cooling with Thermal Conductors
     12: Thermal conductors in the Thermal Conductor Hatch raise the correction factor
-    13: "Highest factor: 4 at tier 2, 16 at tier 3"
+    13: "Highest Factor: 4 at tier 2, 16 at tier 3"
     14: Thermal conductors are spent after use
     15: "MFPC: block 0.18, ingot 0.02, nugget 0.0022"
     16: "Cascade-MFPC: block 0.54, ingot 0.06, nugget 0.0066"
@@ -1031,7 +1049,7 @@ gtoceum_tooltips:
     1: Conducts heat to multiblocks that are connected to it
     2: Supplies a vacuum to multiblocks that are connected to it
   thermal_power_pump:
-    2: Input Steam → outputs the same amount of Water
+    2: Turns steam into the same amount of water
   thermodynamic_analysis_platform_machine:
     1: A former employee of Thermal Expansion says that the company worked on machinery, materials, equipment and many other things, but spent very little on thermodynamics
     2: (Besides, Thermal Expansion seems to have been digging into thaumaturgy in recent years, with little progress)
@@ -1040,13 +1058,14 @@ gtoceum_tooltips:
     7: The analysis takes 30 seconds. During this time, the Heat Hatches can heat both systems to change the difference.
     8: The greater the temperature difference at the end, the more research points it gives
     9: Thermodynamic research points = temperature difference / 250 K
-    11: During the analysis, the thermodynamic analysis platform consumes §f122880 EU/t§r
+    11: During the analysis, the platform uses §f122880 EU/t§r
   turbine_high_speed:
     2: High-speed mode raises the speed further, multiplied with the modules
   vault:
     1: Can store large amounts of resources
     2: Connect a Vault Hatch to an ME network to use what is stored
     3: The number and the tier of the Hermetic Casings set the capacity
+    4: "Size: 3x3x3 to 15x15x15"
   vault_hatch:
     1: Connects a vault to an ME network
     2: Each vault uses one hatch
@@ -1056,7 +1075,7 @@ gtoceum_tooltips:
     1: Put Dimension Data into an input bus to choose the dimension
     2: Needs at least ZPM voltage and 122880 EU/t
     4:
-    5: The programmed circuit selects the fluid by its number
+    5: The Programmed Circuit selects the fluid by its number
   water_purification_plant:
     1: The central control of the water purification system
     2: Links purification units, keeps their cycles in step and powers them
@@ -1064,7 +1083,7 @@ gtoceum_tooltips:
     4: Links the purification units within §e32§r blocks on its own
     5: The GUI of the controller shows the range
     6: Powers the linked units
-    7: Power = input water (mB) × 2^(grade - 2) EU/t
+    7: Energy Use = input water (mB) × 2^(grade - 2) EU/t
     8: Cycle
     9: Each cycle takes 120 seconds
     10: 1 parallel of a unit = 1000 mB of water per cycle
@@ -1097,18 +1116,18 @@ gtoceum_tooltips:
   photovoltaic_sail:
     1: Only works in an orbit
     2: The solar power of the orbit sets the power output. Day, night and weather do not matter.
-    3: "Distilled Water used: output (EU/t) / 1280 mB/t"
+    3: "Distilled Water Used: output (EU/t) / 1280 mB/t"
     4:
     5: The controller must face sideways, and nothing may be above the sails
     6: Mana Production
-    7: With 64 Daybloom Motifs in the input bus, the machine fills the mana pool two blocks below the controller instead of making EU
+    7: With 64 Daybloom Motifs in the input bus, the machine fills the Mana Pool two blocks below the controller instead of making EU
   photovoltaic_plant:
     1: The dimension and the weather set the power output
     2: Does not work in an orbit. Use an Explorer Space Station Photovoltaic Sail Controller there.
     3: Mana Production
-    4: With 64 Daybloom Motifs in the input bus, the machine fills the mana pool two blocks below the controller instead of making EU
+    4: With 64 Daybloom Motifs in the input bus, the machine fills the Mana Pool two blocks below the controller instead of making EU
   space_elevator_engineering_data_module:
     1: Collects operating data of the other modules of the Space Elevator
-    2: The research points go into the sample crystal in the Interstellar Engineering Sampling Holder
+    2: The research points go into the Sample Crystal in the Interstellar Engineering Sampling Holder
     3: At voltage tier n of the Space Elevator, the runs needed for each collection are multiplied by 4 / (3 + n)
     4: Doubles the research points when connected to a space station

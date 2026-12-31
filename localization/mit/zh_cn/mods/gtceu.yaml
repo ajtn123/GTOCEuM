@@ -14,16 +14,16 @@ dimension:
     the_end: 末地
 behaviour:
   infinite_spray_can:
-    color: 颜色：%s
+    color: §7颜色：%s
     tooltip: §7右击方块即可上色。潜行右击空气可选择颜色，潜行并滚动滚轮可依次切换。
   nano_saber:
     blade: 能量刃激活时：%s 点攻击伤害，%s 格攻击距离，并无视护甲额外造成目标最大生命值 %s 的伤害。未激活时只有 30%% 的伤害。
-    disabled: "%s：能量刃已关闭"
+    disabled: "%s：能量刃已禁用"
     drain: 仅在主手持有时消耗 %s EU/t（%s）
-    enabled: "%s：能量刃已开启"
+    enabled: "%s：能量刃已启用"
     no_energy: （电量耗尽，充电后生效）
     state:
-      no_energy: 能量刃：已开启，但电量耗尽
+      no_energy: 能量刃：电量耗尽
       off: 能量刃：关闭
       on: 能量刃：开启
 block:
@@ -39,6 +39,13 @@ config:
 cover:
   machine_controller:
     machine_not_controllable: 机器不可控制
+    side:
+      down: 下
+      east: 东
+      north: 北
+      south: 南
+      up: 上
+      west: 西
   nbt_filter:
     info:
       0: 匹配物品的组件数据，以 SNBT 格式填写，例如 §6{"minecraft:damage":5}§r。
@@ -120,6 +127,7 @@ gtceu:
   jade:
     ticks: "%s 刻"
   jei:
+    deposit: "%s矿藏"
     ore_vein_diagram:
       above_bottom: 底部以上 %s 格
       any_dimension: 任意
@@ -128,6 +136,9 @@ gtceu:
   machine:
     me_pattern_buffer:
       group: "%s · %s 号电路"
+    miner:
+      position: 当前位置：%s
+      start: 起点：%s
     recipe_lock:
       disabled: 配方锁定：已禁用。机器会运行符合输入的任意配方，点击可锁定其中一种。
       enabled: 配方锁定：已启用。机器只运行锁定时的配方，若当时没有配方，则锁定之后找到的第一种。
@@ -228,5 +239,5 @@ tile:
   gtceu:
     brittle_charcoal:
       tooltip:
-        0: 由木炭堆点火器烧制而成
-        1: 挖掘后掉落 1–3 个木炭
+        0: §7由木炭堆点火器烧制而成
+        1: §7挖掘后掉落 1–3 个木炭

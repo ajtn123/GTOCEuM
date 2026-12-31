@@ -7,6 +7,7 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
 import dev.gtoceum.core.GtoceumCore;
+import dev.gtoceum.core.api.machine.multiblock.TierCasings;
 import dev.gtoceum.core.api.space.PlanetDiscovery;
 import dev.gtoceum.core.api.space.SpaceBody;
 import dev.gtoceum.core.api.space.SpaceTravel;
@@ -14,6 +15,8 @@ import dev.gtoceum.core.common.chemistry.ChamberInformation;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import dev.gtoceum.core.common.machine.mana.CelestialLight;
 import dev.gtoceum.core.common.machine.mana.ResonanceFlowerMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.BallHatchPartMachine;
+import dev.gtoceum.core.common.machine.multiblock.part.SpoolHatchPartMachine;
 import net.minecraft.nbt.NumericTag;
 import net.minecraft.network.chat.Component;
 import net.neoforged.fml.ModList;
@@ -69,7 +72,7 @@ public final class ProcessInformation {
             survey(recipe, lines);
         if (recipe.recipeType == GTORecipeTypes.DRILLING_MODULE_RECIPES.get() ||
                 recipe.recipeType == GTORecipeTypes.MINER_MODULE_RECIPES.get()) {
-            if (recipe.data.contains(TIER)) lines.add(label("drone", recipe.data.getIntOr(TIER, 0)));
+            if (recipe.data.contains(TIER)) lines.add(label("drone", TierCasings.mark(recipe.data.getIntOr(TIER, 0))));
             if (recipe.recipeType == GTORecipeTypes.MINER_MODULE_RECIPES.get())
                 lines.add(Component.translatable("gtoceum_core.space.mining_limit"));
         }
@@ -85,9 +88,19 @@ public final class ProcessInformation {
             if (withPanels && key.equals(CONVERTED_ENERGY) && RecipeDetails.hasChargeData(recipe)) continue;
             if (key.equals(MODULE) && value.intValue() >= 1 && value.intValue() <= NaniteCategories.modules().size())
                 lines.add(NaniteCategories.forModule(value.intValue()).getName());
-            else lines.add(label(key, FormattingUtil.formatNumbers(value.box())));
+            else lines.add(label(key, value(key, value.box())));
         }
         return lines;
+    }
+
+    /** The machines match the spool and the grinding ball exactly, so the page names the item instead of its tier. */
+    private static Object value(String key, Number value) {
+        return switch (key) {
+            case SPOOL -> SpoolHatchPartMachine.spool(value.intValue()).getHoverName();
+            case GRINDBALL -> BallHatchPartMachine.grindBall(value.intValue()).getHoverName();
+            case RAY_POLARIZATION -> FormattingUtil.formatNumbers(Math.toDegrees(value.doubleValue()));
+            default -> TierCasings.tierName(key, value);
+        };
     }
 
     private static void light(GTRecipe recipe, String kind, List<Component> lines) {

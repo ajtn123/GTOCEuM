@@ -2,8 +2,10 @@
 package dev.gtoceum.core.api.tooltip;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.contents.TranslatableContents;
 
 /** What a tooltip line tells the player, which decides its marker and colour. */
 public enum TipRole {
@@ -48,9 +50,16 @@ public enum TipRole {
 
     MutableComponent line(Component body) {
         boolean whole = this == HEADING || this == LORE || this == WARNING;
-        MutableComponent text = Component.empty().withStyle(whole ? colour : ChatFormatting.GRAY);
+        MutableComponent text = Component.empty()
+                .withStyle(whole ? colour : ownColours(body) ? ChatFormatting.WHITE : ChatFormatting.GRAY);
         if (this == LORE) text.withStyle(ChatFormatting.ITALIC);
         if (!marker.isEmpty()) text.append(Component.literal(marker).withStyle(colour));
         return text.append(body);
+    }
+
+    /** GregTech's texts start with a colour of their own. It ends at each value, which is white in such a line. */
+    private static boolean ownColours(Component body) {
+        return body.getContents() instanceof TranslatableContents contents &&
+                Language.getInstance().getOrDefault(contents.getKey()).startsWith("§");
     }
 }

@@ -194,7 +194,7 @@ block:
     ganymede_grunt: Ganymede Regolith
     gas_mega_turbine: Mega Gas Turbine
     hastelloy_n_75_casing: Hastelloy N75 Casing
-    hastelloy_n_75_gearbox: Hastelloy N75 Gearbox
+    hastelloy_n_75_gearbox: Hastelloy N75 Gearbox Casing
     hastelloy_n_75_pipe: Hastelloy N75 Pipe
     heavy_rolling: Heavy Rolling Mill
     hv_cluster: §6Advanced Cluster Mill II§r
@@ -315,7 +315,7 @@ block:
     high_strength_support_mechanical_casing: High-Strength Support Machine Casing
     hyper_mechanical_casing: Hyper Machine Casing
     inconel_625_casing: Inconel 625 Casing
-    insulation_tile_mechanical_block: Insulation Tile Machine Casing
+    insulation_tile_mechanical_block: Heat Dissipation Pipe Casing
     lafium_mechanical_casing: Lafium Machine Casing
     lithium_oxide_ceramic_heat_resistant_shock_resistant_mechanical_cube: Lithium Oxide Ceramic Heat-Resistant Shock-Resistant Machine Casing
     magnesium_oxide_ceramic_high_temperature_insulation_mechanical_block: Magnesium Oxide Ceramic High-Temperature Insulation Machine Casing
@@ -332,8 +332,31 @@ block:
     tungsten_alloy_radiation_shielding_mechanical_block: Tungsten Alloy Radiation Shielding Machine Casing
     zirconia_ceramic_high_strength_bending_resistance_mechanical_block: Zirconia Ceramic High-Strength Bending Resistance Machine Casing
     aluminum_alloy_7050_support_casing: Aluminium Alloy 7050 Support Casing
-    inconel_625_gearbox: Inconel 625 Gearbox
+    inconel_625_gearbox: Inconel 625 Gearbox Casing
     inconel_625_pipe: Inconel 625 Pipe
+    grind_ball_hatch: Grinding Ball Hatch
+    nanites_circuit_assembly_factory: Nano Swarm Circuit Assembly Factory
+    nanites_integrated_processing_center: Nano Integrated Processing Center
+    accelerator_electromagnetic_coil_constraint_casing_luv: §dLuV§r Accelerator Electromagnetic Coil Constraint Casing
+    accelerator_electromagnetic_coil_constraint_casing_uhv: §4UHV§r Accelerator Electromagnetic Coil Constraint Casing
+    accelerator_electromagnetic_coil_constraint_casing_uv: §3UV§r Accelerator Electromagnetic Coil Constraint Casing
+    accelerator_electromagnetic_coil_constraint_casing_zpm: §cZPM§r Accelerator Electromagnetic Coil Constraint Casing
+    accelerator_magnetic_constrained_rail_casing: Accelerator Magnetic Constraint Rail Casing
+    accelerator_particle_constrained_casing: Accelerator Particle Constraint Casing
+    amprosium_gearbox: Amprosium Gearbox Casing
+    base_mana_distributor: Basic Mana Distributor
+    degenerate_rhenium_constrained_casing: Degenerate Rhenium Constraint Casing
+    improved_superconductor_coil: Improved Superconducting Coil Block
+    iridium_gearbox: Iridium Gearbox Casing
+    max_neutron_compressor: §c§lMAX§r Neutron Compressor
+    opv_crystal_exciter: §9§lLegendary Crystal Exciter§r
+    spacetime_assembly_line_casing: Suprachronal Assembly Line Casing
+    spacetime_assembly_line_unit: Suprachronal Assembly Line Unit
+    uev_crystal_exciter: §aEpic Crystal Exciter II§r
+    uhv_crystal_exciter: §4Epic Crystal Exciter§r
+    uiv_crystal_exciter: §2Epic Crystal Exciter III§r
+    uv_crystal_exciter: §3Ultimate Crystal Exciter§r
+    uxv_crystal_exciter: §eEpic Crystal Exciter IV§r
 
 ftbultimine:
   shape:
@@ -358,19 +381,19 @@ gtoceum_core:
       supplies: Supplies
       energy: Energy
     shelf:
-      voltages: Unlock trades by voltage
+      voltages: Unlock Trades by Voltage
       tech: Technician Coins
       game: Game Coins
       convert: Convert
       members: Membership
-      games: Game machines
-      starter: For the workshop
+      games: Game Machines
+      starter: For the Workshop
       lotteries: Lotteries
       materials: Materials
-      free: Free building blocks
-      flowers: Mystical flowers
-      sell: Sell energy
-      buy: Buy energy
+      free: Free Building Blocks
+      flowers: Mystical Flowers
+      sell: Sell Energy
+      buy: Buy Energy
     item:
       sword: Sword of Courage
       shield: Shield of Valor
@@ -383,13 +406,13 @@ gtoceum_core:
     upgrade: Trade an empty station for the next tier
     welcome: A gift for new members
     steam_mechanism: Build large steam machines early
-    smelter: Smelting set
-    hunter: Dungeon hunter set
+    smelter: Smelting Set
+    hunter: Dungeon Hunter Set
     lottery: Do not overdo it
     coke: Drink it and jump on a working machine to speed it up
     titanium: For the first HV hulls
     field_generator: An early HV field generator
-    free_blocks: Free refills
+    free_blocks: Free Refills
     sell_energy: Sells the energy of 1 A at %s for %s minutes
     buy_energy: Buys the energy of 1 A at %s for %s minutes
     moon: Your team has discovered the Moon
@@ -401,70 +424,70 @@ gtoceum_core:
     weekly_used: Already used this week
     free: Free
     swap: Swap
-    cost: "You give:"
-    gain: "You get:"
+    cost: "You Give:"
+    gain: "You Get:"
     prizes: "One of these:"
     locked: Unlock %s on the Account page first
-    times: "Possible now: %s times"
-    unlimited: "Possible now: any number of times"
+    times: "Trades Possible Now: %s"
+    unlimited: "Trades Possible Now: unlimited"
     more: "Ctrl: 10 times · Ctrl + Shift: 100 times"
     money: Wallet
     no_card: Put in a membership card to trade
     not_on_card: You are not on %s's card
     no_account: The card holder has no wallet
     no_network: Connect your own ME network with an ME Energy Storage Array to trade energy
-    network: "Stored in the network: %s EU"
-    input: You give
-    output: You get
-    card_slot: Membership card
+    network: "Stored in the Network: %s EU"
+    input: You Give
+    output: You Get
+    card_slot: Membership Card
     tip:
-      _value: Trades goods, coins and energy for the wallet on its membership card
-      card: A Palm-Sized Bank issues membership cards
-      slots: "%s slots for goods in and as many for goods out"
+      _value: §7Trades goods, coins and energy for the wallet on its membership card
+      card: §7A Palm-Sized Bank issues membership cards
+      slots: §7%s slots for goods in and as many for goods out
     card:
-      blank: A blank card. Palm-Sized Banks issue cards that work
+      blank: §7A blank card. Palm-Sized Banks issue cards that work.
       owner: "Holder: %s"
       shared: "May also use it: %s"
     bank:
-      tip: Opens a wallet, sends money and issues membership cards
+      tip: §7Opens a wallet, sends money and issues membership cards
       account: Account
       transfer: Transfer
       card: Card
       none: You do not have a wallet yet
-      open: Open a wallet
+      open: Open a Wallet
       welcome: With %s technician coins as a gift
       currency: Currency
-      target: Send to
+      target: Send To
       amount: Send (you have %s)
-      issue: Issue a membership card
+      issue: Issue a Membership Card
       price: Costs %s technician coins
-      share: Who else may use the card
+      share: Who Else May Use the Card
       alone: Nobody else has a wallet
       help:
-        _value: How to trade
+        _value: How to Trade
         1: 1. Issue a membership card on the Card page
         2: 2. Craft a Trading Station from a second card
         3: 3. Put your card into the station
         4: 4. Put coins and goods into its input
   coke:
-    small: Drink it, then jump on a working single-block machine to advance its recipe
-    large: Drink it, then jump to advance the recipes of working single-block machines within 5×5×5 blocks
-    tier: Recipes up to %s, for %s minutes
+    small: §7Drink it, then jump on a working single-block machine to advance its recipe
+    large: §7Drink it, then jump to advance the recipes of working single-block machines within 5x5x5 blocks
+    tier: §7Recipes up to %s, for §f%s minutes
   game:
     tab:
       play: Play
       settings: Settings
       records: Records
     balance: "Balance: %s"
-    withdraw: Take coins
-    restart: New game
-    access: Who can play
+    withdraw: Take Coins
+    restart: New Game
+    access: Who Can Play
     allow_others: Everyone
-    owner_only: Owner and team only
+    owner_only: Owner and Team Only
     only_owner: Only the owner can change this
     no_permission: You are not allowed to play this machine
     day: Day %s, %s
-    coin_value: Worth %s
+    coin_value: §7Worth %s
     score: "Score: %s"
     best_tile: "Best: %s"
     lines: "Lines: %s"
@@ -475,7 +498,7 @@ gtoceum_core:
     pays: Pays %s coins
     pays_above: "Above %s: 1 coin per %s"
     no_reward: No reward
-    over: Game over
+    over: Game Over
     solved: Solved!
     size: Size
     locked: Clear the levels before this one first
@@ -490,7 +513,7 @@ gtoceum_core:
     levels: Levels
     chapters: Chapters
     level_of: Level %s of %s
-    next_level: Next level
+    next_level: Next Level
     total_stars: "Stars: %s. Each %s pay %s coins"
     no_record: No records yet
     cleared_of: Cleared %s of %s levels
@@ -502,8 +525,8 @@ gtoceum_core:
       staked: Bet
       won: Won
       return: Return
-      best_score: Best score
-      best_merged: Best tile
+      best_score: Best Score
+      best_merged: Best Tile
       lines: Lines
       duration: Time
       stars: Stars
@@ -514,9 +537,9 @@ gtoceum_core:
       run: "Run: %s/%s"
       reward: "Reward: %s/%s (%s coins)"
       hint:
-        _value: Show answer
+        _value: Show Answer
         tip: This puzzle then pays nothing, and the timed run starts again
-      next: Next puzzle
+      next: Next Puzzle
       undo: Undo
       clear: Clear
       wrong: That is not 24
@@ -533,22 +556,22 @@ gtoceum_core:
         turn: ↑ / Z rotate
         drop: Space drops
     slidey:
-      combo: "Combo: ×%s"
+      combo: "Combo: %sx"
       drag: Drag a bar sideways
       rules:
         _value: Bars with nothing under them fall. Full rows clear
-        combo: Clear rows on move after move for up to ×5 points
+        combo: Clear rows on move after move for up to 5x points
     slots:
-      last: "Last win: %s"
+      last: "Last Win: %s"
       bet: "Bet: %s"
       limits: "Limits: %s–%s"
       spin: Spin
-      insert: Insert coins
-      paylines: Pay table (%s lines)
-      symbol: In a row
+      insert: Insert Coins
+      paylines: Pay Table (%s lines)
+      symbol: In a Row
       wild: Any
       bonus: "Bonus: %s"
-      bonus_chance: "%s%% of wins also give a Boost: jump on working machines"
+      bonus_chance: "%s%% of wins also give a boost: jump on working machines"
     minesweeper:
       easy: Beginner
       normal: Intermediate
@@ -565,16 +588,16 @@ gtoceum_core:
         open: Right-click a cell to open it
         flag: Sneak-right-click to place a flag
       unfold:
-        _value: Lay out board
+        _value: Lay Out Board
         tip: Needs free ground north-east of the machine
-      pack_up: Pack up
+      pack_up: Pack Up
       obstructed: Something is in the way. Clear the ground north-east of the machine
       idle: Lay out the board to start
       lost: That was a mine
       won: Cleared! %s coins
       cleared: Cleared
       first_clear: First clear pays %s coins
-      custom_size: "Custom size: %s×%s, %s mines"
+      custom_size: "Custom Size: %sx%s, %s mines"
       width: Width
       height: Height
       mines: Mines
@@ -585,7 +608,7 @@ gtoceum_core:
       used: "%s of 9 entered"
       standard: Standard
       diagonal_x: Diagonal
-      center_dots: Center dots
+      center_dots: Center Dots
       window: Window
       color: Color
       jigsaw: Jigsaw
@@ -602,45 +625,45 @@ gtoceum_core:
         killer: The digits in a cage add up to its number and do not repeat
     tip:
       slot_machine:
-        _value: 3 reels and 5 lines. Right-click it with technician coins to pay in.
-        pay: The records tab ranks players by what they won for each coin bet
+        _value: §73 reels and 5 lines. Right-click it with technician coins to pay in.
+        pay: §7The records tab ranks players by what they won for each coin bet
       wide_slot_machine:
-        _value: 5 reels and 9 lines. Right-click it with technician coins to pay in.
-        pay: Three or more of a kind from the left pay
+        _value: §75 reels and 9 lines. Right-click it with technician coins to pay in.
+        pay: §7Three or more of a kind from the left pay
       just_get_10_game_machine:
-        _value: Merge groups of equal tiles into the next tier
-        pay: Pays game coins for points above 1000
+        _value: §7Merge groups of equal tiles into the next tier
+        pay: §7Pays game coins for points above 1000
       game_2048_machine:
-        _value: Slide the board to merge equal tiers
-        pay: Pays game coins for points above 2000
+        _value: §7Slide the board to merge equal tiers
+        pay: §7Pays game coins for points above 2000
       game_24_machine:
-        _value: Make 24 from four cards. Each puzzle has an answer
-        pay: Pays game coins for each 10 puzzles
+        _value: §7Make 24 from four cards. Each puzzle has an answer.
+        pay: §7Pays game coins for each 10 puzzles
       number_puzzle_machine:
-        _value: Slide the numbers into order
-        pay: Pays 1–40 game coins, more for larger boards
+        _value: §7Slide the numbers into order
+        pay: §7Pays 1–40 game coins, more for larger boards
       klotski_machine:
-        _value: Drag blocks out of the way of the red one. 2000 levels
-        pay: Each 50 stars pay 20 game coins, or 10 in Challenge
+        _value: §7Drag blocks out of the way of the red one. 2000 levels.
+        pay: §7Each 50 stars pay 20 game coins, or 10 in Challenge
       tetris_machine:
-        _value: Stack falling pieces and fill rows
-        pay: Pays game coins for points above 1000
+        _value: §7Stack falling pieces and fill rows
+        pay: §7Pays game coins for points above 1000
       slidey_machine:
-        _value: Drag bars so that they fall and fill rows
-        pay: Pays game coins for points above 1000
+        _value: §7Drag bars so that they fall and fill rows
+        pay: §7Pays game coins for points above 1000
       sudoku_machine:
-        _value: Six difficulties and eight sets of rules
-        pay: Pays game coins, more for harder puzzles
+        _value: §7Six difficulties and eight sets of rules
+        pay: §7Pays game coins, more for harder puzzles
       sokoban_machine:
-        _value: Push every box onto a goal. 1000 levels
-        pay: Each 50 stars pay 200 game coins
+        _value: §7Push every box onto a goal. 1000 levels.
+        pay: §7Each 50 stars pay 200 game coins
       minesweeper_core:
-        _value: Lays out a board on the ground. Friends can help
-        pay: Clear boards and campaign levels for game coins. Mines hurt
+        _value: §7Lays out a board on the ground. Friends can help.
+        pay: §7Clear boards and campaign levels for game coins. Mines hurt.
   slot_enhancer:
     name: "%s (%s)"
-    choose: Right-click to choose a slot
-    spend: Sneak-right-click to add a slot for %s XP points per slot you have
+    choose: §7Right-click to choose a slot
+    spend: §7Sneak-right-click to add a slot for §f%s XP points§7 per slot you have
     selected: "%s: %s slots. One more costs %s XP points"
     no_slot: You have no %s slot to add to
     needs_xp: Needs %s XP points. You have %s
@@ -648,12 +671,12 @@ gtoceum_core:
   gem:
     ore_byproduct: Mined ores have a %s%% chance to drop one of their byproducts instead
   thermal_reactor:
-    heat: "Core heat: %s%% (%s)"
-    multiplier: "Power multiplier: ×%s"
+    heat: "Core Heat: %s%% (%s)"
+    multiplier: "Power Multiplier: %sx"
     coolant: "Coolant: %s"
     passive: None
     cap:
-      _value: Highest multiplier
+      _value: Highest Multiplier
       tip: 0 runs at the rated multiplier. A higher cap can drive a reactor up to 25% past it
     zone:
       preheating: Preheating
@@ -661,50 +684,50 @@ gtoceum_core:
       optimal: Optimal
       overheated: Overheated
     tooltip:
-      loss: "The less energy it loses, the more the fuel gives: ×%s without a coolant"
-      coolant: "%s: x%s, up to %s mB/t"
-      coolant_return: "%s: x%s, up to %s mB/t, comes back as %s"
-      plasma: "%s: ×%s on top and a peak efficiency of %s, 1 mB per ×%s each cycle"
-      matched: The plasma that suits the fuel gives ×%s on top and a peak efficiency of %s, 1 mB per ×%s each cycle
+      loss: "Power Multiplier: 1 / energy loss. Without a coolant, the loss is %s."
+      coolant: "%s: %s loss, up to %s mB/t"
+      coolant_return: "%s: %s loss, up to %s mB/t, comes back as %s"
+      plasma: "%s: %sx on top, peak efficiency %s, 1 mB per %sx of the multiplier each cycle"
+      matched: The plasma that suits the fuel gives %sx on top and a peak efficiency of %s, and takes 1 mB per %sx of the multiplier each cycle
       matched_plasmas: "For UEV, UXV, OpV and MAX fuel: %s"
       heat: The core heats up as it runs. It works best from %s to %s heat, with up to %s efficiency
       cap: The output hatches and the cap in its window hold the multiplier down. Less power takes less coolant
       safe: An overheated core only loses efficiency
   jei:
-    drone: "Minimum drone tier: %s"
-    power_module_tier: "Power module tier: %s"
-    component_assembly_casing_tier: "Component assembly casing tier: %s"
-    stellar_containment_tier: "Stellar containment tier: %s"
-    hermetic_casing: "Hermetic Casing tier: %s"
-    glass_tier: "Glass tier: %s"
-    machine_casing_tier: "Machine casing tier: %s"
-    nano_forge_tier: "Nano Forge tier: %s"
-    filter_casing: "Filter Casing tier: %s"
-    grindball: "Grinding ball tier: %s"
-    spool: "Spool tier: %s"
-    module: "Nanite module: %s"
-    data_testing_level: "Data testing level: %s"
-    radioactivity: "Initial radioactivity: %s"
-    radioactivity_end: "Final radioactivity: %s"
-    FRheat: "Fission heat: %s"
-    neutron_flux: "Minimum neutron flux: %s"
-    neutron_flux_change: "Neutron flux change: %s"
-    heat: "Heat gain: %s"
-    ev_min: "Minimum energy: %s MeV"
-    ev_max: "Maximum energy: %s MeV"
-    evt: "Energy change: %s keV/t"
-    ray_intensity: "Beam intensity: %s"
-    ray_wavelength: "Wavelength: %s"
-    ray_polarization: "Polarization: %s"
-    convertedEnergy: "Converted energy: %s EU"
+    drone: "Minimum Drone Tier: %s"
+    power_module_tier: "Power Module Tier: %s"
+    component_assembly_casing_tier: "Component Assembly Line Casing: %s"
+    stellar_containment_tier: "Stellar Containment Tier: %s"
+    hermetic_casing: "Hermetic Casing Tier: %s"
+    glass_tier: "Glass Tier: %s"
+    machine_casing_tier: "Machine Casing Tier: %s"
+    nano_forge_tier: "Nano Forge Tier: %s"
+    filter_casing: "Filter Casing Tier: %s"
+    grindball: Requires %s
+    spool: Requires %s
+    module: "Nano Swarm Module: %s"
+    data_testing_level: "Data Density Capacity: %s bytes"
+    radioactivity: "Initial Radiation Dose: %s Sv"
+    radioactivity_end: "Final Radiation Dose: %s Sv"
+    FRheat: "Base Heat: %s K"
+    neutron_flux: "Minimum Neutron Flux: %s keV"
+    neutron_flux_change: "Neutron Flux Change: %s keV every 20 ticks"
+    heat: "Heat Value: %s"
+    ev_min: "Minimum Neutron Kinetic Energy: %s MeV"
+    ev_max: "Maximum Neutron Kinetic Energy: %s MeV"
+    evt: "Kinetic Energy Use: %s keV/t"
+    ray_intensity: "Beam Intensity: %s"
+    ray_wavelength: "Wavelength: %s nm"
+    ray_polarization: "Rotation Angle: %s°"
+    convertedEnergy: "Converted Energy: %s EU"
   jade:
-    vacuum: "Vacuum tier: %s"
-    mana_use: "Mana use: %s/t"
-    mana_output: "Mana output: %s/t"
-    vacuum_required: "Vacuum tier: %s · Required: %s"
+    vacuum: "Vacuum Tier: %s"
+    mana_use: "Mana Use: %s/t"
+    mana_output: "Mana Output: %s/t"
+    vacuum_required: "Vacuum Tier: %s · Required: %s"
   essence: "%s (%s)"
   utilities:
-    cover_inspector: Sneak-right-click a machine or pipe to inspect all six faces
+    cover_inspector: §7Sneak-right-click a machine or pipe to inspect all six faces
   inspector:
     face: "%s · %s"
     empty: No covers installed
@@ -726,24 +749,24 @@ gtoceum_core:
     capped: This upgrade is at its limit
   oscillator:
     status: "Drain at: %s%% · Remaining: %s%% · Points: %s · Boost: %s ticks"
-    intensity: "Stimulation intensity: %s%%"
+    intensity: "Stimulation Intensity: %s%%"
   ae:
-    card_rate: Transfer buses and IO ports · %sx card weight
+    card_rate: §7Transfer buses and IO ports · §f%sx§7 card weight
     void_box:
-      0: Destroys the marked items and fluids that the network sends here, or everything while nothing is marked
-      1: Can condense them into matter balls or singularities
-      marks: Resources to destroy
-      stored: Matter balls %s · Singularities %s
+      0: §7Destroys the marked items and fluids that the network sends here, or everything while nothing is marked
+      1: §7Can condense them into matter balls or singularities
+      marks: Resources to Destroy
+      stored: "Matter Balls: %s · Singularities: %s"
       mode:
         0: Destroy
-        1: Matter balls
+        1: Matter Balls
         2: Singularities
     storage:
-      tooltip: Attach to an ME Disk Storage. Accepts ME Storage Disks. Sneak-right-click with an empty hand to eject the disk.
+      tooltip: §7Attach to an ME Disk Storage. Accepts ME Storage Disks. Sneak-right-click with an empty hand to eject the disk.
       bytes: "%s / %s bytes"
       unlimited: "%s bytes, no limit"
       absorb:
-        _value: Transfer from network
+        _value: Transfer from Network
         tooltip: Moves the contents of the network's other storage here, as far as they fit
       rate: Rate
       import: Import
@@ -751,39 +774,39 @@ gtoceum_core:
       running: Running
       stopped: Stopped
       big:
-        tooltip: Stores more than 9223372036854775807 of one resource when the array has no limit
+        tooltip: §7Stores more than 9223372036854775807 of one resource when the array has no limit
       io:
-        tooltip: Moves its contents to the network, or the network's contents here, and then stops
+        tooltip: §7Moves its contents to the network, or the network's contents here, and then stops
       configurable:
-        tooltip: Limits the stock of chosen resources and holds reserves back from the network
+        tooltip: §7Limits the stock of chosen resources and holds reserves back from the network
       limit:
         input:
-          on: Input limits on
-          off: Input limits off
+          on: "Input Limits: On"
+          off: "Input Limits: Off"
           table: Highest stock · 0 refuses the resource
           tooltip: Resources without a mark have no limit
         output:
-          on: Reserves on
-          off: Reserves off
-          table: Reserved stock
+          on: "Reserves: On"
+          off: "Reserves: Off"
+          table: Reserved Stock
           tooltip: The network neither sees nor takes reserved stock
     energy_access:
-      _value: Powers the network from an ME Energy Substation
+      _value: §7Powers the network from an ME Energy Substation
       detached: Not attached to a multiblock
       stored: "%s / %s EU"
       on: Supplying power
       off: Switched off
     energy_substation:
-      0: Powers an ME network with EU
-      1: An ME Energy Access Hatch connects it to the network
-      2: Each glass tier adds 30%% to the AE per EU
-      3: The extension module doubles the AE per EU
+      0: §7Powers an ME network with EU
+      1: §7An ME Energy Access Hatch connects it to the network
+      2: §7Each glass tier adds 30%% to the AE per EU
+      3: §7The extension module doubles the AE per EU
     input_buffer:
-      0: Keeps the inputs of 9 processing patterns in stock, each with its own circuit and unconsumed inputs
-      1: Can wait for low stock or a crafting request of the product
+      0: §7Keeps the inputs of 9 processing patterns in stock, each with its own circuit and unconsumed inputs
+      1: §7Can wait for low stock or a crafting request of the product
       configure: Click to configure this pattern
-      kept: Unconsumed items and fluids
-      stock: Stock / target
+      kept: Unconsumed Items and Fluids
+      stock: Stock / Target
       state:
         0: No processing pattern
         1: Restocking
@@ -792,21 +815,21 @@ gtoceum_core:
         _value: Circuit
         tooltip: 0 for none. A circuit in the pattern sets this.
       multiplier:
-        _value: Input multiplier
+        _value: Input Multiplier
         tooltip: Keeps the inputs of this many crafts
       threshold:
-        _value: Low stock trigger
+        _value: Low Stock Trigger
         tooltip: Restocks only while the network holds less of the product. -1 always restocks.
       emitter:
-        on: "Crafts on request: on"
-        off: "Crafts on request: off"
+        on: "Craft on Request: On"
+        off: "Craft on Request: Off"
         tooltip: Restocks only while a crafting job on the network needs the product
       craft:
-        on: "Request missing inputs: on"
-        off: "Request missing inputs: off"
+        on: "Request Missing Inputs: On"
+        off: "Request Missing Inputs: Off"
         tooltip: Autocrafts inputs that the network runs short of
   beam:
-    direction: "Output: %s"
+    direction: "Output Direction: %s"
     split: "Reflected: %s%%, transmitted: %s%%"
     north: North
     east: East
@@ -817,7 +840,7 @@ gtoceum_core:
     required: Beam %s–%s nm at intensity %s or higher
   biooscillation.button.set.electrical.stimulation.desc: Adjust the electrical stimulation intensity through the interface, ranging from 0%% to 100%%; each complete electrical stimulation process lasts for %s seconds
   flotation:
-    repeat: Repeat recipes across threads %s
+    repeat: "Repeat Recipes across Threads: %s"
   galaxy:
     barnarda: Barnard’s Star
     none: Outside known star systems
@@ -825,7 +848,7 @@ gtoceum_core:
     solar: Solar System
   gui:
     program:
-      follow: Follow controller mode
+      follow: Follow Controller Mode
       unformed: Connect to a giant electrochemical workstation to select a mode
     turbine:
       high_speed_mode:
@@ -836,46 +859,48 @@ gtoceum_core:
   issue:
     module_required:
       desc: This recipe needs the %s built.
+    block_tier_not_satisfies:
+      desc: "%s · Required: %s"
   machine:
     virtual_coin_miner:
-      mined: "Virtual coins mined: %s"
-      next: "CWU needed for the next coin: %s"
+      mined: "Virtual Coins Mined: %s"
+      next: "CWU Needed for the Next Coin: %s"
       limit: "Most CWU/t:"
-      no_computation: No computation
+      no_computation: No Computation
       tip:
-        mines: Mines virtual coins with computation and pays Osmium Coins
-        dearer: Each coin that your team mines takes more computation than the one before
-        coolant: Uses 1 mB/t of PCB Coolant
-        energy: Uses 1920 EU for each CWU
+        mines: §7Mines virtual coins with computation and pays Osmium Coins
+        dearer: §7Each coin that your team mines takes more computation than the one before
+        coolant: §7Uses 1 mB/t of PCB coolant
+        energy: §7Uses 1920 EU for each CWU
     creative_heat_source:
       temperature: Temperature (K)
     water_purification_plant:
-      units: "Linked units:"
+      units: "Linked Units:"
       no_units: No purification unit within 32 blocks
-      running: "%s: %s EU/t, success chance %s%%"
+      running: "%s: %s EU/t, success rate %s%%"
       idle: "%s: idle"
       range_hidden: "Link range (hidden): Purification Unit controllers within 32 blocks are linked automatically"
       range_shown: "Link range (shown): Purification Unit controllers within 32 blocks are linked automatically"
     water_purification_unit:
-      success_chance: "Success chance: %s%%"
-      parallel: Parallel limit
+      success_chance: "Success Rate: %s%%"
+      parallel: Parallel Limit
       parallel_tip: 1 parallel = 1000 mB of water per cycle
       ph: "pH: %s"
       temperature: "Temperature: %s K"
-      lens: "Lens wanted: %s"
-      fluid: "Fluid wanted: %s"
+      lens: "Wanted Lens: %s"
+      fluid: "Wanted Fluid: %s"
       amount: "%s, %s mB"
       no_fluid: None
-      catalysts: "Combination for this cycle: %s, %s"
-      clog: "Filter blockage: %s (stops above 100 until washed)"
+      catalysts: "Combination for This Cycle: %s, %s"
+      clog: "Filter Blockage: %s (stops above 100 until washed)"
     modular_maintenance:
       modules: Modules
       temperature: Temperature
       gravity_default: Set by the dimension
       no_cleanroom: None
       set:
-        temperature: Set temperature (K)
-        gravity: Set gravity
+        temperature: Set Temperature (K)
+        gravity: Set Gravity
       slot:
         temperature: "Electric Heater: sets the temperature from 273 to 4800 K. Without one, the hatch takes in heat through its front face"
         gravity: "Gravity Load Regulating Auto Maintenance Hatch: sets the gravity from 0 to 100. Without one, gravity follows the dimension"
@@ -888,23 +913,23 @@ gtoceum_core:
     mana_alloy_blast_smelter:
       no_mana: Needs %s mana/t
       tooltip:
-        0: Halves recipe duration and runs up to 16 recipes in parallel
-        1: Uses 2^(machine tier) mana/t on top of the recipe's energy
-        2: Asks for a rune after every 60 seconds of work. Each rune not supplied within 10 seconds makes mana use 4 times higher until one is
-        3: "Emits a redstone signal for the rune: 1 Water, 2 Fire, 3 Air, 4 Earth, 5 Spring, 6 Summer, 7 Autumn, 8 Winter"
+        0: §7Halves recipe duration and runs up to 16 recipes in parallel
+        1: §7Uses 2^(machine tier) mana/t on top of the recipe's energy
+        2: §7Asks for a rune after every 60 seconds of work. Each rune not supplied within 10 seconds makes mana use 4 times higher until one is.
+        3: "§7Emits a redstone signal for the rune: 1 Water, 2 Fire, 3 Air, 4 Earth, 5 Spring, 6 Summer, 7 Autumn, 8 Winter"
     large_alchemical_device:
       tooltip:
-        0: Runs Alchemy Cauldron recipes without outside heat, at 40%% of the duration and the same total mana
-        1: The extension module shortens them to 1%% of the duration
+        0: §7Runs Alchemy Cauldron recipes without outside heat, at 40%% of the duration and the same total mana
+        1: §7The extension module shortens them to 1%% of the duration
     primordial_reconstructor:
       tooltip:
-        0: Takes Apotheosis equipment apart and puts it back together. A programmed circuit chooses how
-        1: "1-4: take equipment apart, as books and canvases, as enchantment essences, as affix essences, or crush it all"
-        2: "5-7: write a book from essences, merge enchanted books, write up to 3 affixes on a canvas"
-        3: "8-9: raise the purity of gems, crush gems to dust"
-        4: "10-14: enchant, engrave affixes, raise the rarity, add a socket, insert gems"
+        0: §7Takes Apotheosis equipment apart and puts it back together. A Programmed Circuit chooses how.
+        1: "§71–4: take equipment apart, as books and canvases, as enchantment essences, as affix essences, or crush it all"
+        2: "§75–7: write a book from essences, merge enchanted books, write up to 3 affixes on a canvas"
+        3: "§78–9: raise the purity of gems, crush gems to dust"
+        4: "§710–14: enchant, engrave affixes, raise the rarity, add a socket, insert gems"
       mode:
-        0: Put in a programmed circuit from 1 to 14
+        0: Put in a Programmed Circuit from 1 to 14
         1: "Take apart: books, canvases and gems"
         2: "Take apart: enchantments become essences"
         3: "Take apart: affixes become essences"
@@ -921,28 +946,30 @@ gtoceum_core:
         14: Insert gems into equipment
     resonance_flower:
       tooltip:
-        0: Feeds a recipe its resonance ingredient at a steady beat while it runs, however many run at once
-        1: It waits when the resonance ingredient is missing
-        2: Learns the last 10 recipes it ran. Each level shortens a recipe and runs more of it at once
-        3: Finishing a recipe shifts the time and resonance factors, unless a stable operation is left
-        4: Right-click with Nether Stars (5 stable operations each) or Stabilizer Cores (10000000 each) to put them in
+        0: §7Feeds a recipe its resonance ingredient at a steady beat while it runs, however many run at once
+        1: §7It waits when the resonance ingredient is missing
+        2: §7Learns the last 10 recipes it ran. Each level shortens a recipe and runs more of it at once.
+        3: §7Finishing a recipe shifts the time and resonance factors, unless a stable operation is left
+        4: §7Right-click with Nether Stars (5 stable operations each) or Stabilizer Cores (10000000 each) to put them in
       item: "Resonance: %s × %s every %s ticks"
       fluid: "Resonance: %s mB %s every %s ticks"
       missing: Missing resonance. %s
       level: "Recipe level %s: %s/%s operations"
-      effect: "Duration: %s%% · At once: %s"
-      stable: "Stable operations: %s"
-      time: "Time factor: ×%s"
-      element: "Resonance factor: ×%s"
+      effect: "Duration: %s%% · Parallels: %s"
+      stable: "Stable Operations: %s"
+      time: "Time Factor: %sx"
+      element: "Resonance Factor: %sx"
     mana_condenser:
       tooltip:
-        0: Only specific structure forms can work in specific environments
-        1: Dimensions other than Alfheim use the standard form; Alfheim uses the Alfheim form
-        2: If the array form does not match the current dimension, the machine forms but does not work
+        0: §7Only specific structure forms can work in specific environments
+        1: §7Dimensions other than Alfheim use the standard form; Alfheim uses the Alfheim form
+        2: §7If the array form does not match the current dimension, the machine forms but does not work
     sensor:
       invert:
-        disabled: Normal redstone control
-        enabled: Inverted redstone control
+        _value: Invert Redstone Output
+        disabled: Normal Redstone Control
+        enabled: Inverted Redstone Control
+      output: "Redstone Output: %s"
     processing_array:
       tooltip:
         0: The glass tier limits the tier of the machines inside
@@ -951,24 +978,35 @@ gtoceum_core:
       parallel_per_tier_formula: "Formula: %s × tier"
       parallel_per_tier_tooltip: From ULV on, each voltage tier adds %s parallels
     duration_multiplier:
-      tooltip: "Duration multiplier: %s"
+      tooltip: "Duration: %s%%"
     lightning_rod:
       tooltip:
         0: When lightning strikes the lightning rod above, it generates a large amount of energy
         1: Strikes in the 8 ticks after a strike do not count. Each strike has a 30%% chance of breaking the lightning rod above.
         2: The machine explodes if its energy storage is full
     maintenance_hatch:
-      duration_multiplier: Duration multiplier
+      duration_multiplier: Duration Multiplier
     neutron_activator:
-      efficiency: "Kinetic energy use multiplier: %s"
+      efficiency: "Kinetic Energy Use Multiplier: %sx"
     wireless_data_receiver_hatch:
       tooltip:
-        0: Right-click a Wireless Optical Data Transmission Hatch and a Wireless Optical Data Reception Hatch with a data stick to link them
+        0: Right-click a Wireless Optical Data Transmission Hatch and a Wireless Optical Data Reception Hatch with a Data Stick to link them
     wireless_data_transmitter_hatch:
       tooltip:
-        0: Right-click a Wireless Optical Data Transmission Hatch and a Wireless Optical Data Reception Hatch with a data stick to link them
+        0: Right-click a Wireless Optical Data Transmission Hatch and a Wireless Optical Data Reception Hatch with a Data Stick to link them
     recipe:
       run: "When running the %s recipe:"
+    conversion_rate: "§bConversion Rate: §f%s mB/EU"
+    radiation_hatch:
+      time: "Time: %s / %s ticks"
+    wind_mill_turbine:
+      tooltip:
+        1: "Wind Speed: 1.5x in rain, 2x in thunderstorms. It sets the maximum rotation speed."
+    accepted_fluid: "§eAccepted Fluid: §f%s"
+    programmablec_hatch:
+      extra_tooltip:
+        2: "§6Virtual Item Slots: §f1"
+        1: Can independently select recipe types, overriding the machine’s default setting
   multiblock:
     me_energy_substation:
       extension:
@@ -989,14 +1027,14 @@ gtoceum_core:
         _value: Energy Receiver
         desc: Enables electric neutron control
         locked: Install the receiver and stop processing to switch modes
-        electric: Electric neutron control
-        kinetic: Kinetic neutron control
+        electric: Electric Neutron Control
+        kinetic: Kinetic Neutron Control
     integrated_ore_processor:
       extension:
         _value: Ore Processing Extension
         desc: Install the extension for eight parallel recipe lines
-        repeat: Repeated recipes allowed
-        distinct: Distinct recipes only
+        repeat: Repeated Recipes Allowed
+        distinct: Distinct Recipes Only
     compound_extreme_cooling_unit:
       wings:
         _value: Plasma Condensing Wings
@@ -1010,7 +1048,7 @@ gtoceum_core:
         desc: Takes in air 3x as fast, raises the maximum power output to 4x and takes up to 3 additional dynamo hatches
   recipe:
     cleanroom_law:
-      display_name: Absolute Clean
+      display_name: Absolute Cleanroom
   space:
     conversion: Requires a powered Space Station High-Energy Conversion and Dispensing Module
     map_here: You are here
@@ -1033,7 +1071,7 @@ gtoceum_core:
     component_in_assembly_line6: Advanced Components in the Assembly Line VI
     component_in_assembly_line7: Advanced Components in the Assembly Line VII
     component_in_assembly_line8: Advanced Components in the Assembly Line VIII
-    data_base: Database
+    data_base: Data Bank
     energy_io10: High Voltage Energy Input/Output V
     energy_io11: High Voltage Energy Input/Output VI
     energy_io12: High Voltage Energy Input/Output VII
@@ -1045,10 +1083,45 @@ gtoceum_core:
     energy_io9: High Voltage Energy Input/Output IV
     ex_durable_plasma_container: Extremely Durable Plasma Container
     high_density_energy_storage: Lapotron Crystal Energy Storage
-    nanites_massive_production: Nanites Mass Production Technology
+    nanites_massive_production: Nano Swarm Mass Production Technology
     neutron_activator_self_adoption: Neutron Activator Self-Adaptation Technology
-    laser_engraver: Ultra-Fine Scale Laser-Guided Etching
+    laser_engraver: Ultra-Fine Scale Laser-Guided Engraving
     me_advanced_assembly: ME Advanced Assembly
+    chaos_core: Chaotic Core
+    circuit_assembly_line: Circuit Assembly Line Technology
+    component_casing10: UEV Component Assembly Line Casing
+    component_casing11: UIV Component Assembly Line Casing
+    component_casing12: UXV Component Assembly Line Casing
+    component_casing13: OpV Component Assembly Line Casing
+    component_casing14: MAX Component Assembly Line Casing
+    component_casing6: LuV Component Assembly Line Casing
+    component_casing7: ZPM Component Assembly Line Casing
+    component_casing8: UV Component Assembly Line Casing
+    component_casing9: UHV Component Assembly Line Casing
+    component_production_enhancement: Component Production Enhancement
+    compound_extreme_plasma_condenser: Compound Laser Plasma Condenser
+    create: Creation
+    crystal_tech_mainframe: Crystal Processor Mainframe
+    dyson_sphere_series_casing: Dyson Sphere Series Casings
+    fuel_refinery_complex: Fuel Refining Complex
+    hyper_dimensional_forge: Hyperdimensional Forge Technology
+    hyper_dimensional_forge_coil: Hyperdimensional Forge Coil Improvement
+    isa_milling_machine: Isa Milling Technology
+    laser_engraver2: Dimensional Focus Engraving Technology
+    laser_plasma_condenser: Laser Plasma Condenser
+    magnetic_confinement_dimensionally_shock_process: Magnetic Confinement Dimensionality Shock Process
+    nanites_production_line: Nano Swarm Production Line
+    nanites_tech: Nano Swarm Technology
+    qft_manipulator: Quantum Force Transformer
+    qft_series_casing: Quantum Force Transformer Series Casings
+    space_probe_surface_reception: Space Probe Reception Technology
+    suprachronal_drone: Hyperdimensional Drone
+  tooltip:
+    artificial_gem: §7Better than nature
+  idle_reason:
+    insufficient_energy_buffer: Insufficient Energy Buffer
+    neutron_kinetic_energy_not_satisfies: Unsuitable Neutron Kinetic Energy
+    radiation: Radiation Dose Out of Range
 
 item:
   gtoceum_core:
@@ -1286,6 +1359,24 @@ item:
     x_ray_mirror_plate: X-Ray Mirror Plate
     x_ray_waveguide: X-Ray Waveguide
     ev_drone: Advanced Drone
+    gaia_core: Gaia Core
+    grindball_aluminium: Aluminium Grinding Ball
+    grindball_soapstone: Soapstone Grinding Ball
+    cosmic_ram_chip: Cosmic RAM Chip
+    exotic_ram_chip: Exotic RAM Chip
+    germanium_doped_silicon_wafer: Germanium-Doped Silicon Wafer
+    germanium_doped_single_crystal_silicon: Germanium-Doped Single Crystal Silicon
+    high_purity_single_crystal_silicon: Ultra-High-Purity Single Crystal Silicon
+    optical_ram_chip: Optical RAM Chip
+    supracausal_ram_chip: Supracausal RAM Chip
+    max_voltage_coil: §c§lMaximum Voltage§r Coil
+    neutron_coin: Neutronium Coin
+    opv_voltage_coil: §9§lOverpowered Voltage§r Coil
+    special_ceramics: Special Ceramic
+    uev_voltage_coil: §aUltra Excessive Voltage§r Coil
+    uhv_voltage_coil: §4Ultra High Voltage§r Coil
+    uiv_voltage_coil: §2Ultra Immense Voltage§r Coil
+    uxv_voltage_coil: §eUltra Extreme Voltage§r Coil
 
 itemGroup:
   gtoceum_core:
@@ -1299,10 +1390,10 @@ key:
 
 recipe_category:
   gtoceum_core:
-    nanite_ore_extraction: Nanites · Ore Extraction
-    nanite_bioengineering: Nanites · Bioengineering
-    nanite_polymer_twisting: Nanites · Polymer Twisting
-    nanite_magica: Nanites · Magica
+    nanite_ore_extraction: Nano · Ore Extraction
+    nanite_bioengineering: Nano · Bioengineering
+    nanite_polymer_twisting: Nano · Polymer Twisting
+    nanite_magica: Nano · Magic Reconstruction
 
 affix:
   gtoceum_core:ore: Prospecting
@@ -1370,7 +1461,7 @@ material:
     positive_electron: Positron
     primordialmatter: Primordial Matter
     quantum_chromo_dynamically_confined_matter: Quantum Chromodynamically Confined Matter
-    rareearth_mix: Rare Earth Mix
+    rareearth_mix: Rare Earth Alloy
     recycle_basic_mfpc: Recycled Basic MFPC
     regenerated_star_vein_active: Regenerated Active Star Vein Fluid
     remnant_erosion_activate: Remnant Erosion Activator
@@ -1433,6 +1524,19 @@ material:
     tantalloy_61: Tantalloy 61
     titanium_5553: Titanium 5553
     titanium_ti64: Titanium Ti64
+    clean_inert_residues: Clean Inert Residues
+    inert_residues: Inert Residues
+    neutronium_doped_nanotubes: Neutronium-Doped Nanotubes
+    transition_mix: Transition Metal Alloy
+    boron_carbide_ceramics: Boron Carbide Ceramic
+    lithium_oxide_ceramics: Lithium Oxide Ceramic
+    octane_loaded_phase_change_microbeads: Octane-Loaded Phase Change Microbeads
+    sealed_phase_change_beads: Sealed Phase Change Microbeads
+    special_ceramics: Special Ceramic
+    surface_functionalized_phase_change_microbeads: Surface-Functionalized Phase Change Microbeads
+    tellurate_ceramics: Tellurate Ceramic
+    thulium_hexaboride_ceramics: Thulium Hexaboride Ceramic
+    tungsten_tetraboride_ceramics: Tungsten Tetraboride Ceramic
 recipe_type:
   gtoceum_core:
     alchemy_cauldron: Alchemy Cauldron
@@ -1444,7 +1548,19 @@ recipe_type:
     manaflow_assemble: Mana Flow Assembly
     nano_forge: Nano Forge
     rolling: Rolling Mill
+    beam_guided_computation_testing: Optical Resonance Testing
+    crystal_scan: Sample Analysis
+    data_form_density_testing: Data Density Testing
+    large_naquadah_reactor: Large Naquadah Reactor
+    miner_module: Space Mining
+    space_probe_surface_reception: Cosmic Ray Collection
+    elven_portal: Elven Portal
+    water_purification_plant: Water Purification Plant
+    enchanting_apparatus: Enchanting Apparatus
+    nanites_integrated_processing_center: Nano Integrated Processing Center
+    neutron_compressor: Neutron Compressor
 tag_prefix:
   gtoceum_core:
     glacio_stone: Glacio %s Ore
     moon_stone: Moon %s Ore
+    contaminable_nanites: Contaminated %s Nano Swarm

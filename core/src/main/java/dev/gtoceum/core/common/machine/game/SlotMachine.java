@@ -159,13 +159,13 @@ public final class SlotMachine extends GameMachine {
         var last = state.lastResult();
         info.text(text("slots.last", last == null ? "—" : Component.literal(number(last.reward()))
                 .append(Component.translatable("gtceu.universal.padded_parentheses",
-                        "x" + FormattingUtil.formatNumbers((double) last.reward() / last.bet())))));
+                        FormattingUtil.formatNumbers((double) last.reward() / last.bet()) + "x"))));
         info.text(text("slots.bet", number(state.bet())));
         var steps = sheet.section(3);
         for (int sign = 1; sign >= -1; sign -= 2) {
             for (int step : STEPS) {
                 int change = sign * step;
-                steps.button(Component.literal((sign > 0 ? "+" : "−") + step), (player, times) -> setBet(state.bet() + change * times))
+                steps.button(Component.literal((sign > 0 ? "+" : "-") + step), (player, times) -> setBet(state.bet() + change * times))
                         .enabled(!state.isSpinning()).tip(text("slots.limits", number(SlotMachineRules.DEFAULT_BET),
                                 number(SlotMachineRules.DEFAULT_MAX_BET)));
             }
@@ -193,7 +193,7 @@ public final class SlotMachine extends GameMachine {
         for (var symbol : SlotSymbol.values()) {
             table.text(symbol.wild() ? text("slots.wild") : Component.empty()).icon(SlotSymbol.symbolItem(symbol)).tip(SlotSymbol.symbolName(symbol));
             for (int run = 2; run <= reels; run++) {
-                table.text(symbol.wild() ? Component.empty() : Component.literal("x" + number(rules.multiplier(symbol, run))));
+                table.text(symbol.wild() ? Component.empty() : Component.literal(number(rules.multiplier(symbol, run)) + "x"));
             }
         }
         sheet.section(1).text(text("slots.bonus_chance", FormattingUtil.formatNumbers(BOOST_CHANCE * 100)));

@@ -184,7 +184,7 @@ four Distillation Tower batches. Choose the tower to recover 1,000 mB of
 naquadria solution and 400 mB of enriched naquadah solution with four
 independent 80% chances of trinium sulfide.
 
-Wash Saturn Ring Grunt with sulfuric acid. Centrifuge 16 asteroid fragment dusts
+Wash Saturn Ring Regolith with sulfuric acid. Centrifuge 16 asteroid fragment dusts
 with 1,000 mB of cosmic dust dispersant for 600 ticks at 122,880 EU/t. The
 dense fraction yields one Uelibrium dust alongside 15 stone dusts. Smelt the
 dust at 7,420 K and cool the hot ingot with liquid helium in a Vacuum Freezer.

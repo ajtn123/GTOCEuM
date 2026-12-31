@@ -20,7 +20,7 @@ arsmeteorites:
     flat: 扁球形
     focus: 调谐：%s
     fragments: 陨石群
-    header: 陨石召唤阵 · %s
+    header: 陨石召唤阵：%s
     help: 布置说明
     large: 大型
     local: 无需维度数据
@@ -41,7 +41,7 @@ arsmeteorites:
     start: 保存并启动
     stone: 普通石质陨石
     survey: 维度数据：%s
-    target: X %s · Z %s · 请留空至 Y %s
+    target: X：%s，Z：%s · 请留空至 Y %s
     title: 陨石召唤阵
     unknown: 请检查基座
     unlock: "%s 或更高 · 随机半径：%s–%s"

@@ -14,18 +14,18 @@ dimension:
     the_end: The End
 behaviour:
   infinite_spray_can:
-    color: "Color: %s"
+    color: "§7Color: %s"
     tooltip: §7Right-click a block to paint it. Sneak-right-click the air to choose a color, or sneak and scroll to cycle.
   nano_saber:
     blade: "Active blade: %s attack damage, %s-block reach, and %s of the target's max health after armor. Otherwise 30%% of the damage."
-    disabled: "%s: energy blade off"
+    disabled: "%s: Energy Blade Disabled"
     drain: Draws %s EU/t (%s) only while held in the main hand
-    enabled: "%s: energy blade on"
+    enabled: "%s: Energy Blade Enabled"
     no_energy: " (no energy; it works once charged)"
     state:
-      no_energy: "Energy blade: on, but out of energy"
-      off: "Energy blade: off"
-      on: "Energy blade: on"
+      no_energy: "Energy Blade: Out of Energy"
+      off: "Energy Blade: Off"
+      on: "Energy Blade: On"
 block:
   gtceu:
     ev_bedrock_ore_miner: §5Deep Geological Drill III§r
@@ -39,17 +39,24 @@ config:
 cover:
   machine_controller:
     machine_not_controllable: Machine not controllable
+    side:
+      down: D
+      east: E
+      north: N
+      south: S
+      up: U
+      west: W
   nbt_filter:
     info:
       0: Matches the item's component data, written as SNBT, e.g. §6{"minecraft:damage":5}§r.
       1: "Off: the item must contain the written data. On: its data must be exactly equal."
     strict: Exact Match
   recipe_handler_control:
-    status: "Recipe handling: %s · Redstone: %s"
+    status: "Recipe Handling: %s · Redstone: %s"
 entity:
   gtceu:
-    rubber_chest_boat: Rubber Chest Boat
-    treated_wood_chest_boat: Treated Wood Chest Boat
+    rubber_chest_boat: Rubber Boat with Chest
+    treated_wood_chest_boat: Treated Wood Boat with Chest
 gtceu:
   autobuild:
     available_blocks: "Available for this build (inventory, cells and ME):"
@@ -120,6 +127,7 @@ gtceu:
   jade:
     ticks: "%s t"
   jei:
+    deposit: "%s Deposit"
     ore_vein_diagram:
       above_bottom: "%s above the bottom"
       any_dimension: Any
@@ -128,6 +136,9 @@ gtceu:
   machine:
     me_pattern_buffer:
       group: "%s · Circuit %s"
+    miner:
+      position: "Position: %s"
+      start: "Start: %s"
     recipe_lock:
       disabled: "Recipe Lock: Disabled. The machine runs any recipe its inputs match; click to lock it to one."
       enabled: "Recipe Lock: Enabled. The machine runs only the recipe it held when locked, or the next one it finds."
@@ -141,7 +152,7 @@ gtceu:
       snow: Can be snow
     preview:
       flip: Flip the structure
-      key: "Pattern symbol: %s"
+      key: "Pattern Symbol: %s"
       layers: "Shown layers: left-click for one more, right-click for one less, middle-click for all"
       show_in_world: Show the preview in the world
     show_error_pos:
@@ -160,8 +171,8 @@ gtceu:
     bedrock_ore_vein: "%s (%s%%) · %s/s (%s%% left)"
     fluid_vein: "%s · %s mB/t (%s%% left)"
   recipe:
-    mana_input_per_tick: "Mana input: %s/t"
-    mana_output_per_tick: "Mana output: %s/t"
+    mana_input_per_tick: "Mana Input: %s/t"
+    mana_output_per_tick: "Mana Output: %s/t"
   structure_preview:
     fly: "Hover and use your movement keys to fly: jump and sneak go up and down, sprint goes faster. Drag to turn, scroll to zoom."
   terminal:
@@ -171,9 +182,9 @@ gtceu:
     minimum_parts: Use the minimum number of hatches, buses and other limited parts
     network_bound: Bound to the Wireless Access Point at %s, %s, %s in %s
   text_module:
-    graphics: "Graphics components:"
-    placeholder_text: "Placeholder text:"
-    processed_text: "Processed text:"
+    graphics: "Graphics Components:"
+    placeholder_text: "Placeholder Text:"
+    processed_text: "Processed Text:"
   tooltip:
     fluid_amount: "Fluid Amount: %s"
     player_name:
@@ -228,5 +239,5 @@ tile:
   gtceu:
     brittle_charcoal:
       tooltip:
-        0: Made by the Charcoal Pile Igniter
-        1: Drops 1–3 Charcoal when mined
+        0: §7Made by the Charcoal Pile Igniter
+        1: §7Drops 1–3 charcoal when mined

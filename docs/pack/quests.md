@@ -32,8 +32,8 @@ Fifteen tech chapters with 442 quests follow this pack's own recipes from flint 
 | [Tech XI](../../pack/config/ftbquests/quests/chapters/tech_11.json5) | UEV | 24 | The Stellar Forge, optical computers, antimatter and the Hyper Reactor |
 | [Tech XII](../../pack/config/ftbquests/quests/chapters/tech_12.json5) | UIV | 33 | Bedrock, exotic processors, planet drilling and the first Dyson swarm module |
 | [Tech XIII](../../pack/config/ftbquests/quests/chapters/tech_13.json5) | UXV | 34 | The Dyson sphere, space probes, cosmic processors and Starmetal |
-| [Tech XIV](../../pack/config/ftbquests/quests/chapters/tech_14.json5) | OpV | 33 | Quantum chromodynamic charges, Infinity, supracausal processors and the Road Of Heaven |
-| [Tech XV](../../pack/config/ftbquests/quests/chapters/tech_15.json5) | MAX | 36 | Antimatter power, the Eye Of Harmony, MAX components, the draconic cores and the last research |
+| [Tech XIV](../../pack/config/ftbquests/quests/chapters/tech_14.json5) | OpV | 33 | Quantum chromodynamic charges, Infinity, supracausal processors and the Road of Heaven |
+| [Tech XV](../../pack/config/ftbquests/quests/chapters/tech_15.json5) | MAX | 36 | Antimatter power, the Eye of Harmony, MAX components, the draconic cores and the last research |
 
 Two magic chapters follow [magic progression](../core/magic.md). [Magic I](../../pack/config/ftbquests/quests/chapters/magic_1.json5) runs from the first flower to the Guardian of Gaia, with Source, the Mana Infuser and Laureril beside it. [Magic II](../../pack/config/ftbquests/quests/chapters/magic_2.json5) covers Gaia Spirits in bulk, Gaiasteel, Ego, the twelve relics and the journey to Alfheim.
 

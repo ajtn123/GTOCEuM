@@ -19,7 +19,7 @@ VALUE = (rf'(?:[A-Za-z0-9]|[+±~<>≥≤]\d|%(?:\d\$)?[,.\d]*[df]|'  # The start
          rf'%(?:\d\$)?s{CODES}(?: ?(?:{UNITS}|[KLt])(?!\w)| ?%%| ?(?:{MEASURES})| ?[/–×x] ?%))')
 # Not inside a name such as MK1000 or DD-1672, a decimal or a color code
 BEFORE_NUMBER = r'(?<![§&])(?<![\w.#,](?<![§&].))(?<![A-Za-z]-)'
-PROSE = r'(?![^()]*(?:[×*+^=√]| / | - ))'  # What follows is not a formula
+PROSE = r'(?![^()]*(?:[×*+^=√]| / | - )|-?[\d.]+, )'  # What follows is not a formula or a position
 FULL_WIDTH = '，。：；！？、（）“”《》【】'
 # Voltage tier -> its color in GregTech and its full names
 TIERS = {'ULV': ('§8', 'Ultra Low Voltage|超低压'), 'LV': ('§7', 'Low Voltage|低压'), 'MV': ('§b', 'Medium Voltage|中压'),
@@ -37,7 +37,11 @@ SMALL_WORDS = 'And From Of The To With'.split()
 # High-Pressure Steam and Rhodium-Plated Palladium, but not High Voltage and Advanced Reinforced Duct Tape
 MEASURED = ('Pressure|Energy|Temperature|Performance|Power|Density|Speed|Purity|Quality|Strength|Frequency|Precision|Capacity|Entropy|'
             'Octane')
-TREATED = 'Cracked|Doped|Plated|Coated|Reinforced|Strengthened|Stabilized|Boosted|Resistant|Permeable|Based|Rich|Filled'
+TREATED = ('Cracked|Doped|Plated|Coated|Reinforced|Strengthened|Stabilized|Boosted|Resistant|Permeable|Based|Rich|Filled|Emitting|Grade|'
+           'Regulated')
+# Semi-Fluid Generator and Self-Healing Adhesive
+PREFIXES = 'Anti|Hyper|Non|Omni|Self|Semi|Ultra'
+PREFIXED = 'Assembly|Entropy|Fine|Fluid|Healing|Humidifying|Lightweight|Photonic|Purpose|Reflector|Stable'
 ISOTOPES = 'Calcium|Californium|Chromium|Copper|Helium|Iron|Nickel|Plutonium|Titanium|Uranium|Ytterbium|Zinc'
 
 # What a rule is for: a pattern that is searched in "<language> <key>"
@@ -63,7 +67,8 @@ def after(characters):
 
 
 AFTER_HAN, AFTER_CHINESE = after(HAN), after(HAN[:-1] + FULL_WIDTH + ']')
-SENTENCE_END = r'(?<!^\d)(?<! [A-Z])(?<!Avg)(?<!Min)(?<!Max)(?<!e\.g)(?<!i\.e)(?<!vs)[.!?]["\')]?(?:§.)*\s'  # In English
+# In English. A single capital letter is a unit after a value (Heats to 273 K.) and an abbreviation after a word.
+SENTENCE_END = r'(?<!^\d)(?:(?<=%s [A-Z])|(?<![A-Za-z] [A-Z]))(?<!Avg)(?<!Min)(?<!Max)(?<!e\.g)(?<!i\.e)(?<!vs)[.!?]["\')]?(?:§.)*\s'
 
 
 def tier_rules(tier, color, words):
@@ -94,6 +99,8 @@ RULES = [  # (what it is for, pattern, replacement), in order
     (ENGLISH, rf'(?<![A-Za-z])Ultra (?=(?:High|Low)[ -](?:{MEASURED})(?![a-z]))', 'Ultra-'),
     (ENGLISH, rf'(?<![A-Za-z])(High|Low|Medium) (?=(?:{MEASURED}) (?:[A-Z(]|%s))', '$1-'),
     (ENGLISH, rf'(?<=[a-z%][a-z0-9])(?<!Advanced)(?<!Attenuating)(?<!Hide)(?<! of) (?=(?:{TREATED}) (?:[A-Z]|%s))', '-'),
+    (ENGLISH, rf'(?<![A-Za-z])({PREFIXES}) (?=(?:{PREFIXED})(?![a-z]))', '$1-'),
+    (ENGLISH, '(?<![A-Za-z])Nano Scale(?![a-z])', 'Nanoscale'),
     # The spelling of GregTech's materials, and American for the rest
     (ENGLISH, '(?<![A-Za-z])([Aa])luminum(?![a-z])', '$1luminium'),
     (ENGLISH, '(?<![A-Za-z])([Cc])esium(?![a-z])', '$1aesium'),
@@ -138,8 +145,8 @@ RULES = [  # (what it is for, pattern, replacement), in order
     (CHINESE, '您', '你'),
     (CHINESE, rf'(?:(?<=\d)|(?<=%[sd])|(?<=每)) ?({CODES})ticks?(?!\w)(?: +(?={CODES}{HAN}))?', '$1刻'),
     # Parentheses with or after Chinese, but not in a formula or the name of a chemical
-    (CHINESE + r'(?! material\.)', rf'(?<![\^√×*/+=A-Za-z0-9₀-₉])\({PROSE}([^()]*{HAN}[^()]*)\)(?!\^)', '（$1）'),
-    (CHINESE + r'(?! material\.)', rf'{AFTER_HAN} ?\({PROSE}([^()]*)\)(?!\^)', '（$1）'),
+    (CHINESE + r'(?! material\.)', rf'(?<![\^√×*/+=A-Za-z0-9₀-₉])\({PROSE}([^()]*{HAN}[^()]*)\)(?!\^| [×/=] )', '（$1）'),
+    (CHINESE + r'(?! material\.)', rf'{AFTER_HAN} ?\({PROSE}([^()]*)\)(?!\^| [×/=] )', '（$1）'),
     (CHINESE, rf'{AFTER_CHINESE} *, *| *, *(?={CODES}{HAN})', '，'),
     *[(CHINESE, r'((?:min|max)\([^()，]*)，', '$1, ')] * 3,
     (CHINESE, rf'{AFTER_CHINESE} *; *| *; *(?={CODES}{HAN})', '；'),

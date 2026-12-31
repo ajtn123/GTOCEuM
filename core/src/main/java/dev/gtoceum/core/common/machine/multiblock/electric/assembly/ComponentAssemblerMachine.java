@@ -56,8 +56,8 @@ public class ComponentAssemblerMachine extends TierCasingMultiblockMachine {
     public @Nullable GTRecipe doModifyRecipe(GTRecipe recipe) {
         int required = recipe.data.getIntOr(GTORecipeDataKeys.COMPONENT_ASSEMBLY_CASING_TIER, 0);
         if (required > casingTier) {
-            RecipeLogic.putFailureReason(this, recipe, Component.translatable(TierCasings.NOT_SATISFIED, required,
-                    casingTier));
+            RecipeLogic.putFailureReason(this, recipe,
+                    TierCasings.notSatisfied(GTORecipeDataKeys.COMPONENT_ASSEMBLY_CASING_TIER, required, casingTier));
             return null;
         }
         return super.doModifyRecipe(recipe);

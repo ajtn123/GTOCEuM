@@ -53,7 +53,6 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -337,12 +336,10 @@ public final class ResonanceFlowerMachine extends WorkableMultiblockMachine impl
                 FormattingUtil.formatNumbers(durationFactor(level.getIntValue()) * 100),
                 FormattingUtil.formatNumbers(Math.min(Integer.MAX_VALUE, parallel(level.getIntValue()))))).asWidget());
         widgets.add(Text.dynamic(() -> text("stable", FormattingUtil.formatNumbers(stable.getIntValue()))).asWidget());
-        widgets.add(Text.dynamic(() -> text("time", decimal(times.getDoubleValue()))).asWidget());
-        widgets.add(Text.dynamic(() -> text("element", decimal(elements.getDoubleValue()))).asWidget());
+        widgets.add(Text.dynamic(() -> text("time", FormattingUtil.formatNumbers(times.getDoubleValue()))).asWidget());
+        widgets.add(Text.dynamic(() -> text("element", FormattingUtil.formatNumbers(elements.getDoubleValue()))).asWidget());
         return widgets;
     }
-
-    private static String decimal(double value) { return String.format(Locale.ROOT, "%.3f", value); }
 
     private static Component text(String key, Object... args) {
         return Component.translatable("gtoceum_core.machine.resonance_flower." + key, args);

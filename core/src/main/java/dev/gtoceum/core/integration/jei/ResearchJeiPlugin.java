@@ -18,6 +18,7 @@ import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import mezz.jei.api.gui.placement.VerticalAlignment;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.IFocusGroup;
@@ -115,25 +116,25 @@ public final class ResearchJeiPlugin implements IModPlugin {
         @Override public Component getTitle() { return text("research"); }
         @Override public IDrawable getIcon() { return icon; }
         @Override public int getWidth() { return 172; }
-        @Override public int getHeight() { return 100; }
+        @Override public int getHeight() { return 110; }
         @Override public Identifier getIdentifier(ResearchGuide page) {
             return GtoceumCore.id("research/" + page.node.getSerializedName());
         }
 
         @Override public void setRecipe(IRecipeLayoutBuilder layout, ResearchGuide page, IFocusGroup focuses) {
             if (page.hasSample()) {
-                var input = layout.addInputSlot(4, 23).setStandardSlotBackground();
+                var input = layout.addInputSlot(4, 33).setStandardSlotBackground();
                 if (!page.samples.isEmpty()) input.addItemStacks(page.samples);
                 if (!page.liquids.isEmpty()) input.addIngredients(NeoForgeTypes.FLUID_STACK, page.liquids);
                 input.addRichTooltipCallback((slot, tip) -> tip.add(text("discount")));
             }
             if (page.recordsTemplates) {
-                layout.addSlot(RecipeIngredientRole.CRAFTING_STATION, 64, 23).setStandardSlotBackground()
+                layout.addSlot(RecipeIngredientRole.CRAFTING_STATION, 64, 33).setStandardSlotBackground()
                         .addItemStack(ResearchTemplate.carrier(page.node))
                         .addRichTooltipCallback((slot, tip) -> tip.add(text("record")));
             }
             if (page.hasProducts()) {
-                var output = layout.addOutputSlot(125, 23).setStandardSlotBackground();
+                var output = layout.addOutputSlot(125, 33).setStandardSlotBackground();
                 if (!page.products.isEmpty()) output.addItemStacks(page.products);
                 if (!page.fluids.isEmpty()) output.addIngredients(NeoForgeTypes.FLUID_STACK, page.fluids);
                 output.addRichTooltipCallback((slot, tip) -> tip.add(text("gated")));
@@ -149,25 +150,28 @@ public final class ResearchJeiPlugin implements IModPlugin {
             details.add(Component.translatable("gtoceum_core.tree.scan", node.scanName()));
             details.add(Component.translatable("gtoceum_core.tree.work", formatNumbers(node.requiredWork(false)),
                     formatNumbers(node.requiredWork(true))));
-            extras.addText(node.title(), 166, 10).setPosition(3, 2).setTooltip(details);
+            // Long titles take two lines
+            extras.addText(node.title(), 166, 20).setLineSpacing(1).setTextAlignment(VerticalAlignment.CENTER)
+                    .setPosition(3, 2).setTooltip(details);
             if (page.hasSample()) {
-                extras.addText(text("scan"), 57, 10).setPosition(3, 12).setTooltip(node.scanName());
-                extras.addDrawableWidget(sample).setPosition(24, 22).setTooltip(text("discount"));
+                extras.addText(text("scan"), 57, 10).setPosition(3, 22).setTooltip(node.scanName());
+                extras.addDrawableWidget(sample).setPosition(24, 32).setTooltip(text("discount"));
             }
             if (page.recordsTemplates) {
-                extras.addText(text("carrier"), 56, 10).setPosition(63, 12);
-                extras.addDrawableWidget(carrier).setPosition(84, 22).setTooltip(text("record"));
+                extras.addText(text("carrier"), 56, 10).setPosition(63, 22);
+                extras.addDrawableWidget(carrier).setPosition(84, 32).setTooltip(text("record"));
             }
-            if (page.hasProducts()) extras.addText(text("unlocks"), 48, 10).setPosition(123, 12);
-            extras.addText(text("work", formatNumbers(node.requiredWork(false)),
-                    formatNumbers(node.requiredWork(true))), 166, 10)
-                    .setPosition(3, 44).setTooltip(details);
+            if (page.hasProducts()) extras.addText(text("unlocks"), 48, 10).setPosition(123, 22);
+            extras.addText(text("work", formatNumbers(node.requiredWork(false))), 166, 10)
+                    .setPosition(3, 54).setTooltip(details);
+            extras.addText(text("scanned", formatNumbers(node.requiredWork(true))), 166, 10)
+                    .setPosition(3, 64).setTooltip(details);
             extras.addText(text("needs", node.prerequisites().size(), node.requirements().values().size()), 166, 10)
-                    .setPosition(3, 57).setTooltip(details);
+                    .setPosition(3, 74).setTooltip(details);
             extras.addButton(166, 20, () -> {
                 var player = Minecraft.getInstance().player;
                 if (player != null) player.connection.sendCommand("gto_research tree " + node.getSerializedName());
-            }).setPosition(3, 76).setMessage(text("tree")).setTooltip(details);
+            }).setPosition(3, 87).setMessage(text("tree")).setTooltip(details);
         }
     }
 }

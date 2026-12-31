@@ -1576,7 +1576,7 @@
   "quest.0000000000E11184.quest_desc": [
     "Overworld · Copper Stockwork · Y 8–60 · main body",
     "Nether · Antimony Chimney · Y 76–114 · main body",
-    "Keep a piece of Raw Copper. The copper sulfides in the neighbouring collection need separate samples."
+    "Keep a piece of Raw Copper. The copper sulfides in the neighboring collection need separate samples."
   ],
   "quest.0000000000E11185.title": "Tin",
   "quest.0000000000E11185.quest_subtitle": "Native metals and elements · Mineral species",
@@ -1878,7 +1878,7 @@
   "quest.0000000000E11486.quest_desc": [
     "Overworld · Buried Salt Basin · Y 20–58 · main body",
     "Nether · Niter Shelf · Y 10–42 · bands",
-    "The Halite sample also appears under the processing name Salt. The neighbouring Sylvite entry uses Rock Salt."
+    "The Halite sample also appears under the processing name Salt. The neighboring Sylvite entry uses Rock Salt."
   ],
   "quest.0000000000E11487.title": "Sylvite",
   "quest.0000000000E11487.quest_subtitle": "Salts and ore concentrates · Mineral species",
@@ -2336,7 +2336,7 @@
   "quest.0000000000E11890.quest_desc": [
     "The End · Naquadah Slab · Y 24–54 · layers",
     "Io · Naquadah Throat · Y -24 to 26 · main body",
-    "The enriched product of the separation line has its own entry in Advanced recovery and orbital cargo."
+    "The enriched product of the separation line has its own entry in \"Advanced recovery and orbital cargo\"."
   ],
   "quest.0000000000E11891.title": "Tartarite",
   "quest.0000000000E11891.quest_subtitle": "Industrial and exotic ores · Pack material",
@@ -2576,13 +2576,13 @@
   "quest.0000000000E11B8A.title": "Electrum",
   "quest.0000000000E11B8A.quest_subtitle": "Recovered elements and alloys · Mineral species",
   "quest.0000000000E11B8A.quest_desc": [
-    "In a Mixer, combine equal amounts of gold and silver dust on circuit 1. Pick up the resulting Electrum dust.",
+    "In a mixer, combine equal amounts of gold and silver dust on circuit 1. Pick up the resulting Electrum dust.",
     "Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog."
   ],
   "quest.0000000000E11B8B.title": "Osmiridium",
   "quest.0000000000E11B8B.quest_subtitle": "Recovered elements and alloys · Rock or mixture",
   "quest.0000000000E11B8B.quest_desc": [
-    "Use circuit 1 in a Mixer with one part osmium dust and three parts iridium dust. Collect the alloy dust.",
+    "Use circuit 1 in a mixer with one part osmium dust and three parts iridium dust. Collect the alloy dust.",
     "Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog."
   ],
   "quest.0000000000E11C80.title": "Separation and synthesis",
@@ -2594,7 +2594,7 @@
   "quest.0000000000E11C81.title": "Bloodstone",
   "quest.0000000000E11C81.quest_subtitle": "Separation and synthesis · Variety of Chalcedony",
   "quest.0000000000E11C81.quest_desc": [
-    "The Space Elevator Miner Module can return Bloodstone ore on circuit 27 with tier 3 drones or better. Take one block from the cargo.",
+    "The Space Elevator Miner Module can return Bloodstone ore on circuit 27 with MK III drones or better. Take one block from the cargo.",
     "Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog."
   ],
   "quest.0000000000E11C82.title": "Prasiolite",
@@ -2696,7 +2696,7 @@
   "quest.0000000000E11D84.title": "Red Granite",
   "quest.0000000000E11D84.quest_subtitle": "Terrain and prepared samples · Rock or mixture",
   "quest.0000000000E11D84.quest_desc": [
-    "Collect GregTech Red Granite or its dust. The pink Granite found in the Overworld belongs to the neighbouring entry.",
+    "Collect GregTech Red Granite or its dust. The pink Granite found in the Overworld belongs to the neighboring entry.",
     "Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog."
   ],
   "quest.0000000000E11D85.title": "Basalt",
@@ -2726,7 +2726,7 @@
   "quest.0000000000E11D89.title": "Perlite",
   "quest.0000000000E11D89.quest_subtitle": "Terrain and prepared samples · Rock or mixture",
   "quest.0000000000E11D89.quest_desc": [
-    "Combine two Obsidian dust with a bucket of water in a Mixer. Keep one of the three Perlite dust it produces.",
+    "Combine two Obsidian dust with a bucket of water in a mixer. Keep one of the three Perlite dust it produces.",
     "Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog."
   ],
   "quest.0000000000E11D8A.title": "Clay",
@@ -2798,25 +2798,25 @@
   "quest.0000000000E11E86.title": "Uruium",
   "quest.0000000000E11E86.quest_subtitle": "Advanced recovery and orbital cargo · Pack material",
   "quest.0000000000E11E86.quest_desc": [
-    "Recover Uruium ore with the Space Elevator Miner Module on circuit 26. The first eligible drones are tier 3.",
+    "Recover Uruium ore with the Space Elevator Miner Module on circuit 26. It needs MK III drones or better.",
     "Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog."
   ],
   "quest.0000000000E11E87.title": "Vibranium",
   "quest.0000000000E11E87.quest_subtitle": "Advanced recovery and orbital cargo · Pack material",
   "quest.0000000000E11E87.quest_desc": [
-    "The Space Elevator Miner Module can retrieve Vibranium ore with tier 5 drones or better on circuit 31. A cooled ingot also counts.",
+    "The Space Elevator Miner Module can retrieve Vibranium ore with MK V drones or better on circuit 31. A cooled ingot also counts.",
     "Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog."
   ],
   "quest.0000000000E11E88.title": "Starmetal",
   "quest.0000000000E11E88.quest_subtitle": "Advanced recovery and orbital cargo · Pack material",
   "quest.0000000000E11E88.quest_desc": [
-    "Set the Space Elevator Miner Module to circuit 32 with tier 6 drones. Collect a block of Starmetal ore from the cargo.",
+    "Set the Space Elevator Miner Module to circuit 32 with MK VI drones. Collect a block of Starmetal ore from the cargo.",
     "Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog."
   ],
   "quest.0000000000E11E89.title": "Alien Algae",
   "quest.0000000000E11E89.quest_subtitle": "Advanced recovery and orbital cargo · Pack material",
   "quest.0000000000E11E89.quest_desc": [
-    "The Space Elevator Miner Module can bring back Alien Algae ore on circuit 14 with tier 1 drones. The Barnarda debris route can also yield the dust.",
+    "The Space Elevator Miner Module can bring back Alien Algae ore on circuit 14 with MK I drones. The Barnarda debris route can also yield the dust.",
     "Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog."
   ],
   "quest.0000000000E11F01.title": "Red Beryl",

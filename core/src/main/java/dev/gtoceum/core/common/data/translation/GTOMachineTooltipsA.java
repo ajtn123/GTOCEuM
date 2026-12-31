@@ -338,7 +338,7 @@ public final class GTOMachineTooltipsA {
     });
 
     private static void steamCrackerTooltip(GTOTips tips, TipRole role, String key, Supplier<Object[]> arguments) {
-        tips.dynamic(role, () -> Component.translatable(key, arguments.get()));
+        tips.dynamic(role, () -> tips.tr(key, arguments.get()));
     }
 
     public static final TipSpec magneticFluidGeneratorTooltips = GTOTips.of(t -> {

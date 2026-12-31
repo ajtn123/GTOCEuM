@@ -1618,7 +1618,7 @@ quests:
       quest_desc:
         - Overworld · Copper Stockwork · Y 8–60 · main body
         - Nether · Antimony Chimney · Y 76–114 · main body
-        - Keep a piece of Raw Copper. The copper sulfides in the neighbouring collection need separate samples.
+        - Keep a piece of Raw Copper. The copper sulfides in the neighboring collection need separate samples.
     E11185:
       title: Tin
       quest_subtitle: Native metals and elements · Mineral species
@@ -1926,7 +1926,7 @@ quests:
       quest_desc:
         - Overworld · Buried Salt Basin · Y 20–58 · main body
         - Nether · Niter Shelf · Y 10–42 · bands
-        - The Halite sample also appears under the processing name Salt. The neighbouring Sylvite entry uses Rock Salt.
+        - The Halite sample also appears under the processing name Salt. The neighboring Sylvite entry uses Rock Salt.
     E11487:
       title: Sylvite
       quest_subtitle: Salts and ore concentrates · Mineral species
@@ -2392,7 +2392,7 @@ quests:
       quest_desc:
         - The End · Naquadah Slab · Y 24–54 · layers
         - Io · Naquadah Throat · Y -24–26 · main body
-        - The enriched product of the separation line has its own entry in Advanced recovery and orbital cargo.
+        - The enriched product of the separation line has its own entry in "Advanced recovery and orbital cargo".
     E11891:
       title: Tartarite
       quest_subtitle: Industrial and exotic ores · Pack material
@@ -2638,13 +2638,13 @@ quests:
       title: Electrum
       quest_subtitle: Recovered elements and alloys · Mineral species
       quest_desc:
-        - In a Mixer, combine equal amounts of gold and silver dust on circuit 1. Pick up the resulting Electrum dust.
+        - In a mixer, combine equal amounts of gold and silver dust on circuit 1. Pick up the resulting Electrum dust.
         - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
     E11B8B:
       title: Osmiridium
       quest_subtitle: Recovered elements and alloys · Rock or mixture
       quest_desc:
-        - Use circuit 1 in a Mixer with one part osmium dust and three parts iridium dust. Collect the alloy dust.
+        - Use circuit 1 in a mixer with one part osmium dust and three parts iridium dust. Collect the alloy dust.
         - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
 
     # Separation and synthesis
@@ -2658,7 +2658,7 @@ quests:
       title: Bloodstone
       quest_subtitle: Separation and synthesis · Variety of Chalcedony
       quest_desc:
-        - The Space Elevator Miner Module can return Bloodstone ore on circuit 27 with tier 3 drones or better. Take one block from the cargo.
+        - The Space Elevator Miner Module can return Bloodstone ore on circuit 27 with MK III drones or better. Take one block from the cargo.
         - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
     E11C82:
       title: Prasiolite
@@ -2762,7 +2762,7 @@ quests:
       title: Red Granite
       quest_subtitle: Terrain and prepared samples · Rock or mixture
       quest_desc:
-        - Collect GregTech Red Granite or its dust. The pink Granite found in the Overworld belongs to the neighbouring entry.
+        - Collect GregTech Red Granite or its dust. The pink Granite found in the Overworld belongs to the neighboring entry.
         - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
     E11D85:
       title: Basalt
@@ -2792,7 +2792,7 @@ quests:
       title: Perlite
       quest_subtitle: Terrain and prepared samples · Rock or mixture
       quest_desc:
-        - Combine two Obsidian dust with a bucket of water in a Mixer. Keep one of the three Perlite dust it produces.
+        - Combine two Obsidian dust with a bucket of water in a mixer. Keep one of the three Perlite dust it produces.
         - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
     E11D8A:
       title: Clay
@@ -2866,25 +2866,25 @@ quests:
       title: Uruium
       quest_subtitle: Advanced recovery and orbital cargo · Pack material
       quest_desc:
-        - Recover Uruium ore with the Space Elevator Miner Module on circuit 26. The first eligible drones are tier 3.
+        - Recover Uruium ore with the Space Elevator Miner Module on circuit 26. It needs MK III drones or better.
         - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
     E11E87:
       title: Vibranium
       quest_subtitle: Advanced recovery and orbital cargo · Pack material
       quest_desc:
-        - The Space Elevator Miner Module can retrieve Vibranium ore with tier 5 drones or better on circuit 31. A cooled ingot also counts.
+        - The Space Elevator Miner Module can retrieve Vibranium ore with MK V drones or better on circuit 31. A cooled ingot also counts.
         - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
     E11E88:
       title: Starmetal
       quest_subtitle: Advanced recovery and orbital cargo · Pack material
       quest_desc:
-        - Set the Space Elevator Miner Module to circuit 32 with tier 6 drones. Collect a block of Starmetal ore from the cargo.
+        - Set the Space Elevator Miner Module to circuit 32 with MK VI drones. Collect a block of Starmetal ore from the cargo.
         - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
     E11E89:
       title: Alien Algae
       quest_subtitle: Advanced recovery and orbital cargo · Pack material
       quest_desc:
-        - The Space Elevator Miner Module can bring back Alien Algae ore on circuit 14 with tier 1 drones. The Barnarda debris route can also yield the dust.
+        - The Space Elevator Miner Module can bring back Alien Algae ore on circuit 14 with MK I drones. The Barnarda debris route can also yield the dust.
         - Optional reference sample. This material has no dedicated deposit in the Mineralogy catalog.
 
     # Extraordinary finds

@@ -361,7 +361,7 @@ public final class PortSmokeTest {
         helper.assertTrue(GTOItems.GRINDBALL_SOAPSTONE.asStack().getMaxDamage() == 50,
             "The soapstone grindball must last 50 uses");
         helper.assertTrue(ChemicalHelper.get(GTOTagPrefix.COIN.get(), GTOMaterials.Neutron.get()).getItem()
-            == GTOItems.NEUTRON_COIN.get(), "Neutron's coin must be GTOCore's Neutron Coin");
+            == GTOItems.NEUTRON_COIN.get(), "Neutron's coin must be GTOCore's Neutronium Coin");
         helper.assertTrue(ItemTooltips.get(GTOItems.BIOWARE_PROCESSOR.get()).size() == 1,
             "The bioware processor must have its tier line");
         for (var lang : List.of("en_us", "zh_cn")) {

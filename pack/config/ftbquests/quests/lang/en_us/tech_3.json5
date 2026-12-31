@@ -81,18 +81,18 @@
   ],
   "quest.0000000000A31015.title": "Presses from the past",
   "quest.0000000000A31015.quest_desc": [
-    "Search the Ancient World between Y 20 and 120 for Certus Quartz. Check all three layers of the deposit for Suspicious Sky Stone, including the Quartzite below and Barite above.",
+    "Search the Ancient World between Y 20 and 120 for certus quartz. Check all three layers of the deposit for Suspicious Sky Stone, including the quartzite below and barite above.",
     "Brush it like suspicious sand. Each block gives one of seven rewards, and four of them are the presses. Bring back some Sky Stone as well."
   ],
   "quest.0000000000A31016.title": "ME processors",
   "quest.0000000000A31016.quest_desc": [
-    "A laser engraver prints the circuits and keeps the press. Use a gold plate for logic, a Certus Quartz plate for calculation and a diamond plate for engineering.",
-    "Smelt silicon dust in a blast furnace at 2,273 K. Make a plate from the cooled GregTech ingot, then engrave it with the Silicon Press to get Printed Silicon.",
+    "A laser engraver prints the circuits and keeps the press. Use a gold plate for logic, a certus quartz plate for calculation and a diamond plate for engineering.",
+    "Smelt silicon dust in a blast furnace at 2,273 K. Make a plate from the cooled GregTech ingot, then engrave it with the silicon press to get printed silicon.",
     "In the circuit assembler, one print, one printed silicon, redstone, a vacuum tube and 144 mB of soldering alloy make a processor."
   ],
   "quest.0000000000A31017.title": "Your first ME network",
   "quest.0000000000A31017.quest_desc": [
-    "Set an arc generator to circuit 2. A Certus Quartz crystal, Nether Quartz, redstone dust and 1,000 mB of water make two Fluix crystals. Circuit 1 charges a single Certus Quartz crystal.",
+    "Set an arc generator to circuit 2. A certus quartz crystal, nether quartz, redstone dust and 1,000 mB of water make two fluix crystals. Circuit 1 charges a single certus quartz crystal.",
     "The energy acceptor feeds EU into the network, one AE for each EU. The controller and the drive need an MV assembler, fluix plates and vanadium steel.",
     "Join them with cable, put the cell into the drive and open the terminal. Channels are unlimited here, so one line of cable can serve every machine."
   ],
@@ -100,7 +100,7 @@
   "quest.0000000000A31018.quest_desc": [
     "One craft gives eight interfaces for a hull, both cores and 576 mB of liquid polyethylene. Two pistons turn one into a storage bus.",
     "An import bus empties the output of a machine, an export bus keeps its input filled. A storage bus on a chest shows its contents in the terminal.",
-    "To grow Entro crystals, put an Ender Pearl in the Inscriber for Ender Dust and macerate Sky Stone for Sky Stone Dust. Use these dusts in the Entro Seed recipe, then right-click a Fluix block with a seed. Leave room for clusters to grow."
+    "To grow Entro crystals, put an ender pearl in the inscriber for ender dust and macerate Sky Stone for sky stone dust. Use these dusts in the Entro Seed recipe, then right-click a fluix block with a seed. Leave room for clusters to grow."
   ],
   "quest.0000000000A3101A.quest_desc": [
     "Mix equal parts of iron, aluminium and chromium dust. The ingots leave the furnace glowing hot, so cool them in a chemical bath with 100 mB of water each.",

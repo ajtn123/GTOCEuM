@@ -21,6 +21,7 @@ import com.gregtechceu.gtceu.api.recipe.ingredient.EnergyStack;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
+import com.gregtechceu.gtceu.utils.FormattingUtil;
 import dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine;
 import dev.gtoceum.core.api.machine.multiblock.IOwnRecipeModifier;
 import dev.gtoceum.core.api.machine.multiblock.RecoverableRecipeLogic;
@@ -31,7 +32,6 @@ import static dev.gtoceum.core.common.machine.multiblock.generator.ThermalReacto
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * A reactor whose output is its fuel's, times one over the energy it loses. Coolant and confinement plasma keep the
@@ -214,8 +214,9 @@ public final class ThermalReactorMachine extends ElectricMultiblockMachine imple
         sync.syncValue("reactorLoad", load);
         sync.syncValue("reactorCoolant", coolant);
         widgets.add(Text.dynamic(() -> Component.translatable(KEY + "heat",
-                String.format(Locale.ROOT, "%.1f", heat.getDoubleValue() * 100), ThermalReactorSpec.zone(heat.getDoubleValue()))).asWidget());
-        widgets.add(Text.dynamic(() -> Component.translatable(KEY + "multiplier", ThermalReactorSpec.number(load.getDoubleValue()))).asWidget());
+                FormattingUtil.formatNumbers(Math.round(heat.getDoubleValue() * 1000) / 10.0),
+                ThermalReactorSpec.zone(heat.getDoubleValue()))).asWidget());
+        widgets.add(Text.dynamic(() -> Component.translatable(KEY + "multiplier", FormattingUtil.formatNumbers(load.getDoubleValue()))).asWidget());
         widgets.add(Text.dynamic(() -> Component.translatable(KEY + "coolant", coolant.getIntValue() < 0 ?
                 Component.translatable(KEY + "passive") :
                 ThermalReactorSpec.name(spec.coolants()[coolant.getIntValue()].fluid()))).asWidget());

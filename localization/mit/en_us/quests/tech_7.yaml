@@ -33,11 +33,11 @@ quests:
       title: The next set of blueprints
       quest_desc:
         - The field generator takes 128 fine indium tin barium titanium cuprate wires, two LuV emitters and a quantum star.
-        - Scan it to unlock all the ZPM components. Larger scans need more room and power, so keep a second Sample Crystal at hand.
+        - Scan it to unlock all the ZPM components. Larger scans need more room and power, so keep a second sample crystal at hand.
     A71016:
       quest_desc:
         - Treat an HPIC wafer with eight indium gallium phosphide dust and 576 mB of liquid naquadah, then cut it into two chips. Both steps need a cleanroom and 30720 EU/t.
-        - An active transformer takes two and the fusion reactor 64, so keep this line running.
+        - An Active Transformer takes two and the fusion reactor 64, so keep this line running.
     A71017:
       quest_desc:
         - Two HV circuits, 32 NOR, 64 NAND and four RAM chips with fine platinum wire, assembled in the cleanroom at 1200 EU/t.

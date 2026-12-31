@@ -12,7 +12,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.function.Supplier;
 
 /**
@@ -78,11 +77,7 @@ public record ThermalReactorSpec(double passiveLoss, double basePeak, CoolantSpe
 
     public static Component name(Supplier<? extends Fluid> fluid) { return stack(fluid, 1).getHoverName(); }
 
-    static String number(double value) {
-        return value == Math.rint(value) ? String.format(Locale.ROOT, "%,.0f", value) : String.format(Locale.ROOT, "%,.1f", value);
-    }
-
-    private static String percent(double share) { return Math.round(share * 100) + "%"; }
+    private static String percent(double share) { return FormattingUtil.formatNumbers(share * 100) + "%"; }
 
     private static MutableComponent line(String key, Object... args) {
         return Component.translatable("gtoceum_core.thermal_reactor.tooltip." + key, args).withStyle(ChatFormatting.GRAY);
@@ -90,11 +85,11 @@ public record ThermalReactorSpec(double passiveLoss, double basePeak, CoolantSpe
 
     public List<Component> tooltip() {
         var lines = new ArrayList<Component>();
-        lines.add(line("loss", number(rated(-1, -1))));
+        lines.add(line("loss", percent(passiveLoss)));
         for (var coolant : coolants) {
-            String multiplier = number(1 / coolant.loss()), flow = FormattingUtil.formatNumbers(coolant.flow() / 20.0);
-            lines.add(coolant.result() == null ? line("coolant", name(coolant.fluid()), multiplier, flow) :
-                    line("coolant_return", name(coolant.fluid()), multiplier, flow, name(coolant.result())));
+            String loss = percent(coolant.loss()), flow = FormattingUtil.formatNumbers(coolant.flow() / 20.0);
+            lines.add(coolant.result() == null ? line("coolant", name(coolant.fluid()), loss, flow) :
+                    line("coolant_return", name(coolant.fluid()), loss, flow, name(coolant.result())));
         }
         if (boosters.length > 0 && boosters[0].fuelRate() > 0) {
             var names = Component.empty();
@@ -102,11 +97,11 @@ public record ThermalReactorSpec(double passiveLoss, double basePeak, CoolantSpe
                 FormattingUtil.combineComponents(names, name(booster.plasma()));
             }
             var booster = boosters[0];
-            lines.add(line("matched", number(1 / (1 - booster.reduction())), percent(booster.peak()),
+            lines.add(line("matched", FormattingUtil.formatNumbers(1 / (1 - booster.reduction())), percent(booster.peak()),
                     FormattingUtil.formatNumbers(booster.loadPerMb())));
             lines.add(line("matched_plasmas", names));
         } else for (var booster : boosters) {
-            lines.add(line("plasma", name(booster.plasma()), number(1 / (1 - booster.reduction())), percent(booster.peak()),
+            lines.add(line("plasma", name(booster.plasma()), FormattingUtil.formatNumbers(1 / (1 - booster.reduction())), percent(booster.peak()),
                     FormattingUtil.formatNumbers(booster.loadPerMb())));
         }
         lines.add(line("heat", percent(SWEET_START), percent(SWEET_END), percent(basePeak)));

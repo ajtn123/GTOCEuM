@@ -13,8 +13,8 @@ ars_nouveau:
   label: "%s: %s"
   list_separator: ", "
   redstone_relay:
-    power: "Signal strength: %s"
+    power: "Signal Strength: %s"
   source_cell:
-    not_empty: Empty the Source cell before disassembling it.
+    not_empty: Empty the source cell before disassembling it.
   turret:
     aimed: Turret aimed at %s, %s, %s

@@ -424,6 +424,10 @@ def multiblock_d(text):
             '(tier == GTValues.UHV ? GTOBlocks.ADVANCED_FUSION_COIL : GTOBlocks.FUSION_COIL_MK2).get()',
         'StructureCellPredicate casing =': 'var casing =',
         '.recipeModifiers(FusionReactorMachine::recipeModifier)': '.overclock(FusionReactorMachine::recipeModifier)',
+        # The text names the exact capacity, not millions of EU.
+        'calculateEnergyStorageFactor(LuV, 16) / 1000000L': 'calculateEnergyStorageFactor(LuV, 16)',
+        '" -> "': '" → "',
+        '"256x -> 384x"': '"256x → 384x"',
         'GTOPredicates.fissionComponent()': 'blocks(GTOBlocks.FISSION_FUEL_COMPONENT.get(), '
                                             'GTOBlocks.FISSION_COOLER_COMPONENT.get()).setPreviewCount(1)',
         '.or(Predicates.blocks(ManaMachine.MANA_AMPLIFIER_HATCH.get()).setMaxGlobalLimited(1)))': ')'})
@@ -629,10 +633,18 @@ def single_machines(text):
                                                                      f'multiblock.MachineAccessPort(info, {terminal})'})
     text = in_definition(text, 'DATA_EXPORT_MACHINE', {
         '.recipeType(GTRecipeTypes.DUMMY_RECIPES)': '.recipeType(DataExportMachine.RECIPES)'})
+    # The texts have the colors. The fluids have no names yet when the machines are defined.
+    text = sub(r'(HatchPartMachine\.CONVERSION_RATE, )'
+               r'Component\.literal\(("[\d.]+")\)\.withStyle\(ChatFormatting\.\w+\)', r'\1\2', text)
+    text = sub(r'(HatchPartMachine\.ACCEPTED_FLUID)\)'
+               r'\.append\((GTOMaterials\.\w+\.getFluid\(1\))\.getDisplayName\(\)\)',
+               r'\1, Tips.dynamic(() -> \2.getHoverName()))', text)
     text = replace(text, {
         '.workableTieredHullRenderer(GTMThings.id("block/machines/wireless_energy_monitor"))':
             '.overlayTieredHullRenderer("item_bus.export")',
         'CraftingStationMachine::new)': 'CraftingStationMachine::new).tier(ULV)',
+        # A fraction, as a percentage such as 33.33% would be rounded
+        'FormattingUtil.formatNumber2Places(100D / (tier - 6))': 'tier - 6',
         '.renderer(RedstoneTimerRenderer::new)': '.tier(LV)',
         'MeWirelessConnectMachine::new)':
             'MeWirelessConnectMachine::new).tier(EV).overlayTieredHullRenderer("item_bus.import")',

@@ -78,7 +78,7 @@ The Large Source Jar fits a 3×3×3 unit. The centre column draws the base, glas
 | Family | Appearance |
 | --- | --- |
 | 16 combined singularities | An orbit and a colored rim. The positions of up to four marks distinguish versions even when the colors look alike. |
-| Neutron Coin, entangled and cosmic singularities, three catalysts | Individual animated cores, including the rotating entangled pair. |
+| Neutronium Coin, entangled and cosmic singularities, three catalysts | Individual animated cores, including the rotating entangled pair. |
 | Cosmic material | Eleven forms use a material-colored silhouette and a star field. The secondary tint leaves the stars visible. |
 | Active breeder rods, particle sources and excited targets | Green segmented halos. Hexagonal, square and diamond frames distinguish the three targets. Only the payload takes the isotope color, so the metal frame stays visible even on dark rods. Unexcited targets and depleted rods keep the unlit icon. |
 | Other endgame materials, Microcosm and Atomic Archives | Animated rims behind the normal item model. The current pack applies shared rim models to 191 items, including the active nuclear forms. |
@@ -121,7 +121,7 @@ Machines that GTOCore animates have a dynamic render on their model, through Gre
 
 | Render | Machines |
 | --- | --- |
-| [`gtoceum_core:effect`](../../core/src/main/java/dev/gtoceum/core/client/effect/MachineEffect.java) | Cosmic Celestial Spire, God Forge, Eye of Harmony, Advanced Hyper Reactor, Artificial Star, both space elevators, Dimensional Focus Engraving Array, Hyperdimensional Plasma Fusion Core, Stellar Forge, Solar Storm Aggregation Reactor, Kerr-Newman Homogenizer, Kuangbiao fusion reactor, Pigment Mixer, Digital Miner, wind mills, Grind Ball Hatch |
+| [`gtoceum_core:effect`](../../core/src/main/java/dev/gtoceum/core/client/effect/MachineEffect.java) | Cosmic Celestial Spire, God Forge, Eye of Harmony, Advanced Hyper Reactor, Artificial Star, both space elevators, Dimensional Focus Engraving Array, Hyperdimensional Plasma Fusion Core, Stellar Forge, Solar Storm Aggregation Reactor, Kerr-Newman Homogenizer, Kuangbiao fusion reactor, Pigment Mixer, Digital Miner, wind mills, Grinding Ball Hatch |
 | GregTech's fusion ring | UHV and UEV fusion reactors |
 | GregTech's assembly line beams | Advanced Assembly Line |
 | GregTech's recipe fluid | Leaching Tank, Clarifier |

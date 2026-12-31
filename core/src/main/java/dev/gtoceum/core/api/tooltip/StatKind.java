@@ -26,8 +26,12 @@ public enum StatKind {
     }
 
     public MutableComponent line(Object value) {
-        Component shown = value instanceof Component text ? text :
-                Component.literal(value instanceof Number number ? number(number.longValue()) : String.valueOf(value));
+        Component shown = switch (value) {
+            case Component text -> text;
+            case Number number when this == ENERGY_CAPACITY -> ElectricText.energy(number.longValue());
+            case Number number -> Component.literal(number(number.longValue()));
+            default -> Component.literal(String.valueOf(value));
+        };
         String name = name().toLowerCase(java.util.Locale.ROOT);
         return Component.translatable("gtoceum_core.tip.stat." + name,
                 Component.empty().withStyle(ChatFormatting.WHITE).append(shown)).withStyle(colour);

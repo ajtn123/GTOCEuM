@@ -50,7 +50,7 @@ quests:
     A5100C:
       quest_desc:
         - In zero gravity an HV chemical bath turns an ender eye and 250 mB of radon into a quantum eye. Each takes 230400 EU, and one large cadmium battery holds enough for six.
-        - Radon forms in a large chemical reactor from plutonium-239, uranium-238 dust and air. You get the plutonium back as dust.
+        - Radon forms in a Large Chemical Reactor from plutonium-239, uranium-238 dust and air. You get the plutonium back as dust.
     A5100D:
       quest_desc:
         - "It takes an HV field generator: a quantum eye, two stainless steel plates, two HV circuits and four 4x mercury barium calcium cuprate wires."
@@ -130,7 +130,7 @@ quests:
     A5101A:
       title: Remote Mining Controller
       quest_desc:
-        - Four MV Digital Miners make the Deep Geological Drill II used in this controller. Supply drilling fluid. Sneak-right-click the ground with a compass to mark a site. Right-click the controller with it, set radius and depth, then plan and survey the site. From HV on, check estimated reserves and the heatmap before pressing Start.
+        - Four MV Digital Miners make the Deep Geological Drill II used in this controller. Supply drilling fluid. Sneak-right-click the ground with a compass to mark a site. Right-click the controller with it, set radius and depth, then plan and survey the site. From HV on, check estimated reserves and the heatmap before pressing "Start".
         - For a mine in another dimension, run a World Data Scanner there with a data stick, 64 piles of dust, 1000 mB of PCB coolant and 64000 mB of air. Check JEI for the right dust, air and circuit. Leave the reusable Dimension Data in the controller’s item input bus.
     A5101B:
       title: Clean water
@@ -140,7 +140,7 @@ quests:
     A5101D:
       title: The first discovery
       quest_desc:
-        - Put a Sample Crystal and an item into a GregTech scanner, and the crystal keeps what your team learned from it. Many machines ahead stay locked until you scan the right sample.
+        - Put a sample crystal and an item into a GregTech scanner, and the crystal keeps what your team learned from it. Many machines ahead stay locked until you scan the right sample.
         - Start with the Electric Heater to discover thermodynamics. Run /gto_research tree to see the rest and what each node wants to be shown.
     A5101E:
       quest_desc:

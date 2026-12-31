@@ -61,7 +61,7 @@ public final class IndustrialFlotationCellMachine extends CrossRecipeMultiblockM
             setChanged();
             getRecipeLogic().updateTickSubscription();
             context.getPlayer().sendOverlayMessage(Component.translatable("gtoceum_core.flotation.repeat",
-                    Component.translatable(repeated ? "options.on" : "options.off")));
+                    Component.translatable(repeated ? "gtoceum_core.flotation.on" : "gtoceum_core.flotation.off")));
         }
         return InteractionResult.SUCCESS;
     }
@@ -127,7 +127,7 @@ public final class IndustrialFlotationCellMachine extends CrossRecipeMultiblockM
         lines.add(1, SyncedText.line(sync, "flotation_capacity", () -> !isFormed() ? null :
                 Component.translatable("gtoceum_core.flotation.capacity", threadLimit(),
                         formatNumbers(getParallelLimit()),
-                        Component.translatable(repeated ? "options.on" : "options.off"))));
+                        Component.translatable(repeated ? "gtoceum_core.flotation.on" : "gtoceum_core.flotation.off"))));
         return lines;
     }
 

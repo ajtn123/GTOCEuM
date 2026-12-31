@@ -88,31 +88,43 @@ block:
     uiv_source_output_hatch: UIV Source Output Hatch
     uxv_source_output_hatch: UXV Source Output Hatch
     opv_source_output_hatch: OpV Source Output Hatch
+  # Stellaris has no texts for these blocks
+  stellaris:
+    mars_red_canyon_stone: Mars Red Canyon Stone
+    mars_red_cliff_stone: Mars Red Cliff Stone
+    mars_red_stone_bricks_pillar: Mars Red Stone Brick Pillar
+    mars_regolith: Mars Regolith
+    mars_regolith_bricks: Mars Regolith Bricks
+    mars_sand: Mars Sand
+    mars_stone: Mars Stone
+    mars_stone_iron_ore: Mars Iron Ore
+    mars_weathered_sand: Weathered Mars Sand
+    mars_weathered_stone: Weathered Mars Stone
 
 ftbquests:
   task:
     gtoceum_core:
       scheduled:
-        _value: Repeat timer
-        interval_seconds: Interval in seconds
-        in_game_time: Count time while the world runs
-        fixed_boundary: Reset at the next interval boundary
+        _value: Repeat Timer
+        interval_seconds: Interval in Seconds
+        in_game_time: Count Time While the World Runs
+        fixed_boundary: Reset at the Next Interval Boundary
         game: Wait %s seconds of world time
         wall: Wait %s real seconds
         game_fixed: Every %s seconds of world time
         wall_fixed: Every %s real seconds
       mod:
-        _value: Installed mod
-        mod_id: Required mod ID
+        _value: Installed Mod
+        mod_id: Required Mod ID
         requires: Requires %s
       difficulty:
-        _value: Pack preset
-        preset: Required preset
-        normal: Normal preset
-        any: Any preset
-        easy: Easy preset
-        expert: Expert preset
-      research: Research technology
+        _value: Pack Preset
+        preset: Required Preset
+        normal: Normal Preset
+        any: Any Preset
+        easy: Easy Preset
+        expert: Expert Preset
+      research: Research Technology
 
 gtoceum_core:
   place: "%s [%s]"
@@ -123,18 +135,19 @@ gtoceum_core:
   tip:
     source: "From: %s"
     laser: Accepts Laser Hatches
-    only_laser: Accepts only Laser Hatches for energy
+    only_laser: Accepts only laser hatches for energy
     cross_recipe: Runs several different recipes at once
     stat:
       parallel: "Parallels: %s"
-      pattern_slots: "Pattern slots: %s"
-      recipe_type: "Recipe types: %s"
-      energy_capacity: "Energy capacity: %s"
+      pattern_slots: "Pattern Slots: %s"
+      recipe_type: "Recipe Types: %s"
+      energy_capacity: "Energy Capacity: %s"
       voltage: "Voltage: %s"
-      time_multiplier: "Duration multiplier: %s"
+      time_multiplier: "Duration Multiplier: %s"
       multiplier: "Multiplier: %s"
       main_function: "Function: %s"
       capacity: "Capacity: %s"
+    nanites: "%s (%s): -%s%%"
   mana_pool:
     capacity: Holds %s mana in a 3×3 block
     merging: Aligned pools of the same kind merge
@@ -149,148 +162,152 @@ gtoceum_core:
       no_mana: The gate has %s of the %s mana it needs to open
       open: The gate is open and has %s mana
   magic:
-    mana_to_source_converter: Converts Botania mana to Ars Nouveau source 1:1 and outputs it from the front
-    mana_input_hatch: Receives Botania mana for multiblock recipes
-    mana_output_hatch: Sends multiblock recipe mana to Botania
-    mana_extract_hatch: Pulls up to %s mana/t from the Mana Pool, Source Jar or other mana store in front of it
+    mana_to_source_converter: §7Converts Botania mana to Ars Nouveau source 1:1 and outputs it from the front
+    mana_input_hatch: §7Receives Botania mana for multiblock recipes
+    mana_output_hatch: §7Sends multiblock recipe mana to Botania
+    mana_extract_hatch: §7Pulls up to §f%s mana/t§7 from the Mana Pool, Source Jar or other mana store in front of it
     super_mana_tank:
-      0: Stores any amount of mana and keeps it when broken
-      1: Takes Botania mana and Ars Nouveau source, and fills mana and source users next to it
-    stored_mana: "Stored mana: %s"
+      0: §7Stores any amount of mana and keeps it when broken
+      1: §7Takes Botania mana and Ars Nouveau source, and fills mana and source users next to it
+    stored_mana: "Stored Mana: %s"
     me_mana_interface:
-      0: Stores any amount of mana for an ME network, which uses it as both mana and source
-      1: Takes Botania mana and Ars Nouveau source, and fills mana and source users next to it
-      priority: Storage priority
-    mana_station: Runs on Botania mana instead of energy and does not overclock
+      0: §7Stores any amount of mana for an ME network, which uses it as both mana and source
+      1: §7Takes Botania mana and Ars Nouveau source, and fills mana and source users next to it
+      priority: Storage Priority
+    mana_station: §7Runs on Botania mana instead of energy and does not overclock
     elven_portal:
-      0: Trades with the elves for the mana a portal takes. Batches above one stack need the Elf Exchange
-      1: Replaces the Elven Gateway Core in its frame and opens a gate to Alfheim for 200000 mana and 500 mana/t
-      2: Also draws on Mana Pools under Natura Pylons within 5 blocks. Sneak-right-click with an empty hand to check the gate.
-    mana_generator: Converts 1 EU into 1 mana
-    primitive_magic_energy: Converts 1 mana into 1 EU while enabled with an End Crystal above
+      0: §7Trades with the elves for the mana a portal takes. Batches above one stack need the Elf Exchange.
+      1: §7Replaces the Elven Gateway Core in its frame and opens a gate to Alfheim for 200000 mana and 500 mana/t
+      2: §7Also draws on Mana Pools under Natura Pylons within 5 blocks. Sneak-right-click with an empty hand to check the gate.
+    mana_generator: §7Converts 1 EU into 1 mana
+    primitive_magic_energy: §7Converts 1 mana into 1 EU while enabled with an End Crystal above
   gems:
-    sample: Gem type (optional)
-    any: Any purity
-    exclude: Exclude matches
+    sample: Gem Type (optional)
+    any: Any Purity
+    exclude: Exclude Matches
   jei:
     spacetime_power: Fit the Large Crystallization Chamber with a 16 A OpV energy hatch and a standard OpV energy hatch. The second hatch raises the recipe tier to MAX. Supply 8053063680 EU/t.
     eternity_power: Fit the Large Chemical Bath with a 16 A OpV energy hatch and a standard OpV energy hatch. Both are needed for MAX at 8053063680 EU/t. The first eternity dust also needs an Infinity Singularity.
     singularity_power: Fit a 64 A OpV ME Energy Hatch and a standard OpV energy hatch on the Quantum Force Transformer. The second hatch raises the recipe tier to MAX. Supply 32212254720 EU/t.
     hot_ingot_power: The Vacuum Freezer needs only 120 EU/t. Follow the hot ingot back to its raw materials for the high-current steps. One OpV hatch alone cannot unlock MAX recipes.
-    research: Technology research
-    tree: View team research
+    research: Technology Research
+    tree: View Team Research
     scan: Sample
     carrier: Carrier
     unlocks: Unlocks
     discount: Scan once for a research discount
     record: Blank carrier for recording assembly recipes
     gated: Research unlocks production of this resource
-    work: "CWU after scanning: %s → %s"
-    needs: "Prerequisites: %s · Point types: %s"
-    parameters: Process details (%s)
-    simulation_tier: "Simulation tier: %s"
-    water_tier: "Purification stage: %s"
+    work: "Base Work: %s CWU"
+    needs: "Prerequisites: %s · Point Types: %s"
+    parameters: Process Details (%s)
+    simulation_tier: "Simulation Tier: %s"
+    water_tier: "Purified Water Grade: %s"
     base_coils: These coils meet the temperature requirement before voltage bonuses.
     coil_heat: Only the coil's own heat counts for this recipe.
     spool_hatch: Install this spool in the Spool Hatch.
     pulse_cost: Base cost per pulse. The Resonance Flower reduces it as the recipe levels up.
-    pulse_item: "×%s every %s ticks"
+    pulse_item: "%s every %s ticks"
     pulse_fluid: "%s mB every %s ticks"
     charge: "Charge: %s"
     pairing: Pair opposite charges in the same electrolyte. The membrane must pass the required ions.
-    rotor_bath: With hydrogen or brine, the spent bath retains 2 Animium ions and 2 H⁺ or 2 Na⁺ per rotor.
+    rotor_bath: With hydrogen or brine, the spent bath retains 2 animium ions and 2 H⁺ or 2 Na⁺ per rotor
     stored_charge: Membrane efficiency sets the stored charge. Excess ions stay in the charged electrolyte.
-    fuel_energy: "Fuel energy: %s EU"
-    charge_density: "Storage density: %s EU/mB"
-    ion_in: Required ions
-    ion_out: Produced ions
+    fuel_energy: "Fuel Energy: %s EU"
+    charge_density: "Storage Density: %s EU/mB"
+    ion_in: Required Ions
+    ion_out: Produced Ions
     no_ions: None
     ion_amount: "%s × %s"
     discovery: "Discover: %s · Interstellar Engineering +%s"
     once: One discovery per team. Returns the blank chip.
-    survey: "Survey: %s · Drive tier: %s"
+    survey: "Survey: %s · Drive Tier: %s"
     reader: Read the returned chip in a scanner to unlock travel.
-    travel: "Additional flight equipment: %s"
+    travel: "Additional Flight Equipment: %s"
+    scanned: "After Scanning: %s CWU"
   jade:
-    block_properties: "Hardness: %s · Blast resistance: %s"
+    block_properties: "Hardness: %s · Blast Resistance: %s"
     unbreakable: Unbreakable
-    stock: "ME stock: %s"
-    stock_fluid: "ME stock: %s mB"
+    stock: "ME Stock: %s"
+    stock_fluid: "ME Stock: %s mB"
     nodes: "ME network · Nodes: %s"
-    mounts: "Storage mounts: %s · Changes in 30 seconds: %s"
-    timing: "ME devices: %s µs/t"
+    mounts: "Storage Mounts: %s · Changes in 30 Seconds: %s"
+    timing: "ME Devices: %s µs/t"
     ambient: Ambient
     temperature: "Temperature: %s K"
     temperature_limit: "Temperature: %s / %s K"
-    coil: "Coil heat capacity: %s K"
-    amplifier: "Power amplifier: x%s"
-    accelerator: "Base recipe duration: %s%%"
+    coil: "Coil Heat Capacity: %s K"
+    amplifier: "Power Amplifier: %sx"
+    accelerator: "Base Recipe Duration: %s%%"
     grid: "ME network · Nodes: %s · Energy Storage Arrays: %s"
     stored: "Stored: %s / %s EU"
     flow: "Last 20 ticks · In: %s EU · Out: %s EU"
-    requested: "Output requested over 20 ticks: %s EU"
-  insulation: Each piece reduces GregTech heat damage by 25% and machine heat wave damage by 15%. Protection costs durability.
+    requested: "Output Requested over 20 Ticks: %s EU"
+  insulation: §7Each piece reduces GregTech heat damage by 25% and machine heat wave damage by 15%. Protection costs durability.
   utilities:
-    air_vent: Collects 10 mB/t of local air while this face is unobstructed
-    heat_interface: Connect this face to a heater or heat pipe. Capacity increases with machine tier.
-    heat_detector_cover: Outputs a redstone signal from stored heat. Use a screwdriver to invert it.
-    steam_pump: Transfers up to 1000000 mB/t of steam. Other fluids stay in the tank.
-    grass_harvester: Right-click grass, ferns or seagrass to harvest seeds and sometimes vegetables
+    air_vent: §7Collects 10 mB/t of local air while this face is unobstructed
+    heat_interface: §7Connect this face to a heater or heat pipe. Capacity increases with machine tier.
+    heat_detector_cover: §7Outputs a redstone signal from stored heat. Use a screwdriver to invert it.
+    steam_pump: §7Transfers up to 1000000 mB/t of steam. Other fluids stay in the tank.
+    grass_harvester: §7Right-click grass, ferns or seagrass to harvest seeds and sometimes vegetables
   multiblock:
     industrial_flotation_cell:
       extension:
         desc: Raises base capacity from one to eight jobs before roof upgrades. Supports laser, acceleration and input/output hatches.
   refinery:
-    install: Install at least 42 Electrolytic Cells. Fill the unused cell positions with Clean Stainless Steel Casings. Each complete bank of 42 doubles throughput up to the full coil limit at 168.
-    capacity: "Cells: %s/%s · Banks: %s · %s K · Parallel limit: %s"
+    install: §7Install at least 42 Electrolytic Cells. Fill the unused cell positions with Clean Stainless Steel Casings. Each complete bank of 42 doubles throughput up to the full coil limit at 168.
+    capacity: "Cells: %s/%s · Banks: %s · %s K · Parallel Limit: %s"
     need: Restore enough cells and coil capacity for %s parallel charges to finish this batch.
   lines:
-    bank: Place a Cracking Unit in front. The bank accepts a Parallel Control Hatch and retains the coil energy discount.
-    hub: Place a Cracking Unit in front. The hub uses coil temperature for parallel capacity and a Thread Hatch for concurrent cracking and pyrolysis.
-    bath: Place a Large Chemical Bath in front. Install a Thread Hatch for concurrent washing and bathing and a Parallel Control Hatch to increase each batch.
-    cracker: Select the bank or hub in the structure preview and place its fitting directly behind this controller. Only the hub supports pyrolysis.
-    washer: Select the washing section in the structure preview. Its fitting goes directly behind this controller.
+    bank: §7Place a Cracking Unit in front. The bank accepts a Parallel Control Hatch and retains the coil energy discount.
+    hub: §7Place a Cracking Unit in front. The hub uses coil temperature for parallel capacity and a Thread Hatch for concurrent cracking and pyrolysis.
+    bath: §7Place a Large Chemical Bath in front. Install a Thread Hatch for concurrent washing and bathing and a Parallel Control Hatch to increase each batch.
+    cracker: §7Select the bank or hub in the structure preview and place its fitting directly behind this controller. Only the hub supports pyrolysis.
+    washer: §7Select the washing section in the structure preview. Its fitting goes directly behind this controller.
     restore: Restore the layout that started this batch to finish it.
   crystal:
-    install: Each seeded charge consumes its seed. The coils alone must reach the listed temperature. Replace the center of the roof with a Precision Cooling Section for parallel growth.
-    cooling: Fit in the center of the Crystallization Chamber roof to grow up to four crystals at once. An optional Parallel Control Hatch sets the limit instead.
-    basic: Coils %s K · Parallel limit %s · No precision cooling
-    precision: Coils %s K · Parallel limit %s · Precision cooling
+    install: §7Each seeded charge consumes its seed. The coils alone must reach the listed temperature. Replace the center of the roof with a Precision Cooling Section for parallel growth.
+    cooling: §7Fit in the center of the Crystallization Chamber roof to grow up to four crystals at once. An optional Parallel Control Hatch sets the limit instead.
+    basic: "Coils: %s K · Parallel Limit: %s · No precision cooling"
+    precision: "Coils: %s K · Parallel Limit: %s · Precision cooling"
     need: Restore precision cooling and a parallel limit of %s to finish this batch
   cascade:
-    banks: Every eight Amprosium Gearboxes in place of Tungsten Steel Gearboxes add one independent job. Allow at least 17 free output slots for the mixed feeds.
-    install: Fit in the Rare Earth Centrifuge with eight tiered glass blocks to enable laser power. Each tier of the lowest glass grade quadruples capacity. Use a Parallel Control Hatch to set a lower limit.
-    capacity: Gearboxes %s/%s · %s jobs · %s parallel each
-    installed: Cascade installed · Glass %s/%s · Tier %s
-    open: No cascade · Glass %s/%s · Tier %s
+    banks: §7Every eight Amprosium Gearbox Casings in place of Tungsten Steel Gearbox Casings add one independent job. Allow at least 17 free output slots for the mixed feeds.
+    install: §7Fit in the Rare Earth Centrifuge with eight tiered glass blocks to enable laser power. Each tier of the lowest glass grade quadruples capacity. Use a Parallel Control Hatch to set a lower limit.
+    capacity: "Gearboxes: %s/%s · Jobs: %s · Parallels per Job: %s"
+    installed: "Cascade installed · Glass: %s/%s · Tier: %s"
+    open: "No cascade · Glass: %s/%s · Tier: %s"
     need:
       module: Install the Rare Earth Cascade to use lasers or resume a cascade batch.
-      windows: Additional tiered glass blocks needed · %s
+      windows: "More Tiered Glass Blocks Needed: %s"
       grade: Restore all eight windows to tier %s or higher.
-      rotors: Amprosium Gearboxes required · %s
+      rotors: "Amprosium Gearbox Casings Needed: %s"
   flotation:
-    install: Replace up to four of the five roof casings with Flotation Cells. Each adds a job. Fit an aerator in the fifth position. Use a screwdriver to allow or prevent duplicate jobs.
-    aerator: Install in the Industrial Flotation Cell roof to double parallels per job. Each extra roof cell now adds two jobs. The side extension raises base capacity from one to eight jobs.
-    roof: Roof cells %s/%s · No aerator
-    aerated: Roof cells %s/%s · Aerator installed
-    capacity: Up to %s jobs · %s parallel each · Repeat %s
+    install: §7Replace up to four of the five roof casings with Flotation Cells. Each adds a job. Fit an aerator in the fifth position. Use a screwdriver to allow or prevent duplicate jobs.
+    aerator: §7Install in the Industrial Flotation Cell roof to double parallels per job. Each extra roof cell now adds two jobs. The side extension raises base capacity from one to eight jobs.
+    roof: "Roof Cells: %s/%s · No aerator"
+    aerated: "Roof Cells: %s/%s · Aerator installed"
+    capacity: "Job Limit: %s · Parallels per Job: %s · Repeat: %s"
     need:
-      cells: Roof cells required · %s
+      cells: "Roof Cells Needed: %s"
       aerator: Reinstall the High-Capacity Aerator in the roof.
       extension: Restore the side extension to finish this batch.
+    off: Off
+    on: On
   dryer:
-    trays: Replace up to three red steel casings. Each bank adds one set of coil parallels and raises the vacuum requirement by one tier. The first unlocks trinium drying.
-    unit: Replace one red steel casing to double dehydration parallels. Requires vacuum tier 2.
-    install: Keep at least two red steel casings. To use thread, overclock or laser hatches, fit a tray bank for vacuum drying or a vibration unit for dehydration.
+    trays: §7Replace up to three red steel casings. Each bank adds one set of coil parallels and raises the vacuum requirement by one tier. The first unlocks trinium drying.
+    unit: §7Replace one red steel casing to double dehydration parallels. Requires vacuum tier 2.
+    install: §7Keep at least two red steel casings. To use thread, overclock or laser hatches, fit a tray bank for vacuum drying or a vibration unit for dehydration.
     required: Vacuum tier 1 plus one per tray bank. Place a pump beside the controller or Vacuum Interface at the same height. A Vacuum Maintenance Hatch supplies tier 4.
     trinium: Install at least one Drying Tray Bank and supply vacuum tier 2. Each extra bank requires one more tier.
-    banks: Tray banks %s/%s · No vibration unit
-    installed: Tray banks %s/%s · Vibration unit installed
-    vacuum: Vacuum tier %s · Required %s
-    capacity: Up to %s K · %s parallels · %s jobs
+    banks: "Tray Banks: %s/%s · No vibration unit"
+    installed: "Tray Banks: %s/%s · Vibration unit installed"
+    vacuum: "Vacuum Tier: %s · Required: %s"
+    capacity: "Up to %s K · Parallels: %s · Jobs: %s"
     need:
-      trays: Drying Tray Banks required · %s
+      trays: "Drying Tray Banks Needed: %s"
       unit: Install the Molecular Vibration Unit.
+    tier: "Vacuum Tier: 1 + Tray Banks"
   leaching:
     vessel: "Coils: %s/8 · Lining: %s/4"
     open: No digestion lid
@@ -298,91 +315,91 @@ gtoceum_core:
     heat: Digestion up to %s K
     distributed: "Manifold · Parallels: %s · Jobs: %s"
     single: "Single feed · Parallels: %s"
-    lid: Fit at the center of the tank roof. Keep clear of the hot vent above the lid.
-    manifold: Replace the upper window above the controller. Supports programmable inputs, coil parallels, laser power and a thread hatch.
-    install: For digestion, install a lid, four robust tungsten steel corner casings on the lower window row and eight matching floor coils around the center.
+    lid: §7Fit at the center of the tank roof. Keep clear of the hot vent above the lid.
+    manifold: §7Replace the upper window above the controller. Supports programmable inputs, coil parallels, laser power and a Thread Hatch.
+    install: §7For digestion, install a lid, four robust tungsten steel corner casings on the lower window row and eight matching floor coils around the center
     need:
       lid: Install the Digestion Lid in the center of the roof.
       lining: Fit robust tungsten steel casings at the four lower window corners.
-      coils: Fit eight matching heating coils around the central Invar block in the floor.
+      coils: Fit eight matching heating coils around the central invar block in the floor.
       manifold: Install the Leaching Manifold two blocks above the controller for advanced ports and distribution.
       extension: Restore the tank extension to finish the paid batch.
   chamber:
-    install: Replace up to two inner PTFE pipe casings with High Pressure Pipe Casings to unlock chambers C and D.
-    expand: Eight chambers. Add a UV Thread Hatch for 12 or one of UHV or above for 16. Coils set the shared parallel limit.
+    install: §7Replace up to two inner PTFE pipe casings with High-Pressure Pipe Casings to unlock chambers C and D
+    expand: §7Eight chambers. Add a UV Thread Hatch for 12 or one of UHV or above for 16. Coils set the shared parallel limit.
     front: A–H · Controller side, depth 0–5
     rear: I–P · Rear side, depth 6–12
     complex_ports: Use the color on each button for dedicated ports. Count depth from the controller. Unpainted ports are shared. Cyan supplies pressure.
     thread: Thread Hatch required
-    mode: Cycle mode
+    mode: Cycle Mode
     mode_hint: Follow the controller, pin reactor recipes or pin polymerization. A conflicting recipe lock waits for the matching mode.
-    follow: "Following · %s"
-    pinned: "Pinned · %s"
-    source: Next source
-    source_hint: Pause to select another chamber’s colored GT output buses and tanks as inputs. Use local ports attached only to this Complex. Cycle past the last chamber to disconnect.
+    follow: "Following: %s"
+    pinned: "Pinned: %s"
+    source: Next Source
+    source_hint: Pause to select another chamber’s colored GT output buses and tanks as inputs. Use local ports attached only to this complex. Cycle past the last chamber to disconnect.
     unlinked: No internal feed
     from: "Draw from chamber %s"
-    capacity: "%s chambers · ×%s · %s K"
+    capacity: "Chambers: %s · Parallels: %s · %s K"
     power: "%s / %s EU/t"
-    reservoir: "HP N₂ held · %s / %s mB"
-    gas_extra: "Plant · %s mB HP N₂ per extra batch"
-    gas_target: "At ×%s · %s mB HP N₂"
+    reservoir: "HP N₂ Held: %s / %s mB"
+    gas_extra: "Plant: %s mB of HP N₂ per extra batch"
+    gas_target: "Parallels: %s · HP N₂: %s mB"
     gas_needed: Current job needs %s mB HP N₂
-    pump: "Pump load · %s / %s kPa"
+    pump: "Pump Load: %s / %s kPa"
     vacuum_needed: Current job needs a %s kPa drop
-    vacuum_target: "At ×%s · %s kPa total drop"
-    vacuum_range: "Plant vacuum · %s–%s kPa. Each pump tier supplies a %s kPa drop."
+    vacuum_target: "Parallels: %s · Total Drop: %s kPa"
+    vacuum_range: "Plant Vacuum: %s–%s kPa. Each pump tier lowers the pressure by %s kPa."
     vacuum_hint: Place a working vacuum pump beside the controller. Each tier lowers pressure by 20 kPa for one batch, saving 5%% of its time. Chambers share the strongest pump.
     gas_hint: Fill a cyan GT fluid input hatch with high-pressure nitrogen. Use a local hatch attached only to this plant. The gas stays in the tank. Each chamber runs one batch without it.
     ports: Select A–D to configure. Blue, orange, lime and purple mark dedicated ports. Unpainted ports are shared. Cyan holds high-pressure nitrogen.
     open: Configure chamber. Paint dedicated hatches %s.
     title: Chamber %s · %s ports
-    progress: "%s · %s%% · ×%s"
+    progress: "%s · %s%% · Parallels: %s"
     current: "%s · %s EU/t"
     point: " · %s K · %s kPa"
     items: "%s × %s"
     fluid: "%s mB %s"
     automatic: Auto · Wait for one match
     locked: "Locked to: %s"
-    plant: Reactor settings · %s
+    plant: "Reactor Settings: %s"
     plant_hint: Use the K button on the reactor or a chamber button on the Chemical Plant or Complex. Enter 0 for automatic control. A cyan hatch supplies pressure for extra batches in either plant.
     forward: Forward
     reverse: Reverse
-    next: "Next · %s · %s K · %s kPa"
+    next: "Next: %s · %s K · %s kPa"
     yield: "One batch gives: %s"
     feed: "One batch takes: %s"
-    retain: Keep in place · %s
-    catalysts: One use each in the catalyst hatch · %s
-    feed_limit: "Feed limit · %s · ×%s"
-    residual: "Left after ×%s · %s"
-    catalyst_life: "%s · %s uses left in tray"
+    retain: "Keep in place: %s"
+    catalysts: "One use each in the catalyst hatch: %s"
+    feed_limit: "Feed Limit: %s · Parallels: %s"
+    residual: "Parallels: %s · Left Over: %s"
+    catalyst_life: "%s · Uses Left in Tray: %s"
     stock_unknown: Exact feed count unavailable
-    requested_cost: Base at x%s · %s ticks · %s EU/t · %s EU
-    job_cost: Job total x%s · %s ticks · %s EU
+    requested_cost: "Base cost · Parallels: %s · %s ticks · %s EU/t · %s EU"
+    job_cost: "Job total · Parallels: %s · %s ticks · %s EU"
     circuit: Circuit %s
-    rolls: Possible returns per batch · %s
+    rolls: "Possible returns per batch: %s"
     rate: "%s (%s)"
     example: "%s or equivalent"
     see_viewer: Check the recipe viewer for variable amounts.
-    standard: "Automatic · %s K · %s kPa"
-    steel: "Automatic in steel · %s K · %s kPa"
+    standard: "Automatic: %s K · %s kPa"
+    steel: "Automatic in steel: %s K · %s kPa"
     coil: Coils reach %s K. Need %s K.
-    defaults: Auto temperature and pressure
+    defaults: Auto Temperature and Pressure
     defaults_hint: Reset both controls to 0 for the next batch. Keep the recipe lock and parallel limit.
-    select: Lock / next
+    select: Lock / Next
     select_hint: Lock the running recipe or cycle through recipes that match this chamber’s inputs. Pause first to choose before the next start.
     clear: Auto
     clear_hint: Forget the lock. Multiple matching recipes stop this chamber until you choose one.
-    run_on: Chamber enabled
-    run_off: Chamber paused
+    run_on: Chamber Enabled
+    run_off: Chamber Paused
     run_hint: Pause or resume this chamber. Paid inputs, progress and products stay here.
-    input_on: Allow shared inputs
-    input_off: Dedicated inputs only
+    input_on: Allow Shared Inputs
+    input_off: Dedicated Inputs Only
     input_hint: Draw from a linked chamber first, then dedicated ports. Allow unpainted ports to supply missing ingredients.
-    output_on: Allow shared outputs
-    output_off: Dedicated outputs only
+    output_on: Allow Shared Outputs
+    output_off: Dedicated Outputs Only
     output_hint: Prefer dedicated outputs. Keep finished products here if all allowed destinations are full.
-    parallels: Parallel limit
+    parallels: Parallel Limit
     parallels_hint: Maximum simultaneous batches of this recipe. A Parallel Control Hatch raises the plant's budget. Better coils raise the Complex's budget.
     temperature: Temperature (K)
     temperature_hint: 293–1600 K within the installed coil limit. Enter 0 for automatic heat.
@@ -398,22 +415,22 @@ gtoceum_core:
       source: Check linked output
       conditions: Check conditions
       power: Waiting for power
-      parallels: Parallel limit
+      parallels: Parallels at limit
       nitrogen: Need HP N₂
       vacuum: Need vacuum
       output: Output blocked
       running: Running
   charger:
     enabled: ME charging covers enabled. Sneak-right-click with an empty hand to retrieve the field generator.
-    tooltip: Charges nearby teammates’ gear. Install an HV field generator and connect the controller to ME for covers.
-    cover: Attach it facing an ME cable in the same network as a Wireless Charger with an HV Field Generator. It charges the items in this machine.
+    tooltip: §7Charges nearby teammates' gear. Install an HV field generator and connect the controller to ME for covers.
+    cover: §7Attach it facing an ME cable in the same network as a Wireless Charger with an HV field generator. It charges the items in this machine.
   drawer:
     status: Items %s/%s types × %s each. Fluids %s/%s types × %s mB each.
   trading:
-    boost: Station boost
-    hint: Choose a trade number under each villager. Set 0 to stop and unlock. Bottom left upgrades trade limits with field generators.
+    boost: Station Boost
+    hint: §7Choose a trade number under each villager. Set 0 to stop and unlock. Bottom left upgrades trade limits with field generators.
   timer:
-    interval: Off time (ticks)
+    interval: Off Time (ticks)
     duration: Pulse (ticks)
     strength: Strength
     control: 0 Always · 1 On · 2 Off
@@ -427,9 +444,9 @@ gtoceum_core:
   station:
     busy: Someone else is using this crafting station.
   endpoint:
-    title: ME destinations
+    title: ME Destinations
     route: "%s · %s EU"
-    charging: Charging %s / %s EU · Close to cancel
+    charging: "Charging: %s / %s EU · Close to cancel"
     empty: No connected team endpoints. Check ME power and loaded chunks.
     offline: Endpoint disconnected or access changed.
     blocked: Landing blocked. Leave two clear blocks above the endpoint.
@@ -437,12 +454,12 @@ gtoceum_core:
     survey: Your team must survey this planet first.
     hazard: Unsafe destination. Check your suit, oxygen and environmental protection.
   upgrade:
-    amplifier: Up to %sx speed at proportionally higher EU/t. One per electric machine.
-    levels: Requires level 10. Each use spends up to 30970 XP.
+    amplifier: §7Up to §f%sx§7 speed at proportionally higher EU/t. One per electric machine.
+    levels: §7Requires level 10. Each use spends up to 30970 XP.
     result: "Duration: %s%% · EU/t: %s%%"
   slaughter:
-    filter: Skip drops with custom data
-    all: Keep all drops
+    filter: Skip Drops with Custom Data
+    all: Keep All Drops
   platform:
     running: Building %s. Right-click to pause or resume. Sneak-right-click to cancel.
     status: "%s by %s · Standard: %s/%s · Extended: %s/%s · Special: %s/%s"
@@ -454,22 +471,22 @@ gtoceum_core:
     joined: Joined the ME link
     denied: Check the anchor, ownership and loaded chunks
   factory:
-    threshold: Target stock (0 for off)
+    threshold: Target Stock (0 for off)
   ae:
     mana: Mana
-    array: Attach one ME Storage Access Hatch, a hermetic casing and GT input buses. Place storage components in the buses.
+    array: Attach one ME Storage Access Hatch, a Hermetic Casing and GT input buses. Place storage components in the buses.
     batch: Encode one copy for each visible provider
-    catalyst: Place reusable catalysts in the shared slots. Leave them out of the encoded inputs.
-    cpu: "%s bytes per job · %s patterns per step · %s threads · %s busy"
+    catalyst: §7Place reusable catalysts in the shared slots. Leave them out of the encoded inputs.
+    cpu: "Bytes per Job: %s · Patterns per Step: %s · Threads: %s · Busy: %s"
     denied: You do not have permission to use this network.
     disk: "Used: %s / %s bytes. Sneak-right-click with an empty hand to eject the disk."
     encode: Switch to pattern encoding
     excluded: "Excluded from wildcard patterns: %s"
-    exclusions: "Excluded materials: %s"
+    exclusions: "Excluded Materials: %s"
     included: "Allowed in wildcard patterns: %s"
     tags:
       open: Browse tags. Carry an item or a filled container to narrow the list.
-      title: Item and fluid tags
+      title: Item and Fluid Tags
       search: Filter tags
       allow: Allow
       deny: Deny
@@ -484,24 +501,24 @@ gtoceum_core:
       conflict: Another row on this network already maps an input to a different key. The earlier rule wins.
     detector:
       offline: Connect a powered ME network and check your team access.
-      check: Scan now · Last scan completed %s tasks
+      check: "Scan now · Tasks Completed by the Last Scan: %s"
       consume_off: One-time quests · Click to start spending ME stock
       consume_on: One-time quests · Spending enabled. Click to stop
       repeat_off: Repeatable quests · Click to start spending ME stock
       repeat_on: Repeatable quests · Spending enabled. Click to stop
-    card_limit: Shares the limit of Acceleration Cards. Sneak-right-click to replace the lowest tier.
+    card_limit: §7Shares the limit of Acceleration Cards. Sneak-right-click to replace the lowest tier.
     interface_page: ME Interface page %s/4
     manage: Manage patterns on this network
-    marked: "%s destinations · %s (%s)"
+    marked: "Destinations: %s · %s (%s)"
     next: Select the next pattern provider
-    next_page: Next Universal Terminal page
+    next_page: Next Universal Terminal Page
     no_landing: The destination needs solid ground and two clear blocks above it.
     no_orders: No additional craftable materials needed
     no_provider: No available pattern provider
     order: Order missing inputs from this pattern
     order_missing: Check missing materials and request craftable ones
     private: Only the owner has wireless access. Sneak-right-click to share it with your team.
-    provider: Provider %s / %s · %s
+    provider: Provider %s/%s · %s
     reactor: In the Overworld, surround the core with four steel blocks and place diamond blocks at the four corners.
     routes: "%s destinations. Sneak-right-click with an empty hand to take the marker."
     send: Encode and send to the selected provider
@@ -510,33 +527,33 @@ gtoceum_core:
     structure: Place one CPU interface, tiered glass and a bank of crafting storage cores against the controller. A Parallel Control Hatch is optional.
     team: Wireless access is shared with your team. Sneak-right-click to stop sharing.
     unavailable: "%s × %s cannot be ordered automatically"
-    wildcard: Use a single wildcard as the input or output of a processing pattern. The attached machine supplies matching recipes.
-    requestable: Autocrafts resources that the network runs short of
-    pattern_slots: "%s pattern slots"
+    wildcard: §7Use a single wildcard as the input or output of a processing pattern. The attached machine supplies matching recipes.
+    requestable: §7Autocrafts resources that the network runs short of
+    pattern_slots: "§6Pattern Slots: §f%s"
     marks:
       items: Items
       fluids: Fluids
     tag_filter:
-      _value: Tag filter
-      white: Allowed tags
-      black: Excluded tags
+      _value: Tag Filter
+      white: Allowed Tags
+      black: Excluded Tags
       amount: Amount to keep in each slot
       syntax: Combine tags with & | ^ ! and parentheses. * matches any text.
-      input: Keeps matching resources in its slots
-      stock: Uses matching resources directly from the network
+      input: §7Keeps matching resources in its slots
+      stock: §7Uses matching resources directly from the network
     muffler:
-      _value: Sends recovered items to the network. The front may be blocked.
-      chance: "Recovery chance: %s%%"
+      _value: §7Sends recovered items to the network. The front may be blocked.
+      chance: "Recovery Chance: %s%%"
       slot: Muffler hatch of LuV or higher. It sets the recovery tier.
       cores: 4 to 16 Integrated Control Cores of the muffler's tier raise the recovery chance
     infinite_provider:
-      _value: Supplies the network with the resources of 18 infinity cells and takes any amount of them back
+      _value: §7Supplies the network with the resources of 18 infinity cells and takes any amount of them back
       on: Supplied
       off: Not supplied
     replacer:
       busy: The network cannot take back the ingredients in this pattern buffer.
-      storage: Sneak-right-click an ME Storage Access Hatch to replace it. The disk and its contents stay.
-      patterns: Sneak-right-click a smaller ME Pattern Buffer to replace it. Patterns, shared items and proxies stay.
+      storage: §7Sneak-right-click an ME Storage Access Hatch to replace it. The disk and its contents stay.
+      patterns: §7Sneak-right-click a smaller ME Pattern Buffer to replace it. Patterns, shared items and proxies stay.
   condition:
     galaxy: Requires %s
   crafted_energy_cell: Creative Energy Cell (Inert)
@@ -544,16 +561,16 @@ gtoceum_core:
     launch: Maintenance drone deployed within %s blocks
     recall: Maintenance drone recalled
   forge:
-    uruium: Stellar forging requires Uruium coils
+    uruium: Stellar forging requires uruium coils
   grid:
     no_access: Aim at an active ME machine you have permission to inspect.
     no_machine: Look at a connected ME machine with active EU storage.
     no_port: Look at your team's ME power port or receiver.
-    priority: "Grid priority: %s"
+    priority: "Grid Priority: %s"
     facility_hint: Shift + right-click to pin it to the map or unpin it
     pinned: "Pinned: %s · %s"
     unpinned: "Unpinned: %s · %s"
-    map: World map
+    map: World Map
     array: ME Energy Storage Array
     pin: Pin
     unpin: Unpin
@@ -584,27 +601,27 @@ gtoceum_core:
     unavailable: Check the team, active recipe, structure and Data Stick
   machine:
     stellar_forge:
-      tooltip: "Explodes if a recipe is interrupted, by a power failure for example: everything within 100 blocks is destroyed, bedrock included"
+      tooltip: "§7Explodes if a recipe is interrupted, by a power failure for example: everything within 100 blocks is destroyed, bedrock included"
     elf_exchange:
       tooltip:
-        0: Trades with the elves in bulk. Takes a Parallel Control Hatch. Does not overclock.
-        1: In the Nether with a circuit set, barters one Gold Ingot at a time with piglins for 10 mana/t
-        2: Circuit 2 turns away gear, potions and books, but still pays for them
-      needs_gold: Needs Gold Ingots and 10 mana/t to barter
+        0: §7Trades with the elves in bulk. Takes a Parallel Control Hatch. Does not overclock.
+        1: §7In the Nether with a circuit set, barters one gold ingot at a time with piglins for 10 mana/t
+        2: §7Circuit 2 turns away gear, potions and books, but still pays for them
+      needs_gold: Needs gold ingots and 10 mana/t to barter
     mana_greenhouse:
-      tooltip: Runs Greenhouse recipes on mana, 1 mana for each EU. More and higher-tier mana hatches speed it up at the same total cost
+      tooltip: §7Runs Greenhouse recipes on mana, 1 mana for each EU. More and higher-tier mana hatches speed it up at the same total cost.
       rate: Needs %s mana/t. The mana hatches are rated for %s mana/t.
     mana_garden:
       tooltip:
-        0: Feeds generating flowers for 8 times their native mana, at 120 EU/t
-        1: Takes a Parallel Control Hatch. Does not overclock.
+        0: §7Feeds generating flowers for 8 times their native mana, at 120 EU/t
+        1: §7Takes a Parallel Control Hatch. Does not overclock.
     mana_distributor:
-      tooltip: Supplies mana to the nearest %s mana hatches and stations within %s blocks
+      tooltip: §7Supplies mana to the nearest %s mana hatches and stations within §f%s blocks
     celestial_condenser:
       tooltip:
-        0: Gathers sunlight by day, moonlight by night and void flux in the End. It needs a clear sky above
-        1: Gathers twice as fast in Alfheim
-        2: In orbit it gathers starlight, four times as fast
+        0: §7Gathers sunlight by day, moonlight by night and void flux in the End. It needs a clear sky above.
+        1: §7Gathers twice as fast in Alfheim
+        2: §7In orbit it gathers starlight, four times as fast
       short:
         solaris: "Not enough sunlight: %s / %s"
         lunara: "Not enough moonlight: %s / %s"
@@ -614,16 +631,16 @@ gtoceum_core:
       held:
         solaris: "Sunlight: %s"
         lunara: "Moonlight: %s"
-        voidflux: "Void flux: %s"
+        voidflux: "Void Flux: %s"
         stellarm: "Starlight: %s"
-        any: "Light of any kind: %s"
+        any: "Light of Any Kind: %s"
     celestial_spire:
       tooltip:
-        0: Gathers light 100 times as fast as a Celestial Condenser, and runs its recipes as many times at once as the light allows
-        1: It needs no clear sky. Starlight reaches it only in orbit
-        2: Sneak-right-click with an empty hand to change the overclock. Each level gathers 32 times as much for 16 times the mana.
-        3: The overclock switches off when the mana runs short
-      overclock: "Overclock %s: gathers ×%s for %s mana every 10 ticks"
+        0: §7Gathers light 100 times as fast as a Celestial Condenser, and runs its recipes as many times at once as the light allows
+        1: §7It needs no clear sky. Starlight reaches it only in orbit.
+        2: §7Sneak-right-click with an empty hand to change the overclock. Each level gathers 32 times as much for 16 times the mana.
+        3: §7The overclock switches off when the mana runs short
+      overclock: "Overclock %s: gathers %sx as much for %s mana every 10 ticks"
   miner:
     fluid:
       0: Ignore fluid sources
@@ -633,24 +650,24 @@ gtoceum_core:
       shown: Mining area shown
       hidden: Mining area hidden
   transport:
-    charge: "Transport charge: %s / %s EU"
+    charge: "Transport Charge: %s / %s EU"
     local_only: This command only works within your current dimension. Use /home to return to your own saved home.
   mirror:
     recorded: Hatch location recorded
     connected: Mirror hatch connected
     denied: Select a loaded hatch owned by your team in this dimension
   steam:
-    engraving: "Circuit: %s (%s/16), output ×%s"
+    engraving: "Circuit: %s (%s/16) · Output: %sx"
   pattern:
     mixed_tiers: §6If you mix tiers, the lowest one counts§r
   research:
-    bank_template: Record on %s. Connect a powered data bank with an optical cable.
+    bank_template: Record on %s. Connect a powered Data Bank with an optical cable.
     command:
       already_idle: This slot is already idle.
       assigned: "Slot %s now researches: %s"
       cannot_start: Check slot availability, remaining work and prerequisites with /gto_research.
       center_not_formed: The team's data center must be loaded and formed.
-      centers: "Team data centers: %s"
+      centers: "Team Data Centers: %s"
       completed: "Completed: %s (%s)"
       exporter_not_ready: Check IV power, idle status, output space and blank input. Expected %s.
       glass_too_low: Research requires LuV glass or higher throughout the data center.
@@ -673,48 +690,48 @@ gtoceum_core:
       unknown_template: Unknown assembly line template. Use Tab to list recipes.
       unlocked: "%s (%s) is unlocked"
     capacity: Research data %s / %s bytes
-    local_template: Record on %s. Use a data access hatch or a powered data bank.
+    local_template: Record on %s. Use a Data Access Hatch or a powered Data Bank.
     required: Requires research in %s
   restricted_machine: Requires %s
   space:
     cable: Requires UV power, %s nanotube spools and a surface with an orbit
-    cooler: "%s cooling · Up to %s mB/t of PCB Coolant · %s EU/t"
+    cooler: "§7Cooling: §f%s§7 · PCB Coolant: §fup to %s mB/t§7 · Energy Use: §f%s EU/t"
     discovered: "%s (tier %s) · Discovered"
     drive: Requires a tier %s or higher rocket drive
     dyson_access: Requires exclusive use of this galaxy's Dyson sphere
-    dyson_distance: "%s · Distance %s · %s ticks per launch · %s CWU/t"
-    dyson_status: "%s · %s / %s launches · %s%% damage · %s EU/t"
+    dyson_distance: "%s · Distance: %s · %s ticks per launch · %s CWU/t"
+    dyson_status: "%s · Launches: %s/%s · Damage: %s%% · %s EU/t"
     foreign: This station belongs to another team
     gas: Circuit %s · %s mB of %s
     hazard_help: Wear a sealed suit. The Saturn Ring also needs a charged Nano-Fiber or Quark-Matter Suit Chestplate. The Solar Surface and its orbit need a charged Quark-Matter Suit Chestplate.
     hazard_ring: Ring radiation! Wear a sealed suit and a charged Nano-Fiber or Quark-Matter Suit Chestplate (25.6 EU/t).
     hazard_solar: Solar exposure! Wear a sealed suit and a charged Quark-Matter Suit Chestplate (102.4 EU/t).
     hazard_temperature: Extreme temperature! Seal your suit or enter a pressurized room.
-    lift: Requires a running elevator with a tier %s power module or better
+    lift: Requires a running elevator with a %s power module or better
     mana_pool: Place a Mana Pool with free space two blocks below the controller
-    map: Star map
-    map_crew: "Installed drive: tier %s"
+    map: Star Map
+    map_crew: "Installed Drive: Tier %s"
     map_equipped: Drive and modules ready
-    map_home: Home world
+    map_home: Home World
     map_launch: Planet Scan Satellite, Blank Planet Data Chip and 16000 mB of %s. Scan the returned chip.
     map_no_quests: See /gto_research tree for prerequisites.
-    map_power: "Full Dyson sphere: %s CWU/t"
-    map_progression: Space research
-    map_radius: "Star distance: %s AU"
+    map_power: "Full Dyson Sphere: %s CWU/t"
+    map_progression: Space Research
+    map_radius: "Star Distance: %s AU"
     map_research_complete: ✓ %s
     map_research_pending: ○ %s
     map_ring: Sealed suit and charged Nano-Fiber or Quark-Matter Suit Chestplate (25.6 EU/t)
     map_seal: Carry a sealed suit and oxygen.
     map_solar_suit: Sealed suit and charged Quark-Matter Suit Chestplate (102.4 EU/t)
     map_survey: "Survey: circuit %s · Tier %s drive"
-    map_team: "Team surveys: %s/%s"
+    map_team: "Team Surveys: %s/%s"
     module: "Requires: %s"
     no_collection: No collection recipe for this drone and circuit
     no_gas: No orbital gas recipes
     no_link: Check team ownership, power, matching X/Z coordinates and landing clearance
     probe_sky: Requires a clear 9×9 sky above the receiver in orbit
-    processor: "%s CWU/t · %s–%s EU/t · Needs %s cooling"
-    station: Modules %s/%s · Environment %s · Dock %s · Ready %s
+    processor: "§7Computation: §f%s CWU/t§7 · Energy Use: §f%s–%s EU/t§7 · Cooling Required: §f%s"
+    station: "Modules: %s/%s · Environment: %s · Dock: %s · Ready: %s"
     survey: "%s (tier %s) · Survey with circuit %s"
     survey_help: Use a Planet Scan Satellite, a blank chip, a matching drive and fuel in the Satellite Control Center. Scan the chip in your team's scanner, then fit the drive to your rocket.
     unknown: "%s (tier %s) · Undiscovered"
@@ -730,16 +747,16 @@ gtoceum_core:
     parent: "Requires: %s"
     parents_pending: Complete the highlighted prerequisites
     points_pending: Submit missing research points
-    work: Base work %s CWU · after scanning %s CWU
+    work: "Base Work: %s CWU · After Scanning: %s CWU"
     record: Record this recipe on %s, then insert it into a data hatch
     command: Open /gto_research tree %s for team progress
     search: Search name or ID
     no_match: No matches
     compute_pending: Can compute now. Points still needed.
-    all: All technologies
-    cancel: Cancel job
+    all: All Technologies
+    cancel: Cancel Job
     carrier: "Carrier: %s"
-    details: Details and recipes
+    details: Details and Recipes
     done: Unlocked
     locked: Requirements pending
     no_center: No team data center
@@ -784,6 +801,17 @@ item:
     rocket_drive_8: Interstellar Drive (Tier 8)
     sulfur_creeper_sample: Sulfur Creeper Sample
     thermal_radiation_shield: Thermal and Radiation Shield
+  stellaris:
+    mars_red_canyon_stone: Mars Red Canyon Stone
+    mars_red_cliff_stone: Mars Red Cliff Stone
+    mars_red_stone_bricks_pillar: Mars Red Stone Brick Pillar
+    mars_regolith: Mars Regolith
+    mars_regolith_bricks: Mars Regolith Bricks
+    mars_sand: Mars Sand
+    mars_stone: Mars Stone
+    mars_stone_iron_ore: Mars Iron Ore
+    mars_weathered_sand: Weathered Mars Sand
+    mars_weathered_stone: Weathered Mars Stone
 
 key:
   ae2:
@@ -806,25 +834,25 @@ advancement:
         title: GregTech™ Standard Issue
         description: Get a crafting table to receive a crafting terminal and a portable item cell. Install cells in the five slots on the right.
       leather:
-        title: Extra pockets
+        title: Extra Pockets
         description: Carry four leather in one stack to receive another item cell.
       bronze:
-        title: Bronze Age supplies
+        title: Bronze Age Supplies
         description: Obtain a bronze ingot to receive an item cell.
       steam:
-        title: Steam logistics
+        title: Steam Logistics
         description: Obtain a low-pressure steam machine or boiler to receive a portable fluid cell.
       multiblock:
-        title: Construction supplies
+        title: Construction Supplies
         description: Obtain a brick kiln or primitive blast furnace controller to receive an item cell.
 
 config:
   jade:
     plugin_gtoceum_core:
-      block_properties: Block hardness and blast resistance
-      wireless_stock: ME stock through a wireless terminal
-      network_diagnostics: ME storage mounts and device timing
-      machine_readings: Odyssey machine and ME power readings
+      block_properties: Block Hardness and Blast Resistance
+      wireless_stock: ME Stock Through a Wireless Terminal
+      network_diagnostics: ME Storage Mounts and Device Timing
+      machine_readings: Odyssey Machine and ME Power Readings
 
 apothic_attributes:
   subtitle:

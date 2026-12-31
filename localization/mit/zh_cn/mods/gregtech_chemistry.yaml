@@ -24,54 +24,54 @@ death:
         player: "%1$s被%2$s逼入烈焰之炽焱"
 gregtech_chemistry:
   catalyst:
-    1: 普通输入总线会消耗整个催化剂。
-    2: 催化剂仓每批次消耗催化剂 1 点耐久度
-    3: 催化剂样板总成不会消耗催化剂。
+    1: §7普通输入总线会消耗整个催化剂
+    2: §7催化剂仓每批次消耗催化剂 1 点耐久度
+    3: §7催化剂样板总成不会消耗催化剂
   exchange:
     output: 冷却剂 + 一种蒸汽
     reset: 停机后需要重新预热。已开始的批次仍产出原定品级的蒸汽。
-    start: 预热期间 · %s mB %s
-    warm: 连续运行 %s 秒后 · %s mB %s
+    start: 预热期间：%s mB %s
+    warm: 连续运行 %s 秒后：%s mB %s
   hatch:
-    catalyst: 每批次每种所需催化剂仅消耗 1 点耐久度，不受并行数影响
-    dedicated: 同时只能连接一台控制器。
+    catalyst: §7每批次每种所需催化剂仅消耗 1 点耐久度，不受并行数影响
+    dedicated: §7同时只能连接一台控制器
   ions:
-    ANIMIUM: 灵铵离子 (−1)
+    ANIMIUM: 灵铵离子 (-1)
     BERYLLIUM: Be²⁺
     CHLORIDE: Cl⁻
     CUPRIC: Cu²⁺
     GOLD_CHLORIDE: AuCl₄⁻
     RHODIUM: Rh³⁺
     SODIUM: Na⁺
-    SUPERCRITICAL_OXYGEN: 超临界氧离子 (−2)
+    SUPERCRITICAL_OXYGEN: 超临界氧离子 (-2)
     TITANIUM3: Ti³⁺
-    electrolyte: 电解质 %s
+    electrolyte: 电解质：%s
     produced: 生成 %s × %s
     required: 消耗 %s × %s
   machine:
-    compact_gas_compressor: 每批压缩 250 mB 气体。LV 可压缩氮气，MV 增加氧气，HV 增加氢气、氦气、氖气、氩气和氪气。
-    evaporator: 浓缩溶液并回收蒸馏水。将晶浆送入压滤机。
-    filter_press: 分离浆液中的固体。晶浆压滤后的母液可送回蒸发器。
-    retort: 加热碳酸盐粉末释放二氧化碳。降温加压后可将气体和氧化物送回反应。
+    compact_gas_compressor: §7每批压缩 250 mB 气体。LV 可压缩氮气，MV 增加氧气，HV 增加氢气、氦气、氖气、氩气和氪气。
+    evaporator: §7浓缩溶液并回收蒸馏水。将晶浆送入压滤机。
+    filter_press: §7分离浆液中的固体。晶浆压滤后的母液可送回蒸发器。
+    retort: §7加热碳酸盐粉末释放二氧化碳。降温加压后可将气体和氧化物送回反应。
   membrane:
-    duration: 耗时乘数：%s
-    energy: 耗能乘数：%s
+    duration: §7耗时乘数：%sx
+    energy: §7耗能乘数：%sx
   reactor:
-    current: 当前批次 · %s K · %s kPa
+    current: 当前批次：%s K · %s kPa
     defaults: 自动调节温度和压力
     either: 大型反应釜 · 钢或聚四氟乙烯
     empty: 提供原料或锁定配方后可查看工况。
-    fastest: 最快 · %s K · %s kPa
+    fastest: 最快：%s K · %s kPa
     fixed: 此配方的工况固定。设定值已保留。
-    forward: 下批 · 正向 · %s K · %s kPa
+    forward: 下批（正向）：%s K · %s kPa
     hint: 输入 0 即可让对应参数自动调节。更改从下一批生效。此处显示超频前的耗时和功率。
-    lined: 聚四氟乙烯 · %s K · %s kPa · 无损超频
+    lined: 聚四氟乙烯：%s K · %s kPa · 无损超频
     needs_lining: 外壳需全部使用聚四氟乙烯化学惰性机械方块，中心需使用聚四氟乙烯管道方块。
     pipe: 中心管道仍为钢制。
     pressure: 绝对压力（kPa）
     ptfe: 大型反应釜 · 需要聚四氟乙烯
-    reverse: 下批 · 逆向 · %s K · %s kPa
-    steel: 钢制 · %s K · %s kPa · 最多 4 并行
+    reverse: 下批（逆向）：%s K · %s kPa
+    steel: 钢制：%s K · %s kPa · 最多 4 并行
     temperature: 温度（K）
     title: 反应釜工况
     walls: 剩余钢制外壳：%s
@@ -88,7 +88,7 @@ gregtech_chemistry:
     low_pressure: 压力过低
     pressure: 下一批的绝对压力（%s–%s kPa）。降低压力有利于分解，提高压力有利于碳酸化。
     preview: 基础消耗：%s 刻 · %s EU/t
-    rating: 加热器上限：%s K · 绝对压力：%s–%s kPa
+    rating: §7加热器上限：§f%s K§7 · 绝对压力：§f%s–%s kPa
     temperature: 下一批的温度（%s–%s K）。升温可提高速度，同时增加功率消耗。
     vacuum: 下一批的绝对压力（%s–%s kPa）。降低压力可加快蒸发。
     window: "%s–%s K · %s–%s kPa"

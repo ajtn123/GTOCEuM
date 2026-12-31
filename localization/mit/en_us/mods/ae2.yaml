@@ -1,4 +1,220 @@
 # SPDX-License-Identifier: MIT
+ae2:
+  configuration:
+    recipeViewers: Recipe Viewers
+    disableColoredCableRecipesInRecipeViewer: Hide Colored Cable Recipes
+    enableFacadesInRecipeViewer:
+      _value: Show Facades
+      tooltip: Shows facades in the item list of REI, JEI and EMI
+    enableFacadeRecipesInRecipeViewer:
+      _value: Show Facade Recipes
+      tooltip: Shows the facade recipes of supported blocks in REI, JEI and EMI
+    provideNetworkInventoryToEmi:
+      _value: Share Network Inventory with EMI
+      tooltip: Gives EMI the whole inventory of the network. This can cause performance problems.
+    client: Display
+    enableEffects: Show Particle Effects
+    useTerminalUseLargeFont: Large Font for Amounts
+    useColoredCraftingStatus:
+      _value: Color the Crafting Status
+      tooltip: Marks items in the crafting status green while they are being crafted and yellow while they wait
+    powerUnit:
+      _value: Power Unit
+      tooltip: Unit of energy in AE2's screens
+    showDebugGuiOverlays:
+      _value: Show Debug Overlays
+      tooltip: Shows information for debugging on AE2's screens
+    showPlacementPreview:
+      _value: Show Placement Preview
+      tooltip: Shows parts and facades in the world before you place them
+    notifyForFinishedCraftingJobs:
+      _value: Notify About Finished Jobs
+      tooltip: Shows a notification when a long crafting job finishes
+    terminals: Terminals
+    terminalStyle: Terminal Style
+    pinAutoCraftedItems:
+      _value: Pin Auto-Crafted Items
+      tooltip: Keeps the items that you had crafted at the top of the terminal
+    clearGridOnClose:
+      _value: Clear Grid on Close
+      tooltip: Clears the crafting or encoding grid when you close the terminal
+    terminalMargin:
+      _value: Terminal Margin
+      tooltip: Space that a terminal leaves free above and below it, such as for the centered search bar of a recipe viewer
+    search: Search
+    searchModNameInTooltips:
+      _value: Search Mod Names in Tooltips
+      tooltip: Includes the name of the mod when you search in tooltips
+    useExternalSearch:
+      _value: Use External Search
+      tooltip: Uses the search of REI or JEI in place of AE2's own
+    clearExternalSearchOnOpen:
+      _value: Clear External Search on Open
+      tooltip: Clears the external search when you open a terminal
+    syncWithExternalSearch:
+      _value: Sync with External Search
+      tooltip: Keeps the search of the terminal and that of REI or JEI the same while a terminal is open
+    rememberLastSearch:
+      _value: Remember Last Search
+      tooltip: Restores your last search when you open a terminal
+    autoFocusSearch:
+      _value: Auto-Focus Search
+      tooltip: Selects the search field when you open a terminal
+    tooltips: Tooltips
+    showCellUpgrades:
+      _value: Show Installed Upgrades
+      tooltip: Shows the installed upgrades in the tooltips of storage cells, color applicators and matter cannons
+    showCellContent:
+      _value: Show Contents
+      tooltip: Shows a preview of the contents in the tooltips of storage cells, color applicators and matter cannons
+    maxCellContentShown:
+      _value: Max Contents Shown
+      tooltip: How many kinds of contents these tooltips show at most
+    general: General
+    unsupportedDeveloperTools: Developer Tools (Unsupported)
+    matterCannonBlockDamage:
+      _value: Matter Cannons Break Blocks
+      tooltip: Lets matter cannons break blocks
+    tinyTntBlockDamage:
+      _value: Tiny TNT Breaks Blocks
+      tooltip: Lets Tiny TNT break blocks
+    channels:
+      _value: Channels
+      tooltip: How many channels cables carry
+      infinite: Infinite
+      default: Default
+      x2: "2x"
+      x3: "3x"
+      x4: "4x"
+    spatialAnchorEnableRandomTicks:
+      _value: Random Ticks at Spatial Anchors
+      tooltip: Keeps random ticks and mob spawning going in chunks that a Spatial Anchor loads
+    automation: Automation
+    formationPlaneEntityLimit:
+      _value: Formation Plane Entity Limit
+      tooltip: A Formation Plane drops no more items once this many entities are within 8 blocks
+    craftingCPU: Crafting CPUs
+    craftingCalculationTimePerTick:
+      _value: Planning Time per Tick (ms)
+      tooltip: Time in each tick for planning crafting jobs. All jobs in a dimension share it.
+    crafting: Crafting
+    growthAccelerator:
+      _value: Growth Accelerator Interval
+      tooltip: Ticks between two steps of a Growth Accelerator
+    annihilationPlaneSkyDustGeneration:
+      _value: Annihilation Plane Sky Stone Dust
+      tooltip: A powered Annihilation Plane that faces up at the maximum build height makes 1 Sky Stone Dust every 10 seconds
+    spatialio:
+      _value: Spatial I/O
+      tooltip: Energy that a transfer needs
+    spatialPowerMultiplier:
+      _value: Energy per Block (AE)
+      tooltip: Energy for each block of volume when all Spatial Pylons are in place
+    spatialPowerExponent:
+      _value: Energy Use Exponent
+      tooltip: The more Spatial Pylons are missing, the closer the exponent of the energy use gets from 1 to this value
+    logging: Logging
+    blockUpdateLog: Log Block Updates
+    craftingLog: Log Crafting
+    debugLog: Log Debug Messages
+    gridLog: Log Networks
+    chunkLoggerTrace:
+      _value: Log Chunk Loading Stack Traces
+      tooltip: Adds stack traces to the log of the debug command for chunk loading
+    battery:
+      _value: Charging and Batteries
+      tooltip: Speed of the Charger, and the capacity of items in AE
+    chargerChargeRate:
+      _value: Charger Speed
+      tooltip: Multiplier for the charging speed of items in the Charger. With 2 they charge twice as fast, with 0.5 half as fast.
+    wirelessTerminal: Wireless Terminal
+    chargedStaff: Charged Staff
+    entropyManipulator: Entropy Manipulator
+    portableCell: Portable Cells
+    colorApplicator: Color Applicator
+    matterCannon: Matter Cannon
+    worldGen: World Generation
+    spawnPressesInMeteorites:
+      _value: Mysterious Cubes in Meteorites
+      tooltip: Puts a Mysterious Cube, which drops the Inscriber Presses, into meteorites
+    spawnFlawlessOnly:
+      _value: Only Flawless Budding Quartz
+      tooltip: Meteorites contain Flawless Budding Certus Quartz in place of lower grades and plain blocks
+    wireless: Wireless Access Points
+    wirelessBaseCost:
+      _value: Base Energy Use (AE/t)
+      tooltip: Energy use = base + multiplier × boosters^(1 + boosters / divisor)
+    wirelessCostMultiplier: Booster Energy Use Multiplier
+    wirelessHighWirelessCount:
+      _value: Booster Energy Use Divisor
+      tooltip: The divisor in the formula of the energy use. A lower value makes many boosters more expensive.
+    wirelessBaseRange:
+      _value: Base Range (Blocks)
+      tooltip: Range = base + multiplier × boosters^exponent
+    wirelessBoosterRangeMultiplier: Booster Range Multiplier
+    wirelessBoosterExp: Booster Range Exponent
+    wirelessTerminalDrainMultiplier:
+      _value: Terminal Energy Use (AE/t per Block)
+      tooltip: A wireless terminal uses this much energy for each block of distance to the access point
+    powerRatios: Energy
+    forgeEnergy: AE per FE
+    usageMultiplier: Energy Use Multiplier
+    gridEnergyStoragePerNode:
+      _value: Network Buffer per Node (AE)
+      tooltip: Energy that a network stores by itself for each cable and device in it
+    crystalResonanceGeneratorRate:
+      _value: Crystal Resonance Generator (AE/t)
+      tooltip: Energy that a Crystal Resonance Generator makes
+    p2pTunnelEnergyTax:
+      _value: Cost of Energy P2P Tunnels
+      tooltip: Energy use as a fraction of the energy that the tunnel carries. 0.025 is 2.5%.
+    p2pTunnelTransportTax:
+      _value: Cost of Other P2P Tunnels (AE)
+      tooltip: Energy for each item or 125 mB of fluid that the tunnel carries
+    condenser:
+      _value: Matter Condenser
+      tooltip: How many items an output needs. 125 mB of fluid count as one item.
+    matterBalls: Matter Ball
+    singularity: Singularity
+    tickRates:
+      _value: Tick Rates
+      tooltip: Shortest and longest time between two updates of a device, in ticks. Most devices also sleep while they have nothing to do. Change with care, because other values are not tested.
+    vibrationChamber:
+      _value: Vibration Chamber
+      tooltip: Settings of the Vibration Chamber
+    baseEnergyPerFuelTick:
+      _value: Energy per Tick of Fuel (AE)
+      tooltip: Energy for each tick that the fuel burns. Coal burns for 1600 ticks, a block of coal for 16000 and a lava bucket for 20000.
+    minEnergyPerGameTick:
+      _value: Min Output (AE/t)
+      tooltip: The chamber slows down to this output when its energy is not needed
+    baseMaxEnergyPerGameTick:
+      _value: Max Output (AE/t)
+      tooltip: The chamber speeds up to this output when all its energy is used
+    InterfaceMin: "Interface: Min"
+    InterfaceMax: "Interface: Max"
+    ImportBusMin: "Import Bus: Min"
+    ImportBusMax: "Import Bus: Max"
+    ExportBusMin: "Export Bus: Min"
+    ExportBusMax: "Export Bus: Max"
+    AnnihilationPlaneMin: "Annihilation Plane: Min"
+    AnnihilationPlaneMax: "Annihilation Plane: Max"
+    METunnelMin: "ME P2P Tunnel: Min"
+    METunnelMax: "ME P2P Tunnel: Max"
+    InscriberMin: "Inscriber: Min"
+    InscriberMax: "Inscriber: Max"
+    ChargerMin: "Charger: Min"
+    ChargerMax: "Charger: Max"
+    IOPortMin: "IO Port: Min"
+    IOPortMax: "IO Port: Max"
+    VibrationChamberMin: "Vibration Chamber: Min"
+    VibrationChamberMax: "Vibration Chamber: Max"
+    StorageBusMin: "Storage Bus: Min"
+    StorageBusMax: "Storage Bus: Max"
+    ItemTunnelMin: "Item P2P Tunnel: Min"
+    ItemTunnelMax: "Item P2P Tunnel: Max"
+    LightTunnelMin: "Light P2P Tunnel: Min"
+    LightTunnelMax: "Light P2P Tunnel: Max"
 dimension:
   minecraft:
     overworld: Overworld
@@ -7,11 +223,12 @@ dimension:
 gui:
   ae2:
     Colon: ": "
-    CraftingCycle: "Crafting cycle (click an ID to copy): %s"
+    Craft: Craft
+    CraftingCycle: "Crafting Cycle (click an ID to copy): %s"
     FacilityTitle: Facilities
     FacilityActive: Working or busy
     FacilityStatus: "Activity: %s"
-    FacilityJobs: "Crafting jobs: %s"
+    FacilityJobs: "Crafting Jobs: %s"
     FacilityHasJobs: With jobs
     FacilityNoJobs: Without jobs
     FacilityFlow: "Transfers: %s"
@@ -20,7 +237,7 @@ gui:
     FacilityBoth: Both directions
     FacilityFreeze: Save visible facilities
     FacilityReset: Clear filters
-    FacilityRate: "Last 10 seconds: %s"
+    FacilityRate: "Last 10 Seconds: %s"
     FacilityOpen: Click to open controls
     FacilityLocate: Right-click to locate
     FacilityFilter: Click to filter by this resource
@@ -28,6 +245,7 @@ gui:
     FacilityScroll: Shift + scroll to see more resources
     FacilityEmpty: No matching facilities
     FacilityViewLimit: Narrow the list to %s facilities or fewer
+    Parentheses: " (%s)"
     units:
       eu: EU
     FacilityAll: All

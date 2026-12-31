@@ -13,8 +13,8 @@ gtoceum_core:
     mining_cooldown: The team's next ore shipment is available in %s seconds
     mining_limit: One ore shipment per team every five minutes across all elevators
   mining:
-    title: Mine planning
-    header: "%s · Mine planning"
+    title: Mine Planning
+    header: "%s · Mine Planning"
     open: Right-click the controller with a compass to plan and start a mine
     tool: Sneak-right-click the terrain with a compass to mark the first layer
     remote_tip: Mark a site. For other dimensions, supply matching Dimension Data in an input bus.
@@ -22,41 +22,41 @@ gtoceum_core:
     regional_tip: ZPM · 8 sites · 2 heads · 25 mB/t drilling fluid per head
     planet_tip: UHV · 24 sites · 4 heads · No drilling fluid
     deep_tip: Sinks a shaft and cuts galleries to actual ore.
-    satellite_tip: ZPM · Right-click with a compass, with a planet data chip or Dimension Data in your off hand, to locate large deposits
+    satellite_tip: ZPM · Right-click with a compass, with a Planet Data Chip or Dimension Data in your off hand, to locate large deposits
     form: Form the multiblock first.
     marked: Marked %s. Mark the same spot again to clear it.
     unmarked: Mine marker cleared.
     new: New
-    pit: Open pit
+    pit: Open Pit
     shaft: Shaft
     raise: Raise
-    use_mark: Marked site
-    front: In front of controller
-    beneath: On the drill axis
+    use_mark: Marked Site
+    front: In Front of Controller
+    beneath: On the Drill Axis
     need_mark: Sneak-right-click the first block of the site with a compass
     pit_hint: The near rim starts two blocks in front of the rig.
     shaft_hint: A central shaft connects galleries on each level.
     pit_unlock: MV and higher can also excavate open pits.
-    plan: Review plan
+    plan: Review Plan
     plan_hint: Save this footprint. Start the excavation separately after reviewing it.
     preview_rate: Up to %s blocks/t per head. Review before starting.
     help: Controls
     help_text: Sneak-right-click the middle block of the top layer with a compass to mark it. Right-click the miner with the compass to plan. Set the radius, depth and ore limit. For backfill, place a container of blocks against the selected side of the controller.
     radius: Radius
     depth: Depth
-    quota: Ore limit
-    limit: Max %s  ·  Width %s
+    quota: Ore Limit
+    limit: "Max: %s · Width: %s"
     depth_limit: Max %s layers
     unlimited: 0 for unlimited
-    supply: Feed · %s
+    supply: "Feed: %s"
     up: Top
     down: Bottom
     north: North
     south: South
     west: West
     east: East
-    auto: Backfill when done
-    leave: Leave open
+    auto: Backfill When Done
+    leave: Leave Open
     feed_hint: Place a container of blocks against the feed side.
     section: Profile
     report: Report
@@ -65,29 +65,29 @@ gtoceum_core:
     pause: Pause
     resume: Resume
     backfill: Backfill
-    fill_now: End cut
-    fill_warning: Backfilling ends this cut. Press End cut to confirm.
+    fill_now: End Cut
+    fill_warning: Backfilling ends this cut. Press "End Cut" to confirm.
     fill_hint: Ends excavation and fills only the cells this pit removed, from the bottom up. Uses one supplied block per placement.
-    quota_set: Ore limit · %s
+    quota_set: "Ore Limit: %s"
     quota_hint: Pause after this many ore blocks. Click to cycle the remaining allowance.
-    priority: Move first
+    priority: Move First
     outline: Outline
-    remove: Forget site
-    confirm: Confirm deletion
+    remove: Forget Site
+    confirm: Confirm Deletion
     forget_hint: Forgetting a site deletes its cut record. The rig can no longer backfill that pit.
     refresh: Refresh
     size: "%s · %s wide × %s deep"
     bounds: X %s to %s · Z %s to %s
-    bottom: Ends at Y %s · %s cells
-    original: At formation · ~%s ore
-    yields: "%s ore · %s spoil"
-    holes: "%s filled · %s open"
+    bottom: "Ends at Y %s · Cells: %s"
+    original: "Ore at Formation: ~%s"
+    yields: "Ore: %s · Spoil: %s"
+    holes: "Filled: %s · Open: %s"
     head: Head at %s, %s, %s
-    estimate: Sample · %s ore · %s rock
-    sample: Core sample
-    scanning: Surveying · %s%%
-    sample_hint: Snapshot · excludes collectibles
-    all_depths: All layers
+    estimate: "Sample · Ore: %s · Rock: %s"
+    sample: Core Sample
+    scanning: "Surveying: %s%%"
+    sample_hint: Snapshot · Excludes collectibles
+    all_depths: All Layers
     slice: Slice %s/8
     ready: Ready. Start cuts terrain and exports the spoil.
     dig: Excavating
@@ -96,7 +96,7 @@ gtoceum_core:
     exhausted: Excavation complete
     restored: Backfill complete
     satellite_tier: Use a formed, enabled Satellite Control Center at ZPM or higher.
-    satellite_proof: Hold a planet data chip or Dimension Data in your off hand, or leave it empty for this dimension
+    satellite_proof: Hold a Planet Data Chip or Dimension Data in your off hand, or leave it empty for this dimension
     leads: Potential deposits in %s. Survey on site to verify.
     lead: "%s · %s near %s"
     no_leads: No nearby large deposits predicted.

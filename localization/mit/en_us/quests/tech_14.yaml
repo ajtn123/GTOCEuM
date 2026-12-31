@@ -54,7 +54,7 @@ quests:
       title: Blueprints in obsidian
       quest_desc:
         - OpV recipes for the assembly line are written on Obsidian Matrices. Each recipe needs a matrix of its own, a written one can't be wiped, and only a Data Bank reads them. Start with the motor.
-        - The Assembler Module builds them at 62914560 EU/t once the lift has its MK IV power module. Apart from obsidian it takes dark matter, proto matter, a stabilized wormhole, a High Calculation Workstation MK V, a spinorial memory system and a nuclear clock.
+        - The Assembler Module builds them at 62914560 EU/t once the lift has its MK IV power module. Apart from obsidian it takes dark matter, proto matter, a stabilized wormhole, a High Calculation Workstation MK V, a Relativistic Spinorial Memory System and a nuclear clock.
     AE1004:
       quest_desc:
         - Vibramantium parts, a long attuned tengam rod, 256 fine starmetal wires, two crystal matrix cables and 2304 mB each of celestial tungsten and super mutated solder.
@@ -101,7 +101,7 @@ quests:
       title: Higher dimensions
       quest_desc:
         - Lined with Uruium Coil Blocks, it runs different Stellar Forge recipes side by side, as many as its parallel hatch allows, and plasma recipes up to 32000 K. Never mix coil types.
-        - 8000 material points and a scan of a Stellar Forge leave 26214394 CWU. The build takes 16 super blast smelters, 32 UIV circuits, 16 UIV field generators, 16 uruium swarms and an Extremely MAX Battery.
+        - 8000 material points and a scan of a Stellar Forge leave 26214394 CWU. The build takes 16 Super Blast Smelters, 32 UIV circuits, 16 UIV field generators, 16 uruium swarms and an Extremely MAX Battery.
     AE1014:
       title: Supracausal processors
       quest_desc:
@@ -116,7 +116,7 @@ quests:
       title: Epic Scanner IV
       quest_desc:
         - Four OpV circuits with a UXV hull, emitter and sensor.
-        - The last Sample Crystal stores 4294967296 bytes. It takes three components and a UXV field generator, and every component uses 16 femtoscale power ICs, 32 cosmic RAM chips and 64 each of exotic chips and exotic RAM chips.
+        - The last sample crystal stores 4294967296 bytes. It takes three components and a UXV field generator, and every component uses 16 femtoscale power ICs, 32 cosmic RAM chips and 64 each of exotic chips and exotic RAM chips.
     AE1017:
       title: 16 A of MAX
       quest_desc:
@@ -140,7 +140,7 @@ quests:
     AE101A:
       quest_desc:
         - With a MK V power module on the lift, use circuit 8 and four OpV motors in the Assembler Module to build the Planetary Mining Network.
-        - Queue up to 24 compass-marked sites. Keep matching Dimension Data in an item input bus for each destination outside this dimension. Survey each site and press Start. The network excavates real blocks without drilling fluid. Connect an ME Output Bus and leave room for the rock.
+        - Queue up to 24 compass-marked sites. Keep matching Dimension Data in an item input bus for each destination outside this dimension. Survey each site and press "Start". The network excavates real blocks without drilling fluid. Connect an ME output bus and leave room for the rock.
     AE101B:
       title: Road of Heaven
       quest_desc:

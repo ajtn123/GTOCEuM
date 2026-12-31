@@ -71,7 +71,7 @@ quests:
         - The axe takes two flint, a plant fiber and a stick.
 ```
 
-Under `gtoceum_tooltips`, a key without a text leaves out that line of GTOCore's. `_templates` holds the patterns that `port-lang` applies to GTOCore's names.
+Under `gtoceum_tooltips`, a key without a text leaves out that line of GTOCore's. `_templates` holds the words that `port-lang` replaces in GTOCore's names of wireless machines.
 
 ## Style
 
@@ -85,17 +85,21 @@ All texts of the pack follow one style, also those in the language files of the 
 - **Colors:** The voltage tier and the amperes in a name get GregTech's colors, so write `LV` without a code. A line that goes back to gray after a highlight is gray from its start, and a color goes on after a value.
 - **Spaces in Chinese:** Texts have a space between Chinese and Latin letters or numbers, `每 20 刻`. Names have none, `ME接口`, as in the game itself. A `%s` that stands for a name keeps the spaces you write.
 - **Punctuation:** Chinese gets full-width marks outside formulas. Quotes are `"…"` in English and `“…”` in Chinese, and `...` becomes an ellipsis. One sentence ends without a period, several all have one. Quests and the books of Ars Nouveau keep the periods you write.
-- **English names** get capitals for acronyms, small words in lower case, and hyphens in `Uranium-235`, `High-Pressure Steam` and `Rhodium-Plated Palladium`.
+- **English names** get capitals for acronyms, small words in lower case, and hyphens in `Uranium-235`, `High-Pressure Steam`, `Self-Healing Adhesive` and `Rhodium-Plated Palladium`.
 
 ### To follow when writing
 
 - A color code does not reach a value. In `§aHolds %s EU` the value has the color of the whole line, white in a tooltip. Set another one in the code.
 - Give a value its unit in the text, not in the code, and format numbers with `FormattingUtil.formatNumbers`. Raw numbers show without separators.
 - Rates are per tick: `EU/t`, `mB/t`. Only the throughput of items is `/s`. A tick is 刻 in Chinese. Other units stay Latin there, but durations are 天, 小时, 分钟 and 秒.
-- Write `x4` for a multiplier in a status line and `4x` in a sentence. Formulas have spaces, `(1 + tier) × 2`, and look the same in both languages.
-- A line of short facts is joined with ` · `. A dash in a sentence is ` — ` in English and `——` in Chinese.
+- A multiplier is `4x` everywhere, never `x4`. Chinese sentences use 倍. Formulas have spaces, `(1 + tier) × 2`, and look the same in both languages.
+- A line of short facts is joined with ` · `. Put the label of a count first, `Jobs: 1`, so that no plural follows a 1. A dash in a sentence is ` — ` in English and `——` in Chinese.
+- English titles, buttons and labels right before a value are in title case, `Mine Planning`, `Energy Use: %s EU/t`. Messages, sentences and labels before a sentence are not, `Requires completed quest: %s`.
+- A switch reads `Label: On` and `Label: Off`, `标签：开启` and `标签：关闭`. Enabled is green and disabled is red.
+- Description lines in tooltips are gray, so start them with `§7`. Their values are white or have a color with a meaning, `§7Stores up to §f%s EU`. Lines that also appear in books or on blocks get the gray in the code.
 - Tooltips: `Hold Shift` for keys, `Right-click` and `Sneak-right-click` for actions, 右击 and 潜行右击 in Chinese.
-- In sentences, materials and general parts are lower case, such as steel and input hatches. Blocks with a name of their own keep their capitals.
+- In sentences, materials, tools and general parts are lower case, such as steel, a screwdriver and input hatches. Blocks and items with a name of their own keep their capitals.
+- The name of a button stands in quotes: `Press "Start"`, `点击“开始”`.
 - Show the name of a world, never its ID: `dimension.<mod ID>.<world>`.
 
 ### Terms

@@ -352,7 +352,7 @@ public final class MinesweeperMachine extends GameMachine {
         section.text(text(name));
         for (int sign = 1; sign >= -1; sign -= 2) for (int step : steps) {
             int by = sign * step;
-            section.button(Component.literal((sign > 0 ? "+" : "−") + step), () -> change.accept(by));
+            section.button(Component.literal((sign > 0 ? "+" : "-") + step), () -> change.accept(by));
         }
     }
 
