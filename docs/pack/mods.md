@@ -76,6 +76,7 @@ Core removes the recipe of its Dimension Changer, which would lead to the End wi
 ## Client mods
 
 - **Sound Control & Manager:** search, preview and adjust sounds. Its key O is also used by Iris and Sky Aesthetics. Keep the NeoForge pin, because CurseForge's file 8161803 is for Fabric.
+- **I18nUpdateMod:** on a Chinese operating system, it downloads the Chinese texts that other mods lack from the community project CFPAOrg and enables them as a resource pack. The mods in `mods/` bring their own, except the guide of AE2. See its [settings](configuration.md#i18nupdatemod).
 - **Toast Control:** hides popups of advancements, recipes and tutorials.
 - **Particle Muter:** open it from the mod list, or bind a key.
 - **Invisible Armor Model:** a resource pack that hides vanilla armor, off by default. Its license does not allow redistribution, so the exports only link to it.

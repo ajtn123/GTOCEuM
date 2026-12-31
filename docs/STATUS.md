@@ -29,7 +29,8 @@ GTOCEuM is in development. The [survival audit](progression/survival.md) covers 
 | Area | Work |
 | --- | --- |
 | Playing | Play the [survival route](progression/survival.md) and all quest chapters by hand, with the layout of the quest book and the hard Guardian of Gaia. |
-| Looks | Check [four states on 501 machine fronts](pack/rendering.md#reading-a-controller), the remaining [recipe panels](core/recipes.md#recipe-viewer), machine sounds, newest parts, machine effects, magic blocks and resonance machines with and without Photon. Check the [Chemistry windows](pack/rendering.md#chemistry-windows) with Photon and review Far Orbits' skies. Translate what is still untranslated. |
+| Looks | Check [four states on 501 machine fronts](pack/rendering.md#reading-a-controller), the remaining [recipe panels](core/recipes.md#recipe-viewer), machine sounds, newest parts, machine effects, magic blocks and resonance machines with and without Photon. Check the [Chemistry windows](pack/rendering.md#chemistry-windows) with Photon and review Far Orbits' skies. |
+| Translations | Core and the mods in `mods/` have all their Chinese texts, except the guide of AE2 (125 pages), which only [I18nUpdateMod](pack/configuration.md#i18nupdatemod) adds. Other mods still lack about 9,200 even with it, most of them in Rechiseled, Botania and Stellaris. |
 | Servers | Run longer tests with several teams, chunk unloading and many players. Add extraction to the two-player ME power and optical computation test. |
 | Factories | Build the [supply of the Eye of Harmony](progression/factory.md#sustained-load) for real, and measure late factories before changing their costs. |
 | Space | Try more seeds than the two tested ones. |

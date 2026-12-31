@@ -1,0 +1,4 @@
+{
+  "excludeMods": ["ars_nouveau"],
+  "onlyWhenChineseSystem": true
+}

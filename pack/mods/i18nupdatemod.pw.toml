@@ -1,0 +1,13 @@
+name = "I18nUpdateMod"
+filename = "I18nUpdateMod-3.8.0-all.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/PWERr14M/versions/EsMILcyc/I18nUpdateMod-3.8.0-all.jar"
+hash-format = "sha512"
+hash = "35c82c44d47008288dbf236e96522c12da5ebfae0e12c6af9be3c37efb5338bb59459b2d511dd17bcfd24f1ab40a6d81f175c06f47dea771d05b2d8be5772afd"
+
+[update]
+[update.modrinth]
+mod-id = "PWERr14M"
+version = "EsMILcyc"

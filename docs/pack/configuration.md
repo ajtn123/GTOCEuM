@@ -193,6 +193,17 @@ The [starter chapter](../../pack/config/ftbquests/quests/chapters/gregtech.json5
 
 Core uses the full JEI search row for text. The gear and its mouse shortcuts are removed. JEI's keyboard bindings and server permissions are unchanged. This layout change is independent of the resource pack.
 
+## I18nUpdateMod
+
+[Client settings](../../pack/config/i18nupdatemod.json)
+
+| Config | Default | Value | Why |
+| --- | --- | --- | --- |
+| `onlyWhenChineseSystem` | `false` | `true` | Without a Chinese operating system the mod does nothing and downloads nothing. |
+| `excludeMods` | Empty | `ars_nouveau` | [Our fork](../forks/ars-nouveau.md) has all its Chinese texts. The download would replace hundreds of them. |
+
+The mod reads the game version from the arguments of the launcher. `dev.ps1 play` passes none, so there it only logs a warning.
+
 ## Patchouli
 
 [Client settings](../../pack/config/patchouli-client.toml)

@@ -47,7 +47,9 @@ def loaded_mods(side, log, folder):
     """{mod ID: path} from NeoForge's list in the log, which names the chosen file of a mod that several JARs bundle."""
     text = (LOGS / f'{log}.log').read_text(errors='replace')
     mods = dict(re.findall(r'^ - ([\w.-]+) \(jar\(mods/(.+?)\)\)$', text, re.M))
-    others = {path.split(' > ')[0] for path in mods.values()} ^ {path.name for path in folder.glob('*.jar')}
+    early = set(re.findall(r'\]:  - mods/([^>\n]+\.jar)$', text, re.M))  # NeoForge starts these first. Some have no mod ID.
+    loaded = {path.split(' > ')[0] for path in mods.values()} | early
+    others = loaded ^ {path.name for path in folder.glob('*.jar')}
     if others or ' - gtoceum_core (composite(' not in text:
         raise ValueError(f'The log of the {side} does not match the staged pack. Run dev.ps1 verify-logins again: '
                          f'{sorted(others)}')
@@ -110,9 +112,12 @@ def section(side, log):
         return ', '.join(f'`{key}`' for key in sorted(keys)) or '—'
 
     title = side.title()
+    jars = {path.name for path in folder.glob('*.jar')}
+    unnamed = sorted(jars - {path.split(' > ')[0] for path in paths.values()})
     return ['', f'## {title} forest', '',
-            f'{len(list(folder.glob("*.jar")))} staged JARs · {len(names)} mod IDs including core · '
-            f'{sum(map(len, required.values()))} required links', '',
+            f'{len(jars)} staged JARs · {len(names)} mod IDs including core · '
+            f'{sum(map(len, required.values()))} required links'
+            + (f' · without a mod ID: {", ".join(f"`{jar}`" for jar in unnamed)}' if unnamed else ''), '',
             '```text', *tree(names, {key: required[key] | bundled[key] for key in names}, bundled), '```', '',
             f'## {title} lookup', '', '| Mod | ID | Required by | Optional integrations | Loaded from |',
             '| --- | --- | --- | --- | --- |',

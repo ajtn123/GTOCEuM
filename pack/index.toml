@@ -293,6 +293,10 @@ file = "config/gtceu.toml"
 hash = "e8bb1616d4bb46adcae6b16b532123cc1f60d5b9b20f75b3a69d540961e990eb"
 
 [[files]]
+file = "config/i18nupdatemod.json"
+hash = "d5c4e200c30cae4e98d7ad254a4a5b71859694dfe9827d7e92c52680c5b0ed40"
+
+[[files]]
 file = "config/invtweaks-client.toml"
 hash = "d4c790bc4f25504fd03ce477b8583eac8a2d23b282067c8a300590461322e9c0"
 
@@ -657,6 +661,11 @@ metafile = true
 [[files]]
 file = "mods/guideme.pw.toml"
 hash = "7ca46c6af31f1ec6cc8026081204b6f1fd757719ef5f0c8aec472817e31e49e0"
+metafile = true
+
+[[files]]
+file = "mods/i18nupdatemod.pw.toml"
+hash = "447bf170b5dc7e3f630366c677006944311ea9509fbebb818008658c92ef0d93"
 metafile = true
 
 [[files]]
