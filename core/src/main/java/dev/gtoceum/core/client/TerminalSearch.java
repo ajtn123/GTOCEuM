@@ -2,6 +2,7 @@
 package dev.gtoceum.core.client;
 
 import appeng.client.gui.me.search.ExtraNameSearch;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.neoforged.fml.ModList;
 
@@ -17,20 +18,25 @@ final class TerminalSearch {
     }
 
     static boolean contains(Component name, String term) {
-        return name.getString().toLowerCase(Locale.ROOT).contains(term) || matches(name, term);
+        return plain(name.getString()).toLowerCase(Locale.ROOT).contains(term) || matches(name, term);
     }
 
     private static boolean matches(Component name, String term) {
         if (PINYIN && phonetic(name.getString(), term)) return true;
         if (BILINGUAL) {
             String translated = SecondaryNames.translate(name);
-            return translated != null && (translated.toLowerCase(Locale.ROOT).contains(term)
+            return translated != null && (plain(translated).toLowerCase(Locale.ROOT).contains(term)
                     || PINYIN && phonetic(translated, term));
         }
         return false;
     }
 
     private static boolean phonetic(String name, String term) {
-        return me.towdium.jecharacters.utils.Match.contains(name, term);
+        return me.towdium.jecharacters.utils.Match.contains(plain(name), term);
+    }
+
+    /** Names can contain color codes, also inside words. Players type what they see. */
+    private static String plain(String name) {
+        return ChatFormatting.stripFormatting(name);
     }
 }

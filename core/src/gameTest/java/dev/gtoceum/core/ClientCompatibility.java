@@ -44,6 +44,8 @@ final class ClientCompatibility {
         if (other == null || !expected.equals(SecondaryNames.translate(nested))
                 || !appeng.client.gui.me.search.ExtraNameSearch.matches(nested, other.toLowerCase(java.util.Locale.ROOT)))
             throw new AssertionError("Nested secondary name " + SecondaryNames.translate(nested) + " vs " + expected);
+        if (!appeng.client.gui.me.search.ExtraNameSearch.matches(Component.literal("4A §5EV§r能源仓"), "ev能源仓"))
+            throw new AssertionError("Color codes hide a name from the terminal's search");
         var tip = new Tooltip();
         tip.add(diamond, JadeIds.CORE_OBJECT_NAME);
         SecondaryTitle.append(tip, null);
