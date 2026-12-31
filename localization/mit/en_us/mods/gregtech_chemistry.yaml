@@ -1,0 +1,117 @@
+# SPDX-License-Identifier: MIT
+block:
+  gregtech_chemistry:
+    astrum_liquidus: Astrum Liquidus
+    blue_liquid: Blue Liquid
+    electrochemical_cell: Electrochemical Cell
+    fluided_mana: Liquefied Mana
+    heated_reactor: Heated Chemical Reactor
+    hv_compact_gas_compressor: HV Compact Gas Compressor
+    hv_evaporator: HV Compact Evaporator
+    lv_compact_gas_compressor: LV Compact Gas Compressor
+    lv_evaporator: LV Compact Evaporator
+    lv_filter_press: LV Filter Press
+    lv_retort: LV Retort
+    mv_compact_gas_compressor: MV Compact Gas Compressor
+    mv_evaporator: MV Compact Evaporator
+    mv_filter_press: MV Filter Press
+    mv_retort: MV Retort
+    process_plant: Chemical Process Plant
+death:
+  attack:
+    gregtech_chemistry:
+      blazing_pyrotheum:
+        player: "%1$s was driven into blazing pyrotheum by %2$s"
+gregtech_chemistry:
+  catalyst:
+    1: An ordinary input bus consumes the catalyst.
+    2: A catalyst hatch spends one durability per use.
+    3: A catalyst pattern buffer keeps the catalyst intact.
+  exchange:
+    output: Coolant + one steam grade
+    reset: A stop resets warm-up. A cycle already in progress keeps its grade.
+    start: During warm-up · %s mB %s
+    warm: After %s s of continuous operation · %s mB %s
+  hatch:
+    catalyst: Each matching catalyst loses one durability per batch, regardless of parallel count.
+    dedicated: Connect to one controller at a time.
+  ions:
+    ANIMIUM: Animium (−1)
+    BERYLLIUM: Be²⁺
+    CHLORIDE: Cl⁻
+    CUPRIC: Cu²⁺
+    GOLD_CHLORIDE: AuCl₄⁻
+    RHODIUM: Rh³⁺
+    SODIUM: Na⁺
+    SUPERCRITICAL_OXYGEN: Supercritical oxygen (−2)
+    TITANIUM3: Ti³⁺
+    electrolyte: Electrolyte %s
+    produced: Produces %s × %s
+    required: Consumes %s × %s
+  machine:
+    compact_gas_compressor: Compresses 250 mB per batch. LV handles nitrogen, MV adds oxygen, HV adds hydrogen, helium, neon, argon and krypton.
+    evaporator: Concentrates solutions and collects distilled water. Send crystal slurry to a Filter Press.
+    filter_press: Separates solids from slurry. Return the liquid from crystal filtration to the Evaporator.
+    retort: Heat carbonate dust to release CO₂. Feed the gas and oxide back at lower heat and higher pressure.
+  membrane:
+    duration: Processing time × %s
+    energy: Power draw × %s
+  reactor:
+    current: Running · %s K · %s kPa
+    defaults: Automatic temperature and pressure
+    either: Large reactor · Steel or PTFE
+    empty: Supply ingredients or lock a recipe to see its settings.
+    fastest: Fastest · %s K · %s kPa
+    fixed: This recipe has fixed conditions. Your targets are saved.
+    forward: Next · Forward · %s K · %s kPa
+    hint: Set either value to 0 for automatic control. Changes apply to the next batch. Costs are shown before overclocking.
+    lined: PTFE · %s K · %s kPa · perfect overclock
+    needs_lining: Use Chemically Inert PTFE Machine Casings and a PTFE Pipe Casing in the center.
+    pipe: The center pipe is steel.
+    pressure: Pressure (kPa abs.)
+    ptfe: Large reactor · Requires PTFE
+    reverse: Next · Reverse · %s K · %s kPa
+    steel: Steel · %s K · %s kPa · up to 4 parallel
+    temperature: Temperature (K)
+    title: Reactor settings
+    walls: Steel wall casings left · %s
+  thermal_tower:
+    baths: Keep at least 1000 mB in each heat hatch and the lower bath at 400 K or hotter.
+  vessel:
+    cold: Too cold
+    fastest: "%s fastest at %s K and %s kPa"
+    high_pressure: Pressure high
+    hint: Insert dust to preview a batch
+    hot: Too hot
+    incompatible: Beyond rating
+    liquid_hint: Add solution to preview a batch
+    low_pressure: Pressure low
+    pressure: Absolute pressure for the next batch (%s–%s kPa). Lower it for decomposition or raise it for carbonation.
+    preview: Base cost  %s ticks · %s EU/t
+    rating: Heater limit %s K · Absolute pressure %s–%s kPa
+    temperature: Temperature for the next batch (%s–%s K). Higher temperatures increase speed and power draw.
+    vacuum: Absolute pressure for the next batch (%s–%s kPa). Lower pressure speeds up evaporation.
+    window: "%s–%s K · %s–%s kPa"
+itemGroup:
+  gregtech_chemistry:
+    equipment: GregTech Chemistry
+material:
+  gregtech_chemistry:
+    astrum_liquidus: Astrum Liquidus
+    blue_liquid: Blue Liquid
+    calcium_carbonate_slurry: Calcium Carbonate Slurry
+    causticizing_slurry: Causticizing Slurry
+    fluided_mana: Liquefied Mana
+    gto_exclusive_cola_lactic_acid: GTO Cola Lactic Acid
+    salt_crystal_slurry: Salt Crystal Slurry
+    sodium_nitrate_crystal_slurry: Sodium Nitrate Crystal Slurry
+    super_p: Super P Carbon Black
+pack:
+  gregtech_chemistry:
+    standalone: GregTech Chemistry standalone controllers
+recipe_type:
+  gregtech_chemistry:
+    compact_gas_compressor: Compact Gas Compressor
+    evaporator: Compact Evaporator
+    filter_press: Filter Press
+    retort: Retort

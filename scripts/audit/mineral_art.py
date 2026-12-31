@@ -6,7 +6,7 @@ from zipfile import ZipFile
 
 from audit.vein_origins import ore_categories, retained_stone_ores
 from build import jar
-from port import mineralogy
+from port import mineralogy, translations
 from port.common import GREGTECH_JAVA, NAMESPACE
 from workspace import MODS
 
@@ -75,7 +75,7 @@ def examples(source):
     categories = ore_categories()
     pairs = registered_pairs(catalog, categories)
     colors = material_colors()
-    labels = json.loads((mineralogy.RESOURCES / 'assets' / ADDON / 'lang/en_us.json').read_text(encoding='utf-8'))
+    labels = translations.merged(ADDON, 'en_us')
     rows = []
     for material, host in sorted(pairs, key=lambda pair: (pair[0].split(':')[1], pair[1])):
         entry = catalog['minerals'][material]

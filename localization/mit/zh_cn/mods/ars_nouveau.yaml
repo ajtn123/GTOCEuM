@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+ars_nouveau:
+  source_cell:
+    not_empty: 请先清空魔源元件，再将其拆解。

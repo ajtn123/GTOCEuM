@@ -4,10 +4,6 @@ block:
     void_miner: Remote Mining Controller
     large_void_miner: Regional Mining Controller
     planet_core_drilling: Planetary Mining Network
-  gtceu:
-    mv_bedrock_ore_miner: §bDeep Geological Drill I§r
-    hv_bedrock_ore_miner: §6Deep Geological Drill II§r
-    ev_bedrock_ore_miner: §5Deep Geological Drill III§r
 gtoceum_core:
   technology:
     void_miner: Remote Mining

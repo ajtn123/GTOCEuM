@@ -9,6 +9,7 @@ from unittest.mock import patch
 from port import chemical_equipment, chemical_specials, chemistry, machine_rewrites, materials, mbs, mineralogy, recipe_rewrites
 from port.common import CORE_JAVA, GREGTECH, RESOURCES
 from port.javac import Classes
+from port.translations import merged
 from workspace import ROOT
 
 DATA = CORE_JAVA / 'common/data'
@@ -192,7 +193,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
                               [ref for ref in refs if ref[0] in fields])
         self.assertFalse(set(keys).intersection(re.findall(r'\bmaterial\("(\w+)"', source)))
         for locale in ('en_us', 'zh_cn'):
-            lang = read_json(ASSETS / f'assets/gregtech_chemistry/lang/{locale}.json')
+            lang = merged('gregtech_chemistry', locale)
             for key in keys + list(chemistry.INDUSTRIAL) + ['fluided_mana', 'blue_liquid', 'astrum_liquidus']:
                 self.assertTrue(lang.get(f'material.gregtech_chemistry.{key}'), (locale, key))
 
@@ -1006,7 +1007,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
     def test_equipment_models_names_and_drops(self):
         root = ASSETS / 'assets/gregtech_chemistry'
         extra = ASSETS / 'standalone/assets/gregtech_chemistry'
-        langs = [read_json(root / f'lang/{lang}.json') for lang in ('en_us', 'zh_cn')]
+        langs = [merged('gregtech_chemistry', lang) for lang in ('en_us', 'zh_cn')]
         standalone = (ADDON / 'StandaloneProcessing.java').read_text()
         controllers = set(re.findall(r'\.multiblock\("(\w+)"', standalone))
         self.assertEqual(controllers, {'process_plant', 'heated_reactor', 'electrochemical_cell'})
@@ -1082,7 +1083,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
         keys = ('hint', 'liquid_hint', 'preview', 'temperature', 'pressure', 'vacuum', 'rating', 'window',
                 'cold', 'hot', 'low_pressure', 'high_pressure', 'incompatible', 'fastest')
         for locale in ('en_us', 'zh_cn'):
-            lang = read_json(root / f'lang/{locale}.json')
+            lang = merged('gregtech_chemistry', locale)
             for machine in COMPACT_MACHINES:
                 self.assertTrue(lang[f'recipe_type.gregtech_chemistry.{machine}'])
                 self.assertTrue(lang[f'gregtech_chemistry.machine.{machine}'])
@@ -1159,7 +1160,7 @@ class ChemistryIntegrationTests(unittest.TestCase):
         keys = ('current defaults either empty fastest fixed forward hint lined needs_lining pipe pressure '
                 'ptfe reverse steel temperature title walls').split()
         for lang in ('en_us', 'zh_cn'):
-            messages = read_json(ASSETS / f'assets/gregtech_chemistry/lang/{lang}.json')
+            messages = merged('gregtech_chemistry', lang)
             for key in keys:
                 text = messages[f'gregtech_chemistry.reactor.{key}']
                 self.assertTrue(text.strip())

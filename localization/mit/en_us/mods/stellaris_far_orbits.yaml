@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+itemGroup:
+  stellaris_far_orbits: Far Orbits
+block:
+  stellaris_far_orbits:
+    sky_stone: Sky Stone
+    glacio_stone: Glacio Stone
+    permafrost: Permafrost
+    venus_stone: Venus Stone
+    venus_sand: Venus Sand
+    venus_sandstone: Venus Sandstone
+    mercury_stone: Mercury Stone

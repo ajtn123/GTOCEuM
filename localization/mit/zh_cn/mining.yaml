@@ -4,10 +4,6 @@ block:
     void_miner: 远程采矿控制器
     large_void_miner: 区域采矿控制器
     planet_core_drilling: 行星采矿网络
-  gtceu:
-    mv_bedrock_ore_miner: §b深层地质钻机 I§r
-    hv_bedrock_ore_miner: §6深层地质钻机 II§r
-    ev_bedrock_ore_miner: §5深层地质钻机 III§r
 gtoceum_core:
   technology:
     void_miner: 远程采矿

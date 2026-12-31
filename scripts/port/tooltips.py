@@ -10,7 +10,7 @@ import functools
 import json
 import re
 
-from port.common import GREGTECH
+from port import translations
 from port.java import Source, split_args
 from workspace import write_changed
 
@@ -167,7 +167,7 @@ def natural(key):
 
 @functools.cache
 def gt_keys():
-    return json.loads((GREGTECH / 'src/generated/resources/assets/gtceu/lang/en_us.json').read_text()).keys()
+    return translations.merged('gtceu', 'en_us').keys()
 
 
 def recipe_type_names(text):

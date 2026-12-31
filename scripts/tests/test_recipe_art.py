@@ -8,6 +8,7 @@ import unittest
 from port.chemistry import JAVA as CHEMISTRY_JAVA
 from port.common import CORE, CORE_JAVA, ROOT
 from port.recipe_types import INPUT_MARKS
+from port.translations import merged
 
 RESOURCES = CORE / 'src/artwork/resources'
 TYPES = CORE_JAVA / 'common/data/GTORecipeTypes.java'
@@ -106,8 +107,7 @@ class RecipeArtTest(unittest.TestCase):
         self.assertIn('TITANIUM3', ions)
         for lang in ['en_us', 'zh_cn']:
             texts = json.loads((ROOT / f'localization/gtoceum_core/{lang}.json').read_text())
-            labels = ROOT / f'mods/gregtech-chemistry/src/main/resources/assets/gregtech_chemistry/lang/{lang}.json'
-            names = json.loads(labels.read_text())
+            names = merged('gregtech_chemistry', lang)
             for ion in ions:
                 self.assertTrue(names['gregtech_chemistry.ions.' + ion])
                 self.assertNotIn('gtoceum_core.ions.' + ion, texts)

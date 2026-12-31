@@ -1,0 +1,112 @@
+# SPDX-License-Identifier: MIT
+behaviour:
+  infinite_spray_can:
+    color: 颜色：%s
+    tooltip: §7右键单击方块即可上色。潜行并右键单击空气可选择颜色，潜行并滚动滚轮可依次切换。
+  nano_saber:
+    blade: 能量刃激活时：%s 点攻击伤害，%s 格攻击距离，并无视护甲额外造成目标最大生命值 %s 的伤害。未激活时只有 30%% 的伤害。
+    disabled: "%s：能量刃已关闭"
+    drain: 仅在主手持有时消耗 %s EU/t（%s）
+    enabled: "%s：能量刃已开启"
+    no_energy: （电量耗尽，充电后生效）
+    state:
+      no_energy: 能量刃：已开启，但电量耗尽
+      off: 能量刃：关闭
+      on: 能量刃：开启
+block:
+  gtceu:
+    ev_bedrock_ore_miner: §5深层地质钻机 III§r
+    hv_bedrock_ore_miner: §6深层地质钻机 II§r
+    mv_bedrock_ore_miner: §b深层地质钻机 I§r
+config:
+  gtceu:
+    option:
+      autoIOInterval: 自动输入输出间隔
+      generatorDurationMultiplier: 发电机配方时长倍率
+cover:
+  nbt_filter:
+    info:
+      0: 匹配物品的组件数据，以 SNBT 格式填写，例如 §6{"minecraft:damage":5}§r。
+      1: 关闭：物品只需包含填写的数据。开启：物品的数据必须与之完全相同。
+    strict: 完全匹配
+  recipe_handler_control:
+    status: 配方处理：%s，红石：%s
+entity:
+  gtceu:
+    rubber_chest_boat: 橡胶木运输船
+    treated_wood_chest_boat: 防腐木运输船
+gtceu:
+  autobuild:
+    available_blocks: 本次建造可用方块（背包、便携元件和 ME 网络）：
+  diagnosis:
+    cannot_start:
+      _value: 无法启动配方：%s
+      recipe: 无法启动%s：%s
+    maintenance: 需要维护：%s 项故障
+    muffler_blocked: 位于 %s 的消声仓被堵住
+    no_rotor: 有转子支架未安装转子
+    ok: 未发现问题
+    paused: 已暂停：重新开启机器即可运行
+    rotor_blocked: 位于 %s 的转子支架被堵住
+    running: 运行中：%s%%
+    title: 诊断
+    waiting: 等待中：当前配方无法继续
+  flow:
+    fluid:
+      _value: "%s：%s / %s mB"
+      empty: 空，容量 %s mB
+    items:
+      _value: "%s 个物品，占用 %s / %s 个槽位"
+      empty: 空，共 %s 个槽位
+    title: 流程图
+  gui:
+    part_positions:
+      hide: 点击隐藏部件位置
+      hint: 显示各类仓、总线和其他部件的可用位置，持续 30 秒
+      legend: 绿框：可换成仓、总线或其他部件的方块。蓝框：已放置的部件。
+      none: 这个结构没有可放置部件的位置
+      not_formed: 结构未成型，无法得知部件位置
+      truncated: 只显示离你最近的 %s 个位置，共 %s 个
+    side_overview:
+      bottom: 底面
+      fluids: 流体：%s
+      front_no_output: 正面不能作为输出面
+      items: 物品：%s
+      side: "%s（%s）"
+      top: 顶面
+  machine:
+    recipe_lock:
+      disabled: 配方锁定：已禁用。机器会运行符合输入的任意配方，点击可锁定其中一种。
+      enabled: 配方锁定：已启用。机器只运行锁定时的配方，若当时没有配方，则锁定之后找到的第一种。
+  recipe:
+    mana_input_per_tick: 魔力输入：%s/t
+    mana_output_per_tick: 魔力输出：%s/t
+  structure_preview:
+    fly: 将光标移到预览上，用移动键飞行：跳跃键上升，潜行键下降，疾跑键加速。拖动转向，滚轮缩放。
+  top:
+    tick_time:
+      max: （最慢 %s）
+item:
+  gtceu:
+    coated_turbine_rotor: 镀%s%s涡轮转子
+key:
+  category:
+    gtceu:
+      gtceu: GTCEu
+metaitem:
+  tool:
+    tooltip:
+      rotor:
+        power_formula: §7功率：%s
+module:
+  gtceu:
+    cleanse: 净化模块
+    mechanical_assist:
+      _value: 机械助力模块（%s）
+      description: "空手近战攻击附加 %1$s 点伤害\n每次命中消耗 %2$s EU。"
+    regeneration:
+      _value: 再生模块
+      description: 受伤时每 4/3 秒恢复 1 点生命值，每点消耗 %s EU（需要电池模块）
+ore_vein:
+  gtceu:
+    cooperite: 硫铂矿

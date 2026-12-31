@@ -1,0 +1,112 @@
+# SPDX-License-Identifier: MIT
+behaviour:
+  infinite_spray_can:
+    color: "Color: %s"
+    tooltip: §7Right-click a block to paint it. Sneak and right-click the air to choose a color, or sneak and scroll to cycle.
+  nano_saber:
+    blade: "Active blade: %s attack damage, %s-block reach, and %s of the target's max health after armor. Otherwise 30%% of the damage."
+    disabled: "%s: energy blade off"
+    drain: Draws %s EU/t (%s) only while held in the main hand
+    enabled: "%s: energy blade on"
+    no_energy: " (no energy; it works once charged)"
+    state:
+      no_energy: "Energy blade: on, but out of energy"
+      off: "Energy blade: off"
+      on: "Energy blade: on"
+block:
+  gtceu:
+    ev_bedrock_ore_miner: §5Deep Geological Drill III§r
+    hv_bedrock_ore_miner: §6Deep Geological Drill II§r
+    mv_bedrock_ore_miner: §bDeep Geological Drill I§r
+config:
+  gtceu:
+    option:
+      autoIOInterval: autoIOInterval
+      generatorDurationMultiplier: generatorDurationMultiplier
+cover:
+  nbt_filter:
+    info:
+      0: Matches the item's component data, written as SNBT, e.g. §6{"minecraft:damage":5}§r.
+      1: "Off: the item must contain the written data. On: its data must be exactly equal."
+    strict: Exact Match
+  recipe_handler_control:
+    status: "Recipe Handling: %s, Redstone: %s"
+entity:
+  gtceu:
+    rubber_chest_boat: Rubber Chest Boat
+    treated_wood_chest_boat: Treated Wood Chest Boat
+gtceu:
+  autobuild:
+    available_blocks: "Available for this build (inventory, cells and ME):"
+  diagnosis:
+    cannot_start:
+      _value: "Cannot start a recipe: %s"
+      recipe: "Cannot start %s: %s"
+    maintenance: "Needs maintenance: %s problems"
+    muffler_blocked: Muffler hatch at %s is blocked
+    no_rotor: A rotor holder has no rotor
+    ok: No problems found
+    paused: "Paused: turn the machine back on to run"
+    rotor_blocked: Rotor holder at %s is blocked
+    running: "Running: %s%%"
+    title: Diagnostics
+    waiting: "Waiting: the running recipe cannot continue"
+  flow:
+    fluid:
+      _value: "%s: %s / %s mB"
+      empty: Empty, %s mB
+    items:
+      _value: "%s items in %s of %s slots"
+      empty: Empty, %s slots
+    title: Flowchart
+  gui:
+    part_positions:
+      hide: Click to hide the part positions
+      hint: Shows for 30 seconds where hatches, buses and other parts can go
+      legend: "Green boxes: blocks a hatch, bus or other part can replace. Blue boxes: parts already placed."
+      none: This structure has no positions that take parts
+      not_formed: The structure is not formed, so its part positions are unknown
+      truncated: Showing the %s positions nearest to you, of %s
+    side_overview:
+      bottom: Bottom
+      fluids: "Fluids: %s"
+      front_no_output: Outputs cannot face the front
+      items: "Items: %s"
+      side: "%s side (%s)"
+      top: Top
+  machine:
+    recipe_lock:
+      disabled: "Recipe Lock: Disabled. The machine runs any recipe its inputs match; click to lock it to one."
+      enabled: "Recipe Lock: Enabled. The machine runs only the recipe it held when locked, or the next one it finds."
+  recipe:
+    mana_input_per_tick: "Mana input: %s/t"
+    mana_output_per_tick: "Mana output: %s/t"
+  structure_preview:
+    fly: "Hover and use your movement keys to fly: jump and sneak go up and down, sprint goes faster. Drag to turn, scroll to zoom."
+  top:
+    tick_time:
+      max: " (slowest %s)"
+item:
+  gtceu:
+    coated_turbine_rotor: "%s Coated %s Turbine Rotor"
+key:
+  category:
+    gtceu:
+      gtceu: GTCEu
+metaitem:
+  tool:
+    tooltip:
+      rotor:
+        power_formula: "§7Power: %s"
+module:
+  gtceu:
+    cleanse: Cleansing Module
+    mechanical_assist:
+      _value: Mechanical Assist Module (%s)
+      description: "Adds %1$s damage to bare-handed melee hits\nUses %2$s EU per hit."
+    regeneration:
+      _value: Regeneration Module
+      description: Restores 1 HP every 4/3 seconds while hurt for %s EU per HP (requires a battery module)
+ore_vein:
+  gtceu:
+    cooperite: Cooperite

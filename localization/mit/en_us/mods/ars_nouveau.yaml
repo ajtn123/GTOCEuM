@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+ars_nouveau:
+  source_cell:
+    not_empty: Empty the Source cell before disassembling it.

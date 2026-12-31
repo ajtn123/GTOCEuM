@@ -1,0 +1,418 @@
+# SPDX-License-Identifier: MIT
+block:
+  gregtech_mineralogy:
+    cheese_block: Cheese Block
+item:
+  gregtech_mineralogy:
+    cheese: Cheese
+    cordierite_gem: Iolite
+material:
+  gregtech_mineralogy:
+    acanthite: Acanthite
+    actinolite: Actinolite
+    adamite: Adamite
+    adularia: Adularia
+    aegirine: Aegirine
+    agate: Agate
+    alabandite: Alabandite
+    albite: Albite
+    alexandrite: Alexandrite
+    allanite_ce: Allanite-(Ce)
+    amazonite: Amazonite
+    amber: Amber
+    amblygonite: Amblygonite
+    ametrine: Ametrine
+    analcime: Analcime
+    anatase: Anatase
+    andalusite: Andalusite
+    anglesite: Anglesite
+    anhydrite: Anhydrite
+    ankerite: Ankerite
+    annite: Annite
+    anorthite: Anorthite
+    anthophyllite: Anthophyllite
+    antigorite: Antigorite
+    aquamarine: Aquamarine
+    aragonite: Aragonite
+    argentite: Argentite
+    arsenopyrite: Arsenopyrite
+    atacamite: Atacamite
+    augite: Augite
+    autunite: Autunite
+    azurite: Azurite
+    baddeleyite: Baddeleyite
+    benitoite: Benitoite
+    beryl: Beryl
+    bismuthinite: Bismuthinite
+    boehmite: Boehmite
+    bournonite: Bournonite
+    brochantite: Brochantite
+    bronzite: Bronzite
+    brookite: Brookite
+    brucite: Brucite
+    bunsenite: Bunsenite
+    calaverite: Calaverite
+    carbonado: Carbonado
+    carnallite: Carnallite
+    carnelian: Carnelian
+    carnotite: Carnotite
+    cavansite: Cavansite
+    cerussite: Cerussite
+    chalcanthite: Chalcanthite
+    chalcedony: Chalcedony
+    cheese: Cheese
+    chert: Chert
+    chlorapatite: Chlorapatite
+    chlorargyrite: Chlorargyrite
+    chrysoberyl: Chrysoberyl
+    chrysocolla: Chrysocolla
+    chrysoprase: Chrysoprase
+    chrysotile: Chrysotile
+    citrine: Citrine
+    clinochlore: Clinochlore
+    cobalt_bearing_spinel: Cobalt-bearing Spinel
+    coesite: Coesite
+    colemanite: Colemanite
+    columbite_fe: Columbite-(Fe)
+    cordierite: Cordierite
+    corundum: Corundum
+    covellite: Covellite
+    cristobalite: Cristobalite
+    crocoite: Crocoite
+    cubanite: Cubanite
+    cuprite: Cuprite
+    danburite: Danburite
+    demantoid: Demantoid
+    desert_rose: Desert Rose
+    diaspore: Diaspore
+    digenite: Digenite
+    diopside: Diopside
+    dioptase: Dioptase
+    dolomite: Dolomite
+    dravite: Dravite
+    dumortierite: Dumortierite
+    elbaite: Elbaite
+    enargite: Enargite
+    enstatite: Enstatite
+    epidote: Epidote
+    epsomite: Epsomite
+    erythrite: Erythrite
+    fayalite: Fayalite
+    ferberite: Ferberite
+    fluorapatite: Fluorapatite
+    forsterite: Forsterite
+    franklinite: Franklinite
+    gibbsite: Gibbsite
+    glauconite: Glauconite
+    glaucophane: Glaucophane
+    grandidierite: Grandidierite
+    greenockite: Greenockite
+    halloysite: Halloysite
+    hausmannite: Hausmannite
+    hedenbergite: Hedenbergite
+    heliodor: Heliodor
+    hemimorphite: Hemimorphite
+    hiddenite: Hiddenite
+    hokutolite: Hokutolite
+    hubnerite: Hübnerite
+    hydrozincite: Hydrozincite
+    jadeite: Jadeite
+    jarosite: Jarosite
+    kamacite: Kamacite
+    kaolinite: Kaolinite
+    kernite: Kernite
+    kieserite: Kieserite
+    kunzite: Kunzite
+    labradorite: Labradorite
+    larimar: Larimar
+    lepidocrocite: Lepidocrocite
+    leucite: Leucite
+    litharge: Litharge
+    lizardite: Lizardite
+    magnesio_hornblende: Magnesio-hornblende
+    manganese_ii_chloride: Manganese(II) Chloride
+    marcasite: Marcasite
+    melanterite: Melanterite
+    microcline: Microcline
+    milky_quartz: Milky Quartz
+    millerite: Millerite
+    mimetite: Mimetite
+    moissanite: Moissanite
+    monazite_ce: Monazite-(Ce)
+    montmorillonite: Montmorillonite
+    moonstone: Moonstone
+    mordenite: Mordenite
+    morganite: Morganite
+    moss_agate: Moss Agate
+    muscovite: Muscovite
+    natrolite: Natrolite
+    nepheline: Nepheline
+    nephrite: Nephrite
+    nickeline: Nickeline
+    nitratine: Nitratine
+    onyx: Onyx
+    orpiment: Orpiment
+    orthoclase: Orthoclase
+    painite: Painite
+    palygorskite: Palygorskite
+    pectolite: Pectolite
+    periclase: Periclase
+    peridot: Peridot
+    perovskite: Perovskite
+    petalite: Petalite
+    phlogopite: Phlogopite
+    phosphorite: Phosphorite
+    pigeonite: Pigeonite
+    polyhalite: Polyhalite
+    prehnite: Prehnite
+    proustite: Proustite
+    pyrargyrite: Pyrargyrite
+    pyromorphite: Pyromorphite
+    pyrophyllite: Pyrophyllite
+    pyrrhotite: Pyrrhotite
+    quartz: Quartz
+    red_beryl: Red Beryl
+    rhodochrosite: Rhodochrosite
+    rhodonite: Rhodonite
+    riebeckite: Riebeckite
+    rose_quartz: Rose Quartz
+    rubellite: Rubellite
+    sal_ammoniac: Sal Ammoniac
+    sanidine: Sanidine
+    sardonyx: Sardonyx
+    schorl: Schorl
+    schreibersite: Schreibersite
+    scorodite: Scorodite
+    selenite: Selenite
+    sepiolite: Sepiolite
+    siderite: Siderite
+    sillimanite: Sillimanite
+    smithsonite: Smithsonite
+    spinel: Spinel
+    stannite: Stannite
+    staurolite: Staurolite
+    stishovite: Stishovite
+    stolzite: Stolzite
+    strontianite: Strontianite
+    sugilite: Sugilite
+    sunstone: Sunstone
+    sylvanite: Sylvanite
+    taaffeite: Taaffeite
+    taenite: Taenite
+    tanzanite: Tanzanite
+    tenorite: Tenorite
+    thenardite: Thenardite
+    tigers_eye: Tiger’s Eye
+    titanite: Titanite
+    tremolite: Tremolite
+    tridymite: Tridymite
+    troilite: Troilite
+    tsavorite: Tsavorite
+    turquoise: Turquoise
+    ulexite: Ulexite
+    vanadinite: Vanadinite
+    variscite: Variscite
+    vermiculite: Vermiculite
+    vesuvianite: Vesuvianite
+    vivianite: Vivianite
+    watermelon_tourmaline: Watermelon Tourmaline
+    wavellite: Wavellite
+    willemite: Willemite
+    witherite: Witherite
+    wolframite: Wolframite
+    wollastonite: Wollastonite
+    wurtzite: Wurtzite
+    xenotime_y: Xenotime-(Y)
+    zoisite: Zoisite
+  gtceu:
+    rock_salt:
+      ore: Sylvite
+    salt:
+      ore: Halite
+    saltpeter:
+      ore: Niter
+    yellow_limonite:
+      ore: Limonite
+mineralogy:
+  collectible: Rare collectible · %1$s · 1 in %2$s deposits
+  hint:
+    dreamwood: Look for Amazonite at the tips of green agate pods.
+    lead: Test Fluorite with a Blacklight for a violet flash.
+    zinc: Try a Blacklight on Willemite and Calcite.
+  kind:
+    organic: Organic gemstone
+    rocks: Rock
+  pocket: Rare %1$s pocket · 1 in %2$s deposits · %3$s–%4$s blocks
+  district: Can form large deposits. Trace minerals and collectibles occur only in ordinary veins.
+  region:
+    boost: More common at Y %s (+%s weight) in
+    only: Requires a biome at Y %s
+  refines: Refines to %s
+  uv:
+    green: "%s fluoresces bright green"
+    hint: Use on exposed ore to test for fluorescence
+    none: "%s shows no visible fluorescence"
+    orange_red: "%s fluoresces orange-red"
+    violet: "%s fluoresces violet"
+  variety: Variety of %s
+ore_vein:
+  gregtech_mineralogy:
+    alfheim/agate: Dreamwood Agates
+    alfheim/beryl: Dragonstone Garden
+    alfheim/dragonstone: Dragonstone Pockets
+    alfheim/elementium: Elementium Ribbon
+    alfheim/flame: Ember Plume
+    alfheim/gold: Living Gold
+    alfheim/harvest: Golden Fields Reef
+    alfheim/ley: Anima Leyline
+    alfheim/mana: Mana Tourmalines
+    alfheim/sky: Spring Roots
+    ancient_world/ley: Buried Anima Leyline
+    barnarda_c/calorite: Weathered Calorite
+    barnarda_c/laterite: Red Laterite
+    barnarda_c/naquadah: Naquadah Fractures
+    barnarda_c/phosphate: Phosphate and Potash
+    barnarda_c/red: Cinnabar Cap
+    barnarda_c/sands: Heavy Black Sands
+    barnarda_c/silver: Silver and Antimony
+    barnarda_c/swamp: Buried Peat Basin
+    ceres/brine: Borate Brines
+    ceres/clay: Hydrated Clay Beds
+    ceres/ostrum: Ostrum Feeder
+    ceres/soapstone: Altered Ultramafics
+    ceres/tungsten: Tungsten Breccia
+    enceladus/brine: Zeolite Brine Cracks
+    enceladus/copper: Copper and Silver Vents
+    enceladus/moly: Molybdenum Blades
+    enceladus/platinum: Platinum Chimneys
+    enceladus/titanium: Titanium Vent Roots
+    enceladus/topaz: Blue Topaz Bubbles
+    end/aluminium: Titanium Laterite
+    end/chromite: Chromite Keel
+    end/impact: Shattered Island Ring
+    end/naquadah: Naquadah Slab
+    end/platinum: Platinum Reef
+    end/tungsten: Tungsten Contact
+    end/uranium: Pitchblende Lens
+    ganymede/aluminium: Bauxite Sheets
+    ganymede/beryl: Beryllium Books
+    ganymede/lithium: Lithium Pegmatite
+    ganymede/nickel: Nickel Nodules
+    ganymede/rare_earth: Rare-Earth Granite
+    ganymede/tin: Tin Stockwork
+    glacio/celestine: Blue Sulfate Bench
+    glacio/cleft: Alpine Crystal Cleft
+    glacio/ostrum: Ostrum Shear
+    glacio/platinum: Platinum and Lead Keel
+    glacio/rare_earth: Monazite Gravel
+    glacio/salt: Frozen Salt Flats
+    glacio/schist: Lapis Schist
+    glacio/tin: Glacial Till
+    glacio/tungsten: Tungsten Massif
+    io/celestine: Celestine Shelf
+    io/iron: Sulfidised Iron
+    io/naquadah: Naquadah Throat
+    io/olivine: Olivine Bombs
+    io/sulfur: Sulfur Vent Field
+    mars/copper: Copper Fractures
+    mars/iron: Rust Beds
+    mars/nitrate: Nitrate Channels
+    mars/pan: Vanished Lakes
+    mars/phosphate: Phosphate Shelf
+    mars/platinum: Platinum Blebs
+    mars/tungsten: Tungsten and Lithium Belt
+    mercury/calorite: Calorite Core
+    mercury/manganese: Manganese Root
+    mercury/nickel: Iron and Nickel Blebs
+    mercury/oxides: Chromite Cumulates
+    mercury/platinum: Platinum Keel
+    moon/cheese: Cheese Stratum
+    moon/crater: Shocked Crater Ring
+    moon/feldspar: Highland Anorthosite
+    moon/mare: Dark Mare Flows
+    moon/monazite: Rare-Earth Breccia
+    moon/native: Mare Metal Pockets
+    moon/tin: Tin-Rich Ejecta
+    moon/uranium: Uranium Fractures
+    nether/basalt: Basalt Flow Front
+    nether/beryl: Beryllium Root
+    nether/certus: Barite Roof
+    nether/contact: Blackstone Contact
+    nether/copper: Antimony Chimney
+    nether/debris: Buried Debris
+    nether/fumarole: Sulfur Fumarole
+    nether/iron: Ferric Bands
+    nether/moly: Molybdenum Stockwork
+    nether/niter: Niter Shelf
+    nether/quartz: Quartz Reef
+    nether/rare_earth: Monazite Seam
+    nether/red: Redstone Vent
+    nether/topaz: Topaz Cavities
+    otherside/blue: Blue Crystal Chamber
+    otherside/boundary: Sculk Boundary
+    otherside/debris: Exposed Debris
+    otherside/echo_gems: Ink-Blue Contact
+    otherside/echo_pair: Muted Fissure
+    otherside/echo_quartz: Resonant Fault
+    otherside/echo_salts: Violet Carbonate
+    otherside/magnesite: Pale Carbonate
+    otherside/sculk_gems: Blue-Black Pods
+    otherside/upper_gems: Sealed Gem Chambers
+    otherside/upper_mag: Sealed Magnesite
+    overworld/black_tin: Tin Greisen
+    overworld/bog: Bog Iron
+    overworld/brine: Buried Salt Basin
+    overworld/carbon: Diamond Pipe
+    overworld/carbonate: Cave Carbonates
+    overworld/coal: Coal Measures
+    overworld/copper: Copper Stockwork
+    overworld/earth: Earth and Air
+    overworld/franklinite: Fluorescent Zinc Lens
+    overworld/galena: Oxidised Lead Contact
+    overworld/garnet: Garnet Contact
+    overworld/iron_gold: Vanadium Iron
+    overworld/lapis: Lapis Contact
+    overworld/laterite: Tropical Bauxite Cap
+    overworld/manganese: Manganese Skarn
+    overworld/mica: Mica Schist
+    overworld/nickel: Nickel Sulfide Keel
+    overworld/olivine: Serpentinised Mantle
+    overworld/oxide: Oxidised Copper Cap
+    overworld/phosphate: Phosphate Nodules
+    overworld/placer: Buried Placer
+    overworld/playa: Desert Rose Pan
+    overworld/redstone: Cinnabar Fracture
+    overworld/sands: Heavy Mineral Sands
+    overworld/sapphire: Corundum Belt
+    overworld/shale: Oil-Bearing Shale
+    overworld/silver: Ruby Silver
+    overworld/sulfide: Deep Copper Roots
+    overworld/talc: Soapstone Shear
+    overworld/tin: Tin Pegmatite
+    overworld/titanium: Titanium Stringers
+    overworld/water: Fire and Water
+    overworld/zinc: Zinc Replacement Front
+    pluto/carbon: Carbon Blebs
+    pluto/garnet: Opal Bands
+    pluto/naquadah: Radioactive Core
+    pluto/phosphate: Uranium Phosphate Rind
+    pluto/violet: Violet Quartz Chambers
+    pluto/zircon: Zircon and Tungsten Keel
+    titan/chromite: Chromite Floor
+    titan/desh: Desh Keel
+    titan/hydrocarbons: Tar Seams
+    titan/iron: Ironstone Nodules
+    titan/phosphate: Phosphate Concretions
+    titan/sapphire: Cat’s-Eye Belt
+    titan/uranium: Uranium Seam
+    venus/desh: Desh Feeder
+    venus/diamonds: Carbon Roots
+    venus/glass: Obsidian Cavities
+    venus/iron: Oxidised Iron Crust
+    venus/moly: Molybdenum Pipes
+    venus/silver: Lead and Silver Furnace
+    venus/sulfur: Sulfur Domes
+tag_prefix:
+  gregtech_mineralogy:
+    echo_slade: Echo Slade %s Ore
+    sculkstone: Sculkstone %s Ore

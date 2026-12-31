@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: MIT
+gui:
+  ae2:
+    CraftingCycle: Crafting cycle (click an ID to copy)  %s
+    FacilityTitle: Facilities
+    FacilityActive: Working or busy
+    FacilityStatus: Activity · %s
+    FacilityJobs: Crafting jobs · %s
+    FacilityHasJobs: With jobs
+    FacilityNoJobs: Without jobs
+    FacilityFlow: Transfers · %s
+    FacilityIn: Into network
+    FacilityOut: Out of network
+    FacilityBoth: Both directions
+    FacilityFreeze: Save visible facilities
+    FacilityReset: Clear filters
+    FacilityRate: "%s in the last 10 seconds"
+    FacilityOpen: Click to open controls
+    FacilityLocate: Right-click to locate
+    FacilityFilter: Click to filter by this resource
+    FacilityByType: Click the icon to filter by device type
+    FacilityScroll: Shift-scroll to see more resources
+    FacilityEmpty: No matching facilities
+    FacilityViewLimit: Narrow the list to %s facilities or fewer
+    units:
+      eu: EU
+    FacilityAll: All
+  tooltips:
+    ae2:
+      BlockingAnyContent: Wait until the destination inventory is empty before sending inputs.
+      BlockingSamePattern: If the destination is occupied, only send the same pattern again.
+      TerminalFreezeView: Freeze Inventory View
+      TerminalFreezeViewHint: Pause automatic inventory updates. Your transfers still refresh the view.
+item:
+  ae2:
+    gregtech_fluid_cell: GregTech™ Standard Issue Portable Fluid Cell
+    gregtech_item_cell: GregTech™ Standard Issue Portable Item Cell
+    portable_item_cell_1m: 1m Portable Item Cell
+    portable_item_cell_4m: 4m Portable Item Cell

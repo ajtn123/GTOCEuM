@@ -164,6 +164,15 @@ def colored(key, text):
     return AMPS.sub(r'\1§eA§r', TIER.sub(color, text))
 
 
+def merged(mod, language):
+    """All texts of a mod in mods/, as its build merges them."""
+    folder = ROOT / next(entry.path for entry in MODS if entry.id == mod)
+    paths = [*sorted(folder.glob(f'src/*/resources/assets/{mod}/lang/{language}.json')),
+             folder / f'src/localization/{mod}/{language}.json']
+    return {key: text for path in paths if path.is_file()
+            for key, text in json.loads(path.read_text(encoding='utf-8')).items()}
+
+
 def dump(texts):
     return json.dumps(texts, ensure_ascii=False, indent=2) + '\n'
 

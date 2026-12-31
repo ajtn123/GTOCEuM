@@ -7,6 +7,7 @@ from audit.vein_origins import feature_materials, host_config, materials, meteor
 from port import mineralogy
 from port.common import CORE_JAVA, GREGTECH, RESOURCES
 from port.recipe_rewrites import mineral_ores
+from port.translations import merged
 
 
 class OreConversionTests(unittest.TestCase):
@@ -68,9 +69,7 @@ class MineralCatalogTests(unittest.TestCase):
         root = mineralogy.RESOURCES / 'veins'
         cls.veins = {path.relative_to(root).with_suffix('').as_posix(): json.loads(path.read_text())
                      for path in root.rglob('*.json')}
-        folder = mineralogy.RESOURCES / 'assets/gregtech_mineralogy/lang'
-        cls.labels = [json.loads((folder / f'{locale}.json').read_text(encoding='utf-8'))
-                      for locale in ('en_us', 'zh_cn')]
+        cls.labels = [merged('gregtech_mineralogy', locale) for locale in ('en_us', 'zh_cn')]
 
     def test_specimens_and_translations(self):
         source = (mineralogy.JAVA.parent / 'Specimens.java').read_text(encoding='utf-8')

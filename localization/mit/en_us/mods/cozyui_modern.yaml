@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+cozyui_modern:
+  svg:
+    error:
+      missing: "Missing SVG: %s"
+      invalid: "Invalid SVG: %s"
+      unpreparable: "Cannot draw SVG: %s"

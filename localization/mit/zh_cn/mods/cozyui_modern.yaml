@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+cozyui_modern:
+  svg:
+    error:
+      missing: 缺少 SVG：%s
+      invalid: 无效的 SVG：%s
+      unpreparable: 无法绘制 SVG：%s

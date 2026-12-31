@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+itemGroup:
+  stellaris_far_orbits: 远轨
+block:
+  stellaris_far_orbits:
+    sky_stone: 天穹石
+    glacio_stone: 霜原星岩石
+    permafrost: 永冻土
+    venus_stone: 金星岩石
+    venus_sand: 金星沙子
+    venus_sandstone: 金星砂岩
+    mercury_stone: 水星岩石

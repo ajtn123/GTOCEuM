@@ -258,7 +258,7 @@ hash = "25b527e2303307d66a81e0cba6ebb9a5133c284e5899e27a249268cc02a32db7"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/tech_4.json5"
-hash = "421b4f031beaf412bb6c69a376e27ea89202033416bc6c370aa47a2ec05522d1"
+hash = "53af1c99acfd6d8344d34f85038d4803fa6ea778828965c7c5c222bfa3be6af5"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/tech_5.json5"

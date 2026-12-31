@@ -8,7 +8,7 @@ from itertools import combinations
 from audit.vein_origins import feature_materials, materials, specimens
 from port import mineralogy
 from port import mineralogy_quests as guide
-from port.translations import QUESTS, LANGUAGES
+from port.translations import QUESTS, LANGUAGES, merged
 
 
 def read(path):
@@ -143,7 +143,7 @@ class MineralogyQuestTests(unittest.TestCase):
         ids = guide.catalog()
         for language in LANGUAGES:
             labels = read(QUESTS / 'lang' / language / 'mineralogy.json5')
-            assets = read(mineralogy.RESOURCES / f'assets/{guide.MOD}/lang/{language}.json')
+            assets = merged(guide.MOD, language)
             leads = set()
             for key, vein in veins.items():
                 title = assets[f'ore_vein.{guide.MOD}.{key}']
@@ -182,7 +182,7 @@ class MineralogyQuestTests(unittest.TestCase):
         self.assertEqual({ids[name] for name in original}, specimens())
         for language in LANGUAGES:
             labels = read(QUESTS / 'lang' / language / 'mineralogy.json5')
-            assets = read(mineralogy.RESOURCES / f'assets/{guide.MOD}/lang/{language}.json')
+            assets = merged(guide.MOD, language)
             for name in original:
                 quest = self.specimens[name]
                 self.assertEqual(labels[f"quest.{quest['id']}.title"], assets[f'material.{guide.MOD}.{name}'])

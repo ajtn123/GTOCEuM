@@ -10,6 +10,7 @@ from collections import Counter
 from audit.vein_origins import equivalents, hosts_by_layer, materials, ore_id, pairs, resolve_tag, targets, verify_gem_tags
 from port import mineralogy
 from port.common import CORE_JAVA, Outputs
+from port.translations import merged
 from workspace import ROOT
 
 
@@ -179,7 +180,7 @@ class MineralogyResourceTests(unittest.TestCase):
         root = self.resources / 'veins'
         ids = {source.relative_to(root).with_suffix('').as_posix() for source in root.rglob('*.json')}
         for locale in ('en_us', 'zh_cn'):
-            lang = json.loads((self.resources / f'assets/gregtech_mineralogy/lang/{locale}.json').read_text())
+            lang = merged('gregtech_mineralogy', locale)
             prefix = 'ore_vein.gregtech_mineralogy.'
             veins = {k[len(prefix):]: v for k, v in lang.items() if k.startswith(prefix)}
             self.assertEqual(veins.keys(), ids)
@@ -235,7 +236,7 @@ class MineralogyResourceTests(unittest.TestCase):
 
     def test_lunar_cheese_resources(self):
         for locale in ('en_us', 'zh_cn'):
-            lang = json.loads((self.resources / f'assets/gregtech_mineralogy/lang/{locale}.json').read_text())
+            lang = merged('gregtech_mineralogy', locale)
             self.assertIn('ore_vein.gregtech_mineralogy.moon/cheese', lang)
             self.assertIn('item.gregtech_mineralogy.cheese', lang)
         self.assertFalse(list(self.resources.glob('assets/*/blockstates/*_ore.json')))
