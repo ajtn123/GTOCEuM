@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: MIT
 # Family names for the registry in core/src/building/families.tsv.
 itemGroup.gtoceum_core.building: GTOCEuM 建筑方块
+gtoceum_core.building.glass_plate: 加工板材，无法直接放置
+material.gtoceum_core.chromatic_glass: 虹彩玻璃
+block.gtoceum_core.chromatic_glass_pane: 虹彩玻璃窗格
 block.gtoceum_core.basalt_bricks: 玄武岩砖
 block.gtoceum_core.cracked_basalt_bricks: 裂纹玄武岩砖
 block.gtoceum_core.mossy_basalt_bricks: 生苔的玄武岩砖
@@ -233,6 +236,44 @@ _templates:
     fluix: 福鲁伊克斯
     quartz_glass: 石英玻璃
     quartz_vibrant_glass: 聚能石英玻璃
+    cleanroom_glass: 超净间玻璃
+    fusion_glass: 聚变玻璃
+    laminated_glass: 夹层玻璃
+    tempered_glass: 钢化玻璃
+    amprosium_borosilicate_glass: 安普洛硼硅酸盐玻璃
+    chemistry_borosilicate_glass: 硼硅酸盐玻璃
+    chemical_grade_glass: 化工级玻璃
+    cosmic_neutronium_borosilicate_glass: 宇宙中子硼硅酸盐玻璃
+    draconium_borosilicate_glass: 龙硼硅酸盐玻璃
+    enderium_borosilicate_glass: 末影硼硅酸盐玻璃
+    hsss_borosilicate_glass: 高速钢 S 硼硅酸盐玻璃
+    naquadah_borosilicate_glass: 硅岩硼硅酸盐玻璃
+    quarks_borosilicate_glass: 夸克硼硅酸盐玻璃
+    taranium_borosilicate_glass: 塔兰硼硅酸盐玻璃
+    titanium_borosilicate_glass: 钛硼硅酸盐玻璃
+    tritanium_borosilicate_glass: 三钛硼硅酸盐玻璃
+    tungsten_borosilicate_glass: 钨硼硅酸盐玻璃
+    accelerator_observation_glass: 加速器观察玻璃
+    chaos_infinity_glass: 混沌无尽强化玻璃
+    chaos_shielding_glass: 混沌屏蔽玻璃
+    electromagnetic_shielding_glass: 电磁屏蔽玻璃
+    electron_permeable_amprosium_coated_glass: 电子渗透安普洛涂层玻璃
+    eternity_glass: 永恒强化玻璃
+    fermi_energy_gap_transition_glass: 费米能隙跃迁玻璃
+    force_field_glass: 力场玻璃
+    industrial_frameless_glass: 工业无框玻璃
+    infinity_glass: 无尽强化玻璃
+    non_photonic_matter_exclusion_glass: 非光子物质排除玻璃
+    omni_purpose_infinity_fused_glass: 全能无限融合玻璃
+    optical_dynamic_coating_instrument_protective_shield_glass: 光学动态镀膜仪器防护罩玻璃
+    plasma_field_glass: 等离子体场玻璃
+    quantum_glass: 量子玻璃
+    rhenium_reinforced_energy_glass: 铼强化聚能玻璃
+    vacuum_chamber_observation_glass: 真空室观察玻璃
+    assembler_matrix_glass: 装配矩阵玻璃
+    elf_glass: 精灵玻璃
+    mana_glass: 魔力玻璃
+    bifrost_glass: 彩虹桥玻璃
     red_granite: 红花岗岩
     red_granite_cobblestone: 红花岗岩圆石
     mossy_red_granite_cobblestone: 覆苔红花岗岩圆石
@@ -1243,7 +1284,7 @@ _templates:
     cfc_sic1500_carbon_fiber_reinforced_composite: CFC-SIC1500碳纤维强化复合材料
     chaos: 混沌物质
     chaos_infinity_alloy: 混沌无尽合金
-    chromatic_glass: 彩色玻璃
+    chromatic_glass: 虹彩玻璃
     cinobite: 西诺柏合金
     cobalt_manganese_gallium_heusler_alloy: 钴锰镓霍伊斯勒合金
     cobalt_oxide_ceramic: 氧化钴陶瓷

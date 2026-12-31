@@ -49,6 +49,10 @@ public record BuildingFamily(String name, List<Identifier> inputs, List<Form> fo
         return inputs.getFirst().getPath().endsWith("_planks");
     }
 
+    public boolean glass() {
+        return name.equals("glass") || name.endsWith("_glass");
+    }
+
     /** Resolve the actual horizontal item, including Botania's separate log and plank slabs. */
     public @Nullable Identifier woodenSlab() {
         if (wood() && forms.contains(Form.SLAB)) return id(Form.SLAB);

@@ -2,13 +2,18 @@
 package dev.gtoceum.core;
 
 import com.gregtechceu.gtceu.api.block.MaterialBlock;
+import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
+import com.gregtechceu.gtceu.api.item.TagPrefixItem;
 import com.gregtechceu.gtceu.client.color.GTItemTints;
+import dev.gtoceum.core.client.CoreClientEvents;
 import dev.gtoceum.core.common.building.BuildingBlocks;
+import dev.gtoceum.core.common.data.GTOMaterials;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.item.MissingItemModel;
+import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
@@ -16,9 +21,15 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Half;
@@ -26,6 +37,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -52,6 +64,8 @@ public final class BuildingModelsTest {
         var parts = new ArrayList<BlockStateModelPart>();
         Set<BlockStateModelPart> checked = Collections.newSetFromMap(new IdentityHashMap<>());
         int states = 0, items = 0, tints = 0;
+        checkGlassPlates();
+        checkChromatic(mc, random);
         for (var entry : BuildingBlocks.entries()) {
             var id = entry.id();
             boolean checkTread = switch (id.getPath()) {
@@ -61,14 +75,10 @@ public final class BuildingModelsTest {
             if (models.getItemModel(id) instanceof MissingItemModel || !I18n.exists(entry.block().getDescriptionId())) {
                 throw new AssertionError("Missing building item model or name for " + id);
             }
-            var icon = new ItemStackRenderState();
-            // The title screen has no server-bound component maps. The GameTest checks the real item model ID.
-            var components = DataComponentMap.builder().set(DataComponents.ITEM_MODEL, id).build();
-            var stack = new ItemStack(Holder.direct(entry.block().asItem(), components));
-            mc.getItemModelResolver().updateForTopItem(icon, stack, ItemDisplayContext.GUI, null, null, 0);
-            var particle = icon.pickParticleMaterial(random);
-            if (icon.isEmpty() || particle == null || particle.sprite().contents().name().getPath().equals("missingno")) {
-                throw new AssertionError("Missing inventory texture for " + id);
+            var sprite = icon(mc, random, entry.block().asItem());
+            if (entry.family().name().equals("chromatic_glass")) {
+                checkAnimated(sprite, "block/chromatic_glass");
+                checkName(mc, entry.block().getName().getString());
             }
             items++;
             if (entry.source() instanceof MaterialBlock source) {
@@ -101,6 +111,101 @@ public final class BuildingModelsTest {
         mc.stop();
     }
 
+    private static SpriteContents icon(Minecraft mc, RandomSource random, Item item) {
+        var id = BuiltInRegistries.ITEM.getKey(item);
+        var icon = new ItemStackRenderState();
+        // The title screen has no server-bound component maps. The GameTest checks the real item model ID.
+        var components = DataComponentMap.builder().set(DataComponents.ITEM_MODEL, id).build();
+        var stack = new ItemStack(Holder.direct(item, components));
+        mc.getItemModelResolver().updateForTopItem(icon, stack, ItemDisplayContext.GUI, null, null, 0);
+        var particle = icon.pickParticleMaterial(random);
+        if (icon.isEmpty() || particle == null || particle.sprite().contents().name().getPath().equals("missingno")) {
+            throw new AssertionError("Missing inventory texture for " + id);
+        }
+        return particle.sprite().contents();
+    }
+
+    private static void checkGlassPlates() {
+        String key = "gtoceum_core.building.glass_plate";
+        if (!I18n.exists(key)) throw new AssertionError("Missing glass plate tooltip");
+        for (String id : List.of("gtceu:glass_plate", "gtoceum_core:chromatic_glass_plate",
+                "gtoceum_core:mana_glass_plate", "gtoceum_core:elf_glass_plate",
+                "minecraft:glass_pane", "gtoceum_core:chromatic_glass_pane")) {
+            var item = BuiltInRegistries.ITEM.getOptional(Identifier.parse(id)).orElseThrow();
+            var stack = new ItemStack(Holder.direct(item, DataComponentMap.EMPTY));
+            var lines = new ArrayList<Component>();
+            CoreClientEvents.onTooltip(new ItemTooltipEvent(stack, null, lines, TooltipFlag.NORMAL, Item.TooltipContext.EMPTY));
+            if (lines.stream().anyMatch(c -> c.getString().equals(I18n.get(key))) != id.endsWith("_plate")) {
+                throw new AssertionError("Incorrect glass plate tooltip for " + id);
+            }
+        }
+    }
+
+    private static void checkChromatic(Minecraft mc, RandomSource random) {
+        var glass = GTOMaterials.ChromaticGlass.value();
+        var base = BuiltInRegistries.BLOCK.getValue(GtoceumCore.id("chromatic_glass_block"));
+        checkName(mc, base.getName().getString());
+        var surface = icon(mc, random, base.asItem());
+        checkAnimated(surface, "block/chromatic_glass");
+        checkGlassPixels(surface);
+        var parts = new ArrayList<BlockStateModelPart>();
+        var state = base.defaultBlockState();
+        mc.getModelManager().getBlockStateModelSet().get(state)
+                .collectParts(BlockAndTintGetter.EMPTY, BlockPos.ZERO, state, random, parts);
+        for (var face : Direction.values()) {
+            var quad = parts.getFirst().getQuads(face).getFirst();
+            checkQuad(quad, "gtoceum_core:chromatic_glass_block");
+        }
+        int count = 0;
+        for (var item : BuiltInRegistries.ITEM) {
+            if (!(item instanceof TagPrefixItem form) || form.material != glass) continue;
+            checkName(mc, form.getDescription().getString());
+            checkAnimated(icon(mc, random, item), "item/" + BuiltInRegistries.ITEM.getKey(item).getPath() + "_layer0");
+            count++;
+        }
+        if (count == 0) throw new AssertionError("Missing chromatic glass material items");
+        for (var key : List.of(FluidStorageKeys.LIQUID, FluidStorageKeys.PLASMA)) {
+            var fluid = glass.getFluid(key);
+            checkName(mc, fluid.getFluidType().getDescription().getString());
+            var model = mc.getModelManager().getFluidStateModelSet().get(fluid.defaultFluidState());
+            var expected = "block/chromatic_glass_" + (key == FluidStorageKeys.LIQUID ? "liquid" : "plasma");
+            checkAnimated(model.stillMaterial().sprite().contents(), expected);
+            checkAnimated(model.flowingMaterial().sprite().contents(), expected);
+        }
+        GtoceumCore.LOGGER.info("Verified chromatic glass, {} material items, liquid and plasma in {}",
+                count, mc.getLanguageManager().getSelected());
+    }
+
+    private static void checkName(Minecraft mc, String name) {
+        if (mc.getLanguageManager().getSelected().equals("zh_cn") && !name.contains("虹彩玻璃")) {
+            throw new AssertionError("Unexpected chromatic glass translation: " + name);
+        }
+    }
+
+    private static void checkAnimated(SpriteContents sprite, String expected) {
+        if (!sprite.name().equals(GtoceumCore.id(expected)) || !sprite.isAnimated() || sprite.getUniqueFrames().size() < 6) {
+            throw new AssertionError("Expected animated " + expected + ", got " + sprite);
+        }
+    }
+
+    /** Confirm that the generated frames change hue without filling in the clear parts of GT's glass mask. */
+    private static void checkGlassPixels(SpriteContents sprite) {
+        var image = sprite.getOriginalImage();
+        boolean clear = false, changes = false;
+        for (int y = 0; y < sprite.height(); y++) {
+            for (int x = 0; x < sprite.width(); x++) {
+                int pixel = image.getPixel(x, y);
+                if (ARGB.alpha(pixel) == 0) clear = true;
+                for (int frame : sprite.getUniqueFrames()) {
+                    int current = image.getPixel(x, y + frame * sprite.height());
+                    if (ARGB.alpha(pixel) != ARGB.alpha(current)) throw new AssertionError("Glass opacity changed");
+                    if (ARGB.alpha(pixel) > 0 && pixel != current) changes = true;
+                }
+            }
+        }
+        if (!clear || !changes) throw new AssertionError("Expected a transparent, color-changing glass sprite");
+    }
+
     /** Compare the rendered footprint of each rotated corner with the four cells it can occupy. */
     private static void checkTread(BlockState state, List<BlockStateModelPart> parts) {
         float top = state.getValue(StairBlock.HALF) == Half.BOTTOM ? 0.5F : 1.0F;
@@ -131,7 +236,11 @@ public final class BuildingModelsTest {
         if (sprite.equals("minecraft:missingno")) {
             throw new AssertionError("Missing face texture for " + id);
         }
-        if ((sprite.equals("minecraft:block/glass") || sprite.endsWith("_stained_glass"))
+        if (id.startsWith("gtoceum_core:chromatic_glass_")) {
+            checkAnimated(material.sprite().contents(), "block/chromatic_glass");
+        }
+        if ((sprite.equals("minecraft:block/glass") || sprite.endsWith("_stained_glass")
+                || sprite.equals("gtoceum_core:block/chromatic_glass"))
                 && !material.layer().translucent()) {
             throw new AssertionError("Expected a translucent glass face for " + id);
         }

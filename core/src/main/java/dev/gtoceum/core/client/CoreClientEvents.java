@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.client;
 
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.item.TagPrefixItem;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
@@ -13,6 +16,7 @@ import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.lang.ItemTooltips;
 import dev.gtoceum.core.api.research.DataCrystal;
 import dev.gtoceum.core.api.research.ResearchTag;
+import dev.gtoceum.core.common.data.GTOMaterials;
 
 import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
 
@@ -155,6 +159,13 @@ public final class CoreClientEvents {
         var stack = event.getItemStack();
         var tooltip = event.getToolTip();
         String key = stack.getItem().getDescriptionId();
+        // Several translations give a plate and its placeable pane the same name.
+        if (stack.getItem() instanceof TagPrefixItem plate && plate.tagPrefix == TagPrefix.plate.value() &&
+                (plate.material == GTMaterials.Glass.value() || plate.material == GTOMaterials.ChromaticGlass.value() ||
+                        plate.material == GTOMaterials.ElfGlass.value() || plate.material == GTOMaterials.ManaGlass.value())) {
+            tooltip.add(Math.min(1, tooltip.size()),
+                    Component.translatable("gtoceum_core.building.glass_plate").withStyle(ChatFormatting.GRAY));
+        }
         if (key.startsWith(ITEM_PREFIX) || key.startsWith(BLOCK_PREFIX)) {
             long capacity = DataCrystal.capacity(stack);
             if (capacity > 0) {

@@ -1,0 +1,8 @@
+{
+  "sources": [
+    {
+      "type": "gtoceum_core:chromatic_glass",
+      "items": true
+    }
+  ]
+}

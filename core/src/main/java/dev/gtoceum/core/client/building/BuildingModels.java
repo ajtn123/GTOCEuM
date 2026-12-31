@@ -23,6 +23,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /** Rebuild after GT and Mineralogy. Only IDs are stored in the mod, so resource packs still own the pixels. */
@@ -64,6 +65,10 @@ public final class BuildingModels {
 
     private void emit(Entry entry) {
         var surface = surfaces.computeIfAbsent(entry.family(), family -> resolver.resolve(entry));
+        // A storage block may use an opaque metal icon. Its pane needs GT's clear mask and the material's tint.
+        if (entry.form() == Form.PANE && entry.family().surface().equals("material")) {
+            surface = new BuildingSurface(List.of(new BuildingSurface.Layer("gtceu:block/material_sets/glass/block", 0)));
+        }
         if (entry.form() == Form.VERTICAL_SLAB) {
             var half = model(surface, entry, "vertical_slab");
             var variants = new JsonObject();
@@ -151,28 +156,53 @@ public final class BuildingModels {
             var id = GtoceumCore.id("block/building/" + entry.family().name() + "/" + shape);
             var first = surface.layers().getFirst();
             JsonObject json;
-            if (shape.equals("pillar") || shape.equals("vertical_slab") || shape.startsWith("quarter_")
+            if (entry.form() == Form.PANE) {
+                json = pane(first, shape);
+            } else if (shape.equals("pillar") || shape.equals("vertical_slab") || shape.startsWith("quarter_")
                     || surface.layers().size() > 1 || first.tint() >= 0) {
                 json = BuildingGeometry.make(surface, shape);
             } else {
                 json = new JsonObject();
                 var textures = new JsonObject();
-                if (shape.equals("pane_inventory")) {
-                    json.addProperty("parent", "minecraft:item/generated");
-                    BuildingSurface.bind(textures, "layer0", first.side());
-                } else {
-                    json.addProperty("parent", "minecraft:block/" + shape);
-                    for (String slot : new String[] {"texture", "side", "wall", "pane", "edge", "all", "particle"}) {
-                        BuildingSurface.bind(textures, slot, first.side());
-                    }
-                    BuildingSurface.bind(textures, "top", first.top());
-                    BuildingSurface.bind(textures, "end", first.top());
-                    BuildingSurface.bind(textures, "bottom", first.bottom());
+                json.addProperty("parent", "minecraft:block/" + shape);
+                for (String slot : new String[] {"texture", "side", "wall", "all", "particle"}) {
+                    BuildingSurface.bind(textures, slot, first.side());
                 }
+                BuildingSurface.bind(textures, "top", first.top());
+                BuildingSurface.bind(textures, "end", first.top());
+                BuildingSurface.bind(textures, "bottom", first.bottom());
                 json.add("textures", textures);
             }
             GTDynamicResourcePack.addBlockModel(id, json);
             return id;
         });
+    }
+
+    private JsonObject pane(BuildingSurface.Layer layer, String shape) {
+        if (shape.equals("pane_inventory")) {
+            var item = new JsonObject();
+            var textures = new JsonObject();
+            item.addProperty("parent", "minecraft:item/generated");
+            BuildingSurface.bind(textures, "layer0", layer.side());
+            item.add("textures", textures);
+            return item;
+        }
+        var pane = template("models/block/" + shape).deepCopy();
+        var slots = pane.getAsJsonObject("textures");
+        BuildingSurface.bind(slots, "pane", layer.side());
+        BuildingSurface.bind(slots, "edge", layer.side());
+        for (var element : pane.getAsJsonArray("elements")) {
+            for (var value : element.getAsJsonObject().getAsJsonObject("faces").entrySet()) {
+                var face = value.getValue().getAsJsonObject();
+                if (layer.tint() >= 0) face.addProperty("tintindex", layer.tint());
+                if ("#edge".equals(face.get("texture").getAsString())) {
+                    // Vanilla has a separate edge sprite. Sample the rim, not the clear middle of the full block.
+                    var uv = face.getAsJsonArray("uv");
+                    uv.set(0, new com.google.gson.JsonPrimitive(0));
+                    uv.set(2, new com.google.gson.JsonPrimitive(1));
+                }
+            }
+        }
+        return pane;
     }
 }

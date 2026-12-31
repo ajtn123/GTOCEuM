@@ -30,7 +30,8 @@ record BuildingSurface(List<Layer> layers) {
 
     /** Vanilla glass models request a translucent layer even when a pack uses only binary alpha. */
     static void bind(JsonObject slots, String name, String sprite) {
-        if (sprite.equals("minecraft:block/glass") ||
+        if (sprite.equals("minecraft:block/glass") || sprite.equals("gtoceum_core:block/chromatic_glass") ||
+                sprite.equals("gtceu:block/material_sets/glass/block") ||
                 (sprite.startsWith("minecraft:block/") && sprite.endsWith("_stained_glass"))) {
             var value = new JsonObject();
             value.addProperty("sprite", sprite);
@@ -59,7 +60,7 @@ record BuildingSurface(List<Layer> layers) {
         }
 
         BuildingSurface resolve(Entry entry) {
-            if (entry.source() instanceof MaterialBlock material) {
+            if (entry.source() instanceof MaterialBlock material && entry.family().surface().equals("material")) {
                 var id = BuiltInRegistries.BLOCK.getKey(material);
                 // Mineralogy can replace GT's normal icon-set model on every reload.
                 var state = resources.getResource(id.withPrefix("blockstates/").withSuffix(".json"));

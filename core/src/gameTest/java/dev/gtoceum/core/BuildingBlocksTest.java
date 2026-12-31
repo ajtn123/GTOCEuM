@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core;
 
+import com.gregtechceu.gtceu.api.block.MaterialBlock;
+import dev.gtoceum.core.common.block.BlockMap;
 import dev.gtoceum.core.common.building.BuildingBlocks;
 import dev.gtoceum.core.common.building.BuildingFamily;
 import dev.gtoceum.core.common.building.BuildingFamily.Form;
@@ -12,6 +14,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
@@ -28,6 +31,7 @@ import net.minecraft.world.item.crafting.StonecutterRecipe;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FireBlock;
+import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
@@ -45,6 +49,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.Shapes;
 
 import java.util.EnumMap;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -152,6 +157,7 @@ final class BuildingBlocksTest {
         h.assertTrue(!BuiltInRegistries.BLOCK.containsKey(GtoceumCore.id("smooth_stone_slab")),
                 "Keep the original smooth stone slab");
         woodcutting(h);
+        glass(h, pos);
         verticalSlabs(h, pos);
         quarterSlabs(h, pos);
         waterAndFire(h, pos);
@@ -316,6 +322,71 @@ final class BuildingBlocksTest {
         }
         GtoceumCore.LOGGER.info("Building materials: {} waterloggable, {} flammable, {} spread fire, fuel ticks by form {}",
                 waterloggable, combustible, spreading, fuels);
+    }
+
+    private static void glass(GameTestHelper h, BlockPos pos) {
+        var glass = find("chromatic_glass_block");
+        var state = glass.defaultBlockState();
+        var level = h.getLevel();
+        h.assertTrue(glass instanceof MaterialBlock && state.propagatesSkylightDown() &&
+                state.getLightDampening() == 0 && !state.canOcclude() && !state.isSolidRender() &&
+                !state.isSuffocating(level, pos) && !state.isRedstoneConductor(level, pos) &&
+                state.skipRendering(state, Direction.EAST) && state.isCollisionShapeFullBlock(level, pos),
+                "Chromatic glass keeps its GT material and collision, with clear glass lighting");
+        checkPlate(h, pos, "gtceu:glass_plate", "minecraft:glass_pane");
+        checkPlate(h, pos, "gtoceum_core:chromatic_glass_plate", "gtoceum_core:chromatic_glass_pane");
+        for (var material : List.of("elf_glass", "mana_glass")) {
+            var pane = "botania:" + material + "_pane";
+            if (BuiltInRegistries.BLOCK.containsKey(Identifier.parse(pane))) {
+                checkPlate(h, pos, "gtoceum_core:" + material + "_plate", pane);
+            }
+        }
+        int families = 0;
+        int shapes = 0;
+        for (var family : BuildingFamily.load()) {
+            if (!family.glass()) continue;
+            var source = family.inputs().getFirst();
+            if (!BuiltInRegistries.BLOCK.containsKey(source)) continue;
+            var needed = EnumSet.of(Form.STAIRS, Form.SLAB, Form.VERTICAL_SLAB, Form.QUARTER_SLAB, Form.WALL, Form.PANE);
+            if (!family.forms().contains(Form.PANE)) {
+                var existing = source.withPath(source.getPath().equals("bifrost_perm") ? "bifrost_pane" : source.getPath() + "_pane");
+                h.assertTrue(BuiltInRegistries.BLOCK.containsKey(existing), "Existing pane for " + source);
+                needed.remove(Form.PANE);
+            }
+            h.assertTrue(needed.equals(EnumSet.copyOf(family.forms())), "Complete glass family " + source);
+            families++;
+        }
+        var paneTag = TagKey.create(Registries.BLOCK, Identifier.parse("c:glass_panes"));
+        for (var entry : BuildingBlocks.entries()) {
+            if (!entry.family().glass()) continue;
+            var block = entry.block();
+            if (entry.form() == Form.PANE) {
+                h.assertTrue(block instanceof IronBarsBlock pane && block.defaultBlockState().is(paneTag) &&
+                                pane.attachsTo(Blocks.GLASS_PANE.defaultBlockState(), false) &&
+                                pane.attachsTo(block.defaultBlockState(), false),
+                        "Pane geometry and tags for " + entry.id());
+            }
+            h.assertTrue(!block.defaultBlockState().hasBlockEntity() &&
+                    BlockMap.GLASSMAP.values().stream().noneMatch(value -> value.get() == block),
+                    "Decorative glass cannot replace tiered casings: " + entry.id());
+            boolean tinted = entry.source() == Blocks.TINTED_GLASS;
+            for (var variant : block.getStateDefinition().getPossibleStates()) {
+                if (!variant.getFluidState().isEmpty()) continue;
+                h.assertTrue(!variant.canOcclude() && variant.propagatesSkylightDown() != tinted &&
+                        variant.getLightDampening() == (tinted ? 15 : 0), "Glass lighting for " + variant);
+            }
+            shapes++;
+        }
+        GtoceumCore.LOGGER.info("Verified {} glass families, {} new shapes and independent plate / pane items", families, shapes);
+    }
+
+    private static void checkPlate(GameTestHelper h, BlockPos pos, String plateName, String paneName) {
+        var pane = BuiltInRegistries.BLOCK.getOptional(Identifier.parse(paneName)).orElseThrow();
+        var plate = BuiltInRegistries.ITEM.getOptional(Identifier.parse(plateName)).orElseThrow();
+        h.assertTrue(Block.byItem(pane.asItem()) == pane && pane.asItem() != plate && Block.byItem(plate) == Blocks.AIR,
+                "Independent items for " + plateName + " and " + paneName);
+        h.assertTrue(Block.getDrops(pane.defaultBlockState(), h.getLevel(), pos, null).stream()
+                        .noneMatch(drop -> drop.is(plate)), "No processing plate from " + paneName);
     }
 
     /** Check the finished registries independently of the order in which mods registered their blocks. */

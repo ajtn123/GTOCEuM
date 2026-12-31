@@ -17,7 +17,6 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ButtonBlock;
-import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
@@ -46,6 +45,7 @@ public final class BuildingBlocks {
     }
 
     public static void init(IEventBus bus) {
+        bus.addListener(GlassBlocks::configureMaterial);
         // Wait for Registrate and GT's material blocks. A Core-only run has fewer families than the pack.
         bus.addListener(EventPriority.LOWEST, BuildingBlocks::register);
         bus.addListener(BuildingBlocks::shelves);
@@ -111,6 +111,7 @@ public final class BuildingBlocks {
     }
 
     private static Block create(BuildingFamily family, Form form, Block base, Properties p) {
+        if (family.glass()) return GlassBlocks.shape(form, base, p);
         if (base instanceof WeatheringCopper copper) return CopperShapes.create(form, base, copper.getAge(), p);
         if (base == Blocks.REDSTONE_BLOCK) return redstone(form, p);
         var type = switch (family.name()) {
@@ -135,18 +136,9 @@ public final class BuildingBlocks {
                     : new ButtonBlock(type, family.wood() ? 30 : 20, p);
             case PRESSURE_PLATE -> type == BlockSetType.COPPER ? new CopperShapes.CopperPlate(p)
                     : new PressurePlateBlock(type, p);
-            case PANE -> base == Blocks.TINTED_GLASS ? new TintedPane(p) : new IronBarsBlock(p);
+            case PANE -> throw new IllegalArgumentException("No glass source for " + family.name());
             case SHELF -> new BuildingFire.Shelf(source, p);
         };
-    }
-
-    private static final class TintedPane extends IronBarsBlock {
-        TintedPane(Properties properties) {
-            super(properties);
-        }
-
-        @Override protected int getLightDampening(BlockState state) { return 15; }
-        @Override protected boolean propagatesSkylightDown(BlockState state) { return false; }
     }
 
     // Match the weak, constant signal of a redstone block, including when the slab is doubled.

@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: MIT
 # Family names for the registry in core/src/building/families.tsv.
 itemGroup.gtoceum_core.building: GTOCEuM Building Blocks
+gtoceum_core.building.glass_plate: Crafting material. Use a glass pane for windows.
+material.gtoceum_core.chromatic_glass: Chromatic Glass
+block.gtoceum_core.chromatic_glass_pane: Chromatic Glass Pane
 block.gtoceum_core.basalt_bricks: Basalt Bricks
 block.gtoceum_core.cracked_basalt_bricks: Cracked Basalt Bricks
 block.gtoceum_core.mossy_basalt_bricks: Mossy Basalt Bricks
@@ -233,6 +236,44 @@ _templates:
     fluix: Fluix
     quartz_glass: Quartz Glass
     quartz_vibrant_glass: Vibrant Quartz Glass
+    cleanroom_glass: Cleanroom Glass
+    fusion_glass: Fusion Glass
+    laminated_glass: Laminated Glass
+    tempered_glass: Tempered Glass
+    amprosium_borosilicate_glass: Amprosium Borosilicate Glass
+    chemistry_borosilicate_glass: Borosilicate Casing Glass
+    chemical_grade_glass: Chemical-Grade Glass
+    cosmic_neutronium_borosilicate_glass: Cosmic Neutronium Borosilicate Glass
+    draconium_borosilicate_glass: Draconium Borosilicate Glass
+    enderium_borosilicate_glass: Enderium Borosilicate Glass
+    hsss_borosilicate_glass: HSS-S Borosilicate Glass
+    naquadah_borosilicate_glass: Naquadah Borosilicate Glass
+    quarks_borosilicate_glass: Quark Borosilicate Glass
+    taranium_borosilicate_glass: Taranium Borosilicate Glass
+    titanium_borosilicate_glass: Titanium Borosilicate Glass
+    tritanium_borosilicate_glass: Tritanium Borosilicate Glass
+    tungsten_borosilicate_glass: Tungsten Borosilicate Glass
+    accelerator_observation_glass: Accelerator Observation Glass
+    chaos_infinity_glass: Chaos Infinity Glass
+    chaos_shielding_glass: Chaos Shielding Glass
+    electromagnetic_shielding_glass: Electromagnetic Shielding Glass
+    electron_permeable_amprosium_coated_glass: Electron Permeable Amprosium Coated Glass
+    eternity_glass: Eternity Glass
+    fermi_energy_gap_transition_glass: Fermi Energy Gap Transition Glass
+    force_field_glass: Force Field Glass
+    industrial_frameless_glass: Industrial Frameless Glass
+    infinity_glass: Infinity Glass
+    non_photonic_matter_exclusion_glass: Non Photonic Matter Exclusion Glass
+    omni_purpose_infinity_fused_glass: Omni Purpose Infinity Fused Glass
+    optical_dynamic_coating_instrument_protective_shield_glass: Optical Dynamic Coating Instrument Protective Shield Glass
+    plasma_field_glass: Plasma Field Glass
+    quantum_glass: Quantum Glass
+    rhenium_reinforced_energy_glass: Rhenium Reinforced Energy Glass
+    vacuum_chamber_observation_glass: Vacuum Chamber Observation Glass
+    assembler_matrix_glass: Assembler Matrix Glass
+    elf_glass: Alfglass
+    mana_glass: Managlass
+    bifrost_glass: Bifrost Glass
     red_granite: Red Granite
     red_granite_cobblestone: Red Granite Cobblestone
     mossy_red_granite_cobblestone: Mossy Red Granite Cobblestone
