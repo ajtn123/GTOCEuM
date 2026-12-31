@@ -25,6 +25,8 @@ Only new content needs `./dev.ps1 port-names`, which reads GTOCore's names from 
 
 The scripts write English and Simplified Chinese. To add another language to Core, add a JSON file named for its Minecraft language code, such as `gtoceum_core/ja_jp.json`.
 
+`check-tools` also finds keys in core's code without a text, Chinese in an English text, texts whose languages have different values or numbers, and a bare `%` beside a value, which would show the whole text as code.
+
 ### Mods in `mods/`
 
 Each mod stays complete on its own. `port-lang` writes our texts into its repository, and its build merges them with the language files that the mod has already, so its JAR has one file per language. Our text wins where both have a key.

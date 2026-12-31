@@ -614,6 +614,7 @@ gtoceum_core:
     up: Up
     down: Down
     required: Beam %s–%s nm at intensity %s or higher
+  biooscillation.button.set.electrical.stimulation.desc: Adjust the electrical stimulation intensity through the interface, ranging from 0%% to 100%%; each complete electrical stimulation process lasts for %s seconds
   flotation:
     repeat: Repeat recipes across threads %s
   galaxy:

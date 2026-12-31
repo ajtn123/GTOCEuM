@@ -614,6 +614,7 @@ gtoceum_core:
     up: 上
     down: 下
     required: 光束 %s–%s nm，强度至少 %s
+  biooscillation.button.set.electrical.stimulation.desc: 通过界面调整电刺激强度，范围为0%%至100%%；每次完整的电刺激过程持续%s秒
   flotation:
     repeat: 多线程重复配方 %s
   galaxy:

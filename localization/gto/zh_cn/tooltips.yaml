@@ -20,6 +20,8 @@ gtoceum_tooltips:
     6: 培养液营养可用率初始为100%，每秒降低0.1%，低于设定阈值后培养液会被清空并输出对应废液。空手潜行右键调节阈值
   boss_summoner:
     1: 消耗电力召唤与所有者世界等级相符的神化入侵者
+  chemical_energy_devourer:
+    1: 提供320mB/s的§a液态氧§r，并消耗§4双倍§r燃料以产生
   common:
     when_this_hatch_is_not_installed: §m不安装本仓时，功率每乘以4，机器耗时×50%§r
   computational_data_holder:
@@ -96,6 +98,8 @@ gtoceum_tooltips:
     26: 使用物品总线投放藻种与卤素灯并收集产物
   large_combustion:
     4: 空气进气速度乘以 §e3§r
+  large_space_station:
+    13: 10mB * (1 + 拓展舱体数量) 火箭燃料
   large_steam_circuit_assembler:
     2: 需要铭刻一个电路后才能运行，且只处理该电路。在输入总线中放入16个该电路，空手潜行右键主机
     7: 增产模式使产出翻倍，耗时为四倍（默认开启）。手持物品潜行右键主机以切换
@@ -135,8 +139,22 @@ gtoceum_tooltips:
   space_shield_hatch:
     4: 需要所在机器安装至少一个激光靶仓
   story:
+    compound_extreme_cooling_unit:
+      2: 量子制冷矩阵协同工作，瞬间吸收巨量热能
+    cracker_hub:
+      2: 六根反应柱协同工作，实现复杂分子的精确裂解与重组
+    crystal_builder:
+      1: 布拉格父子的梦想工厂，在原子层面编织完美晶格
     extreme_electric_furnace:
       2: 从矿石熔炼到合金制备，电能热转化效率突破99.9%
+      4: 只有材料熔化的细微声响见证变化
+    high_energy_laser_lathe:
+      2: 透明车间内光子舞蹈，纳米级精度雕刻出完美构件
+      6: 透过透明外壳，可以亲眼见证光子雕刻的魔法时刻
+    nano_phagocytosis_plant:
+      3: 没有任何材料能抵挡纳米蜂群的集体吞噬
+    wood_distillation:
+      1: 绿色化学的工业典范，将木质纤维转化为万千化工原料
   thermodynamic_analysis_platform_machine:
     11: 分析期间，热力学分析平台消耗§f122880 EU/t§r
   vault:

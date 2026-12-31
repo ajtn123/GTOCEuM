@@ -525,6 +525,9 @@ gtoceum_core:
     uruium: Stellar forging requires Uruium coils
   grid:
     no_access: Aim at an active ME machine you have permission to inspect.
+    no_machine: Look at a connected ME machine with active EU storage.
+    no_port: Look at your team's ME power port or receiver.
+    priority: Grid priority %s
     facility_hint: Shift + right-click to toggle the map pin
     pinned: Pinned %s • %s [%s]
     unpinned: Unpinned %s • %s [%s]
@@ -614,8 +617,37 @@ gtoceum_core:
     denied: Select a loaded hatch owned by your team in this dimension
   steam:
     engraving: "Circuit: %s (%s/16), output ×%s"
+  pattern:
+    mixed_tiers: §6If you mix tiers, the lowest one counts§r
   research:
     bank_template: Record on %s. Connect a powered data bank with an optical cable.
+    command:
+      already_idle: This slot is already idle.
+      assigned: Slot %s now researches %s
+      cannot_start: Check slot availability, remaining work and prerequisites with /gto_research.
+      center_not_formed: The team's data center must be loaded and formed.
+      centers: Team data centers (%s)
+      completed: Completed %s (%s)
+      exporter_not_ready: Check IV power, idle status, output space and blank input. Expected %s.
+      glass_too_low: Research requires LuV glass or higher throughout the data center.
+      hold_blank: Hold one blank %s.
+      idle: idle
+      locked: "%s (%s) is locked"
+      missing_points: needs research points
+      missing_prerequisites: missing prerequisites
+      no_exporter: Look at your team's Recipe Exporter or formed data center controller.
+      node: "%s (%s)  %s"
+      not_enough_energy: This center needs %s EU/t. Increase energy storage or replace optional data hatches with casings.
+      page: Research %s/%s   /gto_research <page>   /gto_research info <node>
+      paused: Research paused.
+      points: Team research points
+      recorded: Recorded %s
+      recording: Recording %s
+      requires: Requires %s (%s)
+      template_locked: Research %s first. See /gto_research info %s.
+      unknown_center: Unknown data center. Use /gto_research to list slots.
+      unknown_template: Unknown assembly line template. Use Tab to list recipes.
+      unlocked: "%s (%s) is unlocked"
     capacity: Research data %s / %s bytes
     local_template: Record on %s. Use a data access hatch or a powered data bank.
   restricted_machine: Requires %s

@@ -32,7 +32,7 @@ public final class WirelessCommand {
         var command = Commands.literal("gto_grid").executes(ctx -> {
             var player = ctx.getSource().getPlayerOrException();
             var lines = WirelessGrid.describe(node(player));
-            if (lines.isEmpty()) player.sendSystemMessage(Component.literal("Look at a connected ME machine with active EU storage."));
+            if (lines.isEmpty()) player.sendSystemMessage(Component.translatable("gtoceum_core.grid.no_machine"));
             lines.forEach(player::sendSystemMessage);
             return lines.size();
         });
@@ -59,11 +59,11 @@ public final class WirelessCommand {
                                     .filter(WirelessDispatch.Port.class::isInstance).map(WirelessDispatch.Port.class::cast)
                                     .findFirst().orElse(null);
                     if (port == null) {
-                        ctx.getSource().sendFailure(Component.literal("Look at your team's ME power port or receiver."));
+                        ctx.getSource().sendFailure(Component.translatable("gtoceum_core.grid.no_port"));
                         return 0;
                     }
                     port.priority(IntegerArgumentType.getInteger(ctx, "value"));
-                    player.sendSystemMessage(Component.literal("Grid priority " + port.priority()));
+                    player.sendSystemMessage(Component.translatable("gtoceum_core.grid.priority", port.priority()));
                     return 1;
                 })));
         event.getDispatcher().register(command);

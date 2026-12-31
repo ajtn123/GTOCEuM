@@ -525,6 +525,9 @@ gtoceum_core:
     uruium: 恒星锻造需要超级热熔线圈
   grid:
     no_access: 请对准有权查看且正在运行的 ME 机器。
+    no_machine: 请看向已连接的 ME 机器，其网络中需有正在运行的 EU 储能。
+    no_port: 请看向队伍的 ME 电力接口或接收器。
+    priority: 电网优先级 %s
     facility_hint: Shift + 右键切换地图标记
     pinned: 已标记 %s • %s [%s]
     unpinned: 已取消标记 %s • %s [%s]
@@ -614,8 +617,37 @@ gtoceum_core:
     denied: 请选择本维度内已加载且属于你所在队伍的仓
   steam:
     engraving: 电路：%s（%s/16），输出 ×%s
+  pattern:
+    mixed_tiers: §6混用不同等级的方块时，以最低等级为准§r
   research:
     bank_template: 使用%s记录模板。用光缆连接供电的数据银行。
+    command:
+      already_idle: 该槽位已经空闲。
+      assigned: 槽位 %s 开始研究 %s
+      cannot_start: 请用 /gto_research 检查槽位是否可用、剩余算力和前置科技。
+      center_not_formed: 队伍的数据中心必须已加载且已成型。
+      centers: 队伍的数据中心（%s）
+      completed: 已完成 %s（%s）
+      exporter_not_ready: 请检查 IV 供电、机器是否空闲、输出空间和空白载体。需要%s。
+      glass_too_low: 数据中心的玻璃必须全部为 LuV 或更高等级才能进行研究。
+      hold_blank: 请手持一个空白的%s。
+      idle: 空闲
+      locked: "%s（%s）未解锁"
+      missing_points: 缺少研究点数
+      missing_prerequisites: 前置科技未完成
+      no_exporter: 请对准队伍的配方刻录机或已成型的科研数据中心控制器。
+      node: "%s（%s）  %s"
+      not_enough_energy: 该数据中心需要 %s EU/t。请增加能量存储，或将可选的数据仓换成机械方块。
+      page: 研究 %s/%s   /gto_research <页码>   /gto_research info <科技 ID>
+      paused: 研究已暂停。
+      points: 队伍研究点数
+      recorded: 已记录 %s
+      recording: 正在记录 %s
+      requires: 前置科技 %s（%s）
+      template_locked: 请先研究 %s。使用 /gto_research info %s 查看详情。
+      unknown_center: 未知的数据中心。使用 /gto_research 列出槽位。
+      unknown_template: 未知的装配线模板。按 Tab 键列出配方。
+      unlocked: "%s（%s）已解锁"
     capacity: 研究数据 %s / %s 字节
     local_template: 使用%s记录模板。放入数据访问仓或供电的数据银行。
   restricted_machine: 需要%s

@@ -6,9 +6,11 @@ import re
 import sys
 import unittest
 from collections import Counter
+from decimal import Decimal
+from itertools import accumulate, count
 from pathlib import PurePosixPath
 
-from port import translations
+from port import names, translations
 from port.common import HERE as CONVERTERS
 from status import MACHINES, snapshot
 from workspace import CORE, ROOT, SCRIPTS, git
@@ -16,6 +18,15 @@ lazy from dev import commands
 
 COVERAGE = 'docs/core/machine-coverage.md'
 TEXT = {'.gradle', '.in', '.java', '.md', '.mjs', '.ps1', '.py', '.toml', '.yaml', '.yml'}
+CHINESE = re.compile('[\u3400-\u9fff]')
+VALUE = re.compile(r'%(?:(\d+)\$)?s')
+SCALES = {'thousand': 3, 'million': 6, 'billion': 9, 'trillion': 12, 'quadrillion': 15,
+          '亿亿': 16, '万亿': 12, '亿': 8, '万': 4}
+NUMBER = re.compile(rf'(\d[\d,]*(?:\.\d+)?)(?: ?({"|".join(SCALES)}))?')
+# A whole translation key in Java, not the start of one. No text has a key of GTOCore, but converted code can name one.
+KEY = re.compile(r'"(gtoceum_(?:core|tooltips)\.[\w.]*\w)"(?!\s*\+)|\b(?:translatable|lang)\(\s*"(gtocore\.[\w.]+)"')
+# `Component label(String id) { return Component.translatable("gtoceum_core.tree." + id); }`
+KEY_METHOD = re.compile(r'\b(\w+)\(String (\w+)[^)]*\)\s*\{\s*return [\w.]+\(\s*"(gtoceum_\w+\.[\w.]*)" \+ \2\b')
 # These name pages of old commits, of GTOCore or of their own tests.
 QUOTING = 'scripts/tests/', 'scripts/status.py', 'scripts/port/recipe_rewrites.py'
 
@@ -33,6 +44,66 @@ def run_tests():
 
 
 # Each check yields the problems that it finds.
+
+def bilingual():
+    """(key, English, Chinese) of all texts, and of each paragraph of a quest."""
+    mods = translations.load()[1]
+    for folder in (translations.CORE, translations.TOOLTIPS):  # These also have GTOCore's texts.
+        for language, texts in mods[translations.CORE].items():
+            texts |= json.loads((translations.LOCALIZATION / folder / f'{language}.json').read_text())
+    for texts in mods.values():
+        english, chinese = (texts[language] for language in translations.LANGUAGES)
+        for key, text in english.items():
+            both = text, chinese[key]
+            yield from ((key, *pair) for pair in (zip(*both) if isinstance(text, list) else [both]))
+
+
+def values(text):
+    """The places of the values that a text shows. A text with %2$s and %1$s shows the same as one with %s twice."""
+    places = count(1)
+    return {int(place) if place else next(places) for place in VALUE.findall(text.replace('%%', ''))}
+
+
+def numbers(text):
+    """The numbers in a text. 2.1 billion is the same as 21 亿."""
+    return Counter(Decimal(number.replace(',', '')).scaleb(SCALES.get(scale, 0)).normalize()
+                   for number, scale in NUMBER.findall(re.sub(r'[§&].|%\d+\$s', '', text)))
+
+
+def texts(files, bilingual=bilingual):
+    """Each text is in its own language, and both languages show the same values and numbers."""
+    for key, english, chinese in bilingual():
+        if CHINESE.search(english):
+            yield f'{key}: the English text has Chinese in it'
+        if values(english) != values(chinese):
+            yield f'{key}: the languages show different values'
+        # Another count means that one language has a number in words.
+        ours, theirs = numbers(english), numbers(chinese)
+        if ours != theirs and ours.total() == theirs.total():
+            different = (', '.join(f'{number:f}' for number in one - other)
+                         for one, other in ((ours, theirs), (theirs, ours)))
+            yield '{}: English has {}, Chinese {}'.format(key, *different)
+        for text in (english, chinese):
+            if '%' in re.sub(r'%%|%(?:\d+\$)?s', '', text) and ('%%' in text or VALUE.search(text)):
+                yield f'{key}: the game shows this template as it is. Write %% for a percent sign beside a value.'
+
+
+def keys(files):
+    """The names and translation keys in core's code have texts."""
+    known = {key for folder in (translations.CORE, translations.TOOLTIPS)
+             for key in json.loads((translations.LOCALIZATION / folder / 'en_us.json').read_text())}
+    yield from (f'No name for {key}. Run dev.ps1 port-names, or write one in localization/mit/.'
+                for key in sorted(names.registered() - known))
+    groups = {group for key in known for group in accumulate(key.split('.'), '{}.{}'.format)}
+    for name in files:
+        if name.startswith('core/src/main/java/') and name.endswith('.java'):
+            source = re.sub(r'translatableWithFallback\(\s*"[^"]*"', '', (ROOT / name).read_text())
+            used = {ours or theirs for ours, theirs in KEY.findall(source)}
+            for method, _, prefix in KEY_METHOD.findall(source):
+                used |= {prefix + key for key in re.findall(rf'(?<![\w.]){method}\("([\w.]+)"\s*[,)]', source)}
+            yield from (f'{name}: no text for {key}' for key in sorted(used - known - groups)
+                        if f'material.{key}' not in known)
+
 
 def research(files):
     """Every research node is there once and has a name in both languages."""
@@ -135,7 +206,7 @@ def check_tools():
     run_tests()
     translations.check()
     files = tracked()
-    problems = [problem for check in (research, converter_outputs, json5, java_licenses, links, mentions,
+    problems = [problem for check in (texts, keys, research, converter_outputs, json5, java_licenses, links, mentions,
                                       machine_decisions) for problem in check(files)]
     if problems:
         raise ValueError('\n'.join(problems))

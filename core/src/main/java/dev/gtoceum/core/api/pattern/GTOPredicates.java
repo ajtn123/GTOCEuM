@@ -208,7 +208,7 @@ public final class GTOPredicates {
                 .map(entry -> (Block) entry.getValue().get())
                 .toArray(Block[]::new);
         return Predicates.blocks("Tier blocks", blocks)
-                .addTooltips(Component.translatable("gtocore.machine.pattern.error.tier"));
+                .addTooltips(Component.translatable("gtoceum_core.pattern.mixed_tiers"));
     }
 
     /** GTOCore's tierBlock(map, key): the key names the tier in the recipe data and is not needed to match. */
