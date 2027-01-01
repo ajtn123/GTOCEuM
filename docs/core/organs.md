@@ -1,6 +1,6 @@
 # Organs and implants
 
-GTOCore lets players replace their body parts and install wings and implants with a handheld Organ Modifier. There is currently no plan to port this system. This page records what it does, which features the pack lacks without it and what to know before revisiting the decision.
+GTOCore lets players replace their body parts and install wings and implants with a handheld Organ Modifier. There are currently no plans to port this system or add genetic modifications for players. This page records what it does, which features the pack lacks without it and what to know before revisiting the decision.
 
 The descriptions come from GTOCore's registry, recipes, quests and text at `7c444ff6`. The effects run in the private GTOLib. Ranges, damage, energy use and most of the split of effects between tiers are not in the public source.
 

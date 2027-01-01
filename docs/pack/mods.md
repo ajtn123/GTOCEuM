@@ -35,7 +35,6 @@ Which mods the pack uses in place of GTO's, how core connects them, and what pla
 | NaN Health Fixer | NaNny | [`fml.toml`](../../pack/config/fml.toml) corrects its version range. |
 | Oculus | Iris and Sodium | Core adds the overlay sampler that Iris 1.11.4 needs. |
 | Open Loader | Global Packs | |
-| Spice of Life Classic | Spice of Life Onion | |
 | Xtones Reworked | Rechiseled, with its AE2 add-on | |
 | Sophisticated Backpacks | [Portable cells](../core/portable-cells.md) | |
 | Building Gadgets, Construction Wands | Effortless Building | Up to 2,000 blocks at once, also from a wireless terminal |
@@ -98,7 +97,7 @@ Core changes these files while they load, in `LegacyDataFixes`, `RecipeFixes` an
 | Bilingual Tooltips 1.0.1 | Repeated keys in a language file no longer stop it from loading. |
 | Minecraft 26.1.2 | Two missing old names in the language files are ignored. |
 
-**Harmless log messages:** Mixin refmap warnings (26.1 needs none), and one error about an empty refmap from AE2 Toggleable View Cell. Botania's models for Sophisticated Storage. CreativeCore's default style. FTB Library's missing mob icons in development.
+**Harmless log messages:** Mixin refmap warnings (26.1 needs none), and one error about an empty refmap from AE2 Toggleable View Cell. Botania's models for Sophisticated Storage. FTB Library's missing mob icons in development.
 
 ## Adding or removing mods
 

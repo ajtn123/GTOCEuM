@@ -482,10 +482,6 @@ file = "config/patchouli-client.toml"
 hash = "7857dac1cd8b9816e0b2a538849e0398049a565a0d92b6d151522c5a5111df75"
 
 [[files]]
-file = "config/solcarrot-server.toml"
-hash = "205b2e4aaaa6c3afd69bc4cc1e616267f0ecaefdf95ef070f520f704faab938c"
-
-[[files]]
 file = "config/titanium/titanium-tags.toml"
 hash = "4a78b0e79e625176e2c21e3cb9a062bbac3635c8630180a64028d96978a2905d"
 
@@ -619,11 +615,6 @@ metafile = true
 [[files]]
 file = "mods/corpse.pw.toml"
 hash = "431213707b98d14cc0b3103f97d1435ced554347dae702d89f2bc3d0e66f654a"
-metafile = true
-
-[[files]]
-file = "mods/creativecore.pw.toml"
-hash = "63145dbafe1465f2ee998ac97b4e3aec049809b9b92caed476d427f806e17eef"
 metafile = true
 
 [[files]]
@@ -969,16 +960,6 @@ metafile = true
 [[files]]
 file = "mods/spark.pw.toml"
 hash = "2bae9ae2675cff39d892ea1def6066ebc3cb6026391323c86bf2ca912b1f03a1"
-metafile = true
-
-[[files]]
-file = "mods/spice-of-life-carrot-edition.pw.toml"
-hash = "8c3ab280a7e307a0ee3edda11ccff50f589ebe13b7a6b15d892cecd9e833a996"
-metafile = true
-
-[[files]]
-file = "mods/spice-of-life-onion.pw.toml"
-hash = "87b34a2df5ba33ce3264b23cf95627cbeb89099049d6f1494e256fbdfda7657e"
 metafile = true
 
 [[files]]

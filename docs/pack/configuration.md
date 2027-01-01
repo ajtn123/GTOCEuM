@@ -79,14 +79,6 @@ ME hatches and buses use the default `compat.ae2.meHatchEnergyUsage` of 4 AE/t. 
 
 The brazier fills air by default. The weakest of four field generators sets the [size and throughput](../forks/ars-meteorites.md#size-and-throughput). Each server shares a budget of 128 position visits per tick across all casts. Space recipes require a matching survey record on an adjacent Arcane Pedestal.
 
-## Spice of Life Carrot Edition
-
-[Server settings](../../pack/config/solcarrot-server.toml)
-
-| Config | Default | Value | Why |
-| --- | --- | --- | --- |
-| `milestones.milestones` | `[5, 10, 15, 20, 25]` | `[10, 20, 30, 40, 50, 60, 70, 80, 90, 100]` | Reward every ten distinct foods through 100. At the default two hearts per milestone, this grants up to 20 extra hearts. |
-
 ## Open Parties and Claims
 
 [Server settings](../../pack/config/openpartiesandclaims-server.toml)

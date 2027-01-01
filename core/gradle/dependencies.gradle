@@ -132,7 +132,6 @@ dependencies {
             'geckolib', // RitualBrazierTile implements GeoBlockEntity.
             'glodium',
             'patchouli',
-            'spice-of-life-carrot-edition', 'spice-of-life-onion',
             'tool-belt',
     ].each { gameTestCompileOnly packMod(it) }
 }
