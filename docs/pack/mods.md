@@ -97,7 +97,14 @@ Core changes these files while they load, in `LegacyDataFixes`, `RecipeFixes` an
 | Bilingual Tooltips 1.0.1 | Repeated keys in a language file no longer stop it from loading. |
 | Minecraft 26.1.2 | When the client reloads translations, [Core](../../core/src/main/java/dev/gtoceum/core/mixin/ClientLanguageMixin.java) skips a rename if its old key is absent. This applies only to the profiling prompt (`debug.profiling.start.rebindable`) and the lava source conversion rule (`gamerule.lavaSourceConversion`). |
 
-**Harmless log messages:** Mixin refmap warnings (26.1 needs none), and one error about an empty refmap from AE2 Toggleable View Cell. Botania's models for Sophisticated Storage. FTB Library's missing mob icons in development.
+## Known startup messages
+
+| Log entry | Cause and effect in this pack |
+| --- | --- |
+| Mixin reports that a reference map could not be read | Minecraft 26.1.2 uses Mojang names at runtime. Some mods still request the old name mappings. Check any separate injection or mixin application failure. |
+| `Invalid REFMAP JSON in :` followed by an empty reference map for `ae2_toggleable_view_cell.mixins.json` | AE2 Toggleable View Cell 1.0.1 returns an empty filename from `getRefMapperConfig()`. Mixin logs a parse error and continues without that map. |
+| Botania models with unknown loaders or item model types from `sophisticatedbackpacks` and `sophisticatedstorage` | The client scans 15 block models and 20 item models for backpacks, barrels, chests and tanks. Neither optional mod is installed, so Botania disables the integration and these models go unused. |
+| FTB Library reports `Missing entity icon settings` | In development mode, the library logs mobs that lack a custom icon or settings file. It then uses its default icon settings. This only affects how the icon is drawn. |
 
 ## Adding or removing mods
 
