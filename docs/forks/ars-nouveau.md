@@ -9,7 +9,7 @@ The rules are those of the [GregTech fork](gregtech-modern.md#rules): 5.4.1 stay
 | Area | What |
 | --- | --- |
 | Sourcelinks | A growing crop or a birth feeds the nearest Agronomic or Vitalic Sourcelink with room. Volcanic ones burn every 80 ticks with the same yield per fuel. |
-| Source | 64-bit amounts. A transfer takes from the sender first and refunds what is left. A splitter divides its rate among its outputs. |
+| Source | 64-bit amounts. A transfer takes from the sender first and refunds what is left. A splitter divides its rate among its outputs. Warpers lose Source over distance, as the guidebook says. In 5.4.1 they never do. |
 | Large Source Jar | 3×3×3 blocks with 1,080,000 Source per layer. Stacked layers share and fill from the bottom. A column counts as one jar and gives one layer's capacity per transfer. Breaking the middle keeps the Source by height. Core's [Laureril jars](../core/magic.md#larger-pools-and-jars) extend it. |
 | Consumers | Machines look for jars first, and count a stacked column or an ME network once. Imbuement chambers can also be linked. |
 | Scribe's Table | Takes from inventories first, then from an ME network nearby |
@@ -42,4 +42,4 @@ The fork is LGPL-3.0. Its [notice](../../mods/ars-nouveau/NOTICE.md) lists code 
 
 ## Tests
 
-In `mods/ars-nouveau`, `.\gradlew.bat runGameTestServer` sends summons through 20 courses. In the pack, `verify-pack` checks cells, jars, converters, buses and tunnels with a powered ME drive.
+In `mods/ars-nouveau`, `.\gradlew.bat runGameTestServer` sends summons through 20 courses and Source between Warpers 30, 80 and 130 blocks apart. In the pack, `verify-pack` checks cells, jars, converters, buses and tunnels with a powered ME drive.
