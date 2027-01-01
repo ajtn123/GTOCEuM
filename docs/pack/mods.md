@@ -81,7 +81,7 @@ Core removes the recipe of its Dimension Changer, which would lead to the End wi
 - **Sodium Extra:** adds pages to Sodium's video settings that turn off single particles, animations, sky and weather details, fog and popups. With Photon, its fog, sky, sun, moon, stars and cloud height options do nothing, because Photon draws its own.
 - **Iris and Sky Aesthetics** share the key O, for the shader screen and the sky editor.
 - **Invisible Armor Model:** a resource pack that hides vanilla armor, off by default. Its license does not allow redistribution, so the exports only link to it.
-- **Crafting Tweaks** rotates, balances and clears crafting grids. **Mouse Tweaks** handles drags and the wheel, without the empty-handed left drag. **Inventory Essentials** moves single items, stacks and whole inventories and refills tools. **Inventory Tweaks Refoxed** sorts with the middle mouse button. If two mods sort at once, unbind **Sort Inventory** of Inventory Essentials.
+- **Mouse Tweaks** handles drags and the wheel, without the empty-handed left drag. **Inventory Essentials** moves single items, stacks and whole inventories and refills tools. **Inventory Tweaks Refoxed** sorts with the middle mouse button. If two mods sort at once, unbind **Sort Inventory** of Inventory Essentials.
 
 **Performance:** ModernFix, FerriteCore, Lithium, AI Improvements, Clumps, Structure Layout Optimizer, FastWorkbench, FastFurnace, FastSuite, Sodium, ImmediatelyFast, Entity Culling, More Culling, BadOptimizations, Gnetum and spark.
 

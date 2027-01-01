@@ -626,11 +626,6 @@ hash = "431213707b98d14cc0b3103f97d1435ced554347dae702d89f2bc3d0e66f654a"
 metafile = true
 
 [[files]]
-file = "mods/crafting-tweaks.pw.toml"
-hash = "5d1454640b9572f0699ddfc905bc35abc2603982f3b189b6765a6167a8144bf1"
-metafile = true
-
-[[files]]
 file = "mods/creativecore.pw.toml"
 hash = "63145dbafe1465f2ee998ac97b4e3aec049809b9b92caed476d427f806e17eef"
 metafile = true
@@ -713,11 +708,6 @@ metafile = true
 [[files]]
 file = "mods/ferrite-core.pw.toml"
 hash = "ecd9e70faca5584f8cb488905c333f9eeef03193674f03692a7bb32f1283fcdc"
-metafile = true
-
-[[files]]
-file = "mods/findme.pw.toml"
-hash = "0ff50d3bad6bf4f6794000ffbe82da50f6ee1c80355b2af5c68d1334f98d922c"
 metafile = true
 
 [[files]]
