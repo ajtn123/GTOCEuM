@@ -482,10 +482,6 @@ file = "config/openpartiesandclaims-server.toml"
 hash = "c0d28daa496a6afaff737ce17f7cd8b31c2af07c688a60f9c69251604c99ba11"
 
 [[files]]
-file = "config/particlemuter.json"
-hash = "d7e57407c45f424442b951c142b66d0e4d1fba09f0e8076f831df906d16e3ce3"
-
-[[files]]
 file = "config/patchouli-client.toml"
 hash = "7857dac1cd8b9816e0b2a538849e0398049a565a0d92b6d151522c5a5111df75"
 
@@ -605,11 +601,6 @@ hash = "4dfe15cfa8a0d826d54d8643a9f717186e41a8001ce60618ce221a7516187867"
 metafile = true
 
 [[files]]
-file = "mods/client-tweaks.pw.toml"
-hash = "571f2e1de9907a9fab532b42ee1928f75b429a40a8096f65cbc8d6f91456e983"
-metafile = true
-
-[[files]]
 file = "mods/cloth-config.pw.toml"
 hash = "2e6bb3ead7b454e03aaab7382092626d55cacc64251ef4c7f2408c6da071ab8b"
 metafile = true
@@ -657,11 +648,6 @@ metafile = true
 [[files]]
 file = "mods/default-options.pw.toml"
 hash = "6e746c6a79213a28fa75747297480841bcb268cedac79da81591752b1367a6fc"
-metafile = true
-
-[[files]]
-file = "mods/dynamic-fps.pw.toml"
-hash = "8fc9632e9c5dfa183fe0327b441c8b4ad52f3f553921553b231fed7de34b4ef5"
 metafile = true
 
 [[files]]
@@ -940,16 +926,6 @@ hash = "11850eec45e840c2c7073f40934412fe9362c6949f62c2847124db972c0d9036"
 metafile = true
 
 [[files]]
-file = "mods/overflowing-bars.pw.toml"
-hash = "d469c3ae1716d172ca22c514ff29e66614ae8850968c5712a0467702d0c1a397"
-metafile = true
-
-[[files]]
-file = "mods/particle-muter.pw.toml"
-hash = "268c4c916575d4918b1607a385bf35ef750032a9cf399d3c1e278a04b1b70b63"
-metafile = true
-
-[[files]]
 file = "mods/patchouli.pw.toml"
 hash = "f316e5119a521462c37ac6f22e347f0c1dc1a3fdee192444efd0937bcc0b7bb8"
 metafile = true
@@ -972,11 +948,6 @@ metafile = true
 [[files]]
 file = "mods/prickle.pw.toml"
 hash = "88cdc1df6866b3202a1445aa459c3fb32d414d7dafc5a7fc1f43986b34558e3e"
-metafile = true
-
-[[files]]
-file = "mods/puzzles-lib.pw.toml"
-hash = "02d58286bb812b6db5d1954c4734b7d39816d05fe266d98e790f7173a590b73f"
 metafile = true
 
 [[files]]
@@ -1012,11 +983,6 @@ metafile = true
 [[files]]
 file = "mods/sodium.pw.toml"
 hash = "28ac0a3f463db9b3e3809080dada7e757cbbbb99c75ac99be509ad4d5c4268fa"
-metafile = true
-
-[[files]]
-file = "mods/soundcontrolmanager.pw.toml"
-hash = "68fb723515db557d1b42bd35b6dca289e406161c586825bfe64399629ccf3efb"
 metafile = true
 
 [[files]]

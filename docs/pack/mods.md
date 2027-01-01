@@ -30,7 +30,7 @@ Which mods the pack uses in place of GTO's, how core connects them, and what pla
 | Item Filters | FTB Filter System | |
 | Advanced Backups | FTB Backups 3 | |
 | AdvancementNoMore | Advancement Disable | |
-| Armor Points ++ | Overflowing Bars | |
+| Armor Points ++ | None | Minecraft's armor bar ends at 20 points. |
 | NaN Health Fixer | NaNny | [`fml.toml`](../../pack/config/fml.toml) corrects its version range. |
 | Oculus | Iris and Sodium | Core adds the overlay sampler that Iris 1.11.4 needs. |
 | Open Loader | Global Packs | |
@@ -75,14 +75,13 @@ Core removes the recipe of its Dimension Changer, which would lead to the End wi
 
 ## Client mods
 
-- **Sound Control & Manager:** search, preview and adjust sounds. Its key O is also used by Iris and Sky Aesthetics. Keep the NeoForge pin, because CurseForge's file 8161803 is for Fabric.
 - **I18nUpdateMod:** on a Chinese operating system, it downloads the Chinese texts that other mods lack from the community project CFPAOrg and enables them as a resource pack. The mods in `mods/` bring their own, except the guide of AE2. See its [settings](configuration.md#i18nupdatemod).
 - **Toast Control:** hides popups of advancements, recipes and tutorials.
-- **Particle Muter:** open it from the mod list, or bind a key.
+- **Iris and Sky Aesthetics** share the key O, for the shader screen and the sky editor.
 - **Invisible Armor Model:** a resource pack that hides vanilla armor, off by default. Its license does not allow redistribution, so the exports only link to it.
 - **Crafting Tweaks** rotates, balances and clears crafting grids. **Mouse Tweaks** handles drags and the wheel, without the empty-handed left drag. **Inventory Essentials** moves single items, stacks and whole inventories and refills tools. **Inventory Tweaks Refoxed** sorts with the middle mouse button. If two mods sort at once, unbind **Sort Inventory** of Inventory Essentials.
 
-**Performance:** ModernFix, FerriteCore, Lithium, AI Improvements, Clumps, Structure Layout Optimizer, FastWorkbench, FastFurnace, FastSuite, Sodium, ImmediatelyFast, Entity Culling, More Culling, BadOptimizations, Gnetum, Dynamic FPS and spark.
+**Performance:** ModernFix, FerriteCore, Lithium, AI Improvements, Clumps, Structure Layout Optimizer, FastWorkbench, FastFurnace, FastSuite, Sodium, ImmediatelyFast, Entity Culling, More Culling, BadOptimizations, Gnetum and spark.
 
 ## Fixes for other mods
 
@@ -105,7 +104,6 @@ The pack is not tested with other mods. These were in it once and left for the r
 
 | Mod | Why it left |
 | --- | --- |
-| Extreme Sound Muffler | Sound Control & Manager |
 | Hide Experimental Warning | The world list should keep the hint. |
 | Building Gadgets 2, Construction Wands Revived | Effortless Building. GTO's [template encoding](../forks/building-gadgets.md) is a feature of its own. |
 | Chisel Reborn | Rechiseled |
@@ -115,7 +113,7 @@ The pack is not tested with other mods. These were in it once and left for the r
 | Dungeon Crawl, When Dungeons Arise | More loot than the progression allows for, such as early netherite |
 | Hang Glider, Immersive Aircraft | [Travel progression](transportation.md) |
 | Magnum Torch | [Claims](configuration.md#claim-spawn-protection) stop monsters. |
-| Measurements, Shrink. | Not needed |
+| Client Tweaks, Dynamic FPS, Extreme Sound Muffler, Measurements, Overflowing Bars, Particle Muter, Shrink., Sound Control & Manager | Not needed |
 
 - **Moonrise 1.0.3** does not start with Open Parties and Claims.
 - **Sodium** stays at 0.9.2, because newer versions refuse Iris 1.11.4, the newest for 26.1.2. Sodium Extra and Reese's Sodium Options need a newer Sodium.

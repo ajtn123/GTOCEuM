@@ -80,8 +80,6 @@ def capture(run, only, mode, timeout_scale):
         client = Path(folder) / 'client'
         copy_client(run, client, 'renderDistance:16', 'simulationDistance:12', 'maxFps:60')
         set_shader(client, run / 'client/shaderpacks', mode)
-        for mod in (client / 'mods').glob('dynamic-fps-*.jar'):
-            mod.unlink()  # It slows a client in the background to one frame per second.
         text = logged(gradle('runClient', f'-Pgame_run_root={folder}', f'-Pverify_effects={only or "true"}',
                              f'-Pverify_clientTimeoutScale={timeout_scale}'), name)
         images = (client / 'screenshots').glob('effect-*.png')

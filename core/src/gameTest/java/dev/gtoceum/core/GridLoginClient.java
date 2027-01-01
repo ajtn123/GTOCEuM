@@ -81,7 +81,7 @@ public final class GridLoginClient {
         var target = new net.minecraft.core.BlockPos(player.getBlockX(), 201, 52);
         if (player.isCreative() || player.isSpectator() || player.getHealth() <= 40 || player.getArmorValue() != 28
                 || player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS) != 16
-                || player.getAbsorptionAmount() != 26 || !net.neoforged.fml.ModList.get().isLoaded("overflowingbars")
+                || player.getAbsorptionAmount() != 26
                 || !mc.level.getBlockState(target).is(com.gregtechceu.gtceu.common.data.GTMachines.MACERATOR[
                         com.gregtechceu.gtceu.api.GTValues.HV].get().getBlock()))
             throw new AssertionError("Missing survival HUD attributes or GT machine at " + target + " / "
