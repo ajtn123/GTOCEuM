@@ -28,6 +28,8 @@ biome:
 
 block:
   gtoceum_core:
+    mv_atmospheric_condenser: MV Atmospheric Condenser
+    large_water_intake_station: Large Water Intake Station
     digestion_tank: Digestion Lid
     dissolution_core: Leaching Manifold
     dissolving_tank: Leaching Tank
@@ -596,6 +598,15 @@ gtoceum_core:
     recorded: "Recorded: %s"
     unavailable: Check the team, active recipe, structure and Data Stick
   machine:
+    water:
+      condenser: Collects water from air at a base rate of 4 buckets per second for 16 EU/t
+      climate: Output depends on the biome. Local precipitation adds 50%. Nether biomes yield no water.
+      intake: Requires a 3x3 pool of water sources underneath. Leaves the water in place.
+      pump: Fit an EV to MAX electric pump in the controller. The base rate fills a single-tank output hatch of the pump's tier every second.
+      cost: Uses 10 EU per bucket delivered, rounded up to whole EU/t for each batch
+      slot: Electric pump (EV to MAX)
+      missing: Insert an EV to MAX electric pump
+      full: No room for water in the output
     stellar_forge:
       tooltip: "§7Explodes if a recipe is interrupted, by a power failure for example: everything within 100 blocks is destroyed, bedrock included"
     elf_exchange:
@@ -815,6 +826,7 @@ key:
 
 recipe_type:
   gtoceum_core:
+    water_collection: Water Collection
     encapsulated_job: Packaged Production Line
     extraction_job: Resource Extraction
     flotating_beneficiation: Froth Flotation

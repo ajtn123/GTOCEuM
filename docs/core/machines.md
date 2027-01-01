@@ -76,6 +76,30 @@ For cleanroom recipes, the processing plant needs a cleanroom around it. It does
 | Large Algae Farm | Seed algae, colored halide lamps and biomass. Lamp color, seeds, glass and voltage set the growth. |
 | Thermal Power Pump | Turns steam into as much water, by the biome and more in rain. Not in the Nether. |
 
+## Water collection
+
+All four machines use the biome at the controller and the same precipitation check. The first matching group sets the share of rated output.
+
+| Biome | Share |
+| --- | ---: |
+| Nether | 0% |
+| Ocean, beach, river | 100% |
+| Jungle | 35% |
+| Swamp or wet | 80% |
+| Snowy | 30% |
+| Plains or forest | 25% |
+| Cold | 17.5% |
+| Sandy | 17% |
+| Other | 10% |
+
+Local rain or snow multiplies the result by 1.5. The Primitive Water Pump rates 1, 2 or 4 buckets/s depending on its hatch. The Thermal Power Pump rates 256 buckets/s and needs one mB of steam for each mB of water.
+
+The MV Atmospheric Condenser collects up to 4 buckets/s before precipitation at 16 EU/t. It has a 16-bucket output tank. At full rate it uses 80 EU per bucket. In plains it collects 1 bucket/s in dry weather and 1.5 buckets/s during precipitation.
+
+Build the Large Water Intake Station over nine water sources in a 3×3 square. Its 3×3×3 body takes one energy input, one maintenance hatch and one fluid output. The water sources stay in place. Insert an EV to MAX electric pump in the controller. Its tier sets the rated flow to one matching single-tank output hatch per second. An EV pump rates 128 buckets/s, yielding 32 buckets/s in dry plains or 48 during precipitation.
+
+The station delivers every 5 ticks. It limits each batch to the space available and charges 10 EU per bucket, rounding power up to whole EU/t. Both electric machines pause when the output is full. The pack disables the Functional Storage water generator upgrade recipe and its unlock advancement.
+
 ## Parts
 
 - The **steam vent hatch** holds the next recipe while its front is blocked.

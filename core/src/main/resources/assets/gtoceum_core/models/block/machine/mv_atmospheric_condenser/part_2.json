@@ -1,0 +1,15 @@
+{
+  "parent": "gtceu:block/casings/voltage/mv",
+  "textures": {
+    "overlay_back": "gtoceum_core:block/controllers/mv_atmospheric_condenser/overlay_back_waiting",
+    "overlay_back_emissive": "gtoceum_core:block/controllers/mv_atmospheric_condenser/overlay_back_waiting_emissive",
+    "overlay_bottom": "gtoceum_core:block/controllers/mv_atmospheric_condenser/overlay_bottom_waiting",
+    "overlay_bottom_emissive": "gtoceum_core:block/controllers/mv_atmospheric_condenser/overlay_bottom_waiting_emissive",
+    "overlay_front": "gtoceum_core:block/controllers/mv_atmospheric_condenser/overlay_front_waiting",
+    "overlay_front_emissive": "gtoceum_core:block/controllers/mv_atmospheric_condenser/overlay_front_waiting_emissive",
+    "overlay_side": "gtoceum_core:block/controllers/mv_atmospheric_condenser/overlay_side_waiting",
+    "overlay_side_emissive": "gtoceum_core:block/controllers/mv_atmospheric_condenser/overlay_side_waiting_emissive",
+    "overlay_top": "gtoceum_core:block/controllers/mv_atmospheric_condenser/overlay_top_waiting",
+    "overlay_top_emissive": "gtoceum_core:block/controllers/mv_atmospheric_condenser/overlay_top_waiting_emissive"
+  }
+}

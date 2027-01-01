@@ -338,6 +338,7 @@ src/main/resources/assets/gtoceum_core/blockstates/large_steam_solar_boiler.json
 src/main/resources/assets/gtoceum_core/blockstates/large_steam_storage_tank.json
 src/main/resources/assets/gtoceum_core/blockstates/large_steam_thermal_centrifuge.json
 src/main/resources/assets/gtoceum_core/blockstates/large_void_miner.json
+src/main/resources/assets/gtoceum_core/blockstates/large_water_intake_station.json
 src/main/resources/assets/gtoceum_core/blockstates/laser_computation_testing_platform.json
 src/main/resources/assets/gtoceum_core/blockstates/lava_furnace.json
 src/main/resources/assets/gtoceum_core/blockstates/law_cleaning_maintenance_hatch.json
@@ -553,6 +554,7 @@ src/main/resources/assets/gtoceum_core/blockstates/molecular_transformer.json
 src/main/resources/assets/gtoceum_core/blockstates/molten_core.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_accelerate_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_arc_generator.json
+src/main/resources/assets/gtoceum_core/blockstates/mv_atmospheric_condenser.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_cluster.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_dehydrator.json
 src/main/resources/assets/gtoceum_core/blockstates/mv_digital_miner.json
@@ -1546,6 +1548,7 @@ src/main/resources/assets/gtoceum_core/items/large_steam_solar_boiler.json
 src/main/resources/assets/gtoceum_core/items/large_steam_storage_tank.json
 src/main/resources/assets/gtoceum_core/items/large_steam_thermal_centrifuge.json
 src/main/resources/assets/gtoceum_core/items/large_void_miner.json
+src/main/resources/assets/gtoceum_core/items/large_water_intake_station.json
 src/main/resources/assets/gtoceum_core/items/laser_computation_testing_platform.json
 src/main/resources/assets/gtoceum_core/items/lava_furnace.json
 src/main/resources/assets/gtoceum_core/items/law_cleaning_maintenance_hatch.json
@@ -1761,6 +1764,7 @@ src/main/resources/assets/gtoceum_core/items/molecular_transformer.json
 src/main/resources/assets/gtoceum_core/items/molten_core.json
 src/main/resources/assets/gtoceum_core/items/mv_accelerate_hatch.json
 src/main/resources/assets/gtoceum_core/items/mv_arc_generator.json
+src/main/resources/assets/gtoceum_core/items/mv_atmospheric_condenser.json
 src/main/resources/assets/gtoceum_core/items/mv_cluster.json
 src/main/resources/assets/gtoceum_core/items/mv_dehydrator.json
 src/main/resources/assets/gtoceum_core/items/mv_digital_miner.json
@@ -3703,6 +3707,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/large_void_miner/par
 src/main/resources/assets/gtoceum_core/models/block/machine/large_void_miner/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_void_miner/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/large_void_miner/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_water_intake_station.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_water_intake_station/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_water_intake_station/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_water_intake_station/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/large_water_intake_station/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/laser_computation_testing_platform.json
 src/main/resources/assets/gtoceum_core/models/block/machine/laser_computation_testing_platform/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/laser_computation_testing_platform/part_1.json
@@ -4365,6 +4374,11 @@ src/main/resources/assets/gtoceum_core/models/block/machine/mv_arc_generator/par
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_arc_generator/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_arc_generator/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_arc_generator/part_3.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mv_atmospheric_condenser.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mv_atmospheric_condenser/part_0.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mv_atmospheric_condenser/part_1.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mv_atmospheric_condenser/part_2.json
+src/main/resources/assets/gtoceum_core/models/block/machine/mv_atmospheric_condenser/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_cluster.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_cluster/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/mv_cluster/part_1.json
@@ -6732,6 +6746,7 @@ src/main/resources/assets/gtoceum_core/models/item/large_steam_solar_boiler.json
 src/main/resources/assets/gtoceum_core/models/item/large_steam_storage_tank.json
 src/main/resources/assets/gtoceum_core/models/item/large_steam_thermal_centrifuge.json
 src/main/resources/assets/gtoceum_core/models/item/large_void_miner.json
+src/main/resources/assets/gtoceum_core/models/item/large_water_intake_station.json
 src/main/resources/assets/gtoceum_core/models/item/laser_computation_testing_platform.json
 src/main/resources/assets/gtoceum_core/models/item/lava_furnace.json
 src/main/resources/assets/gtoceum_core/models/item/law_cleaning_maintenance_hatch.json
@@ -6947,6 +6962,7 @@ src/main/resources/assets/gtoceum_core/models/item/molecular_transformer.json
 src/main/resources/assets/gtoceum_core/models/item/molten_core.json
 src/main/resources/assets/gtoceum_core/models/item/mv_accelerate_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/mv_arc_generator.json
+src/main/resources/assets/gtoceum_core/models/item/mv_atmospheric_condenser.json
 src/main/resources/assets/gtoceum_core/models/item/mv_cluster.json
 src/main/resources/assets/gtoceum_core/models/item/mv_dehydrator.json
 src/main/resources/assets/gtoceum_core/models/item/mv_digital_miner.json

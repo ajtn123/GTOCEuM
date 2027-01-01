@@ -315,3 +315,7 @@ rune_engraving_chamber RUNE fd94c1 .==.++.==. .o..##..o. .o..++..o. .#.====.#. .
 holy_separator RUNE ffe497 ....++.... .#..##..#. ..#....#.. .==####==. .=..##..=. .o.#..#.o. ..#....#.. .b#....#r. bbb....rrr
 magica_module RUNE c082fb +...##...+ ..##++##.. .#.o..o.#. .#..##..#. o.#+**+#.o .#..##..#. .#.o..o.#. ..##++##.. +...##...+
 boss_summoner RUNE ff687c ...####... .##====##. .#======#. #=..==..=# #=++==++=# #===..===# .#:====:#. .#.=..=.#. oo......oo
+
+// Water collection
+mv_atmospheric_condenser WATER/mv 77daff ...oooo... .oo++++o.. o+++++++o. .ooooooo.. ....b..... ...b#b.... ..b+##b... ..b###b... ...bbb....
+large_water_intake_station WATER 42beff ....++.... ...+##+... ..+####+.. .++:##:++. ....##.... .==:##:==. b..:##:..b .bb:##:bb. b..bbbb..b

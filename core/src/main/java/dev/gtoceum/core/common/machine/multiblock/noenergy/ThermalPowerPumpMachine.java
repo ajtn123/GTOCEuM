@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes:
 // - Moved from com.gtocore to dev.gtoceum.core and built on GregTech Modern 8's workable multiblock with the core's
-//   custom recipe logic in place of GTOLib's.
+//   custom recipe logic in place of GTOLib's. Share the primitive pump's biome and precipitation calculation.
 package dev.gtoceum.core.common.machine.multiblock.noenergy;
 
 import dev.gtoceum.core.api.machine.multiblock.IOwnRecipeModifier;
@@ -21,7 +21,6 @@ import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.gregtechceu.gtceu.utils.GTUtil;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 
@@ -36,33 +35,19 @@ public final class ThermalPowerPumpMachine extends WorkableMultiblockMachine
 
     public static final String BIOME_UNSUITABLE = "gtoceum_core.issue.biome_unsuitable";
 
-    private int biomeModifier;
-
     public ThermalPowerPumpMachine(BlockEntityCreationInfo info) {
         super(info, new CustomRecipeLogic());
     }
 
-    private boolean isRainingInBiome() {
-        var level = getLevel();
-        if (level == null || !level.isRaining()) return false;
-        return level.getBiome(getBlockPos()).value().getPrecipitationAt(getBlockPos(), level.getSeaLevel()) !=
-                Biome.Precipitation.NONE;
-    }
-
-    /** The water a second makes, in mB, before the steam limit: 256 times the biome's pump modifier. */
+    /** Water per second in mB, before the steam limit. */
     public int getFluidProduction() {
-        if (biomeModifier == 0 && getLevel() != null) {
-            biomeModifier = GTUtil.getPumpBiomeModifier(getLevel().getBiome(getBlockPos()));
-        }
-        int value = Math.max(0, biomeModifier) << 8;
-        if (isRainingInBiome()) value = value * 3 / 2;
-        return value;
+        return GTUtil.getPumpWaterProduction(getLevel(), getBlockPos(), 256);
     }
 
     @Override
     public @Nullable GTRecipe createCustomRecipe() {
         int production = getFluidProduction();
-        if (biomeModifier < 0) {
+        if (production == 0) {
             idle(Component.translatable(BIOME_UNSUITABLE));
             return null;
         }

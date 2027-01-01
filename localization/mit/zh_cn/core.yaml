@@ -28,6 +28,8 @@ biome:
 
 block:
   gtoceum_core:
+    mv_atmospheric_condenser: MV大气冷凝器
+    large_water_intake_station: 大型取水站
     digestion_tank: 消解釜盖
     dissolution_core: 浸出分配器
     dissolving_tank: 浸出罐
@@ -596,6 +598,15 @@ gtoceum_core:
     recorded: 已记录：%s
     unavailable: 请检查队伍、运行中的配方、结构和闪存
   machine:
+    water:
+      condenser: 从空气中收集水，基准产量为每秒 4 桶，耗电 16 EU/t
+      climate: 群系影响产量，当地降水时增产 50%，下界群系无法取水
+      intake: 在底部放置 3x3 的水源，不消耗水源
+      pump: 在控制器中装入 EV 至 MAX 电动泵，基准产量为每秒填满同级单槽流体输出仓
+      cost: 每桶水消耗 10 EU，按每次实际出水量向上取整到整数 EU/t
+      slot: 电动泵（EV 至 MAX）
+      missing: 请装入 EV 至 MAX 电动泵
+      full: 没有可用的出水空间
     stellar_forge:
       tooltip: §7配方运行中断（例如断电）时会爆炸，摧毁半径 100 格内的一切，包括基岩
     elf_exchange:
@@ -815,6 +826,7 @@ key:
 
 recipe_type:
   gtoceum_core:
+    water_collection: 取水
     encapsulated_job: 封装产线
     extraction_job: 资源采集作业
     flotating_beneficiation: 泡沫浮选

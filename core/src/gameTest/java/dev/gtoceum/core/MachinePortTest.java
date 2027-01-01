@@ -249,6 +249,8 @@ public final class MachinePortTest {
                     MachinePortTest::checkColdIceFreezer);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_thermal_power_pump"),
                     MachinePortTest::checkThermalPowerPump);
+            tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_electric_pumps"),
+                    WaterSupplyTest::check);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_algae_farm"),
                     MachinePortTest::checkAlgaeFarm);
             tests.register(Identifier.fromNamespaceAndPath(GtoceumCore.ID, "gto_greenhouse"),
@@ -3934,6 +3936,14 @@ public final class MachinePortTest {
             var state = entry.getValue().getBlockState();
             if (state.is(definition.getBlock())) continue;
             var pos = entry.getKey().offset(offset);
+            if (definition == dev.gtoceum.core.common.data.machines.WaterMachines.STATION.get()) {
+                if (PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
+                    state = GTMachines.ENERGY_INPUT_HATCH[GTValues.EV].get().getBlock().defaultBlockState();
+                if (PartAbility.EXPORT_FLUIDS.isApplicable(state.getBlock()))
+                    state = GTMachines.FLUID_EXPORT_HATCH[GTValues.EV].get().getBlock().defaultBlockState();
+                if (PartAbility.MAINTENANCE.isApplicable(state.getBlock()))
+                    state = GTMachines.AUTO_MAINTENANCE_HATCH.get().getBlock().defaultBlockState();
+            }
             if (definition == MultiBlockG.WIRELESS_CHARGER.get() && PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
                 state = GTMachines.ENERGY_INPUT_HATCH[GTValues.HV].get().getBlock().defaultBlockState();
             if (definition == MultiBlockG.DRAWER_STORAGE.get() && PartAbility.IMPORT_ITEMS.isApplicable(state.getBlock()))

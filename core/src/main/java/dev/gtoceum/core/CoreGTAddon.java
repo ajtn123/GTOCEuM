@@ -53,6 +53,7 @@ public final class CoreGTAddon implements ProcessingLineProvider {
             dev.gtoceum.core.common.recipe.GregTechOverrides.register();
             dev.gtoceum.core.common.wireless.energy.WirelessReceivers.recipes();
             dev.gtoceum.core.common.recipe.MaterialParts.register();
+            dev.gtoceum.core.common.data.machines.WaterMachines.recipes();
             dev.gtoceum.core.common.recipe.IntegratedOreRecipes.register();
             dev.gtoceum.core.common.recipe.StarterMagicRecipes.register();
             dev.gtoceum.core.common.recipe.MagicaModuleRecipe.register();

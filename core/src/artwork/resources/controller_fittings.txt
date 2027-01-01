@@ -55,3 +55,9 @@ terra_plate/top ..gggggg.. .=bb##bb=. gb.#++#.bg gb#....#bg g#+.==.+#g gb#....#b
 terra_plate/side ...*..*... ..gg..gg.. ..g.++.g.. ...g##g... ==..gg..== :bbb==bbb: ::######:: ..======.. ....::....
 enchanting_apparatus/top .*......*. ..##..##.. .#..##..#. .#.#++#.#. ..#*##*#.. .#.#++#.#. .#..##..#. ..##..##.. .*......*.
 imbuement_chamber/side ...o..o... ..oo##oo.. .o.#++#.o. .:.#--#.:. .:.####.:. .o..##..o. ..o.##.o.. ...oooo... ....==....
+
+// Condenser coil and air vents
+mv_atmospheric_condenser/top ..======.. .=......=. =.o.##.o.= =..####..= =###++###= =..####..= =.o.##.o.= .=......=. ..======..
+mv_atmospheric_condenser/side .:======:. .:......:. .:bb++bb:. .:.....b:. .:bbbbbb:. .:b.....:. .:bbbbbb:. .:......:. .:======:.
+mv_atmospheric_condenser/back ..======.. .:------:. .:======:. .:------:. .:======:. .:------:. ...:++:... ...:bb:... ...====...
+mv_atmospheric_condenser/bottom .o......o. ..======.. .:......:. .:..bb..:. .:.b++b.:. .:..bb..:. .:......:. ..======.. .o......o.

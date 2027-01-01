@@ -94,6 +94,7 @@ public final class GtoceumCore {
         GTOCleanroomTypes.init();
         CoreRegistration.REGISTRATE.creativeModeTab(GTOCreativeModeTabs.MACHINE);
         GTOMachines.init();
+        dev.gtoceum.core.common.data.machines.WaterMachines.init();
         dev.gtoceum.core.common.data.machines.AnalysisMachines.init();
         dev.gtoceum.core.common.data.machines.MagicPorts.init(modBus);
         dev.gtoceum.core.common.data.machines.ArcadeMachines.init(modBus);
