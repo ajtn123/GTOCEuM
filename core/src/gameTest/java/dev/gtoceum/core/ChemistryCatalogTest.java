@@ -160,11 +160,14 @@ final class ChemistryCatalogTest {
         boolean soul = CoreRecipes.soulShelf() != null && CoreRecipes.echoGrass() != null;
         h.assertTrue((catalog.find(Equipment.CRYSTALLIZER, "soul_crystal") != null) == soul,
                 "Soul Crystal growth requires both Echo Grass and the reusable Soul Shelf");
+        boolean rings = CoreRecipes.hasMods("stellaris_far_orbits");
+        h.assertTrue((catalog.find(Equipment.CHEMICAL_BATH, "asteroid_fragment_dust") != null) == rings,
+                "Asteroid fragment recovery requires Far Orbits' ring material");
         // Count concrete batches, including Core's extra flotation treatments. Handwritten is an
         // authoring method shared by multiple batch types, so counting methods masks some regressions.
         var counts = catalog.plans().stream().collect(Collectors.groupingBy(
                 p -> p.batch().getClass().getSimpleName(), Collectors.counting()));
-        h.assertTrue(counts.equals(Map.of("Equation", 743L, "Recovery", 548L,
+        h.assertTrue(counts.equals(Map.of("Equation", 743L, "Recovery", rings ? 548L : 547L,
                         "Formulation", soul ? 468L : 467L, "IsotopeSelection", 5L)),
                 "Unexpected pack reaction batches " + counts);
         h.assertTrue(catalog.routes(Equipment.REACTOR).size() == 480

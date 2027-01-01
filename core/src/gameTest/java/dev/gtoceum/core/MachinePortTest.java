@@ -972,10 +972,14 @@ public final class MachinePortTest {
         helper.assertTrue(incubator.isFormed(), "The Incubator must form from its previewed blocks");
         helper.assertTrue(incubator.getCleanroomTier() == 1,
                 "The previewed standard filter is filter tier 1, read " + incubator.getCleanroomTier());
+        // The variation wood recipe needs a log from Far Orbits. Core alone has the chorus fruit recipe.
+        boolean farOrbits = CoreRecipes.hasMods("stellaris_far_orbits");
+        String path = farOrbits ? "incubator/variation_wood" : "incubator/chorus_fruit";
+        int dose = farOrbits ? 440 : 230;
         var recipe = (GTRecipe) helper.getLevel().getServer().getRecipeManager().byKey(ResourceKey.create(
-                Registries.RECIPE, GtoceumCore.id("incubator/variation_wood"))).orElseThrow().value();
+                Registries.RECIPE, GtoceumCore.id(path))).orElseThrow().value();
         var trait = incubator.getRadioactivityTrait();
-        helper.assertTrue(trait.modifyRecipe(recipe) == null, "Without radiation hatches the 440 Sv recipe waits");
+        helper.assertTrue(trait.modifyRecipe(recipe) == null, "Without radiation hatches the recipe waits");
 
         CreativeRadiationHatch hatch = null;
         BlockPos center = incubator.getBlockPos();
@@ -996,11 +1000,11 @@ public final class MachinePortTest {
             incubator.checkAndFormStructure();
         }
         helper.assertTrue(hatch != null, "A creative radiation hatch must fit in the Incubator's casing");
-        hatch.setRadioactivity(443);
-        helper.assertTrue(trait.getRadioactivity() == 443, "The Incubator reads its radiation hatch's dose");
-        helper.assertTrue(trait.modifyRecipe(recipe) != null, "At 443 Sv the 440 Sv recipe runs");
-        hatch.setRadioactivity(446);
-        helper.assertTrue(trait.modifyRecipe(recipe) == null, "At 446 Sv the 440 Sv recipe waits");
+        hatch.setRadioactivity(dose + 3);
+        helper.assertTrue(trait.getRadioactivity() == dose + 3, "The Incubator reads its radiation hatch's dose");
+        helper.assertTrue(trait.modifyRecipe(recipe) != null, "The recipe runs 3 Sv above its required dose");
+        hatch.setRadioactivity(dose + 6);
+        helper.assertTrue(trait.modifyRecipe(recipe) == null, "The recipe waits 6 Sv above its required dose");
 
         BlockPos hatchPos = new BlockPos(0, 9, 0);
         helper.setBlock(hatchPos, GTOMachines.RADIATION_HATCH.get().getBlock());
