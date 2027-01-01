@@ -36,7 +36,7 @@
 | Machines | A limit on overclocks, a recipe lock, the crate's sort button. A sterile cleanroom also counts as a plain one. An enchanted book slot on miners. Large turbines repair Mending rotors with experience fluid. |
 | Covers and filters | Advanced Machine Controller, Recipe Handler Control, filters by item ID, component data, durability and fluid ID. Filter covers on output buses start in extract mode, so they do not block the output. |
 | Storage | ULV Super Chest and Tank, capacities in powers of two, filling from the inventory. Drawer-like use with the option `superStorageInteraction`. |
-| Equipment | Nano Saber I to IV, 16 A charging, coated rotors and the `MAGICAL` flag, the infinite spray can. GregTech 8's modular armor stays and gets GTO's protection by grade and its cleansing, regeneration and mechanical assist modules. |
+| Equipment | Nano Saber I to IV, 16 A charging, coated rotors and the `MAGICAL` flag, the infinite spray can. Hydraulic, Nano-Fiber and Quark-Matter sets give 30, 45 and 60 armor and 20, 24 and 28 toughness respectively. All three leave maximum health unchanged. Modular armor supports cleansing, regeneration and mechanical assist modules. |
 | Energy | Power takes the route with the least loss, then the fewest cables. The option `dualChamberPressurizationMode`. |
 | Removed | Energy converters, passthrough hatches, long-distance pipelines, and pollution with its ducts. Material hazards stay. |
 | Messages | A multiblock that is no longer formed when its chunk loads tells the owner's team where it is. `sendMultiblockErrorMessages` turns this off. |
