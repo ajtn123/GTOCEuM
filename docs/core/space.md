@@ -30,7 +30,7 @@ For example, `/gto_space gas io` queries Pyren. Pelara is `minecraft:overworld`.
 | Lumen | Rings of Velis | 绫光星环 | `saturn_ring` | 6 | — |
 | Lumen | Lumen Surface | 流明表面 | `solar_surface` | 7 | Lumen Orbit · 流明轨道 |
 | Isen | Glacio | 霜原星 | `glacio` | 7 | Yes |
-| Sylven | Viridia | 青野星 | `barnarda_c` | 8 | Yes |
+| Sylven | Viridia | 翠微星 | `barnarda_c` | 8 | Yes |
 
 Pyren and Neris orbit Orvane (岚海星, Jupiter). Nivelle and Ambrin orbit Velis (绫光星, Saturn).
 The rings have their own destination. The gas giants have no landing sites. Caelis (苍岚星, Uranus)

@@ -370,7 +370,7 @@ hash = "f62708fec5880c99c24b450f2d58b986745d5ddeda5fc266d464b0fc9757a0a4"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/mineralogy.json5"
-hash = "cda25c8ff294d57225859429cbebf8bfc727c691d61da7b08c27233f45725318"
+hash = "3a30e2c4202eaf3046fd9f65724ee37ccb33ab1229530c205f35f1347fcdae26"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/tech_1.json5"
@@ -378,11 +378,11 @@ hash = "c98172d1e6f73e36a7087baed4b05a779956a168e333cbe28f2409e161a288bc"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/tech_10.json5"
-hash = "73a058b33cd1518a95d239c6e852ef8199db9c3988568c4d90207cca4fa31760"
+hash = "75f44b993af75e29c4dbd8e3beb4b53b668bc96286dc90f11a8b48bc74229abf"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/tech_11.json5"
-hash = "eed6d6a53d0163465b04ad1dee5b91bc588d627e642aa403180cb489457a1390"
+hash = "e5d0df8c7ff349e29af03c6ba3f201ac61de69810b8c33893d0c63a31d50a0cc"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/tech_12.json5"
