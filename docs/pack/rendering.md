@@ -17,9 +17,11 @@ assembles two layouts from the active packs. Texture authors can keep the origin
   Keep all 15 `quartz_glass_frameXXXX` sprites at the same resolution. A fully surrounded face needs
   no border. AE2 still chooses the random glass surface and suppresses faces between adjacent blocks.
 
-[The client renderer](../../core/src/main/java/dev/gtoceum/core/client/FusionFaces.java) feeds the final faces
-to Fusion, including casings that GregTech substitutes when a multiblock forms. Standalone runs without
-Fusion use the forks' own renderers. The conversion leaves Pastoral's OptiFine rules untouched.
+Fusion handles regular GregTech blocks directly. [The client renderer](../../core/src/main/java/dev/gtoceum/core/client/FusionFaces.java)
+passes dynamic machine faces to Fusion after GregTech substitutes the casing of a formed multiblock.
+It preserves the texture keys and render layers. The same renderer handles AE2 glass borders.
+GregTech uses individual faces when the pack renderer is absent or a connection sheet cannot be built.
+AE2 retains its own border renderer for those cases. The conversion leaves Pastoral's OptiFine rules untouched.
 
 Run `runClient -Pgame_run_root=<staged pack directory> -Pverify_fusion=true` to check the live block atlas
 and model output without entering a world.

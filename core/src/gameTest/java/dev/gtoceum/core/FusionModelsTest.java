@@ -1,14 +1,19 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core;
 
+import com.gregtechceu.gtceu.client.model.FaceLayer;
+import com.gregtechceu.gtceu.client.model.ctm.ConnectedTextures;
+import com.gregtechceu.gtceu.client.model.ctm.GTTextureMetadata;
+import com.gregtechceu.gtceu.client.model.quad.StaticFaceBakery;
 import com.gregtechceu.gtceu.client.util.FakeBlockTintGetter;
-import com.gregtechceu.gtceu.client.util.ModelEventHelper;
+import com.gregtechceu.gtceu.core.util.extensions.BakedQuadExt;
 import com.supermartijn642.fusion.api.texture.DefaultTextureTypes;
 import com.supermartijn642.fusion.api.texture.SpriteHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.texture.atlas.SpriteSource;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -41,8 +46,12 @@ public final class FusionModelsTest {
         enabled = false;
         var atlas = mc.getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS);
         int casings = 0, animated = 0;
-        for (var id : ModelEventHelper.CTM_SPRITE_CACHE.keySet()) {
-            if (!id.getNamespace().equals("gtceu")) continue;
+        var textures = mc.getResourceManager().listResources("textures/block",
+                id -> id.getNamespace().equals("gtceu") && id.getPath().endsWith(".png"));
+        for (var entry : textures.entrySet()) {
+            if (GTTextureMetadata.getForResourceUnsafe(entry.getValue())
+                    .flatMap(GTTextureMetadata::connectionTexture).isEmpty()) continue;
+            var id = SpriteSource.TEXTURE_ID_CONVERTER.fileToId(entry.getKey());
             requireConnected(atlas, id);
             if (atlas.getSprite(id).contents().isAnimated()) animated++;
             casings++;
@@ -75,17 +84,50 @@ public final class FusionModelsTest {
         }
         var casing = block("gtceu:tempered_glass");
         var empty = south(BlockAndTintGetter.EMPTY, casing);
-        var edge = south(with(BlockAndTintGetter.EMPTY, BlockPos.ZERO.east(), casing), casing);
+        var adjacent = with(BlockAndTintGetter.EMPTY, BlockPos.ZERO.east(), casing);
+        var edge = south(adjacent, casing);
         if (empty.size() != 1 || edge.size() <= 1) {
             throw new AssertionError("GT isolated/connected faces " + empty.size() + "/" + edge.size());
         }
-        var corner = with(with(BlockAndTintGetter.EMPTY, BlockPos.ZERO.east(), casing), BlockPos.ZERO.above(), casing);
+        var stone = block("minecraft:stone");
+        var hidden = with(adjacent, BlockPos.ZERO.east().south(), stone);
+        if (!sprites(south(hidden, casing)).equals(sprites(empty))) {
+            throw new AssertionError("GT connected to a face hidden by stone");
+        }
+        checkMachineLayers(atlas, casing, adjacent, edge, south(BlockAndTintGetter.EMPTY, stone).getFirst());
+        var corner = with(adjacent, BlockPos.ZERO.above(), casing);
         var filled = with(corner, BlockPos.ZERO.east().above(), casing);
         if (sprites(south(corner, casing)).equals(sprites(south(filled, casing)))) {
             throw new AssertionError("GT ignored the diagonal neighbor");
         }
-        GtoceumCore.LOGGER.info("Verified {} Fusion GT textures, animations, edge, corner and 16 AE2 glass masks", casings);
+        GtoceumCore.LOGGER.info("Verified {} Fusion GT textures, animations, edge, corner, occlusion, " +
+                "machine layers and 16 AE2 glass masks", casings);
         mc.stop();
+    }
+
+    private static void checkMachineLayers(TextureAtlas atlas, BlockState casing, BlockAndTintGetter adjacent,
+                                           List<BakedQuad> edge, BakedQuad overlay) {
+        // Bake an unsplit machine face. A normal in-world model already contains Fusion's connected pieces.
+        var sprite = atlas.getSprite(Identifier.parse("gtceu:block/casings/transparent/tempered_glass"));
+        var base = StaticFaceBakery.bakeFace(Direction.SOUTH, sprite);
+        var data = (BakedQuadExt) (Object) base;
+        data.gtceu$setFaceLayer(FaceLayer.BASE);
+        data.gtceu$setTextureKey("casing");
+        var mixed = ConnectedTextures.connect(with(adjacent, BlockPos.ZERO, casing), BlockPos.ZERO, casing,
+                List.of(overlay, base, overlay));
+        if (mixed.getFirst() != overlay || mixed.getLast() != overlay) {
+            throw new AssertionError("GT machine overlays moved " + sprites(mixed));
+        }
+        var connected = mixed.subList(1, mixed.size() - 1);
+        if (!sprites(connected).equals(sprites(edge))) {
+            throw new AssertionError("GT machine casing " + sprites(connected) + " differs from " + sprites(edge));
+        }
+        for (var quad : connected) {
+            var layer = (BakedQuadExt) (Object) quad;
+            if (layer.gtceu$getFaceLayer() != FaceLayer.BASE || !"casing".equals(layer.gtceu$getTextureKey())) {
+                throw new AssertionError("GT machine face lost layer metadata");
+            }
+        }
     }
 
     private static List<Identifier> sprites(List<BakedQuad> faces) {

@@ -26,7 +26,7 @@
 - 26.1 binds new tags only after the recipes. GregTech therefore makes its derived recipes and fills its lookups when the server finishes loading. Otherwise `/reload` fails with an unbound tag such as `c:acidic_osmium_solution`. Each reload starts from an empty dynamic pack. `DatapackReloadTest` covers this.
 - KubeJS 8 has no recipe stages.
 - **Integrations:** JEI, Jade, AE2, Curios, KubeJS, CC: Tweaked, Xaero's maps, ModernFix and FTB's mods work. EMI and Embeddium are removed. Create, Sable, JourneyMap, FTB Chunks, Argonauts and Heracles are excluded in `build.gradle`.
-- **Connected textures** use the pack's [Fusion renderer](../pack/rendering.md#connected-textures) for casing faces, including the ones that replace machine parts. The fork retains its standalone renderer. Upstream uses ConnectedTexturesMod, whose GPL [does not go with core](../LICENSING.md#adding-a-file).
+- **Connected textures** use the pack's [Fusion renderer](../pack/rendering.md#connected-textures) for casing faces, including the ones that replace machine parts. Fusion processes standard models directly. The fork only sends dynamically selected machine faces to Core. Without the pack renderer the fork displays individual casing faces. Upstream uses ConnectedTexturesMod, whose GPL [does not go with core](../LICENSING.md#adding-a-file).
 
 ## Taken from GTO
 

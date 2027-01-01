@@ -29,11 +29,11 @@ final class FusionFaces {
     private FusionFaces() {}
 
     static void install() {
-        ConnectedTextures.setRenderer((level, pos, state, quad, output) -> {
-            if (SpriteHelper.getTextureType(quad.materialInfo().sprite()) != DefaultTextureTypes.CONNECTING) return false;
-            render(level, pos, state, quad, result -> output.add(GTQuadTransformers.copyMetadata(quad, result)));
-            return true;
-        });
+        ConnectedTextures.setRenderer(
+                sprite -> sprite.contents().name().getNamespace().equals("gtceu")
+                        && SpriteHelper.getTextureType(sprite) == DefaultTextureTypes.CONNECTING,
+                (level, pos, state, quad, output) -> render(level, pos, state, quad,
+                        result -> output.add(GTQuadTransformers.copyMetadata(quad, result))));
         QuartzGlassModel.setFrameRenderer(
                 frame -> SpriteHelper.getTextureType(frame.sprite()) == DefaultTextureTypes.CONNECTING,
                 FusionFaces::render);
