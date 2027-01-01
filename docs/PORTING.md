@@ -46,7 +46,7 @@ These differences are intended, so do not undo them in a sync:
 - Ars Nouveau and AE2 keep separate fake players.
 - Steam hatches hold 128 buckets, but core's large ones keep their size.
 - GTO's screens for tag filters, favorites, wireless statistics and machine windows are not ported.
-- **Sodium** stays at 0.9.2 until Iris has a version for 26.1.2 that newer ones accept.
+- **Sodium** stays at 0.9.2, and **Sodium Extra** at 0.9.5 with it, until Iris has a version for 26.1.2 that newer ones accept.
 
 ## Converters
 

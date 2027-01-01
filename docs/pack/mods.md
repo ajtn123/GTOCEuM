@@ -1,6 +1,6 @@
 # Mods
 
-Which mods the pack uses in place of GTO's, how core connects them, and what players should know when they add others. The [dependency lists](../generated/dependency-forest.md) show the last verified login. They predate Chemistry. See `pack/mods/` for the pins. [AE2 add-ons](ae-addons.md), [configuration](configuration.md) and [transportation](transportation.md) have pages of their own.
+Which mods the pack uses in place of GTO's, how core connects them, and what players should know when they add others. The [dependency lists](../generated/dependency-forest.md) name every mod of the client and the server with what it needs. See `pack/mods/` for the pins. [AE2 add-ons](ae-addons.md), [configuration](configuration.md) and [transportation](transportation.md) have pages of their own.
 
 ## Built from source
 
@@ -15,6 +15,7 @@ Which mods the pack uses in place of GTO's, how core connects them, and what pla
 | [Better P2P](../forks/better-p2p.md) | Links and names P2P tunnels |
 | [Ars Meteorites](../forks/ars-meteorites.md) | Calls meteorites, with 49 palettes in use |
 | [Far Orbits](../forks/stellaris.md) | More worlds for Stellaris, replacing Ad Astra Rocketed |
+| [CozyUI Modern](../../mods/cozyui-modern/README.md) | Its own look for containers and the HUD, also for parts of JEI, Jade and Xaero's Minimap |
 | Pastoral Compat | [Terrain, plants, ores and mineral icons](rendering.md#pastoral-compat) in the style of Pastoral |
 
 ## In place of GTO's mods
@@ -76,7 +77,8 @@ Core removes the recipe of its Dimension Changer, which would lead to the End wi
 ## Client mods
 
 - **I18nUpdateMod:** on a Chinese operating system, it downloads the Chinese texts that other mods lack from the community project CFPAOrg and enables them as a resource pack. The mods in `mods/` bring their own, except the guide of AE2. See its [settings](configuration.md#i18nupdatemod).
-- **Toast Control:** hides popups of advancements, recipes and tutorials.
+- **Toast Control:** hides popups of advancements, recipes and tutorials, also while Sodium Extra's switches for them are on.
+- **Sodium Extra:** adds pages to Sodium's video settings that turn off single particles, animations, sky and weather details, fog and popups. With Photon, its fog, sky, sun, moon, stars and cloud height options do nothing, because Photon draws its own.
 - **Iris and Sky Aesthetics** share the key O, for the shader screen and the sky editor.
 - **Invisible Armor Model:** a resource pack that hides vanilla armor, off by default. Its license does not allow redistribution, so the exports only link to it.
 - **Crafting Tweaks** rotates, balances and clears crafting grids. **Mouse Tweaks** handles drags and the wheel, without the empty-handed left drag. **Inventory Essentials** moves single items, stacks and whole inventories and refills tools. **Inventory Tweaks Refoxed** sorts with the middle mouse button. If two mods sort at once, unbind **Sort Inventory** of Inventory Essentials.
@@ -116,7 +118,8 @@ The pack is not tested with other mods. These were in it once and left for the r
 | Client Tweaks, Dynamic FPS, Extreme Sound Muffler, Measurements, Overflowing Bars, Particle Muter, Shrink., Sound Control & Manager | Not needed |
 
 - **Moonrise 1.0.3** does not start with Open Parties and Claims.
-- **Sodium** stays at 0.9.2, because newer versions refuse Iris 1.11.4, the newest for 26.1.2. Sodium Extra and Reese's Sodium Options need a newer Sodium.
+- **Sodium** stays at 0.9.2, because newer versions refuse Iris 1.11.4, the newest for 26.1.2. **Sodium Extra** stays at 0.9.5 with it, because 0.9.6 needs Sodium 0.9.4.
+- **Reese's Sodium Options** is not needed, because Sodium's own settings screen has a sidebar and a search too.
 - **C2ME, ScalableLux and AsyncParticles** were only prereleases that change threading.
 
 To test a mod, copy a clean profile, add only that mod with its libraries, and try it in a new world and on a dedicated server with a reload and a restart.
