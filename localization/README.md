@@ -71,6 +71,8 @@ quests:
         - The axe takes two flint, a plant fiber and a stick.
 ```
 
+A task can have a `title` too, beside the quests and under the last six digits of its own ID, such as `B12002`. Use one for a filter that takes any of several items, because FTB Quests would call it "Smart Filter".
+
 Under `gtoceum_tooltips`, a key without a text leaves out that line of GTOCore's. `_templates` holds the words that `port-lang` replaces in GTOCore's names of wireless machines.
 
 ## Style

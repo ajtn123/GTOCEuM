@@ -206,8 +206,16 @@ class QuestFiles(unittest.TestCase):
             ('quest.0000000000A1100A.quest_desc', ['First', 'More']),
             ('quest.0000000000A1100B.quest_desc', ['Second'])])
 
+    def test_a_task_can_have_a_title(self):
+        (self.folder / 'chapters/tech.json5').write_text(json.dumps({'id': '0000000000A10000', 'quests': [
+            {'id': '0000000000A1100A', 'tasks': [{'id': '0000000000A12001'}, {'id': '0000000000A12002'}]},
+            {'id': '0000000000A1100B'}]}))
+        (_, content), = self.files(quests__tech__A12002__title='Any petal').items()
+        self.assertEqual(list(json.loads(content).items())[3:], [
+            ('task.0000000000A12002.title', 'Any petal'), ('quest.0000000000A1100B.quest_desc', ['Second'])])
+
     def test_unknown_texts_and_files_are_errors(self):
-        for key in ('A1100D', '100A', '0000000000A1100A'):
+        for key in ('A1100D', 'A12001', '100A', '0000000000A1100A'):
             with self.assertRaisesRegex(ValueError, f"'{key}.title'.*last six digits"):
                 self.files(**{f'quests__tech__{key}__title': 'Gone'})
         with self.assertRaisesRegex(ValueError, 'No chapter file'):

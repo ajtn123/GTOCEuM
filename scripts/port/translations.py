@@ -2,8 +2,8 @@
 """Converts the texts written for GTOCEuM, localization/<license>/<language>/**/*.yaml, into language files.
 
 The two folders keep licenses and languages apart. mods/<mod ID>.yaml below them has the texts that GTOCEuM adds to a mod
-in mods/. How the other texts are split into files makes no difference. A quest's texts are at
-quests.<chapter file>.<last six digits of the quest ID>. The other keys are translation keys.
+in mods/. How the other texts are split into files makes no difference. The texts of a quest or task are at
+quests.<chapter file>.<last six digits of its ID>. The other keys are translation keys.
 
 This module writes the language files of core, together with the names that names.py has saved from GTOCore, those of the
 quests, the changed lines of GTOCore's machine tooltips, and the texts of the mods. A mod's own build merges those with
@@ -270,9 +270,12 @@ def quest_files(texts):
                 for field in ('title', 'quest_subtitle', 'quest_desc'):
                     if (key := f"{quest['id'][-6:]}.{field}") in left:
                         data[f"quest.{quest['id']}.{field}"] = left.pop(key)
+                for task in quest.get('tasks', []):
+                    if (key := f"{task['id'][-6:]}.title") in left:
+                        data[f"task.{task['id']}.title"] = left.pop(key)
             if left:
-                raise ValueError(f'Chapter {name} has no such quests or texts: {sorted(left)}. '
-                                 "A quest's key is the last six digits of its ID.")
+                raise ValueError(f'Chapter {name} has no such quests, tasks or texts: {sorted(left)}. '
+                                 "The key of a quest or task is the last six digits of its ID.")
             files[QUESTS / 'lang' / language / f'{name}.json5'] = dump(data)
         if unknown := {key.split('.')[1] for key in entries} - chapters.keys() - {'chapter_groups'}:
             raise ValueError(f'No chapter file for {sorted(unknown)}')
