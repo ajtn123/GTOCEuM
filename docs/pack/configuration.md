@@ -247,28 +247,24 @@ The mod reads the game version from the arguments of the launcher. `dev.ps1 play
 | --- | --- | --- | --- |
 | `version` | `4790` | `4790` | Identify the options format used by Minecraft 26.1.2. |
 | `realmsNotifications` | `true` | `false` | Hide Realms notifications on fresh clients. |
-| `resourcePacks` | `[]` | Vanilla, mod resources, `file/Pastoral Beta 1.6.4.zip`, `file/pastoral-compat.zip` | Load [Pastoral](https://modrinth.com/resourcepack/pastoral/version/6W31UG4I) first so [Pastoral Compat](rendering.md#pastoral-compat) can match modded terrain to its vanilla surfaces. |
+| `resourcePacks` | `[]` | Vanilla, mod resources, `file/Pastoral Beta 1.6.5.zip`, `file/pastoral-compat.zip` | Load [Pastoral](https://modrinth.com/resourcepack/pastoral/version/9MqUkMLk) first so [Pastoral Compat](rendering.md#pastoral-compat) can match modded terrain to its vanilla surfaces. |
 
 [CozyUI Modern](../../mods/cozyui-modern/README.md) draws the chest interface separately. Existing profiles retain their resource pack selection.
 
 ## Iris Shaders
 
-[Client defaults](../../pack/config/iris.properties) are preserved after initial installation.
-
-| Config | Default | Value | Why |
-| --- | --- | --- | --- |
-| `shaderPack` | Empty | `photon_v1.4.zip` | Select [Photon v1.4](https://modrinth.com/shader/photon-shader/version/BnGklH5y). |
-| `enableShaders` | `true` | `true` | Start with Photon enabled. Players can disable shaders in Video Settings. |
+Fresh clients start with no shader selected. [Photon v1.4](https://modrinth.com/shader/photon-shader/version/BnGklH5y)
+is available under **Video Settings → Shader Packs**. Iris manages its own settings in each profile.
 
 ### Photon
 
-[Shader options](../../pack/shaderpacks/photon_v1.4.zip.txt) apply to Photon 1.4. Existing player edits are preserved.
+[Shader options](../../pack/shaderpacks/photon_v1.4.zip.txt) take effect when the player enables Photon.
+Parallax occlusion mapping stays at Photon's default of off. Existing player edits are preserved.
 
 | Config | Default | Value | Why |
 | --- | --- | --- | --- |
 | `NORMAL_MAPPING` | `false` | `true` | Light follows rock grain, crystal facets and machine bevels. |
 | `SPECULAR_MAPPING` | `false` | `true` | Give stone, metals and glass different reflections and keep glows local to lit pixels. |
-| `POM` | `false` | `false` | Keep parallax occlusion mapping off. Ore cutouts must stay aligned with their host rock. |
 
 ## Stellaris
 

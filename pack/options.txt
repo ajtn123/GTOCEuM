@@ -1,3 +1,3 @@
 version:4790
 realmsNotifications:false
-resourcePacks:["vanilla","mod_resources","file/Pastoral Beta 1.6.4.zip","file/pastoral-compat.zip"]
+resourcePacks:["vanilla","mod_resources","file/Pastoral Beta 1.6.5.zip","file/pastoral-compat.zip"]

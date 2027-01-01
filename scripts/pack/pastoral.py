@@ -13,7 +13,10 @@ def build(target):
     if not (SOURCE / 'pack.mcmeta').is_file():
         raise ValueError('Missing Pastoral Compat. Run git submodule update --init resources/pastoral-compat.')
     names = ['pack.mcmeta', 'pack.png', 'LICENSE', 'NOTICE.md']
-    names += [path.relative_to(SOURCE).as_posix() for path in (SOURCE / 'assets').rglob('*')
+    # Fusion mounts its override folder as a second resource pack. Ordinary
+    # clients keep the single-tile artwork under assets/.
+    names += [path.relative_to(SOURCE).as_posix() for root in ('assets', 'fusion/assets')
+              for path in (SOURCE / root).rglob('*')
               if path.suffix in ('.json', '.png', '.mcmeta', '.properties')]
     with replacing(target) as pending, ZipFile(pending, 'w') as archive:
         for name in sorted(names):

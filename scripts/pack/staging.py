@@ -14,7 +14,7 @@ from workspace import LOCAL, MODS, PACK, digest, replacing, staged_run
 
 CACHE = LOCAL / 'pack-downloads'
 RUNS = {'client': 'client', 'data': 'client', 'server': 'server', 'gameTestServer': 'server'}
-CLIENT_SETTINGS = {'options.txt', 'config/iris.properties'}
+CLIENT_SETTINGS = {'options.txt'}
 
 
 class Pin(NamedTuple):

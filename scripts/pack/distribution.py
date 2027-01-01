@@ -49,7 +49,7 @@ def sync_client(source, profile):
         target = managed_path(client, key)
         current = digest(target) if target.exists() else None
         binary = is_binary(key)
-        if current and not binary and (key in ('options.txt', 'config/iris.properties') or current != old.get(key)):
+        if current and not binary and (key == 'options.txt' or current != old.get(key)):
             continue
         new[key] = digest(path)
         if new[key] != current:

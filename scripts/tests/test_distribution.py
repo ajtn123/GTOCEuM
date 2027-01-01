@@ -34,6 +34,7 @@ class DistributionTests(unittest.TestCase):
         pin = tomllib.loads((staging.PACK / 'shaderpacks/photon-shader.pw.toml').read_text())
         name = 'shaderpacks/' + pin['filename'] + '.txt'
         index = tomllib.loads((staging.PACK / 'index.toml').read_text())
+        self.assertNotIn('config/iris.properties', {row['file'] for row in index['files']})
         entry = next(row for row in index['files'] if row['file'] == name)
         self.assertTrue(entry.get('preserve'))
         self.assertEqual(entry['hash'], staging.digest(staging.PACK / name))
@@ -41,7 +42,8 @@ class DistributionTests(unittest.TestCase):
             staging.install(self.folder, ('client', 'server'), forks=False)
             path = self.folder / 'client' / name
             self.assertEqual(dict(line.split('=') for line in path.read_text().splitlines()),
-                             dict(NORMAL_MAPPING='true', SPECULAR_MAPPING='true', POM='false'))
+                             dict(NORMAL_MAPPING='true', SPECULAR_MAPPING='true'))
+            self.assertFalse((self.folder / 'client/config/iris.properties').exists())
             self.assertFalse((self.folder / 'server' / name).exists())
             path.write_text('NORMAL_MAPPING=false\n')
             staging.install(self.folder, ('client',), forks=False)
@@ -51,16 +53,17 @@ class DistributionTests(unittest.TestCase):
         source, profile = self.folder / 'staged', self.folder / 'profile'
         client = profile / 'client'
         for key in ('config/default.toml', 'config/personal.toml', 'options.txt',
-                    'config/iris.properties', 'shaderpacks/photon_v1.4.zip.txt',
+                    'shaderpacks/photon_v1.4.zip.txt',
                     'mods/old.jar', 'mods/changed.jar'):
             put(source, key, b'old')
         put(client, 'saves/world/level.dat', b'save')
+        put(client, 'config/iris.properties', b'shaderPack=custom.zip\n')
         put(client, 'mods/extra.jar', b'extra')
         distribution.sync_client(source, profile)
         for key in ('config/personal.toml', 'mods/changed.jar'):
             put(client, key, b'edited')
         for key in ('config/default.toml', 'config/personal.toml', 'options.txt',
-                    'config/iris.properties', 'shaderpacks/photon_v1.4.zip.txt', 'mods/new.jar'):
+                    'shaderpacks/photon_v1.4.zip.txt', 'mods/new.jar'):
             put(source, key, b'new')
         for key in ('mods/old.jar', 'mods/changed.jar'):
             (source / key).unlink()
@@ -71,7 +74,7 @@ class DistributionTests(unittest.TestCase):
             'saves/world/level.dat': b'save', 'mods/extra.jar': b'extra',
             'mods/changed.jar': b'edited', 'mods/new.jar': b'new',
             'config/personal.toml': b'edited', 'config/default.toml': b'new',
-            'options.txt': b'old', 'config/iris.properties': b'old',
+            'options.txt': b'old', 'config/iris.properties': b'shaderPack=custom.zip\n',
             'shaderpacks/photon_v1.4.zip.txt': b'edited',
         }.items():
             self.assertEqual((client / key).read_bytes(), expected, key)
@@ -96,7 +99,7 @@ class DistributionTests(unittest.TestCase):
             put(root, 'client/resourcepacks/pastoral.zip', b'downloaded')
             put(root, 'client/resourcepacks/pastoral-compat.zip', b'local pack')
             put(root, 'client/shaderpacks/photon_v1.4.zip.txt',
-                b'NORMAL_MAPPING=true\nSPECULAR_MAPPING=true\nPOM=false\n')
+                b'NORMAL_MAPPING=true\nSPECULAR_MAPPING=true\n')
             put(root, 'server/mods/server.jar', b'server')
             return pins
 
@@ -125,7 +128,7 @@ class DistributionTests(unittest.TestCase):
             'client-overrides/shaderpacks/photon_v1.4.zip.txt', 'server-overrides/mods/server.jar'})
         with ZipFile(self.folder / 'pack.mrpack') as archive:
             self.assertEqual(archive.read('client-overrides/shaderpacks/photon_v1.4.zip.txt'),
-                             b'NORMAL_MAPPING=true\nSPECULAR_MAPPING=true\nPOM=false\n')
+                             b'NORMAL_MAPPING=true\nSPECULAR_MAPPING=true\n')
 
     def test_play_profiles(self):
         def install(root, runs):

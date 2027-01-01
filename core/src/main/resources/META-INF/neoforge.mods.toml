@@ -19,6 +19,14 @@ config = "gtoceum_core.iris.mixins.json"
 requiredMods = ["iris"]
 
 [[mixins]]
+config = "gtoceum_core.fusion_iris.mixins.json"
+requiredMods = ["fusion", "iris"]
+
+[[mixins]]
+config = "gtoceum_core.xaerolib.mixins.json"
+requiredMods = ["xaerolib"]
+
+[[mixins]]
 config = "gtoceum_core.betterf3.mixins.json"
 requiredMods = ["betterf3"]
 

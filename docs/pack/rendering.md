@@ -21,10 +21,33 @@ Fusion handles regular GregTech blocks directly. [The client renderer](../../cor
 passes dynamic machine faces to Fusion after GregTech substitutes the casing of a formed multiblock.
 It preserves the texture keys and render layers. The same renderer handles AE2 glass borders.
 GregTech uses individual faces when the pack renderer is absent or a connection sheet cannot be built.
-AE2 retains its own border renderer for those cases. The conversion leaves Pastoral's OptiFine rules untouched.
+AE2 retains its own border renderer for those cases.
+
+With Pastoral Compat enabled, Fusion mounts the companion's
+[`fusion/` folder](../../resources/pastoral-compat/fusion/). The [generator](../../resources/pastoral-compat/src/fusion.mjs)
+converts Pastoral's 35 compact glass and pane rules into 18 `pieced` sheets and its two landscape
+rules into `overlay` sheets. It also draws 36 modded glass sheets. For tempered, laminated, cleanroom
+and fusion glass, the companion provides the GT layouts and a native Fusion strip. This lets Iris
+read the layout from the colour resource when splitting the material maps. Even when several materials use
+one tinted sprite, only matching blocks with exposed faces join. Fusion's pane culling fix covers
+61 pane types. Grass follows the biome on unsnowed tops. Dirt can wrap around the sides.
+Paths and farmland have separate 15-pixel models. The landscape rules extend to 210 modded stone,
+cobble and brick blocks. Without Fusion the normal square sprites and material maps remain available.
+
+Fusion 1.3.18 deduplicates both Iris passes by the colour sprite ID. With both mods installed,
+[FusionPbrMixin](../../core/src/main/java/dev/gtoceum/core/mixin/FusionPbrMixin.java) uses the actual
+`_n` or `_s` ID for each pass. Recheck this workaround when updating Fusion. Both maps must skip
+exactly the same empty tiles as the colour sheet.
+
+Terrain edges sit just above their supporting faces and keep the same footprint. This lets Xaero's
+map sample the top surface instead of a fringe. For generated brick finishes, [XaeroMasonryMixin](../../core/src/main/java/dev/gtoceum/core/mixin/XaeroMasonryMixin.java)
+samples the first frame of the stitched sprite on the render thread. The map still reads any
+explicit PNG supplied by a resource pack.
 
 Run `runClient -Pgame_run_root=<staged pack directory> -Pverify_fusion=true` to check the live block atlas
-and model output without entering a world.
+and model output without entering a world. With both Pastoral packs installed, add
+`-Pverify_pastoral=true -Pverify_building=true` to check terrain transitions, glass neighbourhoods,
+the real Iris atlases, animated masonry, building models and tints.
 
 ## Pastoral Compat
 
@@ -32,21 +55,36 @@ and model output without entering a world.
 
 Fresh clients load the companion above [Pastoral](https://modrinth.com/resourcepack/pastoral). For an existing profile, open **Options → Resource Packs**, enable both packs and place **Pastoral Compat** above **Pastoral**. Staging preserves the player's selection.
 
+The reference release is [Pastoral Beta 1.6.5](https://modrinth.com/resourcepack/pastoral/version/9MqUkMLk).
+Keep both packs together when switching styles. The companion includes selected samples, derived surfaces
+and model corrections for this release. It covers all 402 Core finish designs and 586 live masonry faces.
+[MasonrySprites](../../core/src/main/java/dev/gtoceum/core/client/building/MasonrySprites.java) looks for optional
+strokes at `assets/gtoceum_core/masonry/<face>.png`. Each 16×16 mask uses RGB for paint and alpha for
+coverage. Core applies it to the current parent on every animation frame and keeps the parent's alpha.
+Polishing precedes cracks and moss. A complete colour replacement under `textures/block/building/`
+takes precedence. Without strokes Core draws its own finishes.
+
+After changing `families.tsv` or `finishes.tsv`, refresh the companion's
+[drawing list and references](../../resources/pastoral-compat/README.md#drawing-and-checking-the-pack).
+Use the pinned Pastoral ZIP only for that import. Ordinary pack builds use the checked-in assets.
+
 Run `.\dev.ps1 pastoral-compat` to create `local/dev/pastoral-compat.zip` from the submodule. Normal staging does the same for client profiles. Prism downloads Pastoral separately and installs the companion from the client overrides in the `.mrpack`. Dedicated servers receive neither pack.
 
 The companion ships with its [credits](../../resources/pastoral-compat/NOTICE.md) and [CC BY-NC-SA 4.0 license](../../resources/pastoral-compat/LICENSE). These terms also apply to its drawing code.
 
 ## Surface lighting
 
-Fresh clients use [Photon's material settings](configuration.md#photon) with normal and specular mapping on and parallax off.
+Fresh clients start without shaders. Selecting [Photon](configuration.md#photon) enables normal and specular mapping
+and leaves parallax at its default of off.
 Existing profiles keep their shader settings. In **Shader Pack Settings → Materials**, enable **Normal Mapping** and
 **Specular Mapping** and keep **Resource Pack Settings → Texture Format** on **labPBR**. Turn both maps off to compare
 lighting on the original color textures. Iris can allocate two additional texture atlases with these settings.
 
 | Artwork | Material maps | What to check |
 | --- | --- | --- |
-| Pastoral Beta 1.6.4 | 614 pairs for the base pack's own tiles | Stone, deepslate, planks, concrete, metals, glass and ores. The companion ships relief derived from Pastoral and leaves the original colors in the upstream ZIP. |
-| Pastoral Compat | 1,375 pairs covering every modded block sprite | Mineral facets continue across the two tint masks and painted highlights. Animated maps follow the original frame order. |
+| Pastoral Beta 1.6.5 | 639 pairs for the base pack's own tiles | Stone, deepslate, planks, concrete, metals, glass and ores. The companion supplies matching material maps. |
+| Pastoral Compat | 2,612 pairs for modded block surfaces | Includes 2,026 standalone sprites and 586 live masonry faces. Mineral facets continue across both tint masks and highlights. Animated maps follow their colour sheet. |
+| Pastoral Compat with Fusion | 56 sheet pairs | 54 replace individual glass maps and two add terrain edges. Non-emissive specular tiles use LabPBR's alpha 255 sentinel so Fusion keeps them in the sheet. |
 | Core industrial blocks | 3,498 normal and specular pairs plus 3,004 emissive masks | Casing edges catch the light. A controller's symbol sits under flat glass. Status marks and coil lights follow their existing cutouts. |
 | [Chemistry](../../mods/gregtech-chemistry/src/main/resources/assets/gregtech_chemistry/textures/block) | 44 normal and specular pairs | Casings and hatch faces retain their relief. Glass panels stay flat. |
 
@@ -93,7 +131,7 @@ The mod that owns a block or item supplies its default artwork. Disabling Pastor
 | [GregTech pack fork](../../mods/gregtech-modern/tools/gto-sprites.mjs) | 22 textures for filters, covers, buttons, infinite spray can, four nano saber tiers and the machine lighting surface, plus four animation files. | In `mods/gregtech-modern`, run `node tools/gto-sprites.mjs`. Append `--check` to verify without writing. |
 | [Far Orbits](../../mods/stellaris-far-orbits/scripts/draw_skies.mjs) | 14 sky bodies and 12 altitude bars. | In `mods/stellaris-far-orbits`, run `node scripts/draw_skies.mjs --check`. |
 | [Core](../../core/src/artwork/java/dev/gtoceum/artwork/) | Icons, equipment, industrial blocks, covers, machine faces, basins, arcade cabinets and fluid animations. | In `core`, run `./gradlew checkArtwork checkEffects` with JDK 25. |
-| [Pastoral Compat](../../resources/pastoral-compat/) | Terrain, vegetation, minerals and inventory icons. | In `resources/pastoral-compat`, run `node draw.mjs` after editing the drawings. Then build the companion as described above. |
+| [Pastoral Compat](../../resources/pastoral-compat/) | Building surfaces, terrain, vegetation, minerals, Fusion and inventory icons. | In `resources/pastoral-compat`, run `node draw.mjs` after editing the drawings. Then build the companion as described above. |
 
 The Large Source Jar fits a 3×3×3 unit. The centre column draws the base, glass and lid. Stacking replaces the intervening lid and base with glass and one joining band. The Source renderer still fills the column from the bottom. The Laureril variant reuses the same sections and adds [clamps](../../core/src/main/resources/assets/gtoceum_core/models/block/large_laureril_jar_bands.json). Both [inventory layers](../../core/src/main/resources/assets/gtoceum_core/items/large_laureril_source_jar.json) use three-quarter scale about the centre of the unit.
 

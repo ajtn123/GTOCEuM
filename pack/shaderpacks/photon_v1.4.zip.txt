@@ -1,3 +1,2 @@
 NORMAL_MAPPING=true
 SPECULAR_MAPPING=true
-POM=false

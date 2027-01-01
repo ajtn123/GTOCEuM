@@ -453,11 +453,6 @@ file = "config/i18nupdatemod.json"
 hash = "d5c4e200c30cae4e98d7ad254a4a5b71859694dfe9827d7e92c52680c5b0ed40"
 
 [[files]]
-file = "config/iris.properties"
-hash = "9c2add2ebcc269ef72fbae37c3c56b3178d3d800b0b2301873ec829408526f9d"
-preserve = true
-
-[[files]]
 file = "config/jade/jade.json"
 hash = "e3d98dca69f37f1838f3a3c0c895dade31eb5211fcd931cd5b12786f96dabffb"
 
@@ -1014,7 +1009,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "ec9a475823f97ec3b6805839cfd5122b8436e5bc5c4f12b443b5185895e6189a"
+hash = "036f1a6d425154909d0ac858885c2db31380bc9db3f278a5a01bc6761bba31c6"
 preserve = true
 
 [[files]]
@@ -1024,7 +1019,7 @@ metafile = true
 
 [[files]]
 file = "resourcepacks/pastoral.pw.toml"
-hash = "71cea22cb4ccaff778136ee3a7d063fa8b78b762a4bac7a6fcf54c9349a618f9"
+hash = "50d61352c468aae170a9b696389e9f075ec6218643e46a688a8d14d50d3466c4"
 metafile = true
 
 [[files]]
@@ -1034,5 +1029,5 @@ metafile = true
 
 [[files]]
 file = "shaderpacks/photon_v1.4.zip.txt"
-hash = "0e456ace42fa93b9d31595f0d14157bedda70ecf98c30da4ec52f4002d79f329"
+hash = "4a3480b831efc8be8a70123d8d9d36a0adb2aa63a79f4a4790b022235200d61d"
 preserve = true

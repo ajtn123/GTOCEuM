@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.client.building;
 
+import java.util.function.Consumer;
+
 /** A relief pass on one frame. The same 16-unit marks follow every frame, with the source alpha intact. */
 final class Masonry {
     enum Finish { POLISHED, CRACKED, MOSSY, CHISELED }
@@ -11,7 +13,14 @@ final class Masonry {
     private final int[] light;
     private final int[] marks = new int[16 * 16];
 
-    Masonry(int width, int height, String name, Finish finish) {
+    // Compile once per layer, then reuse the brush on every animation frame.
+    static Consumer<int[]> brush(int width, int height, String name, Finish finish, int[] paint) {
+        if (paint != null) return pixels -> paint(width, height, pixels, paint);
+        var art = new Masonry(width, height, name, finish);
+        return pixels -> art.apply(finish, pixels);
+    }
+
+    private Masonry(int width, int height, String name, Finish finish) {
         this.width = width;
         this.height = height;
         seed = name.hashCode();
@@ -24,7 +33,20 @@ final class Masonry {
         }
     }
 
-    void apply(Finish finish, int[] pixels) {
+    // Coverage changes the pigment, never the parent's opacity (especially ice).
+    private static void paint(int width, int height, int[] pixels, int[] mask) {
+        for (int y = 0; y < height; y++) {
+            int row = (y * 16 / height) * 16;
+            for (int x = 0; x < width; x++) {
+                int color = mask[row + x * 16 / width], weight = color >>> 24;
+                if (weight == 0) continue;
+                int i = y * width + x;
+                pixels[i] = (pixels[i] & 0xff000000) | blend(pixels[i], color, weight, 255);
+            }
+        }
+    }
+
+    private void apply(Finish finish, int[] pixels) {
         long sum = 0;
         for (int i = 0; i < pixels.length; i++) {
             int c = pixels[i];
@@ -68,7 +90,7 @@ final class Masonry {
                         int strength = Math.clamp(mark + Math.clamp(inset / 6, -1, 3), 0, 10);
                         int tone = Math.clamp((value - mean) / 2 + (mean - 115) / 6, -29, 20);
                         int leaf = shade(0xff6e814c, tone + noise(u, v, 19) - (inset > 8 ? 8 : 0));
-                        yield blend(c, leaf, strength);
+                        yield blend(c, leaf, strength, 10);
                     }
                 };
                 pixels[i] = (c & 0xff000000) | (rgb & 0xffffff);
@@ -146,11 +168,11 @@ final class Masonry {
                 Math.clamp((c >> 8 & 255) + delta, 0, 255) << 8 | Math.clamp((c & 255) + delta, 0, 255);
     }
 
-    private static int blend(int c, int leaf, int weight) {
+    private static int blend(int c, int paint, int weight, int scale) {
         int result = 0;
         for (int shift = 0; shift <= 16; shift += 8) {
-            int a = (c >> shift) & 255, b = (leaf >> shift) & 255;
-            result |= (a * (10 - weight) + b * weight + 5) / 10 << shift;
+            int a = (c >> shift) & 255, b = (paint >> shift) & 255;
+            result |= (a * (scale - weight) + b * weight + scale / 2) / scale << shift;
         }
         return result;
     }

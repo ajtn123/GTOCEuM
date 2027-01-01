@@ -46,11 +46,13 @@ public final class FusionModelsTest {
         enabled = false;
         var atlas = mc.getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS);
         int casings = 0, animated = 0;
-        var textures = mc.getResourceManager().listResources("textures/block",
+        // A resource pack can provide a native Fusion sheet over a GT connection.
+        // Discover the targets in the stack, then check the actual topmost sprite.
+        var textures = mc.getResourceManager().listResourceStacks("textures/block",
                 id -> id.getNamespace().equals("gtceu") && id.getPath().endsWith(".png"));
         for (var entry : textures.entrySet()) {
-            if (GTTextureMetadata.getForResourceUnsafe(entry.getValue())
-                    .flatMap(GTTextureMetadata::connectionTexture).isEmpty()) continue;
+            if (entry.getValue().stream().noneMatch(resource -> GTTextureMetadata.getForResourceUnsafe(resource)
+                    .flatMap(GTTextureMetadata::connectionTexture).isPresent())) continue;
             var id = SpriteSource.TEXTURE_ID_CONVERTER.fileToId(entry.getKey());
             requireConnected(atlas, id);
             if (atlas.getSprite(id).contents().isAnimated()) animated++;
@@ -102,6 +104,7 @@ public final class FusionModelsTest {
         }
         GtoceumCore.LOGGER.info("Verified {} Fusion GT textures, animations, edge, corner, occlusion, " +
                 "machine layers and 16 AE2 glass masks", casings);
+        if (Boolean.getBoolean("gtoceum.verify.pastoral")) PastoralModelsTest.check(mc, atlas);
         mc.stop();
     }
 
@@ -130,7 +133,7 @@ public final class FusionModelsTest {
         }
     }
 
-    private static List<Identifier> sprites(List<BakedQuad> faces) {
+    static List<Identifier> sprites(List<BakedQuad> faces) {
         return faces.stream().map(q -> q.materialInfo().sprite().contents().name()).toList();
     }
 
@@ -140,11 +143,11 @@ public final class FusionModelsTest {
         }
     }
 
-    private static BlockState block(String id) {
+    static BlockState block(String id) {
         return BuiltInRegistries.BLOCK.getOptional(Identifier.parse(id)).orElseThrow().defaultBlockState();
     }
 
-    private static BlockAndTintGetter with(BlockAndTintGetter parent, BlockPos pos, BlockState state) {
+    static BlockAndTintGetter with(BlockAndTintGetter parent, BlockPos pos, BlockState state) {
         var view = new FakeBlockTintGetter();
         view.parent = parent;
         view.pos = pos;
@@ -153,9 +156,13 @@ public final class FusionModelsTest {
     }
 
     private static List<BakedQuad> south(BlockAndTintGetter view, BlockState state) {
+        return quads(view, state, Direction.SOUTH);
+    }
+
+    static List<BakedQuad> quads(BlockAndTintGetter view, BlockState state, Direction face) {
         var model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(state);
         var parts = new ArrayList<BlockStateModelPart>();
         model.collectParts(with(view, BlockPos.ZERO, state), BlockPos.ZERO, state, RandomSource.create(7), parts);
-        return parts.stream().flatMap(part -> part.getQuads(Direction.SOUTH).stream()).toList();
+        return parts.stream().flatMap(part -> part.getQuads(face).stream()).toList();
     }
 }

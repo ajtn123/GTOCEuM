@@ -169,6 +169,7 @@ public final class BuildingModelsTest {
                         || !base.getUniqueFrames().equals(result.getUniqueFrames())) {
                     throw new AssertionError("Mismatched masonry sprite " + id + " on " + base.name());
                 }
+                if (Boolean.getBoolean("gtoceum.verify.pastoral")) PastoralModelsTest.checkPaint(mc, base, result);
                 int changed = 0;
                 for (int y = 0; y < before.getHeight(); y++) {
                     for (int x = 0; x < before.getWidth(); x++) {
