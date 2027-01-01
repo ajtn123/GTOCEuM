@@ -70,6 +70,12 @@ GTOCore also contains code from other projects, which keeps its original license
 
 GTOCore does mark its code from Ender IO, SuperFactoryManager, Apotheosis, Just Enough Resources, MythicBotany and Ars Nouveau. None of it was ported.
 
+## Terralith
+
+Core reads the terrain settings for Pelara and selected biomes and trees for Viridia from the
+player's installed [Terralith](https://modrinth.com/datapack/terralith) by Stardust Labs. The
+modpack manifest downloads Terralith separately. Its world generation files stay in its own JAR.
+
 ## Stellaris
 
 `mars.json` replaces the same file of [Stellaris](https://github.com/st0x0ef/stellaris-2.0) 2.0.12 and leaves out its module requirement. The built-in pack adapts the same release's names, wiki pages and SD card entries to the star chart. Copyright (c) 2026 st0x0ef, MIT License, with the same terms as GTOCEuM's.

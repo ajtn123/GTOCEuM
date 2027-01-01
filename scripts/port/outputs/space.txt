@@ -1,1 +1,4 @@
+src/main/resources/space/pelara/continents.json
 src/main/resources/space/stellaris/pack.mcmeta
+src/main/resources/space/viridia/climate.json
+src/main/resources/space/viridia/surface.json

@@ -440,6 +440,7 @@ _templates:
     gloom_sculk: Gloom Sculk
     potent_sculk: Potent Sculk
     lunar: Lunea
+    barnarda_c: Viridia
     lunar_rock: Lunea Rock
     moon_stone: Lunea Stone
     moon_cobblestone: Lunea Cobblestone
@@ -1523,6 +1524,7 @@ _templates:
     mars_red_stone_bricks: Ravia Red Stone Brick
     mars_cobblestone: Ravia Cobblestone
     bifrost_wood: Bifrost Wood
+    barnarda_c_wood: Viridia Wood
     black_iridescent_wood: Black Iridescent Wood
     blue_iridescent_wood: Blue Iridescent Wood
     brown_iridescent_wood: Brown Iridescent Wood
@@ -1950,6 +1952,7 @@ _templates:
     lime_terracotta_bricks: Lime Terracotta Bricks
     livingwood_mosaic: Livingwood Mosaic
     lunar_mosaic: Lunea Mosaic
+    barnarda_c_mosaic: Viridia Mosaic
     magenta_iridescent_mosaic: Magenta Iridescent Mosaic
     magenta_terracotta_bricks: Magenta Terracotta Bricks
     mana_quartz_bricks: Mana Quartz Bricks
@@ -2464,7 +2467,9 @@ _templates:
     snow_bricks: Snow Bricks
     spruce_mosaic: Spruce Mosaic
     stripped_bifrost_log: Stripped Bifrost Log
+    stripped_barnarda_c_log: Stripped Viridia Log
     stripped_bifrost_wood: Stripped Bifrost Wood
+    stripped_barnarda_c_wood: Stripped Viridia Wood
     stripped_black_iridescent_log: Stripped Black Iridescent Log
     stripped_black_iridescent_wood: Stripped Black Iridescent Wood
     stripped_blue_iridescent_log: Stripped Blue Iridescent Log

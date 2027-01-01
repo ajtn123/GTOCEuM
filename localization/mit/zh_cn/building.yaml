@@ -440,6 +440,7 @@ _templates:
     gloom_sculk: 幽暗幽匿
     potent_sculk: 强效幽匿
     lunar: 汐月木
+    barnarda_c: 青野木
     lunar_rock: 汐月岩块
     moon_stone: 汐月岩
     moon_cobblestone: 汐月圆石
@@ -1523,6 +1524,7 @@ _templates:
     mars_red_stone_bricks: 赤原星红岩砖
     mars_cobblestone: 赤原星圆石
     bifrost_wood: 六面树皮彩虹桥木
+    barnarda_c_wood: 六面树皮青野木
     black_iridescent_wood: 六面树皮黑色虹彩木
     blue_iridescent_wood: 六面树皮蓝色虹彩木
     brown_iridescent_wood: 六面树皮棕色虹彩木
@@ -1950,6 +1952,7 @@ _templates:
     lime_terracotta_bricks: 黄绿色陶瓦砖
     livingwood_mosaic: 活木马赛克
     lunar_mosaic: 汐月木马赛克
+    barnarda_c_mosaic: 青野木马赛克
     magenta_iridescent_mosaic: 品红色虹彩木马赛克
     magenta_terracotta_bricks: 品红色陶瓦砖
     mana_quartz_bricks: 魔力石英砖
@@ -2464,7 +2467,9 @@ _templates:
     snow_bricks: 雪砖
     spruce_mosaic: 云杉木马赛克
     stripped_bifrost_log: 去皮彩虹桥木原木
+    stripped_barnarda_c_log: 去皮青野木原木
     stripped_bifrost_wood: 去皮彩虹桥木
+    stripped_barnarda_c_wood: 去皮青野木
     stripped_black_iridescent_log: 去皮黑色虹彩木原木
     stripped_black_iridescent_wood: 去皮黑色虹彩木
     stripped_blue_iridescent_log: 去皮蓝色虹彩木原木

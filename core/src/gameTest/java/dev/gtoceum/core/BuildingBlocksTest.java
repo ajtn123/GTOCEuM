@@ -102,6 +102,9 @@ final class BuildingBlocksTest {
                 case SHELF -> h.assertTrue(BlockEntityType.SHELF.isValid(state), "Shelf inventory for " + id);
                 default -> {}
             }
+            if (entry.form() == Form.LOG || entry.form() == Form.BARK) {
+                h.assertTrue(state.is(BlockTags.PREVENTS_NEARBY_LEAF_DECAY), "Leaf support for " + id);
+            }
             if (entry.form() == Form.LOG || entry.form() == Form.BARK && id.getPath().startsWith("stripped_")) {
                 var bark = entry.form() == Form.LOG ? entry.source() : find(id.getPath().substring("stripped_".length()));
                 var strip = BuiltInRegistries.BLOCK.wrapAsHolder(bark).getData(NeoForgeDataMaps.STRIPPABLES);

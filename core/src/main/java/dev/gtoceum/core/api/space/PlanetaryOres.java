@@ -31,6 +31,7 @@ public final class PlanetaryOres {
         VeinPack.OVERWORLD.add(event);
         VeinPack.STELLARIS.add(event);
         VeinPack.ALFHEIM.add(event);
+        PlanetTerrainPack.add(event);
         if (SpaceBody.MOON.installed()) {
             // The same pack holds the server's planet records and the client's names for them.
             event.addPackFinders(GtoceumCore.id("space/stellaris"), event.getPackType(),

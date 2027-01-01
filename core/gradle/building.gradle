@@ -59,6 +59,11 @@ def generateBuildingData = tasks.register('generateBuildingData') {
                     def half = form in ['slab', 'vertical_slab']
                     String input = 'block' in names.split(',') && form != 'block' ? "gtoceum_core:${stem}" : source
                     def recipe = ['neoforge:conditions': [exists(input), exists(id)]]
+                    if (form in ['log', 'bark']) {
+                        // Stripping a live tree must not make the canopy decay. This is only a block
+                        // tag, so it does not unlock log-to-planks recipes or alter processing yields.
+                        tags['minecraft/tags/block/prevents_nearby_leaf_decay'] << id
+                    }
                     if (form == 'log' || (form == 'bark' && stem.startsWith('stripped_'))) {
                         String bark = form == 'log' ? source : 'gtoceum_core:' + stem.substring('stripped_'.length())
                         strippables[bark] = ['neoforge:conditions': [exists(id)], stripped_block: id]

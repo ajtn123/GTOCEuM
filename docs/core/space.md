@@ -36,6 +36,54 @@ Pyren and Neris orbit Orvane (岚海星, Jupiter). Nivelle and Ambrin orbit Veli
 The rings have their own destination. The gas giants have no landing sites. Caelis (苍岚星, Uranus)
 and Nerion (深蓝星, Neptune) appear in paintings.
 
+## Pelara
+
+The normal world preset aims for 70% ocean biomes with Terralith and Lithostitched. Sea
+level stays at Y=63. In [`scripts/port/space.py`](../../scripts/port/space.py),
+`pelara_continents(0.20, -0.28)` places the shoreline and the edge of the continental shelf.
+Both numbers are coordinates in the original continentalness noise. Run `port-space` after
+editing the curve. The installed mods supply the biome list and all other terrain settings.
+
+At startup [PelaraTerrain](../../core/src/main/java/dev/gtoceum/core/api/space/PelaraTerrain.java)
+walks the normal Overworld noise router. It makes local copies only of the branches that
+depend on continentalness. The biome sampler, preliminary surface, aquifers and terrain all
+use the same coastline. Other planets still use the original density functions. Ore and
+structure settings stay the same, though new terrain changes where deposits are exposed.
+Existing chunks keep their terrain. Use a new world to see uninterrupted coastlines.
+
+The 70% curve averaged 69.9% ocean across 16 seeds. Four detailed samples used seeds 271828,
+1234, 7919 and 987654321. Each sampled a 14,336-block square centred on the origin every
+32 blocks at surface climate depth. River and lake water does not count towards ocean area.
+With four-way adjacency, the largest sea averaged 90.9% of the ocean samples. Ocean biomes
+spanned both axes in all four maps. Sea ice and small islands may still block a boat.
+
+## Viridia
+
+Viridia keeps Far Orbits' terrain, stone and breathable atmosphere. Core reads the biomes and
+tree features from the installed game and Terralith at startup. The eight local biomes have IDs
+under `gtoceum_core:viridia/`. The climate bands and surface rules come from
+[`scripts/port/space.py`](../../scripts/port/space.py). Run `port-space` after editing them.
+
+| Habitats | Source | Base water output |
+| --- | --- | --- |
+| Yosemite Lowlands, Blooming Valley, Cloud Forest | Terralith | 25% |
+| Orchid Swamp | Terralith | 80% |
+| Warm River | Terralith | 100% |
+| Beach, Lukewarm Ocean, Deep Lukewarm Ocean | Minecraft | 100% |
+
+The three `gtceu:water_pump/` biome tags assign these yields without enabling structures.
+Precipitation still gives the usual 50% bonus. The planet omits vanilla ores and ore veins,
+geodes, fossils, monster rooms, Apotheosis boss dungeons and rogue spawners. Mineralogy
+still places [eight veins](../../mods/gregtech-mineralogy/src/main/resources/veins/barnarda_c)
+in ordinary stone.
+
+Only the standing oak and large oak in the lowlands grow Viridia logs and leaves. Birch,
+spruce, fallen logs and the trees of other habitats keep their original blocks. Pelara uses
+the original Terralith trees. Harvest a sapling from the leaves to regrow the local species
+or use shears to collect the leaves. Each log yields four planks. Far Orbits supplies the
+log, leaves, sapling and planks. Core adds the 23 building blocks, including the mosaic,
+stripped wood, shelves and both signs. The two incubator recipes still require 64 logs each.
+
 ## Reaching a world
 
 1. **Drive:** build the drive of the world's tier and a planet scan satellite. Tiers 1 to 6 use the assembler, tier 7 the assembly line and tier 8 the assembler module of the Space Elevator.

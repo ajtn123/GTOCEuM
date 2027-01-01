@@ -217,6 +217,9 @@ public final class SpaceProgressionTest {
         boolean stellaris = mods.isLoaded("stellaris");
         boolean far = mods.isLoaded("stellaris_far_orbits");
         boolean planetaryOres = stellaris && far;
+        boolean terralith = mods.isLoaded("terralith");
+        if (terralith) PelaraTest.check(helper);
+        if (far) ViridiaTest.check(helper, terralith);
         var assembler = helper.getLevel().getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE,
                 dev.gtoceum.core.GtoceumCore.id("shaped/rocket_assembler")));
         var orbital = recipes.byType(GTORecipeTypes.ROCKET_ASSEMBLER_RECIPES.get());
@@ -275,6 +278,9 @@ public final class SpaceProgressionTest {
         helper.assertTrue(veins.stream().anyMatch(v -> v.key().identifier().equals(CHEESE_VEIN)) == planetaryOres,
                 "Mineralogy enables Moon Cheese with the planetary veins");
         helper.assertTrue(veins.size() == expectedVeins, "Expected " + expectedVeins + " veins, got " + veins.size());
+        helper.assertValueEqual(veins.stream().filter(entry -> entry.value().dimensionFilter()
+                        .contains(SpaceBody.BARNARDA_C.surface())).count(),
+                planetaryOres ? 8L : 0L, "Viridia veins");
         // Every chunk in every dimension searches as far as the largest vein. The leyline must not widen that.
         int searchSize = com.gregtechceu.gtceu.common.data.GTOreVeins.getLargestVeinSize();
         helper.assertTrue(searchSize > 0 && searchSize <= 64, "Ore vein search size " + searchSize);

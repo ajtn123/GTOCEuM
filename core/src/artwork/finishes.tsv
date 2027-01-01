@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Sprite stem	finish	base RGB
 archwood	woodwork	77717c
+barnarda_c	woodwork	8ba895
 botania_bifrost	woodwork	ae1111
 black_iridescent	woodwork	131316
 blue_iridescent	woodwork	282e73
@@ -195,6 +196,7 @@ lime_iridescent_mosaic	mosaic	578715
 lime_terracotta_bricks	bricks	687635
 livingwood_mosaic	mosaic	4b1909
 lunar_mosaic	mosaic	2f607b
+barnarda_c_mosaic	mosaic	8ba895
 magenta_iridescent_mosaic	mosaic	873580
 magenta_terracotta_bricks	bricks	96586d
 mana_quartz_bricks	bricks	c3e1ec
@@ -376,6 +378,7 @@ polished_titan_stone	polished	8a6a3a
 polished_venus_sandstone	polished	c38c58
 polished_venus_stone	polished	b07848
 stripped_bifrost_log	stripped_log	ae1111
+stripped_barnarda_c_log	stripped_log	8ba895
 stripped_black_iridescent_log	stripped_log	131316
 stripped_blue_iridescent_log	stripped_log	282e73
 stripped_brown_iridescent_log	stripped_log	593922

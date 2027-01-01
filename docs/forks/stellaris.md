@@ -39,7 +39,8 @@
 
 - **Values:** real bodies have published gravity and temperatures. Glacio and Barnarda C keep Ad Astra's and GTO's, and only these two have breathable air. The values of Saturn Ring and the Solar Surface are our own, because GTO's are in the private GTOLib. Water evaporates everywhere except on Barnarda C and Glacio. Orbits have no gravity.
 - **Terrain:** GTO's worlds use vanilla's Overworld shape. The value 26.1 needs for it (`preliminary_surface_level`) is built as in vanilla.
-- **Far Orbits** adds 22 terrain and vegetation blocks with recolored Stellaris textures. The Sky Stone is Far Orbits' own, and the Sun's sea is lava.
+- **Far Orbits** adds 24 blocks with recolored Stellaris textures, including Barnarda C logs, leaves, saplings and planks. The Sky Stone is Far Orbits' own, and the Sun's sea is lava.
+- **[Viridia](../core/space.md#viridia)** is the name of Barnarda C in the modpack. Core supplies its eight biomes when Terralith is present and adds the wood's building forms. Standalone Far Orbits keeps its own forest and tree generator.
 - **Skies:** `node scripts/draw_skies.mjs` draws 14 bodies and 12 altitude bars. `--check` compares them.
 - **Mineralogy** loads its [planetary veins](../core/ores.md#planetary-pack), special deposits and Moon Cheese together when Core, Stellaris and Far Orbits are all installed. Far Orbits alone registers no ores, cheese or ore placements.
 
@@ -50,6 +51,7 @@ Nine globe textures and `barnard_star.png` of GTO are recolored from Ad Astra, s
 `.\dev.ps1 build` includes Far Orbits. In `mods/stellaris-far-orbits`:
 
 - `.\gradlew.bat runGameTestServer` checks the data and samples each terrain.
+- `python scripts/make_textures.py <stellaris.jar>` rebuilds the block textures, skies and altitude bars. Use the pinned Stellaris release, Pillow, JDK 25 and Node.js 22.2 or newer.
 - `.\gradlew.bat runServer -Pverify` makes every world and checks shape, blocks, water and planet records.
 
 `.\dev.ps1 verify-space` and `verify-flight` test [with core](../DEVELOPMENT.md#tests).

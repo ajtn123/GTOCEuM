@@ -226,8 +226,10 @@ planet_names:
     biome.stellaris_far_orbits.solar_surface_tartarite_biome: 流明溶火之石原
     biome.stellaris_far_orbits.titan_biome: 雾珀地表
     biome.stellaris_far_orbits.venus_wastelands: 烟霞星荒原
-    block.stellaris_far_orbits.barnarda_c_leaves: 青野星树叶
-    block.stellaris_far_orbits.barnarda_c_log: 青野星原木
+    block.stellaris_far_orbits.barnarda_c_leaves: 青野木树叶
+    block.stellaris_far_orbits.barnarda_c_log: 青野木原木
+    block.stellaris_far_orbits.barnarda_c_sapling: 青野木树苗
+    block.stellaris_far_orbits.barnarda_c_planks: 青野木板
     block.stellaris_far_orbits.ceres_grunt: 岩屿星表皮
     block.stellaris_far_orbits.ceres_stone: 岩屿星岩石
     block.stellaris_far_orbits.enceladus_stone: 雪泉岩石

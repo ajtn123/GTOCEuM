@@ -1,0 +1,425 @@
+{
+  "type": "minecraft:multi_noise",
+  "biomes": [
+    {
+      "biome": "gtoceum_core:viridia/deep_lukewarm_ocean",
+      "parameters": {
+        "continentalness": [
+          -2,
+          -0.455
+        ],
+        "weirdness": [
+          -2,
+          2
+        ],
+        "erosion": [
+          -2,
+          2
+        ],
+        "humidity": [
+          -2,
+          2
+        ],
+        "temperature": [
+          -2,
+          2
+        ],
+        "depth": [
+          -2,
+          2
+        ],
+        "offset": 0
+      }
+    },
+    {
+      "biome": "gtoceum_core:viridia/lukewarm_ocean",
+      "parameters": {
+        "continentalness": [
+          -0.455,
+          -0.19
+        ],
+        "weirdness": [
+          -2,
+          2
+        ],
+        "erosion": [
+          -2,
+          2
+        ],
+        "humidity": [
+          -2,
+          2
+        ],
+        "temperature": [
+          -2,
+          2
+        ],
+        "depth": [
+          -2,
+          2
+        ],
+        "offset": 0
+      }
+    },
+    {
+      "biome": "gtoceum_core:viridia/beach",
+      "parameters": {
+        "continentalness": [
+          -0.19,
+          -0.11
+        ],
+        "weirdness": [
+          -2,
+          2
+        ],
+        "erosion": [
+          -2,
+          2
+        ],
+        "humidity": [
+          -2,
+          2
+        ],
+        "temperature": [
+          -2,
+          2
+        ],
+        "depth": [
+          -2,
+          2
+        ],
+        "offset": 0
+      }
+    },
+    {
+      "biome": "gtoceum_core:viridia/warm_river",
+      "parameters": {
+        "continentalness": [
+          -0.11,
+          2
+        ],
+        "weirdness": [
+          -0.05,
+          0.05
+        ],
+        "erosion": [
+          -2,
+          2
+        ],
+        "humidity": [
+          -2,
+          2
+        ],
+        "temperature": [
+          -2,
+          2
+        ],
+        "depth": [
+          -2,
+          2
+        ],
+        "offset": 0
+      }
+    },
+    {
+      "biome": "gtoceum_core:viridia/cloud_forest",
+      "parameters": {
+        "continentalness": [
+          -0.11,
+          2
+        ],
+        "weirdness": [
+          -2,
+          -0.05
+        ],
+        "erosion": [
+          -2,
+          -0.28
+        ],
+        "humidity": [
+          -2,
+          2
+        ],
+        "temperature": [
+          -2,
+          2
+        ],
+        "depth": [
+          -2,
+          2
+        ],
+        "offset": 0
+      }
+    },
+    {
+      "biome": "gtoceum_core:viridia/orchid_swamp",
+      "parameters": {
+        "continentalness": [
+          -0.11,
+          2
+        ],
+        "weirdness": [
+          -2,
+          -0.05
+        ],
+        "erosion": [
+          0.35,
+          2
+        ],
+        "humidity": [
+          0.04,
+          2
+        ],
+        "temperature": [
+          -2,
+          2
+        ],
+        "depth": [
+          -2,
+          2
+        ],
+        "offset": 0
+      }
+    },
+    {
+      "biome": "gtoceum_core:viridia/blooming_valley",
+      "parameters": {
+        "continentalness": [
+          -0.11,
+          2
+        ],
+        "weirdness": [
+          -2,
+          -0.05
+        ],
+        "erosion": [
+          -0.28,
+          0.35
+        ],
+        "humidity": [
+          0.18,
+          2
+        ],
+        "temperature": [
+          -2,
+          2
+        ],
+        "depth": [
+          -2,
+          2
+        ],
+        "offset": 0
+      }
+    },
+    {
+      "biome": "gtoceum_core:viridia/yosemite_lowlands",
+      "parameters": {
+        "continentalness": [
+          -0.11,
+          2
+        ],
+        "weirdness": [
+          -2,
+          -0.05
+        ],
+        "erosion": [
+          -0.28,
+          0.35
+        ],
+        "humidity": [
+          -2,
+          0.18
+        ],
+        "temperature": [
+          -2,
+          2
+        ],
+        "depth": [
+          -2,
+          2
+        ],
+        "offset": 0
+      }
+    },
+    {
+      "biome": "gtoceum_core:viridia/yosemite_lowlands",
+      "parameters": {
+        "continentalness": [
+          -0.11,
+          2
+        ],
+        "weirdness": [
+          -2,
+          -0.05
+        ],
+        "erosion": [
+          0.35,
+          2
+        ],
+        "humidity": [
+          -2,
+          0.04
+        ],
+        "temperature": [
+          -2,
+          2
+        ],
+        "depth": [
+          -2,
+          2
+        ],
+        "offset": 0
+      }
+    },
+    {
+      "biome": "gtoceum_core:viridia/cloud_forest",
+      "parameters": {
+        "continentalness": [
+          -0.11,
+          2
+        ],
+        "weirdness": [
+          0.05,
+          2
+        ],
+        "erosion": [
+          -2,
+          -0.28
+        ],
+        "humidity": [
+          -2,
+          2
+        ],
+        "temperature": [
+          -2,
+          2
+        ],
+        "depth": [
+          -2,
+          2
+        ],
+        "offset": 0
+      }
+    },
+    {
+      "biome": "gtoceum_core:viridia/orchid_swamp",
+      "parameters": {
+        "continentalness": [
+          -0.11,
+          2
+        ],
+        "weirdness": [
+          0.05,
+          2
+        ],
+        "erosion": [
+          0.35,
+          2
+        ],
+        "humidity": [
+          0.04,
+          2
+        ],
+        "temperature": [
+          -2,
+          2
+        ],
+        "depth": [
+          -2,
+          2
+        ],
+        "offset": 0
+      }
+    },
+    {
+      "biome": "gtoceum_core:viridia/blooming_valley",
+      "parameters": {
+        "continentalness": [
+          -0.11,
+          2
+        ],
+        "weirdness": [
+          0.05,
+          2
+        ],
+        "erosion": [
+          -0.28,
+          0.35
+        ],
+        "humidity": [
+          0.18,
+          2
+        ],
+        "temperature": [
+          -2,
+          2
+        ],
+        "depth": [
+          -2,
+          2
+        ],
+        "offset": 0
+      }
+    },
+    {
+      "biome": "gtoceum_core:viridia/yosemite_lowlands",
+      "parameters": {
+        "continentalness": [
+          -0.11,
+          2
+        ],
+        "weirdness": [
+          0.05,
+          2
+        ],
+        "erosion": [
+          -0.28,
+          0.35
+        ],
+        "humidity": [
+          -2,
+          0.18
+        ],
+        "temperature": [
+          -2,
+          2
+        ],
+        "depth": [
+          -2,
+          2
+        ],
+        "offset": 0
+      }
+    },
+    {
+      "biome": "gtoceum_core:viridia/yosemite_lowlands",
+      "parameters": {
+        "continentalness": [
+          -0.11,
+          2
+        ],
+        "weirdness": [
+          0.05,
+          2
+        ],
+        "erosion": [
+          0.35,
+          2
+        ],
+        "humidity": [
+          -2,
+          0.04
+        ],
+        "temperature": [
+          -2,
+          2
+        ],
+        "depth": [
+          -2,
+          2
+        ],
+        "offset": 0
+      }
+    }
+  ]
+}

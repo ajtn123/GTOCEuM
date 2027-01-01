@@ -57,7 +57,7 @@ Fresh clients load the companion above [Pastoral](https://modrinth.com/resourcep
 
 The reference release is [Pastoral Beta 1.6.5](https://modrinth.com/resourcepack/pastoral/version/9MqUkMLk).
 Keep both packs together when switching styles. The companion includes selected samples, derived surfaces
-and model corrections for this release. It covers all 402 Core finish designs and 586 live masonry faces.
+and model corrections for this release. It covers all 405 Core finish designs and 586 live masonry faces.
 [MasonrySprites](../../core/src/main/java/dev/gtoceum/core/client/building/MasonrySprites.java) looks for optional
 strokes at `assets/gtoceum_core/masonry/<face>.png`. Each 16×16 mask uses RGB for paint and alpha for
 coverage. Core applies it to the current parent on every animation frame and keeps the parent's alpha.
@@ -83,7 +83,7 @@ lighting on the original color textures. Iris can allocate two additional textur
 | Artwork | Material maps | What to check |
 | --- | --- | --- |
 | Pastoral Beta 1.6.5 | 639 pairs for the base pack's own tiles | Stone, deepslate, planks, concrete, metals, glass and ores. The companion supplies matching material maps. |
-| Pastoral Compat | 2,612 pairs for modded block surfaces | Includes 2,026 standalone sprites and 586 live masonry faces. Mineral facets continue across both tint masks and highlights. Animated maps follow their colour sheet. |
+| Pastoral Compat | 2,620 pairs for modded block surfaces | Includes 2,034 standalone sprites and 586 live masonry faces. Mineral facets continue across both tint masks and highlights. Animated maps follow their colour sheet. |
 | Pastoral Compat with Fusion | 56 sheet pairs | 54 replace individual glass maps and two add terrain edges. Non-emissive specular tiles use LabPBR's alpha 255 sentinel so Fusion keeps them in the sheet. |
 | Core industrial blocks | 3,498 normal and specular pairs plus 3,004 emissive masks | Casing edges catch the light. A controller's symbol sits under flat glass. Status marks and coil lights follow their existing cutouts. |
 | [Chemistry](../../mods/gregtech-chemistry/src/main/resources/assets/gregtech_chemistry/textures/block) | 44 normal and specular pairs | Casings and hatch faces retain their relief. Glass panels stay flat. |
