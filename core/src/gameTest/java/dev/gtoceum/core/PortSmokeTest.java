@@ -609,11 +609,12 @@ public final class PortSmokeTest {
         long registered = BuiltInRegistries.RECIPE_TYPE.keySet().stream()
             .filter(id -> id.getNamespace().equals(GtoceumCore.ID))
             .count();
-        // GTORecipeTypes includes both internal job types. DataExportMachine registers the third.
-        helper.assertTrue(registered == 150 && BuiltInRegistries.RECIPE_TYPE.containsKey(core("data_export"))
+        // The condenser and intake station share one additional, hidden recipe type.
+        helper.assertTrue(registered == 151 && BuiltInRegistries.RECIPE_TYPE.containsKey(core("water_collection"))
+                && BuiltInRegistries.RECIPE_TYPE.containsKey(core("data_export"))
                 && BuiltInRegistries.RECIPE_TYPE.containsKey(core("encapsulated_job"))
                 && BuiltInRegistries.RECIPE_TYPE.containsKey(core("extraction_job")),
-            "Expected 147 ported types and three internal job types, found " + registered);
+            "Expected 147 ported types, three internal job types and water collection, found " + registered);
         helper.assertTrue(GTORecipeTypes.WORLD_DATA_SCANNER_RECIPES.get().getMaxInputs(ItemRecipeCapability.CAP) == 3
                 && GTORecipeTypes.EXTRACTION_JOB.get().getMaxOutputs(ItemRecipeCapability.CAP) == 4,
             "Allow the survey selector and four ore rolls");
