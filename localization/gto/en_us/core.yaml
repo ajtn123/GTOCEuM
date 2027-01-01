@@ -353,11 +353,6 @@ block:
     uv_crystal_exciter: §3Ultimate Crystal Exciter§r
     uxv_crystal_exciter: §eEpic Crystal Exciter IV§r
 
-ftbultimine:
-  shape:
-    gtoceum_core:
-      area: Shapeless (Area)
-
 gtoceum_core:
   tip:
     coil_parallel: Parallels double for every 900 K of coil temperature

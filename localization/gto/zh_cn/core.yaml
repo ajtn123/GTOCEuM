@@ -353,11 +353,6 @@ block:
     uv_crystal_exciter: §3终极晶体激发器§r
     uxv_crystal_exciter: §e史诗晶体激发器IV§r
 
-ftbultimine:
-  shape:
-    gtoceum_core:
-      area: 不定形 (不连续)
-
 gtoceum_core:
   tip:
     coil_parallel: 线圈温度每900 K，并行数翻倍

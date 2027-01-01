@@ -2,18 +2,16 @@
 package dev.gtoceum.core;
 
 import brachy.modularui.widgets.slot.ModularSlot;
+import com.gregtechceu.gtceu.api.transfer.item.CustomItemStackHandler;
 import dev.ftb.mods.ftbultimine.shape.ShapeRegistry;
 import net.blay09.mods.inventoryessentials.InventoryOperations;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.neoforged.neoforge.items.ItemStackHandler;
-
-import java.util.List;
 
 final class IntegrationChecks {
     static void inventory(GameTestHelper helper) {
         var transfers = new InventoryOperations((menu, slot, button, type) -> {}, InventoryOperations.SlotPolicy.always());
-        var slot = new ModularSlot(new ItemStackHandler(1), 0);
+        var slot = new ModularSlot(new CustomItemStackHandler(1), 0);
         helper.assertTrue(transfers.isValidSlot(slot), "Ordinary machine slot rejected");
         var view = new appeng.menu.slot.RestrictedInputSlot(
                 appeng.menu.slot.RestrictedInputSlot.PlacableItemType.VIEW_CELL,
@@ -70,7 +68,7 @@ final class IntegrationChecks {
 
     static void ultimine(GameTestHelper helper) {
         var player = net.neoforged.neoforge.common.util.FakePlayerFactory.get(helper.getLevel(),
-                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "Area-Tester"));
+                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "Ultimine-Tester"));
         var origin = helper.absolutePos(new BlockPos(1, 1, 1));
         var context = new dev.ftb.mods.ftbultimine.api.shape.ShapeContext(player, origin,
                 net.minecraft.core.Direction.UP, helper.getLevel().getBlockState(origin), (a, b) -> a == b, 128);
@@ -85,15 +83,12 @@ final class IntegrationChecks {
         helper.assertTrue(appeng.core.definitions.AEBlocks.CABLE_BUS.block().defaultBlockState().is(cable),
                 "Ultimine must exclude cable buses");
         var registry = ShapeRegistry.getInstance(false);
-        int count = 0;
+        boolean shapeless = false;
         for (int i = 0; i < registry.shapeCount(); i++) {
-            if (registry.getShape(i) instanceof AreaShape) count++;
+            var name = registry.getShape(i).getName();
+            helper.assertTrue(!name.equals(GtoceumCore.id("area")), "Ultimine must not jump across gaps");
+            if (name.toString().equals("ftbultimine:shapeless")) shapeless = true;
         }
-        helper.assertTrue(count == 1, "Expected one registered Ultimine area shape");
-        var start = BlockPos.ZERO;
-        var vein = List.of(start, start.east(3), start.east(6), start.east(10));
-        helper.assertTrue(AreaShape.collect(start, 10, vein::contains).equals(vein.subList(0, 3)), "Area gap traversal");
-        helper.assertTrue(AreaShape.collect(start, 2, vein::contains).equals(vein.subList(0, 2)), "Area block cap");
-        helper.assertTrue(AreaShape.collect(start, 0, vein::contains).isEmpty(), "Zero area cap");
+        helper.assertTrue(shapeless, "Keep FTB Ultimine's connected shapeless mode");
     }
 }

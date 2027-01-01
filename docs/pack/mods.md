@@ -50,7 +50,7 @@ GTO Seal Runtime, Botarium, Duplicationless and Event Wrapper only served mods t
 
 - **Inventory Essentials** skips ghost and hidden slots of GregTech's screens and the view cells of AE2's. The server checks this too. Sorting leaves the slots of GregTech's machines alone. In creative mode, the middle mouse button copies the stack under it, as in vanilla.
 - **Just Enough Characters:** Pinyin search in AE2's facility list and the research tree.
-- **FTB Ultimine:** the shape **Shapeless (Area)** reaches matching blocks up to three blocks away. The start is 32 blocks for GregTech tools, 16 for tool parts and 1 for others. Mining hammers, drills on ore and the LV chainsaw on wood give four times that, electric tools twice per tier, spell books 64 to 256. The server's limit always wins. AE2's cable buses are excluded.
+- **FTB Ultimine:** Shapeless mining follows adjacent matching blocks. The start is 32 blocks for GregTech tools, 16 for tool parts and 1 for others. Mining hammers, drills on ore and the LV chainsaw on wood give four times that, electric tools twice per tier, spell books 64 to 256. The server's limit always wins. AE2's cable buses are excluded.
 - **Jade:** vacuum, heat, coil temperature, upgrades and accelerators of machines, and the power of all jobs of a cross-recipe machine. See [ME details](#me-details-in-jade).
 - **Apotheosis:** the Gem Filter (eight Livingsteel foils around a steel plate) selects gems by type and purity. Breaker affixes strengthen Ultimine and refill a fluid deposit when mining ore. The Gem of the Royal Family gives ore byproducts at 15% to 40%.
 - **Xaero's maps:** the [ME grid map](../core/power.md) and facility list can pin a place for you. The map key opens the normal map.
