@@ -94,7 +94,8 @@ final class ProgressionTest {
         if (mods.isLoaded("extendedae")) {
             helper.assertTrue(!BuiltInRegistries.ITEM.containsKey(CoreAE.id("infinite_resource_provider")),
                     "Infinite Resource Provider must be absent");
-            for (var id : List.of("extendedae:infinity_water_cell", "extendedae:infinity_cobblestone_cell")) {
+            for (var id : List.of("extendedae:infinity_water_cell", "extendedae:infinity_cobblestone_cell",
+                    "extendedae:ex_drive", "extendedae:drive_upgrade")) {
                 helper.assertTrue(BuiltInRegistries.ITEM.containsKey(Identifier.parse(id)), "Missing creative item " + id);
             }
             for (var color : net.minecraft.world.item.DyeColor.values()) {
@@ -150,6 +151,14 @@ final class ProgressionTest {
         var failures = new ArrayList<String>();
         for (var id : AEMaterials.RETIRED_RECIPES) {
             if (manager.byKey(ResourceKey.create(Registries.RECIPE, id)).isPresent()) failures.add("bypass " + id);
+        }
+        if (ModList.get().isLoaded("extendedae")) {
+            var resources = helper.getLevel().getServer().getResourceManager();
+            for (var path : List.of("recipe/assembler/ex_drive.json", "recipe/drive_upgrade.json",
+                    "advancement/recipes/misc/drive_upgrade.json")) {
+                if (resources.getResource(Identifier.fromNamespaceAndPath("extendedae", path)).isPresent())
+                    failures.add("20-slot drive " + path);
+            }
         }
         for (var path : List.of("shapeless/aesilicon", "macerator/silicon_dust")) {
             if (manager.byKey(ResourceKey.create(Registries.RECIPE, CoreAE.id(path))).isPresent())
@@ -225,6 +234,9 @@ final class ProgressionTest {
             if (holder.isEmpty()) {
                 failures.add("missing " + path);
             } else if (holder.get().value() instanceof GTRecipe recipe) {
+                if (path.equals("assembler/drive") && recipe.getOutputContents(ItemRecipeCapability.CAP).stream()
+                        .noneMatch(out -> ItemRecipeCapability.CAP.of(out.content()).ingredient()
+                                .test(AEBlocks.DRIVE.stack()))) failures.add("missing standard ME drive output");
                 var siliconPrint = path.equals("laser_engraver/printed_silicon");
                 boolean takesPlate = false;
                 for (var content : recipe.getInputContents(ItemRecipeCapability.CAP)) {

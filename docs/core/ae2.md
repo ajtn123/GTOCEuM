@@ -35,6 +35,10 @@ also covers Stellaris.
 
 ## Recipes
 
+The MV assembler makes AE2's ten-slot ME Drive. Core removes ExtendedAE's crystal assembler
+recipe for the twenty-slot ME Extended Drive and the crafting recipe and unlock for its Drive Upgrade.
+Both ExtendedAE items stay registered.
+
 `port-ae` converts 92 recipes of the normal preset. Nine need ExtendedAE and one ME Requester. [`AEProgression`](../../core/src/main/java/dev/gtoceum/core/ae/AEProgression.java) adds the access controller, Pattern Wildcard and pattern buffers. They cover processors, components from 1K to 256M, storage and crafting cores, terminals, the computer, disks and the Tesseract. AE2's processor shortcuts are removed once the replacement has loaded. Converting parts and blocks and copying presses still work.
 
 - GTOCore's coordinate card is a Memory Card here, its matrix parts are molecular assemblers and speed cards, and the first interface tier is AE2's own.

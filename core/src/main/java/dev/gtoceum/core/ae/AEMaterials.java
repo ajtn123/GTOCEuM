@@ -39,6 +39,9 @@ public final class AEMaterials {
             Identifier.parse("extendedae:quartz_blend_alt"),
             Identifier.parse("extendedae:silicon_compress"),
             Identifier.parse("extendedae:silicon_decompress"),
+            // Retain AE2's ten-slot drive. ExtendedAE can craft a larger drive or upgrade one in place.
+            Identifier.parse("extendedae:assembler/ex_drive"),
+            Identifier.parse("extendedae:drive_upgrade"),
             Identifier.parse("extendedae:infinity_water_cell"),
             Identifier.parse("extendedae:infinity_cobblestone_cell"));
 
