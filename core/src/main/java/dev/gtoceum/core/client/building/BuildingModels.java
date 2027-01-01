@@ -118,8 +118,7 @@ public final class BuildingModels {
         }
         String reference = switch (entry.form()) {
             // Stone randomly mirrors faces. Use a fixed cube for reliefs, parquet and continuous brick joints.
-            case BLOCK -> entry.family().name().equals("glazed_terracotta") ? "white_glazed_terracotta"
-                    : surface.side().startsWith("gtoceum_core:block/building/") ? "stone_bricks" : "stone";
+            case BLOCK -> entry.family().name().equals("glazed_terracotta") ? "white_glazed_terracotta" : "stone_bricks";
             case LOG -> "oak_log";
             case DOOR -> "oak_door";
             case TRAPDOOR -> "oak_trapdoor";
@@ -188,7 +187,8 @@ public final class BuildingModels {
     private Identifier resolve(BuildingSurface surface, Entry entry, String path) {
         String shape;
         if (entry.form() == Form.PILLAR) shape = "pillar";
-        else if (path.equals("stone")) shape = "cube_bottom_top";
+        // Both a full block and a double slab must retain the original end faces.
+        else if (path.equals("stone") || path.equals("stone_bricks")) shape = "cube_bottom_top";
         else {
             var parent = template("models/block/" + path).get("parent").getAsString();
             shape = Identifier.parse(parent).getPath().substring("block/".length());
@@ -213,6 +213,7 @@ public final class BuildingModels {
             if (entry.form() == Form.PANE) {
                 json = pane(first, shape);
             } else if (shape.equals("pillar") || shape.equals("vertical_slab") || shape.startsWith("quarter_")
+                    || (entry.form() == Form.WALL && (!first.side().equals(first.top()) || !first.side().equals(first.bottom())))
                     || surface.layers().size() > 1 || first.tint() >= 0) {
                 json = entry.form() == Form.BUTTON || entry.form() == Form.PRESSURE_PLATE
                         ? layeredControl(surface, shape) : BuildingGeometry.make(surface, shape);

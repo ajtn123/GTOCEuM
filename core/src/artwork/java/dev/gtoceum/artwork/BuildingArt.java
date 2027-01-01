@@ -24,8 +24,7 @@ public final class BuildingArt {
         this.out = out;
         name = row[0];
         kind = row[1];
-        // The intact, cracked and overgrown versions line up when mixed in a wall.
-        seed = name.replaceFirst("^(mossy_|cracked_)", "").hashCode();
+        seed = name.hashCode();
         base = Integer.parseInt(row[2], 16) | 0xff000000;
     }
 
@@ -98,10 +97,8 @@ public final class BuildingArt {
             case "glazed" -> tile(BLOCK + name, this::glaze);
             case "chiseled" -> tile(BLOCK + name, this::relief);
             case "cut", "smooth", "polished" -> tile(BLOCK + name, this::stone);
-            case "cobbled", "mossy_cobbled" -> tile(BLOCK + name, this::rubble);
-            case "mossy_tiles" -> tile(BLOCK + name, this::mossyTiles);
-            case "bricks", "smooth_bricks", "mossy_bricks", "polished_bricks", "cracked_bricks", "chiseled_bricks" ->
-                    tile(BLOCK + name, new Brickwork()::paint);
+            case "cobbled" -> tile(BLOCK + name, this::rubble);
+            case "bricks", "smooth_bricks" -> tile(BLOCK + name, this::bricks);
             default -> throw new IllegalArgumentException("Unknown finish " + kind);
         }
     }
@@ -127,231 +124,100 @@ public final class BuildingArt {
         return y == h - 1 || x == w - 1 ? -32 : x == 0 || y == 0 ? 20 : 0;
     }
 
+    // Keep the inclusions recognisable through a change of finish. Use tile-periodic bands so
+    // that the veins meet across blocks, even where a surface has no joint.
+    private int mineral(int x, int y, int color, int tone) {
+        int vein = (x + y + noise(x / 2, y / 2, 1)) & 15;
+        int grain = noise(x, y + 43, 24);
+        boolean smooth = kind.equals("smooth");
+        int relief = 0;
+        if (name.contains("granite") || name.contains("diorite")) {
+            relief = grain > 19 ? 33 : grain < -18 ? -27 : grain / 3;
+        } else if (name.contains("calcite") || name.contains("marble")) {
+            relief = switch (vein) {
+                case 0, 10 -> -26;
+                case 1, 11 -> -10;
+                case 5, 6, 7 -> 13;
+                default -> 3;
+            };
+        } else if (name.contains("obsidian")) {
+            // Irregular purple glassy facets on a very dark ground.
+            int stripe = (x + 2 * y + noise(x / 3, y / 3, 2)) & 7;
+            int shine = stripe < 2 ? 17 + grain / 3 : -4;
+            if (smooth) shine /= 2;
+            color = 0xff000000 | channel(color >> 16, shine / 2) << 16 |
+                    channel(color >> 8, shine / 3) << 8 | channel(color, shine);
+        } else if (name.contains("amethyst") || name.contains("fluix")) {
+            relief = (vein & 7) < 3 ? 13 : -9;
+            if (grain > 19) relief += 30;
+            if (grain < -18) relief -= 15;
+        } else if (name.contains("basalt") || name.contains("dripstone")) {
+            relief = noise(x, y / 6, 13) + noise(x / 2, 62, 10);
+        } else if (name.contains("deepslate") || name.contains("mars_stone")) {
+            relief = noise(x / 5, y, 11);
+        } else if (name.contains("prismarine")) {
+            relief = ((x - y + noise(x, y, 1)) & 3) == 0 ? 17 : -5;
+        } else if (name.equals("smooth_iron")) {
+            relief = noise(y, 75, 12);
+        } else if (name.endsWith("copper") || name.contains("diamond") || name.contains("gold")
+                || name.equals("smooth_emerald")) {
+            relief = vein < 4 ? 23 : vein > 10 ? -15 : 0;
+            if (name.endsWith("copper")) {
+                // Patina breaks up the reflection. Averaging the metal and oxide turns exposed copper beige.
+                int patch = noise(x / 2, y / 2, 8) + noise(x / 4, y / 4 + 36, 4) + grain / 5;
+                if (name.startsWith("exposed_")) {
+                    relief = relief * 4 / 5;
+                    color = patch > 4 ? 0xff84895c : patch < 0 ? 0xffb97969 : color;
+                } else if (name.startsWith("weathered_")) {
+                    relief = relief * 2 / 3;
+                    color = patch > 3 ? 0xff57a17b : patch < -5 ? 0xff898553 : color;
+                } else if (name.startsWith("oxidized_")) {
+                    relief /= 3;
+                    color = patch > 4 ? 0xff47aa96 : patch < -3 ? 0xff599a76 : color;
+                }
+            }
+        }
+        return shade(color, tone + (smooth ? relief / 2 : relief));
+    }
+
     private int stone(int x, int y, int color) {
-        int u = x, v = y;
-        if (kind.equals("cut")) {
-            u %= 8;
-            v %= 8;
-        }
-        int mottling = noise(x, y, 6) + noise(x / 2, y / 2, 6) + noise(x / 4, y / 4, 4);
-        if (name.contains("basalt") || name.contains("dripstone")) mottling += noise(x, y / 6, 10);
-        if (name.contains("deepslate")) mottling += noise(x / 5, y, 9);
-        if (name.contains("calcite") || name.contains("marble")) mottling -= ((x + y + noise(x, y, 1)) % 13 == 0 ? 14 : 0);
-        if (name.endsWith("ite") || name.contains("granite")) mottling += noise(x + 6, y, 10);
-        if (name.contains("amethyst") || name.contains("diamond") || name.contains("fluix") || name.contains("gold")) {
-            mottling += (x + y) % 11 < 3 ? 21 : -4;
-        }
+        int grain = noise(x, y, 6) + noise(x / 2, y / 2, 6) + noise(x / 4, y / 4, 4);
         int edge = switch (kind) {
             case "smooth" -> 0;
-            case "cut" -> bevel(u, v, 8, 8);
-            default -> bevel(u, v, 16, 16) - bevel(u - 1, v - 1, 14, 14) / 3;
+            case "cut" -> bevel(x % 8, y % 8, 8, 8);
+            default -> bevel(x, y, 16, 16) - bevel(x - 1, y - 1, 14, 14) / 3;
         };
-        return shade(color, edge + (kind.equals("smooth") ? mottling * 2 / 3 : mottling));
+        return mineral(x, y, color, edge + (kind.equals("smooth") ? grain * 2 / 3 : grain));
     }
 
-    private int overgrowth(int x, int y, int c, boolean seam) {
-        int patch = noise(x / 3, y / 3, 8) + noise((x + 1) / 2, (y + 1) / 2, 6) + noise(y, x, 5);
-        if (patch < (seam ? -2 : 6)) return c;
-        return shade(seam ? 0xff445931 : 0xff708641, noise(x, y, 22) + patch);
-    }
-
-    // The small deepslate tiles have their own bond, independent of the brick families.
-    private int mossyTiles(int x, int y, int color) {
-        int row = y / 4, col = (x + (row % 2) * 2) % 16;
-        boolean joint = y % 4 == 3 || col % 4 == 3;
-        int tone = joint ? -34 + noise(x, y, 6) : noise(col / 4, row, 12) + noise(x, y, 10) + (y % 4 == 0 ? 15 : 6);
-        return overgrowth(x, y, shade(color, tone), joint);
-    }
-
-    /** Dimensions include the single pixel of mortar on the right and below each brick. */
-    private enum Bond {
-        STONE(16, 8), SHORT(8, 8), SQUARE(8, 8), COURSES(8, 4), SMALL(4, 4), CLAY(8, 4);
-
-        final int width;
-        final int height;
-
-        Bond(int width, int height) {
-            this.width = width;
-            this.height = height;
+    // Only new brick faces need artwork. Polishing, cracks and moss use the actual parent sprite on reload.
+    private int bricks(int x, int y, int color) {
+        boolean quartz = name.endsWith("quartz_bricks");
+        int width = quartz ? 8 : 16;
+        int row = y / 8;
+        int col = (x + row * width / 2) & 15;
+        int u = col % width, v = y % 8;
+        boolean seam = u == width - 1 || v == 7;
+        int slope = noise(col / width + 20, row, 5);
+        int grain = noise(x, y, 7) + noise(x / 2 + 8, y / 2, 6) + noise(x / 4, y / 2 + 17, 5);
+        boolean lit = u == 0 || v == 0;
+        boolean dark = u == width - 2 || v == 6;
+        int tone = slope + grain;
+        if (seam) tone = (quartz ? -17 : -31) + grain / 2;
+        else if (quartz || kind.equals("smooth_bricks")) {
+            tone = slope / 2 + grain / 3 + (lit ? 9 : dark ? -4 : 3);
+        } else {
+            if (lit && dark) tone -= 2;
+            else if (lit) tone += grain < -5 ? 11 : 24;
+            else if (dark) tone -= grain > 5 ? 7 : 16;
+            else if (u == 1 || v == 1) tone += 6;
+            if (name.endsWith("ice_bricks") && ((x + y) & 7) < 2) tone += 20;
         }
-
-        static Bond of(String material) {
-            return switch (material) {
-                case "bricks" -> CLAY;
-                case "mud_bricks", "quartz_bricks" -> SHORT;
-                case "resin_bricks", "nether_bricks", "firebricks", "coke_oven_bricks" -> COURSES;
-                default -> {
-                    if (material.contains("square_")) yield SQUARE;
-                    if (material.contains("small_")) yield SMALL;
-                    if (material.endsWith("_quartz_bricks")) yield SHORT;
-                    yield STONE;
-                }
-            };
+        int c = seam ? shade(color, tone) : mineral(x, y, color, 5 * Math.round(tone / 5f));
+        if (name.equals("ice_bricks")) {
+            c = c & 0xffffff | (seam ? 0xcf000000 : (x + y) % 9 < 2 ? 0xb5000000 : 0x88000000);
         }
-
-        int offset(int row) {
-            if (this == SQUARE) return 0;
-            return ((row + (this == CLAY || this == COURSES ? 1 : 0)) & 1) * width / 2;
-        }
-    }
-
-    private final class Brickwork {
-        private final String intact = name.replaceFirst("^(mossy_|cracked_|chiseled_)", "");
-        private final boolean polished = intact.startsWith("polished_");
-        private final String material = intact.replaceFirst("^polished_", "");
-        private final Bond bond = Bond.of(material);
-        private final boolean smooth = material.startsWith("smooth_");
-        private final boolean ice = material.endsWith("ice_bricks");
-        private final boolean quartz = material.endsWith("quartz_bricks");
-        private final boolean flecked = material.equals("granite_bricks") || material.equals("diorite_bricks");
-        private final boolean gilded = material.contains("gilded");
-        private final boolean[] cracks = new boolean[256];
-
-        Brickwork() {
-            if (!kind.equals("cracked_bricks")) return;
-            // Start within a brick so the whole fracture cannot disappear into a vertical seam.
-            for (int row = 0; row < 16 / bond.height; row++) {
-                int step = noise(81, row, 4) < 0 ? -1 : 1;
-                int brick = Math.floorMod(noise(47, row, 47), 16 / bond.width);
-                int x = brick * bond.width + bond.width / 2 - 1 - bond.offset(row);
-                int y = row * bond.height;
-                if (bond.height == 4) {
-                    if (row == 2) continue;
-                    fracture(x, y);
-                    fracture(x + step, y + 1);
-                    fracture(x + step, y + 2);
-                    if (row == 1) fracture(x + 2 * step, y + 2);
-                } else {
-                    // A stepped split from the top edge and a shorter chip from the bed below.
-                    if (bond.width == 16) x += noise(58, row, 3);
-                    fracture(x, y);
-                    fracture(x, y + 1);
-                    fracture(x - step, y + 2);
-                    fracture(x - 2 * step, y + 2);
-                    fracture(x - 2 * step, y + 3);
-                    if (row == 0) {
-                        fracture(x - step, y + 4);
-                        fracture(x - step, y + 5);
-                        fracture(x + step, y + 1);
-                        fracture(x + 2 * step, y + 2);
-                    }
-                    int chip = x + 8;
-                    fracture(chip, y + 6);
-                    fracture(chip + step, y + 5);
-                    if (row == 1) fracture(chip + step, y + 4);
-                }
-            }
-        }
-
-        private void fracture(int x, int y) {
-            cracks[y * 16 + (x & 15)] = true;
-        }
-
-        private int paint(int x, int y, int color) {
-            int row = y / bond.height;
-            int col = (x + bond.offset(row)) & 15;
-            int u = col % bond.width, v = y % bond.height;
-            boolean seam = u == bond.width - 1 || v == bond.height - 1;
-            int slope = noise(col / bond.width + 20, row, 5);
-            int grain = noise(x, y, 7) + noise(x / 2 + 8, y / 2, 6) + noise(x / 4, y / 2 + 17, 5);
-            int c;
-            if (material.equals("prismarine_bricks")) {
-                // Fluted sea-green panels with a stepped inset along the upper edge.
-                int edge = Math.min(x, 15 - x);
-                int rim = Math.min(edge, y);
-                int flute = (edge + Math.max(0, 6 - y)) & 3;
-                seam = edge == 0 || y == 15;
-                int tone = seam ? -27 : rim == 1 ? 22 : rim == 2 ? -13 : flute == 0 ? -10 : flute * 5;
-                if (polished && rim == 1) tone += 14;
-                c = shade(color, tone + grain);
-            } else if (bond == Bond.CLAY) {
-                // Pale lime joints and warm fired faces, with a darker lower edge.
-                int fired = switch (v) {
-                    case 0 -> 0xffb2644e;
-                    case 1 -> 0xff9b513e;
-                    default -> 0xff854736;
-                };
-                if (u == 0) fired = shade(fired, 12);
-                if (u == 6) fired = shade(fired, -8);
-                c = seam ? shade(0xffa3867e, grain + slope * 2) :
-                        shade(fired, grain + slope * 2 + (polished ? (u == 0 || v == 0 ? 22 : 4) : 0));
-            } else {
-                c = masonry(x, y, color, u, v, seam, slope, grain);
-            }
-            if (kind.equals("chiseled_bricks")) {
-                // Continue the bed joints up to the frame of the central relief.
-                if (x == 0 || x == 15 || y == 0 || y == 15) return c;
-                return relief(x, y, color);
-            }
-            if (kind.equals("cracked_bricks") && !seam) {
-                if (cracks[y * 16 + x]) c = shade(c, (bond == Bond.CLAY ? -54 : -34) + noise(x, y, 8));
-                else if (cracks[y * 16 + ((x - 1) & 15)]) c = shade(c, 16);
-            }
-            if (kind.equals("mossy_bricks")) c = moss(x, y, c, seam);
-            if (material.equals("ice_bricks")) {
-                c = c & 0xffffff | (seam ? 0xcf000000 : (x + y) % 9 < 2 ? 0xb5000000 : 0x88000000);
-            }
-            return c;
-        }
-
-        private int masonry(int x, int y, int color, int u, int v, boolean seam, int slope, int grain) {
-            if (seam) {
-                if (gilded && (v == bond.height - 1 || v == 0)) return shade(0xffefb34f, grain);
-                if (material.equals("mud_bricks")) return shade(0xff63483e, grain);
-                if (material.equals("end_stone_bricks")) return shade(0xffbcb382, grain);
-                return shade(color, (quartz ? -17 : -31) + grain / 2);
-            }
-            boolean lit = u == 0 || v == 0;
-            boolean dark = u == bond.width - 2 || v == bond.height - 2;
-            int tone = slope + grain;
-            if (polished) {
-                // One continuous chamfer and a narrow secondary reflection on the inside.
-                tone = slope + grain * 3 / 4 + (lit ? 32 : dark ? -19 : u == 1 || v == 1 ? 11 : 1);
-            } else if (material.equals("mud_bricks")) {
-                tone += dark ? -14 : lit ? 3 : 1;
-                if (v == 1 || u == 1) tone += 10;
-                if (grain > 7) tone += 7;
-            } else if (quartz || smooth) {
-                tone = slope / 2 + grain / 3 + (lit ? 9 : dark ? -4 : 3);
-            } else {
-                if (lit && dark) tone -= 2;
-                else if (lit) tone += grain < -5 ? 11 : 24;
-                else if (dark) tone -= grain > 5 ? 7 : 16;
-                else if (u == 1 || v == 1) tone += 6;
-                if (flecked) tone += noise(x + 25, y, 16) + 4;
-                if (material.equals("calcite_bricks") && ((x + y + noise(x, y, 1)) & 7) < 2) tone -= 17;
-                if (material.equals("resin_bricks") && lit) tone += 16;
-                if (material.equals("deepslate_bricks")) tone += noise(x, y / 3, 9);
-                if (ice && ((x + y) & 7) < 2) tone += 20;
-            }
-            if (material.equals("mud_bricks")) color = 0xff8c684e;
-            if (material.equals("end_stone_bricks")) color = 0xffe3e8ab;
-            if (material.equals("resin_bricks")) color = 0xffda6119;
-            return shade(color, 5 * Math.round(tone / 5f));
-        }
-
-        private int moss(int x, int y, int c, boolean seam) {
-            // Periodic clusters along the bed joints. Fade the outer flecks into the stone.
-            int start = seed & 15;
-            int growth = 0;
-            for (int i = 0; i < 2; i++) {
-                int shift = i == 0 ? 0 : 8 + noise(17, 25, 3);
-                int dx = ((x - start - shift + 8) & 15) - 8;
-                int dy = ((y - i * 8 + 9) & 15) - 8;
-                int spread = Math.abs(dx + dy / 2) * 2 + Math.abs(dy) * 3;
-                int trail = Math.abs(dx - 2 + dy / 2) * 4 + Math.abs(dy - 3) * 2;
-                int patch = i == 0 ? Math.max(18 - spread, 15 - trail) : 14 - spread;
-                growth = Math.max(growth, patch);
-            }
-            growth += noise(x, y + 41, 5) + noise(x / 2, y / 2 + 23, 3);
-            if (seam) growth += 3;
-            if (growth < 9) return c;
-            int leaf = shade(seam ? 0xff485635 : 0xff647445, noise(x, y, 15) + noise(x / 2, y / 2, 8));
-            int weight = Math.min(8, growth - 6);
-            int rb = ((leaf & 0xff00ff) * weight + (c & 0xff00ff) * (8 - weight)) / 8;
-            int green = ((leaf & 0xff00) * weight + (c & 0xff00) * (8 - weight)) / 8;
-            return 0xff000000 | (rb & 0xff00ff) | (green & 0xff00);
-        }
+        return c;
     }
 
     private int rubble(int x, int y, int color) {
@@ -370,8 +236,7 @@ public final class BuildingArt {
             }
         }
         boolean seam = next - near <= 3;
-        int c = shade(color, (seam ? -39 : tone + 6) + noise(x, y, 8));
-        return kind.equals("mossy_cobbled") ? overgrowth(x, y, c, seam) : c;
+        return seam ? shade(color, -39 + noise(x, y, 8)) : mineral(x, y, color, tone + 6 + noise(x, y, 8));
     }
 
     // Each base-32 digit is one five-pixel half-row, mirrored around the vertical center.
@@ -380,7 +245,6 @@ public final class BuildingArt {
             case "ae2_sky_stone_block" -> "0h974f7910"; // meteor
             case "amethyst" -> "013532libu"; // geode
             case "andesite" -> "01356adfvg"; // ridge
-            case "bricks" -> "0f8nhnnv10"; // kiln
             case "calcite" -> "09ld3779i0"; // blossom
             case "chimestone" -> "013744ce31"; // bell
             case "corporea_block" -> "0r9f2179r0"; // network
@@ -394,7 +258,6 @@ public final class BuildingArt {
             case "gloomstone" -> "0ggsml3510";
             case "granite" -> "017dhnlhf0"; // spiral shell
             case "mars_stone" -> "01375jfgb0";
-            case "mud_bricks" -> "019d371910"; // reeds
             case "obsidian" -> "0fvhhhlvv0";
             case "packed_ice" -> "19la5v5al9"; // snowflake
             case "prismarine" -> "0148jlp651"; // guardian eye

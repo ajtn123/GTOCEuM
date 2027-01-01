@@ -7,6 +7,7 @@ import com.gregtechceu.gtceu.api.item.TagPrefixItem;
 import com.gregtechceu.gtceu.client.color.GTItemTints;
 import dev.gtoceum.core.client.CoreClientEvents;
 import dev.gtoceum.core.common.building.BuildingBlocks;
+import dev.gtoceum.core.common.building.BuildingFamily.Form;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
@@ -14,6 +15,7 @@ import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.item.MissingItemModel;
 import net.minecraft.client.renderer.texture.SpriteContents;
+import net.minecraft.client.renderer.texture.atlas.SpriteSource;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
@@ -22,6 +24,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.data.AtlasIds;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -41,6 +44,8 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Set;
@@ -64,10 +69,16 @@ public final class BuildingModelsTest {
         var parts = new ArrayList<BlockStateModelPart>();
         Set<BlockStateModelPart> checked = Collections.newSetFromMap(new IdentityHashMap<>());
         int states = 0, items = 0, tints = 0;
+        checkMasonry(mc);
         checkGlassPlates();
         checkChromatic(mc, random);
         for (var entry : BuildingBlocks.entries()) {
             var id = entry.id();
+            String[] faces = switch (entry.form()) {
+                case BLOCK, STAIRS, SLAB, VERTICAL_SLAB, QUARTER_SLAB, WALL ->
+                        entry.family().surface().contains(",") ? entry.family().surface().split(",") : null;
+                default -> null;
+            };
             boolean checkTread = switch (id.getPath()) {
                 case "stone_quarter_slab", "glass_quarter_slab", "raw_iron_quarter_slab" -> true;
                 default -> false;
@@ -98,9 +109,9 @@ public final class BuildingModelsTest {
                 if (checkTread) checkTread(state, parts);
                 for (var part : parts) {
                     if (!checked.add(part)) continue;
-                    for (var quad : part.getQuads(null)) checkQuad(quad, id.toString());
+                    for (var quad : part.getQuads(null)) checkQuad(quad, id.toString(), faces, state);
                     for (var side : Direction.values()) {
-                        for (var quad : part.getQuads(side)) checkQuad(quad, id.toString());
+                        for (var quad : part.getQuads(side)) checkQuad(quad, id.toString(), faces, state);
                     }
                 }
                 states++;
@@ -123,6 +134,59 @@ public final class BuildingModelsTest {
             throw new AssertionError("Missing inventory texture for " + id);
         }
         return particle.sprite().contents();
+    }
+
+    /** Compare the actual atlas pixels, including polished parents, caps and animated frames. */
+    private static void checkMasonry(Minecraft mc) {
+        var atlas = mc.getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS);
+        var surfaces = new HashMap<Identifier, String[]>();
+        var checked = new HashSet<Identifier>();
+        for (var entry : BuildingBlocks.entries()) {
+            var family = entry.family();
+            if (entry.form() != Form.BLOCK) {
+                if (!family.forms().contains(Form.BLOCK)) {
+                    surfaces.computeIfAbsent(family.source(), key -> family.surface().split(","));
+                }
+                continue;
+            }
+            String[] targets = family.surface().split(",");
+            surfaces.put(entry.id(), targets);
+            String name = family.name();
+            if (!targets[0].startsWith("gtoceum_core:block/building/")) continue;
+            boolean weathered = name.startsWith("cracked_") || name.startsWith("mossy_");
+            for (int i = 0; i < targets.length; i++) {
+                var id = Identifier.parse(targets[i]);
+                if (mc.getResourceManager().getResource(SpriteSource.TEXTURE_ID_CONVERTER.idToFile(id)).isPresent()) continue;
+                if (!checked.add(id)) continue;
+                String[] originals = surfaces.get(family.source());
+                if (originals == null || originals.length != targets.length) throw new AssertionError("Missing faces " + name);
+                var base = atlas.getSprite(Identifier.parse(originals[i])).contents();
+                var result = atlas.getSprite(id).contents();
+                var before = base.getOriginalImage();
+                var after = result.getOriginalImage();
+                if (!id.equals(result.name()) || before.getWidth() != after.getWidth() || before.getHeight() != after.getHeight()
+                        || base.width() != result.width() || base.height() != result.height()
+                        || !base.getUniqueFrames().equals(result.getUniqueFrames())) {
+                    throw new AssertionError("Mismatched masonry sprite " + id + " on " + base.name());
+                }
+                int changed = 0;
+                for (int y = 0; y < before.getHeight(); y++) {
+                    for (int x = 0; x < before.getWidth(); x++) {
+                        int a = before.getPixel(x, y), b = after.getPixel(x, y);
+                        if (ARGB.alpha(a) != ARGB.alpha(b)) throw new AssertionError("Opacity changed " + id);
+                        if (name.startsWith("mossy_") && ARGB.blue(b) > Math.max(115, ARGB.blue(a))) {
+                            throw new AssertionError("Moss color overflow " + id);
+                        }
+                        if (a != b) changed++;
+                    }
+                }
+                if (changed == 0 || (weathered && changed * 2 > before.getWidth() * before.getHeight())) {
+                    throw new AssertionError("Unexpected coverage on " + id + ", changed pixels " + changed);
+                }
+            }
+        }
+        if (checked.isEmpty()) throw new AssertionError("No masonry sprites found");
+        GtoceumCore.LOGGER.info("Verified {} masonry sprites and their parent textures", checked.size());
     }
 
     private static void checkGlassPlates() {
@@ -154,7 +218,7 @@ public final class BuildingModelsTest {
                 .collectParts(BlockAndTintGetter.EMPTY, BlockPos.ZERO, state, random, parts);
         for (var face : Direction.values()) {
             var quad = parts.getFirst().getQuads(face).getFirst();
-            checkQuad(quad, "gtoceum_core:chromatic_glass_block");
+            checkQuad(quad, "gtoceum_core:chromatic_glass_block", null, state);
         }
         int count = 0;
         for (var item : BuiltInRegistries.ITEM) {
@@ -230,11 +294,23 @@ public final class BuildingModelsTest {
         }
     }
 
-    private static void checkQuad(BakedQuad quad, String id) {
+    private static void checkQuad(BakedQuad quad, String id, String[] faces, BlockState state) {
         var material = quad.materialInfo();
         var sprite = material.sprite().contents().name().toString();
         if (sprite.equals("minecraft:missingno")) {
             throw new AssertionError("Missing face texture for " + id);
+        }
+        if (faces != null) {
+            // The vanilla stair blockstate flips the entire model for the upper half.
+            boolean flipped = state.hasProperty(StairBlock.HALF) && state.getValue(StairBlock.HALF) == Half.TOP;
+            String expected = switch (quad.direction()) {
+                case UP -> faces[flipped ? 2 : 1];
+                case DOWN -> faces[flipped ? 1 : 2];
+                default -> faces[0];
+            };
+            if (!sprite.equals(expected)) {
+                throw new AssertionError(state + " " + quad.direction() + " expected " + expected + ", got " + sprite);
+            }
         }
         if (id.startsWith("gtoceum_core:chromatic_glass_")) {
             checkAnimated(material.sprite().contents(), "block/chromatic_glass");

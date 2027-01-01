@@ -236,13 +236,26 @@ has the block tag for connections, without the fuel item tag.
 on each client resource reload. The sprite field accepts one ID, a comma-separated side/top/bottom triple, or
 `material` for a GT material's layers and tints. Core uses Minecraft and mod sprites where possible.
 
-[BuildingArt](../core/src/artwork/java/dev/gtoceum/artwork/BuildingArt.java) draws the other sprites
+[BuildingArt](../core/src/artwork/java/dev/gtoceum/artwork/BuildingArt.java) draws new base surfaces
 from the [finish palettes](../core/src/artwork/finishes.tsv) during `generateBuildingArt`. The RGB
 swatches describe the material in the first frame. Waxed copper uses the corresponding unwaxed sprite.
 Stripped logs use a separate end grain. Six-sided stripped wood uses just the side grain.
 
-To override these in Pastoral Compat, put PNGs under `assets/gtoceum_core/textures/`. Use
-`block/building/<stem>.png` for a finish, `block/building/<stem>_top.png` for log ends and
+[MasonrySprites](../core/src/main/java/dev/gtoceum/core/client/building/MasonrySprites.java) composes
+cracked and mossy finishes, polished bricks, chiseled bricks and chiseled mud bricks when the client
+reloads the block atlas. Each shape samples the same finished sprite. The client reads the source block's
+actual face textures, including separate caps, and keeps their resolution, alpha and animation. It
+polishes the parent first for a weathered polished brick. An explicit replacement PNG takes precedence
+at either step.
+
+For a new masonry finish, put the parent family first in `families.tsv`. Set the source to its block ID
+and give the new family one sprite ID per parent face slot. Reuse the same ID for matching caps.
+Use the `cracked_` or `mossy_` prefix, or `polished_` with a name ending in `brick` or `bricks`.
+Leave these derived sprites out of `finishes.tsv`. The Core JAR contains only the recipes for
+compositing them, so Minecraft and mod artwork stays in its original resource pack.
+
+To override these in a resource pack, put PNGs under `assets/gtoceum_core/textures/`. Use
+`block/building/<stem>.png` for a finish, `_top.png` and `_bottom.png` for distinct end faces and
 `block/building/<wood>_door_top.png`, `_door_bottom.png` and `_trapdoor.png` for woodwork.
 Icons use `item/<item_id>.png`. Sign boards use `entity/signs/<wood>.png` and
 `entity/signs/hanging/<wood>.png`. The hanging sign editor uses `gui/hanging_signs/<wood>.png`.
@@ -264,7 +277,7 @@ animation in the atlases lets placed blocks change color without rebuilding chun
 
 Add each family name to `localization/mit/{en_us,zh_cn}/building.yaml` and run `port-lang`. Run
 `verify-core building_blocks` for the Core dependencies and `verify-pack --reuse` for the staged pack.
-To check block states, inventory models and material colors without opening a world, run
+To check block states, face assignments, inventory models, material colors and masonry pixels without opening a world, run
 `runClient -Pgame_run_root=<staged pack directory> -Pverify_building=true` through the development script.
 The test logs its counts and closes the client.
 
