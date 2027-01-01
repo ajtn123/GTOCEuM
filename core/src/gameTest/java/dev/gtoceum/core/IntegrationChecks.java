@@ -2,11 +2,24 @@
 package dev.gtoceum.core;
 
 import brachy.modularui.widgets.slot.ModularSlot;
+import com.gregtechceu.gtceu.api.block.MetaMachineBlock;
+import com.gregtechceu.gtceu.api.block.OreBlock;
+import com.gregtechceu.gtceu.api.block.PipeBlock;
 import com.gregtechceu.gtceu.api.transfer.item.CustomItemStackHandler;
+import dev.ftb.mods.ftbultimine.api.FTBUltimineTags;
+import dev.ftb.mods.ftbultimine.shape.BlockMatchers;
 import dev.ftb.mods.ftbultimine.shape.ShapeRegistry;
+import dev.gtoceum.core.common.building.BuildingBlocks;
 import net.blay09.mods.inventoryessentials.InventoryOperations;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.fml.ModList;
+
+import java.util.List;
+import java.util.TreeMap;
 
 final class IntegrationChecks {
     static void inventory(GameTestHelper helper) {
@@ -78,10 +91,7 @@ final class IntegrationChecks {
         helper.assertTrue(context.maxBlocks() == 16, "Ultimine vanilla tool limit");
         if (net.neoforged.fml.ModList.get().isLoaded("apotheosis"))
             dev.gtoceum.core.integration.apotheosis.MiningTest.check(helper, player, context, origin);
-        var cable = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
-                net.minecraft.resources.Identifier.parse("ftbultimine:excluded_blocks"));
-        helper.assertTrue(appeng.core.definitions.AEBlocks.CABLE_BUS.block().defaultBlockState().is(cable),
-                "Ultimine must exclude cable buses");
+        equipment(helper);
         var registry = ShapeRegistry.getInstance(false);
         boolean shapeless = false;
         for (int i = 0; i < registry.shapeCount(); i++) {
@@ -90,5 +100,44 @@ final class IntegrationChecks {
             if (name.toString().equals("ftbultimine:shapeless")) shapeless = true;
         }
         helper.assertTrue(shapeless, "Keep FTB Ultimine's connected shapeless mode");
+    }
+
+    private static void equipment(GameTestHelper helper) {
+        var excluded = FTBUltimineTags.Blocks.EXCLUDED_BLOCKS;
+        var counts = new TreeMap<String, Integer>();
+        var stone = Blocks.STONE.defaultBlockState();
+        for (var entry : BuiltInRegistries.BLOCK.entrySet()) {
+            var id = entry.getKey().identifier();
+            var block = entry.getValue();
+            var state = block.defaultBlockState();
+            if (block instanceof MetaMachineBlock || block instanceof PipeBlock<?, ?, ?>)
+                helper.assertTrue(state.is(excluded), "Unprotected machine or pipe " + id);
+            if (block instanceof OreBlock)
+                helper.assertTrue(!state.is(excluded), "Ultimine blocked ore " + id);
+            if (!state.is(excluded)) continue;
+            counts.merge(id.getNamespace(), 1, Integer::sum);
+            helper.assertTrue(!BlockMatchers.MATCH_BY_BLOCK.check(state, state)
+                    && !BlockMatchers.MATCH_BY_TAGS_SHAPELESS.check(state, state)
+                    && !BlockMatchers.MATCH_BY_TAGS_SHAPED.check(stone, state), "Ultimine selected " + id);
+        }
+        for (var key : List.of("gtceu:lv_assembler", "gtceu:tin_single_cable", "gtceu:copper_small_fluid_pipe",
+                "gtceu:normal_laser_pipe", "gregtech_chemistry:advanced_catalyst_hatch", "ae2:cable_bus", "ae2:drive",
+                "ae2:controller", "extendedae:ex_interface", "merequester:requester", "gtoceum_core:me_disk_box")) {
+            var id = Identifier.parse(key);
+            if (!ModList.get().isLoaded(id.getNamespace()) || (key.endsWith(":me_disk_box") && !GtoceumCore.hasAE2Fork())) continue;
+            var state = BuiltInRegistries.BLOCK.getOptional(id).orElseThrow().defaultBlockState();
+            helper.assertTrue(state.is(excluded), "Missing Ultimine protection for " + key);
+        }
+        for (var key : List.of("gtceu:bronze_machine_casing", "gtceu:aluminium_block", "gtceu:copper_ore",
+                "ae2:quartz_block", "ae2:sky_stone_block", "ae2:fluix_block")) {
+            var id = Identifier.parse(key);
+            if (!ModList.get().isLoaded(id.getNamespace())) continue;
+            var state = BuiltInRegistries.BLOCK.getOptional(id).orElseThrow().defaultBlockState();
+            helper.assertTrue(BlockMatchers.MATCH_BY_BLOCK.check(state, state), "Ultimine blocked " + key);
+        }
+        for (var entry : BuildingBlocks.entries()) {
+            helper.assertTrue(!entry.block().defaultBlockState().is(excluded), "Ultimine blocked building " + entry.id());
+        }
+        GtoceumCore.LOGGER.info("Ultimine excluded equipment by namespace {}", counts);
     }
 }

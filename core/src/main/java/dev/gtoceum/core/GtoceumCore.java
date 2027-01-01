@@ -48,6 +48,7 @@ public final class GtoceumCore {
         dev.gtoceum.core.api.mining.PhysicalMining.register(modBus);
         WirelessGrid.register(modBus);
         dev.gtoceum.core.common.GrassFiber.register(modBus);
+        if (net.neoforged.fml.ModList.get().isLoaded("ftbultimine")) modBus.addListener(UltimineEquipment::add);
         if (net.neoforged.fml.ModList.get().isLoaded("openpartiesandclaims")) {
             ClaimSpawnProtection.register();
         }
