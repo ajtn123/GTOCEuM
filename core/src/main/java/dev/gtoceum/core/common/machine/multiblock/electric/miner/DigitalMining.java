@@ -13,7 +13,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
 /** Both sizes take an actual configured GregTech item filter. Empty hand plus sneak retrieves it. */
 public interface DigitalMining extends IMiner {
@@ -35,9 +34,9 @@ public interface DigitalMining extends IMiner {
         if (!acceptsFluid(state)) return false;
         var bucket = new FluidStack(state.getFluidState().getType(), 1000);
         boolean harvest = fluidMode() == HARVEST;
-        if (harvest && harvested().fillInternal(bucket, FluidAction.SIMULATE) != 1000) return false;
+        if (harvest && harvested().fillInternal(bucket, true) != 1000) return false;
         if (!level.setBlockAndUpdate(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState())) return false;
-        if (harvest) harvested().fillInternal(bucket, FluidAction.EXECUTE);
+        if (harvest) harvested().fillInternal(bucket, false);
         return true;
     }
 

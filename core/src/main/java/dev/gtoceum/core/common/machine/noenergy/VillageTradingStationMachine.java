@@ -161,25 +161,21 @@ public final class VillageTradingStationMachine extends MetaMachine implements I
         var payment = Flow.row().coverChildren();
         var products = Flow.row().coverChildren();
         for (int i = 0; i < 9; i++) {
-            people.child(person(i));
+            people.child(new ItemSlot().slot(villagerSlot(i)));
             choices.child(selector(i));
             payment.child(new ItemSlot().slot(new ModularSlot(input.storage, i)));
             products.child(new ItemSlot().slot(new ModularSlot(output.storage, i).accessibility(false, true)));
         }
         grid.child(people).child(choices).child(payment).child(products);
-        grid.child(Flow.row().coverChildren().child(person(UPGRADE)).child(selector(UPGRADE))
+        grid.child(Flow.row().coverChildren().child(new ItemSlot().slot(villagerSlot(UPGRADE))).child(selector(UPGRADE))
                 .child(new ItemSlot().slot(new ModularSlot(upgrades.storage, 0)))
                 .child(Text.lang("gtoceum_core.trading.boost").asWidget().width(90).verticalCenter())
                 .child(new ItemSlot().slot(new ModularSlot(upgrades.storage, 1))));
         main.child(grid);
     }
 
-    private ItemSlot person(int slot) {
-        return new ItemSlot().slot(new ModularSlot(villagers.storage, slot) {
-            @Override public boolean mayPickup(net.minecraft.world.entity.player.Player player) {
-                return selected[slot] == 0 && super.mayPickup(player);
-            }
-        });
+    public ModularSlot villagerSlot(int slot) {
+        return new ModularSlot(villagers.storage, slot).pickupWhen(player -> selected[slot] == 0);
     }
 
     private TextFieldWidget selector(int slot) {

@@ -28,8 +28,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.neoforged.neoforge.fluids.FluidStack;
 
-import static net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE;
-
 /** Exercise the live tick scheduler, including hatch auto-IO and optical allocation reset. */
 public final class OpticalGridTest {
     private static final int LOAD_TICKS = Boolean.parseBoolean(System.getenv("GTO_NETWORK_SOAK")) ? 12000 : 400;
@@ -317,7 +315,7 @@ public final class OpticalGridTest {
                 pump(helper, blender, mixer, GTOMaterials.CoolantLiquid.getFluid(250));
                 var batch = FluidTransfers.drain(mixer.exportFluids, GTMaterials.PCBCoolant.getFluid(1000), true);
                 if (!batch.isEmpty()) {
-                    int accepted = tank.tank.fillInternal(batch, EXECUTE);
+                    int accepted = tank.tank.fillInternal(batch, false);
                     if (accepted > 0) helper.assertTrue(FluidTransfers.drain(mixer.exportFluids, batch.copyWithAmount(accepted), false)
                             .getAmount() == accepted, "Coolant transfer mismatch");
                     produced += accepted;

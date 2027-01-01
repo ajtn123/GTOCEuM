@@ -107,6 +107,11 @@ public final class ArrayTest {
                     "Pipes must see the installed macerators");
             try (var tx = Transaction.openRoot()) {
                 helper.assertTrue(port.extract(0, macerator, 2, tx) == 2, "Simulated machine removal");
+                try (var nested = Transaction.open(tx)) {
+                    helper.assertTrue(port.insert(0, macerator, 1, nested) == 1 && port.getAmountAsLong(0) == 3,
+                            "Nested insertion must see the pending removal");
+                }
+                helper.assertTrue(port.getAmountAsLong(0) == 2, "Aborting the inner transfer changed the outer one");
             }
             helper.assertTrue(port.getAmountAsLong(0) == 4 && array.getParallelLimit() == 4,
                     "Rolled-back removal lost machines");

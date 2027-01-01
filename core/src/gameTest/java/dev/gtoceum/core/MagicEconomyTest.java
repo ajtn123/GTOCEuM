@@ -52,6 +52,15 @@ final class MagicEconomyTest {
         VillagerData.applyToItem(stack, person);
         station.villagers.setStackInSlot(0, stack);
         station.input.setStackInSlot(0, new ItemStack(Items.EMERALD, 4));
+        var player = net.neoforged.neoforge.common.util.FakePlayerFactory.get(level,
+                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "MagicTester"));
+        var slot = station.villagerSlot(0);
+        h.assertTrue(slot.mayPickup(player), "A villager without a trade should be removable");
+        station.select(0, 1);
+        h.assertFalse(slot.mayPickup(player), "Selecting a trade must lock its villager");
+        station.select(0, 0);
+        h.assertTrue(slot.mayPickup(player), "Clearing the trade must unlock the same slot");
+        h.assertFalse(slot.canTake(false).mayPickup(player), "The trade condition must respect slot permissions");
         station.select(0, 1);
         station.process(false);
         h.assertTrue(station.input.getStackInSlot(0).getCount() == 4, "Missing second payment");
@@ -75,8 +84,6 @@ final class MagicEconomyTest {
         h.assertTrue(updated.getMaxUses() == 3 && updated.getUses() == 1 && station.upgrades.isEmpty(), "Offer upgrade");
         level.setBlockAndUpdate(pos, MagicPorts.EXP_OBELISK.getBlock().defaultBlockState());
         var obelisk = (dev.gtoceum.core.common.machine.mana.ExperienceObelisk) MetaMachine.getMachine(level, pos);
-        var player = net.neoforged.neoforge.common.util.FakePlayerFactory.get(level,
-                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "MagicTester"));
         player.setExperienceLevels(17);
         player.setExperiencePoints(3);
         obelisk.transfer(player, 1, true, true);
@@ -89,8 +96,7 @@ final class MagicEconomyTest {
         var access = (dev.gtoceum.core.mixin.ExperienceOrbAccessor) orb;
         access.gtoceum$count(3);
         obelisk.tank.fillInternal(new net.neoforged.neoforge.fluids.FluidStack(
-                dev.gtoceum.core.common.data.GTOFluids.XP_JUICE.getFluid(), Integer.MAX_VALUE - 121),
-                net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+                dev.gtoceum.core.common.data.GTOFluids.XP_JUICE.getFluid(), Integer.MAX_VALUE - 121), false);
         obelisk.absorb(orb);
         h.assertTrue(access.gtoceum$count() == 1 && !orb.isRemoved() &&
                 obelisk.tank.getFluidInTank(0).getAmount() == Integer.MAX_VALUE - 1, "Partial merged orb intake");

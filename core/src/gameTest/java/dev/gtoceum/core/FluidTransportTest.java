@@ -47,8 +47,6 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 import java.util.ArrayList;
 import java.util.List;
 
-import static net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE;
-
 /** The 7 × 11 × 7 room holds the rig at y=1..7 and a single-channel transport line at y=9. */
 final class FluidTransportTest {
     private FluidTransportTest() {}
@@ -138,7 +136,7 @@ final class FluidTransportTest {
         var received = new ArrayList<FluidStack>();
         for (int i = 0; i < samples.size(); i++) {
             var sample = samples.get(i);
-            h.assertTrue(source.tank.fillInternal(sample.copy(), EXECUTE) == sample.getAmount(), "Load " + sample);
+            h.assertTrue(source.tank.fillInternal(sample.copy(), false) == sample.getAmount(), "Load " + sample);
             source.tank.exportToNearby(Direction.EAST);
             h.assertTrue(source.tank.isEmpty(), "Export hatch did not empty for " + sample);
             exact(h, sample, pipe.getTankList().getFluidInTank(0), "pipe inlet");
@@ -146,7 +144,7 @@ final class FluidTransportTest {
                 // Leave the previous lot in the receiving hatch. Even two potions with the same fluid must wait.
                 pump(pipe);
                 exact(h, sample, pipe.getTankList().getFluidInTank(0), "blocked pipe");
-                var previous = sink.tank.drainInternal(Integer.MAX_VALUE, EXECUTE);
+                var previous = sink.tank.drainInternal(Integer.MAX_VALUE, false);
                 exact(h, samples.get(i - 1), previous, "occupied hatch");
                 received.add(previous);
             }
@@ -154,7 +152,7 @@ final class FluidTransportTest {
             h.assertTrue(pipe.getTankList().getFluidInTank(0).isEmpty(), "Pipe held " + sample + " after release");
             exact(h, sample, sink.tank.getFluidInTank(0), "import hatch");
         }
-        received.add(sink.tank.drainInternal(Integer.MAX_VALUE, EXECUTE));
+        received.add(sink.tank.drainInternal(Integer.MAX_VALUE, false));
         h.assertTrue(sink.tank.isEmpty(), "Import hatch did not empty");
         if (ModList.get().isLoaded("ae2")) Cell.roundTrip(h, received);
         for (int i = 0; i < received.size(); i++) {

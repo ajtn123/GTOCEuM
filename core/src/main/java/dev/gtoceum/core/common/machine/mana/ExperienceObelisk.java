@@ -39,7 +39,6 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
-import static net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE;
 
 public final class ExperienceObelisk extends MetaMachine implements IMuiMachine {
     private static final int UNIT = 20;
@@ -62,7 +61,7 @@ public final class ExperienceObelisk extends MetaMachine implements IMuiMachine 
     private int stored() { return tank.getFluidInTank(0).getAmount(); }
     private int room() { return (Integer.MAX_VALUE - stored()) / UNIT; }
     private void fill(int amount) {
-        tank.fillInternal(new FluidStack(GTOFluids.XP_JUICE.getFluid(), amount), EXECUTE);
+        tank.fillInternal(new FluidStack(GTOFluids.XP_JUICE.getFluid(), amount), false);
     }
 
     public void absorb(ExperienceOrb orb) {
@@ -95,7 +94,7 @@ public final class ExperienceObelisk extends MetaMachine implements IMuiMachine 
                 : Math.min(stored() / UNIT, Integer.MAX_VALUE - current));
         if (moved <= 0) return;
         if (deposit) fill(moved * UNIT);
-        else tank.drainInternal(moved * UNIT, EXECUTE);
+        else tank.drainInternal(moved * UNIT, false);
         long target = current + (deposit ? -moved : moved);
         int lo = 0, hi = 22000;
         while (lo + 1 < hi) {
@@ -116,7 +115,7 @@ public final class ExperienceObelisk extends MetaMachine implements IMuiMachine 
             if (perPoint <= 0) continue;
             int repaired = (int) Math.min(stack.getDamageValue(), (long) stored() * perPoint / UNIT);
             if (repaired <= 0) continue;
-            tank.drainInternal((int) (((long) repaired * UNIT + perPoint - 1) / perPoint), EXECUTE);
+            tank.drainInternal((int) (((long) repaired * UNIT + perPoint - 1) / perPoint), false);
             stack.setDamageValue(stack.getDamageValue() - repaired);
         }
     }

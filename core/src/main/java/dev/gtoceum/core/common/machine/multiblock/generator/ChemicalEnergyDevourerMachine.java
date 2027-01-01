@@ -27,7 +27,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 public final class ChemicalEnergyDevourerMachine extends ElectricMultiblockMachine implements IOwnRecipeModifier {
     @SaveField
@@ -52,12 +51,11 @@ public final class ChemicalEnergyDevourerMachine extends ElectricMultiblockMachi
         super.onUnload();
     }
 
-    @SuppressWarnings("removal")
     private void collectAir() {
         if (getOffsetTimer() % 20 != 0 || !isFormed() || !isWorkingEnabled() ||
                 !(getLevel() instanceof ServerLevel level) || obstructed()) return;
         var air = AirIntake.air(level);
-        if (air != null) intake.fillInternal(new FluidStack(air, 64000), IFluidHandler.FluidAction.EXECUTE);
+        if (air != null) intake.fillInternal(new FluidStack(air, 64000), false);
     }
 
     private boolean obstructed() {

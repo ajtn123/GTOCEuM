@@ -95,7 +95,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
@@ -508,8 +507,8 @@ public final class MachinePortTest {
         var water = (FluidHatchPartMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(waterPos));
         var supply = new FluidStack(Fluids.WATER, 129_000);
         helper.assertTrue(FluidTransfers.fill(water.tank, supply) == 128_000
-                && water.tank.drainInternal(supply, IFluidHandler.FluidAction.EXECUTE).getAmount() == 128_000
-                && water.tank.drainInternal(supply, IFluidHandler.FluidAction.EXECUTE).isEmpty(),
+                && water.tank.drainInternal(supply, false).getAmount() == 128_000
+                && water.tank.drainInternal(supply, false).isEmpty(),
                 "EV input must supply only the water inserted");
 
         BlockPos steamPos = new BlockPos(4, 2, 1);
@@ -1260,13 +1259,12 @@ public final class MachinePortTest {
             tank.getEnergyContainer().changeEnergy(tank.getEnergyContainer().getEnergyCapacity());
             logic.serverTick();
         }
-        var simulate = IFluidHandler.FluidAction.SIMULATE;
         int produced = tank.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
                 .map(FluidHatchPartMachine.class::cast).filter(h -> h.tank.getHandlerIO() == IO.OUT)
-                .mapToInt(h -> h.tank.drain(GTOMaterials.RheniumSulfuricSolution.getFluid(60000), simulate).getAmount())
+                .mapToInt(h -> h.tank.drain(GTOMaterials.RheniumSulfuricSolution.getFluid(60000), true).getAmount())
                 .sum();
         helper.assertTrue(produced == 30000 &&
-                feed.drainInternal(GTMaterials.Water.getFluid(2501), simulate).getAmount() == 1,
+                feed.drainInternal(GTMaterials.Water.getFluid(2501), true).getAmount() == 1,
                 "Expected 30000 mB and one excess mB, got " + produced + " feed " + feed.getContents() +
                         " status " + logic.getStatus() + " " + logic.getBestFailureReason());
     }

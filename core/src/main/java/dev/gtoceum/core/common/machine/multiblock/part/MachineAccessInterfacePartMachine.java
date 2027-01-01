@@ -7,18 +7,21 @@ package dev.gtoceum.core.common.machine.multiblock.part;
 
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
+import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.part.TieredPartMachine;
+import com.gregtechceu.gtceu.common.machine.trait.ItemHandlerProxyTrait;
 import com.gregtechceu.gtceu.utils.ExtendedUseOnContext;
 import dev.gtoceum.core.common.machine.multiblock.electric.processing.ProcessingArrayMachine;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import org.jetbrains.annotations.Nullable;
 
 public final class MachineAccessInterfacePartMachine extends TieredPartMachine {
-    public MachineAccessInterfacePartMachine(BlockEntityCreationInfo info) { super(info, GTValues.IV); }
+    public MachineAccessInterfacePartMachine(BlockEntityCreationInfo info) {
+        super(info, GTValues.IV);
+        attachTrait(new MachineSlot());
+    }
 
     @Override public boolean canShared(MultiblockControllerMachine controller, String name) { return false; }
 
@@ -29,7 +32,9 @@ public final class MachineAccessInterfacePartMachine extends TieredPartMachine {
     }
 
     // Pipes can retain the capability after a repair. Always resolve the current controller.
-    private final IItemHandlerModifiable access = new IItemHandlerModifiable() {
+    private final class MachineSlot extends ItemHandlerProxyTrait {
+        MachineSlot() { super(IO.BOTH); }
+
         @Override public int getSlots() { return 1; }
 
         @Override public int getSlotLimit(int slot) {
@@ -72,11 +77,16 @@ public final class MachineAccessInterfacePartMachine extends TieredPartMachine {
             if (!simulate && !result.isEmpty()) owner.setMachines(old);
             return result;
         }
-    };
 
-    @Override public IItemHandlerModifiable getItemHandlerCap(@Nullable Direction side, boolean useCoverCapability) {
-        var cover = side != null && useCoverCapability ? getCoverContainer().getCoverAtSide(side) : null;
-        return cover == null ? access : cover.getItemHandlerCap(access);
+        @Override public boolean isEmpty() { return getStackInSlot(0).isEmpty(); }
+
+        @Override public ItemStack insertItemInternal(int slot, ItemStack stack, boolean simulate) {
+            return insertItem(slot, stack, simulate);
+        }
+
+        @Override public ItemStack extractItemInternal(int slot, int amount, boolean simulate) {
+            return extractItem(slot, amount, simulate);
+        }
     }
 
     @Override public InteractionResult onUse(ExtendedUseOnContext context) {

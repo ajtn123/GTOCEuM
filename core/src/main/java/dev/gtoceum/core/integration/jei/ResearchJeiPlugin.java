@@ -17,16 +17,13 @@ import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
-import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.gui.placement.VerticalAlignment;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.category.IRecipeCategory;
-import mezz.jei.api.recipe.transfer.IRecipeTransferError;
-import mezz.jei.api.recipe.transfer.IRecipeTransferHandler;
-import mezz.jei.api.recipe.transfer.IRecipeTransferHandlerHelper;
+import mezz.jei.api.recipe.transfer.IRecipeTransferInfo;
 import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
@@ -38,8 +35,8 @@ import mezz.jei.api.ingredients.subtypes.UidContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
@@ -92,19 +89,18 @@ public final class ResearchJeiPlugin implements IModPlugin {
     }
 
     @Override public void registerRecipeTransferHandlers(IRecipeTransferRegistration registry) {
-        registry.addRecipeTransferHandler(new GuideOnly(registry.getTransferHelper()), TYPE);
+        registry.addRecipeTransferHandler(new GuideOnly());
     }
 
     /** Override AE2's universal processing transfer. A scan unlocks a recipe, it never produces that item. */
-    private record GuideOnly(IRecipeTransferHandlerHelper helper)
-            implements IRecipeTransferHandler<PatternEncodingTermMenu, ResearchGuide> {
+    private record GuideOnly()
+            implements IRecipeTransferInfo<PatternEncodingTermMenu, ResearchGuide> {
         @Override public Class<PatternEncodingTermMenu> getContainerClass() { return PatternEncodingTermMenu.class; }
         @Override public Optional<MenuType<PatternEncodingTermMenu>> getMenuType() { return Optional.of(PatternEncodingTermMenu.TYPE); }
         @Override public IRecipeType<ResearchGuide> getRecipeType() { return TYPE; }
-        @Override public IRecipeTransferError transferRecipe(PatternEncodingTermMenu menu, ResearchGuide page,
-                IRecipeSlotsView slots, Player player, boolean max, boolean transfer) {
-            return helper.createInternalError();
-        }
+        @Override public boolean canHandle(PatternEncodingTermMenu menu, ResearchGuide page) { return false; }
+        @Override public List<Slot> getRecipeSlots(PatternEncodingTermMenu menu, ResearchGuide page) { return List.of(); }
+        @Override public List<Slot> getInventorySlots(PatternEncodingTermMenu menu, ResearchGuide page) { return List.of(); }
     }
 
     private static Component text(String name, Object... args) {

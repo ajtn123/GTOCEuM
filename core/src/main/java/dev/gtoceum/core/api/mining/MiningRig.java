@@ -30,8 +30,6 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
 
 import java.util.List;
 
@@ -137,8 +135,8 @@ final class MiningRig {
             boolean fueled = false;
             for (var input : multi.getCapabilitiesFlat(IO.IN, FluidRecipeCapability.CAP)) {
                 if (input instanceof NotifiableFluidTank tank &&
-                        tank.drainInternal(fluid, FluidAction.SIMULATE).getAmount() == fluid.getAmount()) {
-                    if (!simulate) tank.drainInternal(fluid, FluidAction.EXECUTE);
+                        tank.drainInternal(fluid, true).getAmount() == fluid.getAmount()) {
+                    if (!simulate) tank.drainInternal(fluid, false);
                     fueled = true;
                     break;
                 }
@@ -183,9 +181,7 @@ final class MiningRig {
         }
         if (output == null) {
             output = miner != null ? miner.getCachedItemHandler() :
-                    new NotifiableAccountedInvWrapper(logic.getRLMachine().getCapabilitiesFlat(IO.OUT,
-                            ItemRecipeCapability.CAP).stream().filter(IItemHandlerModifiable.class::isInstance)
-                            .map(IItemHandlerModifiable.class::cast).toArray(IItemHandlerModifiable[]::new));
+                    MinerLogic.collectOutputInventories(logic.getRLMachine());
         }
         return GTTransferUtils.addItemsToItemHandler(output, true, stacks);
     }

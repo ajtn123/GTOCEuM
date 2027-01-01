@@ -23,7 +23,6 @@ import dev.gtoceum.core.common.wireless.energy.WirelessReceivers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /** Keep ME power and optical computation active while a remote Plant unloads during the two-client reconnect. */
 public final class MultiplayerFactory {
@@ -99,7 +98,7 @@ public final class MultiplayerFactory {
         supply.changeEnergy(supply.getEnergyCapacity() - supply.getEnergyStored());
         charge(switchPower);
         charge(array.getEnergyContainer());
-        coolant.tank.fillInternal(GTMaterials.PCBCoolant.getFluid(4096), IFluidHandler.FluidAction.EXECUTE);
+        coolant.tank.fillInternal(GTMaterials.PCBCoolant.getFluid(4096), false);
         if (ticks < 100) return;
         int available = relay.requestCWUt(CAPACITY, false);
         if (available != CAPACITY || array.getTemperature() >= 300) {

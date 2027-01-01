@@ -13,7 +13,6 @@ import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachin
 import dev.gtoceum.core.common.machine.multiblock.generator.AirIntake;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 public final class InfiniteIntakeHatchPartMachine extends FluidHatchPartMachine {
     public InfiniteIntakeHatchPartMachine(BlockEntityCreationInfo info) {
@@ -32,6 +31,6 @@ public final class InfiniteIntakeHatchPartMachine extends FluidHatchPartMachine 
         var front = getBlockPos().relative(getFrontFacing());
         if (!level.isLoaded(front) || !level.isEmptyBlock(front)) return;
         var air = AirIntake.air(level);
-        if (air != null) tank.fillInternal(new FluidStack(air, 8000), IFluidHandler.FluidAction.EXECUTE);
+        if (air != null) tank.fillInternal(new FluidStack(air, 8000), false);
     }
 }

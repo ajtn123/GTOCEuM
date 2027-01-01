@@ -69,15 +69,13 @@ public class CombustionEngineMachine extends LargeCombustionEngineMachine implem
         intakeSubscription = null;
     }
 
-    @SuppressWarnings("removal") // GregTech's tanks take NeoForge's old fluid actions
     private void intake() {
         if (getOffsetTimer() % 20 != 0 || !isFormed() || !isWorkingEnabled() ||
                 !(getLevel() instanceof ServerLevel level)) return;
         if (isIntakeObstructed()) return;
         var air = AirIntake.air(level);
         if (air == null) return;
-        airTank.fillInternal(new FluidStack(air, isExtended() ? AIR_PER_SECOND * 3 : AIR_PER_SECOND),
-                net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+        airTank.fillInternal(new FluidStack(air, isExtended() ? AIR_PER_SECOND * 3 : AIR_PER_SECOND), false);
     }
 
     /** Whether a block stands in front of the intakes around the controller, as GregTech's engine checks. */
