@@ -236,6 +236,7 @@ block:
     lv_mana_machine_hull: Enlightened Mana Machine Hull
     lv_mana_output_hatch: Enlightened Mana Output Hatch
     lv_primitive_magic_energy: Basic Primitive Magic Energy Absorber
+    mv_primitive_magic_energy: §bAdvanced Primitive Magic Energy Absorber§r
     lv_rolling: Basic Rolling Mill§r
     lv_semi_fluid: Basic Semi Fluid Generator§r
     magica_module: Magic Reconstruction Module
@@ -1120,6 +1121,54 @@ gtoceum_core:
 
 item:
   gtoceum_core:
+    # These materials are called a dust already, so their items need no second one
+    activated_origin_core_crystal_dust_dust: Activated Origin Core Crystal Dust
+    activated_remnant_spirit_stone_dust_dust: Activated Remnant Spirit Stone Dust
+    activated_soul_jade_crystal_dust_dust: Activated Soul Jade Crystal Dust
+    activated_star_blood_crystal_dust_dust: Activated Star Blood Crystal Dust
+    catalyzed_origin_core_crystal_dust_dust: Catalyzed Origin Core Crystal Dust
+    catalyzed_remnant_spirit_stone_dust_dust: Catalyzed Remnant Spirit Stone Dust
+    catalyzed_soul_jade_crystal_dust_dust: Catalyzed Soul Jade Crystal Dust
+    catalyzed_star_blood_crystal_dust_dust: Catalyzed Star Blood Crystal Dust
+    coarse_origin_core_crystal_dust_dust: Coarse Origin Core Crystal Dust
+    coarse_remnant_spirit_stone_dust_dust: Coarse Remnant Spirit Stone Dust
+    coarse_soul_jade_crystal_dust_dust: Coarse Soul Jade Crystal Dust
+    coarse_star_blood_crystal_dust_dust: Coarse Star Blood Crystal Dust
+    cosmic_dust_dust: Cosmic Dust
+    small_cosmic_dust_dust: Small Pile of Cosmic Dust
+    tiny_cosmic_dust_dust: Tiny Pile of Cosmic Dust
+    crystallized_origin_core_crystal_dust_dust: Crystallized Origin Core Crystal Dust
+    crystallized_remnant_spirit_stone_dust_dust: Crystallized Remnant Spirit Stone Dust
+    crystallized_soul_jade_crystal_dust_dust: Crystallized Soul Jade Crystal Dust
+    crystallized_star_blood_crystal_dust_dust: Crystallized Star Blood Crystal Dust
+    excited_scorching_cosmic_dust_dust: Excited Scorching Cosmic Dust
+    small_excited_scorching_cosmic_dust_dust: Small Pile of Excited Scorching Cosmic Dust
+    tiny_excited_scorching_cosmic_dust_dust: Tiny Pile of Excited Scorching Cosmic Dust
+    fine_origin_core_crystal_dust_dust: Fine Origin Core Crystal Dust
+    fine_remnant_spirit_stone_dust_dust: Fine Remnant Spirit Stone Dust
+    fine_soul_jade_crystal_dust_dust: Fine Soul Jade Crystal Dust
+    fine_star_blood_crystal_dust_dust: Fine Star Blood Crystal Dust
+    proliferated_origin_core_crystal_dust_dust: Proliferated Origin Core Crystal Dust
+    proliferated_remnant_spirit_stone_dust_dust: Proliferated Remnant Spirit Stone Dust
+    proliferated_soul_jade_crystal_dust_dust: Proliferated Soul Jade Crystal Dust
+    proliferated_star_blood_crystal_dust_dust: Proliferated Star Blood Crystal Dust
+    purified_origin_core_crystal_dust_dust: Purified Origin Core Crystal Dust
+    purified_remnant_spirit_stone_dust_dust: Purified Remnant Spirit Stone Dust
+    purified_soul_jade_crystal_dust_dust: Purified Soul Jade Crystal Dust
+    purified_star_blood_crystal_dust_dust: Purified Star Blood Crystal Dust
+    rearranged_cosmic_dust_dust: Rearranged Cosmic Dust
+    small_rearranged_cosmic_dust_dust: Small Pile of Rearranged Cosmic Dust
+    tiny_rearranged_cosmic_dust_dust: Tiny Pile of Rearranged Cosmic Dust
+    scorching_cosmic_dust_dust: Scorching Cosmic Dust
+    small_scorching_cosmic_dust_dust: Small Pile of Scorching Cosmic Dust
+    tiny_scorching_cosmic_dust_dust: Tiny Pile of Scorching Cosmic Dust
+    stellar_matter_remnant_dust_dust: Stellar Matter Remnant Dust
+    small_stellar_matter_remnant_dust_dust: Small Pile of Stellar Matter Remnant Dust
+    tiny_stellar_matter_remnant_dust_dust: Tiny Pile of Stellar Matter Remnant Dust
+    strengthened_origin_core_crystal_dust_dust: Strengthened Origin Core Crystal Dust
+    strengthened_remnant_spirit_stone_dust_dust: Strengthened Remnant Spirit Stone Dust
+    strengthened_soul_jade_crystal_dust_dust: Strengthened Soul Jade Crystal Dust
+    strengthened_star_blood_crystal_dust_dust: Strengthened Star Blood Crystal Dust
     wreath: Wreath
     magnetized_mana_cookie: Magnetized Mana Cookie
     palm_sized_bank: Pan-Galactic Greg Technology Palm-Sized Bank

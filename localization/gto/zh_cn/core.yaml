@@ -236,6 +236,7 @@ block:
     lv_mana_machine_hull: 启蒙魔法机器外壳
     lv_mana_output_hatch: 启蒙魔力输出仓
     lv_primitive_magic_energy: 基础原始魔法能源吸收器§r
+    mv_primitive_magic_energy: §b进阶原始魔法能源吸收器§r
     lv_rolling: 基础辊轧机§r
     lv_semi_fluid: 基础半流质发电机§r
     magica_module: 魔法重构模块
@@ -1120,6 +1121,54 @@ gtoceum_core:
 
 item:
   gtoceum_core:
+    # These materials are called a dust already, so their items need no second one
+    activated_origin_core_crystal_dust_dust: 活化源核晶粉
+    activated_remnant_spirit_stone_dust_dust: 活化骸灵石粉
+    activated_soul_jade_crystal_dust_dust: 活化魂玉晶粉
+    activated_star_blood_crystal_dust_dust: 活化星血晶粉
+    catalyzed_origin_core_crystal_dust_dust: 催化源核晶粉体
+    catalyzed_remnant_spirit_stone_dust_dust: 催化骸灵石粉体
+    catalyzed_soul_jade_crystal_dust_dust: 催化魂玉晶粉体
+    catalyzed_star_blood_crystal_dust_dust: 催化星血晶粉体
+    coarse_origin_core_crystal_dust_dust: 源核晶粗粉
+    coarse_remnant_spirit_stone_dust_dust: 骸灵石粗粉
+    coarse_soul_jade_crystal_dust_dust: 魂玉晶粗粉
+    coarse_star_blood_crystal_dust_dust: 星血晶粗粉
+    cosmic_dust_dust: 宇尘微粒
+    small_cosmic_dust_dust: 小堆宇尘微粒
+    tiny_cosmic_dust_dust: 小撮宇尘微粒
+    crystallized_origin_core_crystal_dust_dust: 晶化源核晶粉体
+    crystallized_remnant_spirit_stone_dust_dust: 晶化骸灵石粉体
+    crystallized_soul_jade_crystal_dust_dust: 晶化魂玉晶粉体
+    crystallized_star_blood_crystal_dust_dust: 晶化星血晶粉体
+    excited_scorching_cosmic_dust_dust: 激发炽热宇尘
+    small_excited_scorching_cosmic_dust_dust: 小堆激发炽热宇尘
+    tiny_excited_scorching_cosmic_dust_dust: 小撮激发炽热宇尘
+    fine_origin_core_crystal_dust_dust: 源核晶精粉
+    fine_remnant_spirit_stone_dust_dust: 骸灵石精粉
+    fine_soul_jade_crystal_dust_dust: 魂玉晶精粉
+    fine_star_blood_crystal_dust_dust: 星血晶精粉
+    proliferated_origin_core_crystal_dust_dust: 增殖源核晶粉体
+    proliferated_remnant_spirit_stone_dust_dust: 增殖骸灵石粉体
+    proliferated_soul_jade_crystal_dust_dust: 增殖魂玉晶粉体
+    proliferated_star_blood_crystal_dust_dust: 增殖星血晶粉体
+    purified_origin_core_crystal_dust_dust: 纯化源核晶粉
+    purified_remnant_spirit_stone_dust_dust: 纯化骸灵石粉
+    purified_soul_jade_crystal_dust_dust: 纯化魂玉晶粉
+    purified_star_blood_crystal_dust_dust: 纯化星血晶粉
+    rearranged_cosmic_dust_dust: 重排宇尘
+    small_rearranged_cosmic_dust_dust: 小堆重排宇尘
+    tiny_rearranged_cosmic_dust_dust: 小撮重排宇尘
+    scorching_cosmic_dust_dust: 炽热宇尘
+    small_scorching_cosmic_dust_dust: 小堆炽热宇尘
+    tiny_scorching_cosmic_dust_dust: 小撮炽热宇尘
+    stellar_matter_remnant_dust_dust: 恒星物质遗骸末
+    small_stellar_matter_remnant_dust_dust: 小堆恒星物质遗骸末
+    tiny_stellar_matter_remnant_dust_dust: 小撮恒星物质遗骸末
+    strengthened_origin_core_crystal_dust_dust: 强化源核晶粉体
+    strengthened_remnant_spirit_stone_dust_dust: 强化骸灵石粉体
+    strengthened_soul_jade_crystal_dust_dust: 强化魂玉晶粉体
+    strengthened_star_blood_crystal_dust_dust: 强化星血晶粉体
     wreath: 花环
     magnetized_mana_cookie: 磁化魔力曲奇
     palm_sized_bank: 泛银河系格雷科技掌上银行
