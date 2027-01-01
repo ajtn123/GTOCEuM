@@ -558,11 +558,6 @@ hash = "e5095867a188827d8d64dc3342b698f95796246c266292a6dbaefb94dde6d9f7"
 metafile = true
 
 [[files]]
-file = "mods/athena.pw.toml"
-hash = "358eb8d2ca3622cbbefa10e9251b462b0854f7ce91e0ce2a85c7a9028696719b"
-metafile = true
-
-[[files]]
 file = "mods/attributefix.pw.toml"
 hash = "06471c9dc7079218acc63eb4187677ed90237bc6b0d96c1beba771b465956efd"
 metafile = true
