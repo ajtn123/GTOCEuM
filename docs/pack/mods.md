@@ -108,6 +108,7 @@ Core adjusts data and resources at load time. The [client integration pack](../.
 | Mixin reports that a reference map could not be read | Minecraft 26.1.2 uses Mojang names at runtime. Some mods still request the old name mappings. Check any separate injection or mixin application failure. |
 | `Invalid REFMAP JSON in :` followed by an empty reference map for `ae2_toggleable_view_cell.mixins.json` | AE2 Toggleable View Cell 1.0.1 returns an empty filename from `getRefMapperConfig()`. Mixin logs a parse error and continues without that map. |
 | Obsolete mod metadata | NeoForge reports old `logoFile` entries during development. Global Packs still declares the deprecated `lowcodefml` loader. These entries belong to the corresponding mod jars. |
+| `Error reading pack metadata, attempting fallback type` from `DynamicPackLocator.loadPacks` | LibX 7.0.8 creates pack metadata at runtime with `pack_format` alone. Minecraft 26.1.2 expects `min_format` and `max_format` for these versions and retries with its fallback reader. Check the stack for `org.moddingx.libx` before attributing a warning to LibX. |
 
 ## Adding or removing mods
 

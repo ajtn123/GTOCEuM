@@ -6,11 +6,11 @@ Read from a mod down to its required dependencies. `+` marks a bundled mod suppl
 
 Use **Required by** to check direct dependents before removal. **Optional integrations** lists installed mods that the row declares optional. Empty columns do not rule out recipe, quest or code dependencies. Minecraft, NeoForge and non-mod Java libraries are omitted.
 
-Pack index `b185ae9a903b`. Regenerate with `.\dev.ps1 audit-dependencies` after `.\dev.ps1 verify-pack` and `.\dev.ps1 verify-logins`.
+Pack index `e55dcaabb6e0`. Regenerate with `.\dev.ps1 audit-dependencies` after `.\dev.ps1 verify-pack` and `.\dev.ps1 verify-logins`.
 
 ## Client forest
 
-115 staged JARs · 123 mod IDs including core · 77 required links · without a mod ID: `I18nUpdateMod-3.8.0-all.jar`
+111 staged JARs · 119 mod IDs including core · 78 required links · without a mod ID: `I18nUpdateMod-3.8.0-all.jar`
 
 ```text
 advancementdisable
@@ -42,7 +42,6 @@ arsmeteorites
 └── ars_nouveau
     ├── curios
     └── geckolib
-athena
 attributefix
 └── prickle
 badoptimizations
@@ -151,22 +150,20 @@ rechiseledae
 resourcefullib
 sodium_extra
 └── sodium
-solcarrot
-solonion
-└── creativecore
 spark
 stellaris_far_orbits
-└── stellaris
-    ├── architectury
-    ├── exoconfig
-    ├── potentials
-    │   └── architectury
-    └── sky_aesthetics
+├── lithostitched
+│   └── + apollib
+├── stellaris
+│   ├── architectury
+│   ├── exoconfig
+│   ├── potentials
+│   │   └── architectury
+│   └── sky_aesthetics
+└── terralith
+    └── lithostitched ↗
 structure_layout_optimizer
 └── resourcefulconfig
-terralith
-└── lithostitched
-    └── + apollib
 toastcontrol
 └── placebo
 toolbelt
@@ -197,7 +194,6 @@ xaeroworldmap
 | Architectury | `architectury` | `potentials`, `stellaris` | — | `architectury-neoforge-20.2.21.jar` |
 | Ars Meteorites | `arsmeteorites` | — | — | `arsmeteorites-26.1.2-1.2.0+mc26.1.2.jar` |
 | Ars Nouveau GTO Edition | `ars_nouveau` | `arsmeteorites` | `ae2`, `patchouli` | `ars_nouveau-26.1.2-5.4.1+mc26.1.2-gto.jar` |
-| Athena | `athena` | — | — | `athena-4.7.3.jar` |
 | AttributeFix | `attributefix` | — | — | `AttributeFix-neoforge-MC26.1.2-26.1.2.3.jar` |
 | BadOptimizations | `badoptimizations` | — | — | `BadOptimizations-3.0.2-26.1-4.jar` |
 | Balm | `balm` | `defaultoptions`, `inventoryessentials` | — | `balm-neoforge-26.1.2-26.1.2.16.jar` |
@@ -212,7 +208,6 @@ xaeroworldmap
 | Controlling | `controlling` | — | — | `Controlling-neoforge-26.1.2-26.1.2.7.jar` |
 | Corpse | `corpse` | — | `jade` | `corpse-neoforge-1.1.22+26.1.2.jar` |
 | CozyUI Modern | `cozyui_modern` | — | `xaerominimap` | `cozyui-modern-26.1.2-0.1.0.jar` |
-| CreativeCore | `creativecore` | `solonion` | — | `CreativeCore_NEOFORGE_v2.14.16_mc26.1.2.jar` |
 | Cryonic Config | `cryonicconfig` | — | — | `cryonicconfig-neoforge-1.0.0+mc26.1.2.jar` |
 | Curios API | `curios` | `ars_nouveau`, `extrabotany`, `masterfulbotany` | — | `curios-neoforge-15.0.1+26.1.2.jar` |
 | Default Options | `defaultoptions` | — | — | `defaultoptions-neoforge-26.1.2-26.1.2.2.jar` |
@@ -260,7 +255,7 @@ xaeroworldmap
 | KumaAPI | `kuma_api` | — | — | `balm-neoforge-26.1.2-26.1.2.16.jar > kuma-api-neoforge-26.1.2.4.jar` |
 | LibX | `libx` | `masterfulbotany` | — | `LibX-26.1.2-7.0.8.jar` |
 | Lithium | `lithium` | — | — | `lithium-neoforge-0.24.7+mc26.1.2.jar` |
-| Lithostitched | `lithostitched` | `terralith` | — | `lithostitched-1.8.1-neoforge-26.1.jar` |
+| Lithostitched | `lithostitched` | `stellaris_far_orbits`, `terralith` | — | `lithostitched-1.8.1-neoforge-26.1.jar` |
 | LowDragLib2 | `ldlib2` | — | `jei` | `ldlib2-neoforge-26.1-26.1.2.52.jar` |
 | Masterful Botany | `masterfulbotany` | — | `jei` | `MasterfulBotany-26.1.2-1.0.3-NeoForge.jar` |
 | ME Requester | `merequester` | — | `ae2wtlib` | `merequester-neoforge-26.1.2-1.5.2.jar` |
@@ -287,14 +282,12 @@ xaeroworldmap
 | Sodium | `sodium` | `iris`, `sodium_extra` | — | `sodium-neoforge-0.9.2+mc26.1.2.jar > net.caffeinemc.sodium-neoforge-0.9.2+mc26.1.2-mod.jar` |
 | Sodium Extra | `sodium_extra` | — | — | `sodium-extra-neoforge-0.9.5+mc26.1.2.jar` |
 | spark | `spark` | — | — | `spark-1.10.199-neoforge.jar` |
-| Spice of Life Onion | `solonion` | — | — | `Spice of Life Onion_NEOFORGE_v1.5.6_mc26.1.2.jar` |
-| Spice of Life: Carrot Edition | `solcarrot` | — | — | `solcarrot-26.1-1.19.0.jar` |
 | Stellaris | `stellaris` | `stellaris_far_orbits` | `jade`, `jei` | `stellaris-26.1.2-neoforge-2.0.12.jar` |
 | Stellaris: Far Orbits | `stellaris_far_orbits` | — | — | `stellaris-far-orbits-0.2.0-dev.jar` |
 | Structure Layout Optimizer | `structure_layout_optimizer` | — | — | `structure_layout_optimizer-1.1.7+26.1-neoforge.jar` |
 | SuperMartijn642's Config Library | `supermartijn642configlib` | `rechiseled` | — | `supermartijn642configlib-1.1.8-neoforge-mc26.1.jar` |
 | SuperMartijn642's Core Lib | `supermartijn642corelib` | `rechiseled`, `rechiseledae` | — | `supermartijn642corelib-1.1.29-neoforge-mc26.1.jar` |
-| Terralith | `terralith` | — | — | `Terralith_26.1_v2.6.2_Neoforge.jar` |
+| Terralith | `terralith` | `stellaris_far_orbits` | — | `Terralith_26.1_v2.6.2_Neoforge.jar` |
 | Titanium | `titanium` | `functionalstorage` | — | `titanium-26.1.2-4.0.19.jar` |
 | Toast Control | `toastcontrol` | — | — | `ToastControl-26.1.2-10.0.0.jar` |
 | Tool Belt | `toolbelt` | — | — | `ToolBelt-26.1.2-2.9.5.jar` |
@@ -307,7 +300,7 @@ xaeroworldmap
 
 ## Server forest
 
-93 staged JARs · 99 mod IDs including core · 68 required links
+90 staged JARs · 96 mod IDs including core · 69 required links
 
 ```text
 advancementdisable
@@ -422,27 +415,26 @@ rechiseledae
 │   └── supermartijn642corelib
 └── supermartijn642corelib
 resourcefullib
-solcarrot
-solonion
-└── creativecore
 spark
 stellaris_far_orbits
-└── stellaris
-    ├── architectury
-    ├── exoconfig
-    ├── potentials
-    │   └── architectury
-    └── sky_aesthetics
+├── lithostitched
+│   └── + apollib
+├── stellaris
+│   ├── architectury
+│   ├── exoconfig
+│   ├── potentials
+│   │   └── architectury
+│   └── sky_aesthetics
+└── terralith
+    └── lithostitched ↗
 structure_layout_optimizer
 └── resourcefulconfig
-terralith
-└── lithostitched
-    └── + apollib
 toolbelt
 world_of_silence
 xaerominimap
-xaeroworldmap
 └── + xaerolib
+xaeroworldmap
+└── xaerolib
 ```
 
 ## Server lookup
@@ -473,7 +465,6 @@ xaeroworldmap
 | Clumps | `clumps` | — | — | `Clumps-neoforge-26.1.2-26.1.2.1.jar` |
 | Collective | `collective` | — | — | `collective-26.1.2-9.8.jar` |
 | Corpse | `corpse` | — | `jade` | `corpse-neoforge-1.1.22+26.1.2.jar` |
-| CreativeCore | `creativecore` | `solonion` | — | `CreativeCore_NEOFORGE_v2.14.16_mc26.1.2.jar` |
 | Cryonic Config | `cryonicconfig` | — | — | `cryonicconfig-neoforge-1.0.0+mc26.1.2.jar` |
 | Curios API | `curios` | `ars_nouveau`, `extrabotany`, `masterfulbotany` | — | `curios-neoforge-15.0.1+26.1.2.jar` |
 | Easy Villagers | `easy_villagers` | — | `jade`, `jei` | `easy-villagers-neoforge-1.1.49+26.1.2.jar` |
@@ -513,7 +504,7 @@ xaeroworldmap
 | KumaAPI | `kuma_api` | — | — | `balm-neoforge-26.1.2-26.1.2.16.jar > kuma-api-neoforge-26.1.2.4.jar` |
 | LibX | `libx` | `masterfulbotany` | — | `LibX-26.1.2-7.0.8.jar` |
 | Lithium | `lithium` | — | — | `lithium-neoforge-0.24.7+mc26.1.2.jar` |
-| Lithostitched | `lithostitched` | `terralith` | — | `lithostitched-1.8.1-neoforge-26.1.jar` |
+| Lithostitched | `lithostitched` | `stellaris_far_orbits`, `terralith` | — | `lithostitched-1.8.1-neoforge-26.1.jar` |
 | LowDragLib2 | `ldlib2` | — | — | `ldlib2-neoforge-26.1-26.1.2.52.jar` |
 | Masterful Botany | `masterfulbotany` | — | — | `MasterfulBotany-26.1.2-1.0.3-NeoForge.jar` |
 | ME Requester | `merequester` | — | `ae2wtlib` | `merequester-neoforge-26.1.2-1.5.2.jar` |
@@ -534,17 +525,15 @@ xaeroworldmap
 | Resourcefulconfig | `resourcefulconfig` | `structure_layout_optimizer` | — | `ResourcefulConfig-4.0.1.jar` |
 | Sky Aesthetics | `sky_aesthetics` | `stellaris` | — | `sky_aesthetics-neoforge-2.2.0.jar` |
 | spark | `spark` | — | — | `spark-1.10.199-neoforge.jar` |
-| Spice of Life Onion | `solonion` | — | — | `Spice of Life Onion_NEOFORGE_v1.5.6_mc26.1.2.jar` |
-| Spice of Life: Carrot Edition | `solcarrot` | — | — | `solcarrot-26.1-1.19.0.jar` |
 | Stellaris | `stellaris` | `stellaris_far_orbits` | `jade`, `jei` | `stellaris-26.1.2-neoforge-2.0.12.jar` |
 | Stellaris: Far Orbits | `stellaris_far_orbits` | — | — | `stellaris-far-orbits-0.2.0-dev.jar` |
 | Structure Layout Optimizer | `structure_layout_optimizer` | — | — | `structure_layout_optimizer-1.1.7+26.1-neoforge.jar` |
 | SuperMartijn642's Config Library | `supermartijn642configlib` | `rechiseled` | — | `supermartijn642configlib-1.1.8-neoforge-mc26.1.jar` |
 | SuperMartijn642's Core Lib | `supermartijn642corelib` | `rechiseled`, `rechiseledae` | — | `supermartijn642corelib-1.1.29-neoforge-mc26.1.jar` |
-| Terralith | `terralith` | — | — | `Terralith_26.1_v2.6.2_Neoforge.jar` |
+| Terralith | `terralith` | `stellaris_far_orbits` | — | `Terralith_26.1_v2.6.2_Neoforge.jar` |
 | Titanium | `titanium` | `functionalstorage` | — | `titanium-26.1.2-4.0.19.jar` |
 | Tool Belt | `toolbelt` | — | — | `ToolBelt-26.1.2-2.9.5.jar` |
 | World Of Silence | `world_of_silence` | — | — | `world_of_silence-1.8.0-neoforge-26.1.2.jar` |
 | Xaero's Minimap | `xaerominimap` | — | `openpartiesandclaims`, `xaeroworldmap` | `xaerominimap-neoforge-26.1.2-26.6.2.jar` |
 | Xaero's World Map | `xaeroworldmap` | — | `openpartiesandclaims`, `xaerominimap` | `xaeroworldmap-neoforge-26.1.2-1.47.2.jar` |
-| XaeroLib | `xaerolib` | `xaeroworldmap` | — | `xaeroworldmap-neoforge-26.1.2-1.47.2.jar > xaerolib-neoforge-26.1.2-1.8.5.jar` |
+| XaeroLib | `xaerolib` | `xaeroworldmap` | — | `xaerominimap-neoforge-26.1.2-26.6.2.jar > xaerolib-neoforge-26.1.2-1.8.5.jar` |
