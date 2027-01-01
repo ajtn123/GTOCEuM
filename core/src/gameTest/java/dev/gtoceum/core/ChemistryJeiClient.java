@@ -215,7 +215,7 @@ final class ChemistryJeiClient {
                 && rows.contains(label("gtoceum_core.chamber.reservoir", 0, 1000))
                 && rows.contains(label("gtoceum_core.chamber.locked", ChamberPanelFixture.RECIPE.replace('_', ' ')))
                 && rows.contains(label("gtoceum_core.chamber.gas_needed", 1000))
-                && rows.contains(label("gtoceum_core.chamber.job_cost", 2, 640, "38400"))
+                && rows.contains(label("gtoceum_core.chamber.job_cost", 2, 640, 38400))
                 && rows.stream().anyMatch(row -> row.endsWith(label("gtoceum_core.chamber.point", 293, 600)));
     }
 
@@ -296,7 +296,7 @@ final class ChemistryJeiClient {
                 case CLEAR, EDIT -> {
                     if (!rows.containsAll(List.of(locked, limit, residue,
                             label("gregtech_chemistry.vessel.preview", 640, 30),
-                            label(KEY + "requested_cost", 1, 640, "30", "19200")))) return false;
+                            label(KEY + "requested_cost", 1, 640, 30, 19200)))) return false;
                     if (step == Step.CLEAR) {
                         press(panel, label(KEY + "clear"));
                         step = Step.RESELECT;
@@ -323,7 +323,7 @@ final class ChemistryJeiClient {
                 case PRICE -> {
                     if (!rows.containsAll(List.of(locked, label(KEY + "next", Component.translatable(KEY + "forward"),
                             340, 250), label("gregtech_chemistry.vessel.preview", 960, 15),
-                            label(KEY + "requested_cost", 2, 960, "30", "28800"),
+                            label(KEY + "requested_cost", 2, 960, 30, 28800),
                             label(KEY + "gas_target", 2, 300)))) return false;
                     if (rows.contains(limit) || rows.contains(residue) || !rows.contains(complex
                             ? label(KEY + "stock_unknown") : label(KEY + "feed_limit", gas, 0))) return false;
@@ -525,8 +525,12 @@ final class ChemistryJeiClient {
         return label("gregtech_chemistry.vessel.fastest", VNF[tier], kelvin, kpa);
     }
 
+    /** The panels and recipe pages write 1000 as 1,000. */
     private static String label(String key, Object... args) {
         if (!I18n.exists(key)) throw new AssertionError("Missing translation for " + key);
+        for (int i = 0; i < args.length; i++) {
+            if (args[i] instanceof Integer number) args[i] = FormattingUtil.formatNumbers(number);
+        }
         return Component.translatable(key, args).getString();
     }
 
