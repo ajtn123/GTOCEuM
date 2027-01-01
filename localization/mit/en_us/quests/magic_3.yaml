@@ -1,0 +1,141 @@
+# SPDX-License-Identifier: MIT
+
+quests:
+  magic_3:
+    title: "Magic III: Runes and terrasteel"
+    B31001:
+      quest_desc:
+        - Five livingrock and a Mana Pearl or Mana Diamond. Put the ingredients of a rune on it and point a spreader at it.
+        - Once it has enough mana, add a piece of livingrock and right-click it with the Wand of the Forest. An empty hand then lays out the same ingredients again.
+    B31002:
+      title: Four elements, four runes
+      quest_desc:
+        - Mana powder, manasteel and three things of the element. Each pair of runes takes 5200 mana.
+        - Water wants bone meal, sugar cane and a fishing rod. Earth wants stone, mud and a mushroom, air a carpet, a feather and string, fire a nether brick, gunpowder and coal.
+        - A rune used as an ingredient on the altar is not consumed.
+    B31003:
+      title: Four seasons
+      quest_desc:
+        - Two runes of the elements and what the season brings, for 8000 mana each.
+        - Three saplings and wheat make spring. Two sand, a slimeball and a melon slice make summer. Three leaves and a spider eye make autumn. Two snow blocks, wool and a cake make winter.
+    B31004:
+      quest_desc:
+        - Five manasteel ingots and a Mana Pearl, for 8000 mana. Keep the altar busy, because this rune is in demand.
+        - The Terrestrial Agglomeration Plate, the Botanical Brewery and the Band of Aura take one each. The first machine that turns mana into EU takes four.
+    B31005:
+      quest_desc:
+        - Three blocks of lapis lazuli, the runes of the four elements, a Rune of Mana and a Block of Mana Quartz.
+        - Build a 3x3 floor from five livingrock and four blocks of lapis lazuli like a chessboard, with livingrock in the corners. The plate lies on its center.
+    B31006:
+      quest_desc:
+        - Drop a manasteel ingot, a Mana Pearl and a Mana Diamond on the plate. They need 500000 mana, so a full pool is worth two ingots.
+        - "Sparks are fastest: one on the plate and one on each pool nearby. If you pick up an ingredient too early, all the mana is lost."
+        - Terrasteel is the metal of magic machines at MV.
+    B31007:
+      title: Terrasteel tools
+      quest_desc:
+        - Throw the Terra Shatterer into a pool and it stores mana for good. With 10000 it reaches rank C and digs a narrow column, with 1000000 rank B and digs a square.
+        - Each further rank takes ten times as much and digs wider. Sneak-right-click switches the ability on and off.
+        - The Terra Truncator fells whole trees, the Terra Blade throws beams.
+    B31008:
+      title: Seven sins
+      quest_desc:
+        - Two Mana Diamonds, a Mana Quartz, a season and an element, for 12000 mana each.
+        - Lust is summer and air, gluttony winter and fire, greed spring and water, sloth autumn and air, wrath winter and earth, envy winter and water, pride summer and fire.
+    B31009:
+      title: Light, shadow and storm
+      quest_desc:
+        - A Rune of Mana and a manasteel ingot make light with two glowstone dust, or shadow with two ink sacs. Each takes 8000 mana.
+        - Storm takes 12000 for the runes of air and water, a lightning rod and a Mana Pearl. All three go into flowers that make a lot of mana.
+    B3100A:
+      quest_desc:
+        - It drinks lava beside it and makes 45 mana/t for 30 seconds. That is 27000 mana from one bucket.
+        - "Then it rests for 20 seconds to five minutes, and lava that touches it meanwhile is wasted and starts the rest over. A comparator shows the length: 20 seconds for each level of the signal."
+    B3100B:
+      title: Food and experience
+      quest_desc:
+        - The Gourmaryllis eats one thing at a time and values big meals. A steak gives 4480 mana in four seconds, a loaf of bread 1750 in two and a half.
+        - The same food twice in a row gives half, and a third time a third. Eight kinds in turn give 1.8 times as much.
+        - The Rosa Arcana makes 50 mana from every experience point of a player beside it, or from orbs on the ground.
+    B3100C:
+      title: Leaves, slimes and blasts
+      quest_desc:
+        - The Munchdew eats leaves within 8 blocks for 160 mana each. When none are left, it rests for 80 seconds.
+        - "The Narslimmus takes slimes that spawned in a slime chunk: 2400 mana for a small one, 19200 for a big one."
+        - The Entropinnyum swallows TNT that goes off within 12 blocks, for 6500 mana, but only while it holds no mana. TNT takes the chemistry of MV.
+    B3100D:
+      title: Flowers that work
+      quest_desc:
+        - These flowers spend mana. Plant them near a pool, or bind them to one with the wand.
+        - The Agricarnation makes plants within 5 blocks grow faster. The Jaded Amaranthus grows a Mystical Flower for 100 mana. The Exoflame heats the furnaces within 5 blocks and speeds them up.
+    B3100E:
+      title: Collecting and placing
+      quest_desc:
+        - The Hopperhock puts dropped items into the chests beside it, from 6 blocks away, or 10 with mana. An item frame on a chest names what belongs there.
+        - The Rannuncarpus places dropped blocks within 6 blocks, or 8 with mana. It only builds on the kind of block that lies under its own soil.
+    B3100F:
+      quest_desc:
+        - Sneak-right-click a block to choose it, then right-click a wall or floor. Every highlighted block is replaced from your inventory for 40 mana.
+        - Carry the Rod of the Depths or the Rod of the Lands, and cobblestone or dirt never runs out.
+    B31010:
+      title: Four lenses
+      quest_desc:
+        - A plain lens and one rune each. Air makes a burst fast but small. Fire doubles its mana. Earth lets it fly longer before it loses any, and water slows the loss.
+        - Two lenses with a slimeball or a bottle of honey become one lens with both effects.
+    B31011:
+      title: Rods of the elements
+      quest_desc:
+        - The Rod of the Lands places dirt and the Rod of the Seas water, for 75 mana each. The Rod of the Skies throws you into the air for 350.
+        - Rods draw mana from the tablet or ring you carry. A Livingwood Avatar can hold some of them and use them without you.
+    B31012:
+      title: Runes to wear
+      quest_desc:
+        - The Sojourner's Sash lets you walk faster, jump higher, fall softer and step up whole blocks, for 1 mana every 10 ticks.
+        - The Ring of the Mantle gives Haste II while you swing a tool and uses 5 mana at a time.
+    B31013:
+      title: Manaweave robes
+      quest_desc:
+        - Four Mana Infused Strings weave one cloth. The full set takes 24 cloths, which is 120000 mana for the string.
+        - It hardly protects you, but tools and rods cost 40% less mana. Many rods also reach farther or hit harder.
+    B31014:
+      quest_desc:
+        - Put in a vial, nether wart and the other ingredients, then point a spreader at it. Sugar and redstone give Speed II for 90 seconds a sip, four sips a vial, for 4000 mana.
+        - An Incense Stick takes ten times the mana. Burning on an Incense Plate, it lasts 60 times as long and reaches everyone within 30 blocks.
+    B31015:
+      title: Bands of mana
+      quest_desc:
+        - A tablet on four manasteel ingots becomes the Band of Mana. It holds the same 500000 mana and leaves your inventory free.
+        - The Band of Aura makes 0.1 mana/t from nothing and passes it to whatever stores mana in your inventory.
+    B31016:
+      title: Greater bands
+      quest_desc:
+        - "One terrasteel ingot improves each ring: one then holds 2000000 mana, the other makes 0.5 mana/t."
+        - Sneak-right-click a pool with the Mana Mirror. From then on, your tools draw from that pool, even from another dimension.
+    B31017:
+      quest_desc:
+        - The four seasons, grass seeds and a terrasteel ingot around a Rod of the Lands. Hold right-click and the land around you sinks or rises to the height of your feet.
+        - Each block costs 55 mana. What it removes is gone, so dig up ores first. It does not work below sea level.
+    B31018:
+      quest_desc:
+        - Four Mana Pools, four terrasteel ingots and a block of Mana Diamond. It fills 3x3 blocks and holds 36000000 mana.
+        - Pools of the same kind that stand aligned next to each other become one.
+    B31019:
+      title: The Well of Mimir
+      quest_desc:
+        - A Horn of the Wild thrown into a pool becomes the Gjallarhorn for 20000 mana. Hang it in the branch and give the branch mana.
+        - After 30 seconds and 6000 mana the horn is full of water from the Well of Wisdom. Magic chemistry will need it in buckets.
+    B3101A:
+      title: Terrasteel armor
+      quest_desc:
+        - "A piece of manasteel armor, three terrasteel ingots, two twigs and a season: spring for the head, then summer, autumn and winter down to the feet."
+        - The full set lowers the mana cost of tools and rods by 20%, heals you even when you are hungry and slowly fills the tablet you carry.
+    B3101B:
+      title: Smashing things
+      quest_desc:
+        - Put an item on the pedestal and strike it with a hammer. A hammer in an item frame on its side strikes by itself.
+        - A potato and a gold nugget on the altar become a Gilded Potato for 800 mana. Five strikes mash it. The alloys of light and shadow are made with it.
+    B3101C:
+      title: Fuel of nightmares
+      quest_desc:
+        - "Coal takes 2000 mana to become Nightmare Fuel. Eat it: it hurts and dims your sight, but it leaves Spirit Fuel in your hand."
+        - Spirit Fuel burns eight times as long as coal and gives 9600 mana in an Endoflame. Ten strikes on the pedestal turn it into a Spirit Fragment.

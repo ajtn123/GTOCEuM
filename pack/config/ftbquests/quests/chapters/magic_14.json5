@@ -1,0 +1,1244 @@
+{
+  "id": "0000000000BE0000",
+  "group": "0000000000B00000",
+  "filename": "magic_14",
+  "order_index": 13,
+  "icon": {
+    "id": "gtoceum_core:origin_core_crystal_gem",
+    "count": 1
+  },
+  "quests": [
+    {
+      "id": "0000000000BE1001",
+      "x": 6.0,
+      "y": 4.5,
+      "shape": "octagon",
+      "size": 1.4,
+      "dependencies": [
+        "0000000000A31014",
+        "0000000000BB1001",
+        "0000000000B41009"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE2001",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:raw_origin_core_crystal",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BE2002",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:raw_star_blood_crystal",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BE2003",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:raw_soul_jade_crystal",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BE2004",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:raw_remnant_spirit_stone",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE3001",
+          "type": "item",
+          "item": {
+            "id": "botania:mana_diamond",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE3002",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE1002",
+      "x": 5.1,
+      "y": 3.3,
+      "dependencies": [
+        "0000000000BE1001",
+        "0000000000B4100A"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE2005",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:liquid_mana_bucket",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE3003",
+          "type": "item",
+          "item": {
+            "id": "botania:mana_powder",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE3004",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE1003",
+      "x": 5.1,
+      "y": 1.9,
+      "dependencies": [
+        "0000000000BE1002",
+        "0000000000B21004"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE2006",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:crystallization_chamber",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BE2007",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_crystal_seed",
+            "count": 1
+          },
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE3005",
+          "type": "item",
+          "item": {
+            "id": "botania:mana_diamond",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE3006",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE1004",
+      "x": 6.9,
+      "y": 3.3,
+      "dependencies": [
+        "0000000000BE1001"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE2008",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:source_spirit_debris",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BE2009",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:star_debris_sand",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BE200A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:soul_shadow_dust",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BE200B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:bone_ash_granule",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE3007",
+          "type": "item",
+          "item": {
+            "id": "gtceu:fertilizer",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE3008",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE1005",
+      "x": 6.9,
+      "y": 1.9,
+      "dependencies": [
+        "0000000000BE1004"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE200C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:holy_root_mycelium",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BE200D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:vein_blood_mucus",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BE200E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:consciousness_thread",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BE200F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:spirit_bone_fragment",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE3009",
+          "type": "item",
+          "item": {
+            "id": "botania:mana_pearl",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE300A",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE1006",
+      "x": 6.0,
+      "y": 0.7,
+      "shape": "hexagon",
+      "size": 1.4,
+      "dependencies": [
+        "0000000000BE1003",
+        "0000000000BE1005"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE2010",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_crystal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE300B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_crystal_seed",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE300C",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE1007",
+      "x": 4.5,
+      "y": 0.4,
+      "dependencies": [
+        "0000000000BE1006"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE2011",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:source_energy_extract_bucket",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE300D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_crystal_seed",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE300E",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE1008",
+      "x": 3.0,
+      "y": 0.8,
+      "dependencies": [
+        "0000000000BE1007"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE2012",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:origin_core_energy_body",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE300F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_crystal",
+            "count": 1
+          },
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE3010",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE1009",
+      "x": 1.5,
+      "y": 1.2,
+      "shape": "hexagon",
+      "size": 1.2,
+      "dependencies": [
+        "0000000000BE1008"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE2013",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:source_energy_catalyst_crystal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE3011",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_crystal",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE3012",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE100A",
+      "x": 4.2,
+      "y": -0.9,
+      "dependencies": [
+        "0000000000BE1006",
+        "0000000000A3100C"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE2014",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:star_vein_base_bucket",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BE2015",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:star_vein_fusion_bucket",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE3013",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_crystal_seed",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE3014",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE100B",
+      "x": 2.9,
+      "y": -1.4,
+      "dependencies": [
+        "0000000000BE100A"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE2016",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:digestion_tank",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BE2017",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:star_vein_active_bucket",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE3015",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_crystal",
+            "count": 1
+          },
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE3016",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE100C",
+      "x": 1.6,
+      "y": -1.9,
+      "shape": "hexagon",
+      "size": 1.2,
+      "dependencies": [
+        "0000000000BE100B",
+        "0000000000A6101B"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE2018",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:star_vein_catalyst_bucket",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE3017",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_crystal",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE3018",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE100D",
+      "x": 7.7,
+      "y": -0.65,
+      "dependencies": [
+        "0000000000BE1006"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE2019",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:soul_thought_harmony_bucket",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE3019",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_crystal_seed",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE301A",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE100E",
+      "x": 8.85,
+      "y": -1.15,
+      "dependencies": [
+        "0000000000BE100D"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE201A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:anchored_soul_core",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE301B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_crystal",
+            "count": 1
+          },
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE301C",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE100F",
+      "x": 10.25,
+      "y": -1.75,
+      "shape": "hexagon",
+      "size": 1.2,
+      "dependencies": [
+        "0000000000BE100E"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE201B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:soul_thought_catalyst_core",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BE201C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:isostatic_press",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE301D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_crystal",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE301E",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE1010",
+      "x": 7.5,
+      "y": 0.4,
+      "dependencies": [
+        "0000000000BE1006"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE201D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:incubator",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BE201E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:remnant_erosion_activate_bucket",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE301F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_crystal_seed",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE3020",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE1011",
+      "x": 9.0,
+      "y": 0.8,
+      "dependencies": [
+        "0000000000BE1010"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE201F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:remnant_energy_adsorber",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE3021",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_crystal",
+            "count": 1
+          },
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE3022",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE1012",
+      "x": 10.5,
+      "y": 1.2,
+      "shape": "hexagon",
+      "size": 1.2,
+      "dependencies": [
+        "0000000000BE1011"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE2020",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:remnant_erosion_catalyst_embryo",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE3023",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_crystal",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE3024",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE1013",
+      "x": 6.0,
+      "y": -1.2,
+      "dependencies": [
+        "0000000000BE1006"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE2021",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:final_purifier_bucket",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BE2022",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:energy_solidifier_bucket",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE3025",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_crystal",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE3026",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE1014",
+      "x": 6.0,
+      "y": -2.6,
+      "dependencies": [
+        "0000000000BE1013",
+        "0000000000BE1007",
+        "0000000000B91009",
+        "0000000000B91007"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE2023",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:crudely_purified_origin_core_crystal_ore",
+            "count": 1
+          },
+          "count": 5
+        },
+        {
+          "id": "0000000000BE2024",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:origin_core_crystal_residue_dust",
+            "count": 1
+          },
+          "count": 3
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE3027",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_crystal",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE3028",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE1015",
+      "x": 4.9,
+      "y": -2.8,
+      "dependencies": [
+        "0000000000BE1014"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE2025",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:origin_core_crystal_mother_liquor_bucket",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BE2026",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:star_blood_crystal_mother_liquor_bucket",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BE2027",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:soul_jade_crystal_mother_liquor_bucket",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BE2028",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:remnant_spirit_stone_mother_liquor_bucket",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE3029",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_crystal",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE302A",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE1016",
+      "x": 6.0,
+      "y": -4.0,
+      "dependencies": [
+        "0000000000BE1015",
+        "0000000000BE100C",
+        "0000000000A71015",
+        "0000000000A71016"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE2029",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:infiltrated_star_blood_crystal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE302B",
+          "type": "item",
+          "item": {
+            "id": "botania:mana_diamond",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE302C",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE1017",
+      "x": 8.4,
+      "y": -4.0,
+      "dependencies": [
+        "0000000000BE1016",
+        "0000000000BE100F",
+        "0000000000BE1012"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE202A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:regenerated_soul_core",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BE202B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:regenerated_remnant_energy_adsorber",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE302D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_crystal",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE302E",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE1018",
+      "x": 6.0,
+      "y": -5.5,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "0000000000BE1017",
+        "0000000000A8101D"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE202C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:flawless_origin_core_crystal_gem",
+            "count": 1
+          },
+          "count": 16
+        },
+        {
+          "id": "0000000000BE202D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:flawless_star_blood_crystal_gem",
+            "count": 1
+          },
+          "count": 16
+        },
+        {
+          "id": "0000000000BE202E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:flawless_soul_jade_crystal_gem",
+            "count": 1
+          },
+          "count": 16
+        },
+        {
+          "id": "0000000000BE202F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:flawless_remnant_spirit_stone_gem",
+            "count": 1
+          },
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE302F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_crystal",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE3030",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE1019",
+      "x": 4.5,
+      "y": -4.9,
+      "optional": true,
+      "dependencies": [
+        "0000000000BE1018"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE2030",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:origin_core_crystal_etched_crystal_plate",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BE2031",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:star_blood_crystal_etched_crystal_plate",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BE2032",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:soul_jade_crystal_etched_crystal_plate",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BE2033",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:remnant_spirit_stone_etched_crystal_plate",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE3031",
+          "type": "item",
+          "item": {
+            "id": "botania:mana_diamond",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE3032",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE101A",
+      "x": 0.3,
+      "y": -0.3,
+      "shape": "gear",
+      "size": 1.3,
+      "dependencies": [
+        "0000000000BE1009",
+        "0000000000BE100C",
+        "0000000000BD1011",
+        "0000000000B41017",
+        "0000000000B91018",
+        "0000000000B91010"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE2034",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:me_mana_interface",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE3033",
+          "type": "item",
+          "item": {
+            "id": "botania:mana_pearl",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE3034",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BE101B",
+      "x": 11.7,
+      "y": -0.3,
+      "shape": "hexagon",
+      "size": 1.4,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "0000000000BE100F",
+        "0000000000BE1012",
+        "0000000000BE1009",
+        "0000000000BE100C",
+        "0000000000BD1014",
+        "0000000000B41011",
+        "0000000000A91011",
+        "0000000000AA100B"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BE2035",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:runerock_nanites",
+            "count": 1
+          },
+          "count": 10
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BE3035",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_crystal",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BE3036",
+          "type": "xp",
+          "xp": 1200,
+          "team_reward": false
+        }
+      ]
+    }
+  ]
+}

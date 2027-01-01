@@ -1,0 +1,155 @@
+{
+  "chapter.0000000000B60000.title": "Magic VI: The gate of the elves",
+  "quest.0000000000B61001.title": "A door to Alfheim",
+  "quest.0000000000B61001.quest_desc": [
+    "The Elven Gateway Core sits in the middle of the bottom edge of a frame that is five blocks wide and high, without corners. Glimmering Livingwood fills the middle of the other three sides, livingwood the eight places between.",
+    "Put each Natura Pylon on a Mana Pool, no further than five blocks from the core, and right-click the core with the wand. Opening takes 200,000 mana, shared by these pools."
+  ],
+  "quest.0000000000B61002.title": "The first trade",
+  "quest.0000000000B61002.quest_desc": [
+    "Throw things through the open gate, and the elves throw their own goods back. Two manasteel ingots buy one of elementium, a Mana Pearl buys Pixie Dust and a Mana Diamond buys a Dragonstone.",
+    "Every trade takes 500 mana, whether you send ingots or whole blocks. The elves keep whatever they did not ask for.",
+    "Send them your Lexica Botania as well. It comes back with all they know about mana."
+  ],
+  "quest.0000000000B61003.title": "Wood, glass and quartz",
+  "quest.0000000000B61003.quest_desc": [
+    "Livingwood logs become dreamwood logs, managlass becomes Alfglass and Nether Quartz becomes Elven Quartz.",
+    "Dreamwood leads mana better than livingwood. Its twigs are the handles of elementium tools, and its planks go into the casings of elven machines."
+  ],
+  "quest.0000000000B61004.quest_desc": [
+    "Under a Mana Pool, this catalyst does not change simple things, it doubles them: gravel for 720 mana, coal for 2,100, Nether Quartz for 2,500, redstone or glowstone dust for 5,000.",
+    "With a mana generator, electricity turns into redstone this way."
+  ],
+  "quest.0000000000B61005.title": "Better spreaders",
+  "quest.0000000000B61005.quest_desc": [
+    "Each burst of a livingwood spreader carries 160 mana. One of dreamwood and elementium carries 240 and flies 1.25 times as fast.",
+    "Two more elementium ingots and Pixie Dust raise that to 320, two terrasteel ingots to 480. Use them first where one spreader serves many flowers."
+  ],
+  "quest.0000000000B61006.title": "Tools with a mind",
+  "quest.0000000000B61006.quest_desc": [
+    "The pickaxe keeps only what is worth keeping and leaves dirt, cobblestone and netherrack behind. The shovel takes a whole column of sand or gravel at once.",
+    "The axe may cut off the head of a monster it kills. Draw the shears like a bow, and they shear all sheep around you."
+  ],
+  "quest.0000000000B61007.title": "Friends with wings",
+  "quest.0000000000B61007.quest_desc": [
+    "When something hurts you, a pixie may come and fly at it. Each piece of this armor raises the chance, and the sword in your hand raises it further and makes the pixies stronger.",
+    "Mana repairs the whole set, as it does with manasteel."
+  ],
+  "quest.0000000000B61008.title": "Long arms and a light bow",
+  "quest.0000000000B61008.quest_desc": [
+    "The Ring of Far Reach lets you reach 3.5 blocks further. The Great Fairy Ring adds 25% to the chance for a pixie, even without any armor.",
+    "The Crystal Bow shoots arrows of pure mana, 200 for each."
+  ],
+  "quest.0000000000B61009.quest_desc": [
+    "Two elementium ingots, two Pixie Dust and a Dragonstone. For 750 mana, it lays a bridge of light up to 100 blocks long in the direction you look. The bridge fades after 30 seconds.",
+    "Craft Alfglass with it to get a Bifrost Block, a piece of that light that stays. The rod is not used up."
+  ],
+  "quest.0000000000B6100A.title": "Light in stone",
+  "quest.0000000000B6100A.quest_desc": [
+    "Livingrock and a Bifrost Block make Shimmerrock. Shaped like a Mana Pool, five of them become the Fabulous Mana Pool.",
+    "It holds 100,000,000 mana, as much as a hundred Mana Pools. Mana for alfsteel and for the large machines no longer needs a field of pools."
+  ],
+  "quest.0000000000B6100B.quest_desc": [
+    "A netherite ingot, the Runes of Air, Autumn and Pride and the Rod of the Bifrost, for 16,000 mana. The runes come back, the rod does not.",
+    "Netherite takes four Ancient Debris and four gold ingots. Look for the debris deep in the Nether with a diamond pickaxe.",
+    "Nine worlds have a rune of their own. The other eight can wait."
+  ],
+  "quest.0000000000B6100C.quest_desc": [
+    "Three elementium ingots, the runes of the four seasons, the Rune of Asgard and Glimmering Dreamwood.",
+    "It lies on a floor like that of the Terrestrial Agglomeration Plate, with Shimmerrock in place of livingrock and blocks of gold in place of lapis lazuli. Sparks feed it, and it can make terrasteel as well."
+  ],
+  "quest.0000000000B6100D.quest_desc": [
+    "An elementium ingot, a Dragonstone and Pixie Dust grow together for 1,500,000 mana. That is three times as much as terrasteel takes.",
+    "Alfsteel is the metal of magic machines at EV."
+  ],
+  "quest.0000000000B6100E.quest_desc": [
+    "Two alfsteel nuggets and two ghast tears turn a Natura Pylon into an Alfsteel Pylon. Two elementium ingots and two Pixie Dust turn that into a Gaia Pylon.",
+    "The ritual needs four. One alfsteel ingot is enough for all of them."
+  ],
+  "quest.0000000000B6100F.title": "Three heads on soul sand",
+  "quest.0000000000B6100F.quest_desc": [
+    "Wither skeletons live in nether fortresses and seldom drop their skulls. An Elementium Axe or Looting helps.",
+    "Lay four soul sand as a T and put three skulls on top, far away from everything you like. Then run, and come back when the explosion is over.",
+    "At EV, a Molecular Transformer makes the star out of two skulls, without any fight."
+  ],
+  "quest.0000000000B61010.title": "A light for Gaia",
+  "quest.0000000000B61010.quest_desc": [
+    "Set the beacon on a 3x3 layer of iron, gold, emerald or diamond blocks under the open sky, and it shines.",
+    "The ritual needs room: 12 blocks of floor without holes on every side, and nothing else up to five blocks above the height of the beacon."
+  ],
+  "quest.0000000000B61011.title": "The Guardian of Gaia",
+  "quest.0000000000B61011.quest_desc": [
+    "Each pylon stands one block higher than the beacon, four blocks to the north or south of it and four to the east or west. Sneak-right-click the lit beacon with a terrasteel ingot.",
+    "The Guardian has 320 health, jumps from place to place and calls monsters. Keep away from the purple marks on the ground. Brews and a good bow help more than the beacon, whose effects stop during the fight.",
+    "Everyone who struck the Guardian gets 6 to 8 Gaia Spirits."
+  ],
+  "quest.0000000000B61012.quest_desc": [
+    "Four Gaia Spirits around a terrasteel ingot. The Lexica Botania calls it useless, except for one thing: it wakes a far stronger Guardian.",
+    "Here it does more. Hammers, orichalcos and the largest stores of mana all take some of it."
+  ],
+  "quest.0000000000B61013.title": "Cake, wool and flowers",
+  "quest.0000000000B61013.quest_desc": [
+    "Pixie Dust wakes three more flowers. The Kekimurus eats cakes within five blocks and makes 1,800 mana from each slice.",
+    "The Spectrolus eats wool beside it for 1,200 mana, but only in the order of its colors, starting with white. A sheep of the right color is worth 5,000.",
+    "The Rafflowsia eats other magic flowers within five blocks. Every new kind in a row brings more mana than the last."
+  ],
+  "quest.0000000000B61014.title": "Stone into stone",
+  "quest.0000000000B61014.quest_desc": [
+    "In this world, the Orechid makes no ores. For 100 mana, it turns stone within three blocks into andesite, diorite or granite, and deepslate into tuff or calcite.",
+    "The Orechid Ignem works only in the Nether. For 120 mana, it turns netherrack into basalt or blackstone. Your macerators will be grateful for all of them."
+  ],
+  "quest.0000000000B61015.title": "Flowers with strange ideas",
+  "quest.0000000000B61015.quest_desc": [
+    "The Heisei Dream sets monsters against each other. The Loonium calls monsters that carry treasure, for 35,000 mana each. The Labellia names everything around it with a name tag thrown on top.",
+    "The Bubbell keeps a dome of air under water, 12 blocks in radius. The Spectranthemum sends items to a place you choose, for 2 mana per item and block of distance."
+  ],
+  "quest.0000000000B61016.title": "Sparks with orders",
+  "quest.0000000000B61016.quest_desc": [
+    "Pixie Dust, manasteel and a rune of an element teach the spark on a Mana Pool one order. Fire makes it pull mana from the other pools, earth makes it give its own away.",
+    "Water makes it charge what players carry near it. Air keeps it out of all this.",
+    "The Spark Tinkerer exchanges the order with every redstone signal."
+  ],
+  "quest.0000000000B61017.title": "Lenses of the elves",
+  "quest.0000000000B61017.quest_desc": [
+    "With the Redirective Lens, a burst turns every spreader it hits toward the one that fired it. With the Warp Lens, a burst that hits a Force Relay goes on from the place the relay points to.",
+    "With the Tripwire Lens, a spreader fires only when someone stands in the way. Others paint, sparkle or launch fireworks."
+  ],
+  "quest.0000000000B61018.title": "Light and shadow",
+  "quest.0000000000B61018.quest_desc": [
+    "The altar makes two ingots at a time, for 4,200 mana, from an elementium ingot and Gilded Mashed Potato. Three Spirit Fragments make photonium, three Nightmare Fuel make shadowium.",
+    "Both wait for the far future. The optical machines of UHV need photonium, and those of UEV need shadowium."
+  ],
+  "quest.0000000000B61019.title": "Three more hammers",
+  "quest.0000000000B61019.quest_desc": [
+    "Six ingots and a livingwood twig each. They mine 3x3 like the one of manasteel.",
+    "The Photonium Hammer makes you faster under the open sky, and the Shadowium Hammer lets you see in the dark. Do not throw them away: one day, eight hammers will become one."
+  ],
+  "quest.0000000000B6101A.title": "Alfsteel tools",
+  "quest.0000000000B6101A.quest_desc": [
+    "A smithing table turns terrasteel gear into alfsteel gear, if you have the template. A witch or evoker killed with an Elementium Sword drops it in 15% of cases.",
+    "Every upgrade uses one up. Four gold ingots, three elementium ingots and an Entropic Lens turn one template into three."
+  ],
+  "quest.0000000000B6101B.quest_desc": [
+    "The same template and an alfsteel ingot improve both of your bands. The Greatest Band of Mana holds 4,000,000 mana, twice as much as before.",
+    "The Greatest Band of Aura makes 2.5 mana/t out of nothing, five times as much as before."
+  ],
+  "quest.0000000000B6101C.title": "Trinkets with a spirit",
+  "quest.0000000000B6101C.quest_desc": [
+    "One Gaia Spirit each turns three old friends into something better. The Globetrotter's Sash runs faster and jumps higher than the old sash, and the Nimbus Amulet jumps three times before you land.",
+    "Fire and lava no longer hurt you with the Crimson Pendant."
+  ],
+  "quest.0000000000B6101D.title": "Three judgments",
+  "quest.0000000000B6101D.quest_desc": [
+    "Each cloak acts when something hurts you, then rests for 10 seconds. The Cloak of Virtue stops all the damage. The Cloak of Sin deals the same damage to every monster around you.",
+    "The Cloak of Balance gives half of it back to the attacker and never lets you die from it."
+  ],
+  "quest.0000000000B6101E.quest_desc": [
+    "It plays the Game of Life on a field of 25x25, with Cellular Blocks for cells. While it has a redstone signal, it takes two steps each second.",
+    "A cell with two or three neighbors lives on, and an empty place with three neighbors comes alive. What would be born in the middle 3x3 becomes mana: 60 for each step its line has lived, 6,000 at most.",
+    "Plan a garden that grows for 100 steps before it reaches the middle."
+  ],
+  "quest.0000000000B6101F.quest_desc": [
+    "Break it on the ground, and a ball of land with a radius of 14 blocks rises into the sky. One block leaves every two ticks and settles 42 blocks higher.",
+    "Each Gaia Spirit crafted into the shard adds one block to the radius, up to 33."
+  ]
+}

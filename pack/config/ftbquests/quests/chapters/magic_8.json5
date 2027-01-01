@@ -1,0 +1,1539 @@
+{
+  "id": "0000000000B80000",
+  "group": "0000000000B00000",
+  "filename": "magic_8",
+  "order_index": 7,
+  "icon": {
+    "id": "endrem:cryptic_eye",
+    "count": 1
+  },
+  "quests": [
+    {
+      "id": "0000000000B81001",
+      "x": 0.0,
+      "y": 0.0,
+      "icon": {
+        "id": "minecraft:ender_eye",
+        "count": 1
+      },
+      "shape": "hexagon",
+      "size": 1.4,
+      "dependencies": [
+        "0000000000A1100C"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82001",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "or(item(endrem:old_eye)item(endrem:rogue_eye)item(endrem:cold_eye)item(endrem:corrupted_eye)item(endrem:lost_eye)item(endrem:black_eye)item(endrem:magical_eye)item(endrem:witch_eye)item(endrem:guardian_eye)item(endrem:nether_eye)item(endrem:cursed_eye)item(endrem:wither_eye)item(endrem:undead_eye)item(endrem:evil_eye)item(endrem:exotic_eye)item(endrem:cryptic_eye))"
+            }
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83001",
+          "type": "item",
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83002",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81002",
+      "x": 7.27,
+      "y": -1.6,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "0000000000B81001"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82002",
+          "type": "item",
+          "item": {
+            "id": "endrem:old_eye",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83003",
+          "type": "item",
+          "item": {
+            "id": "minecraft:gold_nugget",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83004",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81003",
+      "x": 6.56,
+      "y": -2.45,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "0000000000B81001"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82003",
+          "type": "item",
+          "item": {
+            "id": "endrem:rogue_eye",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83005",
+          "type": "item",
+          "item": {
+            "id": "minecraft:redstone",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83006",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81004",
+      "x": 5.59,
+      "y": -3.01,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "0000000000B81001"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82004",
+          "type": "item",
+          "item": {
+            "id": "endrem:cold_eye",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83007",
+          "type": "item",
+          "item": {
+            "id": "minecraft:packed_ice",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83008",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81005",
+      "x": 4.5,
+      "y": -3.2,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "0000000000B81001"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82005",
+          "type": "item",
+          "item": {
+            "id": "endrem:corrupted_eye",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83009",
+          "type": "item",
+          "item": {
+            "id": "minecraft:emerald",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B8300A",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81006",
+      "x": 3.41,
+      "y": -3.01,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "0000000000B81001"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82006",
+          "type": "item",
+          "item": {
+            "id": "endrem:lost_eye",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B8300B",
+          "type": "item",
+          "item": {
+            "id": "minecraft:rail",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B8300C",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81007",
+      "x": 2.44,
+      "y": -2.45,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "0000000000B81001"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82007",
+          "type": "item",
+          "item": {
+            "id": "endrem:black_eye",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B8300D",
+          "type": "item",
+          "item": {
+            "id": "minecraft:iron_nugget",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B8300E",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81008",
+      "x": 1.73,
+      "y": -1.6,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "0000000000B81001"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82008",
+          "type": "item",
+          "item": {
+            "id": "endrem:magical_eye",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B8300F",
+          "type": "item",
+          "item": {
+            "id": "minecraft:emerald",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83010",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81009",
+      "x": 1.35,
+      "y": -0.56,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "0000000000B81001"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82009",
+          "type": "item",
+          "item": {
+            "id": "endrem:witch_eye",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83011",
+          "type": "item",
+          "item": {
+            "id": "minecraft:glowstone_dust",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83012",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B8100A",
+      "x": 1.35,
+      "y": 0.56,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "0000000000B81001"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B8200A",
+          "type": "item",
+          "item": {
+            "id": "endrem:guardian_eye",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83013",
+          "type": "item",
+          "item": {
+            "id": "minecraft:prismarine_shard",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83014",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B8100B",
+      "x": 1.73,
+      "y": 1.6,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "0000000000B81001"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B8200B",
+          "type": "item",
+          "item": {
+            "id": "endrem:nether_eye",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83015",
+          "type": "item",
+          "item": {
+            "id": "minecraft:nether_brick",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83016",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B8100C",
+      "x": 2.44,
+      "y": 2.45,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "0000000000B81001"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B8200C",
+          "type": "item",
+          "item": {
+            "id": "endrem:cursed_eye",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83017",
+          "type": "item",
+          "item": {
+            "id": "minecraft:gold_nugget",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83018",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B8100D",
+      "x": 3.41,
+      "y": 3.01,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "0000000000B81001",
+        "0000000000B6100F"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B8200D",
+          "type": "item",
+          "item": {
+            "id": "endrem:wither_eye",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83019",
+          "type": "item",
+          "item": {
+            "id": "minecraft:soul_sand",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B8301A",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B8100E",
+      "x": 4.5,
+      "y": 3.2,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "0000000000B81001"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B8200E",
+          "type": "item",
+          "item": {
+            "id": "endrem:undead_eye",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B8301B",
+          "type": "item",
+          "item": {
+            "id": "minecraft:bone",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B8301C",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B8100F",
+      "x": 5.59,
+      "y": 3.01,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "0000000000B81001"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B8200F",
+          "type": "item",
+          "item": {
+            "id": "endrem:evil_eye",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B8301D",
+          "type": "item",
+          "item": {
+            "id": "minecraft:emerald",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B8301E",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81010",
+      "x": 6.56,
+      "y": 2.45,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "0000000000B81001"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82010",
+          "type": "item",
+          "item": {
+            "id": "endrem:exotic_eye",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B8301F",
+          "type": "item",
+          "item": {
+            "id": "minecraft:glow_ink_sac",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83020",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81011",
+      "x": 7.27,
+      "y": 1.6,
+      "hide_dependency_lines": true,
+      "dependencies": [
+        "0000000000B81001",
+        "0000000000B7100F"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82011",
+          "type": "item",
+          "item": {
+            "id": "endrem:cryptic_eye",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83021",
+          "type": "item",
+          "item": {
+            "id": "minecraft:lapis_lazuli",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83022",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81012",
+      "x": 4.5,
+      "y": 0.0,
+      "icon": {
+        "id": "minecraft:end_portal_frame",
+        "count": 1
+      },
+      "shape": "octagon",
+      "size": 2,
+      "min_required_dependencies": 12,
+      "dependencies": [
+        "0000000000B81002",
+        "0000000000B81003",
+        "0000000000B81004",
+        "0000000000B81005",
+        "0000000000B81006",
+        "0000000000B81007",
+        "0000000000B81008",
+        "0000000000B81009",
+        "0000000000B8100A",
+        "0000000000B8100B",
+        "0000000000B8100C",
+        "0000000000B8100D",
+        "0000000000B8100E",
+        "0000000000B8100F",
+        "0000000000B81010",
+        "0000000000B81011"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82012",
+          "type": "dimension",
+          "dimension": "minecraft:the_end"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83023",
+          "type": "item",
+          "item": {
+            "id": "minecraft:glass_bottle",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83024",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81013",
+      "x": 9.0,
+      "y": -1.5,
+      "shape": "hexagon",
+      "size": 1.2,
+      "dependencies": [
+        "0000000000B81012",
+        "0000000000B61002"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82013",
+          "type": "item",
+          "item": {
+            "id": "botania:ender_air_bottle",
+            "count": 1
+          },
+          "count": 4
+        },
+        {
+          "id": "0000000000B82014",
+          "type": "item",
+          "item": {
+            "id": "botania:keep_ivy",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83025",
+          "type": "item",
+          "item": {
+            "id": "minecraft:glass_bottle",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83026",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81014",
+      "x": 10.5,
+      "y": -1.5,
+      "dependencies": [
+        "0000000000B81013"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82015",
+          "type": "item",
+          "item": {
+            "id": "extrabotany:aerialite_ingot",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83027",
+          "type": "item",
+          "item": {
+            "id": "botania:dragonstone",
+            "count": 1
+          },
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83028",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81015",
+      "x": 9.0,
+      "y": -3.0,
+      "shape": "hexagon",
+      "size": 1.2,
+      "dependencies": [
+        "0000000000B81013",
+        "0000000000B61011"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82016",
+          "type": "item",
+          "item": {
+            "id": "botania:flight_tiara",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83029",
+          "type": "item",
+          "item": {
+            "id": "minecraft:feather",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B8302A",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81016",
+      "x": 9.0,
+      "y": -4.5,
+      "dependencies": [
+        "0000000000B81015"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82017",
+          "type": "item",
+          "item": {
+            "id": "botania:black_hole_talisman",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B82018",
+          "type": "item",
+          "item": {
+            "id": "botania:ender_hand",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B8302B",
+          "type": "item",
+          "item": {
+            "id": "botania:elementium_ingot",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B8302C",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81017",
+      "x": 7.5,
+      "y": -3.75,
+      "dependencies": [
+        "0000000000B81013",
+        "0000000000B61011"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82019",
+          "type": "item",
+          "item": {
+            "id": "botania:spawner_claw",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B8201A",
+          "type": "item",
+          "item": {
+            "id": "botania:spawner_mover",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B8302D",
+          "type": "item",
+          "item": {
+            "id": "minecraft:prismarine_bricks",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B8302E",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81018",
+      "x": 10.5,
+      "y": 0.0,
+      "dependencies": [
+        "0000000000B81013",
+        "0000000000B31007"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B8201B",
+          "type": "item",
+          "item": {
+            "id": "botania:thunder_sword",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B8201C",
+          "type": "item",
+          "item": {
+            "id": "botania:star_sword",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B8302F",
+          "type": "item",
+          "item": {
+            "id": "botania:mana_diamond",
+            "count": 1
+          },
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83030",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81019",
+      "x": 10.5,
+      "y": -3.0,
+      "dependencies": [
+        "0000000000B81013"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B8201D",
+          "type": "item",
+          "item": {
+            "id": "botania:corporea_spark",
+            "count": 1
+          },
+          "count": 4
+        },
+        {
+          "id": "0000000000B8201E",
+          "type": "item",
+          "item": {
+            "id": "botania:corporea_spark_master",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83031",
+          "type": "item",
+          "item": {
+            "id": "botania:pixie_dust",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83032",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B8101A",
+      "x": 12.0,
+      "y": -3.0,
+      "dependencies": [
+        "0000000000B81019"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B8201F",
+          "type": "item",
+          "item": {
+            "id": "botania:corporea_index",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B82020",
+          "type": "item",
+          "item": {
+            "id": "botania:corporea_crystal_cube",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83033",
+          "type": "item",
+          "item": {
+            "id": "minecraft:obsidian",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83034",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B8101B",
+      "x": 13.5,
+      "y": -3.0,
+      "dependencies": [
+        "0000000000B8101A"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82021",
+          "type": "item",
+          "item": {
+            "id": "botania:corporea_funnel",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B82022",
+          "type": "item",
+          "item": {
+            "id": "botania:corporea_interceptor",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B82023",
+          "type": "item",
+          "item": {
+            "id": "botania:corporea_retainer",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83035",
+          "type": "item",
+          "item": {
+            "id": "minecraft:item_frame",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83036",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B8101C",
+      "x": 10.5,
+      "y": -4.5,
+      "dependencies": [
+        "0000000000B81019"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82024",
+          "type": "item",
+          "item": {
+            "id": "botania:red_string_container",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B82025",
+          "type": "item",
+          "item": {
+            "id": "botania:red_string_dispenser",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B82026",
+          "type": "item",
+          "item": {
+            "id": "botania:red_string_comparator",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83037",
+          "type": "item",
+          "item": {
+            "id": "botania:livingrock",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83038",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B8101D",
+      "x": 9.0,
+      "y": 1.5,
+      "shape": "diamond",
+      "size": 1.2,
+      "dependencies": [
+        "0000000000B81012"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82027",
+          "type": "item",
+          "item": {
+            "id": "minecraft:dragon_breath",
+            "count": 1
+          },
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83039",
+          "type": "item",
+          "item": {
+            "id": "minecraft:dragon_breath",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B8303A",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B8101E",
+      "x": 9.0,
+      "y": 3.5,
+      "shape": "octagon",
+      "size": 1.2,
+      "dependencies": [
+        "0000000000B8101D"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82028",
+          "type": "item",
+          "item": {
+            "id": "minecraft:elytra",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B82029",
+          "type": "item",
+          "item": {
+            "id": "minecraft:shulker_shell",
+            "count": 1
+          },
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B8303B",
+          "type": "item",
+          "item": {
+            "id": "minecraft:chorus_fruit",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B8303C",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B8101F",
+      "x": 10.5,
+      "y": 3.5,
+      "dependencies": [
+        "0000000000B8101E",
+        "0000000000B21012"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B8202A",
+          "type": "item",
+          "item": {
+            "id": "ars_nouveau:relay_warp",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B8303D",
+          "type": "item",
+          "item": {
+            "id": "minecraft:popped_chorus_fruit",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B8303E",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81020",
+      "x": 9.0,
+      "y": 5.0,
+      "dependencies": [
+        "0000000000B8101E",
+        "0000000000B71008",
+        "0000000000B7101A"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B8202B",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:infused_spawner_rune",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B8202C",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:ignore_players_spawner_rune",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B8202D",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:no_ai_spawner_rune",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B8303F",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:spawner_rune",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83040",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81021",
+      "x": 10.5,
+      "y": 1.5,
+      "shape": "octagon",
+      "size": 1.2,
+      "dependencies": [
+        "0000000000B8101D",
+        "0000000000B7100D"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B8202E",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:godforged_pearl",
+            "count": 1
+          },
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83041",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:arcane_sands",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83042",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81022",
+      "x": 12.0,
+      "y": 1.5,
+      "dependencies": [
+        "0000000000B81021",
+        "0000000000B7101C"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B8202F",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:infused_breath",
+            "count": 1
+          },
+          "count": 3
+        },
+        {
+          "id": "0000000000B82030",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:endshelf",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83043",
+          "type": "item",
+          "item": {
+            "id": "minecraft:dragon_breath",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83044",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81023",
+      "x": 13.5,
+      "y": 1.5,
+      "dependencies": [
+        "0000000000B81022",
+        "0000000000B8101E"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82031",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:pearl_endshelf",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B82032",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:draconic_endshelf",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83045",
+          "type": "item",
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83046",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81024",
+      "x": 13.5,
+      "y": 0.0,
+      "shape": "hexagon",
+      "size": 1.4,
+      "dependencies": [
+        "0000000000B81023",
+        "0000000000B71016"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82033",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:ender_library",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83047",
+          "type": "item",
+          "item": {
+            "id": "minecraft:book",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B83048",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B81025",
+      "x": 13.5,
+      "y": 3.5,
+      "optional": true,
+      "dependencies": [
+        "0000000000B81023",
+        "0000000000B71004"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B82034",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:ender_gem_case",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B83049",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:gem_dust",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B8304A",
+          "type": "xp",
+          "xp": 300,
+          "team_reward": false
+        }
+      ]
+    }
+  ]
+}

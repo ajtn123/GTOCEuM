@@ -1,0 +1,121 @@
+{
+  "chapter.0000000000BF0000.title": "Magic XV: Resonance",
+  "quest.0000000000BF1001.title": "Three inscriptions",
+  "quest.0000000000BF1001.quest_desc": [
+    "Put The Origin, The End or The Chaos on an Enchanting Apparatus, with four Stress-Proof Casings, two Manipulation Essences and two Spirit Fuel, and you get four casings.",
+    "A flower will stand on them. It takes up to 228 of the origin, 376 of the end and 124 of the chaos."
+  ],
+  "quest.0000000000BF1002.quest_desc": [
+    "The Large Perfusion Device grows the bud from nearly everything you have ever gathered: 16 flawless gems of each leyline crystal, 64 Star Stones V, 64 Nether Stars, 64 Wilden Tributes, 16 Affix Essences of \"Thunderstruck\". The Rune Tablet of Fimbultyr, the Master Band of Mana, the Dice of Fate and Pandora's Box only watch.",
+    "The flower opens with 1,120 Spell Prism Casings. While it works, it asks for one more ingredient at a steady beat. If a beat is missing, it waits."
+  ],
+  "quest.0000000000BF1003.title": "Out of tune",
+  "quest.0000000000BF1003.quest_desc": [
+    "The flower learns. A recipe that it knows gets up to ten times as fast, and more of it runs at once. But each one it finishes also shifts its tune: the time drifts between 0.05 and 20 times, the beat between 0.1 and 16 times.",
+    "Put a second flower in, with circuit 32 and Livingrock Dust for the beat, and it tunes itself again in a moment. When you like the sound, right-click with Nether Stars: each one holds it for five recipes."
+  ],
+  "quest.0000000000BF1004.title": "Stars from embers",
+  "quest.0000000000BF1004.quest_desc": [
+    "In Alfheim the flower hears two more songs. With a Nether Star inside, 256 Nether Ember Dust, Star Stone Dust and 250 mB of Energy Solidifier become 16 Nether Stars. With a Gaia Spirit inside, 16 Gaia Dust and Final Purifier become eight Gaia Spirits.",
+    "The one inside is never used up. The beat is 100 mB of Well water every 10 ticks."
+  ],
+  "quest.0000000000BF1005.title": "One becomes four",
+  "quest.0000000000BF1005.quest_desc": [
+    "With the flower, a single ore is enough for a whole harvest. Take the fine dust from the Dehydrator, mix it at LuV with residue and Mana Crystals, and wake it at ZPM with four catalysts: two dusts.",
+    "At UV they grow once more, between coils of at least 3,600 K: four."
+  ],
+  "quest.0000000000BF1006.title": "A new skin",
+  "quest.0000000000BF1006.quest_desc": [
+    "At UHV and 4,200 K, the four dusts melt under a skin of two rare traces. What peels off is called dregs. Keep it, for the crystal will want it back.",
+    "At UEV, eight catalysts and 12,000 mB of the reagent turn the melt into eight dusts."
+  ],
+  "quest.0000000000BF1007.title": "Giants in the garden",
+  "quest.0000000000BF1007.quest_desc": [
+    "The flower sings to the eight dusts at 8,192 mana/t, with a rare trace every 8 ticks. At 2,400 K, the song crystallizes in the cauldron: 32 dusts.",
+    "In a UEV bath, they grow into one giant together with 64 pieces of another crystal's debris and 12 dregs. Sift it: a 30% chance of eight exquisite gems, and 50% of 16 flawless ones."
+  ],
+  "quest.0000000000BF1008.title": "The note that stays",
+  "quest.0000000000BF1008.quest_desc": [
+    "A Nether Star holds the tune for five recipes, a Stabilizer Core for 10,000,000. In it, a Time Dilation Containment Unit stands between double plates of infuscolium and long rods of amprosium.",
+    "Nobody will ever hear the flower out of tune again."
+  ],
+  "quest.0000000000BF1009.title": "Beyond the seventh",
+  "quest.0000000000BF1009.quest_desc": [
+    "From the eighth on, Star Stones drink nothing but starlight, and a Celestial Condenser finds that only in orbit: 40 every 10 ticks.",
+    "One stone needs 100,000 of it on its way from VII to XII. You will need 40 of them, so bring more than one condenser."
+  ],
+  "quest.0000000000BF100A.quest_desc": [
+    "64 condensers and 64 UHV field generators become one voice in the flower. It wants a Nether Star every 5 ticks, for 12,000 ticks. Tune it first!",
+    "The spire stands on 24 Star Stones XII. It gathers 100 times as much light as a condenser, under any roof, and runs as many recipes at once as the light allows."
+  ],
+  "quest.0000000000BF100B.title": "An ocean every half second",
+  "quest.0000000000BF100B.quest_desc": [
+    "Sneak-right-click the spire with an empty hand to overclock it: 32 times the light for 16 times the mana, up to four times. The last step takes 67,108,864 mana every 10 ticks, and the spire switches it off when the hatches run low.",
+    "Eight Stopgap Measures turn a 64 A Substation Hatch of ZPM to OpV into a mana hatch. A single one of UHV holds 536,870,912 mana."
+  ],
+  "quest.0000000000BF100C.title": "Moonlight in the wires",
+  "quest.0000000000BF100C.quest_desc": [
+    "One day the machines began to ask for magic, too. This is the first alloy that does not melt without it: eight metals in equal parts, infused gold and astral silver among them, at 10,400 K.",
+    "There is some of it in every emitter and sensor of UHV."
+  ],
+  "quest.0000000000BF100D.title": "Light that keeps its shape",
+  "quest.0000000000BF100D.quest_desc": [
+    "In a Neutron Activator, 16 Photonium Dust, 64 Matter Balls and 1,000 mB of liquid quantanium turn into light that you can hold. A High-Frequency Laser looks on and is not used up.",
+    "Machines that think with light are built from it."
+  ],
+  "quest.0000000000BF100E.title": "The goddess in the furnace",
+  "quest.0000000000BF100E.quest_desc": [
+    "Three dusts of astral silver and five of infused gold in a melt of 396, at 12,345 K. That is all it takes to make plain titanium shine like the moon."
+  ],
+  "quest.0000000000BF100F.title": "The smith of fire",
+  "quest.0000000000BF100F.quest_desc": [
+    "Four parts of orichalcum and one of alfsteel, fused at 245,760 EU/t. The elves would call it a waste. The machines call it the hottest thing that they can stand on."
+  ],
+  "quest.0000000000BF1010.title": "What the sculk remembers",
+  "quest.0000000000BF1010.quest_desc": [
+    "A Soul-Touched Sculkshelf whispers, a seed of silicon listens. Echo Grass from the Otherside and 20,000 mB of Liquid Echo Shard lie between them, at 11,112 K.",
+    "Four crystals grow out of that, and each remembers somebody. The shelf can tell its story again and again."
+  ],
+  "quest.0000000000BF1011.title": "Earth and fire",
+  "quest.0000000000BF1011.quest_desc": [
+    "Titansteel, ytterbium and the crystals of earth, fire and entropy, in an Alloy Blast Smelter at 16,000 K.",
+    "It bends by less than a thought, and so every emitter and sensor of UXV is made with it."
+  ],
+  "quest.0000000000BF1012.title": "Blood of the Nether",
+  "quest.0000000000BF1012.quest_desc": [
+    "An Epic Arc Generator strikes Blaze Quartz, netherrack and adamantium in a breath of Salamander Vapor. What falls down glows for years."
+  ],
+  "quest.0000000000BF1013.title": "Nine metals, five spells",
+  "quest.0000000000BF1013.quest_desc": [
+    "A plasma grown from Resonant Quarz meets liquid Gaia metal in a fusion reactor.",
+    "Now you have all that magic adds to legendarium: of its nine metals, kalendrite, ignatius, sanguinite and quicksilver are half spell, and the soul crystal hides in a fifth."
+  ],
+  "quest.0000000000BF1014.quest_desc": [
+    "The fourth module of a Nano Integrated Processing Center teaches nano swarms to weave spells.",
+    "Its hall takes 353 Alfsteel Casings, up to 304 Source Fiber Machine Casings, 48 Solaris Lenses, whole blocks of Star Blood and Soul Jade, and frames of photonic crystallite."
+  ],
+  "quest.0000000000BF1015.title": "They learned too much",
+  "quest.0000000000BF1015.quest_desc": [
+    "A Runerock Nano Swarm, 16 Manipulation Essences, 64 Pixie Dust, three Eyes of the Ancients and 232,000 mB of Fractal Petal Solvent, at 1,048,000 EU/t and 8,800 K.",
+    "The swarm comes back dirty and very quiet. With it come four Unstable Gaia Souls, and nobody knows where it found them."
+  ],
+  "quest.0000000000BF1016.title": "One tick of a hundred",
+  "quest.0000000000BF1016.quest_desc": [
+    "The Large Alchemical Device has a second half. Six Transmutation Catalysts, five Amprosium Active Casings and a wall of 132 Corrosion-Resistant PPS Casings, and every brew is done in 1% of the time, for the same mana."
+  ],
+  "quest.0000000000BF1017.title": "From petals to forests",
+  "quest.0000000000BF1017.quest_desc": [
+    "32 double plates each of alfsteel, Gaia metal and orichalcos carry the dome. Below it, crops and whole trees grow side by side, all of them at once, and better glass lets in more.",
+    "You have come a long way from eight petals in a stone bowl."
+  ],
+  "quest.0000000000BF1018.title": "The pool without a bottom",
+  "quest.0000000000BF1018.quest_desc": [
+    "Magic and machine meet for the last time, on a Terrestrial Agglomeration Plate. A MAX integrated control core, the seven runes of sin, four terrasteel blocks and four Gaia Spirits make a Mana Tablet endless.",
+    "That tablet, a second core, four blocks of dragonstone and four more Gaia Spirits do the same for a Fabulous Mana Pool. Each of the two takes 1,000,000 mana, and it is the last mana you will ever have to count."
+  ],
+  "quest.0000000000BF1019.title": "Ask and it is there",
+  "quest.0000000000BF1019.quest_desc": [
+    "One more core, a Master Corporea Spark, a Rune of Mana, four blocks of elementium, Pixie Dust and Gaia Spirits, and 500,000 mana.",
+    "Whatever lies in the chest below this spark is never used up. It began with a flower in the grass, and now there is nothing left that you could run out of."
+  ]
+}

@@ -1,0 +1,1097 @@
+{
+  "id": "0000000000B90000",
+  "group": "0000000000B00000",
+  "filename": "magic_9",
+  "order_index": 8,
+  "icon": {
+    "id": "gtoceum_core:alchemy_cauldron",
+    "count": 1
+  },
+  "quests": [
+    {
+      "id": "0000000000B91001",
+      "x": 0.0,
+      "y": -1.5,
+      "dependencies": [
+        "0000000000B61002"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B92001",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:colorful_mystical_flower",
+            "count": 1
+          },
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B93001",
+          "type": "item",
+          "item": {
+            "id": "botania:fertilizer",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B93002",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B91002",
+      "x": 0.0,
+      "y": -3.0,
+      "optional": true,
+      "dependencies": [
+        "0000000000B91001"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B92002",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:wreath",
+            "count": 1
+          },
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B93003",
+          "type": "item",
+          "item": {
+            "id": "minecraft:honey_bottle",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B93004",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B91003",
+      "x": 0.0,
+      "y": 0.0,
+      "shape": "hexagon",
+      "size": 1.4,
+      "dependencies": [
+        "0000000000B4100E",
+        "0000000000A11015"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B92003",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:alchemy_cauldron",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B92004",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:heat_hatch",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B93005",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:manasteel_casing",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B93006",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B91004",
+      "x": 1.5,
+      "y": -1.5,
+      "dependencies": [
+        "0000000000B91001",
+        "0000000000B91003"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B92005",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:fractal_petal_solvent_bucket",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B93007",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:colorful_mystical_flower",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B93008",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B91005",
+      "x": 1.5,
+      "y": 0.0,
+      "dependencies": [
+        "0000000000B91003"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B92006",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:gnome_crystal_dust",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B92007",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:sylph_crystal_dust",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B92008",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:undine_crystal_dust",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B92009",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:salamander_crystal_dust",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B9200A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:perditio_crystal_dust",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B93009",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:perditio_crystal_dust",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B9300A",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B91006",
+      "x": 3.0,
+      "y": 0.0,
+      "dependencies": [
+        "0000000000B91004",
+        "0000000000B91005"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B9200B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:gnome_bucket",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B9200C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:sylph_bucket",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B9200D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:undine_bucket",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B9200E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:salamander_bucket",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B9300B",
+          "type": "item",
+          "item": {
+            "id": "minecraft:blaze_powder",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B9300C",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B91007",
+      "x": 3.0,
+      "y": -1.5,
+      "dependencies": [
+        "0000000000B91004",
+        "0000000000B41011",
+        "0000000000B6100A",
+        "0000000000A31009"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B9200F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:cycle_of_blossoms_solvent_bucket",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B9300D",
+          "type": "item",
+          "item": {
+            "id": "botania:dragonstone",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B9300E",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B91008",
+      "x": 4.5,
+      "y": -1.5,
+      "shape": "hexagon",
+      "size": 1.2,
+      "dependencies": [
+        "0000000000B91006",
+        "0000000000B91007"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B92010",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:aether_bucket",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B9300F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:perditio_crystal_dust",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B93010",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B91009",
+      "x": 0.0,
+      "y": 1.5,
+      "shape": "gear",
+      "size": 1.2,
+      "dependencies": [
+        "0000000000B4100F",
+        "0000000000B21006",
+        "0000000000A31009"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B92011",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_perfusion_device",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B92012",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:source_stone_casing",
+            "count": 1
+          },
+          "count": 16
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B93011",
+          "type": "item",
+          "item": {
+            "id": "ars_nouveau:source_gem",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B93012",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B9100A",
+      "x": 1.5,
+      "y": 1.5,
+      "dependencies": [
+        "0000000000B91009",
+        "0000000000B41011",
+        "0000000000B2101A"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B92013",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:wilden_slate",
+            "count": 1
+          },
+          "count": 9
+        },
+        {
+          "id": "0000000000B92014",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:frozen_pearl",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B93013",
+          "type": "item",
+          "item": {
+            "id": "ars_nouveau:wilden_horn",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B93014",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B9100B",
+      "x": 0.0,
+      "y": 3.0,
+      "shape": "gear",
+      "size": 1.2,
+      "dependencies": [
+        "0000000000B31010",
+        "0000000000B41012",
+        "0000000000B61002"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B92015",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_beam_assembler",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B93015",
+          "type": "item",
+          "item": {
+            "id": "botania:lens_normal",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B93016",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B9100C",
+      "x": 1.5,
+      "y": 3.0,
+      "dependencies": [
+        "0000000000B41012",
+        "0000000000B81008",
+        "0000000000B61005",
+        "0000000000B11016",
+        "0000000000B5100B"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B92016",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:pulse_machine_maintenance_pedestal",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B92017",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:pulse_core",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B93017",
+          "type": "item",
+          "item": {
+            "id": "ars_nouveau:manipulation_essence",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B93018",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B9100D",
+      "x": 3.0,
+      "y": 1.5,
+      "dependencies": [
+        "0000000000B61011",
+        "0000000000B61005"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B92018",
+          "type": "item",
+          "item": {
+            "id": "botania:gaia_spreader",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B92019",
+          "type": "item",
+          "item": {
+            "id": "botania:alfsteel_spreader",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B93019",
+          "type": "item",
+          "item": {
+            "id": "botania:dragonstone",
+            "count": 1
+          },
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B9301A",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B9100E",
+      "x": 4.5,
+      "y": 1.5,
+      "shape": "gear",
+      "size": 1.2,
+      "dependencies": [
+        "0000000000B9100D",
+        "0000000000B81017",
+        "0000000000B61004",
+        "0000000000B6101E",
+        "0000000000A31004"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B9201A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_garden",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B9301B",
+          "type": "item",
+          "item": {
+            "id": "botania:endoflame",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B9301C",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B9100F",
+      "x": 3.0,
+      "y": 3.0,
+      "dependencies": [
+        "0000000000B41005",
+        "0000000000B61011",
+        "0000000000A31009"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B9201B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mv_primitive_magic_energy",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B9201C",
+          "type": "item",
+          "item": {
+            "id": "botania:mana_bomb",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B9301D",
+          "type": "item",
+          "item": {
+            "id": "minecraft:tnt",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B9301E",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B91010",
+      "x": 4.5,
+      "y": 3.0,
+      "dependencies": [
+        "0000000000B9100F",
+        "0000000000B41015",
+        "0000000000B11011",
+        "0000000000A3100F",
+        "0000000000A4100E"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B9201D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:advanced_mana_distributor",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B9301F",
+          "type": "item",
+          "item": {
+            "id": "botania:mana_tablet",
+            "count": 1
+          },
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B93020",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B91011",
+      "x": 6.0,
+      "y": 0.0,
+      "shape": "hexagon",
+      "size": 1.4,
+      "dependencies": [
+        "0000000000B4100D",
+        "0000000000B61002",
+        "0000000000A3100F",
+        "0000000000A3101C"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B9201E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:hv_mana_machine_hull",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B9201F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:hv_mana_generator",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B93021",
+          "type": "item",
+          "item": {
+            "id": "botania:elementium_ingot",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B93022",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B91012",
+      "x": 7.5,
+      "y": 0.0,
+      "dependencies": [
+        "0000000000B91011",
+        "0000000000B6100A"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B92020",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:hv_mana_input_hatch",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B92021",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:hv_mana_output_hatch",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B93023",
+          "type": "item",
+          "item": {
+            "id": "botania:elf_glass",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B93024",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B91013",
+      "x": 7.5,
+      "y": 1.5,
+      "shape": "gear",
+      "size": 1.2,
+      "dependencies": [
+        "0000000000B91011",
+        "0000000000B41011",
+        "0000000000B31014",
+        "0000000000A4100E"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B92022",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:industrial_altar",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B93025",
+          "type": "item",
+          "item": {
+            "id": "botania:livingrock",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B93026",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B91014",
+      "x": 9.0,
+      "y": 1.5,
+      "dependencies": [
+        "0000000000B91013",
+        "0000000000B3101C"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B92023",
+          "type": "item",
+          "item": {
+            "id": "botania:rune_mana",
+            "count": 1
+          },
+          "count": 16
+        },
+        {
+          "id": "0000000000B92024",
+          "type": "item",
+          "item": {
+            "id": "extrabotany:photonium_ingot",
+            "count": 1
+          },
+          "count": 8
+        },
+        {
+          "id": "0000000000B92025",
+          "type": "item",
+          "item": {
+            "id": "extrabotany:shadowium_ingot",
+            "count": 1
+          },
+          "count": 8
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B93027",
+          "type": "item",
+          "item": {
+            "id": "minecraft:gold_nugget",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B93028",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B91015",
+      "x": 7.5,
+      "y": -1.5,
+      "shape": "gear",
+      "size": 1.2,
+      "dependencies": [
+        "0000000000B91011",
+        "0000000000B6100D",
+        "0000000000A4100E"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B92026",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:elf_exchange",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B92027",
+          "type": "item",
+          "item": {
+            "id": "masterfulbotany:alfheim_rune",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B93029",
+          "type": "item",
+          "item": {
+            "id": "botania:pixie_dust",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B9302A",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B91016",
+      "x": 7.5,
+      "y": -3.0,
+      "dependencies": [
+        "0000000000B4100F",
+        "0000000000B21002",
+        "0000000000A4100C"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B92028",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:village_trading_station",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B9302B",
+          "type": "item",
+          "item": {
+            "id": "minecraft:emerald",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B9302C",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B91017",
+      "x": 9.0,
+      "y": -3.0,
+      "shape": "gear",
+      "dependencies": [
+        "0000000000B7100E",
+        "0000000000B71002",
+        "0000000000B1100A",
+        "0000000000A11017",
+        "0000000000A31004"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B92029",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:rarity_forge",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B9302D",
+          "type": "item",
+          "item": {
+            "id": "botania:mana_glass",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B9302E",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B91018",
+      "x": 9.0,
+      "y": 0.0,
+      "dependencies": [
+        "0000000000B41016",
+        "0000000000B6100A",
+        "0000000000A41018"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B9202A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_storage_cell_256k",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B9202B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:fluix_mana_pool",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B9302F",
+          "type": "item",
+          "item": {
+            "id": "ae2:fluix_crystal",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B93030",
+          "type": "xp",
+          "xp": 400,
+          "team_reward": false
+        }
+      ]
+    }
+  ]
+}

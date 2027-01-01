@@ -57,11 +57,12 @@
   "quest.0000000000AD1008.title": "UXV emitters and sensors",
   "quest.0000000000AD1008.quest_desc": [
     "A vibranium frame, a UXV motor, two unstable stars, two UXV circuits and 64 foils each of naquadria taranium and titan precision steel.",
-    "The steel needs three elemental crystals and smelts for 1 hour, 25 minutes and 24 seconds a batch at UV power. Start it early."
+    "The steel needs three elemental crystals from the magic line and smelts for 1 hour, 25 minutes and 24 seconds a batch at UV power. Start it early."
   ],
   "quest.0000000000AD100D.quest_desc": [
     "Nine legendary metals meet in the forge, 576 mB each, lit by a leptonic charge and a cell of neutron plasma. The cell takes 1,000 mB each of liquid neutronium and heavy lepton mixture.",
-    "Fusion reactors make lemurite, kalendrite, ignatius, ceruclase and quicksilver. Neutron activators make alduorite and haderoth. Celenegil comes from the Mass Fabricator, and an arc generator turns adamantium and blaze quartz into sanguinite."
+    "Fusion reactors make lemurite, kalendrite, ignatius, ceruclase and quicksilver. Neutron activators make alduorite and haderoth. Celenegil comes from the Mass Fabricator, and an arc generator turns adamantium and blaze quartz into sanguinite.",
+    "Five of the nine need something from the magic line."
   ],
   "quest.0000000000AD101B.title": "Computing with stars",
   "quest.0000000000AD101B.quest_desc": [
@@ -102,7 +103,8 @@
   ],
   "quest.0000000000AD1015.quest_desc": [
     "UEV circuits, made two at a time in a cleanroom at 31,457,280 EU/t.",
-    "The PCB Factory coats the boards with 32 uruium foils. Each core takes 24 of every cosmic SMD part and an ultrashort pulse laser."
+    "The PCB Factory coats the boards with 32 uruium foils. Each core takes 24 of every cosmic SMD part and an ultrashort pulse laser.",
+    "The resistors are wound with blazecube. It starts as gem dust, sculk catalysts and sanguinite in the Stellar Forge."
   ],
   "quest.0000000000AD1016.title": "Cosmic computers",
   "quest.0000000000AD1016.quest_desc": [
@@ -128,7 +130,8 @@
   ],
   "quest.0000000000AD101C.title": "Blood of the dragon",
   "quest.0000000000AD101C.quest_desc": [
-    "The SPS machine turns stem cells into dragon stem cells, and a Biochemical Reaction Chamber with naquadria raises them into dragon cells. Brew the cells into blood, mix it with gelatin and spin out the dragon element.",
+    "It begins with Infused Dragon's Breath from the magic line. An extractor gets 1,000 mB of breath out of three bottles, and a distillery in a cleanroom turns it into half as much enriched breath.",
+    "With that, the SPS machine turns stem cells into dragon stem cells, and a Biochemical Reaction Chamber with naquadria raises them into dragon cells. Brew the cells into blood, mix it with gelatin and spin out the dragon element.",
     "An autoclave at 125,829,120 EU/t grows draconium dust from draconium dirt and 1,000 mB of the element. The 64 enderium swarms it needs are not used up."
   ],
   "quest.0000000000AD1012.title": "Bottled starlight",

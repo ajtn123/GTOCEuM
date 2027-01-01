@@ -1,0 +1,144 @@
+{
+  "chapter.0000000000B70000.title": "Magic VII: Gems and shelves",
+  "quest.0000000000B71001.title": "A gem under the anvil",
+  "quest.0000000000B71001.quest_desc": [
+    "Gems lie in chests and sometimes fall from monsters. Each one is a bonus that waits for a piece of equipment with a socket.",
+    "Drop an anvil on the gems you don't need. Nearly everything in this chapter asks for their dust.",
+    "A book and a gold ingot make the Chronicle of Shadows, which explains it all in detail."
+  ],
+  "quest.0000000000B71002.quest_desc": [
+    "Two gems of the same kind and purity become one of the next purity: cracked, chipped, flawed, normal, flawless, perfect.",
+    "Each step also costs Gem Dust and materials from salvaged items. The first one takes three pieces of Mysterious Scrap Metal or one of Timeworn Fabric."
+  ],
+  "quest.0000000000B71003.title": "In and out of the socket",
+  "quest.0000000000B71003.quest_desc": [
+    "A Sigil of Socketing adds a socket to an item, twice at most. Combine the two at a smithing table.",
+    "A gem goes in the same way, or you right-click the item with it in your inventory. A Sigil of Withdrawal gives all the gems back."
+  ],
+  "quest.0000000000B71004.quest_desc": [
+    "It holds 32,767 gems of every kind and purity and finds them by name, or by the item they fit.",
+    "Six more slots take dust and materials. With these it cuts gems itself, and you can retire the table."
+  ],
+  "quest.0000000000B71005.title": "Worth more in pieces",
+  "quest.0000000000B71005.quest_desc": [
+    "Affix items carry bonuses of their own, next to any enchantments. They lie in chests, fall from stronger monsters, and wandering traders sell a few.",
+    "The table takes one apart and returns one to four pieces of a material that depends on its rarity. Common items give Mysterious Scrap Metal. Gems and plain equipment can go in as well."
+  ],
+  "quest.0000000000B71006.quest_desc": [
+    "No need to wait for luck: here your own armor, weapons and tools get new affixes, as often as you like.",
+    "Common takes one piece of scrap metal and level 2. Uncommon takes two pieces of fabric, level 5 and a sigil, and rare takes two crystal shards, level 15 and two sigils."
+  ],
+  "quest.0000000000B71007.title": "Into the Frontier",
+  "quest.0000000000B71007.quest_desc": [
+    "Press Ctrl + T to see the five world tiers. You start in Haven. Affix items in all four armor slots and in your hand unlock Frontier, but you have to switch over yourself.",
+    "Each tier brings stronger monsters and better finds, and it raises the Eterna that you can use at an enchanting table: 30, 45, 60, 75, 100.",
+    "From Frontier on, a noise and a beam of light announce invaders. Each of them drops an affix item."
+  ],
+  "quest.0000000000B71008.title": "Spawners that burst",
+  "quest.0000000000B71008.quest_desc": [
+    "Silk Touch lets you carry a spawner home. An explosion shakes it instead: a few seconds later it bursts, and Spawner Chains lie among the monsters it held.",
+    "Runes made from them change a spawner when you right-click it: how fast, how many, how far, or only with redstone. With Nether Quartz in the other hand most runes work in reverse."
+  ],
+  "quest.0000000000B71009.title": "The Ascent",
+  "quest.0000000000B71009.quest_desc": [
+    "Wear four uncommon or better pieces of armor, hold a fifth item, and kill an invader. That unlocks Ascent.",
+    "Half of all affix items are rare there. A rare one has an effect of its own, and often a socket or two."
+  ],
+  "quest.0000000000B7100A.title": "Better metal, same magic",
+  "quest.0000000000B7100A.quest_desc": [
+    "Three templates lift tools and armor at a smithing table, one step at a time: stone or chain to iron, iron to gold, gold to diamond.",
+    "Enchantments, affixes and gems stay on the item, so a lucky find can grow with you."
+  ],
+  "quest.0000000000B7100B.title": "Up to the Summit",
+  "quest.0000000000B7100B.quest_desc": [
+    "Five rare items on your body and a dead Wither unlock Summit. Common items no longer appear there.",
+    "Instead, 54% of all affix items are epic. Each of these has an ability that you could not get from any enchantment."
+  ],
+  "quest.0000000000B7100C.quest_desc": [
+    "A netherite ingot and two Arcane Sands turn the simple table into this one. It also makes epic and mythic items.",
+    "Epic takes two portions of sand, level 30 and four sigils. Mythic takes three Godforged Pearls, level 50 and five sigils."
+  ],
+  "quest.0000000000B7100D.title": "One in twenty",
+  "quest.0000000000B7100D.quest_desc": [
+    "At the Summit, one affix item in 20 is mythic: four bonuses, two effects and an ability. Take the first ones apart, unless they are too good for that."
+  ],
+  "quest.0000000000B7100E.quest_desc": [
+    "It works on a single affix and leaves the others alone.",
+    "Two sigils and 225 levels make an affix 25% stronger. One sigil and 175 levels exchange it for another one of the same type."
+  ],
+  "quest.0000000000B7100F.title": "The three values",
+  "quest.0000000000B7100F.quest_desc": [
+    "Three values decide what the table offers. Eterna is the power, Quanta lets the result stray from it, and Arcana brings several enchantments at once: at least two from 25%, three from 75%.",
+    "A bookshelf is worth 2 Eterna, so 15 of them make 30. In the first world tier you can't use more than that."
+  ],
+  "quest.0000000000B71010.title": "Shelves of fire and water",
+  "quest.0000000000B71010.quest_desc": [
+    "Nether bricks and a blaze rod make the Hellshelf: 3 Eterna and 3% Quanta. Prismarine bricks and a pufferfish make the Seashelf: 3 Eterna and 3% Arcana.",
+    "Every shelf raises Eterna only up to its own limit. These two reach 45, which a plain bookshelf never does."
+  ],
+  "quest.0000000000B71011.title": "The third offer",
+  "quest.0000000000B71011.quest_desc": [
+    "Put a shelf on the table as if to enchant it. When the three values are right, the third offer makes something better of it, for three lapis lazuli and as many levels as the recipe has Eterna.",
+    "The Infused Hellshelf wants 45 Eterna and 30% Quanta, the Infused Seashelf 45 Eterna, 15% Quanta and 10% Arcana. Both are worth 5 Eterna and reach 60."
+  ],
+  "quest.0000000000B71012.title": "Blaze and glow",
+  "quest.0000000000B71012.quest_desc": [
+    "The Blazing Hellshelf burns for power: 10 Eterna up to 65 and 10% Quanta, but it hides a clue.",
+    "The Glowing Hellshelf is the calmer one. It gives 5 Eterna and 5% Quanta, and a little Arcana too."
+  ],
+  "quest.0000000000B71013.title": "Crystal and heart",
+  "quest.0000000000B71013.quest_desc": [
+    "The Crystalline Seashelf adds to all three values: 5 Eterna, 3% Quanta and 5% Arcana.",
+    "A Heart of the Sea makes the Heart-Forged Seashelf. Its 15 Eterna and 20% Arcana beat every other shelf at this height."
+  ],
+  "quest.0000000000B71014.title": "No more surprises",
+  "quest.0000000000B71014.quest_desc": [
+    "One enchantment of each offer is always shown. A Hellshelf of Sight near the table shows one more.",
+    "The Seashelf of Aquatic Filtration takes enchanted books. What is in these books never appears at the table."
+  ],
+  "quest.0000000000B71015.title": "Waking a shelf",
+  "quest.0000000000B71015.quest_desc": [
+    "Six cracked deepslate tiles and three books make a shelf that sleeps. It is worth no more than a bookshelf.",
+    "60 Eterna, 40% Quanta and 40% Arcana wake it. Then it gives 5 of each and reaches 70."
+  ],
+  "quest.0000000000B71016.quest_desc": [
+    "It reads enchanted books and keeps every enchantment as points, up to level 16. One click takes out a level, Shift + click as many as possible.",
+    "It never goes above the highest level that you once gave it, so bring at least one good book."
+  ],
+  "quest.0000000000B71017.quest_desc": [
+    "Mending, Frost Walker and other treasures never appear at a normal table. With this shelf beside it, they do.",
+    "It is worth 10 Eterna up to 70, but takes away 15% Quanta and 15% Arcana."
+  ],
+  "quest.0000000000B71018.title": "Three ways to save a spell",
+  "quest.0000000000B71018.quest_desc": [
+    "Combine a tome and an enchanted item in an anvil to get the enchantments on a book. The Tome of Scrapping saves half of them, the Tome of Superior Scrapping saves all, and both destroy the item.",
+    "The Tome of Extraction saves all and the item too.",
+    "The second tome wants 45 Eterna, 25–50% Quanta and 35% Arcana, the third one 60 Eterna, 25–75% and 45%."
+  ],
+  "quest.0000000000B71019.title": "Not only shelves",
+  "quest.0000000000B71019.quest_desc": [
+    "The third offer also takes other things. At 60 Eterna, 25% Quanta and 25% Arcana, a honey bottle becomes eight Bottle o' Enchanting.",
+    "An Inert Trident wakes at 40 Eterna, 20–50% and 35%. A block of amethyst begins to bud at 60, 30–50% and 50%.",
+    "At 70, 50% and 50% one echo shard becomes four."
+  ],
+  "quest.0000000000B7101A.title": "What the city whispers",
+  "quest.0000000000B7101A.quest_desc": [
+    "An ancient city has all you need: echo shards in its chests, sculk and soul lanterns along its streets. Just tread softly.",
+    "The Echoing Deepshelf gives 15% Arcana and the Soul-Touched Deepshelf 15% Quanta. Both are worth 5 Eterna and reach 75, the most you can use at the Summit."
+  ],
+  "quest.0000000000B7101B.title": "Too loud",
+  "quest.0000000000B7101B.quest_desc": [
+    "The sculk shriekers warn you three times. At the fourth noise the Warden climbs out of the ground, and its scream goes through armor and walls.",
+    "It has 500 health and follows your sounds and smell. Its tendrils are what the best shelves are made of."
+  ],
+  "quest.0000000000B7101C.title": "Shelves with ears",
+  "quest.0000000000B7101C.quest_desc": [
+    "Both are worth 10 Eterna up to 80 and show one more clue. The Echoing Sculkshelf adds 10% Quanta and 15% Arcana, the Soul-Touched Sculkshelf 15% and 10%.",
+    "To go beyond 75, you need the last world tier. The way there leads through the End."
+  ],
+  "quest.0000000000B7101D.title": "Behind the silence",
+  "quest.0000000000B7101D.quest_desc": [
+    "The great frame in an ancient city is a portal. Clear the sculk veins out of it and light it with the Sculk Flint and Steel.",
+    "It leads to the Otherside, a silent world with ores of its own. Take an Echo Of Return along, four echo shards around an ender pearl: it brings you back to your spawn point."
+  ]
+}

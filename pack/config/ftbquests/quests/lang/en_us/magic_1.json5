@@ -1,79 +1,118 @@
 {
-  "chapter.0000000000B10000.title": "Magic I: Mana and Source",
+  "chapter.0000000000B10000.title": "Magic I: Petals and mana",
   "quest.0000000000B11001.quest_desc": [
-    "Craft a book with a sapling. The lexicon explains every flower and ritual of Botania.",
-    "The flowers grow in the wild. Floral Fertilizer grows more of them."
+    "Magic needs no voltage. This line starts beside your first stone tools, and later both lines help each other along.",
+    "Craft a sapling and a book into the lexicon. It explains every flower, tool and ritual of Botania."
   ],
+  "quest.0000000000B11002.title": "Sixteen colors",
   "quest.0000000000B11002.quest_desc": [
-    "Fill the apothecary with water, add petals and finish with a seed. For building stone, an Orechid changes stone into granite, diorite or andesite and deepslate into calcite or tuff. An Orechid Ignem turns netherrack into basalt or blackstone."
+    "Mystical Flowers glow faintly and grow in 16 colors. Each gives two petals, a tall one four.",
+    "Right-click the ground with a petal to bury it. Bone meal turns it into a tall flower, so one petal becomes four."
   ],
-  "quest.0000000000B11003.title": "Living materials",
+  "task.0000000000B12002.title": "16 petals of any color",
   "quest.0000000000B11003.quest_desc": [
-    "Place logs and stone around a Pure Daisy and wait for them to turn into Livingwood and Livingrock."
+    "One bone meal and any four dyes. Used on grass, it grows a few Mystical Flowers around that spot.",
+    "Petals grind into dyes, so a small garden feeds itself."
   ],
-  "quest.0000000000B11004.title": "First mana",
   "quest.0000000000B11004.quest_desc": [
-    "Drop furnace fuel near an Endoflame. Bind it to a Mana Spreader with the Wand of the Forest and aim the spreader at a pool."
+    "Five wool and a petal. The pouch picks up Mystical Flowers by itself and keeps each color in its own slot."
   ],
   "quest.0000000000B11005.quest_desc": [
-    "Drop items into a filled Mana Pool to infuse them. The pool also powers machines later in this chapter. With a Dimension Catalyst beneath the pool, one iron ingot and 2,000 mana yield one Nether Quartz."
+    "Six cobblestone and a petal. Fill it with a water bucket, throw in the petals of a recipe and finish with any seed.",
+    "Right-click it with an empty hand within 20 seconds to throw in the same petals again."
   ],
-  "quest.0000000000B11006.title": "Infused materials",
+  "quest.0000000000B11006.title": "Living materials",
   "quest.0000000000B11006.quest_desc": [
-    "Infuse iron, ender pearls and redstone. GregTech can shape Manasteel like any other metal."
+    "Four white petals and a seed make the Pure Daisy. Place stone or logs on the eight spaces around it.",
+    "After 60 seconds they are livingrock and livingwood. Nearly everything in this chapter is built from these two.",
+    "It also turns netherrack into cobblestone, soul sand into sand and ice into packed ice."
   ],
-  "quest.0000000000B11007.title": "Power into mana",
   "quest.0000000000B11007.quest_desc": [
-    "A Mana Generator turns 1 EU into 1 mana. The Primitive Magic Energy absorber goes the other way and needs an End Crystal above it.",
-    "Neither direction makes a profit."
+    "Three Livingwood Twigs and two petals, which give the wand its colors.",
+    "In Bind Mode, sneak-right-click a spreader or flower, then the block it should serve. Sneak-right-click the air to switch to Function Mode, which turns blocks."
   ],
+  "quest.0000000000B11008.title": "First mana",
   "quest.0000000000B11008.quest_desc": [
-    "This cell stores mana in an ME network. Import and Export Buses move it between pools and Mana Hatches.",
-    "Right-click a filter slot with a Mana Tablet on the cursor to select mana."
+    "Plant an Endoflame near a Mana Spreader and drop coal beside it. It burns a fuel in half the time of a furnace and makes 1.5 mana/t.",
+    "Each burst carries 160 mana. The spreader only fires at a block that can take it, so aim it with the wand."
   ],
-  "quest.0000000000B11009.title": "Runes",
   "quest.0000000000B11009.quest_desc": [
-    "Feed the Runic Altar with a spreader, add the ingredients and finish with Livingrock and the wand.",
-    "You will need the elemental and seasonal runes many times."
+    "Five livingrock. The pool holds 1,000,000 mana, and everything thrown into it takes its share at once.",
+    "Petals dye the pool, a clay ball washes the color off again."
   ],
   "quest.0000000000B1100A.quest_desc": [
-    "Build the plate on its Livingrock and lapis platform. Put a Spark on it and another on a nearby pool.",
-    "One ingot needs 500,000 mana, half of a full pool, so fill the pool first."
+    "Throw an iron ingot into the pool for 3,000 mana, or a whole block for 27,000.",
+    "GregTech machines bend, cut and extrude manasteel like any other metal. The first magic machines are made of it."
   ],
+  "quest.0000000000B1100B.title": "Pearls and diamonds",
   "quest.0000000000B1100B.quest_desc": [
-    "Build the Livingwood frame around the core. Place two pools nearby with a Natura Pylon above each, then right-click the core with the wand.",
-    "Throwing items in only trades with the elves. Walking through is another matter."
+    "An ender pearl takes 6,000 mana, a diamond 10,000 and a block of diamond 90,000.",
+    "Keep a few of both. Tablets, altars, runes and pylons are made with them, and later the Mana Infuser takes eight of each."
   ],
-  "quest.0000000000B1100C.title": "Elven trade",
+  "quest.0000000000B1100C.title": "Small infusions",
   "quest.0000000000B1100C.quest_desc": [
-    "Trade two Manasteel Ingots for Elementium, a Mana Diamond for Dragonstone and a Mana Pearl for Pixie Dust."
+    "Redstone, glowstone dust, gunpowder or sugar becomes Mana Powder for 500 mana, and any dye does for 400.",
+    "Glass takes 150 mana and string 1,250. The glass returns in lenses and mana hatches."
   ],
-  "quest.0000000000B1100D.title": "The Guardian of Gaia",
   "quest.0000000000B1100D.quest_desc": [
-    "Place four Gaia Pylons around a lit beacon and sneak-right-click the beacon with Terrasteel.",
-    "Everyone who damages the Guardian gets their own spirits. No machine can make the first ones."
+    "Nether quartz takes only 250 mana. Each rune of the seven sins needs one, the Terrestrial Agglomeration Plate a whole block.",
+    "Eight nether quartz around coal, redstone, blaze powder, a sunflower or a lilac give eight quartz of another color for building."
   ],
-  "quest.0000000000B1100E.title": "Source",
   "quest.0000000000B1100E.quest_desc": [
-    "Imbue amethyst or lapis to make Source Gems. Sourcelinks fill nearby Source Jars. For meteorites, put a reusable attunement on an Arcane Pedestal touching the Ritual Brazier. Leave it out for stone. The 21 space recipes also need matching Dimension Data on a second pedestal. Right-click the brazier with a compass to choose a size and position. Insert a Tablet of Meteorites, supply source and mine the result. Four pedestals with GT field generators, three blocks north, east, south and west of the brazier, unlock larger sizes."
+    "1,337 mana wake a potato up. Right-click to pat it, or hand it an item to hold.",
+    "It does nothing useful and every base should have one."
   ],
+  "quest.0000000000B1100F.title": "Mana without fuel",
   "quest.0000000000B1100F.quest_desc": [
-    "Feed this machine mana and face its output towards a Source Jar. It converts up to 32 mana/t at 1:1 and cannot run backwards."
+    "Hydroangeas drink still water beside them for one mana every three ticks, or every two in the rain.",
+    "The Sunshine Lily makes 0.5 mana/t by day, the Moonlight Lily 0.25 mana/t at night. Neither needs to see the sky.",
+    "All three wither after three days. In dry weather, one Hydroangeas makes 24,000 mana by then, enough for eight manasteel ingots."
   ],
-  "quest.0000000000B11010.title": "The Well of Wisdom",
+  "quest.0000000000B11010.title": "A fed flower",
   "quest.0000000000B11010.quest_desc": [
-    "Infuse a Horn of the Wild into the Gjallarhorn and place it in a Branch of Yggdrasil that has mana.",
-    "An LV extractor takes 250 mB out of each full horn and returns the empty one. Drink one horn yourself before the hard fights."
+    "An Open Crate drops every item it receives. Let a Hovering Hourglass or any redstone timer open the way for one coal at a time.",
+    "Sand runs through the glass in one second per block, red sand in ten, soul sand in 60. Coal keeps an Endoflame busy for 40 seconds."
   ],
-  "quest.0000000000B11011.title": "Machine infusion",
+  "quest.0000000000B11011.title": "Mana to go",
   "quest.0000000000B11011.quest_desc": [
-    "Build the 3x3x3 structure from Manasteel Casings with a Mana Input Hatch and enough input buses for the 16 runes.",
-    "It makes Runerock, Thaumium and other alloys that the native blocks do not."
+    "Eight livingrock around a Mana Pearl or Mana Diamond. Throw the tablet into a pool to fill it with up to 500,000 mana.",
+    "Tools, rods and trinkets in the same inventory draw from it. Sneak-right-click the pool with the wand to reverse the flow and empty a tablet into it."
   ],
+  "quest.0000000000B11012.title": "Manasteel tools",
   "quest.0000000000B11012.quest_desc": [
-    "The cauldron needs a Heat Hatch. Lava reaches 1,300 K in an Advanced Heat Hatch, which is enough for Herbs. Molten metals go higher."
+    "With a filled tablet at hand, these tools spend 60 mana in place of a point of durability.",
+    "The hammer smashes items on a pedestal, which a later chapter needs. Armor, sword, axe and shears follow the usual patterns."
   ],
   "quest.0000000000B11013.quest_desc": [
-    "Set circuit 5 and supply a Runerock Plate, Thaumium, White Wax, Infused Gold and Herbs. Each ingot takes 10,000 mana."
+    "Right-click a pool, spreader or flower with the reader to see its mana as a number.",
+    "Craft it together with the Wand of the Forest and the wand shows the numbers itself."
+  ],
+  "quest.0000000000B11014.quest_desc": [
+    "Two petals, two blaze powder and a gold nugget. Place one on a pool and one on a block that needs a lot of mana.",
+    "Sparks within 12 blocks of each other carry 1,000 mana/t, far more than any spreader."
+  ],
+  "quest.0000000000B11015.title": "More than one pool",
+  "quest.0000000000B11015.quest_desc": [
+    "The splitter shares a burst evenly between the pools at its sides.",
+    "A pump moves mana between a pool and a Minecart with Mana Pool. The cart carries a full pool of 1,000,000 mana wherever rails lead."
+  ],
+  "quest.0000000000B11016.quest_desc": [
+    "Four manasteel and glass. A plain lens does nothing, it is the blank for all others.",
+    "Right-click a spreader to insert one. With an iron and a gold ingot it becomes the Magnetizing Lens, whose bursts turn toward blocks that take mana."
+  ],
+  "quest.0000000000B11017.quest_desc": [
+    "A Magnetizing Lens on a ring of four manasteel. Worn as a trinket, it pulls dropped items to you. Sneak to let them lie."
+  ],
+  "quest.0000000000B11018.quest_desc": [
+    "Four Livingwood Twigs and a Mana Diamond. Each use costs 3,000 mana and marks every ore within 15 blocks with sparks that shine through stone.",
+    "Use it at the bottom of a shaft to learn where a vein continues."
+  ],
+  "quest.0000000000B11019.quest_desc": [
+    "Place it under a pool and the pool changes one thing into another: cobblestone into sand for 50 mana, rotten flesh into leather for 600, a cactus into a slimeball for 1,200.",
+    "Glowstone dust and redstone turn into each other for 300 mana, flint and gunpowder for 200."
+  ],
+  "quest.0000000000B1101A.quest_desc": [
+    "Two gold ingots, two manasteel and a Mana Diamond. Placed like a bookshelf around an enchanting table, each pylon gives 16 Eterna, as much as eight bookshelves.",
+    "Six of them also stand around the Mana Enchanter, which copies enchanted books onto an item and keeps the books. The lexicon shows its floor plan."
   ]
 }

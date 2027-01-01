@@ -118,7 +118,8 @@
   "quest.0000000000AA1017.title": "A mirror maze",
   "quest.0000000000AA1017.quest_desc": [
     "Optical computing technology asks for 128 optics points, and scanning parts gives only a few. The test platform measures laser beams and earns the rest.",
-    "A beam with an intensity of 64 is worth two points a test, and four times the intensity adds one more. Bounce it through an excitation crystal between semi-reflectors to build it up."
+    "A beam with an intensity of 64 is worth two points a test, and four times the intensity adds one more. Bounce it through an excitation crystal between semi-reflectors to build it up.",
+    "Two of the materials come from the magic line. The platform takes eight nano swarms of photonic crystallite, and the frame of a semi-reflector is bound with liquid quicksilver."
   ],
   "quest.0000000000AA101A.quest_desc": [
     "The sixth step of the water line, and the only way to cut optical wafers.",

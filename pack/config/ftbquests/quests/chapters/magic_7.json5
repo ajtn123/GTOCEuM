@@ -1,0 +1,1249 @@
+{
+  "id": "0000000000B70000",
+  "group": "0000000000B00000",
+  "filename": "magic_7",
+  "order_index": 6,
+  "icon": {
+    "id": "apotheosis:gem_cutting_table",
+    "count": 1
+  },
+  "quests": [
+    {
+      "id": "0000000000B71001",
+      "x": 0.0,
+      "y": -1.5,
+      "shape": "hexagon",
+      "size": 1.4,
+      "dependencies": [
+        "0000000000A11007"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B72001",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:gem_dust",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B73001",
+          "type": "item",
+          "item": {
+            "id": "minecraft:lapis_lazuli",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B73002",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B71002",
+      "x": 1.5,
+      "y": -3.0,
+      "dependencies": [
+        "0000000000B71005"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B72002",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:gem_cutting_table",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B73003",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:gem_dust",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B73004",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B71003",
+      "x": 3.0,
+      "y": -3.0,
+      "dependencies": [
+        "0000000000B71002",
+        "0000000000A1100C"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B72003",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:sigil_of_socketing",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B72004",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:sigil_of_withdrawal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B73005",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:gem_fused_slate",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B73006",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B71004",
+      "x": 3.0,
+      "y": -4.5,
+      "dependencies": [
+        "0000000000B71003"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B72005",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:gem_case",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B73007",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:gem_dust",
+            "count": 1
+          },
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B73008",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B71005",
+      "x": 1.5,
+      "y": -1.5,
+      "dependencies": [
+        "0000000000B71001"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B72006",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:salvaging_table",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B72007",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:mysterious_scrap_metal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B73009",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:gem_dust",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B7300A",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B71006",
+      "x": 3.0,
+      "y": -1.5,
+      "dependencies": [
+        "0000000000B71005"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B72008",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:simple_reforging_table",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B72009",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:sigil_of_rebirth",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B7300B",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:mysterious_scrap_metal",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B7300C",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B71007",
+      "x": 4.5,
+      "y": -1.5,
+      "shape": "octagon",
+      "size": 1.2,
+      "dependencies": [
+        "0000000000B71006"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B7200A",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:timeworn_fabric",
+            "count": 1
+          },
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B7300D",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:sigil_of_rebirth",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B7300E",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B71008",
+      "x": 4.5,
+      "y": -3.0,
+      "dependencies": [
+        "0000000000B71007"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B7200B",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:spawner_rune",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B7200C",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:frontier_spawner_upgrade_rune",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B7300F",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:gem_fused_slate",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B73010",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B71009",
+      "x": 6.0,
+      "y": -1.5,
+      "shape": "octagon",
+      "size": 1.2,
+      "dependencies": [
+        "0000000000B71007"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B7200D",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:luminous_crystal_shard",
+            "count": 1
+          },
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B73011",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:timeworn_fabric",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B73012",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B7100A",
+      "x": 6.0,
+      "y": -3.0,
+      "dependencies": [
+        "0000000000B71009"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B7200E",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:iron_upgrade_smithing_template",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B7200F",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:gold_upgrade_smithing_template",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B72010",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:diamond_upgrade_smithing_template",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B73013",
+          "type": "item",
+          "item": {
+            "id": "minecraft:diamond",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B73014",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B7100B",
+      "x": 7.5,
+      "y": -1.5,
+      "shape": "octagon",
+      "size": 1.2,
+      "dependencies": [
+        "0000000000B71009",
+        "0000000000B6100F"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B72011",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:arcane_sands",
+            "count": 1
+          },
+          "count": 4
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B73015",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:luminous_crystal_shard",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B73016",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B7100C",
+      "x": 7.5,
+      "y": -3.0,
+      "dependencies": [
+        "0000000000B7100B"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B72012",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:reforging_table",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B73017",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:sigil_of_rebirth",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B73018",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B7100D",
+      "x": 9.0,
+      "y": -1.5,
+      "shape": "diamond",
+      "size": 1.2,
+      "dependencies": [
+        "0000000000B7100B"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B72013",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:godforged_pearl",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B73019",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:arcane_sands",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B7301A",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B7100E",
+      "x": 9.0,
+      "y": -3.0,
+      "dependencies": [
+        "0000000000B7100D"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B72014",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:augmenting_table",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B72015",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:sigil_of_enhancement",
+            "count": 1
+          },
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B7301B",
+          "type": "item",
+          "item": {
+            "id": "apotheosis:sigil_of_withdrawal",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B7301C",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B7100F",
+      "x": 1.5,
+      "y": 0.0,
+      "shape": "hexagon",
+      "size": 1.4,
+      "dependencies": [
+        "0000000000A11003"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B72016",
+          "type": "item",
+          "item": {
+            "id": "minecraft:enchanting_table",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B72017",
+          "type": "item",
+          "item": {
+            "id": "minecraft:bookshelf",
+            "count": 1
+          },
+          "count": 15
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B7301D",
+          "type": "item",
+          "item": {
+            "id": "minecraft:lapis_lazuli",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B7301E",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B71010",
+      "x": 3.0,
+      "y": 0.0,
+      "dependencies": [
+        "0000000000B7100F",
+        "0000000000A1100C"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B72018",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:hellshelf",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B72019",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:seashelf",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B7301F",
+          "type": "item",
+          "item": {
+            "id": "minecraft:bookshelf",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B73020",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B71011",
+      "x": 4.5,
+      "y": 0.0,
+      "shape": "hexagon",
+      "size": 1.2,
+      "dependencies": [
+        "0000000000B71010",
+        "0000000000B71007"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B7201A",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:infused_hellshelf",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B7201B",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:infused_seashelf",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B73021",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:hellshelf",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B73022",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B71012",
+      "x": 4.5,
+      "y": 1.5,
+      "dependencies": [
+        "0000000000B71011"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B7201C",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:blazing_hellshelf",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B7201D",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:glowing_hellshelf",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B73023",
+          "type": "item",
+          "item": {
+            "id": "minecraft:fire_charge",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B73024",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B71013",
+      "x": 3.0,
+      "y": 1.5,
+      "dependencies": [
+        "0000000000B71011"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B7201E",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:crystal_seashelf",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B7201F",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:heart_seashelf",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B73025",
+          "type": "item",
+          "item": {
+            "id": "minecraft:prismarine_crystals",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B73026",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B71014",
+      "x": 4.5,
+      "y": 3.0,
+      "dependencies": [
+        "0000000000B71012"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B72020",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:sightshelf",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B72021",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:filtering_shelf",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B73027",
+          "type": "item",
+          "item": {
+            "id": "minecraft:book",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B73028",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B71015",
+      "x": 6.0,
+      "y": 0.0,
+      "shape": "hexagon",
+      "size": 1.2,
+      "dependencies": [
+        "0000000000B71011",
+        "0000000000B71009"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B72022",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:dormant_deepshelf",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B72023",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:deepshelf",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B73029",
+          "type": "item",
+          "item": {
+            "id": "minecraft:lapis_lazuli",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B7302A",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B71016",
+      "x": 6.0,
+      "y": 1.5,
+      "dependencies": [
+        "0000000000B71015"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B72024",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:library",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B7302B",
+          "type": "item",
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B7302C",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B71017",
+      "x": 6.0,
+      "y": 3.0,
+      "dependencies": [
+        "0000000000B71016"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B72025",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:treasure_shelf",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B7302D",
+          "type": "item",
+          "item": {
+            "id": "minecraft:gold_block",
+            "count": 1
+          },
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B7302E",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B71018",
+      "x": 7.5,
+      "y": 1.5,
+      "dependencies": [
+        "0000000000B71015"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B72026",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:scrap_tome",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B72027",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:improved_scrap_tome",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B72028",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:extraction_tome",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B7302F",
+          "type": "item",
+          "item": {
+            "id": "minecraft:book",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B73030",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B71019",
+      "x": 7.5,
+      "y": 3.0,
+      "dependencies": [
+        "0000000000B71018"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B72029",
+          "type": "item",
+          "item": {
+            "id": "minecraft:experience_bottle",
+            "count": 1
+          },
+          "count": 8
+        },
+        {
+          "id": "0000000000B7202A",
+          "type": "item",
+          "item": {
+            "id": "minecraft:trident",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B7202B",
+          "type": "item",
+          "item": {
+            "id": "minecraft:budding_amethyst",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B73031",
+          "type": "item",
+          "item": {
+            "id": "minecraft:honey_bottle",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B73032",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B7101A",
+      "x": 7.5,
+      "y": 0.0,
+      "dependencies": [
+        "0000000000B71015"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B7202C",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:echoing_deepshelf",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B7202D",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:soul_touched_deepshelf",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B73033",
+          "type": "item",
+          "item": {
+            "id": "minecraft:echo_shard",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B73034",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B7101B",
+      "x": 9.0,
+      "y": 0.0,
+      "shape": "diamond",
+      "size": 1.2,
+      "dependencies": [
+        "0000000000B7101A"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B7202E",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:warden_tendril",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B73035",
+          "type": "item",
+          "item": {
+            "id": "minecraft:sculk",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B73036",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B7101C",
+      "x": 10.5,
+      "y": 0.0,
+      "dependencies": [
+        "0000000000B7101B"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B7202F",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:echoing_sculkshelf",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B72030",
+          "type": "item",
+          "item": {
+            "id": "apothic_enchanting:soul_touched_sculkshelf",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B73037",
+          "type": "item",
+          "item": {
+            "id": "minecraft:sculk_catalyst",
+            "count": 1
+          },
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B73038",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000B7101D",
+      "x": 10.5,
+      "y": 1.5,
+      "shape": "octagon",
+      "size": 1.2,
+      "dependencies": [
+        "0000000000B7101A"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000B72031",
+          "type": "item",
+          "item": {
+            "id": "world_of_silence:otherside",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000B72032",
+          "type": "dimension",
+          "dimension": "world_of_silence:otherside"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000B73039",
+          "type": "item",
+          "item": {
+            "id": "minecraft:echo_shard",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000B7303A",
+          "type": "xp",
+          "xp": 250,
+          "team_reward": false
+        }
+      ]
+    }
+  ]
+}

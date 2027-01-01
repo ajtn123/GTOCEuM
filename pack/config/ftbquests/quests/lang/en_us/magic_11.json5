@@ -1,0 +1,150 @@
+{
+  "chapter.0000000000BB0000.title": "Magic XI: Laureril",
+  "quest.0000000000BB1001.title": "Hotter than lava",
+  "quest.0000000000BB1001.quest_desc": [
+    "An IV Machine Hull, a Heat Hatch and four Normal Heat Pipes. This hatch passes on up to 3,600 K.",
+    "The liquid inside still sets the temperature. Lava brings 1,300 K, Liquid Iron 1,811 K, and 1,000 mB of it last forever.",
+    "1,811 K are enough for everything that the Alchemy Cauldron brews in this chapter."
+  ],
+  "quest.0000000000BB1002.quest_desc": [
+    "A terrasteel ingot and one dust of each of the four element crystals, in 500 mB of Cycle of Blossoms Solvent at 1,200 K.",
+    "The Manipulation Essence survives 95% of the time, and half the time 300 mB of the solvent come back."
+  ],
+  "quest.0000000000BB1003.quest_desc": [
+    "The Large Perfusion Device pours four metals into a plate of runerock: thaumium, white wax, infused gold and herbs. Circuit 5, 10,000 mana, done in 25 ticks.",
+    "Laureril holds more magic than any metal before it. You will build pools, jars and the frames of a great machine from it."
+  ],
+  "quest.0000000000BB1004.title": "Eight times as much",
+  "quest.0000000000BB1004.quest_desc": [
+    "Eight laureril plates around a Mana Pool or a Source Jar.",
+    "The pool holds 8,000,000 mana and the jar 80,000 Source. Both work with everything that knows their little siblings."
+  ],
+  "quest.0000000000BB1005.title": "A sea in nine blocks",
+  "quest.0000000000BB1005.quest_desc": [
+    "Double plates of laureril turn the Large Mana Pool into this: 288,000,000 mana on 3x3 blocks.",
+    "Line up pools of this kind side by side, and they become one. A Large Source Jar takes the same plates and then holds 8,640,000 Source."
+  ],
+  "quest.0000000000BB1006.title": "Beasts in a bucket",
+  "quest.0000000000BB1006.quest_desc": [
+    "Eight Source Gem dust, two Sourceberries, 250 mB of Fractal Petal Solvent and 750 mB of ethanol dissolve a horn, a spike and a wing at 1,200 K.",
+    "At 1,500 K a single Wilden Tribute replaces the three, and only 1 run in 1,000 uses it up."
+  ],
+  "quest.0000000000BB1007.title": "Sixteen of a kind",
+  "quest.0000000000BB1007.quest_desc": [
+    "Put a Life Imbuer and one horn into the cauldron, and both stay there. A Wilden Slate lasts for 2,000 runs on average.",
+    "Then 16 Mince Meat and 1,000 mB of Wilden Essence become 16 horns at 1,400 K. Spikes and wings grow the same way."
+  ],
+  "quest.0000000000BB1008.title": "Tribute without a hunt",
+  "quest.0000000000BB1008.quest_desc": [
+    "The Life Aggregator stays in the cauldron. A Wilden Slate, a Manipulation Essence, Arcane Sands and 4,000 mB of Wilden Essence go in with it, at 1,600 K.",
+    "No ritual, no torn-up field, and still a real tribute."
+  ],
+  "quest.0000000000BB1009.title": "Liquid soul",
+  "quest.0000000000BB1009.quest_desc": [
+    "A Spirit Fragment, 100 mB of XP Juice and 50 mB of The Water from the Well of Wisdom become 100 mB of Animium at 1,200 K.",
+    "An Extractor presses 250 mB of XP Juice out of every Bottle o' Enchanting."
+  ],
+  "quest.0000000000BB100A.title": "Hulls of alfsteel",
+  "quest.0000000000BB100A.quest_desc": [
+    "Four plates and four rods of alfsteel around an EV Machine Hull."
+  ],
+  "quest.0000000000BB100B.quest_desc": [
+    "Two Mana Prisms, a Rune of Alfheim, a Magical Eye, four aerialite screws and 2,000 mB of molten Bifrost Blocks each.",
+    "The input hatch holds 524,288 mana. Soon you can order Magical Eyes from a machine."
+  ],
+  "quest.0000000000BB100C.title": "Hulls of gaiasteel",
+  "quest.0000000000BB100C.quest_desc": [
+    "Four plates and four rods of gaiasteel around an IV Machine Hull. The great condenser begins with one of these."
+  ],
+  "quest.0000000000BB100D.quest_desc": [
+    "Two Mana Prisms, a Gaia Pylon, four Gaia Screws and 1,000 mB of Animium.",
+    "It holds 2,097,152 mana, more than two full Mana Pools."
+  ],
+  "quest.0000000000BB100E.title": "A wall of elementium",
+  "quest.0000000000BB100E.quest_desc": [
+    "An elementium frame, two plates, four dreamwood plates and 288 mB of molten manasteel make one casing.",
+    "The next machine needs 338 of them. A Mana Beam Assembler spares your assemblers the work."
+  ],
+  "quest.0000000000BB100F.quest_desc": [
+    "A tower of 338 Elementium Casings and 129 Alfglass, 44 blocks high, with a Runic Altar at its heart and a spiral of pylons below. It reaches 21 blocks deeper than its controller, so look at the preview before you choose a place.",
+    "This is the standard form, and it takes up to 16 Mana Input Hatches and a Parallel Hatch. In Alfheim it forms but does nothing. That world has a form of its own."
+  ],
+  "quest.0000000000BB1010.title": "Ingots for less",
+  "quest.0000000000BB1010.quest_desc": [
+    "Three terrasteel ingots cost 204,800 mana here. On the plate a single one takes 500,000.",
+    "Nine gaiasteel ingots take two of each realm rune, and six Gaia Spirit Ingots only four Gaia Spirits. By hand, each ingot swallows four.",
+    "Every recipe wants some of its own metal in liquid form, which is never used up. So the first ingots still come from the plate."
+  ],
+  "quest.0000000000BB1011.title": "Eyes to order",
+  "quest.0000000000BB1011.quest_desc": [
+    "A Quantum Eye and one more thing become one of seven eyes, for 25,600 mana.",
+    "A Mana in a Bottle makes a Magical Eye, a Gaia Spirit a Cursed Eye, a Redstone Root a Rogue Eye and prismarine crystals a Guardian Eye.",
+    "Blaze Quartz, a sculk catalyst and Botania's Eye of the Ancients lead to the other three."
+  ],
+  "quest.0000000000BB1012.title": "Stars without a Wither",
+  "quest.0000000000BB1012.quest_desc": [
+    "Four Elven Quartz, an iridium dust and 4,000 mB of Nether Air become two Nether Stars, for 102,400 mana.",
+    "The Rune of Helheim that calls them survives only 5% of the time, so keep the Runic Altar busy."
+  ],
+  "quest.0000000000BB1013.quest_desc": [
+    "Eight Magebloom Blocks around a Conjuration Essence make eight Mirrorweave.",
+    "On circuit 1 the Large Perfusion Device turns four of them into hearts for Gaia, for 40,000 mana. A Gaia Spirit shows them how to beat and is not used up."
+  ],
+  "quest.0000000000BB1014.title": "Gaia, dissolved",
+  "quest.0000000000BB1014.quest_desc": [
+    "One tiny pile of Gaia Dust in 1,000 mB of Fractal Petal Solvent makes 1,000 mB of solvent, and 800 K are enough.",
+    "Nine piles come from one Gaia Spirit Ingot."
+  ],
+  "quest.0000000000BB1015.title": "No more duels",
+  "quest.0000000000BB1015.quest_desc": [
+    "A Gaia Core, a Manipulation Essence, four Mana Powder, four Pixie Dust and 8,000 mB of Gaia Solvent, at 1,600 K. The Gaia Pylon in the cauldron breaks only 5% of the time.",
+    "A Mana Infuser with a Block of Gaia inside gives the soul peace, and it becomes a Gaia Spirit for 500,000 mana.",
+    "With ingots from the Mana Condenser, 16 spirits grow to 27 this way. With ingots made by hand you would lose spirits."
+  ],
+  "quest.0000000000BB1016.title": "Elements by the drop",
+  "quest.0000000000BB1016.quest_desc": [
+    "At 1,400 K, 1,000 mB of a vapor shrink to 30 mB of liquid. With a Helio Coal in the cauldron it is 50 mB, twelve times as fast.",
+    "Circuits 1 to 5 stand for earth, air, water, fire and aether. With the coal it is 6 to 10.",
+    "Start with Liquid Aether, because books and walls are waiting for it."
+  ],
+  "quest.0000000000BB1017.title": "Eight books to a wall",
+  "quest.0000000000BB1017.quest_desc": [
+    "Eight enchanted books, four Original Bronze Casings and 1,000 mB of Liquid Aether make four of these casings in an assembler. It does not matter what the books say.",
+    "The machine ahead takes 72 of them, so an Enchanting Table and a stack of books will be busy for a while. Later, Enchantment Essence can replace the books."
+  ],
+  "quest.0000000000BB1018.title": "Silk and prisms",
+  "quest.0000000000BB1018.quest_desc": [
+    "Two more walls that let Source pass, one of Spell Prisms and one of Magebloom Fiber. An assembler builds them on circuit 6, like the Source Stone Casing.",
+    "The Primordial Reconstructor wants 168 of the second kind, and each takes 12 fibers. Plant a field of Magebloom first."
+  ],
+  "quest.0000000000BB1019.title": "Bones for a giant",
+  "quest.0000000000BB1019.quest_desc": [
+    "These 46 frames carry the Primordial Reconstructor. Between them stand eight Conjuration Catalysts, eight Alchemy Catalysts, four Dimension Catalysts, 13 Bifrost Blocks and two Star Stones I.",
+    "A Welder needs four rods for each. That is 32 Gaia Spirit Ingots alone, and a good reason to build the Mana Condenser first."
+  ],
+  "quest.0000000000BB101A.quest_desc": [
+    "Sixteen of each: Gem Cutting, Reforging, Augmenting and Salvaging Table, grindstone, anvil, smithing table, Heretical Machine Casing and even the Library of Alexandria. An EV Assembler or a Mana Beam Assembler binds them with 8,000 mB of Well water.",
+    "It does the work of all these tables and goes far beyond their limits. A Programmed Circuit from 1 to 14 chooses the work, and the tooltip lists them."
+  ],
+  "quest.0000000000BB101B.title": "Magic without a vessel",
+  "quest.0000000000BB101B.quest_desc": [
+    "Circuit 2 turns the enchantments of old gear into essences, circuit 3 its affixes, and circuit 4 takes everything. Circuit 1 saves them as a book and a canvas.",
+    "One essence writes a level I book on circuit 5, and every further level takes twice as many. Circuit 6 merges two equal books into the next level, up to level 16.",
+    "Well water in a Chemical Bath washes an essence blank again."
+  ],
+  "quest.0000000000BB101C.quest_desc": [
+    "Sixteen canvases at a time, from Manaweave Cloth, Timeworn Fabric, pearls, sands, Infused Dragon's Breath and 1,000 mB of Animium. The tribute, the Gaia Spirit and the Hero Medal beside them stay.",
+    "Circuit 7 writes up to three affixes on a canvas, and circuit 11 engraves them into a weapon or armor at full strength. The canvas comes back blank."
+  ],
+  "quest.0000000000BB101D.title": "Better than any loot",
+  "quest.0000000000BB101D.quest_desc": [
+    "Circuit 12 raises the rarity of a piece for one Sigil of Rebirth and two materials of the better rarity. Four steps lead from common to mythic.",
+    "Circuit 13 adds sockets, up to eight. Circuit 14 fills them, and circuit 8 cuts better gems.",
+    "Circuit 10 puts any book on any item, up to ten enchantments. It does not ask whether they suit each other."
+  ],
+  "quest.0000000000BB101E.title": "What makes a hero",
+  "quest.0000000000BB101E.quest_desc": [
+    "Strike a Hero Medal on a pedestal with any great hammer, or put both into the Industrial Altar on circuit 6. Four souls fall out.",
+    "With eight Enchantment Essences and eight Affix Essences, the Large Perfusion Device turns one soul into two on circuit 5. A medal, in the end, is only metal."
+  ]
+}

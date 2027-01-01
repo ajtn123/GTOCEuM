@@ -1,0 +1,114 @@
+{
+  "chapter.0000000000B90000.title": "Magic IX: Cauldron and infusion",
+  "quest.0000000000B91001.quest_desc": [
+    "Throw four Floral Fertilizers through the elven portal, and sixteen of these come back.",
+    "Every solvent begins with one of them. Later they also tune your meteorites."
+  ],
+  "quest.0000000000B91002.quest_desc": [
+    "Eight small flowers of any kind around a Colorful Mystical Flower make eight wreaths.",
+    "They are food. Each one takes away 10% of what chemicals have done to your body, and with some luck you get Regeneration II and Luck II as well."
+  ],
+  "quest.0000000000B91003.quest_desc": [
+    "A 3x3x3 of Manasteel Casings, hollow inside, with the Heat Hatch in the middle of its back. It runs on mana and heat alone and takes exactly one Mana Input Hatch.",
+    "The liquid in the Heat Hatch sets the temperature and is never used up. Pour in 1,000 mB of lava: this hatch lets 850 K through, and that is enough for now."
+  ],
+  "quest.0000000000B91004.title": "A broken rainbow",
+  "quest.0000000000B91004.quest_desc": [
+    "One Colorful Mystical Flower and 1,000 mB of water at 500 K make 1,000 mB of Fractal Petal Solvent, without any mana.",
+    "It draws the power out of crystals, and most of it can be used again."
+  ],
+  "quest.0000000000B91005.title": "Five crystals",
+  "quest.0000000000B91005.quest_desc": [
+    "Two dikes cut through the Overworld between Y -60 and 20. One holds earth and air, Gnome and Sylph, the other fire and water, Salamander and Undine. Both are half Perditio, and Perditio rocks on the surface show you where to dig.",
+    "One dust of each of the other four makes the one you lack: 400 K, 1,600 mana, circuits 21 to 25."
+  ],
+  "quest.0000000000B91006.title": "The elements breathe",
+  "quest.0000000000B91006.quest_desc": [
+    "Eight dusts of one element in 1,000 mB of solvent give 576 mB of its vapor, at 650 K on circuits 1 to 4. In 80% of the runs 800 mB of the solvent come back.",
+    "Fire is useful at once: with 5 mB of Salamander Vapor and a Fire Essence that is not used up, two wooden rods and four blaze powder become two blaze rods."
+  ],
+  "quest.0000000000B91007.title": "The blossoms return",
+  "quest.0000000000B91007.quest_desc": [
+    "Sixteen flowers, 2,000 mB of the first solvent, 1,000 mB of ethanol and four dusts each of runerock, Dragonstone, Shimmerwood, Shimmerrock and Bifrost make 1,000 mB of it.",
+    "At 800 K it draws twice as much vapor out of every crystal, on circuits 6 to 9, and in 95% of the runs 900 mB come back."
+  ],
+  "quest.0000000000B91008.title": "The fifth element",
+  "quest.0000000000B91008.quest_desc": [
+    "Perditio holds all four elements at once, and Aether is what remains when they cancel out.",
+    "Eight dusts give 288 mB on circuit 5, or 576 mB with the better solvent on circuit 10. Store it well: the great works of later chapters ask for it by the bucket."
+  ],
+  "quest.0000000000B91009.quest_desc": [
+    "A 3x3x3 of Source Stone Casings that does the work of both Imbuement Chamber and Enchanting Apparatus. Mana and Source hatches fit equally well.",
+    "Circuit 1 imbues four items at a time, circuit 5 enchants in 25 ticks, and each piece costs as much Source as before.",
+    "It can also multiply flowers: eight of one color and 32 Floral Fertilizers become 256."
+  ],
+  "quest.0000000000B9100A.title": "What the beasts left behind",
+  "quest.0000000000B9100A.quest_desc": [
+    "A Block of Runerock, a Wilden Tribute and three each of horn, spike and wing make nine Wilden Slates. Written in stone, the beasts are never lost: a hotter cauldron will grow their parts again.",
+    "Eight blocks of blue ice turn an ender pearl into a Frozen Pearl. A vacuum freezer can do that too."
+  ],
+  "quest.0000000000B9100B.quest_desc": [
+    "It assembles magic casings, hatches and controllers without any EU. Four pools stand on its corners, each with a pylon above, and it drinks from them directly.",
+    "A Mana Pylon gives 8 mana/t, a Natura Pylon 32, an Alfsteel Pylon 128 and a Gaia Pylon 512. Every craft is paid in full at the start, 200 ticks of all four, so use the weakest pylons that will do."
+  ],
+  "quest.0000000000B9100C.quest_desc": [
+    "Aim a spreader at the Pulse Core. Every burst of at least 240 mana repairs one fault in a Maintenance Hatch of your team, within 12 blocks. An Elven Mana Spreader is just strong enough.",
+    "The core is made on the Enchanting Apparatus. The structure also wants two Natura Pylons, a Stoneshelf and a Block of Opal."
+  ],
+  "quest.0000000000B9100D.title": "The strongest bursts",
+  "quest.0000000000B9100D.quest_desc": [
+    "A Gaia Spirit and a Dragonstone turn an Elven Mana Spreader into a Gaia Mana Spreader. It fires 640 mana at a time, twice as fast as a plain one, and the bursts keep their strength for 120 ticks.",
+    "One more upgrade, with alfsteel, makes the AlfSteel Spreader: 1,280 mana at a time, and its bursts fly twice as fast again."
+  ],
+  "quest.0000000000B9100E.quest_desc": [
+    "A whole garden under glass. Put a generating flower into its bus with what it eats, and it makes eight times the usual mana for 120 EU/t. The flower itself stays.",
+    "A bucket of lava gives a Thermalily 144,000 mana here, 1,000 mB of XP Juice give a Rosa Arcana 400,000.",
+    "15 blocks of Enchanted Soil belong to the structure: use Overgrowth Seeds from old chests on grass."
+  ],
+  "quest.0000000000B9100F.quest_desc": [
+    "The next absorber turns 128 mana into 128 EU every tick. Like the first, it needs an End Crystal above and a soft mallet to start it.",
+    "One of its parts is a Manastorm Charge, TNT with a Gaia Spirit inside. Never light it: it digs a crater around the place where it goes off."
+  ],
+  "quest.0000000000B91010.quest_desc": [
+    "It feeds the nearest 64 mana hatches and stations within 128 blocks, four times as many as the basic one and four times as far.",
+    "Its dome of Livingrock and Managlass holds a Mana Pool, four Mana Pylons and a Natura Pylon."
+  ],
+  "quest.0000000000B91011.title": "Hulls of elementium",
+  "quest.0000000000B91011.quest_desc": [
+    "Four plates and four rods of elementium around an HV Machine Hull.",
+    "Two Endoflames and two HV circuits make a generator of it, which turns 512 EU into 512 mana every tick. That fills an empty Mana Pool in 1,954 ticks."
+  ],
+  "quest.0000000000B91012.quest_desc": [
+    "Each takes an alfglass lens from the lathe, two Mana Pumps, a Natura Pylon, four elementium screws and 1,000 mB of molten Bifrost Blocks.",
+    "An input hatch holds 131,072 mana, enough for the strong recipes ahead. Two Source Jars and two Source Gems turn it into a Source hatch."
+  ],
+  "quest.0000000000B91013.quest_desc": [
+    "Runic Altar, Petal Apothecary and pedestal in a single 3x3x3 of Manasteel Casings. Its parts are an HV hull, two MV Field Generators, runerock, elementium, the altar, the apothecary and a brewery.",
+    "It makes eight flowers from the petals of two and smashes gilded potatoes with any hammer in its bus."
+  ],
+  "quest.0000000000B91014.title": "Sixteen for one",
+  "quest.0000000000B91014.quest_desc": [
+    "Circuit 1 makes one rune and gives back the runes among its ingredients. Circuit 2 uses them up, but makes sixteen runes from the ingredients of one and 16 Livingrock.",
+    "Either way a run costs six times the mana of the Runic Altar, so choose circuit 2 whenever you can.",
+    "It also makes eight ingots of photonium or shadowium at once, from Spirit Fragments or Nightmare Fuel."
+  ],
+  "quest.0000000000B91015.quest_desc": [
+    "It trades with the elves through buses, 500 mana each time, and a Parallel Control Hatch lets it do many trades at once. Gold Ingots and any circuit make it barter with piglins when it stands in the Nether, for 1,200 mana per ingot.",
+    "You need a Rune of Alfheim: elementium, leaves and the runes of Air, Summer and Lust on the Runic Altar."
+  ],
+  "quest.0000000000B91016.quest_desc": [
+    "Sneak-right-click a villager to pick it up. Up to nine of them fit into this station, and the number below each picks the trade it makes every ten seconds. The goods leave at the back.",
+    "Field generators in the corner slot allow more trades before the offer runs out, and others in the boost slot refill it four times as fast."
+  ],
+  "quest.0000000000B91017.title": "Treasure made to order",
+  "quest.0000000000B91017.quest_desc": [
+    "The Rarity Forge starts with three small piles of dust, of iron, wrought iron and steel, and ends with pearls. Four pieces of a material, some Gem Dust and one more ingredient make one piece of the next.",
+    "Fabric takes 32 EU/t, crystals 128, sand 512 and pearls 2,048. Pairs of gems can be joined here too.",
+    "Its structure also needs Smooth Sourcestone and Managlass."
+  ],
+  "quest.0000000000B91018.title": "Room for an ocean",
+  "quest.0000000000B91018.quest_desc": [
+    "At 500 mana per byte, a 256k Mana Storage Cell holds 131,072,000 mana, more than 131 full pools.",
+    "The Fluix Mana Pool is a Fabulous Mana Pool joined with an ME Interface. It works like the pool it was made of, and much later it becomes the heart of a tank for your whole network."
+  ]
+}

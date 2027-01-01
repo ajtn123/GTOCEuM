@@ -1,0 +1,152 @@
+{
+  "chapter.0000000000BA0000.title": "Magic X: Ego and the nine realms",
+  "quest.0000000000BA1001.quest_desc": [
+    "Four terrasteel ingots, four Dragonstones and a Mana Pearl hold the breath of nature. Lay the orb on a Livingrock Pedestal with four Natura Pylons on the same level, each two blocks away in both directions, and it gains 4 aura every tick.",
+    "A larger form with eight pylons, four Mana Pools and sixteen Shimmerrock makes it 17, as long as the pools hold mana. The Lexica Botania shows both.",
+    "Above 300,000 aura the worn orb heals you, above 400,000 it also takes harmful effects away."
+  ],
+  "quest.0000000000BA1002.title": "Your own face",
+  "quest.0000000000BA1002.quest_desc": [
+    "With 200,000 aura in the orb, sneak-right-click the lit beacon of the ritual. Ego comes, and it has your name and your face.",
+    "It only comes to those who carry nothing but things from Minecraft, Botania and Extra Botany, and nobody may join the fight later. It has 600 health per player, and no blow takes more than 25 of it.",
+    "Below 75% nothing hurts it for 23 seconds while it lays mines. The green ones strike the weapon out of your hand. Below 25% it heals itself until its four helpers are dead."
+  ],
+  "quest.0000000000BA1003.title": "The hero in the mirror",
+  "quest.0000000000BA1003.quest_desc": [
+    "The box holds 68 reward bags and one Hero Medal. Bags give petals, runes, gems and metals, and some of them have a medal inside.",
+    "From now on the strongest relics obey you. Before this victory they jump out of your hands.",
+    "Medals are money too. The Elf Exchange sells another box for two of them on circuit 1, and bags of every kind for one on circuits 2 to 6."
+  ],
+  "quest.0000000000BA1004.quest_desc": [
+    "A metal for heroes. A Hero Medal, a Gilded Mashed Potato and a Gaia Spirit Ingot melt together on the Terrestrial Agglomeration Plate, for 500,000 mana.",
+    "The Runic Altar does it for 150,000, but wants a second Gaia Spirit Ingot and four Gaia Spirits. In the Industrial Altar the same recipe gives two ingots for each medal."
+  ],
+  "quest.0000000000BA1005.quest_desc": [
+    "Two orichalcos ingots and two Gaia Spirit Ingots around a Spirit Fragment. This matter is the last moment of the universe, and it is surprisingly heavy."
+  ],
+  "quest.0000000000BA1006.quest_desc": [
+    "Two photonium ingots and two shadowium ingots around a Spirit Fragment. Before there was day and night, there was this."
+  ],
+  "quest.0000000000BA1007.quest_desc": [
+    "Two terrasteel ingots and two aerialite ingots around a Spirit Fragment: earth and sky, a moment after the beginning."
+  ],
+  "quest.0000000000BA1008.title": "Everything there is",
+  "quest.0000000000BA1008.quest_desc": [
+    "Put the beginning, the middle and the end of time on one Terrestrial Agglomeration Plate, and add 1,000,000 mana.",
+    "LuV mana hatches take it, and so does the last of the great hammers."
+  ],
+  "quest.0000000000BA1009.quest_desc": [
+    "An Alchemy Catalyst, two Elementium Quartz, an ender pearl, The Chaos and four Livingrock. Under a Mana Pool it moves things to where they never were.",
+    "Cobblestone becomes netherrack, sand becomes soul sand, stone becomes end stone and apples become chorus fruit, all for 500 mana.",
+    "For 50,000 it turns a Nether Star into a Totem of Undying, and The Origin into an Elytra."
+  ],
+  "quest.0000000000BA100A.title": "Four stones in one",
+  "quest.0000000000BA100A.quest_desc": [
+    "Two runes of an element, a Mana Diamond, lapis lazuli and nether quartz make the stone of that element, for 2,000 mana.",
+    "The Runic Altar joins all four around The Chaos for 10,000. Worn, The Community makes you 15% faster on the ground and in the air, and adds 4 armor and 10% attack damage."
+  ],
+  "quest.0000000000BA100B.title": "Sun on the hand, moon on the heart",
+  "quest.0000000000BA100B.quest_desc": [
+    "Eight rings and a Frost Star around The End become the Ring of Sacred Sun. A girdle, two pendants, an amulet and an eye around The Origin become the Heart of Corrupted Moon.",
+    "Each does everything that its parts could do, in a single slot. It costs 500,000 mana on the Runic Altar, and a long search for all the small things."
+  ],
+  "quest.0000000000BA100C.title": "Blades from the mirror",
+  "quest.0000000000BA100C.quest_desc": [
+    "Ego fought you with four blades. Here they are: a Terra Blade, Shadow Katana, Starcaller or Thundercaller with The Origin, two Gaia Spirits and an ingot of terrasteel or aerialite.",
+    "One of them is enough. All four know only their first owner."
+  ],
+  "task.0000000000BA2011.title": "Any of the four swords",
+  "quest.0000000000BA100D.title": "Judgment and conquest",
+  "quest.0000000000BA100D.quest_desc": [
+    "Seven Gaia Spirits, an orichalcos ingot and Spirit Fuel make the Judah Oath. It holds monsters in a field and rains spears on them, and every spear lowers their maximum health.",
+    "The Gem of Conquest takes two Runes of Sin, two of The End, four Gaia Spirit Ingots and a medal. Worn, it gathers lightning: when you hold a sword and are struck, it cancels the blow and strikes back."
+  ],
+  "quest.0000000000BA100E.quest_desc": [
+    "Six Fabulous Mana Pools, two lenses and a Gaia Spirit Ingot. It holds 64,000,000 mana, less than one of those pools, but it moves mana by itself.",
+    "It draws from pools and buffers beside and below it and hands everything to the pool or buffer on top, 1,000 mana every tick for each neighbor."
+  ],
+  "quest.0000000000BA100F.quest_desc": [
+    "Eight buffers and an orichalcos ingot. It holds 1,024,000,000 mana and moves 5,000 every tick for each neighbor.",
+    "Stacks of them stay quick, because each one fills the one above it."
+  ],
+  "quest.0000000000BA1010.title": "Stone and lightning",
+  "quest.0000000000BA1010.quest_desc": [
+    "A Gaia Spirit wakes two hungry flowers. The Stonesia eats stone and ore around it: 370 mana for iron ore, 800 for platinum and rubies, 20 for plain stone.",
+    "The Reikarlily waits for lightning within four blocks. Each bolt is worth 12,000 mana at once and 45 mana/t for the next 1,500 ticks. In the rain it calls one itself every three minutes."
+  ],
+  "quest.0000000000BA1011.title": "Flowers for flowers",
+  "quest.0000000000BA1011.quest_desc": [
+    "The Enchanter turns a grass block within three blocks into Enchanted Soil for 250,000 mana. On such soil, the flowers of the Lexica Botania work at twice the speed, and a Mana Garden needs fifteen of them.",
+    "The Serenitian stops time for small flowers: no Hydroangeas or Sunshine Lily within three blocks of it ever withers."
+  ],
+  "quest.0000000000BA1012.title": "No distance",
+  "quest.0000000000BA1012.quest_desc": [
+    "The Manalink sends 400 mana/t to one pool, however far away it is, even in another dimension, as long as that place is loaded. Mark the pool with the Wand of the Forest first.",
+    "The Stardust Lotus sends living things to a place within the same dimension. Give it the place with a Position Reader and throw a piece of paper beside it.",
+    "Each needs a small structure with a rim of quartz. The Lexica Botania shows it."
+  ],
+  "quest.0000000000BA1013.quest_desc": [
+    "Panes of yellow, white, pink, red and magenta glass over an Aerialite Frame, a Rod of the Skies, a Dominion Wand and chiseled deepslate. It needs neither mana nor power, only an open sky without rain.",
+    "Every tick it gathers one unit of light: sunlight by day, moonlight by night, void flux in the End. It keeps up to 1,000,000 of each.",
+    "In Alfheim the light comes twice as fast, and high above the world there is starlight, four times as fast."
+  ],
+  "quest.0000000000BA1014.title": "Moon on silver, sun on coal",
+  "quest.0000000000BA1014.quest_desc": [
+    "1,000 of moonlight turn a silver ingot into astral silver, 1,000 of sunlight turn a piece of coal into Helio Coal. At one unit a tick, each of them takes 50 seconds of clear sky.",
+    "Astral silver goes into quicksilver, and later into fluxed electrum. Helio Coal brings the elements to a boil in the cauldron."
+  ],
+  "quest.0000000000BA1015.title": "Seven steps of light",
+  "quest.0000000000BA1015.quest_desc": [
+    "2,000 of any light make Shimmerrock the first star stone. Each next grade takes 2,000 more than the one before, so the seventh has drunk 56,000 in all.",
+    "From the eighth on only starlight will do. Those have to wait until you build above the clouds."
+  ],
+  "quest.0000000000BA1016.quest_desc": [
+    "50,000 of sunlight in one block of Alfglass. For a single condenser that means 50,000 ticks of sunshine, so let several work side by side.",
+    "The Magic Reconstruction Module and the last great spire of magic are built with it."
+  ],
+  "quest.0000000000BA1017.title": "One star forever",
+  "quest.0000000000BA1017.quest_desc": [
+    "A Wither Aconite eats a Nether Star and makes 200,000 mana from it, 850 every tick. What is left looks dead.",
+    "It is only empty. Carry it to a Celestial Condenser in the End, and 4,000 of void flux make it shine again."
+  ],
+  "quest.0000000000BA1018.quest_desc": [
+    "Two honeycombs, two white petals and five livingrock dusts are kneaded into wax, then melted into ingots.",
+    "Wax keeps the spirits inside a metal. Quicksilver and laureril both need it."
+  ],
+  "quest.0000000000BA1019.quest_desc": [
+    "Thirteen things in the Large Perfusion Device on circuit 5: a runerock plate, thaumium, astral silver, white wax, a Gaia Spirit Ingot, both fuels of the spirit, the four elemental essences, The Chaos and The Origin.",
+    "It runs like water and is as hard as diamond. Great machines will ask for it much later."
+  ],
+  "quest.0000000000BA101A.quest_desc": [
+    "The Vanir look after fields, woods and seas. Their rune is a terrasteel ingot and an Elven Gateway Core with the Runes of Earth, Spring and Pride, for 16,000 mana."
+  ],
+  "quest.0000000000BA101B.quest_desc": [
+    "There is nothing here but fire, and a giant who waits with his sword for the last day. A nether brick and a magma block with the Runes of Fire, Summer and Wrath, for 16,000 mana."
+  ],
+  "quest.0000000000BA101C.quest_desc": [
+    "Fog, ice, and the spring from which all rivers come. An iron ingot and blue ice with the Runes of Water, Winter and Wrath, for 16,000 mana."
+  ],
+  "quest.0000000000BA101D.quest_desc": [
+    "Deep halls where the dwarves forge for the gods and ask a high price. A copper ingot and an iron block with the Runes of Earth, Winter and Sloth, for 16,000 mana."
+  ],
+  "quest.0000000000BA101E.quest_desc": [
+    "The dead live here, and they live quietly. A gold ingot and the head of a zombie, skeleton, creeper, Wither skeleton or dragon with the Runes of Fire, Autumn and Envy, for 16,000 mana."
+  ],
+  "quest.0000000000BA101F.quest_desc": [
+    "Beyond the river live the giants, and they are not good neighbors. A brick and blackstone with the Runes of Earth, Autumn and Gluttony, for 16,000 mana."
+  ],
+  "quest.0000000000BA1020.quest_desc": [
+    "The world of people, and the one you know best. A manasteel ingot and a grass block with the Runes of Earth, Spring and Greed, for 16,000 mana."
+  ],
+  "quest.0000000000BA1021.title": "Nine worlds, one metal",
+  "quest.0000000000BA1021.quest_desc": [
+    "All nine realm runes, three alfsteel ingots and three runerock ingots on the Terrestrial Agglomeration Plate, for 2,500,000 mana, become three ingots of gaiasteel.",
+    "The runes do not come back. Let an Industrial Altar copy them, sixteen at a time.",
+    "IV hulls for magic are made of this metal."
+  ],
+  "quest.0000000000BA1022.title": "Fire and ice on one hand",
+  "quest.0000000000BA1022.quest_desc": [
+    "Four elementium ingots around a Rune of Muspelheim or Niflheim.",
+    "The Ring of Muspelheim protects you from fire and sets those you strike ablaze. The Ring of Niflheim holds them in place for a second, and walls no longer suffocate you."
+  ]
+}

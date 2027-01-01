@@ -1,0 +1,154 @@
+{
+  "chapter.0000000000B80000.title": "Magic VIII: The twelve eyes",
+  "quest.0000000000B81001.title": "Blind eyes",
+  "quest.0000000000B81001.quest_desc": [
+    "Ordinary Eyes of Ender are blind in this world. They neither fly to a stronghold nor fit into its portal, and every frame there is empty.",
+    "The portal wants twelve different eyes, one for each frame. Sixteen exist, so you may leave out four.",
+    "Any of them leads you to the stronghold when you throw it. One throw in ten breaks the eye, so take one that you can find again."
+  ],
+  "task.0000000000B82001.title": "Any of the sixteen eyes",
+  "quest.0000000000B81002.quest_desc": [
+    "Sand covers the oldest secrets. 15% of the chests under desert pyramids hold this eye, and 2.5% of the chests in dungeons."
+  ],
+  "quest.0000000000B81003.quest_desc": [
+    "Jungle temples guard it with arrows and levers. 40% of their chests hold the eye."
+  ],
+  "quest.0000000000B81004.quest_desc": [
+    "Some igloos have a trapdoor under the carpet. The chest in the cellar holds the eye with a chance of 70%."
+  ],
+  "quest.0000000000B81005.quest_desc": [
+    "Pillagers keep it at the top of their outposts. 30% of the chests there hold it."
+  ],
+  "quest.0000000000B81006.quest_desc": [
+    "Somebody left it in a minecart. 20% of the chests in old mineshafts hold it, and 2.5% of the chests in dungeons."
+  ],
+  "quest.0000000000B81007.quest_desc": [
+    "Pirates buried it. 30% of all buried treasures hold it, and the maps to them lie in shipwrecks. The treasure chest of a shipwreck has it with a chance of 5%."
+  ],
+  "quest.0000000000B81008.quest_desc": [
+    "Evokers see their spells through it. 5% of them drop it, and 10% of the chests in their woodland mansions hold one."
+  ],
+  "quest.0000000000B81009.quest_desc": [
+    "10% of all witches drop a Witch Pupil. Set it into an Eye of Ender, and the eye sees again."
+  ],
+  "quest.0000000000B8100A.quest_desc": [
+    "Three elder guardians live in every ocean monument. Each drops the eye with a chance of 35%. Bring milk against their curse."
+  ],
+  "quest.0000000000B8100B.quest_desc": [
+    "Nether fortresses have chests in their corridors. 30% of them hold this eye."
+  ],
+  "quest.0000000000B8100C.quest_desc": [
+    "Only a bastion with a treasure room has the right chest, and the chance is 70%. Gold armor calms the piglins until you open it."
+  ],
+  "quest.0000000000B8100D.quest_desc": [
+    "The Wither drops up to two of them, each with a chance of 90%."
+  ],
+  "quest.0000000000B8100E.quest_desc": [
+    "In a thunderstorm a skeleton horse may stand where lightning struck. 25% of these horses drop an Undead Soul. A phantom membrane, a bone, rotten flesh and a ghast tear make it an eye."
+  ],
+  "quest.0000000000B8100F.quest_desc": [
+    "A cleric sells one at master level, for 16 emeralds and a rabbit's foot."
+  ],
+  "quest.0000000000B81010.quest_desc": [
+    "Two conduits, two glow ink sacs, an Eye of Ender and every living coral except the brain coral: a whole sea goes into this one."
+  ],
+  "quest.0000000000B81011.quest_desc": [
+    "It comes to those who enchant. Each time you use an enchanting table, one chance in 120 puts it into your inventory."
+  ],
+  "quest.0000000000B81012.title": "Twelve of sixteen",
+  "quest.0000000000B81012.quest_desc": [
+    "Set twelve different eyes into the twelve frames. A second one of the same kind is refused.",
+    "Take empty bottles along, for the air over there and for the breath of the dragon."
+  ],
+  "quest.0000000000B81013.title": "Air between the worlds",
+  "quest.0000000000B81013.quest_desc": [
+    "Right-click with an empty bottle anywhere in the End to fill it. Nearly everything up here begins with this air.",
+    "Pixie Dust, vines and a bottle make Resolute Ivy. Crafted onto an item, it keeps that item with you through one death."
+  ],
+  "quest.0000000000B81014.quest_desc": [
+    "Metal as light as the sky: an Ender Air Bottle, a Dragonstone and a phantom membrane on the Terrestrial Agglomeration Plate, for 500,000 mana.",
+    "Later magic builds casings, hammers and the first of the cosmic matters from it."
+  ],
+  "quest.0000000000B81015.quest_desc": [
+    "Four Gaia Spirits give you wings. While you fly, the tiara takes 35 mana/t, and after a minute in the air it has to rest.",
+    "Sneak in the air to glide. Nether Quartz and the other kinds of quartz change the look of the wings."
+  ],
+  "quest.0000000000B81016.title": "Bottomless pockets",
+  "quest.0000000000B81016.quest_desc": [
+    "Right-click a block with the Black Hole Talisman to choose it. Switched on, the talisman swallows all blocks of this kind from your inventory, without any limit, and places them again.",
+    "The Hand of Ender opens your ender chest wherever you are."
+  ],
+  "quest.0000000000B81017.title": "Life at a distance",
+  "quest.0000000000B81017.quest_desc": [
+    "Put the Life Imbuer on a monster spawner and aim a spreader at it: the spawner then works while nobody is near.",
+    "The Life Aggregator carries one spawner to another place and breaks. Large magic gardens need it too, so keep the recipe in mind."
+  ],
+  "quest.0000000000B81018.title": "Thunder and stars",
+  "quest.0000000000B81018.quest_desc": [
+    "Two ways to sharpen a Terra Blade. The Thundercaller strikes with lightning that jumps from one enemy to the next.",
+    "The Starcaller calls down a star where you look, at 120 mana each. Enchantments on the old blade are lost, so save them first."
+  ],
+  "quest.0000000000B81019.title": "Chests that talk",
+  "quest.0000000000B81019.quest_desc": [
+    "A Corporea Spark on a chest joins it to every other spark within eight blocks, and from there on to the next. One Master Corporea Spark in the whole network holds it together.",
+    "Items can be called out of these chests at once, over any distance. Putting them in is a job for hoppers."
+  ],
+  "quest.0000000000B8101A.title": "Just ask",
+  "quest.0000000000B8101A.quest_desc": [
+    "Stand next to the Corporea Index, and whatever you write in chat becomes a request: \"5 iron ingots\" drops five of them at your feet, \"count oak log\" tells you how many there are.",
+    "The Corporea Crystal Cube always shows the stock of one item. Punch it to take one, or a whole stack while sneaking."
+  ],
+  "quest.0000000000B8101B.title": "Requests without words",
+  "quest.0000000000B8101B.quest_desc": [
+    "A Corporea Funnel requests the item in its frame on every redstone pulse. Turn the item for more, up to 64.",
+    "When something has run out, the Corporea Interceptor sends a pulse of its own, and the Corporea Retainer beside it remembers the request. Make the item, pulse the retainer, and it asks again."
+  ],
+  "quest.0000000000B8101C.title": "Tied together",
+  "quest.0000000000B8101C.quest_desc": [
+    "Red String links two blocks over eight blocks, and nothing in between disturbs it. Each of these looks for a partner in the direction it faces.",
+    "What enters the Red Stringed Container arrives in the chest it is tied to. The other two do the same for a dispenser and for the signal of a comparator."
+  ],
+  "quest.0000000000B8101D.title": "The breath of the dragon",
+  "quest.0000000000B8101D.quest_desc": [
+    "Destroy the End Crystals first, then the dragon. While it sits on the fountain, empty bottles catch its purple breath.",
+    "The first victory opens a gateway to the outer islands. Four End Crystals around the exit portal call another dragon."
+  ],
+  "quest.0000000000B8101E.title": "The outer islands",
+  "quest.0000000000B8101E.quest_desc": [
+    "Throw an ender pearl into the gateway. Out there, chorus plants and purpur towers cover the islands, and shulkers guard them.",
+    "A ship floats beside some of the towers. Each one carries Elytra and the head of a dragon."
+  ],
+  "quest.0000000000B8101F.quest_desc": [
+    "Four ender pearls and four popped chorus fruits teach a Source Relay to skip the way in between.",
+    "Up to 30 blocks nothing is lost. Each block beyond that adds 1% to the chance that 30% of the Source disappear on the way."
+  ],
+  "quest.0000000000B81020.title": "Cores of a spawner",
+  "quest.0000000000B81020.quest_desc": [
+    "70 Eterna, 30% Quanta and 50% Arcana charge a Spawner Rune. The strongest runes are made around it.",
+    "The Rune of Solitude lets a spawner work while you are away, and with the Rune of Stupor its monsters just stand there.",
+    "Each Rune of Echoes makes them drop their loot one more time, up to three times."
+  ],
+  "quest.0000000000B81021.title": "The Pinnacle",
+  "quest.0000000000B81021.quest_desc": [
+    "Five epic items on your body and a dead dragon unlock the last world tier. Common and uncommon items are gone, and one in four is mythic.",
+    "Your enchanting table now takes the full 100 Eterna."
+  ],
+  "quest.0000000000B81022.title": "Three from one bottle",
+  "quest.0000000000B81022.quest_desc": [
+    "80 Eterna, 15–30% Quanta and 60% Arcana turn one bottle of dragon's breath into three stronger ones.",
+    "With end stone bricks and a pearl, one of them makes an Endshelf: 5 Eterna, 5% Quanta and 5% Arcana, up to 90."
+  ],
+  "quest.0000000000B81023.title": "The last ten",
+  "quest.0000000000B81023.quest_desc": [
+    "Four end rods make the Pearlescent Endshelf: 10 Eterna up to 90, with 7.5% Quanta and 7.5% Arcana.",
+    "Only the Draconic Endshelf goes up to 100. Each needs a dragon's head and is worth 20 Eterna, but adds neither Quanta nor Arcana."
+  ],
+  "quest.0000000000B81024.quest_desc": [
+    "It asks for all the table has: 100 Eterna and 100% Arcana, with Quanta between 45% and 50%. Then your Enchantment Library holds enchantments up to level 31.",
+    "Too much of something? A Stoneshelf takes away 7.5% Arcana and a Melonshelf 10% Quanta, for a little Eterna."
+  ],
+  "quest.0000000000B81025.quest_desc": [
+    "100 Eterna, 100% Quanta and 45–50% Arcana turn a Gem Case into this one, which never fills up.",
+    "A Beeshelf brings 100% Quanta at once, but costs 30 Eterna."
+  ]
+}

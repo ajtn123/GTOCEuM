@@ -41,8 +41,9 @@ final class ResearchQuestTest {
                         "Group title of " + group.getCodeString() + " in " + language);
             }
         }
-        // Tech I to XV, then Magic I and II
-        int[] sizes = {27, 20, 29, 28, 32, 29, 24, 29, 30, 34, 24, 33, 34, 33, 36, 19, 19};
+        // Tech I to XV, then Magic I to XV
+        int[] sizes = {27, 20, 29, 28, 32, 29, 24, 29, 30, 34, 24, 33, 34, 33, 35,
+                26, 27, 28, 24, 31, 31, 29, 37, 24, 34, 30, 32, 27, 27, 25};
         for (int i = 0; i < sizes.length; i++) {
             long id = i < 15 ? 0xA10000L + i * 0x10000L : 0xB10000L + (i - 15) * 0x10000L;
             var chapter = file.getChapter(id);
@@ -59,16 +60,27 @@ final class ResearchQuestTest {
                             "Text of " + name + " in " + language);
                 }
                 h.assertTrue(!quest.getTasks().isEmpty() && !quest.getRewards().isEmpty(), "Tasks and rewards of " + name);
-                for (var task : quest.getTasks()) if (task instanceof ItemTask item) {
-                    h.assertTrue(!item.getItemStack().isEmpty() && !missing(item.getItemStack()), "Item task in " + name);
+                for (var task : quest.getTasks()) {
+                    if (task instanceof ItemTask item) {
+                        h.assertTrue(!item.getItemStack().isEmpty() && !missing(item.getItemStack()), "Item task in " + name);
+                        // Without a title players would read "Smart Filter"
+                        boolean filter = BuiltInRegistries.ITEM.getKey(item.getItemStack().getItem()).getNamespace().equals("ftbfiltersystem");
+                        for (var language : List.of("en_us", "zh_cn")) {
+                            h.assertTrue(!filter || translations.getStringTranslation(task, language, TranslationKey.TITLE).isPresent(),
+                                    "Title of the filter task " + task.getCodeString() + " in " + language);
+                        }
+                    } else if (task instanceof DimensionTask) {
+                        h.assertTrue(!task.getAltTitle().getString().matches(".*\\w:\\w.*"),
+                                "World name of " + task.getCodeString() + ": " + task.getAltTitle().getString());
+                    }
                 }
                 for (var reward : quest.getRewards()) if (reward instanceof ItemReward item) {
                     h.assertTrue(!item.getItem().isEmpty() && !missing(item.getItem()), "Item reward in " + name);
                 }
             }
         }
-        // Alfheim asks for the same twelve relics as its gate, across the two relic quests.
-        var alfheim = file.getQuest(0xB2100EL);
+        // The prerequisites of Alfheim ask for the same twelve relics as its gate.
+        var alfheim = file.getQuest(0xBC1015L);
         h.assertTrue(alfheim.getTasks().stream().anyMatch(DimensionTask.class::isInstance), "The Alfheim quest visits Alfheim");
         var relics = alfheim.streamDependencies().filter(Quest.class::isInstance).map(Quest.class::cast)
                 .flatMap(quest -> quest.getTasks().stream()).filter(ItemTask.class::isInstance)

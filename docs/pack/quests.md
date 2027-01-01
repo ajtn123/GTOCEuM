@@ -4,8 +4,8 @@ The quest book has [four groups](../../pack/config/ftbquests/quests/chapter_grou
 
 | Group | ID | Chapters | Quests |
 | --- | --- | --- | ---: |
-| Technology | `A00000` | Tech I to XV | 442 |
-| Magic | `B00000` | Magic I and II | 38 |
+| Technology | `A00000` | Tech I to XV | 441 |
+| Magic | `B00000` | Magic I to XV | 432 |
 | Natural History | `E00000` | Mineralogy | 455 |
 | Miscellaneous | `F00000` | GregTech | 6 |
 
@@ -15,7 +15,7 @@ The [GregTech chapter](../../pack/config/ftbquests/quests/chapters/gregtech.json
 
 ## Technology and magic
 
-Fifteen tech chapters with 442 quests follow this pack's own recipes from flint tools to MAX voltage. There is one chapter for steam and one for each voltage from LV up. Tech II to Tech XIII each lead to the machine hull of the next voltage. Together they ask for all 15 destinations and 102 of the 153 research nodes.
+Fifteen tech chapters with 441 quests follow this pack's own recipes from flint tools to MAX voltage. There is one chapter for steam and one for each voltage from LV up. Tech II to Tech XIII each lead to the machine hull of the next voltage. Together they ask for all 15 destinations and 102 of the 153 research nodes.
 
 | Chapter | Voltage | Quests | Covers |
 | --- | --- | --- | --- |
@@ -33,13 +33,54 @@ Fifteen tech chapters with 442 quests follow this pack's own recipes from flint 
 | [Tech XII](../../pack/config/ftbquests/quests/chapters/tech_12.json5) | UIV | 33 | Bedrock, exotic processors, planet drilling and the first Dyson swarm module |
 | [Tech XIII](../../pack/config/ftbquests/quests/chapters/tech_13.json5) | UXV | 34 | The Dyson sphere, space probes, cosmic processors and Starmetal |
 | [Tech XIV](../../pack/config/ftbquests/quests/chapters/tech_14.json5) | OpV | 33 | Quantum chromodynamic charges, Infinity, supracausal processors and the Road of Heaven |
-| [Tech XV](../../pack/config/ftbquests/quests/chapters/tech_15.json5) | MAX | 36 | Antimatter power, the Eye of Harmony, MAX components, the draconic cores and the last research |
+| [Tech XV](../../pack/config/ftbquests/quests/chapters/tech_15.json5) | MAX | 35 | Antimatter power, the Eye of Harmony, MAX components, the draconic cores and the last research |
 
-Two magic chapters follow [magic progression](../core/magic.md). [Magic I](../../pack/config/ftbquests/quests/chapters/magic_1.json5) runs from the first flower to the Guardian of Gaia, with Source, the Mana Infuser and Laureril beside it. [Magic II](../../pack/config/ftbquests/quests/chapters/magic_2.json5) covers Gaia Spirits in bulk, Gaiasteel, Ego, the twelve relics and the journey to Alfheim.
+Fifteen magic chapters with 432 quests follow [magic progression](../core/magic.md) from the first petal to the pool that never runs dry. They cover Botania with its add-ons, Ars Nouveau, Apotheosis, the twelve eyes and core's own magic. The second column shows the machines that a chapter needs at most.
+
+| Chapter | Machines | Quests | Covers |
+| --- | --- | --- | --- |
+| [Magic I](../../pack/config/ftbquests/quests/chapters/magic_1.json5) | Steam | 26 | The Lexicon, petals, the first flowers and pools, manasteel, sparks and lenses |
+| [Magic II](../../pack/config/ftbquests/quests/chapters/magic_2.json5) | MV | 27 | Archwood, Source, the Enchanting Apparatus, the first spell book, relays, essences, the Wilden Chimera and meteorites |
+| [Magic III](../../pack/config/ftbquests/quests/chapters/magic_3.json5) | Steam | 28 | Runes, the Terrestrial Agglomeration Plate, terrasteel, rods, the brewery and the Well of Wisdom |
+| [Magic IV](../../pack/config/ftbquests/quests/chapters/magic_4.json5) | MV | 24 | Mana machine hulls, generators and absorbers for LV and MV, the Mana Infuser, livingsteel, thaumium, and mana and Source in ME networks |
+| [Magic V](../../pack/config/ftbquests/quests/chapters/magic_5.json5) | MV | 31 | Spells, the Archmage Spell Book, familiars, golems, flasks and rituals |
+| [Magic VI](../../pack/config/ftbquests/quests/chapters/magic_6.json5) | Steam | 31 | The portal and its trades, elementium, alfsteel, the Wither and the Guardian of Gaia |
+| [Magic VII](../../pack/config/ftbquests/quests/chapters/magic_7.json5) | Steam | 29 | Gems, sockets and reforging, the world tiers, and bookshelves up to the sculk and the Otherside |
+| [Magic VIII](../../pack/config/ftbquests/quests/chapters/magic_8.json5) | Steam | 37 | Sixteen eyes, twelve of which open the End, then aerialite, Corporea and the dragon |
+| [Magic IX](../../pack/config/ftbquests/quests/chapters/magic_9.json5) | HV | 24 | The Alchemy Cauldron, elemental crystals and gases, the Large Perfusion Device, the Industrial Altar, trading and the Rarity Forge |
+| [Magic X](../../pack/config/ftbquests/quests/chapters/magic_10.json5) | MV | 34 | Ego, orichalcos, the Celestial Condenser, star stones, the nine realm runes and gaiasteel |
+| [Magic XI](../../pack/config/ftbquests/quests/chapters/magic_11.json5) | EV | 30 | Laureril, mana machines for EV and IV, the Mana Condenser, Gaia Spirits without a fight and affixes from a machine |
+| [Magic XII](../../pack/config/ftbquests/quests/chapters/magic_12.json5) | IV | 32 | The hard Guardian of Gaia, the twelve relics, the mead, Alfheim and its rings |
+| [Magic XIII](../../pack/config/ftbquests/quests/chapters/magic_13.json5) | ZPM | 27 | A station for every craft, the Philosopher's Stone, mana for LuV and ZPM, and large alchemy |
+| [Magic XIV](../../pack/config/ftbquests/quests/chapters/magic_14.json5) | UHV | 27 | The four crystals of the leylines, their catalysts, and refining up to flawless gems |
+| [Magic XV](../../pack/config/ftbquests/quests/chapters/magic_15.json5) | UIV | 25 | The Resonance Flower, the Celestial Spire, the alloys that technology asks for, and the Everlasting Guilty Pool |
+
+The chapters are no single road. Magic II opens after the first quest of Magic I. Magic VII needs steam machines and a nether star, nothing more. XIII to XV run beside the tech chapters from EV to MAX. Fifteen quests are optional, because nothing else asks for their items.
+
+### Where the lines meet
+
+Magic needs steel, glass and circuits, so its quests name tech quests as prerequisites. Technology first asks for a magic quest at EV, and from UV on every tech quest has some behind it. These tech quests have a direct link:
+
+| Tech quest | Voltage | Material | Magic quest |
+| --- | --- | --- | --- |
+| EV Field Generator, Quantum Star, Crystal Processor | EV, IV, LuV | Nether star | Three heads on soul sand (VI) |
+| Naquadah Ingot | IV | Ore from the End | Twelve of sixteen (VIII) |
+| Circuits by the line, UHV emitters and sensors | UV, UHV | Fluxed electrum | Moonlight in the wires (XV) |
+| A mirror maze | UHV | Photonic crystallite and quicksilver | Light that keeps its shape (XV), Quicksilver Ingot (X) |
+| Unstable Gaia Soul | UIV | The soul itself | No more duels (XI) |
+| Exotic Processor | UIV | Sanguinite | Blood of the Nether (XV) |
+| Bent by gravity | UIV | Laureril and sanguinite | Laureril Ingot (XI), Blood of the Nether (XV) |
+| Legendarium Ingot | UXV | Five of the nine metals | Nine metals, five spells (XV) |
+| Blood of the dragon | UXV | Infused Dragon's Breath | Three from one bottle (VIII) |
+| The dragon wakes | MAX | Source energy catalyst crystals | Source Energy Catalyst Crystal (XIV) |
+
+The other tech quests reach magic through these. In return, the Everlasting Guilty Pool at the end of Magic XV needs the field generator of MAX.
+
+### Rules for both lines
 
 The layout and the English and Chinese texts of the tech and magic chapters are original, because GTO reserves all rights to its quest texts. Tasks only look at items and never take them. Item rewards are small supplies, paid once per team. Experience goes to each player. No reward skips a step of the chapter.
 
-Tech and magic prerequisites follow the recipes. If a quest cannot be done without the items, research or landing of another quest, that quest is among its prerequisites, directly or through others. Keep it that way when a recipe or a quest changes.
+Tech and magic prerequisites follow the recipes. If a quest cannot be done without the items, research or landing of another quest, that quest is among its prerequisites, directly or through others. Keep it that way when a recipe or a quest changes. A machine part that only happens to be a task of the other line, such as the Stabilizer Core, needs no link.
 
 ## Natural History
 

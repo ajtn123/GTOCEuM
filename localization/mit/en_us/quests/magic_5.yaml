@@ -1,0 +1,162 @@
+# SPDX-License-Identifier: MIT
+
+quests:
+  magic_5:
+    title: "Magic V: The archmage"
+    B51001:
+      title: The study of magic
+      quest_desc:
+        - Parchment and leather. Use the codex, and it writes down every glyph you know, for some of your experience. A friend who uses it learns them all, and the codex is gone.
+        - "Five paths start here: spells, equipment, potions, helpers and rituals. Walk them in any order."
+    B51002:
+      title: Bigger spells
+      quest_desc:
+        - Your Mage's Spell Book reads 28 glyphs of tier 2, among them the strongest augments.
+        - Projectile → Break → AOE → AOE digs 3x3. Each Pierce makes the hole one block deeper. One Amplify breaks what needs diamond tools, two what needs netherite ones.
+    B51003:
+      title: Luck or care
+      quest_desc:
+        - Up to four Luck after Break make ores and crops drop more, just like the enchantment.
+        - Extract gives you the block itself. A spell holds only one of the two kinds.
+    B51004:
+      title: Heat and pressure
+      quest_desc:
+        - Touch → Crush turns stone into gravel and gravel into sand. Then Smelt turns the sand into glass.
+        - Smelt also works on items that lie on the floor. With AOE, it takes more of them at once.
+    B51005:
+      title: A new wall in one cast
+      quest_desc:
+        - Projectile → Exchange → AOE swaps the blocks it hits for those in your hotbar. You get the old ones back whole.
+        - Cast it on a creature, and the two of you trade places.
+    B51006:
+      title: Archmage
+      quest_desc:
+        - Four terrasteel ingots, two Wilden Tributes, two Mana Pearls and your Mage's Spell Book.
+        - The new book reads all 15 glyphs of tier 3 and raises your maximum mana by another 50. Some of these glyphs ask for things that only the End can give.
+    B51007:
+      title: Here and there
+      quest_desc:
+        - Projectile → Blink takes you to the place it hits. Self → Blink takes you eight blocks forward, and each Amplify adds three.
+        - Self → Orbit → Harm lets three projectiles circle around you that hit whatever comes too close.
+    B51008:
+      title: Stronger robes
+      quest_desc:
+        - "Put a robe on the Arcane Core: two blaze rods and 2500 Source raise it to tier 2, two ender pearls, a chorus fruit and 5000 Source to tier 3."
+        - With each tier, a piece gives 30 more maximum mana and one more mana per second, and its slots grow. The first thread adds 10% maximum mana per level of its slot, the second two Spell Damage.
+    B51009:
+      title: Lighter than air
+      quest_desc:
+        - The ring lets you jump again in the air, as often as you like, for 30 mana each time.
+        - Sneak in the air with the belt, and you float up to five blocks above the ground. It also takes six blocks off every fall.
+    B5100A:
+      title: Mirror, mirror
+      quest_desc:
+        - At the Scribe's Table, give it a spell without a form, such as Heal → Amplify. The mirror casts it on you for 25% less mana, and its effects last longer.
+    B5100B:
+      title: Flying blocks
+      quest_desc:
+        - Wear it, and blocks that your spells move hurt whoever they hit. The rest of the spell goes on from the block that was made or moved.
+        - "Try Self → Conjure Mageblock → Launch → Delay → Knockback: it throws a block where you look."
+    B5100C:
+      title: Eyes everywhere
+      quest_desc:
+        - "Put crystals on walls and right-click one to look through it. Use Blank Parchment on it to write down its place, and put the scroll on a pedestal near the Scryer's Oculus: now you can look from home."
+        - The Enchanter's Eye casts your spells through a crystal, as if you stood there. The place must be loaded.
+    B5100D:
+      title: Out of sight
+      quest_desc:
+        - It destroys the cobblestone you pick up and gives you five mana for each piece. Any other item works as well.
+        - Hold that item in your off hand and use the jar to add it to the list. Sneak and use the jar to switch it on. It only works in your hotbar.
+    B5100E:
+      quest_desc:
+        - A Source Jar and an Abjuration Essence. It holds 100 potions of one kind.
+        - Take them out with bottles or flasks, or dip arrows into it.
+    B5100F:
+      title: The kitchen witch
+      quest_desc:
+        - Use the charm on a cauldron. Right-click the cauldron with any item, and the Wixie crafts it from the chests nearby, for 50 Source each.
+        - She also brews. Show her an Awkward Potion, put Nether Wart in a chest and an empty jar beside her, and each round fills in three potions.
+    B51010:
+      title: Eight sips
+      quest_desc:
+        - One flask carries eight potions. Use it on a jar to fill it, and sneak to pour a potion back.
+        - The second kind makes effects last 50% longer. The third makes them one level stronger, but they last only half as long.
+    B51011:
+      title: Two in one
+      quest_desc:
+        - It turns two potions from each of two jars into one with both effects, for 300 Source.
+        - With the Dominion Wand, link both jars to the melder, then the melder to a third jar.
+    B51012:
+      title: Something in the air
+      quest_desc:
+        - One potion from a linked jar lasts for ten minutes here. Every 15 seconds, it takes effect on everyone within ten blocks.
+        - Haste in the quarry, Regeneration at home, Strength at the monster farm.
+    B51013:
+      title: The alchemist at war
+      quest_desc:
+        - With the crown on your head, you drink potions and flasks straight from your inventory.
+        - The cannon throws them at others as splash potions. Dragon's Breath and two Air Essences turn it into one that leaves clouds.
+    B51014:
+      title: A friend for life
+      quest_desc:
+        - The ritual turns friendly magical creatures within five blocks into Bound Scripts. Use one, and the creature is your familiar. Call it from your spell book.
+        - A Starbuncle makes you fast, a Whirlisprig halves the cost of earth glyphs, a Drygmy brings you more loot, and a Wixie triples the time of your potions.
+        - Only one stays with you, and it takes 15% of your maximum mana.
+    B52020:
+      title: Any Bound Script
+    B51015:
+      title: Stone and wood awake
+      quest_desc:
+        - The ritual wakes what stands within three blocks. Budding Amethyst becomes an Amethyst Golem, which grows and harvests amethyst for you. Dispel it to get its charm.
+        - An archwood tree of at least 50 blocks becomes a Weald Walker, which guards its home against monsters. Show both their home with the Dominion Wand.
+    B51016:
+      title: Life in a jar
+      quest_desc:
+        - Empty jars within three blocks of the brazier catch creatures within five blocks of them. The first catch is free, the next ones cost 500 Source each.
+        - "Inside, life goes on: chickens lay eggs, cows give milk, and a Blaze gives light. Dispel sets them free."
+    B51017:
+      title: Orders for porters
+      quest_desc:
+        - Lay a scroll on the Scribe's Table and sneak-right-click the table with the items to list. A Starbuncle with the first scroll carries only these, one with the second everything else.
+        - Put the third into an Item Frame on a chest, and your helpers store there only what it already holds.
+    B51018:
+      title: A crab with a hat
+      quest_desc:
+        - Look for an Alakarkinos on the beach and throw it a pottery sherd. It leaves a token, and a brush and three sherds make that a charm.
+        - Link it to a chest, and for some Source it sifts sand and gravel nearby for what archaeologists dream of.
+    B51019:
+      title: A farm without blades
+      quest_desc:
+        - A Drygmy also counts the creatures in jars. Fill the jars around its henge, and it brings you their drops and Experience Gems, for 1000 Source each time.
+        - Each new kind of creature adds two items. Nobody gets hurt.
+    B5101A:
+      title: Flight
+      quest_desc:
+        - Three Wilden Wings, two diamonds, an ender pearl and a Vexing Archwood Log.
+        - Jump within 60 blocks of the burning brazier, and you can fly for 60 seconds as in Creative mode. Each time costs 200 Source. A building site never had better scaffolding.
+    B5101B:
+      title: No monsters here
+      quest_desc:
+        - Within 32 blocks, no monster appears by itself any more. Throw in up to 128 pieces of Rotten Flesh, and each one adds a block. If it had to step in, it takes 500 Source per minute.
+        - Link a brazier to the relay with the Dominion Wand, and the ritual works there instead, up to 16 blocks away.
+    B5101C:
+      title: Restoration
+      quest_desc:
+        - Every five seconds, it gives everyone within five blocks five hearts and takes as many from the undead, for 200 Source.
+        - A Zombie Villager is cured at once and thanks you with low prices.
+    B5101D:
+      title: Master of the sky
+      quest_desc:
+        - The first tablet clears the sky. With gunpowder it brings rain, with a block of lapis lazuli a thunderstorm.
+        - The other two turn night into day and day into night.
+    B5101E:
+      title: The blessed farm
+      quest_desc:
+        - Every ten seconds, each does its work. Harvest reaps and replants 9x9 blocks for 100 Source and fills a chest beside the brazier.
+        - Overgrowth spreads bone meal over 11x11 blocks, for 500 Source. With a Bone Block thrown in, it lets young animals grow instead.
+        - Fertility breeds animals within five blocks until there are 20, for 500 Source.
+    B5101F:
+      title: Dust to gems
+      quest_desc:
+        - Every three seconds, all monsters within five blocks turn to dust and leave Experience Gems worth twice their experience, for 300 Source. They drop nothing else.
+        - Light it beside a spawner, and you will soon have levels for every enchantment.

@@ -1,0 +1,114 @@
+# SPDX-License-Identifier: MIT
+
+quests:
+  magic_4:
+    title: "Magic IV: Mana in the workshop"
+    B41001:
+      title: Where both lines meet
+      quest_desc:
+        - Four plates and four rods of manasteel around an LV Machine Hull. By itself it only passes EU on, like any other hull.
+        - "Each tier asks for a better metal: bronze for ULV, manasteel for LV, terrasteel for MV, elementium for HV. The magic machines of a tier start from its hull."
+    B41002:
+      title: Tools for both lines
+      quest_desc:
+        - Manasteel also makes the hand tools of GregTech, with the same patterns as iron. A wrench lasts 2500 uses. One of iron lasts 256, one of steel 512.
+        - Heads for electric wrenches, drills and chainsaws come from manasteel too.
+    B41003:
+      title: Mana from electricity
+      quest_desc:
+        - Two Endoflames sit inside and burn EU instead of coal. The generator takes power on every side but its front and fills the pool there.
+        - One EU becomes one mana. At up to 8 mana/t it is worth more than five flowers that burn coal.
+    B41004:
+      quest_desc:
+        - It makes up to 32 mana/t from 32 EU/t, so a full Mana Pool costs 1000000 EU.
+        - Flowers stay cheaper, but a generator never withers and needs no one to feed it.
+    B41005:
+      title: Electricity from mana
+      quest_desc:
+        - "The way back: 1 mana becomes 1 EU, up to 32 EU/t, and leaves through the front."
+        - Put obsidian on top of it and an End Crystal on the obsidian, then switch it on with a soft mallet.
+        - Going in a circle gains nothing, but flowers can run machines this way. One Thermalily at work is enough for a whole absorber.
+    B41006:
+      title: Mana hatches
+      quest_desc:
+        - Large machines drink mana through an input hatch and give it back through an output hatch. By hand, a Mana Pool makes the first and a spreader the second.
+        - Aim a spreader at the input hatch. The output hatch fills the pool in front of it and lends its mana to sparks.
+    B41007:
+      quest_desc:
+        - Two Mana Pools, two LV circuits, four manasteel plates and a hull. It holds any amount of mana and keeps it when you pick it up.
+        - It takes Source as well. Every second it fills whatever stands beside it and needs mana or Source.
+    B41008:
+      title: Mana becomes Source
+      quest_desc:
+        - Two Source Jars and two Source Gems turn a mana hatch into a Source hatch.
+        - The converter makes up to 32 Source each tick from as much mana and fills the jar in front of it. Nothing turns Source back into mana.
+    B41009:
+      title: Water of wisdom
+      quest_desc:
+        - An LV Extractor draws 250 mB from a full horn at 8 EU/t and returns the empty one, ready to hang in the branch again.
+        - The Alchemy Cauldron and everything about leylines ask for this water, so let the horns go round without you.
+    B4100A:
+      title: Mana Vapor
+      quest_desc:
+        - An LV Extractor makes 144 mB from one Mana Powder at 30 EU/t. Assemblers use it like solder whenever mana and metal have to hold together.
+        - Much later, a Wood Distillation Plant also draws it from archwood, along with the first vapors of the elements.
+    B4100B:
+      quest_desc:
+        - It pulls up to 128 mana/t out of the pool, jar or tank in front of it, without any spreader or spark. From a Source Jar, 1 Source counts as 1 mana.
+        - Its lens is cut from a managlass plate on an MV Lathe.
+    B4100C:
+      title: Hulls of terrasteel
+      quest_desc:
+        - Terrasteel replaces manasteel, and every other part moves up one tier. By hand, the hatch now takes the MV Input Hatch of an MV Assembler.
+        - It holds 32768 mana, four times as much as an LV one. Big recipes run dry less often with it.
+    B4100D:
+      quest_desc:
+        - Two MV circuits and two Endoflames in a terrasteel hull make up to 128 mana/t. An HV generator of elementium later makes 512.
+    B4100E:
+      quest_desc:
+        - An MV Assembler builds the controller. The structure is a hollow 3x3x3 of Manasteel Casings with a mana hatch, input buses and an output bus.
+        - It runs on mana alone, without any EU. Plan for 17 different inputs, because one recipe takes all sixteen runes at once.
+    B4100F:
+      title: Infused metals
+      quest_desc:
+        - Gold becomes infused gold for 8000 mana, bronze becomes original bronze for 6000. Each ingot takes 10 seconds.
+        - Infused gold holds the casings of Source machines together. Original bronze goes into distributors and obelisks.
+    B41010:
+      title: Clay and steel that live
+      quest_desc:
+        - Put a Pure Daisy into the infuser, and 32 dirt become 32 livingclay dust for only 600 mana. The daisy is not consumed.
+        - Six steel dust with one dust each of livingclay, livingwood and livingrock mix into six livingsteel dust. A furnace melts both into ingots.
+    B41011:
+      quest_desc:
+        - One livingrock and one each of the sixteen runes of elements, seasons, sins and mana become eight blocks for 1000000 mana. This time the runes are used up.
+        - "Runerock carries the strongest magic of this line: gaiasteel, laureril and the swarms that refine leylines."
+    B41012:
+      quest_desc:
+        - Livingsteel, original bronze, a Source Gem and a Manipulation Essence join in the infuser for 500000 mana within 50 seconds.
+        - Here Botania and Ars Nouveau meet in one metal. Later, laureril grows out of it.
+    B41013:
+      quest_desc:
+        - Your Novice Spell Book, four Mana Diamonds, livingrock, a livingwood log and a block each of livingsteel and livingclay.
+        - It holds tier 2 glyphs, adds 50 to your maximum mana and restores one more each second. Your spells move over by themselves.
+    B41014:
+      quest_desc:
+        - It collects the experience orbs within 14 blocks and stores them as XP Juice, 20 mB for each point.
+        - Take levels out again, pour the juice into your machines, or let it mend the gear with Mending that you wear.
+    B41015:
+      quest_desc:
+        - It feeds the nearest 16 mana hatches and stations within 32 blocks, so one input hatch serves a whole workshop.
+        - The four Mana Blasters inside need TNT, and TNT takes the chemistry of MV.
+    B41016:
+      title: Mana in the network
+      quest_desc:
+        - An ME network stores mana too, 500 for every byte. Larger cells use the same pattern up to 64k.
+        - Buses move mana between the network and pools or mana hatches. To choose mana in a filter, right-click the slot with a Mana Tablet.
+    B41017:
+      title: Source in the network
+      quest_desc:
+        - On the apparatus, an ME item cell housing becomes one for Source with two Manipulation Essences, two Source Gems and gold.
+        - The ME Source Jar reads and fills the Source cells of its network, and turrets and relays treat it like any other jar.
+        - The ME Source Converter makes Source from the network's own energy, for 16 AE each.
+    B41018:
+      quest_desc:
+        - A cookie takes 20000 mana in a pool and 7 EU/t in an LV Polarizer. After one bite, you stay full for two minutes.

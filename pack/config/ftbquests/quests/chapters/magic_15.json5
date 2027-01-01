@@ -1,0 +1,1053 @@
+{
+  "id": "0000000000BF0000",
+  "group": "0000000000B00000",
+  "filename": "magic_15",
+  "order_index": 14,
+  "icon": {
+    "id": "gtoceum_core:resonance_flower",
+    "count": 1
+  },
+  "quests": [
+    {
+      "id": "0000000000BF1001",
+      "x": 0.2,
+      "y": 0.0,
+      "dependencies": [
+        "0000000000BA1007",
+        "0000000000BA1005",
+        "0000000000BA1006",
+        "0000000000B21017",
+        "0000000000A61017"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF2001",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:the_origin_casing",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BF2002",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:the_end_casing",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BF2003",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:the_chaos_casing",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF3001",
+          "type": "item",
+          "item": {
+            "id": "ars_nouveau:manipulation_essence",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF3002",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF1002",
+      "x": 2.0,
+      "y": -2.6,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "0000000000BF1001",
+        "0000000000BE1018",
+        "0000000000BC1002",
+        "0000000000BC1020",
+        "0000000000BB1008",
+        "0000000000BB101A",
+        "0000000000BD100A"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF2004",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:resonance_flower",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF3003",
+          "type": "item",
+          "item": {
+            "id": "botania:life_essence",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF3004",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF1003",
+      "x": 0.5,
+      "y": -2.1,
+      "dependencies": [
+        "0000000000BF1002"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF2005",
+          "type": "item",
+          "item": {
+            "id": "minecraft:nether_star",
+            "count": 1
+          },
+          "count": 5
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF3005",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:star_stone_1",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF3006",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF1004",
+      "x": 4.9,
+      "y": -3.8,
+      "dependencies": [
+        "0000000000BF1002",
+        "0000000000BC1015"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF2006",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:star_stone_dust",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BF2007",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:gaia_dust",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BF2008",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:nether_ember_dust",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF3007",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:star_stone_7",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF3008",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF1005",
+      "x": 7.8,
+      "y": -3.3,
+      "dependencies": [
+        "0000000000BF1002",
+        "0000000000BE1009"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF2009",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:catalyzed_origin_core_crystal_dust_dust",
+            "count": 1
+          },
+          "count": 2
+        },
+        {
+          "id": "0000000000BF200A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:proliferated_origin_core_crystal_dust_dust",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF3009",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_crystal",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF300A",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF1006",
+      "x": 9.4,
+      "y": -1.8,
+      "dependencies": [
+        "0000000000BF1005",
+        "0000000000AA1014"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF200B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:coated_origin_core_crystal_melt_bucket",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BF200C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:leyline_proliferation_dregs_dust",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF300B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_crystal",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF300C",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF1007",
+      "x": 9.5,
+      "y": 0.0,
+      "shape": "hexagon",
+      "size": 1.3,
+      "dependencies": [
+        "0000000000BF1006"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF200D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:origin_core_crystal_giant_polycrystal",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BF200E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:star_blood_crystal_giant_polycrystal",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BF200F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:soul_jade_crystal_giant_polycrystal",
+            "count": 1
+          }
+        },
+        {
+          "id": "0000000000BF2010",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:remnant_spirit_stone_giant_polycrystal",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF300D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:star_stone_7",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF300E",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF1008",
+      "x": 8.4,
+      "y": 1.1,
+      "dependencies": [
+        "0000000000BF1007",
+        "0000000000AC1010"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF2011",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:stabilizer_core",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF300F",
+          "type": "item",
+          "item": {
+            "id": "botania:life_essence",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF3010",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF1009",
+      "x": 0.9,
+      "y": 1.8,
+      "dependencies": [
+        "0000000000BA1015",
+        "0000000000A9100D"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF2012",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:star_stone_12",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF3011",
+          "type": "item",
+          "item": {
+            "id": "botania:shimmerrock",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF3012",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF100A",
+      "x": 1.7,
+      "y": 0.2,
+      "shape": "hexagon",
+      "size": 1.5,
+      "dependencies": [
+        "0000000000BF1003",
+        "0000000000BF1009",
+        "0000000000AA1009"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF2013",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:cosmic_celestial_spire_of_convergence",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF3013",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:star_stone_7",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF3014",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF100B",
+      "x": 2.2,
+      "y": 1.9,
+      "dependencies": [
+        "0000000000BF100A",
+        "0000000000BD1013",
+        "0000000000AA1010"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF2014",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:uhv_mana_input_hatch",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF3015",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:star_stone_7",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF3016",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF100C",
+      "x": 12.8,
+      "y": 0.0,
+      "dependencies": [
+        "0000000000BA1014",
+        "0000000000A61017",
+        "0000000000A91010"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF2015",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:fluxed_electrum_ingot",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF3017",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:astral_silver_ingot",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF3018",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF100D",
+      "x": 11.2,
+      "y": 2.5,
+      "dependencies": [
+        "0000000000BF100C",
+        "0000000000B61018",
+        "0000000000AA100A",
+        "0000000000A91012",
+        "0000000000A7100F",
+        "0000000000A31010"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF2016",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:photonic_kristallite_ingot",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF3019",
+          "type": "item",
+          "item": {
+            "id": "extrabotany:photonium_ingot",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF301A",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF100E",
+      "x": 8.5,
+      "y": 3.8,
+      "dependencies": [
+        "0000000000BF100D",
+        "0000000000AA1014"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF2017",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:moon_goddess_titanium_ingot",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF301B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:helio_coal",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF301C",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF100F",
+      "x": 5.6,
+      "y": 3.6,
+      "dependencies": [
+        "0000000000BF100E",
+        "0000000000B6100D"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF2018",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:ignatius_ingot",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF301D",
+          "type": "item",
+          "item": {
+            "id": "botania:dragonstone",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF301E",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF1010",
+      "x": 3.7,
+      "y": 2.3,
+      "dependencies": [
+        "0000000000BF100F",
+        "0000000000B7101D",
+        "0000000000B7101C",
+        "0000000000AB1006"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF2019",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:soul_crystal_gem",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF301F",
+          "type": "item",
+          "item": {
+            "id": "minecraft:echo_shard",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF3020",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF1011",
+      "x": 3.1,
+      "y": 0.8,
+      "dependencies": [
+        "0000000000BF1010",
+        "0000000000B91005",
+        "0000000000AC1012"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF201A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:titan_precision_steel_ingot",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF3021",
+          "type": "item",
+          "item": {
+            "id": "botania:mana_diamond",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF3022",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF1012",
+      "x": 3.8,
+      "y": -0.9,
+      "dependencies": [
+        "0000000000BF1011",
+        "0000000000B91006"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF201B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:sanguinite_dust",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF3023",
+          "type": "item",
+          "item": {
+            "id": "botania:quartz_blaze",
+            "count": 1
+          },
+          "count": 8,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF3024",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF1013",
+      "x": 5.1,
+      "y": -1.6,
+      "dependencies": [
+        "0000000000BF1012",
+        "0000000000AB1013",
+        "0000000000AC1013",
+        "0000000000A91013"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF201C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:kalendrite_ingot",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF3025",
+          "type": "item",
+          "item": {
+            "id": "botania:life_essence",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF3026",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF1014",
+      "x": 11.3,
+      "y": 0.0,
+      "shape": "gear",
+      "size": 1.3,
+      "dependencies": [
+        "0000000000BF100D",
+        "0000000000BA1015",
+        "0000000000BE100F",
+        "0000000000BB1017",
+        "0000000000B61004",
+        "0000000000B2100C"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF201D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:magica_module",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF3027",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:star_stone_7",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF3028",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF1015",
+      "x": 12.1,
+      "y": -1.8,
+      "dependencies": [
+        "0000000000BF1014",
+        "0000000000BE101B",
+        "0000000000BB1015",
+        "0000000000BB1003"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF201E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:contaminable_runerock_nanites",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF3029",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:unstable_gaia_soul",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF302A",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF1016",
+      "x": 10.9,
+      "y": -3.2,
+      "shape": "gear",
+      "dependencies": [
+        "0000000000BD1015",
+        "0000000000BF1006",
+        "0000000000AA1020"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF201F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:amprosium_active_casing",
+            "count": 1
+          },
+          "count": 5
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF302B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:philosophers_stone",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF302C",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF1017",
+      "x": 6.7,
+      "y": -1.9,
+      "optional": true,
+      "dependencies": [
+        "0000000000BF1013",
+        "0000000000B6101A",
+        "0000000000BA1004",
+        "0000000000A5101D"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF2020",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:transliminal_oasis",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF302D",
+          "type": "item",
+          "item": {
+            "id": "botania:fertilizer",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF302E",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF1018",
+      "x": 6.5,
+      "y": 0.0,
+      "shape": "hexagon",
+      "size": 1.9,
+      "dependencies": [
+        "0000000000BF1008",
+        "0000000000BF1013",
+        "0000000000BF100A",
+        "0000000000AF1016"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF2021",
+          "type": "item",
+          "item": {
+            "id": "botania:creative_pool",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF302F",
+          "type": "item",
+          "item": {
+            "id": "botania:life_essence",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF3030",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    },
+    {
+      "id": "0000000000BF1019",
+      "x": 6.5,
+      "y": 1.7,
+      "optional": true,
+      "dependencies": [
+        "0000000000BF1018"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000BF2022",
+          "type": "item",
+          "item": {
+            "id": "botania:corporea_spark_creative",
+            "count": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000BF3031",
+          "type": "item",
+          "item": {
+            "id": "botania:mana_pearl",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000BF3032",
+          "type": "xp",
+          "xp": 1600,
+          "team_reward": false
+        }
+      ]
+    }
+  ]
+}

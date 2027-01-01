@@ -1,0 +1,161 @@
+# SPDX-License-Identifier: MIT
+
+quests:
+  magic_12:
+    title: "Magic XII: Into Alfheim"
+    BC1001:
+      title: The Guardian in earnest
+      quest_desc:
+        - Use a Gaia Spirit Ingot on the beacon in place of terrasteel, and the Guardian stops playing. It jumps more often, hurls missiles between the jumps and arms its wither skeletons with elementium.
+        - Everyone who fought gets ten Gaia Spirits, whoever strikes the last blow 16. Everyone also gets an Ancient Will and a Dice of Fate.
+        - Right-click to roll the dice, and it turns into one of six relics that you do not own yet. Six victories give you all of them. Relics obey only their owner.
+    BC1002:
+      quest_desc:
+        - Only those who know the wisdom of Mimir can read these signs. Drink the Water from the Well of Mimir once, and from then on every Guardian in earnest that you slay leaves you such a tablet.
+        - Each great ritual uses one up, so you will need two.
+    BC1003:
+      title: The might of the thunder god
+      quest_desc:
+        - With this ring your Terra Shatterer digs one step wider, and a whole cube instead of a flat square. Keep a Trinket Case close, because your ring slots will soon be full.
+    BC1004:
+      title: The vigor of the father god
+      quest_desc:
+        - Ten more hearts. Fire, falls, drowning, suffocation and hunger can no longer hurt you.
+    BC1005:
+      title: Everywhere at once
+      quest_desc:
+        - Sneak-right-click a block with an empty hand, then up to 1023 others, then the first one again. From now on, a block you place while sneaking appears in all these places at once.
+        - A Terra Shatterer or Terra Truncator breaks blocks the same way.
+    BC1006:
+      title: The way home
+      quest_desc:
+        - Sneak-right-click a block to bind the eye to it. Hold right-click, and it brings you back from anywhere in the same dimension, for 10 mana per block of distance.
+        - It remembers one place in every dimension. While you carry it, a Flügel Tiara can fly on with an empty bar.
+    BC1007:
+      title: A fruit without end
+      quest_desc:
+        - It never gets any smaller. Each tick of chewing costs 500 mana and fills you up better than any meal.
+    BC1008:
+      title: The treasury opens
+      quest_desc:
+        - Hold right-click, and up to twenty weapons appear in the air around you, for 150 mana each. Let go, and they fly one by one to where you look and explode.
+    BC1009:
+      quest_desc:
+        - A gold ingot, four Gaia Spirits and four Manaweave Cloth.
+        - Craft it together with a relic, and the relic forgets its owner, so that you can give it away. Use the gold on a friend first, and the relic obeys them at once.
+    BC100A:
+      title: A falling star
+      quest_desc:
+        - "On a smithing table: a Gaia Spirit Ingot in the template slot, then the Terra Smasher and a Hero Medal."
+        - "It hits like a mace: the deeper you fall, the harder the blow."
+    BC100B:
+      title: The last two hammers
+      quest_desc:
+        - The Runic Altar forges the Orichalcos Hammer from one ingot, a Gilded Mashed Potato, The Origin, The Chaos and The End, for 1000000 mana. The Industrial Altar makes four at a time.
+        - Six aerialite ingots and a Dreamwood Twig are enough for the other one.
+    BC100C:
+      title: Eight hammers in one
+      quest_desc:
+        - Eight hammers, Das Rheingold and The Universe on the Terrestrial Agglomeration Plate, and 4000000 mana.
+        - It digs wider than any other hammer and gives you Haste, Speed, Night Vision and Fire Resistance, as long as you have mana.
+    BC100D:
+      title: No weak heel
+      quest_desc:
+        - An orichalcos ingot, a Terrasteel Shield and a Hero Medal on a smithing table. Whatever it blocks also strikes the attacker, for 500 mana.
+        - "Each blow with the shield adds a golden heart, up to ten. With five of them, sneak-right-click: it becomes a weapon with lightning, 15 damage and 40% more speed, until the hearts are used up."
+    BC100E:
+      title: A book with five faces
+      quest_desc:
+        - One Vier Reward Bag in 189 holds it. The Elf Exchange gives you 50 bags for a Hero Medal on circuit 6.
+        - With enough mana it turns into The Fruit of Grisaia, a wine that never runs dry, Excalibur, Failnaught or Shameimaru's Camera. Sneak-right-click to turn the page.
+    BC100F:
+      title: It never misses
+      quest_desc:
+        - Three Gaia Spirit Ingots, three Mana Infused String and an orichalcos ingot. The longer you draw it, the harder it hits, for 350 to 800 mana per shot.
+        - Its arrow of light passes through everyone in its way. Power, Punch, Flame, Multishot and Quick Charge all work on it.
+    BC1010:
+      title: The sword of the king
+      quest_desc:
+        - A Dreamwood Twig, a Terra Blade and a Hero Medal on a smithing table.
+        - Its golden light seeks out your enemies by itself, and no armor stops it.
+    BC1011:
+      title: Runes on the floor
+      quest_desc:
+        - Three iron ingots and Mana Powder make a holder, three emeralds the one for the center. The Lexica Botania shows where each rune lies.
+        - Put the other ingredients on the floor and right-click the center with a wand. The mana comes from what you carry.
+        - You get all runes back but the one in the center. If something disturbs the ritual, only the mana is lost.
+    BC1012:
+      title: Who can lift it?
+      quest_desc:
+        - Twenty runes around a tablet, and 500000 mana. Andesite gives the head, gold the shine, Golden Pasture Seeds, a Red String and a Tiny Planet the rest.
+        - It deals 25 damage. Thrown with right-click, it calls down lightning and flies back to you.
+        - It is too heavy for mortals. Golden apples give you the strength while their Absorption lasts, the Ring of Thor forever.
+    BC1013:
+      title: The blood of a wise man
+      quest_desc:
+        - Dwarves once killed wise Kvasir, who knew all nine worlds. A Wandering Trader will do in his place.
+        - Lay out twelve runes around a tablet and wait until the trader stands beside it. A Soulscribe, an alfsteel nugget, a Managlass Vial and 20000 mana do the rest.
+    BC1014:
+      title: The mead of poets
+      quest_desc:
+        - Blood and honey. One sip, and you know the ways between the worlds. This knowledge stays with you, even beyond death.
+    BC1015:
+      title: Into Alfheim
+      quest_desc:
+        - The elves will open their world to a hero who carries all twelve relics around this page at once. They look at them only on your first visit.
+        - Then step into your own open gate and wait. It does not matter which gate you take.
+        - In the land of the elves grow forests of dreamwood, and ruined apothecaries stand in the meadows. When night falls, witches and illusioners come.
+    BC1016:
+      title: Three gods, one finger
+      quest_desc:
+        - Once the gate has seen the three rings, melt them into one in a crafting grid. It has all their powers and fills only one slot.
+        - Throw it while sneaking to get the three back.
+    BC1017:
+      quest_desc:
+        - The leaves of wild dreamwood trees drop them, and they keep you full for a long time.
+        - Each Pixie leaves you Pixie Dust. The crystals on the hills are made of Bifrost Blocks and still hold some mana.
+        - "Keep a little dust with you: if the portal home ever breaks, mend its frame and throw the dust in."
+    BC1018:
+      title: Magic out of the rock
+      quest_desc:
+        - Livingrock hides what you used to make by hand. Dragonstone, elementium and infused gold lie between heights 24 and 74, manasteel, Mana Diamonds and Source Gems between 22 and 72.
+        - Gaia Cores and thaumium grow between -18 and 56. Bathe the crushed cores in 500 mB of Flowing Ciphers, and 70% of them also give Gaia Dust.
+    BC1019:
+      title: The dwarf's ring
+      quest_desc:
+        - "In the Golden Fields, look for the cave of Andwari and his cursed ring. Do not wear it: it poisons you and drinks 500 mana every tick."
+        - "A ritual lifts the curse: a Rune of Mana in the center, six Runes of Greed, two of Alfheim, and Manaweave Cloth beside the ring."
+        - Then place a Block of Gold while you wear it. For 2000 mana, golden things fall out, and the block stays. The curse comes back slowly.
+    BC101A:
+      title: The form of Alfheim
+      quest_desc:
+        - "Here the Mana Condenser needs another crown: 147 Gaiasteel Casings, 21 Bifrost Blocks and seven Alfsteel Pylons. It takes up to 32 Mana Input Hatches instead of 16."
+        - The Celestial Condenser is happy here as well and works twice as fast.
+    BC101B:
+      title: Runes in motion
+      quest_desc:
+        - Lay the Rune Tablet of Fimbultyr into the cauldron, where it stays. A Block of Runerock, 1000 mB of Well water and 100 mB of Animium become 500 mB at 1600 K.
+    BC101C:
+      title: Three virtues of a hero
+      quest_desc:
+        - Each brew takes a Hero's Soul, 2000 mB of Well water and a perfect gem, at 1600 K. 1 run in 2000 uses up the gem.
+        - Hero's Brawl wants an Enchantment Essence, the essences of earth and air, and 100 mB of both liquids. Hero's Breach wants an Affix Essence, water and fire.
+        - Hero's Splendor wants the essences of the three schools, 500 mB of Flowing Ciphers and 100 mB of Liquid Aether.
+    BC101D:
+      quest_desc:
+        - Four pieces of Das Rheingold, four laureril, four quicksilver and a Ribbon, pressed in the shape of a ball.
+        - It looks like the real thing, but it has no soul yet.
+    BC101E:
+      title: Made, not won
+      quest_desc:
+        - Four Hero's Souls, a Gold Medal, four Godforged Pearls and 1000 mB of each brew become a true Hero Medal. The Void Archives in the cauldron bears witness and stays.
+        - Since one soul can become two, medals now cost only work. The Philosopher's Stone asks for 32.
+    BC101F:
+      title: Smile!
+      quest_desc:
+        - "A spyglass, five shadowium ingots and three Gaia Spirit Ingots. Every enemy in the picture is linked to the others: hurt one, and the rest feel it too."
+        - Every hostile projectile in the picture disappears.
+    BC1020:
+      title: Mana without limits
+      quest_desc:
+        - Relics are thirsty. Four orichalcos ingots, a Hero Medal, The Origin, The Chaos and The End turn a Greater Band of Mana into a band that you will never fill.

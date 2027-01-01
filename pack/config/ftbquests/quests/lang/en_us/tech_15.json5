@@ -107,7 +107,8 @@
   "quest.0000000000AF1019.title": "The dragon wakes",
   "quest.0000000000AF1019.quest_desc": [
     "A scan of a wyvern core leaves 188,743,648 CWU. An awakened core takes 32 wyvern cores, 32 Extremely MAX Batteries, 64 swarms each of enderium and starmetal and 256,000 mB of awakened draconium plasma.",
-    "The Draconic Energy Core takes 16 awakened cores, a wyvern energy core, 64 blocks of awakened draconium and 64 of every cosmic SMD part."
+    "The Draconic Energy Core takes 16 awakened cores, a wyvern energy core, 64 blocks of awakened draconium and 64 of every cosmic SMD part.",
+    "It also takes an Ultimate Voltage Solar Panel. There are 16 Insane Voltage panels in that one, and four source energy catalyst crystals from the magic line in each of them."
   ],
   "quest.0000000000AF101A.title": "A pocket universe",
   "quest.0000000000AF101A.quest_desc": [
@@ -147,10 +148,6 @@
   "quest.0000000000AF1023.quest_desc": [
     "Glass for a Research Data Center. Cosmic neutronium glass allows 4,096 CWU/t, this kind 65,536.",
     "The fusion core makes it at 88,000 K and 8,246,337,208,320 EU/t from a black body naquadria supersolid, two infinity dust and exotic catalyst. The Quantum Force Transformer makes the supersolid from an uruium swarm, with a success rate of 20%."
-  ],
-  "quest.0000000000AF1024.quest_desc": [
-    "Magic and machine meet once more on the Terrestrial Agglomeration Plate. A MAX integrated control core, seven runes of sin and four terrasteel blocks turn a mana tablet endless.",
-    "That tablet, a second core and four blocks of dragonstone do the same to a Fabulous Mana Pool."
   ],
   "quest.0000000000AF1021.title": "Create",
   "quest.0000000000AF1021.quest_desc": [

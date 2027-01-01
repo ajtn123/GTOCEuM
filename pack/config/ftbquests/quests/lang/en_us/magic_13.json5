@@ -1,0 +1,118 @@
+{
+  "chapter.0000000000BD0000.title": "Magic XIII: The mana works",
+  "quest.0000000000BD1001.title": "A pool with a window",
+  "quest.0000000000BD1001.quest_desc": [
+    "Put a Mana Pool, eight manasteel rods, eight Managlass and an EV Field Generator into an IV Assembler, and the pool becomes a machine. Pipes, buses and covers can fill and empty it.",
+    "It needs no EU, only mana from a spreader or a spark, and infuses one item per second. What needs no catalyst wants circuit 1.",
+    "Seven more blocks can become stations in the same way. Build the ones whose work you still do by hand."
+  ],
+  "quest.0000000000BD1002.quest_desc": [
+    "The flower takes a minute for the eight blocks around it. The station turns one block per second, for 20 mana each."
+  ],
+  "quest.0000000000BD1003.quest_desc": [
+    "Petals, runes, any seed and 1,000 mB of water make a flower in one second, for 20 mana. The recipe shows which circuit it wants."
+  ],
+  "quest.0000000000BD1004.quest_desc": [
+    "It works at 100 mana/t. Runes that serve as ingredients are not used up, just as on the altar itself."
+  ],
+  "quest.0000000000BD1005.quest_desc": [
+    "It works at 500 mana/t: terrasteel takes 1,000 ticks, alfsteel 3,000 and gaiasteel 5,000. No floor, no sparks, nothing on the ground.",
+    "Two each of The Chaos, The Origin and The End become three The Universe here, one more than anywhere else."
+  ],
+  "quest.0000000000BD1006.quest_desc": [
+    "Put a great hammer inside, and it strikes whatever comes in, at 25 mana/t. The hammer never wears out here."
+  ],
+  "quest.0000000000BD1007.quest_desc": [
+    "It imbues at 5 mana/t. Everything that would lie on the pedestals stays inside and is never used up."
+  ],
+  "quest.0000000000BD1008.quest_desc": [
+    "It works at 100 mana/t, without pedestals. The same circuits as in the Large Perfusion Device choose the recipe."
+  ],
+  "quest.0000000000BD1009.title": "A gate of your own",
+  "quest.0000000000BD1009.quest_desc": [
+    "An Elven Gateway Core and two Natura Pylons go into this one. It makes every trade with the elves for 500 mana, and deals with a Hero Medal as well.",
+    "Put it into the portal's frame in place of the core, in the Overworld. For 200,000 mana, and then 500 mana/t, it opens a gate that leads to Alfheim itself. Pools under Natura Pylons within five blocks help to feed it.",
+    "Sneak-right-click it with an empty hand to read what is missing. The laws of Alfheim hold here too: no gate lets you in without the mead."
+  ],
+  "quest.0000000000BD100A.title": "Thirty-two victories",
+  "quest.0000000000BD100A.quest_desc": [
+    "Offer the elves 32 Hero Medals on circuit 7, in the Elf Exchange or the station. It costs 20,000 mana, and they take 600 ticks to think it over.",
+    "Alchemists looked for it to make gold. You will find better uses."
+  ],
+  "quest.0000000000BD100B.title": "One more ring",
+  "quest.0000000000BD100B.quest_desc": [
+    "Right-click chooses a charm, necklace or ring slot. Sneak-right-click adds one more of it to you, for good.",
+    "It costs 2,000 experience points for each slot of that kind that you already have, and the enhancer is never used up."
+  ],
+  "quest.0000000000BD100C.quest_desc": [
+    "Six stones and one Livingrock in the Runic Altar Station take 50,000,000 mana and 500,000 ticks, which is 6 hours, 56 minutes and 40 seconds.",
+    "The Industrial Altar makes four at once from 24 stones in 300 ticks, but it swallows 1,000,000 mana/t. Come back with UV hatches."
+  ],
+  "quest.0000000000BD100D.quest_desc": [
+    "It pulls up to 8,192 mana/t straight out of the pool, jar or tank in front of it. No spreader, no spark and no waiting.",
+    "For Source there is the EV Source Input Hatch: two Source Gems and two Source Jars around a mana hatch of the same tier."
+  ],
+  "quest.0000000000BD100E.quest_desc": [
+    "Four times as much: 32,768 mana/t. It asks for an Alfsteel Pylon, a Magical Eye, a long rod of Gaia metal and four aerialite screws."
+  ],
+  "quest.0000000000BD100F.title": "Hulls of orichalcos",
+  "quest.0000000000BD100F.quest_desc": [
+    "Four orichalcos plates and four rods around a LuV Machine Hull. Medals of heroes, turned into walls."
+  ],
+  "quest.0000000000BD1010.quest_desc": [
+    "Two Mana Prisms, The Universe, a Bifrost lens, four orichalcos screws and 2,000 mB of animium on circuit 1 or 2.",
+    "Each passes on 32,768 mana/t and holds 8,388,608."
+  ],
+  "quest.0000000000BD1011.title": "Hulls of naquadah",
+  "quest.0000000000BD1011.quest_desc": [
+    "Naquadah is no magic metal. But from here on, science and magic use the same walls."
+  ],
+  "quest.0000000000BD1012.quest_desc": [
+    "Eight Nether Stars around a diamond. Nobody has found out how magic hatches of ZPM and above ought to be built, so these have to do.",
+    "Sixty-four stars for one hatch: have the Mana Condenser make them."
+  ],
+  "quest.0000000000BD1013.quest_desc": [
+    "Eight measures around a ZPM 64 A Substation Energy Hatch. A Substation Dynamo Hatch gives the output hatch instead.",
+    "All later tiers up to OpV work in the same way."
+  ],
+  "quest.0000000000BD1014.title": "Phantoms in solution",
+  "quest.0000000000BD1014.quest_desc": [
+    "EDTA dust and four Phantom Membranes in 500 mB of Cycle of Blossoms Solvent give 300 mB, but only every other time. 1,000 mB of animium must be there and is used up 5% of the time.",
+    "On circuit 1, 16 dusts, 64 membranes, 40,000 mB of animium and 500 mB of Gaia Solvent always give 4,500 mB."
+  ],
+  "quest.0000000000BD1015.title": "A tower of glass",
+  "quest.0000000000BD1015.quest_desc": [
+    "Seven herbs plates join an Alchemy Cauldron and a Large Brewing Vat. The tower needs 147 Corrosion-Proof Casings and twelve Hermetic Casings V for its core.",
+    "It brews everything that the cauldron does, without any heat, in 40% of the time and for the same mana. A Parallel Hatch fits as well.",
+    "A port in its back waits for an extension that is still far beyond your reach."
+  ],
+  "quest.0000000000BD1016.title": "A garden under glass",
+  "quest.0000000000BD1016.quest_desc": [
+    "357 Managlass, 127 Manasteel Casings and a floor of Enchanted Soil, which the Enchanter makes from grass.",
+    "It grows flowers, petals, crops and leaves from a single one of them and water, all that a Greenhouse can, and pays one mana for each EU. With stronger hatches it works four times faster, again and again, at the same total price."
+  ],
+  "quest.0000000000BD1017.title": "Fire with a will",
+  "quest.0000000000BD1017.quest_desc": [
+    "It melts alloys like an Alloy Blast Smelter, in half the time and 16 at once. It uses EU and a little mana, but it has moods.",
+    "After every minute of work, it asks for a rune and gives a redstone signal for it. Bring the rune within ten seconds, or the fire takes four times the mana until you obey again."
+  ],
+  "quest.0000000000BD1018.title": "Reading its moods",
+  "quest.0000000000BD1018.quest_desc": [
+    "Signal 1 is Water, then Fire, Air and Earth, then the seasons from spring to winter.",
+    "Keep a stock of all eight and let redstone choose. Runes that already lie in the input bus count too, so a bus that holds all of them is the lazy answer."
+  ],
+  "quest.0000000000BD1019.title": "A wall of alfsteel",
+  "quest.0000000000BD1019.quest_desc": [
+    "An alfsteel frame, two plates, a Gaia Quartz Block, an Elementium Quartz Block and 288 mB of liquid terrasteel on circuit 6.",
+    "The next machine wants 246 of them, and 511 Spell Prism Casings."
+  ],
+  "quest.0000000000BD101A.quest_desc": [
+    "Four Hero Medals, 32 Bifrost lenses, 32 Wilden Tributes, and that is just the controller. Crystal, infused gold and original bronze rise 27 blocks high.",
+    "Inside, one rune is a pattern for nine."
+  ],
+  "quest.0000000000BD101B.title": "Nine from stone",
+  "quest.0000000000BD101B.quest_desc": [
+    "One Livingrock, 3,000 mB of animium and 1,000 mB of Well water become nine copies of the rune you put in. It stays whole.",
+    "Runes of sins and realms take 9,000 mB of animium. Nobody will ever count runes again."
+  ]
+}

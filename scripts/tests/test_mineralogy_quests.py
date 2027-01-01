@@ -29,7 +29,7 @@ class MineralogyQuestTests(unittest.TestCase):
         groups = read(QUESTS / 'chapter_groups.json5')['chapter_groups']
         expected = {
             'A00000': [f'tech_{i}' for i in range(1, 16)],
-            'B00000': ['magic_1', 'magic_2'],
+            'B00000': [f'magic_{i}' for i in range(1, 16)],
             'E00000': ['mineralogy'],
             'F00000': ['gregtech'],
         }

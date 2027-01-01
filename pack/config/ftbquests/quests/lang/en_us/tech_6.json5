@@ -77,7 +77,8 @@
     "Scan each new machine once as you build it. Repeats of the same material earn only 1/16 of the points."
   ],
   "quest.0000000000A6100F.quest_desc": [
-    "The End has naquadah ore. Smelt the dust at 5,000 K and 7,680 EU/t, and cool each ingot in 500 mB of liquid helium. Half of the helium comes back.",
+    "The End has naquadah ore. Twelve different eyes open the way there, and the magic line collects them.",
+    "Smelt the dust at 5,000 K and 7,680 EU/t, and cool each ingot in 500 mB of liquid helium. Half of the helium comes back.",
     "Naquadah wafers yield 4 MPIC wafers each, and the next coils are made of it."
   ],
   "quest.0000000000A61010.quest_desc": [

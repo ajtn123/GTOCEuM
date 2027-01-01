@@ -1,81 +1,136 @@
 {
-  "chapter.0000000000B20000.title": "Magic II: The road to Alfheim",
-  "quest.0000000000B21001.title": "More Gaia Spirits",
+  "chapter.0000000000B20000.title": "Magic II: Source and spells",
   "quest.0000000000B21001.quest_desc": [
-    "Put Guardian spirits into a Gaia Core. The Alchemy Cauldron turns it into an Unstable Gaia Soul at 1,600 K, hotter than lava, so put molten metal in the Advanced Heat Hatch.",
-    "A Mana Pool Station or Mana Infuser then turns the soul into spirits."
+    "Lapis lazuli and a book. It is the guide of Ars Nouveau, the magic of glyphs, familiars and rituals.",
+    "Its energy is called Source. The mana of spells is your own: you start with 100 and regain five each second."
   ],
+  "quest.0000000000B21002.title": "Archwood",
   "quest.0000000000B21002.quest_desc": [
-    "Place the Mana-Infuser of Masterful Botany on its Shimmerrock and gold platform and supply it with sparks. It is not the GregTech multiblock of the same name.",
-    "One ingot needs 1,500,000 mana."
+    "Archwood trees stand in every biome, but far apart. Their leaves are red, blue, green or purple, and all four kinds give the same planks.",
+    "Take saplings of each color home. Ritual tablets are carved from a certain kind of log."
   ],
-  "quest.0000000000B21003.title": "Nine realms",
   "quest.0000000000B21003.quest_desc": [
-    "Make a rune for each realm on the Runic Altar. Some ingredients come from far corners of the world."
+    "Six archwood planks and two gold ingots. Right-click it with an item to imbue it with Source.",
+    "Alone it gathers 10 Source per second. With a filled jar within two blocks it draws 200."
   ],
   "quest.0000000000B21004.quest_desc": [
-    "Combine the nine realm runes, three Alfsteel and three Runerock Ingots on the Terrestrial Agglomeration Plate.",
-    "Keep some of the metal. The Mana Condenser needs it molten."
+    "An amethyst shard or a piece of lapis lazuli becomes a Source Gem for 500 Source, which takes 50 seconds without a jar.",
+    "A block of amethyst gives four gems for the same 2,000 Source. A gem surrounded by eight stone makes eight sourcestone."
   ],
+  "quest.0000000000B21005.title": "The first jar",
   "quest.0000000000B21005.quest_desc": [
-    "The condenser makes Terrasteel, Alfsteel, Gaiasteel and more in batches. Each recipe needs its own molten metal as a catalyst and gives it back.",
-    "Build the standard form now. The Alfheim form only works there."
+    "A jar holds 10,000 Source. The Sourcelink fills a jar within five blocks from every crop that grows within 15 blocks.",
+    "Each step of growth gives 20 Source, or 45 from magical plants. A tree gives 50, an archwood tree 100. Bone meal gives nothing."
   ],
-  "quest.0000000000B21006.title": "Light and shadow",
+  "quest.0000000000B21006.title": "The apparatus",
   "quest.0000000000B21006.quest_desc": [
-    "Both alloys can be made by hand on the Runic Altar. The Industrial Altar makes eight at a time with circuit 1."
+    "Place the apparatus on its core and up to eight pedestals within three blocks. Fill the pedestals, then right-click the apparatus with the item for the middle.",
+    "Nearly every tool, charm and machine of Ars Nouveau is made here, most of them without any Source."
   ],
-  "quest.0000000000B21007.title": "Ego",
   "quest.0000000000B21007.quest_desc": [
-    "Charge a Nature Orb on a pedestal and sneak-right-click the beacon of the Gaia arena with it. It spends 200,000 energy.",
-    "Carry only items from Minecraft, Botania and Extra Botany. Pandora's Box always holds a Hero Medal."
+    "A book, a shovel, a pickaxe, an axe and a sword, all of iron. It holds tier 1 glyphs.",
+    "A spell starts with its form: Projectile, Touch or Self. Effects follow, and augments change the glyph to their left. Projectile → Harm is already a weapon."
   ],
-  "quest.0000000000B21008.title": "Heroic metals",
+  "quest.0000000000B21008.title": "Learning glyphs",
   "quest.0000000000B21008.quest_desc": [
-    "The Runic Altar forges the medal into Orichalcos. Aerialite starts with Ender Air bottled in the End."
+    "Right-click the table with your spell book and choose a glyph. It takes the items from inventories nearby and your experience, and leaves you with a glyph to use up.",
+    "Start with Break and Conjure Magelight. A spell has room for 10 glyphs, and each one you learn adds 15 to your maximum mana."
   ],
+  "quest.0000000000B21009.title": "Spells without a mage",
   "quest.0000000000B21009.quest_desc": [
-    "This station runs the elven trades on 500 mana each, without a gate.",
-    "Put it in place of the core of an elven portal frame and it also opens a gate to Alfheim. Opening takes 200,000 mana, and an open gate uses 500 mana/t. Sneak-right-click with an empty hand to read its state, or switch it off to spend nothing."
+    "A turret casts a spell at every redstone signal and pays with Source from nearby jars. Only spells with Projectile or Touch fit.",
+    "The timer needs no signal. Right-click sets the interval in seconds. Touch → Harvest makes a farm out of a single block."
   ],
+  "quest.0000000000B2100A.title": "Armed with spells",
   "quest.0000000000B2100A.quest_desc": [
-    "Drink from the Gjallarhorn, then start the fight with a Gaia Spirit Ingot instead of Terrasteel. This hard Guardian drops the tablet."
+    "Each takes two blocks of gold and two Source Gem Blocks. Inscribe the sword at the Scribe's Table with a spell that has no form, and every blow casts it.",
+    "After a block, the shield grants Mana Regeneration II and Spell Damage II for 10 seconds."
   ],
+  "quest.0000000000B2100B.title": "Worn magic",
   "quest.0000000000B2100B.quest_desc": [
-    "Use the tablet in a rune ritual for the Blood of Kvasir and mix it with honey. Drink the mead.",
-    "Nobody passes through a gate to Alfheim without this knowledge."
+    "The ring makes every spell 10 mana cheaper. One amulet adds 50 to your maximum mana, the other regains three more per second.",
+    "Two blaze rods, four diamonds and two gems turn the ring into the greater one, which saves 20."
   ],
-  "quest.0000000000B2100C.title": "Relics of fate",
+  "quest.0000000000B2100C.title": "Magebloom",
   "quest.0000000000B2100C.quest_desc": [
-    "The hard Guardian also drops the Dice of Fate. Roll one to receive a relic you do not have yet.",
-    "Each relic binds to its owner, so every traveler needs their own."
+    "Four Source Gems turn a seed into a magebloom. Plant it like wheat next to a Sourcelink.",
+    "One bloom gives four fibers. Eight fibers and paper make Blank Parchment, and robes are woven from them."
   ],
-  "quest.0000000000B2100D.title": "Arms of heroes",
+  "quest.0000000000B2100D.title": "Robes and threads",
   "quest.0000000000B2100D.quest_desc": [
-    "Forge four of these from your new metals and medals, and Mjöllnir in a rune ritual.",
-    "The Void Archives are a rare prize in Vier Reward Bags, with a chance of 1 in 189. A Hero Medal buys 50 bags in an Elven Portal Station with circuit 6."
+    "Armor and four fibers become robes on the apparatus: gold for the Sorcerer, iron for the Arcanist, diamond for the Battlemage. The less they protect, the stronger their thread slots.",
+    "Sew threads in on the Alteration Table. A thread counts once per set. Thread of Repairing mends all magical gear with your mana."
   ],
-  "quest.0000000000B2100E.title": "Alfheim",
+  "quest.0000000000B2100E.title": "Warp scrolls",
   "quest.0000000000B2100E.quest_desc": [
-    "Drink the mead, carry or wear all 12 relics and stand in the gate for six seconds. The elves only ask for the relics once, and Botania's own gateway asks for the same.",
-    "The machine's gate brings you back to where you stood."
+    "Sneak and use a scroll to record where you stand. Using it again brings you back from anywhere in the same dimension and burns the scroll.",
+    "The stabilized one is never used up and works between dimensions. Craft it alone to clear its location."
   ],
   "quest.0000000000B2100F.quest_desc": [
-    "This multiblock trades in parallel and holds the large Hero Medal batches that do not fit in a station.",
-    "In the Nether it barters gold with Piglins instead. Circuit 1 accepts everything, circuit 2 turns away enchanted and other special items."
+    "Four Source Jars, four sourcestone and a Source Gem Block. It fills 3x3x3 blocks and holds 1,080,000 Source.",
+    "Jars stacked on one another become one column that fills from the bottom. Breaking a layer keeps what was in it."
   ],
+  "quest.0000000000B21010.title": "More Sourcelinks",
   "quest.0000000000B21010.quest_desc": [
-    "The elves ask for 32 Hero Medals, with circuit 7. One stone makes a slot enhancer, which can add a charm, necklace or ring slot for 2,000 experience points per slot you already have."
+    "The volcanic one burns fuel beside it every four seconds: a Blazing Archwood Log gives 125 Source, a Fire Essence 2,000.",
+    "The mycelial one eats food, and a loaf of bread gives 415. Meals with sourceberries count two and a half times.",
+    "The vitalic one gains 600 from a birth and 200 from a death within 15 blocks. A fourth kind drinks potions."
   ],
-  "quest.0000000000B21011.title": "Transmutation",
+  "quest.0000000000B21011.title": "Moving Source",
   "quest.0000000000B21011.quest_desc": [
-    "The Large Alchemical Device runs every cauldron recipe without outside heat. With the Transmutation Catalyst in its extension it takes 1% of the time for the same mana."
+    "Right-click a jar with the wand, then a relay, then whatever the relay should fill. Each step may be 30 blocks long.",
+    "Sneak-right-click the relay to clear its links. A redstone signal switches it off."
   ],
-  "quest.0000000000B21012.title": "Mana logistics",
+  "quest.0000000000B21012.title": "Special relays",
   "quest.0000000000B21012.quest_desc": [
-    "Mana Distributors supply mana hatches and stations within 32 or 128 blocks, so no pipes are needed. The Super Mana Tank keeps its contents when you move it."
+    "The splitter shares its Source among several targets. The collector empties jars within five blocks, the depositor fills them, and neither needs a link for it.",
+    "A fourth kind, the Source Relay: Warper, reaches beyond 30 blocks but may lose Source on the way. It takes chorus fruit from the End."
   ],
   "quest.0000000000B21013.quest_desc": [
-    "Show the chamber any of the 16 Botania runes or nine realm runes and it copies nine from one Livingrock. The original is not consumed."
+    "Starbuncles live in the woods and fear you. Throw them a gold nugget: they take it, vanish and leave a token.",
+    "Four gold ingots turn the token into a charm. The summoned Starbuncle carries items from chest to chest. Link it with the Dominion Wand."
+  ],
+  "quest.0000000000B21014.title": "The librarian",
+  "quest.0000000000B21014.quest_desc": [
+    "The lectern shows the contents of linked inventories within 30 blocks in one window and crafts from them. But it needs a librarian: each Bookwyrm looks after eight inventories.",
+    "Throw a Book and Quill into the brazier and light the Tablet of Awakening. You get a Bookwyrm Charm to use on the lectern.",
+    "Link chests with the Dominion Wand, first the chest, then the lectern. Until you have an ME network, this is your best warehouse."
+  ],
+  "quest.0000000000B21015.title": "Four elements",
+  "quest.0000000000B21015.quest_desc": [
+    "Put a Source Gem into the chamber and three ingredients on pedestals touching it. The gem takes 2,000 Source, and the ingredients stay.",
+    "Feather, arrow and Wilden Wing for air. Iron, dirt and a seed for earth. Flint and steel, torch and gunpowder for fire. Water bucket, snow block and kelp for water."
+  ],
+  "quest.0000000000B21016.title": "Beasts of the night",
+  "quest.0000000000B21016.quest_desc": [
+    "Wilden gather around their dens at night. Hunters and Stalkers live in forests, Defenders in the cold.",
+    "Hunters drop horns and call wolves. Stalkers drop wings and dive from above. Defenders throw their spikes."
+  ],
+  "quest.0000000000B21017.title": "Three schools",
+  "quest.0000000000B21017.quest_desc": [
+    "Fermented spider eye, sugar and milk for abjuration. Stone button, redstone and a clock for manipulation.",
+    "Conjuration wants a Wilden Horn, a Starbuncle Token and a book. GregTech machines later use these essences by the dozen."
+  ],
+  "quest.0000000000B21018.title": "More helpers",
+  "quest.0000000000B21018.quest_desc": [
+    "Whirlisprigs befriend whoever grows a tree beside them, Drygmys whoever throws them a Wilden Horn.",
+    "On a flower, a Whirlisprig produces wood, crops and flowers that it finds in its home. A Drygmy on mossy cobblestone collects the drops of animals and monsters nearby and harms none of them.",
+    "Cast Dispel on a witch below half health for a Wixie Token. Wixies craft and brew in a cauldron."
+  ],
+  "quest.0000000000B21019.title": "Rituals",
+  "quest.0000000000B21019.quest_desc": [
+    "Put a tablet into the brazier, throw its augments on it and right-click it with an empty hand. Jars within six blocks supply the Source.",
+    "The Ritual of Scrying shows you one kind of block through any other for five minutes. Throw in the ore you are looking for, and a Manipulation Essence to make it 15."
+  ],
+  "quest.0000000000B2101A.title": "The Wilden Chimera",
+  "quest.0000000000B2101A.quest_desc": [
+    "Three Wilden drops, a Vexing Archwood Log and a block of lapis lazuli make the Tablet of Summon Wilden. Add a horn, a spike and a wing to the brazier before you start.",
+    "The Chimera tears up everything around the brazier, so fight it far from home. Cold hardly hurts it."
+  ],
+  "quest.0000000000B2101B.title": "Meteorites on demand",
+  "quest.0000000000B2101B.quest_desc": [
+    "A cast costs one tablet and Source for every block. At radius 5 without an attunement, that is 515 Source for plain stone.",
+    "Put an attunement on a pedestal touching the brazier to choose the ores. It is never used up. The one for iron brings 42.4 ores on average for 6,180 Source.",
+    "Right-click the brazier with a compass to set size and place. Four pedestals with field generators, three blocks out in each direction, allow larger ones."
   ]
 }

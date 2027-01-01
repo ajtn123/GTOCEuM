@@ -96,7 +96,7 @@ quests:
         - Exotic processor technology asks for no points at all. Scan an exotic chip, cut with the water of the sixth purification step, and 19660798 CWU remain.
     AC1016:
       quest_desc:
-        - UHV circuits, made two at a time in a cleanroom at 7864320 EU/t. Each processing core comes off an assembly line and contains a Rydberg Spinorial Assembly.
+        - UHV circuits, made two at a time in a cleanroom at 7864320 EU/t. Each processing core comes off an assembly line and contains a Rydberg Spinorial Assembly. Its resistors are made of astrium, and astrium takes liquid sanguinite from the magic line.
         - Etch the boards in the PCB Factory with 100 mB of vibranium plasma.
     AC1017:
       title: Exotic computers
@@ -121,7 +121,7 @@ quests:
       title: Bent by gravity
       quest_desc:
         - Plates and foils in any amount. It runs several bending recipes at once and accepts laser and parallel hatches.
-        - Building it takes 16 UIV circuits, 64 UV and 32 UEV field generators and 32 laureril rods from the magic line. Research takes 108 mechanics points and a scan of a UHV lathe.
+        - Building it takes 16 UIV circuits, 64 UV and 32 UEV field generators, and 32 rods each of sanguinite and laureril from the magic line. Research takes 108 mechanics points and a scan of a UHV lathe.
     AC101D:
       title: A whole line in one pattern
       quest_desc:

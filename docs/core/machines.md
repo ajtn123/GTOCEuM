@@ -126,7 +126,7 @@ Multipliers, flows, peaks and plasma are GTOCore's. The heat curve, warm-up time
 | Tree Growth Simulator | Sneak-use it with a GregTech axe or chainsaw. Speed, level and Efficiency save time, Fortune and chainsaws add yield. |
 | Slaughterhouse | Circuit 1 for animals, 2 for monsters, or a spawn egg as target. Glass and voltage limit the loot. It makes experience fluid and leaves living mobs alone. |
 | Boss Summoner | Asks Apotheosis for an invader at the world tier of its owner. |
-| Rarity Forge | Turns three pieces of Apotheosis salvage and gem dust into the next grade, and upgrades pairs of gems. |
+| Rarity Forge | Turns four pieces of Apotheosis salvage and gem dust into the next grade, and upgrades pairs of gems. |
 | Recycler, mufflers | A scrap box gives one result. Nine machines recover a product through their muffler. |
 | Molecular Assembly Factory | One job at ULV and four per tier from LV. Its hatches hold 18 patterns. One takes AE crafting jobs, the other keeps a stock. |
 | Advanced Fusion Reactor MK I | Stores 10 million EU per energy hatch, doubled by each of four modules. It keeps its startup heat between jobs. |

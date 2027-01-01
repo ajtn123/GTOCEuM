@@ -64,7 +64,7 @@ The Philosopher's Stone makes the Transmutation Catalyst and the slot enhancer, 
 
 ### Entering Alfheim
 
-A player needs the **Mead of Kvasir** each time. The first time they must also carry twelve relics: the six from the Dice of Fate, Mjöllnir, Excalibur, Failnaught, the Rhein Hammer, the Achilles Shield and the Void Archives. That holds for every way in, except for creative players and spectators. Masterful Botany's `lockAlfheim` and `enableAlfheim` change the rules of its own gate.
+A player must have drunk the **Mead of Kvasir** once. For their first entry they must also carry twelve relics: the six from the Dice of Fate, Mjöllnir, Excalibur, Failnaught, the Rhein Hammer, the Achilles Shield and the Void Archives. That holds for every way in, except for creative players and spectators. Masterful Botany's `lockAlfheim` and `enableAlfheim` change the rules of its own gate.
 
 An Elven Portal Station in Botania's portal frame opens a gate for 200,000 mana and 500 per tick, from its buffer and the pools under Natura Pylons within five blocks. Standing in it for six seconds travels once. The way back leads to where the player stood.
 

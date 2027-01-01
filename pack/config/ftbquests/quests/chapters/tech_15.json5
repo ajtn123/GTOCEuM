@@ -1003,7 +1003,8 @@
       "x": 6.0,
       "y": 1.5,
       "dependencies": [
-        "0000000000AF1018"
+        "0000000000AF1018",
+        "0000000000BE1009"
       ],
       "tasks": [
         {
@@ -1386,42 +1387,6 @@
         },
         {
           "id": "0000000000AF3042",
-          "type": "xp",
-          "xp": 2000,
-          "team_reward": false
-        }
-      ]
-    },
-    {
-      "id": "0000000000AF1024",
-      "x": 9.0,
-      "y": -1.5,
-      "dependencies": [
-        "0000000000AF1016"
-      ],
-      "tasks": [
-        {
-          "id": "0000000000AF203D",
-          "type": "item",
-          "item": {
-            "id": "botania:creative_pool",
-            "count": 1
-          }
-        }
-      ],
-      "rewards": [
-        {
-          "id": "0000000000AF3043",
-          "type": "item",
-          "item": {
-            "id": "botania:life_essence",
-            "count": 1
-          },
-          "count": 4,
-          "team_reward": true
-        },
-        {
-          "id": "0000000000AF3044",
           "type": "xp",
           "xp": 2000,
           "team_reward": false

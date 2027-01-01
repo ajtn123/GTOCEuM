@@ -1,0 +1,127 @@
+# SPDX-License-Identifier: MIT
+
+quests:
+  magic_14:
+    title: "Magic XIV: Leylines"
+    BE1001:
+      title: A tree made of stone
+      quest_desc:
+        - Long before the first wizard, a tree of pure life grew through the Ancient World. It turned to crystal, and its veins are still down there, from Y -60 to 100. Remnant Spirit Stone on the ground marks the place. Alfheim has such a leyline too.
+        - Origin Core lies at the roots, below Y 0. Star Blood follows from -40 to 60, Soul Jade from -20 to 80, and Remnant Spirit Stone at the top, above 0.
+    BE1002:
+      title: Colder than winter
+      quest_desc:
+        - At HV, a Vacuum Freezer presses 100000 mB of Mana Vapor into 1000 mB. That is what 695 Mana Powder give in an Extractor.
+        - Every step from here on asks for a little of it, so start early and let it run.
+    BE1003:
+      title: Seeds of mana
+      quest_desc:
+        - An Exquisite Mana Diamond and an Exquisite Source Gem in 500 mB of liquid mana give 64 seeds in an Autoclave. You need them only once.
+        - Ores of both have flawless gems in them, if you sift them. An HV Laser Engraver joins two into one exquisite gem.
+    BE1004:
+      title: What the water takes
+      quest_desc:
+        - "Crush the four ores and wash them in a Chemical Bath with 1000 mB of Well water each. Half of the washes leave something behind: debris from Origin Core, sand from Star Blood, a shadow from Soul Jade and ashes from Remnant Spirit Stone."
+        - Keep all of it. Each crystal will need what another one has lost.
+    BE1005:
+      title: Root, blood, thought and bone
+      quest_desc:
+        - Grind the washed ores to purified dust and send it through an Electromagnetic Separator. One dust in ten still has a trace of the living tree in it.
+    BE1006:
+      quest_desc:
+        - One seed and 500 mB of Well water grow for 1000 ticks at HV, between coils of at least 3200 K. Nichrome will do.
+        - Strike a crystal with a Forge Hammer, and you have four new seeds.
+        - Four branches start here, one for each crystal of the tree. At the end of each there is a catalyst.
+    BE1007:
+      title: Drawn from the core
+      quest_desc:
+        - "An LV Mixer stirs for 8000 ticks: one Origin Core dust, one Star Debris Sand, 2000 mB of Well water and 500 mB of liquid mana give 2500 mB."
+    BE1008:
+      title: A body for the light
+      quest_desc:
+        - Two Origin Core dusts, three Source Spirit Debris and a Mana Crystal in 500 mB of Well water, in an HV Mixer.
+    BE1009:
+      quest_desc:
+        - First the body grows together with Holy Root Mycelium and 300 mB of the extract in an EV Autoclave. Then an MV Dehydrator takes away what is not light, with 500 mB each of Well water and liquid mana.
+    BE100A:
+      title: Blood of the stars
+      quest_desc:
+        - The Reaction Furnace needs hot coils for both liquids. At 3800 K, three Star Blood dusts and two Star Debris Sand become the base.
+        - At 4200 K, one dust melts together with Soul Shadow Dust and a Mana Crystal in 3000 mB of Well water. That one takes 8000 ticks.
+    BE100B:
+      title: Waking the blood
+      quest_desc:
+        - A Leaching Tank needs a Digestion Lid and eight coils of at least 4200 K for this. It keeps 2000 mB of the base together with Vein Blood Mucus for 6000 ticks, and 1800 mB wake up.
+    BE100C:
+      title: The blood flows
+      quest_desc:
+        - An IV Chemical Reactor joins 180 mB of the active fluid, 500 mB of the fusion and a Mana Crystal.
+        - Then an MV Mixer stirs in another crystal, Well water and liquid mana for 4000 ticks. One run gives 1600 mB, and a nano swarm will want 30000.
+    BE100D:
+      title: Two voices in the lightning
+      quest_desc:
+        - An Arc Generator lets lightning sing for 8000 ticks through a Soul Jade dust and a Bone Ash Granule, in 1800 mB of Well water and 500 mB of liquid mana.
+    BE100E:
+      title: An anchor for a thought
+      quest_desc:
+        - Two Soul Jade dusts and three Soul Shadow Dust condense in an EV Autoclave. An Alloy Smelter ties the Soul Thought Condensate down with a Consciousness Thread, so that it cannot drift away.
+    BE100F:
+      quest_desc:
+        - In an Arc Furnace, 400 mB of harmony turn the anchored core into an embryo.
+        - "An Isostatic Press closes it at EV: Star Debris Sand, 800 mB of Well water, 500 mB of liquid mana, 6000 ticks of silence."
+    BE1010:
+      title: Something grows
+      quest_desc:
+        - Two HV Field Generators turn a Greenhouse into an Incubator. Feed it a Remnant Spirit Stone dust, Source Spirit Debris, a Mana Crystal and 2500 mB of Well water, and give it 8000 ticks.
+    BE1011:
+      title: Dry bones
+      quest_desc:
+        - Three Remnant Spirit Stone dusts and four Bone Ash Granule in 700 mB of Well water, in an MV Mixer. It soaks up whatever energy comes near.
+    BE1012:
+      quest_desc:
+        - An EV Chemical Reactor joins the adsorber and a Spirit Bone Fragment with 500 mB of the activator, 300 mB of Well water and 500 mB of liquid mana.
+        - For the refining, a Macerator grinds one embryo to three dusts.
+    BE1013:
+      title: Clear and firm
+      quest_desc:
+        - At 1200 K, the Alchemy Cauldron makes 800 mB of Final Purifier from one dust of each crystal and 1000 mB of Well water.
+        - In an EV Autoclave, 600 mB of it become 800 mB of Energy Solidifier, with Spirit Bone Fragment and Consciousness Thread.
+    BE1014:
+      title: The rough way
+      quest_desc:
+        - Wash refined Origin Core ore once more, in 400 mB of Well water at HV. Five of these, five dusts and Holy Root Mycelium go into the Large Perfusion Device, with the extract, Final Purifier and Cycle of Blossoms Solvent.
+        - In a Sifter, one in 400 is a flawless gem. But 64.25% leave residue, and that is what you came for. The other three ores work alike.
+    BE1015:
+      title: The mother of crystals
+      quest_desc:
+        - Two residue dusts, 1000 mB of Well water and 500 mB of liquid mana give 1000 mB in a Mixer.
+        - The refining takes 800 mB in one step and gives them back in the next. A single bucket of each keeps a whole line going, so never let it run dry.
+    BE1016:
+      title: Nine steps
+      quest_desc:
+        - Begin with Star Blood, which never asks for more than ZPM. Its washed ore goes through a Centrifuge with its own sand, then through a Large Crusher. The catalyst wakes it in the cauldron, a reactor dissolves it with mother liquor and Vein Blood Mucus, and a Dehydrator dries it to fine dust.
+        - "Cleaned and then pressed together with two Soul Shadow Dust, it is ready for the Sifter: 40% of them hold a flawless gem, and 3% an exquisite one."
+    BE1017:
+      title: Nothing is wasted
+      quest_desc:
+        - "A catalyst comes out of its work broken, but not dead. Hammer the crystal's shard, regrow the core's in harmony, and mix five inactive dusts with residue: each one is then a step away from being new."
+        - Star Vein Catalyst leaves a waste liquid. Distilled and leached again, it saves half of the way.
+    BE1018:
+      title: Four crystals, one circle
+      quest_desc:
+        - "The other three go the same way, but each needs UV once or twice. For its last body, every crystal borrows two pieces from the next: Origin Core the sand, Star Blood the shadow, Soul Jade the ashes and Remnant Spirit Stone the debris."
+        - So the circle closes, and the tree is whole again. Put 16 of each aside for something that is going to bloom.
+    BE1019:
+      title: Written on life itself
+      quest_desc:
+        - At ZPM, a Cutter gets a plate out of one flawless gem in ten. At UV, an exquisite gem always gives one. Then a laser engraves it through a Bifrost lens.
+        - Both need a cleanroom, vacuum tier 4 and zero gravity. There are four plates in the world that show how the tree once grew, if you make them.
+    BE101A:
+      quest_desc:
+        - A Mysteries Mana Machine Hull, an ME Source Jar, a Fluix Mana Pool, 32 Advanced Mana Distributors, a catalyst crystal and 1000 mB of Star Vein Catalyst.
+        - It stores any amount of mana for an ME network, which uses it as mana and as Source alike, and fills every machine beside it. No number on it will ever be too long for you.
+    BE101B:
+      title: Runes that walk
+      quest_desc:
+        - "All four branches meet in a Nano Forge: ten of each solid catalyst, 30000 mB of Star Vein Catalyst, 64 Runerock blocks, 64 Glowstone Nano Swarms, a managlass lens and 10000 mB of Phantomic Electrolyte Buffer."
+        - What comes out is small, obedient and able to read.
