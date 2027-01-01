@@ -160,20 +160,6 @@ The [starter chapter](../../pack/config/ftbquests/quests/chapters/gregtech.json5
 | `costs_limits.max_blocks` | `64` | `32768` | Set the server ceiling. The [normal preset](mods.md#what-core-adds-to-other-mods) applies lower limits by tool. |
 | `misc.merge_tags` | `minecraft:base_stone_overworld`, `c:ores/*`, `forge:ores/*` | `minecraft:base_stone_overworld`, `c:ores` | In shapeless mode, group base stone together and let different ore types in the common ore tag count as one group. |
 
-## Inventory Tweaks
-
-[Client settings](../../pack/config/invtweaks-client.toml). The class patterns below are `[[sorting.containerOverrides]]` entries. An empty `sortRange` disables sorting for that container. Built-in exclusions still apply.
-
-| Config | Default | Value | Why |
-| --- | --- | --- | --- |
-| `tweaks.enableButtons` | `3` | `0` | Hide both inventory sort buttons and keep middle-click sorting. |
-| `tweaks.quickStack` | `true` | `false` | Remove the quick-stack arrows next to the player and container inventories. |
-| `appeng.client.gui.*` | Selected AE2 screens | `""` | Protect all AE2 screens from inventory sorting. |
-| `de.mari_023.ae2wtlib.*` | Selected wireless terminals | `""` | Cover all AE2 Wireless Terminals screens. |
-| `com.glodblock.github.extendedae.*` | ExtendedAE client GUI package | `""` | Cover ExtendedAE menus outside the default package match. |
-| `.*PatternContentAccessTerminalScreen` | No matching rule | `""` | Protect pattern contents from sorting regardless of the screen’s package. |
-| `brachy.modularui.*` | No matching rule | `""` | Preserve the layout of machine and other ModularUI slots. |
-
 ## Jade
 
 [Client settings](../../pack/config/jade/jade.json)
@@ -261,14 +247,6 @@ The mod reads the game version from the arguments of the launcher. `dev.ps1 play
 | --- | --- | --- | --- |
 | `showLoadWarnings` | `true` | `false` | Skip the warning screen at startup. Warnings remain in the log. |
 
-## Mouse Tweaks
-
-[Client settings](../../pack/config/MouseTweaks.cfg)
-
-| Config | Default | Value | Why |
-| --- | --- | --- | --- |
-| `LMBTweakWithoutItem` | `1` | `0` | Let Inventory Essentials handle empty-hand Shift-drag. Keep Mouse Tweaks wheel transfers, left-drag with an item and right-drag placement. |
-
 ## Minecraft
 
 [Client options](../../pack/options.txt). Packwiz and development staging preserve existing player options.
@@ -278,7 +256,6 @@ The mod reads the game version from the arguments of the launcher. `dev.ps1 play
 | `version` | `4790` | `4790` | Identify the options format used by Minecraft 26.1.2. |
 | `realmsNotifications` | `true` | `false` | Hide Realms notifications on fresh clients. |
 | `resourcePacks` | `[]` | Vanilla, mod resources, `file/Pastoral Beta 1.6.4.zip`, `file/pastoral-compat.zip` | Load [Pastoral](https://modrinth.com/resourcepack/pastoral/version/6W31UG4I) first so [Pastoral Compat](rendering.md#pastoral-compat) can match modded terrain to its vanilla surfaces. |
-| `key_key.inventoryessentials.sort_inventory` | `key.mouse.middle` | `key.keyboard.unknown` | Leave middle-click to Inventory Tweaks Refoxed and respect its [screen exclusions](../../pack/config/invtweaks-client.toml). |
 
 [CozyUI Modern](../../mods/cozyui-modern/README.md) draws the chest interface separately. Existing profiles retain their resource pack selection.
 

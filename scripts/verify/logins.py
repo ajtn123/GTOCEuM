@@ -41,8 +41,7 @@ SCREEN_PROBLEMS = (
     'Caught error loading resourcepacks', 'Cannot prepare CozyUI Modern', 'Invalid CozyUI Modern SVG',
     'LockObtainFailedException', 'Failed to build the guidebook search index',
     'Missing block model: world_of_silence:item/sculk_slime_', *MODEL_PROBLEMS, 'GenericPacketSplitter.handle(')
-SORT_KEYS = ('key_key.inventoryessentials.sort_inventory:key.keyboard.unknown',
-             'key_key.invtweaks_sort_either.desc:key.mouse.middle')
+SORT_KEY = 'key_key.inventoryessentials.sort_inventory:key.mouse.middle'
 SCREENSHOTS = (
     'main-menu', 'pause-menu', 'issue-terminal', 'jei-search', 'jei-crafting', 'jei-brewing', 'jei-research',
     'jei-nanites', 'jei-chemistry', 'grid-map', 'item-effects', 'item-effects-next', 'survival-hud', 'gt-macerator',
@@ -156,8 +155,8 @@ def check_client(text, log, options):
             raise ValueError(f'Missing or repeated chemistry JEI checks across recipe sync and reconnect in {log}')
     if any('Caught an error from mod plugin' in line and 'gtceu:jei_plugin' in line for line in text.splitlines()):
         raise ValueError(f"GregTech's JEI plugin failed in {log}")
-    if missing := set(SORT_KEYS) - set(options.splitlines()):
-        raise ValueError(f'The keys for sorting are not saved in {log}: {sorted(missing)}')
+    if SORT_KEY not in options.splitlines():
+        raise ValueError(f'The key for sorting is not saved in {log}')
 
 
 def save_screenshots(folder, name, full_hd, shaded):

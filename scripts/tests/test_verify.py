@@ -87,7 +87,7 @@ class LoginTests(unittest.TestCase):
             pack = Path(folder) / 'resourcepacks/pastoral.pw.toml'
             pack.parent.mkdir()
             pack.write_text('filename = "pastoral.zip"\n')
-            options = '\n'.join(logins.SORT_KEYS)
+            options = logins.SORT_KEY
             log = '\n'.join((*logins.SCREEN_RESULTS, 'file/pastoral.zip', 'file/pastoral-compat.zip',
                              'guidebook documents', 'guidebook documents', ''))
             logins.check_client(log, 'other.log', options)

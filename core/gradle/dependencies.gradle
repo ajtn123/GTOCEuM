@@ -131,7 +131,6 @@ dependencies {
             'ftb-xmod-compat',
             'geckolib', // RitualBrazierTile implements GeoBlockEntity.
             'glodium',
-            'mouse-tweaks',
             'patchouli',
             'spice-of-life-carrot-edition', 'spice-of-life-onion',
             'tool-belt',

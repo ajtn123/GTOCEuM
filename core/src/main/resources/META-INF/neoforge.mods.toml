@@ -47,10 +47,6 @@ config = "gtoceum_core.inventoryessentials.mixins.json"
 requiredMods = ["inventoryessentials"]
 
 [[mixins]]
-config = "gtoceum_core.mousetweaks.mixins.json"
-requiredMods = ["mousetweaks"]
-
-[[mixins]]
 config = "gtoceum_core.farmersdelight.mixins.json"
 requiredMods = ["farmersdelight"]
 

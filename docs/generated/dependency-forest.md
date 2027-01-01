@@ -6,11 +6,11 @@ Read from a mod down to its required dependencies. `+` marks a bundled mod suppl
 
 Use **Required by** to check direct dependents before removal. **Optional integrations** lists installed mods that the row declares optional. Empty columns do not rule out recipe, quest or code dependencies. Minecraft, NeoForge and non-mod Java libraries are omitted.
 
-Pack index `faf35e459a13`. Regenerate with `.\dev.ps1 audit-dependencies` after `.\dev.ps1 verify-pack` and `.\dev.ps1 verify-logins`.
+Pack index `b185ae9a903b`. Regenerate with `.\dev.ps1 audit-dependencies` after `.\dev.ps1 verify-pack` and `.\dev.ps1 verify-logins`.
 
 ## Client forest
 
-117 staged JARs · 125 mod IDs including core · 77 required links · without a mod ID: `I18nUpdateMod-3.8.0-all.jar`
+115 staged JARs · 123 mod IDs including core · 77 required links · without a mod ID: `I18nUpdateMod-3.8.0-all.jar`
 
 ```text
 advancementdisable
@@ -118,7 +118,6 @@ gtoceum_core
 immediatelyfast
 inventoryessentials
 └── balm ↗
-invtweaks
 iris
 └── sodium
 jade
@@ -137,7 +136,6 @@ merequester
 modernfix
 moreculling
 └── + conditional_mixin
-mousetweaks
 nanny
 naturescompass
 no_telemetry
@@ -174,8 +172,9 @@ toastcontrol
 toolbelt
 world_of_silence
 xaerominimap
-xaeroworldmap
 └── + xaerolib
+xaeroworldmap
+└── xaerolib
 ```
 
 ## Client lookup
@@ -253,7 +252,6 @@ xaeroworldmap
 | GuideME | `guideme` | `ae2`, `extendedae` | — | `guideme-26.1.17-beta.jar` |
 | ImmediatelyFast | `immediatelyfast` | — | — | `ImmediatelyFast-NeoForge-1.15.4+26.1.jar` |
 | Inventory Essentials | `inventoryessentials` | — | — | `inventoryessentials-neoforge-26.1.2-26.1.2.8.jar` |
-| Inventory Tweaks Refoxed | `invtweaks` | — | — | `invtweaks-26.1.2-1.4.0.jar` |
 | Iris | `iris` | — | — | `iris-neoforge-1.11.4+mc26.1.2.jar` |
 | Jade | `jade` | — | — | `Jade-mc26.1-NeoForge-26.1.12.jar` |
 | Just Enough Characters | `jecharacters` | — | — | `jecharacters-26.1.2-neoforge-5.1.0.jar` |
@@ -271,7 +269,6 @@ xaeroworldmap
 | ModernFix | `modernfix` | — | `jei` | `modernfix-neoforge-5.29.1+mc26.1.2.jar` |
 | ModularUI | `modularui` | — | `curios`, `jei` | `gtceu-26.1.2-8.0.0.jar > modularui-mc26.1.2-3.3.1.jar` |
 | More Culling | `moreculling` | — | — | `moreculling-neoforge-26.1.2-1.7.4.jar` |
-| Mouse Tweaks | `mousetweaks` | — | — | `MouseTweaks-neoforge-mc26.1-2.31.jar` |
 | NaNny | `nanny` | — | — | `nanny-1.0.1.jar` |
 | Nature's Compass | `naturescompass` | — | — | `NaturesCompass-26.1-3.3.0-neoforge.jar` |
 | No Telemetry | `no_telemetry` | — | — | `no-telemetry-1.10.0.jar` |
@@ -306,11 +303,11 @@ xaeroworldmap
 | World Of Silence | `world_of_silence` | — | — | `world_of_silence-1.8.0-neoforge-26.1.2.jar` |
 | Xaero's Minimap | `xaerominimap` | — | `openpartiesandclaims`, `xaeroworldmap` | `xaerominimap-neoforge-26.1.2-26.6.2.jar` |
 | Xaero's World Map | `xaeroworldmap` | — | `openpartiesandclaims`, `xaerominimap` | `xaeroworldmap-neoforge-26.1.2-1.47.2.jar` |
-| XaeroLib | `xaerolib` | `xaeroworldmap` | — | `xaeroworldmap-neoforge-26.1.2-1.47.2.jar > xaerolib-neoforge-26.1.2-1.8.5.jar` |
+| XaeroLib | `xaerolib` | `xaeroworldmap` | — | `xaerominimap-neoforge-26.1.2-26.6.2.jar > xaerolib-neoforge-26.1.2-1.8.5.jar` |
 
 ## Server forest
 
-94 staged JARs · 100 mod IDs including core · 68 required links
+93 staged JARs · 99 mod IDs including core · 68 required links
 
 ```text
 advancementdisable
@@ -401,7 +398,6 @@ gtoceum_core
 inventoryessentials
 └── balm
     └── + kuma_api
-invtweaks
 jade
 jei
 └── mezz_config
@@ -445,9 +441,8 @@ terralith
 toolbelt
 world_of_silence
 xaerominimap
-└── + xaerolib
 xaeroworldmap
-└── xaerolib
+└── + xaerolib
 ```
 
 ## Server lookup
@@ -512,7 +507,6 @@ xaeroworldmap
 | GTOCEuM Core | `gtoceum_core` | — | `ae2`, `ae2wtlib`, `masterfulbotany`, `stellaris_far_orbits` | `core` |
 | GuideME | `guideme` | `ae2`, `extendedae` | — | `guideme-26.1.17-beta.jar` |
 | Inventory Essentials | `inventoryessentials` | — | — | `inventoryessentials-neoforge-26.1.2-26.1.2.8.jar` |
-| Inventory Tweaks Refoxed | `invtweaks` | — | — | `invtweaks-26.1.2-1.4.0.jar` |
 | Jade | `jade` | — | — | `Jade-mc26.1-NeoForge-26.1.12.jar` |
 | Just Enough Items | `jei` | — | — | `jei-26.1.2-neoforge-29.54.0.123.jar` |
 | Kotlin For Forge | `kotlinforforge` | `betterp2p` | — | `kotlinforforge-6.6.0-all.jar > thedarkcolour.kffmod-neoforge-6.6.0.jar` |
@@ -553,4 +547,4 @@ xaeroworldmap
 | World Of Silence | `world_of_silence` | — | — | `world_of_silence-1.8.0-neoforge-26.1.2.jar` |
 | Xaero's Minimap | `xaerominimap` | — | `openpartiesandclaims`, `xaeroworldmap` | `xaerominimap-neoforge-26.1.2-26.6.2.jar` |
 | Xaero's World Map | `xaeroworldmap` | — | `openpartiesandclaims`, `xaerominimap` | `xaeroworldmap-neoforge-26.1.2-1.47.2.jar` |
-| XaeroLib | `xaerolib` | `xaeroworldmap` | — | `xaerominimap-neoforge-26.1.2-26.6.2.jar > xaerolib-neoforge-26.1.2-1.8.5.jar` |
+| XaeroLib | `xaerolib` | `xaeroworldmap` | — | `xaeroworldmap-neoforge-26.1.2-1.47.2.jar > xaerolib-neoforge-26.1.2-1.8.5.jar` |

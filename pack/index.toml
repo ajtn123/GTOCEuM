@@ -1,10 +1,6 @@
 hash-format = "sha256"
 
 [[files]]
-file = "config/MouseTweaks.cfg"
-hash = "d65cb531cd1ddca24792eb47a14426fb4689732b58e612ac1ce91c1672c384c5"
-
-[[files]]
 file = "config/ae2-client.toml"
 hash = "557eac6a99dc0757ae3040e332dae01c44d3fd0130eafa4cb507feb3e94a35f6"
 
@@ -453,10 +449,6 @@ file = "config/i18nupdatemod.json"
 hash = "d5c4e200c30cae4e98d7ad254a4a5b71859694dfe9827d7e92c52680c5b0ed40"
 
 [[files]]
-file = "config/invtweaks-client.toml"
-hash = "d4c790bc4f25504fd03ce477b8583eac8a2d23b282067c8a300590461322e9c0"
-
-[[files]]
 file = "config/iris.properties"
 hash = "9c2add2ebcc269ef72fbae37c3c56b3178d3d800b0b2301873ec829408526f9d"
 preserve = true
@@ -806,11 +798,6 @@ hash = "29f867b974871cfcbf881e59efb5f44d7e2035b6bdcd0c31fe2d763e0752c01f"
 metafile = true
 
 [[files]]
-file = "mods/inventory-tweaks-refoxed.pw.toml"
-hash = "0c4fbccff488e1ef45ab170311a48b9fd50b760e48a24347d7d5d2f6ed312592"
-metafile = true
-
-[[files]]
 file = "mods/iris.pw.toml"
 hash = "c8679fb2e8557214c8c04177712832443c69fa44b791a319c51f7eff39006e17"
 metafile = true
@@ -883,11 +870,6 @@ metafile = true
 [[files]]
 file = "mods/moreculling.pw.toml"
 hash = "59e63b9307816b4738f6f807b696984fd9652148e3cf3b20160ac4522dd2d7ce"
-metafile = true
-
-[[files]]
-file = "mods/mouse-tweaks.pw.toml"
-hash = "e4050c6052ef4c4f50f7b49faee15fcbbd13ebe28fdc61e1a4056d69ac4a16d5"
 metafile = true
 
 [[files]]
@@ -1052,7 +1034,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "0d330ea5433d7a2fabfbebc5d32da0b03cd8b462ec7357394ea0a1f848b08a1e"
+hash = "ec9a475823f97ec3b6805839cfd5122b8436e5bc5c4f12b443b5185895e6189a"
 preserve = true
 
 [[files]]

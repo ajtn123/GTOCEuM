@@ -9,7 +9,8 @@
   ],
   "client": [
     "InventoryIgnoresMixin",
-    "InventoryClickMixin"
+    "InventoryClickMixin",
+    "InventorySortMixin"
   ],
   "injectors": {
     "defaultRequire": 1

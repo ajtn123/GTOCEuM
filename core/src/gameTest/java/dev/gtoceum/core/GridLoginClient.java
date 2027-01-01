@@ -102,7 +102,7 @@ public final class GridLoginClient {
                             net.minecraft.core.Direction.NORTH, pos, false));
         }
         if (machineTicks > 120) throw new AssertionError(MACHINE_SCREENS[machineIndex] + " did not open " + mc.screen);
-        if (!(mc.screen instanceof brachy.modularui.screen.ContainerScreenWrapper)) return true;
+        if (!(mc.screen instanceof brachy.modularui.screen.ContainerScreenWrapper machine)) return true;
         if (++machineFrames == 20) capture(mc, MACHINE_SCREENS[machineIndex]);
         if (machineFrames < 26) return true;
         var sprites = brachy.modularui.drawable.GuiSpriteManager.getAtlas().getTextures();
@@ -112,6 +112,11 @@ public final class GridLoginClient {
                 || sprites.containsKey(net.minecraft.resources.Identifier.parse("minecraft:container/generic_54"))
                 || sprites.containsKey(net.minecraft.resources.Identifier.parse("gtceu:base/background")))
             throw new AssertionError("Unexpected ModularUI atlas contents");
+        var controls = net.blay09.mods.inventoryessentials.client.InventoryEssentialsClient.getInventoryControls(machine);
+        if (machine.getMenu().slots.stream()
+                .filter(slot -> !(slot.container instanceof net.minecraft.world.entity.player.Inventory))
+                .anyMatch(slot -> controls.sort(machine, slot)))
+            throw new AssertionError("Sorting must leave machine slots alone");
         mc.screen.onClose();
         if (++machineIndex < MACHINE_SCREENS.length) {
             machineTicks = -5;
@@ -312,17 +317,11 @@ public final class GridLoginClient {
         var mc = Minecraft.getInstance();
         cellStep = 0;
         driveTicks = driveReady = 0;
-        var config = yalter.mousetweaks.Main.config;
-        if (config.lmbTweakWithoutItem || !config.lmbTweakWithItem || !config.rmbTweak || !config.wheelTweak) {
-            throw new AssertionError("Mouse Tweaks gesture configuration");
-        }
         var screen = new net.minecraft.client.gui.screens.inventory.InventoryScreen(event.getPlayer());
-        var handler = new yalter.mousetweaks.handlers.GuiContainerHandler(screen);
         var ghost = new brachy.modularui.widgets.slot.ModularSlot(
                 new net.neoforged.neoforge.items.ItemStackHandler(1), 0);
         ghost.initialize(null, true);
-        if (!handler.isIgnored(ghost)
-                || !net.blay09.mods.inventoryessentials.InventoryEssentialsIgnores.shouldIgnoreSlot(screen, ghost)) {
+        if (!net.blay09.mods.inventoryessentials.InventoryEssentialsIgnores.shouldIgnoreSlot(screen, ghost)) {
             throw new AssertionError("Inventory gestures must skip ghost slots");
         }
         if (!appeng.client.gui.me.search.ExtraNameSearch.matches(

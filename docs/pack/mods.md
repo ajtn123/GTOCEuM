@@ -49,7 +49,7 @@ GTO Seal Runtime, Botarium, Duplicationless and Event Wrapper only served mods t
 
 ## What core adds to other mods
 
-- **Mouse Tweaks and Inventory Essentials** skip ghost, hidden and locked slots of GregTech's and AE2's screens. The server checks this too.
+- **Inventory Essentials** skips ghost and hidden slots of GregTech's screens and the view cells of AE2's. The server checks this too. Sorting leaves the slots of GregTech's machines alone. In creative mode, the middle mouse button copies the stack under it, as in vanilla.
 - **Just Enough Characters:** Pinyin search in AE2's facility list and the research tree.
 - **FTB Ultimine:** the shape **Shapeless (Area)** reaches matching blocks up to three blocks away. The start is 32 blocks for GregTech tools, 16 for tool parts and 1 for others. Mining hammers, drills on ore and the LV chainsaw on wood give four times that, electric tools twice per tier, spell books 64 to 256. The server's limit always wins. AE2's cable buses are excluded.
 - **Jade:** vacuum, heat, coil temperature, upgrades and accelerators of machines, and the power of all jobs of a cross-recipe machine. See [ME details](#me-details-in-jade).
@@ -81,7 +81,7 @@ Core removes the recipe of its Dimension Changer, which would lead to the End wi
 - **Sodium Extra:** adds pages to Sodium's video settings that turn off single particles, animations, sky and weather details, fog and popups. With Photon, its fog, sky, sun, moon, stars and cloud height options do nothing, because Photon draws its own.
 - **Iris and Sky Aesthetics** share the key O, for the shader screen and the sky editor.
 - **Invisible Armor Model:** a resource pack that hides vanilla armor, off by default. Its license does not allow redistribution, so the exports only link to it.
-- **Mouse Tweaks** handles drags and the wheel, without the empty-handed left drag. **Inventory Essentials** moves single items, stacks and whole inventories and refills tools. **Inventory Tweaks Refoxed** sorts with the middle mouse button. If two mods sort at once, unbind **Sort Inventory** of Inventory Essentials.
+- **Inventory Essentials** sorts with the middle mouse button in the order of the creative menu, without the hotbar. It also moves single items, stacks and whole inventories and refills tools and blocks.
 
 **Performance:** ModernFix, FerriteCore, Lithium, AI Improvements, Clumps, Structure Layout Optimizer, FastWorkbench, FastFurnace, FastSuite, Sodium, ImmediatelyFast, Entity Culling, More Culling, BadOptimizations, Gnetum and spark.
 
@@ -114,8 +114,9 @@ The pack is not tested with other mods. These were in it once and left for the r
 | Camera Mod | Extra Botany has a camera. |
 | Dungeon Crawl, When Dungeons Arise | More loot than the progression allows for, such as early netherite |
 | Hang Glider, Immersive Aircraft | [Travel progression](transportation.md) |
+| Inventory Tweaks | Inventory Essentials sorts and refills too. |
 | Magnum Torch | [Claims](configuration.md#claim-spawn-protection) stop monsters. |
-| Client Tweaks, Dynamic FPS, Extreme Sound Muffler, Measurements, Overflowing Bars, Particle Muter, Shrink., Sound Control & Manager | Not needed |
+| Client Tweaks, Crafting Tweaks, Dynamic FPS, Extreme Sound Muffler, FindMe, Measurements, Mouse Tweaks, Overflowing Bars, Particle Muter, Shrink., Sound Control & Manager | Not needed |
 
 - **Moonrise 1.0.3** does not start with Open Parties and Claims.
 - **Sodium** stays at 0.9.2, because newer versions refuse Iris 1.11.4, the newest for 26.1.2. **Sodium Extra** stays at 0.9.5 with it, because 0.9.6 needs Sodium 0.9.4.
