@@ -59,7 +59,7 @@ blocked outlets and parallel wear. Refresh older exports with `verify-pack` befo
 checking these routes.
 
 The mining report reads ore drops from the installed veins, rare pockets and deposit
-bands in the Ancient World, Saturn Ring and Solar Surface. Silk Touch is a separate
+bands in the Ancient World, Rings of Velis and Lumen Surface. Silk Touch is a separate
 route. The Integrated Ore Processor also offers recipes for forms that have no natural
 source. Indium, tellurium, rubidium, enriched naquadah, adamantine compounds and
 rare earth metal must still have a route to their dust. The audit lists the unused
@@ -74,11 +74,11 @@ ore variants separately and fails on a new missing ore or a missing machine.
 | MV | Electric Blast Furnace, Dark Steel | A hull, motor, scanner and Precision Steam Mechanism |
 | HV and AE2 | [Ancient Reactor](../core/ae2.md#ancient-world) and suspicious Sky Stone | A whole ME network with autocrafting, wireless terminals and two [teleportation endpoints](../pack/transportation.md#me-teleportation) with a Quantum Bridge |
 | ME expansion | Faster processing and pattern editing | A tier III speed card and interface and the Pattern Content Access Terminal |
-| EV and Moon | Earth orbit, the Quantum Eye, Satellite Control Center, lunar survey | The flight equipment and fuel without landing on any planet |
+| EV and Lunea | Pelara Orbit, the Quantum Eye, Satellite Control Center, survey of Lunea | The flight equipment and fuel without landing on any planet |
 | IV | Recording assembly templates | Motor, scanner, Recipe Exporter, MK I crystal, Rocket Assembler |
 | LuV | Better chemistry and assembly | Motor and Chemical Plant |
 | ZPM | HPCA, optical link, data center | Motor, computing and cooling parts, both hatches, MK II crystal, sampling station |
-| UV | A UV scanner for wetware, a tier 6 drive, a station in Earth orbit | Motor, elevator controller, Orbital Fine Materials Factory, also without anything the elevator gives |
+| UV | A UV scanner for wetware, a tier 6 drive, a station in Pelara Orbit | Motor, elevator controller, Orbital Fine Materials Factory, also without anything the elevator gives |
 | First elevator | Controller, 18 mechanical casings, four supports, module base, power module, two hatches | A UHV motor, HV input bus, UV energy hatch and 256 spools, which stay in the bus |
 | UHV | A UHV scanner from two UV scanners | Scanner, MK III crystal, UHV fusion, Stellar Forge |
 | UEV to OpV | A motor per tier and more computation. Two UXV energy hatches on each multiblock make the [first OpV cable](../core/materials.md#parts-of-uev-to-max-machines). | The motors, MK IV at UIV, MK V at OpV, UEV fusion, Gravity Bending Device |
@@ -113,19 +113,19 @@ Catalyst, Transcendent Metal and Hypogen Coil need up to 8,053,063,680 EU/t in
 their supply chains. The first Eternity Catalyst also needs an Infinity Singularity,
 so budget for the transformer's higher draw even though the bath itself costs less.
 
-## The first Moon flight
+## The first Lunea flight
 
-Earth orbit is open before any survey. Its zero gravity makes the Quantum Eye for the Satellite Control Center. The survey uses up the satellite and 16,000 mB of fuel.
+Pelara Orbit is open before any survey. Its zero gravity makes the Quantum Eye for the Satellite Control Center. The survey uses up the satellite and 16,000 mB of fuel.
 
 Pack 2,000 mB of Rocket Fuel for the round trip, separate from the survey.
-Put 1,000 mB in each of two cells. Load one cell on Earth and keep the
+Put 1,000 mB in each of two cells. Load one cell on Pelara and keep the
 other for the return launch. Fill the helmet's first oxygen module with
 1,200 mB of oxygen from a water electrolyzer.
 
 On both descents, hold **Jump** (Space by default) to brake as soon as
 you board the lander. Keep holding it until touchdown.
 
-`.\dev.ps1 verify-flight` flies the round trip in a client, and `verify-space` checks the oxygen and mines lunar ore on a server. The [test descriptions](../DEVELOPMENT.md#tests) say what each supplies for free.
+`.\dev.ps1 verify-flight` flies the round trip in a client, and `verify-space` checks the oxygen and mines Lunea ore on a server. The [test descriptions](../DEVELOPMENT.md#tests) say what each supplies for free.
 
 ## Coins
 

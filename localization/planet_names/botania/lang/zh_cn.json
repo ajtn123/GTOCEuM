@@ -1,0 +1,9 @@
+{
+  "botania.page.elvenLenses0": "掌握亚尔夫海姆的魔力运用技巧后，你就能制作一批新的$(l:mana/lens)$(item)魔力透镜$(0)$(/l)。$(p)比起云汐星常见的透镜，它们的用途更为特殊。",
+  "botania.page.enderAir1": "$(thing)末地$(0)的空气混入$(thing)云汐星$(0)的大气时，会使$(thing)恶魂$(0)等下界生物中毒。$(p)一瓶$(item)瓶装末地空气$(0)的剂量很小，只能起到刺激作用。$(p)尤其是喷进眼睛的时候。",
+  "botania.page.enderEssenceFromEndstone": "在$(thing)云汐星$(0)的大气中$(l:basics/pure_daisy)净化$(/l)$(item)末地石$(0)，也能得到纯度很高的末地精华副产物",
+  "botania.page.enderEssenceGhastIrritation": "$(item)末地精华$(0)散入$(thing)云汐星$(0)的大气后，对$(thing)恶魂$(0)等下界生物有毒。$(p)一般容器里的分量只够让它们感到不适。$(p)小心别让纯精华溅进眼睛。",
+  "botania.page.explorationModule0": "$(thing)探索$(0)模块（ID 为 $(thing)exploration$(0)）会在云汐星上生成植物魔法的小型景观。旅途中可以留意遗迹、断树、湖泊、蘑菇、繁茂的植物和小岛。",
+  "botania.page.tinyPlanet2": "比暮雪星更像一颗行星",
+  "botania.page.waterRod1": "让云汐星保持清洁，别把整颗星球当成洗手池"
+}

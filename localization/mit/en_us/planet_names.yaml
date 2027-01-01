@@ -1,0 +1,306 @@
+# SPDX-License-Identifier: MIT
+# Stellaris names and log entries adapted from Stellaris 2.0.12, copyright (c) 2026 st0x0ef (MIT).
+# Each heading is an assets namespace. Only the pack calls the starting planet Pelara.
+planet_names:
+  ae2: &surface
+    dimension.minecraft.overworld: Pelara
+  arsmeteorites: *surface
+  betterp2p: *surface
+  ftblibrary: *surface
+  gtceu:
+    dimension.minecraft.overworld: Pelara
+    block.gtceu.overworld_marker: Pelara
+    gtceu.tooltip.creation_tick: §7Created on Pelara at tick %d
+    gtceu.machine.fusion_reactor.zpm.tooltip: A SUN ON PELARA
+    gtceu.machine.uev_gas_collector.tooltip: §7Collects different gases in the Lumen System depending on the dimension
+    gtceu.machine.uhv_gas_collector.tooltip: §7Collects different gases in the Lumen System depending on the dimension
+    gtceu.machine.uiv_gas_collector.tooltip: §7Collects different gases in the Lumen System depending on the dimension
+    gtceu.machine.uv_gas_collector.tooltip: §7Collects different gases in the Lumen System depending on the dimension
+    gtceu.machine.uxv_gas_collector.tooltip: §7Collects different gases in the Lumen System depending on the dimension
+  gregtech_mineralogy:
+    pack.gregtech_mineralogy.overworld: "GregTech Mineralogy: Pelara"
+  ars_nouveau:
+    overworld.minecraft.name: Pelara
+  world_of_silence:
+    gui.world_of_silence.dimension_changer_gui.button_overworld: Pelara
+  xaerominimap:
+    gui.xaero_infodisplay_overworld_coords: Pelara Coordinates
+  stellaris:
+    planet.stellaris.earth: Pelara
+    planet.stellaris.earth_orbit: Pelara Orbit
+    wiki.stellaris.page.planets.earth.title: Pelara
+    item.stellaris.earth_globe: Pelara Globe
+    block.stellaris.earth_globe: Pelara Globe
+    painting.stellaris.earth.title: Pelara
+    stellaris.screen.gravityManipulator.planet.earth: Pelara Gravity (9.81 m/s²)
+    assistant.stellaris.mars.first_visit.2: Gravity on Ravia is a third of what you feel on Pelara. You weigh less than at home but more than on Lunea.
+    advancements.stellaris.arrived_mars.description: Land on Ravia
+    advancements.stellaris.arrived_moon.description: Land on Lunea
+    advancements.stellaris.kill_all_moon_mobs.description: Kill every type of mob on Lunea
+    advancements.stellaris.kill_all_moon_mobs.title: Clear Lunea
+    advancements.stellaris.parasite_attached.description: Get caught by a Lunea parasite
+    assistant.stellaris.mars.first_visit.1: Touchdown confirmed. Welcome to Ravia!
+    assistant.stellaris.moon.first_visit.1: Touchdown confirmed. Welcome to Lunea!
+    biome.stellaris.lunar_blue_lake: Lunea Blue Lake
+    biome.stellaris.lunar_desert: Lunea Desert
+    biome.stellaris.lunar_forest: Lunea Forest
+    biome.stellaris.moon_craters: Lunea Craters
+    block.stellaris.chiseled_moon_stone: Chiseled Lunea Stone
+    block.stellaris.heart_of_luna_trophy: Heart of Lunea Trophy
+    block.stellaris.lunar_button: Lunea Button
+    block.stellaris.lunar_dirt: Lunea Dirt
+    block.stellaris.lunar_door: Lunea Door
+    block.stellaris.lunar_fence: Lunea Fence
+    block.stellaris.lunar_fence_gate: Lunea Fence Gate
+    block.stellaris.lunar_grass: Lunea Grass
+    block.stellaris.lunar_hanging_sign: Lunea Hanging Sign
+    block.stellaris.lunar_leaves: Lunea Leaves
+    block.stellaris.lunar_log: Lunea Log
+    block.stellaris.lunar_planks: Lunea Planks
+    block.stellaris.lunar_pressure_plate: Lunea Pressure Plate
+    block.stellaris.lunar_rock: Lunea Rock
+    block.stellaris.lunar_sapling: Lunea Sapling
+    block.stellaris.lunar_sign: Lunea Sign
+    block.stellaris.lunar_slab: Lunea Slab
+    block.stellaris.lunar_stairs: Lunea Stairs
+    block.stellaris.lunar_stoned_wood_log: Lunea Stoned Wood Log
+    block.stellaris.lunar_trapdoor: Lunea Trapdoor
+    block.stellaris.lunar_vines: Lunea Vines
+    block.stellaris.lunar_vines_plant: Lunea Vines Plant
+    block.stellaris.lunar_wall_hanging_sign: Lunea Wall Hanging Sign
+    block.stellaris.lunar_wall_sign: Lunea Wall Sign
+    block.stellaris.lunar_wood: Lunea Wood
+    block.stellaris.mars_sand: Ravia Sand
+    block.stellaris.mars_stone: Ravia Stone
+    block.stellaris.moon_cobblestone: Lunea Cobblestone
+    block.stellaris.moon_cracked_stone_bricks: Cracked Lunea Stone Bricks
+    block.stellaris.moon_deepslate: Lunea Deepslate
+    block.stellaris.moon_desh_ore: Lunea Desh Ore
+    block.stellaris.moon_globe: Lunea Globe
+    block.stellaris.moon_pillar: Lunea Pillar
+    block.stellaris.moon_polished_stone_brick_slab: Polished Lunea Stone Slab
+    block.stellaris.moon_polished_stone_brick_stairs: Polished Lunea Stone Stairs
+    block.stellaris.moon_sand: Lunea Sand
+    block.stellaris.moon_stone: Lunea Stone
+    block.stellaris.moon_stone_brick_slab: Lunea Stone Brick Slab
+    block.stellaris.moon_stone_brick_stairs: Lunea Stone Brick Stairs
+    block.stellaris.moon_stone_bricks: Lunea Stone Bricks
+    block.stellaris.moon_stone_dust: Lunea Stone Dust
+    block.stellaris.moon_stone_iron_ore: Lunea Iron Ore
+    block.stellaris.moon_stone_pillar: Lunea Stone Pillar
+    block.stellaris.moon_stone_slab: Lunea Stone Slab
+    block.stellaris.moon_stone_stairs: Lunea Stone Stairs
+    block.stellaris.moon_titanium_ore: Lunea Titanium Ore
+    block.stellaris.moon_vines: Lunea Vines
+    block.stellaris.moon_vines_plant: Lunea Vines Plant
+    block.stellaris.polished_moon_stone: Polished Lunea Stone
+    block.stellaris.stripped_lunar_log: Stripped Lunea Log
+    block.stellaris.stripped_lunar_wood: Stripped Lunea Wood
+    block.stellaris.vertical_moon_stone_slab: Vertical Lunea Stone Slab
+    death.attack.lunar_pulse: "%1$s was consumed by the Heart of Lunea"
+    death.attack.lunar_pulse.player: "%1$s was consumed by the Heart of Lunea while fighting %2$s"
+    entity.stellaris.heart_of_luna: Heart of Lunea
+    entity.stellaris.luna_shadow: Lunea Shadow
+    entity.stellaris.lunar_boat: Lunea Boat
+    entity.stellaris.lunar_chest_boat: Lunea Chest Boat
+    entity.stellaris.lunar_parasite: Lunea Parasite
+    item.stellaris.chiseled_moon_stone: Chiseled Lunea Stone
+    item.stellaris.heart_of_luna_spawn_egg: Heart of Lunea Spawn Egg
+    item.stellaris.heart_of_luna_trophy: Heart of Lunea Trophy
+    item.stellaris.luna_shadow_spawn_egg: Lunea Shadow Spawn Egg
+    item.stellaris.lunar_boat: Lunea Boat
+    item.stellaris.lunar_button: Lunea Button
+    item.stellaris.lunar_chest_boat: Lunea Chest Boat
+    item.stellaris.lunar_crawler_spike_cluster: Lunea Crawler Spike Cluster
+    item.stellaris.lunar_dirt: Lunea Dirt
+    item.stellaris.lunar_door: Lunea Door
+    item.stellaris.lunar_fence: Lunea Fence
+    item.stellaris.lunar_fence_gate: Lunea Fence Gate
+    item.stellaris.lunar_grass: Lunea Grass
+    item.stellaris.lunar_hanging_sign: Lunea Hanging Sign
+    item.stellaris.lunar_leaves: Lunea Leaves
+    item.stellaris.lunar_log: Lunea Log
+    item.stellaris.lunar_parasite_spawn_egg: Lunea Parasite Spawn Egg
+    item.stellaris.lunar_parasite_tooth: Lunea Parasite Tooth
+    item.stellaris.lunar_planks: Lunea Planks
+    item.stellaris.lunar_pressure_plate: Lunea Pressure Plate
+    item.stellaris.lunar_rock: Lunea Rock
+    item.stellaris.lunar_sapling: Lunea Sapling
+    item.stellaris.lunar_sign: Lunea Sign
+    item.stellaris.lunar_slab: Lunea Slab
+    item.stellaris.lunar_stairs: Lunea Stairs
+    item.stellaris.lunar_stoned_wood_log: Lunea Stoned Wood Log
+    item.stellaris.lunar_trapdoor: Lunea Trapdoor
+    item.stellaris.lunar_vines: Lunea Vines
+    item.stellaris.lunar_wood: Lunea Wood
+    item.stellaris.moon_berries: Lunea Berries
+    item.stellaris.moon_cobblestone: Lunea Cobblestone
+    item.stellaris.moon_cracked_stone_bricks: Cracked Lunea Stone Bricks
+    item.stellaris.moon_deepslate: Lunea Deepslate
+    item.stellaris.moon_desh_ore: Lunea Desh Ore
+    item.stellaris.moon_globe: Lunea Globe
+    item.stellaris.moon_pillar: Lunea Pillar
+    item.stellaris.moon_polished_stone_brick_slab: Polished Lunea Stone Slab
+    item.stellaris.moon_polished_stone_brick_stairs: Polished Lunea Stone Stairs
+    item.stellaris.moon_sand: Lunea Sand
+    item.stellaris.moon_stone: Lunea Stone
+    item.stellaris.moon_stone_brick_slab: Lunea Stone Brick Slab
+    item.stellaris.moon_stone_brick_stairs: Lunea Stone Brick Stairs
+    item.stellaris.moon_stone_bricks: Lunea Stone Bricks
+    item.stellaris.moon_stone_dust: Lunea Stone Dust
+    item.stellaris.moon_stone_iron_ore: Lunea Iron Ore
+    item.stellaris.moon_stone_pillar: Lunea Stone Pillar
+    item.stellaris.moon_stone_slab: Lunea Stone Slab
+    item.stellaris.moon_stone_stairs: Lunea Stone Stairs
+    item.stellaris.moon_titanium_ore: Lunea Titanium Ore
+    item.stellaris.polished_moon_stone: Polished Lunea Stone
+    item.stellaris.stripped_lunar_log: Stripped Lunea Log
+    item.stellaris.stripped_lunar_wood: Stripped Lunea Wood
+    item.stellaris.vertical_moon_stone_slab: Vertical Lunea Stone Slab
+    painting.stellaris.glacio.title: Glacio
+    painting.stellaris.jupiter.title: Orvane
+    painting.stellaris.mars.title: Ravia
+    painting.stellaris.mercury.title: Ardis
+    painting.stellaris.moon.title: Lunea
+    painting.stellaris.neptune.title: Nerion
+    painting.stellaris.pluto.title: Noxara
+    painting.stellaris.proxima_centaury.title: Isen
+    painting.stellaris.saturn.title: Velis
+    painting.stellaris.sun.title: Lumen
+    painting.stellaris.uranus.title: Caelis
+    painting.stellaris.venus.title: Vespera
+    planet.stellaris.mars: Ravia
+    planet.stellaris.moon: Lunea
+    sd_card.stellaris.meteor_log_3.content: Two handlers reported a rash after opening the core casing. By morning they weren't handlers anymore. The spores don't need soil - they need us. We are sealing the impact site and shipping every fragment to the Lunea labs, far from Pelara. May whoever studies them there be more careful than we were.
+    sd_card.stellaris.moon_village_log_1.content: Life in the colony is quiet. We farm Lunea berries under the domes and trade with the researchers up at the station. Lately a few neighbors have come down with a strange fever - pale skin, aching joints, a far-off look. The clinic says it is just cabin sickness. I hope the clinic is right.
+    sd_card.stellaris.operation_base_log_1.content: "Effective immediately, this facility coordinates all quarantine operations for the Lunea labs. Every fragment recovered from the impact site routes through us. Our mandate is simple: keep the spores off Pelara and keep the researchers alive long enough to understand them. Failure is not an outcome we are provisioned for."
+    sd_card.stellaris.operation_base_log_2.content: Command has cleared the full budget for the Lunea vaccine program. Supply rockets are loaded with reagents, isolation gear, and the honey shipments Doctor Vey's team requested. Nobody down here understands why they want honey by the crate, but her results speak for themselves. Send it all up.
+    sd_card.stellaris.operation_base_log_3.content: "We lost the last Lunea relay this morning. No distress call, no signal degradation - just silence, all at once. Command is drafting the order to halt further launches. If anyone ever reaches those outposts again: we did not abandon you. We simply could not follow you into the dark."
+    sd_card.stellaris.satellite_log_1.content: Automated telescope flagged the incoming body six hours before impact - not enough time to warn anyone. I've relayed the trajectory and spectral data to Pelara Command. The readings don't match any known asteroid composition. Whatever this was, it wasn't just a rock drifting home.
+    sd_card.stellaris.satellite_log_2.content: "This satellite is now a quarantine beacon. I am rebroadcasting Command's warning to every Lunea outpost on a loop: do not open the recovered fragments without full isolation. If you are reading this from the surface, the message got through. I hope it got through in time."
+    sd_card.stellaris.stellaris_secrets.content: "You.. You found this SD card ? This SD card contains a lot of Easter eggs hidden in Stellaris! Here a list of places where they are hidden : - The Home in the Pelara wiki page - The other name of Lunea on her wiki page - The parasite villager strikes back ?"
+    stellaris.screen.gravityManipulator.planet.mars: Ravia Gravity (3.73 m/s²)
+    stellaris.screen.gravityManipulator.planet.moon: Lunea Gravity (1.62 m/s²)
+    tag.item.c.logs.lunar: Lunea Logs
+    tag.item.c.planks.lunar: Lunea Planks
+    tag.item.c.sand.moon: Lunea Sand
+    wiki.stellaris.page.items.moon_berries.title: Lunea Berries
+    wiki.stellaris.page.mobs.heart_of_luna.title: Heart of Lunea
+    wiki.stellaris.page.mobs.luna_shadow.title: Lunea Shadow
+    wiki.stellaris.page.mobs.parasite.title: Lunea Parasite
+    wiki.stellaris.page.planets.moon.title: Lunea
+  minecraft:
+    block.minecraft.banner.globe.black: Black Pelara Globe
+    block.minecraft.banner.globe.blue: Blue Pelara Globe
+    block.minecraft.banner.globe.brown: Brown Pelara Globe
+    block.minecraft.banner.globe.cyan: Cyan Pelara Globe
+    block.minecraft.banner.globe.gray: Gray Pelara Globe
+    block.minecraft.banner.globe.green: Green Pelara Globe
+    block.minecraft.banner.globe.light_blue: Light Blue Pelara Globe
+    block.minecraft.banner.globe.light_gray: Light Gray Pelara Globe
+    block.minecraft.banner.globe.lime: Lime Pelara Globe
+    block.minecraft.banner.globe.magenta: Magenta Pelara Globe
+    block.minecraft.banner.globe.orange: Orange Pelara Globe
+    block.minecraft.banner.globe.pink: Pink Pelara Globe
+    block.minecraft.banner.globe.purple: Purple Pelara Globe
+    block.minecraft.banner.globe.red: Red Pelara Globe
+    block.minecraft.banner.globe.white: White Pelara Globe
+    block.minecraft.banner.globe.yellow: Yellow Pelara Globe
+    item.minecraft.globe_banner_pattern.new: Pelara Globe Banner Pattern
+    flat_world_preset.minecraft.overworld: Pelara
+    advancements.nether.fast_travel.description: Take a shortcut through the Nether to cover 7 km on Pelara
+    advancements.nether.ride_strider_in_overworld_lava.description: Saddle up for a loooong Strider ride across a lava lake on Pelara
+    advancements.nether.uneasy_alliance.description: Escort a Ghast safely from the Nether to Pelara… then kill it
+
+  stellaris_far_orbits:
+    biome.stellaris_far_orbits.barnarda_c_biome: Viridia Surface
+    biome.stellaris_far_orbits.ceres_biome: Lithen Surface
+    biome.stellaris_far_orbits.enceladus_biome: Nivelle Surface
+    biome.stellaris_far_orbits.ganymede_biome: Neris Surface
+    biome.stellaris_far_orbits.infernal_venus_barrens: Infernal Vespera Barrens
+    biome.stellaris_far_orbits.io_biome: Pyren Surface
+    biome.stellaris_far_orbits.mercury_deltas: Ardis Deltas
+    biome.stellaris_far_orbits.pluto_biome: Noxara Surface
+    biome.stellaris_far_orbits.saturn_ring_biome: Rings of Velis
+    biome.stellaris_far_orbits.solar_surface_biome: Lumen Surface
+    biome.stellaris_far_orbits.solar_surface_tartarite_biome: Lumen Tartarite Field
+    biome.stellaris_far_orbits.titan_biome: Ambrin Surface
+    biome.stellaris_far_orbits.venus_wastelands: Vespera Wastelands
+    block.stellaris_far_orbits.barnarda_c_leaves: Viridia Leaves
+    block.stellaris_far_orbits.barnarda_c_log: Viridia Log
+    block.stellaris_far_orbits.ceres_grunt: Lithen Regolith
+    block.stellaris_far_orbits.ceres_stone: Lithen Stone
+    block.stellaris_far_orbits.enceladus_stone: Nivelle Stone
+    block.stellaris_far_orbits.ganymede_grunt: Neris Regolith
+    block.stellaris_far_orbits.ganymede_stone: Neris Stone
+    block.stellaris_far_orbits.io_ash: Pyren Ash
+    block.stellaris_far_orbits.io_stone: Pyren Stone
+    block.stellaris_far_orbits.mercury_stone: Ardis Stone
+    block.stellaris_far_orbits.pluto_grunt: Noxara Regolith
+    block.stellaris_far_orbits.pluto_stone: Noxara Stone
+    block.stellaris_far_orbits.saturn_ring_grunt: Velis Ring Regolith
+    block.stellaris_far_orbits.saturn_ring_stone: Velis Ring Stone
+    block.stellaris_far_orbits.titan_grunt: Ambrin Regolith
+    block.stellaris_far_orbits.titan_stone: Ambrin Stone
+    block.stellaris_far_orbits.venus_sand: Vespera Sand
+    block.stellaris_far_orbits.venus_sandstone: Vespera Sandstone
+    block.stellaris_far_orbits.venus_stone: Vespera Stone
+    dimension.stellaris_far_orbits.barnarda_c: Viridia
+    dimension.stellaris_far_orbits.barnarda_c_orbit: Viridia Orbit
+    dimension.stellaris_far_orbits.ceres: Lithen
+    dimension.stellaris_far_orbits.ceres_orbit: Lithen Orbit
+    dimension.stellaris_far_orbits.enceladus: Nivelle
+    dimension.stellaris_far_orbits.enceladus_orbit: Nivelle Orbit
+    dimension.stellaris_far_orbits.ganymede: Neris
+    dimension.stellaris_far_orbits.ganymede_orbit: Neris Orbit
+    dimension.stellaris_far_orbits.io: Pyren
+    dimension.stellaris_far_orbits.io_orbit: Pyren Orbit
+    dimension.stellaris_far_orbits.mercury: Ardis
+    dimension.stellaris_far_orbits.mercury_orbit: Ardis Orbit
+    dimension.stellaris_far_orbits.pluto: Noxara
+    dimension.stellaris_far_orbits.pluto_orbit: Noxara Orbit
+    dimension.stellaris_far_orbits.saturn_ring: Rings of Velis
+    dimension.stellaris_far_orbits.solar_surface: Lumen Surface
+    dimension.stellaris_far_orbits.solar_surface_orbit: Lumen Orbit
+    dimension.stellaris_far_orbits.titan: Ambrin
+    dimension.stellaris_far_orbits.titan_orbit: Ambrin Orbit
+    dimension.stellaris_far_orbits.venus: Vespera
+    dimension.stellaris_far_orbits.venus_orbit: Vespera Orbit
+    planet.stellaris_far_orbits.barnarda_c: Viridia
+    planet.stellaris_far_orbits.barnarda_c_orbit: Viridia Orbit
+    planet.stellaris_far_orbits.ceres: Lithen
+    planet.stellaris_far_orbits.ceres_orbit: Lithen Orbit
+    planet.stellaris_far_orbits.enceladus: Nivelle
+    planet.stellaris_far_orbits.enceladus_orbit: Nivelle Orbit
+    planet.stellaris_far_orbits.ganymede: Neris
+    planet.stellaris_far_orbits.ganymede_orbit: Neris Orbit
+    planet.stellaris_far_orbits.io: Pyren
+    planet.stellaris_far_orbits.io_orbit: Pyren Orbit
+    planet.stellaris_far_orbits.mercury: Ardis
+    planet.stellaris_far_orbits.mercury_orbit: Ardis Orbit
+    planet.stellaris_far_orbits.pluto: Noxara
+    planet.stellaris_far_orbits.pluto_orbit: Noxara Orbit
+    planet.stellaris_far_orbits.saturn_ring: Rings of Velis
+    planet.stellaris_far_orbits.solar_surface: Lumen Surface
+    planet.stellaris_far_orbits.solar_surface_orbit: Lumen Orbit
+    planet.stellaris_far_orbits.titan: Ambrin
+    planet.stellaris_far_orbits.titan_orbit: Ambrin Orbit
+    planet.stellaris_far_orbits.venus: Vespera
+    planet.stellaris_far_orbits.venus_orbit: Vespera Orbit
+
+  gregtech_chemistry:
+    material.gregtech_chemistry.barnarda_air: Viridia Air
+    material.gregtech_chemistry.jupiter_air: Orvane Air
+
+  botania:
+    botania.page.elvenLenses0: Alfheim has its own traditions for working with mana. Try them out with these $(l:mana/lens)$(item)Mana Lenses$(0)$(/l).$(p)Their effects are more specialized than those of the lenses common on Pelara.
+    botania.page.enderAir1: Mix air from the $(thing)End$(0) with the atmosphere of $(thing)Pelara$(0) and the result is poisonous to some creatures of the Nether, including $(thing)Ghasts$(0).$(p)A single $(item)Ender Air Bottle$(0) holds too little to hurt one, but enough to irritate it.$(p)Aim for the eyes.
+    botania.page.enderEssenceFromEndstone: Even in the air of $(thing)Pelara$(0), $(l:basics/pure_daisy)purifying$(/l) $(item)End Stone$(0) yields a very pure sample of Ender Essence as a byproduct.
+    botania.page.enderEssenceGhastIrritation: Clouds of $(item)Ender Essence$(0) in the air of $(thing)Pelara$(0) are toxic to some Nether creatures, including $(thing)Ghasts$(0).$(p)An ordinary container holds only enough to irritate them.$(p)Pure essence is particularly hard on the eyes.
+    botania.page.explorationModule0: The $(thing)Exploration$(0) module (ID $(thing)exploration$(0)) adds small magical landmarks to Pelara. Look for ruins, broken trees, lakes, mushrooms, overgrown plants and tiny islands.
+    botania.page.tinyPlanet2: More of a planet than Noxara.
+    botania.page.waterRod1: Keep Pelara clean. Even an ocean has its limits.
+
+  masterfulbotany_lexicon:
+    lexicon.entry.masterfulbotany.botania.alfheim.alfheim_resources.page2.text0: Look for Elementium Ore in Alfheim at depths similar to those of iron on Pelara. The abundance of magic in Alfheim lets these materials form naturally, with no mana infusion needed.
+    lexicon.entry.masterfulbotany.botania.masterful_botany.functional.page5.text0: Piglins and Hoglins usually become zombified on Pelara. Botanists still have questions about the cause, but have found a way to protect them. Keep this flower supplied with mana to prevent zombification within its range.

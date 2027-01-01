@@ -19,13 +19,13 @@ factory's power bill for discharge.
 | LV, LV tooling | An LV motor, then the bender, wiremill and circuit selectors |
 | MV, First cell | The Electric Blast Furnace, steel Large Chemical Reactor, Dark Steel, the four presses and a 1k cell |
 | HV / ME | The PTFE reactor lining, ME controls, a bridge pair and two teleportation endpoints |
-| Earth orbit, ME expansion, Preflight, Moon | No surveyed world until the first landing. The Moon trip lives on what it carries. |
+| Pelara Orbit, ME expansion, Preflight, Lunea | No surveyed world until the first landing. The trip to Lunea lives on what it carries. |
 | IV, LuV | Rocket Assembler, assembly line, Chemical Plant, the trips for drives 2 to 5 |
 | ZPM, UV, Lift | Computation, the station and orbital factory, the trips of tiers 6 to 8, the first elevator |
 | UHV, UEV, UIV, UXV | Late motors, crystals, fusion, Stellar Forge, Gravity Bending Device, the Dyson sphere's machines with 64 swarm modules |
-| Dyson launch, OpV, Cosmic | One launch from Earth, the last crystal, the fifth elevator tier, every world, all research and discoveries |
+| Dyson launch, OpV, Cosmic | One launch from Pelara, the last crystal, the fifth elevator tier, every world, all research and discoveries |
 
-Each new world costs one trip: two launches at its drive tier and 1,200 mB of oxygen. Together that is 104,000 mB of fuel for 26 round trips. Saturn Ring needs a powered NanoMuscle or QuarkTech chestplate on the first visit, the Sun and its orbit QuarkTech.
+Each new world costs one trip: two launches at its drive tier and 1,200 mB of oxygen. Together that is 104,000 mB of fuel for 26 round trips. The Rings of Velis need a powered NanoMuscle or QuarkTech chestplate on the first visit, while Lumen and its orbit require QuarkTech.
 
 ### Lining the Large Chemical Reactor
 
@@ -125,7 +125,7 @@ The plan checks machines and gates, but not every casing, cable and pipe. It doe
 | ME network | The 1k cell, controller and bridge pair open at MV. The teleportation endpoint opens at HV. | The engraver runs at 30 EU/t. Cooling hot silicon for its plate takes 120 EU/t. |
 | Quantum Bridge | One singularity takes 256,000 cobblestone in the condenser. | Leave it optional for the first storage. |
 | First elevator | The controller is possible at UV, a working lift at UHV. | They are separate goals. |
-| Dyson and endgame | One launch from Earth takes 6,291,456,000 EU in 200 ticks and 512 CWU/t. | Measure a real factory before changing costs. |
+| Dyson and endgame | One launch from Pelara takes 6,291,456,000 EU in 200 ticks and 512 CWU/t. | Measure a real factory before changing costs. |
 
 ## Checking alternate suppliers
 
@@ -229,7 +229,7 @@ steps. The test checks each chamber's output separately and compares the reporte
 
 ## Sustained load
 
-`.\dev.ps1 audit-harmony` sizes the supply of an [Eye of Harmony](../core/space.md#eye-of-harmony) on circuit 1 in the Overworld for 128 batches in a row. It uses the amounts that `verify-pack` measured. A lane is one base recipe that runs without a break. Overclocks and parallels lower the number of machines.
+`.\dev.ps1 audit-harmony` sizes the supply of an [Eye of Harmony](../core/space.md#eye-of-harmony) on circuit 1 on Pelara for 128 batches in a row. It uses the amounts that `verify-pack` measured. A lane is one base recipe that runs without a break. Overclocks and parallels lower the number of machines.
 
 | Input | mB per batch | Lanes | Head start |
 | --- | ---: | ---: | ---: |

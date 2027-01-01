@@ -9,18 +9,18 @@ dimension:
   masterfulbotany:
     alfheim: Alfheim
   stellaris:
-    earth_orbit: Earth Orbit
-    moon: Moon
-    mars: Mars
+    earth_orbit: Pelara Orbit
+    moon: Lunea
+    mars: Ravia
   world_of_silence:
     otherside: Otherside
 
 planet:
   stellaris:
-    earth: Earth
-    earth_orbit: Earth Orbit
-    moon: Moon
-    mars: Mars
+    earth: Pelara
+    earth_orbit: Pelara Orbit
+    moon: Lunea
+    mars: Ravia
 
 biome:
   stellaris:
@@ -43,7 +43,7 @@ block:
     mega_bath_tank: High-Capacity Washing Section
     large_crystallization_chamber: Precision Cooling Section
     mana_to_source_converter: Mana-to-Source Converter
-    ancient_return_anchor: Return to the Overworld
+    ancient_return_anchor: Return to Pelara
     ev_me_eu_output: EV ME EU Output Interface
     hv_me_eu_output: HV ME EU Output Interface
     iv_me_eu_output: IV ME EU Output Interface
@@ -92,16 +92,16 @@ block:
     opv_source_output_hatch: OpV Source Output Hatch
   # Stellaris has no texts for these blocks
   stellaris:
-    mars_red_canyon_stone: Mars Red Canyon Stone
-    mars_red_cliff_stone: Mars Red Cliff Stone
-    mars_red_stone_bricks_pillar: Mars Red Stone Brick Pillar
-    mars_regolith: Mars Regolith
-    mars_regolith_bricks: Mars Regolith Bricks
-    mars_sand: Mars Sand
-    mars_stone: Mars Stone
-    mars_stone_iron_ore: Mars Iron Ore
-    mars_weathered_sand: Weathered Mars Sand
-    mars_weathered_stone: Weathered Mars Stone
+    mars_red_canyon_stone: Ravia Red Canyon Stone
+    mars_red_cliff_stone: Ravia Red Cliff Stone
+    mars_red_stone_bricks_pillar: Ravia Red Stone Brick Pillar
+    mars_regolith: Ravia Regolith
+    mars_regolith_bricks: Ravia Regolith Bricks
+    mars_sand: Ravia Sand
+    mars_stone: Ravia Stone
+    mars_stone_iron_ore: Ravia Iron Ore
+    mars_weathered_sand: Weathered Ravia Sand
+    mars_weathered_stone: Weathered Ravia Stone
 
 ftbquests:
   task:
@@ -158,7 +158,7 @@ gtoceum_core:
     needs_relics: "Carry all 12 relics the first time you enter Alfheim. Missing: %s."
     gate:
       off: The gate is switched off
-      wrong_world: The gate opens only in the Overworld
+      wrong_world: The gate opens only on Pelara
       disabled: The server has turned off Alfheim
       no_frame: The gate needs a finished portal frame around this machine
       no_mana: The gate has %s of the %s mana it needs to open
@@ -521,7 +521,7 @@ gtoceum_core:
     order_missing: Check missing materials and request craftable ones
     private: Only the owner has wireless access. Sneak-right-click to share it with your team.
     provider: Provider %s/%s · %s
-    reactor: In the Overworld, surround the core with four steel blocks and place diamond blocks at the four corners.
+    reactor: On Pelara, surround the core with four steel blocks and place diamond blocks at the four corners.
     routes: "%s destinations. Sneak-right-click with an empty hand to take the marker."
     send: Encode and send to the selected provider
     sent: Delivered %s patterns
@@ -710,7 +710,7 @@ gtoceum_core:
     dyson_status: "%s · Launches: %s/%s · Damage: %s%% · %s EU/t"
     foreign: This station belongs to another team
     gas: Circuit %s · %s mB of %s
-    hazard_help: Wear a sealed suit. The Saturn Ring also needs a charged Nano-Fiber or Quark-Matter Suit Chestplate. The Solar Surface and its orbit need a charged Quark-Matter Suit Chestplate.
+    hazard_help: Wear a sealed suit. The Rings of Velis also require a charged Nano-Fiber or Quark-Matter Suit Chestplate. Lumen and its orbit need a charged Quark-Matter Suit Chestplate.
     hazard_ring: Ring radiation! Wear a sealed suit and a charged Nano-Fiber or Quark-Matter Suit Chestplate (25.6 EU/t).
     hazard_solar: Solar exposure! Wear a sealed suit and a charged Quark-Matter Suit Chestplate (102.4 EU/t).
     hazard_temperature: Extreme temperature! Seal your suit or enter a pressurized room.
@@ -809,16 +809,16 @@ item:
     sulfur_creeper_sample: Sulfur Creeper Sample
     thermal_radiation_shield: Thermal and Radiation Shield
   stellaris:
-    mars_red_canyon_stone: Mars Red Canyon Stone
-    mars_red_cliff_stone: Mars Red Cliff Stone
-    mars_red_stone_bricks_pillar: Mars Red Stone Brick Pillar
-    mars_regolith: Mars Regolith
-    mars_regolith_bricks: Mars Regolith Bricks
-    mars_sand: Mars Sand
-    mars_stone: Mars Stone
-    mars_stone_iron_ore: Mars Iron Ore
-    mars_weathered_sand: Weathered Mars Sand
-    mars_weathered_stone: Weathered Mars Stone
+    mars_red_canyon_stone: Ravia Red Canyon Stone
+    mars_red_cliff_stone: Ravia Red Cliff Stone
+    mars_red_stone_bricks_pillar: Ravia Red Stone Brick Pillar
+    mars_regolith: Ravia Regolith
+    mars_regolith_bricks: Ravia Regolith Bricks
+    mars_sand: Ravia Sand
+    mars_stone: Ravia Stone
+    mars_stone_iron_ore: Ravia Iron Ore
+    mars_weathered_sand: Weathered Ravia Sand
+    mars_weathered_stone: Weathered Ravia Stone
 
 key:
   ae2:

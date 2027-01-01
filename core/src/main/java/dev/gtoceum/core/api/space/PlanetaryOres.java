@@ -12,7 +12,6 @@ import dev.gtoceum.core.CoreRegistration;
 import dev.gtoceum.core.GtoceumCore;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.level.Level;
@@ -33,7 +32,8 @@ public final class PlanetaryOres {
         VeinPack.STELLARIS.add(event);
         VeinPack.ALFHEIM.add(event);
         if (SpaceBody.MOON.installed()) {
-            event.addPackFinders(GtoceumCore.id("space/stellaris"), PackType.SERVER_DATA,
+            // The same pack holds the server's planet records and the client's names for them.
+            event.addPackFinders(GtoceumCore.id("space/stellaris"), event.getPackType(),
                     Component.translatable("pack.gtoceum_core.planet_records"), PackSource.BUILT_IN, true, Pack.Position.TOP);
         }
     }

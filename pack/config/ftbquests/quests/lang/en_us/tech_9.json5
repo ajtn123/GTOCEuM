@@ -107,17 +107,17 @@
   ],
   "quest.0000000000A9100B.title": "Fuel from a star",
   "quest.0000000000A9100B.quest_desc": [
-    "Scan stellar energy rocket fuel. The research also takes 180 interstellar engineering points, and surveying everything up to Ganymede plus two tier 6 worlds is enough.",
+    "Scan stellar energy rocket fuel. The research also takes 180 interstellar engineering points, and surveying everything up to Neris plus two tier 6 worlds is enough.",
     "Glacio has ostrum, celestine, zircon, lithium, tungsten and platinum. Survey its Monazite Gravel deposits for traces of Force."
   ],
-  "quest.0000000000A9100C.title": "Standing on the Sun",
+  "quest.0000000000A9100C.title": "Standing on Lumen",
   "quest.0000000000A9100C.quest_desc": [
     "The rocket needs the shield, made at 491,520 EU/t, and you need a charged Quark-Matter chestplate. The heat drains 102.4 EU/t from it.",
     "Drill here for primordial helium and iron plasma. Solar stations work day and night as long as nothing covers their roof."
   ],
   "quest.0000000000A9100D.title": "A station in orbit",
   "quest.0000000000A9100D.quest_desc": [
-    "Fly to Earth orbit and place the three blocks face to face. The controller runs on HV power.",
+    "Enter orbit around Pelara and place the three blocks face to face. The controller runs on HV power.",
     "The maintenance module makes the workspace usable for industrial modules. You still need your own suit and oxygen."
   ],
   "quest.0000000000A9100E.quest_desc": [

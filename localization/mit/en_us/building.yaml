@@ -7,7 +7,7 @@ block.gtoceum_core.chromatic_glass_pane: Chromatic Glass Pane
 block.gtoceum_core.basalt_bricks: Basalt Bricks
 block.gtoceum_core.cracked_basalt_bricks: Cracked Basalt Bricks
 block.gtoceum_core.mossy_basalt_bricks: Mossy Basalt Bricks
-block.gtoceum_core.mars_red_stone_bricks: Mars Red Stone Bricks
+block.gtoceum_core.mars_red_stone_bricks: Ravia Red Stone Bricks
 
 _templates:
   building_forms:
@@ -439,13 +439,13 @@ _templates:
     magnesite: Magnesite
     gloom_sculk: Gloom Sculk
     potent_sculk: Potent Sculk
-    lunar: Lunar
-    lunar_rock: Lunar Rock
-    moon_stone: Moon Stone
-    moon_cobblestone: Moon Cobblestone
-    polished_moon_stone: Polished Moon Stone
-    moon_stone_bricks: Moon Stone Brick
-    moon_cracked_stone_bricks: Cracked Moon Stone Brick
+    lunar: Lunea
+    lunar_rock: Lunea Rock
+    moon_stone: Lunea Stone
+    moon_cobblestone: Lunea Cobblestone
+    polished_moon_stone: Polished Lunea Stone
+    moon_stone_bricks: Lunea Stone Brick
+    moon_cracked_stone_bricks: Cracked Lunea Stone Brick
     desh: Desh
     raw_desh: Raw Desh
     desh_plating: Desh Plating
@@ -454,31 +454,31 @@ _templates:
     titanium_plating: Titanium Plating
     novite: Novite
     raw_novite: Raw Novite
-    moon_deepslate: Moon Deepslate
-    mars_stone: Mars Stone
-    mars_red_canyon_stone: Mars Red Canyon Stone
-    mars_red_cliff_stone: Mars Red Cliff Stone
-    mars_weathered_stone: Mars Weathered Stone
-    mars_regolith: Mars Regolith
-    mars_regolith_bricks: Mars Regolith Brick
+    moon_deepslate: Lunea Deepslate
+    mars_stone: Ravia Stone
+    mars_red_canyon_stone: Ravia Red Canyon Stone
+    mars_red_cliff_stone: Ravia Red Cliff Stone
+    mars_weathered_stone: Ravia Weathered Stone
+    mars_regolith: Ravia Regolith
+    mars_regolith_bricks: Ravia Regolith Brick
     ash_stone: Ash Stone
     casus_astrum_stone: Casus Astrum Stone
     dark_cobblestone: Dark Cobblestone
     astrum_vitreus: Astrum Vitreus
     meteorite: Meteorite
-    ceres_stone: Ceres Stone
-    enceladus_stone: Enceladus Stone
-    ganymede_stone: Ganymede Stone
+    ceres_stone: Lithen Stone
+    enceladus_stone: Nivelle Stone
+    ganymede_stone: Neris Stone
     glacio_stone: Glacio Stone
-    io_stone: Io Stone
-    mercury_stone: Mercury Stone
+    io_stone: Pyren Stone
+    mercury_stone: Ardis Stone
     permafrost: Permafrost
-    pluto_stone: Pluto Stone
-    saturn_ring_stone: Saturn Ring Stone
+    pluto_stone: Noxara Stone
+    saturn_ring_stone: Velis Ring Stone
     sky_stone: Sky Stone (Far Orbits)
-    titan_stone: Titan Stone
-    venus_sandstone: Venus Sandstone
-    venus_stone: Venus Stone
+    titan_stone: Ambrin Stone
+    venus_sandstone: Vespera Sandstone
+    venus_stone: Vespera Stone
     metamorphic_desert_stone: Metamorphic Desert Stone
     metamorphic_desert_cobblestone: Metamorphic Desert Cobblestone
     metamorphic_desert_bricks: Metamorphic Desert Brick
@@ -1378,7 +1378,7 @@ _templates:
     metallic_hydrogen: Metallic Hydrogen
     mithril: Mithril
     raw_mithril: Raw Mithril
-    moon_goddess_titanium: Moon Goddess Titanium
+    moon_goddess_titanium: Lunea Goddess Titanium
     nano_scale_aluminum: Nano Scale Aluminum
     nano_scale_silicon_carbide: Nano Scale Silicon Carbide
     nano_scale_tungsten: Nano Scale Tungsten
@@ -1520,8 +1520,8 @@ _templates:
     zirconium_diboride: Zirconium Diboride
     bamboo_wood: Bamboo Wood
     stripped_bamboo_wood: Stripped Bamboo Wood
-    mars_red_stone_bricks: Mars Red Stone Brick
-    mars_cobblestone: Mars Cobblestone
+    mars_red_stone_bricks: Ravia Red Stone Brick
+    mars_cobblestone: Ravia Cobblestone
     bifrost_wood: Bifrost Wood
     black_iridescent_wood: Black Iridescent Wood
     blue_iridescent_wood: Blue Iridescent Wood
@@ -1575,7 +1575,7 @@ _templates:
     brown_terracotta_bricks: Brown Terracotta Bricks
     calcite_bricks: Calcite Bricks
     casus_astrum_stone_bricks: Casus Astrum Stone Bricks
-    ceres_stone_bricks: Ceres Stone Bricks
+    ceres_stone_bricks: Lithen Stone Bricks
     cherry_mosaic: Cherry Mosaic
     chimestone_bricks: Chimestone Bricks
     chiseled_ae2_sky_stone_block: Chiseled Sky Stone
@@ -1594,7 +1594,7 @@ _templates:
     chiseled_fluix_block: Chiseled Fluix
     chiseled_gloomstone: Chiseled Gloomstone
     chiseled_granite: Chiseled Granite
-    chiseled_mars_stone: Chiseled Mars Stone
+    chiseled_mars_stone: Chiseled Ravia Stone
     chiseled_mud_bricks: Chiseled Mud Bricks
     chiseled_obsidian: Chiseled Obsidian
     chiseled_packed_ice: Chiseled Packed Ice
@@ -1612,7 +1612,7 @@ _templates:
     cobbled_dripstone: Cobbled Dripstone
     cobbled_end_stone: Cobbled End Stone
     cobbled_granite: Cobbled Granite
-    cobbled_moon_deepslate: Cobbled Moon Deepslate
+    cobbled_moon_deepslate: Cobbled Lunea Deepslate
     cobbled_tuff: Cobbled Tuff
     cracked_ae2_sky_stone_brick: Cracked Sky Stone Bricks
     cracked_ae2_sky_stone_small_brick: Cracked Small Sky Stone Bricks
@@ -1627,7 +1627,7 @@ _templates:
     cracked_brown_terracotta_bricks: Cracked Brown Terracotta Bricks
     cracked_calcite_bricks: Cracked Calcite Bricks
     cracked_casus_astrum_stone_bricks: Cracked Casus Astrum Stone Bricks
-    cracked_ceres_stone_bricks: Cracked Ceres Stone Bricks
+    cracked_ceres_stone_bricks: Cracked Lithen Stone Bricks
     cracked_certus_quartz_bricks: Cracked Certus Quartz Bricks
     cracked_chimestone_bricks: Cracked Chimestone Bricks
     cracked_coke_oven_bricks: Cracked Coke Oven Bricks
@@ -1641,13 +1641,13 @@ _templates:
     cracked_echolith_brick: Cracked Echolith Bricks
     cracked_elementium_quartz_bricks: Cracked Elementium Quartz Bricks
     cracked_elf_quartz_bricks: Cracked Elf Quartz Bricks
-    cracked_enceladus_stone_bricks: Cracked Enceladus Stone Bricks
+    cracked_enceladus_stone_bricks: Cracked Nivelle Stone Bricks
     cracked_end_stone_bricks: Cracked End Stone Bricks
     cracked_far_orbits_sky_stone_bricks: Cracked Sky Stone (Far Orbits) Bricks
     cracked_firebricks: Cracked Firebricks
     cracked_fluix_bricks: Cracked Fluix Bricks
     cracked_gaia_quartz_bricks: Cracked Gaia Quartz Bricks
-    cracked_ganymede_stone_bricks: Cracked Ganymede Stone Bricks
+    cracked_ganymede_stone_bricks: Cracked Neris Stone Bricks
     cracked_gilded_sourcestone_large_bricks: Cracked Gilded Sourcestone Large Bricks
     cracked_gilded_sourcestone_small_bricks: Cracked Gilded Sourcestone Small Bricks
     cracked_glacio_stone_bricks: Cracked Glacio Stone Bricks
@@ -1656,17 +1656,17 @@ _templates:
     cracked_gray_terracotta_bricks: Cracked Gray Terracotta Bricks
     cracked_green_terracotta_bricks: Cracked Green Terracotta Bricks
     cracked_ice_bricks: Cracked Ice Bricks
-    cracked_io_stone_bricks: Cracked Io Stone Bricks
+    cracked_io_stone_bricks: Cracked Pyren Stone Bricks
     cracked_lavender_quartz_bricks: Cracked Lavender Quartz Bricks
     cracked_light_blue_terracotta_bricks: Cracked Light Blue Terracotta Bricks
     cracked_light_gray_terracotta_bricks: Cracked Light Gray Terracotta Bricks
     cracked_lime_terracotta_bricks: Cracked Lime Terracotta Bricks
     cracked_magenta_terracotta_bricks: Cracked Magenta Terracotta Bricks
     cracked_mana_quartz_bricks: Cracked Mana Quartz Bricks
-    cracked_mars_red_stone_bricks: Cracked Mars Red Stone Bricks
-    cracked_mars_regolith_bricks: Cracked Mars Regolith Bricks
-    cracked_mars_stone_bricks: Cracked Mars Stone Bricks
-    cracked_mercury_stone_bricks: Cracked Mercury Stone Bricks
+    cracked_mars_red_stone_bricks: Cracked Ravia Red Stone Bricks
+    cracked_mars_regolith_bricks: Cracked Ravia Regolith Bricks
+    cracked_mars_stone_bricks: Cracked Ravia Stone Bricks
+    cracked_mercury_stone_bricks: Cracked Ardis Stone Bricks
     cracked_metamorphic_desert_bricks: Cracked Metamorphic Desert Bricks
     cracked_metamorphic_forest_bricks: Cracked Metamorphic Forest Bricks
     cracked_metamorphic_fungal_bricks: Cracked Metamorphic Fungal Bricks
@@ -1675,13 +1675,13 @@ _templates:
     cracked_metamorphic_plains_bricks: Cracked Metamorphic Plains Bricks
     cracked_metamorphic_swamp_bricks: Cracked Metamorphic Swamp Bricks
     cracked_metamorphic_taiga_bricks: Cracked Metamorphic Taiga Bricks
-    cracked_moon_deepslate_bricks: Cracked Moon Deepslate Bricks
+    cracked_moon_deepslate_bricks: Cracked Lunea Deepslate Bricks
     cracked_mud_bricks: Cracked Mud Bricks
     cracked_obsidian_bricks: Cracked Obsidian Bricks
     cracked_orange_terracotta_bricks: Cracked Orange Terracotta Bricks
     cracked_packed_ice_bricks: Cracked Packed Ice Bricks
     cracked_pink_terracotta_bricks: Cracked Pink Terracotta Bricks
-    cracked_pluto_stone_bricks: Cracked Pluto Stone Bricks
+    cracked_pluto_stone_bricks: Cracked Noxara Stone Bricks
     cracked_polished_ae2_sky_stone_brick: Cracked Polished Sky Stone Bricks
     cracked_polished_ae2_sky_stone_small_brick: Cracked Polished Small Sky Stone Bricks
     cracked_polished_amethyst_bricks: Cracked Polished Amethyst Bricks
@@ -1696,7 +1696,7 @@ _templates:
     cracked_polished_brown_terracotta_bricks: Cracked Polished Brown Terracotta Bricks
     cracked_polished_calcite_bricks: Cracked Polished Calcite Bricks
     cracked_polished_casus_astrum_stone_bricks: Cracked Polished Casus Astrum Stone Bricks
-    cracked_polished_ceres_stone_bricks: Cracked Polished Ceres Stone Bricks
+    cracked_polished_ceres_stone_bricks: Cracked Polished Lithen Stone Bricks
     cracked_polished_certus_quartz_bricks: Cracked Polished Certus Quartz Bricks
     cracked_polished_chimestone_bricks: Cracked Polished Chimestone Bricks
     cracked_polished_coke_oven_bricks: Cracked Polished Coke Oven Bricks
@@ -1712,13 +1712,13 @@ _templates:
     cracked_polished_echolith_brick: Cracked Polished Echolith Bricks
     cracked_polished_elementium_quartz_bricks: Cracked Polished Elementium Quartz Bricks
     cracked_polished_elf_quartz_bricks: Cracked Polished Elf Quartz Bricks
-    cracked_polished_enceladus_stone_bricks: Cracked Polished Enceladus Stone Bricks
+    cracked_polished_enceladus_stone_bricks: Cracked Polished Nivelle Stone Bricks
     cracked_polished_end_stone_bricks: Cracked Polished End Stone Bricks
     cracked_polished_far_orbits_sky_stone_bricks: Cracked Polished Sky Stone (Far Orbits) Bricks
     cracked_polished_firebricks: Cracked Polished Firebricks
     cracked_polished_fluix_bricks: Cracked Polished Fluix Bricks
     cracked_polished_gaia_quartz_bricks: Cracked Polished Gaia Quartz Bricks
-    cracked_polished_ganymede_stone_bricks: Cracked Polished Ganymede Stone Bricks
+    cracked_polished_ganymede_stone_bricks: Cracked Polished Neris Stone Bricks
     cracked_polished_gilded_sourcestone_large_bricks: Cracked Polished Gilded Sourcestone Large Bricks
     cracked_polished_gilded_sourcestone_small_bricks: Cracked Polished Gilded Sourcestone Small Bricks
     cracked_polished_glacio_stone_bricks: Cracked Polished Glacio Stone Bricks
@@ -1727,7 +1727,7 @@ _templates:
     cracked_polished_gray_terracotta_bricks: Cracked Polished Gray Terracotta Bricks
     cracked_polished_green_terracotta_bricks: Cracked Polished Green Terracotta Bricks
     cracked_polished_ice_bricks: Cracked Polished Ice Bricks
-    cracked_polished_io_stone_bricks: Cracked Polished Io Stone Bricks
+    cracked_polished_io_stone_bricks: Cracked Polished Pyren Stone Bricks
     cracked_polished_lavender_quartz_bricks: Cracked Polished Lavender Quartz Bricks
     cracked_polished_light_blue_terracotta_bricks: Cracked Polished Light Blue Terracotta Bricks
     cracked_polished_light_concrete_bricks: Cracked Polished Light Concrete Bricks
@@ -1737,10 +1737,10 @@ _templates:
     cracked_polished_magenta_terracotta_bricks: Cracked Polished Magenta Terracotta Bricks
     cracked_polished_mana_quartz_bricks: Cracked Polished Mana Quartz Bricks
     cracked_polished_marble_bricks: Cracked Polished Marble Bricks
-    cracked_polished_mars_red_stone_bricks: Cracked Polished Mars Red Stone Bricks
-    cracked_polished_mars_regolith_bricks: Cracked Polished Mars Regolith Bricks
-    cracked_polished_mars_stone_bricks: Cracked Polished Mars Stone Bricks
-    cracked_polished_mercury_stone_bricks: Cracked Polished Mercury Stone Bricks
+    cracked_polished_mars_red_stone_bricks: Cracked Polished Ravia Red Stone Bricks
+    cracked_polished_mars_regolith_bricks: Cracked Polished Ravia Regolith Bricks
+    cracked_polished_mars_stone_bricks: Cracked Polished Ravia Stone Bricks
+    cracked_polished_mercury_stone_bricks: Cracked Polished Ardis Stone Bricks
     cracked_polished_metamorphic_desert_bricks: Cracked Polished Metamorphic Desert Bricks
     cracked_polished_metamorphic_forest_bricks: Cracked Polished Metamorphic Forest Bricks
     cracked_polished_metamorphic_fungal_bricks: Cracked Polished Metamorphic Fungal Bricks
@@ -1749,15 +1749,15 @@ _templates:
     cracked_polished_metamorphic_plains_bricks: Cracked Polished Metamorphic Plains Bricks
     cracked_polished_metamorphic_swamp_bricks: Cracked Polished Metamorphic Swamp Bricks
     cracked_polished_metamorphic_taiga_bricks: Cracked Polished Metamorphic Taiga Bricks
-    cracked_polished_moon_deepslate_bricks: Cracked Polished Moon Deepslate Bricks
-    cracked_polished_moon_stone_bricks: Cracked Polished Moon Stone Bricks
+    cracked_polished_moon_deepslate_bricks: Cracked Polished Lunea Deepslate Bricks
+    cracked_polished_moon_stone_bricks: Cracked Polished Lunea Stone Bricks
     cracked_polished_mud_bricks: Cracked Polished Mud Bricks
     cracked_polished_nether_bricks: Cracked Polished Nether Bricks
     cracked_polished_obsidian_bricks: Cracked Polished Obsidian Bricks
     cracked_polished_orange_terracotta_bricks: Cracked Polished Orange Terracotta Bricks
     cracked_polished_packed_ice_bricks: Cracked Polished Packed Ice Bricks
     cracked_polished_pink_terracotta_bricks: Cracked Polished Pink Terracotta Bricks
-    cracked_polished_pluto_stone_bricks: Cracked Polished Pluto Stone Bricks
+    cracked_polished_pluto_stone_bricks: Cracked Polished Noxara Stone Bricks
     cracked_polished_prismarine_bricks: Cracked Polished Prismarine Bricks
     cracked_polished_purple_terracotta_bricks: Cracked Polished Purple Terracotta Bricks
     cracked_polished_purpur_bricks: Cracked Polished Purpur Bricks
@@ -1769,7 +1769,7 @@ _templates:
     cracked_polished_resin_bricks: Cracked Polished Resin Bricks
     cracked_polished_resonant_gneiss_brick: Cracked Polished Resonant Gneiss Bricks
     cracked_polished_sandstone_bricks: Cracked Polished Sandstone Bricks
-    cracked_polished_saturn_ring_stone_bricks: Cracked Polished Saturn Ring Stone Bricks
+    cracked_polished_saturn_ring_stone_bricks: Cracked Polished Velis Ring Stone Bricks
     cracked_polished_sculk_stone_bricks: Cracked Polished Sculk Stone Bricks
     cracked_polished_shimmer_quartz_bricks: Cracked Polished Shimmer Quartz Bricks
     cracked_polished_shimmerrock_bricks: Cracked Polished Shimmerrock Bricks
@@ -1789,10 +1789,10 @@ _templates:
     cracked_polished_stone_bricks: Cracked Polished Stone Bricks
     cracked_polished_sunny_quartz_bricks: Cracked Polished Sunny Quartz Bricks
     cracked_polished_terracotta_bricks: Cracked Polished Terracotta Bricks
-    cracked_polished_titan_stone_bricks: Cracked Polished Titan Stone Bricks
+    cracked_polished_titan_stone_bricks: Cracked Polished Ambrin Stone Bricks
     cracked_polished_tuff_bricks: Cracked Polished Tuff Bricks
-    cracked_polished_venus_sandstone_bricks: Cracked Polished Venus Sandstone Bricks
-    cracked_polished_venus_stone_bricks: Cracked Polished Venus Stone Bricks
+    cracked_polished_venus_sandstone_bricks: Cracked Polished Vespera Sandstone Bricks
+    cracked_polished_venus_stone_bricks: Cracked Polished Vespera Stone Bricks
     cracked_polished_white_terracotta_bricks: Cracked Polished White Terracotta Bricks
     cracked_polished_yellow_terracotta_bricks: Cracked Polished Yellow Terracotta Bricks
     cracked_prismarine_bricks: Cracked Prismarine Bricks
@@ -1805,7 +1805,7 @@ _templates:
     cracked_resin_bricks: Cracked Resin Bricks
     cracked_resonant_gneiss_brick: Cracked Resonant Gneiss Bricks
     cracked_sandstone_bricks: Cracked Sandstone Bricks
-    cracked_saturn_ring_stone_bricks: Cracked Saturn Ring Stone Bricks
+    cracked_saturn_ring_stone_bricks: Cracked Velis Ring Stone Bricks
     cracked_sculk_stone_bricks: Cracked Sculk Stone Bricks
     cracked_shimmer_quartz_bricks: Cracked Shimmer Quartz Bricks
     cracked_shimmerrock_bricks: Cracked Shimmerrock Bricks
@@ -1829,10 +1829,10 @@ _templates:
     cracked_square_red_granite_bricks: Cracked Square Red Granite Bricks
     cracked_sunny_quartz_bricks: Cracked Sunny Quartz Bricks
     cracked_terracotta_bricks: Cracked Terracotta Bricks
-    cracked_titan_stone_bricks: Cracked Titan Stone Bricks
+    cracked_titan_stone_bricks: Cracked Ambrin Stone Bricks
     cracked_tuff_bricks: Cracked Tuff Bricks
-    cracked_venus_sandstone_bricks: Cracked Venus Sandstone Bricks
-    cracked_venus_stone_bricks: Cracked Venus Stone Bricks
+    cracked_venus_sandstone_bricks: Cracked Vespera Sandstone Bricks
+    cracked_venus_stone_bricks: Cracked Vespera Stone Bricks
     cracked_white_terracotta_bricks: Cracked White Terracotta Bricks
     cracked_yellow_terracotta_bricks: Cracked Yellow Terracotta Bricks
     crimson_mosaic: Crimson Mosaic
@@ -1845,7 +1845,7 @@ _templates:
     cut_blaze_quartz: Cut Blaze Quartz
     cut_calcite: Cut Calcite
     cut_casus_astrum_stone: Cut Casus Astrum Stone
-    cut_ceres_stone: Cut Ceres Stone
+    cut_ceres_stone: Cut Lithen Stone
     cut_chimestone: Cut Chimestone
     cut_corporea_block: Cut Corporea
     cut_dark_concrete: Cut Dark Concrete
@@ -1858,23 +1858,23 @@ _templates:
     cut_echolith: Cut Echolith
     cut_elementium_quartz_block: Cut Elementium Quartz
     cut_elf_quartz: Cut Elf Quartz
-    cut_enceladus_stone: Cut Enceladus Stone
+    cut_enceladus_stone: Cut Nivelle Stone
     cut_end_stone: Cut End Stone
     cut_far_orbits_sky_stone: Cut Sky Stone (Far Orbits)
     cut_fluix_block: Cut Fluix
     cut_gaia_quartz_block: Cut Gaia Quartz
-    cut_ganymede_stone: Cut Ganymede Stone
+    cut_ganymede_stone: Cut Neris Stone
     cut_glacio_stone: Cut Glacio Stone
     cut_gloomstone: Cut Gloomstone
     cut_granite: Cut Granite
-    cut_io_stone: Cut Io Stone
+    cut_io_stone: Cut Pyren Stone
     cut_lavender_quartz: Cut Lavender Quartz
     cut_light_concrete: Cut Light Concrete
     cut_livingrock: Cut Livingrock
     cut_mana_quartz: Cut Mana Quartz
     cut_marble: Cut Marble
-    cut_mars_stone: Cut Mars Stone
-    cut_mercury_stone: Cut Mercury Stone
+    cut_mars_stone: Cut Ravia Stone
+    cut_mercury_stone: Cut Ardis Stone
     cut_metamorphic_desert_stone: Cut Metamorphic Desert Stone
     cut_metamorphic_forest_stone: Cut Metamorphic Forest Stone
     cut_metamorphic_fungal_stone: Cut Metamorphic Fungal Stone
@@ -1883,13 +1883,13 @@ _templates:
     cut_metamorphic_plains_stone: Cut Metamorphic Plains Stone
     cut_metamorphic_swamp_stone: Cut Metamorphic Swamp Stone
     cut_metamorphic_taiga_stone: Cut Metamorphic Taiga Stone
-    cut_moon_deepslate: Cut Moon Deepslate
-    cut_moon_stone: Cut Moon Stone
+    cut_moon_deepslate: Cut Lunea Deepslate
+    cut_moon_stone: Cut Lunea Stone
     cut_netherrack: Cut Netherrack
     cut_obsidian: Cut Obsidian
     cut_packed_ice: Cut Packed Ice
     cut_packed_mud: Cut Packed Mud
-    cut_pluto_stone: Cut Pluto Stone
+    cut_pluto_stone: Cut Noxara Stone
     cut_prismarine: Cut Prismarine
     cut_purpur: Cut Purpur
     cut_quartz: Cut Quartz
@@ -1897,7 +1897,7 @@ _templates:
     cut_red_quartz: Cut Red Quartz
     cut_resin: Cut Resin
     cut_resonant_gneiss: Cut Resonant Gneiss
-    cut_saturn_ring_stone: Cut Saturn Ring Stone
+    cut_saturn_ring_stone: Cut Velis Ring Stone
     cut_sculkstone: Cut Sculk Stone
     cut_shimmer_quartz: Cut Shimmer Quartz
     cut_shimmerrock: Cut Shimmerrock
@@ -1906,10 +1906,10 @@ _templates:
     cut_sourcestone: Cut Sourcestone
     cut_stone: Cut Stone
     cut_sunny_quartz: Cut Sunny Quartz
-    cut_titan_stone: Cut Titan Stone
+    cut_titan_stone: Cut Ambrin Stone
     cut_tuff: Cut Tuff
-    cut_venus_sandstone: Cut Venus Sandstone
-    cut_venus_stone: Cut Venus Stone
+    cut_venus_sandstone: Cut Vespera Sandstone
+    cut_venus_stone: Cut Vespera Stone
     cyan_iridescent_mosaic: Cyan Iridescent Mosaic
     cyan_terracotta_bricks: Cyan Terracotta Bricks
     dark_oak_mosaic: Dark Oak Mosaic
@@ -1920,12 +1920,12 @@ _templates:
     dry_mosaic: Dry Mosaic
     echo_mosaic: Echo Mosaic
     elf_quartz_bricks: Elf Quartz Bricks
-    enceladus_stone_bricks: Enceladus Stone Bricks
+    enceladus_stone_bricks: Nivelle Stone Bricks
     exposed_polished_copper: Exposed Polished Copper
     exposed_smooth_copper: Exposed Smooth Copper
     far_orbits_sky_stone_bricks: Sky Stone (Far Orbits) Bricks
     fluix_bricks: Fluix Bricks
-    ganymede_stone_bricks: Ganymede Stone Bricks
+    ganymede_stone_bricks: Neris Stone Bricks
     glacio_stone_bricks: Glacio Stone Bricks
     glazed_terracotta: Glazed Terracotta
     gloom_sculk_pack_mosaic: Gloom Sculk Mosaic
@@ -1939,7 +1939,7 @@ _templates:
     ice_bricks: Ice Bricks
     infernal_mosaic: Infernal Mosaic
     infused_mosaic: Infused Mosaic
-    io_stone_bricks: Io Stone Bricks
+    io_stone_bricks: Pyren Stone Bricks
     jungle_mosaic: Jungle Mosaic
     lavender_quartz_bricks: Lavender Quartz Bricks
     light_blue_iridescent_mosaic: Light Blue Iridescent Mosaic
@@ -1949,14 +1949,14 @@ _templates:
     lime_iridescent_mosaic: Lime Iridescent Mosaic
     lime_terracotta_bricks: Lime Terracotta Bricks
     livingwood_mosaic: Livingwood Mosaic
-    lunar_mosaic: Lunar Mosaic
+    lunar_mosaic: Lunea Mosaic
     magenta_iridescent_mosaic: Magenta Iridescent Mosaic
     magenta_terracotta_bricks: Magenta Terracotta Bricks
     mana_quartz_bricks: Mana Quartz Bricks
     mangrove_mosaic: Mangrove Mosaic
-    mars_stone_bricks: Mars Stone Bricks
-    mercury_stone_bricks: Mercury Stone Bricks
-    moon_deepslate_bricks: Moon Deepslate Bricks
+    mars_stone_bricks: Ravia Stone Bricks
+    mercury_stone_bricks: Ardis Stone Bricks
+    moon_deepslate_bricks: Lunea Deepslate Bricks
     mossy_ae2_sky_stone_brick: Mossy Sky Stone Bricks
     mossy_ae2_sky_stone_small_brick: Mossy Small Sky Stone Bricks
     mossy_amethyst_bricks: Mossy Amethyst Bricks
@@ -1970,7 +1970,7 @@ _templates:
     mossy_brown_terracotta_bricks: Mossy Brown Terracotta Bricks
     mossy_calcite_bricks: Mossy Calcite Bricks
     mossy_casus_astrum_stone_bricks: Mossy Casus Astrum Stone Bricks
-    mossy_ceres_stone_bricks: Mossy Ceres Stone Bricks
+    mossy_ceres_stone_bricks: Mossy Lithen Stone Bricks
     mossy_certus_quartz_bricks: Mossy Certus Quartz Bricks
     mossy_chimestone_bricks: Mossy Chimestone Bricks
     mossy_cobbled_andesite: Mossy Cobbled Andesite
@@ -1995,13 +1995,13 @@ _templates:
     mossy_echolith_brick: Mossy Echolith Bricks
     mossy_elementium_quartz_bricks: Mossy Elementium Quartz Bricks
     mossy_elf_quartz_bricks: Mossy Elf Quartz Bricks
-    mossy_enceladus_stone_bricks: Mossy Enceladus Stone Bricks
+    mossy_enceladus_stone_bricks: Mossy Nivelle Stone Bricks
     mossy_end_stone_bricks: Mossy End Stone Bricks
     mossy_far_orbits_sky_stone_bricks: Mossy Sky Stone (Far Orbits) Bricks
     mossy_firebricks: Mossy Firebricks
     mossy_fluix_bricks: Mossy Fluix Bricks
     mossy_gaia_quartz_bricks: Mossy Gaia Quartz Bricks
-    mossy_ganymede_stone_bricks: Mossy Ganymede Stone Bricks
+    mossy_ganymede_stone_bricks: Mossy Neris Stone Bricks
     mossy_gilded_sourcestone_large_bricks: Mossy Gilded Sourcestone Large Bricks
     mossy_gilded_sourcestone_small_bricks: Mossy Gilded Sourcestone Small Bricks
     mossy_glacio_stone_bricks: Mossy Glacio Stone Bricks
@@ -2010,17 +2010,17 @@ _templates:
     mossy_gray_terracotta_bricks: Mossy Gray Terracotta Bricks
     mossy_green_terracotta_bricks: Mossy Green Terracotta Bricks
     mossy_ice_bricks: Mossy Ice Bricks
-    mossy_io_stone_bricks: Mossy Io Stone Bricks
+    mossy_io_stone_bricks: Mossy Pyren Stone Bricks
     mossy_lavender_quartz_bricks: Mossy Lavender Quartz Bricks
     mossy_light_blue_terracotta_bricks: Mossy Light Blue Terracotta Bricks
     mossy_light_gray_terracotta_bricks: Mossy Light Gray Terracotta Bricks
     mossy_lime_terracotta_bricks: Mossy Lime Terracotta Bricks
     mossy_magenta_terracotta_bricks: Mossy Magenta Terracotta Bricks
     mossy_mana_quartz_bricks: Mossy Mana Quartz Bricks
-    mossy_mars_red_stone_bricks: Mossy Mars Red Stone Bricks
-    mossy_mars_regolith_bricks: Mossy Mars Regolith Bricks
-    mossy_mars_stone_bricks: Mossy Mars Stone Bricks
-    mossy_mercury_stone_bricks: Mossy Mercury Stone Bricks
+    mossy_mars_red_stone_bricks: Mossy Ravia Red Stone Bricks
+    mossy_mars_regolith_bricks: Mossy Ravia Regolith Bricks
+    mossy_mars_stone_bricks: Mossy Ravia Stone Bricks
+    mossy_mercury_stone_bricks: Mossy Ardis Stone Bricks
     mossy_metamorphic_desert_bricks: Mossy Metamorphic Desert Bricks
     mossy_metamorphic_forest_bricks: Mossy Metamorphic Forest Bricks
     mossy_metamorphic_fungal_bricks: Mossy Metamorphic Fungal Bricks
@@ -2029,15 +2029,15 @@ _templates:
     mossy_metamorphic_plains_bricks: Mossy Metamorphic Plains Bricks
     mossy_metamorphic_swamp_bricks: Mossy Metamorphic Swamp Bricks
     mossy_metamorphic_taiga_bricks: Mossy Metamorphic Taiga Bricks
-    mossy_moon_deepslate_bricks: Mossy Moon Deepslate Bricks
-    mossy_moon_stone_bricks: Mossy Moon Stone Bricks
+    mossy_moon_deepslate_bricks: Mossy Lunea Deepslate Bricks
+    mossy_moon_stone_bricks: Mossy Lunea Stone Bricks
     mossy_mud_bricks: Mossy Mud Bricks
     mossy_nether_bricks: Mossy Nether Bricks
     mossy_obsidian_bricks: Mossy Obsidian Bricks
     mossy_orange_terracotta_bricks: Mossy Orange Terracotta Bricks
     mossy_packed_ice_bricks: Mossy Packed Ice Bricks
     mossy_pink_terracotta_bricks: Mossy Pink Terracotta Bricks
-    mossy_pluto_stone_bricks: Mossy Pluto Stone Bricks
+    mossy_pluto_stone_bricks: Mossy Noxara Stone Bricks
     mossy_polished_ae2_sky_stone_brick: Mossy Polished Sky Stone Bricks
     mossy_polished_ae2_sky_stone_small_brick: Mossy Polished Small Sky Stone Bricks
     mossy_polished_amethyst_bricks: Mossy Polished Amethyst Bricks
@@ -2053,7 +2053,7 @@ _templates:
     mossy_polished_brown_terracotta_bricks: Mossy Polished Brown Terracotta Bricks
     mossy_polished_calcite_bricks: Mossy Polished Calcite Bricks
     mossy_polished_casus_astrum_stone_bricks: Mossy Polished Casus Astrum Stone Bricks
-    mossy_polished_ceres_stone_bricks: Mossy Polished Ceres Stone Bricks
+    mossy_polished_ceres_stone_bricks: Mossy Polished Lithen Stone Bricks
     mossy_polished_certus_quartz_bricks: Mossy Polished Certus Quartz Bricks
     mossy_polished_chimestone_bricks: Mossy Polished Chimestone Bricks
     mossy_polished_coke_oven_bricks: Mossy Polished Coke Oven Bricks
@@ -2069,13 +2069,13 @@ _templates:
     mossy_polished_echolith_brick: Mossy Polished Echolith Bricks
     mossy_polished_elementium_quartz_bricks: Mossy Polished Elementium Quartz Bricks
     mossy_polished_elf_quartz_bricks: Mossy Polished Elf Quartz Bricks
-    mossy_polished_enceladus_stone_bricks: Mossy Polished Enceladus Stone Bricks
+    mossy_polished_enceladus_stone_bricks: Mossy Polished Nivelle Stone Bricks
     mossy_polished_end_stone_bricks: Mossy Polished End Stone Bricks
     mossy_polished_far_orbits_sky_stone_bricks: Mossy Polished Sky Stone (Far Orbits) Bricks
     mossy_polished_firebricks: Mossy Polished Firebricks
     mossy_polished_fluix_bricks: Mossy Polished Fluix Bricks
     mossy_polished_gaia_quartz_bricks: Mossy Polished Gaia Quartz Bricks
-    mossy_polished_ganymede_stone_bricks: Mossy Polished Ganymede Stone Bricks
+    mossy_polished_ganymede_stone_bricks: Mossy Polished Neris Stone Bricks
     mossy_polished_gilded_sourcestone_large_bricks: Mossy Polished Gilded Sourcestone Large Bricks
     mossy_polished_gilded_sourcestone_small_bricks: Mossy Polished Gilded Sourcestone Small Bricks
     mossy_polished_glacio_stone_bricks: Mossy Polished Glacio Stone Bricks
@@ -2084,7 +2084,7 @@ _templates:
     mossy_polished_gray_terracotta_bricks: Mossy Polished Gray Terracotta Bricks
     mossy_polished_green_terracotta_bricks: Mossy Polished Green Terracotta Bricks
     mossy_polished_ice_bricks: Mossy Polished Ice Bricks
-    mossy_polished_io_stone_bricks: Mossy Polished Io Stone Bricks
+    mossy_polished_io_stone_bricks: Mossy Polished Pyren Stone Bricks
     mossy_polished_lavender_quartz_bricks: Mossy Polished Lavender Quartz Bricks
     mossy_polished_light_blue_terracotta_bricks: Mossy Polished Light Blue Terracotta Bricks
     mossy_polished_light_concrete_bricks: Mossy Polished Light Concrete Bricks
@@ -2094,10 +2094,10 @@ _templates:
     mossy_polished_magenta_terracotta_bricks: Mossy Polished Magenta Terracotta Bricks
     mossy_polished_mana_quartz_bricks: Mossy Polished Mana Quartz Bricks
     mossy_polished_marble_bricks: Mossy Polished Marble Bricks
-    mossy_polished_mars_red_stone_bricks: Mossy Polished Mars Red Stone Bricks
-    mossy_polished_mars_regolith_bricks: Mossy Polished Mars Regolith Bricks
-    mossy_polished_mars_stone_bricks: Mossy Polished Mars Stone Bricks
-    mossy_polished_mercury_stone_bricks: Mossy Polished Mercury Stone Bricks
+    mossy_polished_mars_red_stone_bricks: Mossy Polished Ravia Red Stone Bricks
+    mossy_polished_mars_regolith_bricks: Mossy Polished Ravia Regolith Bricks
+    mossy_polished_mars_stone_bricks: Mossy Polished Ravia Stone Bricks
+    mossy_polished_mercury_stone_bricks: Mossy Polished Ardis Stone Bricks
     mossy_polished_metamorphic_desert_bricks: Mossy Polished Metamorphic Desert Bricks
     mossy_polished_metamorphic_forest_bricks: Mossy Polished Metamorphic Forest Bricks
     mossy_polished_metamorphic_fungal_bricks: Mossy Polished Metamorphic Fungal Bricks
@@ -2106,15 +2106,15 @@ _templates:
     mossy_polished_metamorphic_plains_bricks: Mossy Polished Metamorphic Plains Bricks
     mossy_polished_metamorphic_swamp_bricks: Mossy Polished Metamorphic Swamp Bricks
     mossy_polished_metamorphic_taiga_bricks: Mossy Polished Metamorphic Taiga Bricks
-    mossy_polished_moon_deepslate_bricks: Mossy Polished Moon Deepslate Bricks
-    mossy_polished_moon_stone_bricks: Mossy Polished Moon Stone Bricks
+    mossy_polished_moon_deepslate_bricks: Mossy Polished Lunea Deepslate Bricks
+    mossy_polished_moon_stone_bricks: Mossy Polished Lunea Stone Bricks
     mossy_polished_mud_bricks: Mossy Polished Mud Bricks
     mossy_polished_nether_bricks: Mossy Polished Nether Bricks
     mossy_polished_obsidian_bricks: Mossy Polished Obsidian Bricks
     mossy_polished_orange_terracotta_bricks: Mossy Polished Orange Terracotta Bricks
     mossy_polished_packed_ice_bricks: Mossy Polished Packed Ice Bricks
     mossy_polished_pink_terracotta_bricks: Mossy Polished Pink Terracotta Bricks
-    mossy_polished_pluto_stone_bricks: Mossy Polished Pluto Stone Bricks
+    mossy_polished_pluto_stone_bricks: Mossy Polished Noxara Stone Bricks
     mossy_polished_prismarine_bricks: Mossy Polished Prismarine Bricks
     mossy_polished_purple_terracotta_bricks: Mossy Polished Purple Terracotta Bricks
     mossy_polished_purpur_bricks: Mossy Polished Purpur Bricks
@@ -2126,7 +2126,7 @@ _templates:
     mossy_polished_resin_bricks: Mossy Polished Resin Bricks
     mossy_polished_resonant_gneiss_brick: Mossy Polished Resonant Gneiss Bricks
     mossy_polished_sandstone_bricks: Mossy Polished Sandstone Bricks
-    mossy_polished_saturn_ring_stone_bricks: Mossy Polished Saturn Ring Stone Bricks
+    mossy_polished_saturn_ring_stone_bricks: Mossy Polished Velis Ring Stone Bricks
     mossy_polished_sculk_stone_bricks: Mossy Polished Sculk Stone Bricks
     mossy_polished_shimmer_quartz_bricks: Mossy Polished Shimmer Quartz Bricks
     mossy_polished_shimmerrock_bricks: Mossy Polished Shimmerrock Bricks
@@ -2146,10 +2146,10 @@ _templates:
     mossy_polished_stone_bricks: Mossy Polished Stone Bricks
     mossy_polished_sunny_quartz_bricks: Mossy Polished Sunny Quartz Bricks
     mossy_polished_terracotta_bricks: Mossy Polished Terracotta Bricks
-    mossy_polished_titan_stone_bricks: Mossy Polished Titan Stone Bricks
+    mossy_polished_titan_stone_bricks: Mossy Polished Ambrin Stone Bricks
     mossy_polished_tuff_bricks: Mossy Polished Tuff Bricks
-    mossy_polished_venus_sandstone_bricks: Mossy Polished Venus Sandstone Bricks
-    mossy_polished_venus_stone_bricks: Mossy Polished Venus Stone Bricks
+    mossy_polished_venus_sandstone_bricks: Mossy Polished Vespera Sandstone Bricks
+    mossy_polished_venus_stone_bricks: Mossy Polished Vespera Stone Bricks
     mossy_polished_white_terracotta_bricks: Mossy Polished White Terracotta Bricks
     mossy_polished_yellow_terracotta_bricks: Mossy Polished Yellow Terracotta Bricks
     mossy_prismarine_bricks: Mossy Prismarine Bricks
@@ -2162,7 +2162,7 @@ _templates:
     mossy_resin_bricks: Mossy Resin Bricks
     mossy_resonant_gneiss_brick: Mossy Resonant Gneiss Bricks
     mossy_sandstone_bricks: Mossy Sandstone Bricks
-    mossy_saturn_ring_stone_bricks: Mossy Saturn Ring Stone Bricks
+    mossy_saturn_ring_stone_bricks: Mossy Velis Ring Stone Bricks
     mossy_sculk_stone_bricks: Mossy Sculk Stone Bricks
     mossy_shimmer_quartz_bricks: Mossy Shimmer Quartz Bricks
     mossy_shimmerrock_bricks: Mossy Shimmerrock Bricks
@@ -2186,10 +2186,10 @@ _templates:
     mossy_square_red_granite_bricks: Mossy Square Red Granite Bricks
     mossy_sunny_quartz_bricks: Mossy Sunny Quartz Bricks
     mossy_terracotta_bricks: Mossy Terracotta Bricks
-    mossy_titan_stone_bricks: Mossy Titan Stone Bricks
+    mossy_titan_stone_bricks: Mossy Ambrin Stone Bricks
     mossy_tuff_bricks: Mossy Tuff Bricks
-    mossy_venus_sandstone_bricks: Mossy Venus Sandstone Bricks
-    mossy_venus_stone_bricks: Mossy Venus Stone Bricks
+    mossy_venus_sandstone_bricks: Mossy Vespera Sandstone Bricks
+    mossy_venus_stone_bricks: Mossy Vespera Stone Bricks
     mossy_white_terracotta_bricks: Mossy White Terracotta Bricks
     mossy_yellow_terracotta_bricks: Mossy Yellow Terracotta Bricks
     mutated_mosaic: Mutated Mosaic
@@ -2202,7 +2202,7 @@ _templates:
     pale_oak_mosaic: Pale Oak Mosaic
     pink_iridescent_mosaic: Pink Iridescent Mosaic
     pink_terracotta_bricks: Pink Terracotta Bricks
-    pluto_stone_bricks: Pluto Stone Bricks
+    pluto_stone_bricks: Noxara Stone Bricks
     polished_ae2_sky_stone_block: Polished Sky Stone
     polished_ae2_sky_stone_brick: Polished Sky Stone Bricks
     polished_ae2_sky_stone_small_brick: Polished Small Sky Stone Bricks
@@ -2223,8 +2223,8 @@ _templates:
     polished_calcite_bricks: Polished Calcite Bricks
     polished_casus_astrum_stone: Polished Casus Astrum Stone
     polished_casus_astrum_stone_bricks: Polished Casus Astrum Stone Bricks
-    polished_ceres_stone: Polished Ceres Stone
-    polished_ceres_stone_bricks: Polished Ceres Stone Bricks
+    polished_ceres_stone: Polished Lithen Stone
+    polished_ceres_stone_bricks: Polished Lithen Stone Bricks
     polished_certus_quartz_block: Polished Certus Quartz
     polished_certus_quartz_bricks: Polished Certus Quartz Bricks
     polished_chimestone_bricks: Polished Chimestone Bricks
@@ -2247,8 +2247,8 @@ _templates:
     polished_elementium_quartz_bricks: Polished Elementium Quartz Bricks
     polished_elf_quartz: Polished Elf Quartz
     polished_elf_quartz_bricks: Polished Elf Quartz Bricks
-    polished_enceladus_stone: Polished Enceladus Stone
-    polished_enceladus_stone_bricks: Polished Enceladus Stone Bricks
+    polished_enceladus_stone: Polished Nivelle Stone
+    polished_enceladus_stone_bricks: Polished Nivelle Stone Bricks
     polished_end_stone: Polished End Stone
     polished_end_stone_bricks: Polished End Stone Bricks
     polished_far_orbits_sky_stone: Polished Sky Stone (Far Orbits)
@@ -2258,8 +2258,8 @@ _templates:
     polished_fluix_bricks: Polished Fluix Bricks
     polished_gaia_quartz_block: Polished Gaia Quartz
     polished_gaia_quartz_bricks: Polished Gaia Quartz Bricks
-    polished_ganymede_stone: Polished Ganymede Stone
-    polished_ganymede_stone_bricks: Polished Ganymede Stone Bricks
+    polished_ganymede_stone: Polished Neris Stone
+    polished_ganymede_stone_bricks: Polished Neris Stone Bricks
     polished_gilded_sourcestone_large_bricks: Polished Gilded Sourcestone Large Bricks
     polished_gilded_sourcestone_small_bricks: Polished Gilded Sourcestone Small Bricks
     polished_glacio_stone: Polished Glacio Stone
@@ -2270,8 +2270,8 @@ _templates:
     polished_gray_terracotta_bricks: Polished Gray Terracotta Bricks
     polished_green_terracotta_bricks: Polished Green Terracotta Bricks
     polished_ice_bricks: Polished Ice Bricks
-    polished_io_stone: Polished Io Stone
-    polished_io_stone_bricks: Polished Io Stone Bricks
+    polished_io_stone: Polished Pyren Stone
+    polished_io_stone_bricks: Polished Pyren Stone Bricks
     polished_lavender_quartz: Polished Lavender Quartz
     polished_lavender_quartz_bricks: Polished Lavender Quartz Bricks
     polished_light_blue_terracotta_bricks: Polished Light Blue Terracotta Bricks
@@ -2283,12 +2283,12 @@ _templates:
     polished_mana_quartz: Polished Mana Quartz
     polished_mana_quartz_bricks: Polished Mana Quartz Bricks
     polished_marble_bricks: Polished Marble Bricks
-    polished_mars_red_stone_bricks: Polished Mars Red Stone Bricks
-    polished_mars_regolith_bricks: Polished Mars Regolith Bricks
-    polished_mars_stone: Polished Mars Stone
-    polished_mars_stone_bricks: Polished Mars Stone Bricks
-    polished_mercury_stone: Polished Mercury Stone
-    polished_mercury_stone_bricks: Polished Mercury Stone Bricks
+    polished_mars_red_stone_bricks: Polished Ravia Red Stone Bricks
+    polished_mars_regolith_bricks: Polished Ravia Regolith Bricks
+    polished_mars_stone: Polished Ravia Stone
+    polished_mars_stone_bricks: Polished Ravia Stone Bricks
+    polished_mercury_stone: Polished Ardis Stone
+    polished_mercury_stone_bricks: Polished Ardis Stone Bricks
     polished_metamorphic_desert_bricks: Polished Metamorphic Desert Bricks
     polished_metamorphic_desert_stone: Polished Metamorphic Desert Stone
     polished_metamorphic_forest_bricks: Polished Metamorphic Forest Bricks
@@ -2305,9 +2305,9 @@ _templates:
     polished_metamorphic_swamp_stone: Polished Metamorphic Swamp Stone
     polished_metamorphic_taiga_bricks: Polished Metamorphic Taiga Bricks
     polished_metamorphic_taiga_stone: Polished Metamorphic Taiga Stone
-    polished_moon_deepslate: Polished Moon Deepslate
-    polished_moon_deepslate_bricks: Polished Moon Deepslate Bricks
-    polished_moon_stone_bricks: Polished Moon Stone Bricks
+    polished_moon_deepslate: Polished Lunea Deepslate
+    polished_moon_deepslate_bricks: Polished Lunea Deepslate Bricks
+    polished_moon_stone_bricks: Polished Lunea Stone Bricks
     polished_mud_bricks: Polished Mud Bricks
     polished_nether_bricks: Polished Nether Bricks
     polished_netherrack: Polished Netherrack
@@ -2317,8 +2317,8 @@ _templates:
     polished_packed_ice_bricks: Polished Packed Ice Bricks
     polished_packed_mud: Polished Packed Mud
     polished_pink_terracotta_bricks: Polished Pink Terracotta Bricks
-    polished_pluto_stone: Polished Pluto Stone
-    polished_pluto_stone_bricks: Polished Pluto Stone Bricks
+    polished_pluto_stone: Polished Noxara Stone
+    polished_pluto_stone_bricks: Polished Noxara Stone Bricks
     polished_prismarine: Polished Prismarine
     polished_prismarine_bricks: Polished Prismarine Bricks
     polished_purple_terracotta_bricks: Polished Purple Terracotta Bricks
@@ -2337,8 +2337,8 @@ _templates:
     polished_resonant_gneiss_brick: Polished Resonant Gneiss Bricks
     polished_sandstone: Polished Sandstone
     polished_sandstone_bricks: Polished Sandstone Bricks
-    polished_saturn_ring_stone: Polished Saturn Ring Stone
-    polished_saturn_ring_stone_bricks: Polished Saturn Ring Stone Bricks
+    polished_saturn_ring_stone: Polished Velis Ring Stone
+    polished_saturn_ring_stone_bricks: Polished Velis Ring Stone Bricks
     polished_sculk_stone_bricks: Polished Sculk Stone Bricks
     polished_sculkstone: Polished Sculk Stone
     polished_shimmer_quartz: Polished Shimmer Quartz
@@ -2364,13 +2364,13 @@ _templates:
     polished_sunny_quartz: Polished Sunny Quartz
     polished_sunny_quartz_bricks: Polished Sunny Quartz Bricks
     polished_terracotta_bricks: Polished Terracotta Bricks
-    polished_titan_stone: Polished Titan Stone
-    polished_titan_stone_bricks: Polished Titan Stone Bricks
+    polished_titan_stone: Polished Ambrin Stone
+    polished_titan_stone_bricks: Polished Ambrin Stone Bricks
     polished_tuff_bricks: Polished Tuff Bricks
-    polished_venus_sandstone: Polished Venus Sandstone
-    polished_venus_sandstone_bricks: Polished Venus Sandstone Bricks
-    polished_venus_stone: Polished Venus Stone
-    polished_venus_stone_bricks: Polished Venus Stone Bricks
+    polished_venus_sandstone: Polished Vespera Sandstone
+    polished_venus_sandstone_bricks: Polished Vespera Sandstone Bricks
+    polished_venus_stone: Polished Vespera Stone
+    polished_venus_stone_bricks: Polished Vespera Stone Bricks
     polished_white_terracotta_bricks: Polished White Terracotta Bricks
     polished_yellow_terracotta_bricks: Polished Yellow Terracotta Bricks
     purple_iridescent_mosaic: Purple Iridescent Mosaic
@@ -2382,7 +2382,7 @@ _templates:
     red_terracotta_bricks: Red Terracotta Bricks
     rubber_mosaic: Rubber Mosaic
     sandstone_bricks: Sandstone Bricks
-    saturn_ring_stone_bricks: Saturn Ring Stone Bricks
+    saturn_ring_stone_bricks: Velis Ring Stone Bricks
     scorched_mosaic: Scorched Mosaic
     sculk_mosaic: Sculk Wood Mosaic
     sealing_mosaic: Sealing Mosaic
@@ -2397,7 +2397,7 @@ _templates:
     smooth_blaze_quartz: Smooth Blaze Quartz
     smooth_calcite: Smooth Calcite
     smooth_casus_astrum_stone: Smooth Casus Astrum Stone
-    smooth_ceres_stone: Smooth Ceres Stone
+    smooth_ceres_stone: Smooth Lithen Stone
     smooth_chimestone: Smooth Chimestone
     smooth_copper: Smooth Copper
     smooth_corporea_block: Smooth Corporea
@@ -2412,22 +2412,22 @@ _templates:
     smooth_echolith: Smooth Echolith
     smooth_elf_quartz: Smooth Elf Quartz
     smooth_emerald: Smooth Emerald
-    smooth_enceladus_stone: Smooth Enceladus Stone
+    smooth_enceladus_stone: Smooth Nivelle Stone
     smooth_end_stone: Smooth End Stone
     smooth_far_orbits_sky_stone: Smooth Sky Stone (Far Orbits)
-    smooth_ganymede_stone: Smooth Ganymede Stone
+    smooth_ganymede_stone: Smooth Neris Stone
     smooth_glacio_stone: Smooth Glacio Stone
     smooth_gloomstone: Smooth Gloomstone
     smooth_gold: Smooth Gold
     smooth_granite: Smooth Granite
-    smooth_io_stone: Smooth Io Stone
+    smooth_io_stone: Smooth Pyren Stone
     smooth_iron: Smooth Iron
     smooth_lapis: Smooth Lapis
     smooth_lavender_quartz: Smooth Lavender Quartz
     smooth_livingrock: Smooth Livingrock
     smooth_mana_quartz: Smooth Mana Quartz
-    smooth_mars_stone: Smooth Mars Stone
-    smooth_mercury_stone: Smooth Mercury Stone
+    smooth_mars_stone: Smooth Ravia Stone
+    smooth_mercury_stone: Smooth Ardis Stone
     smooth_metamorphic_desert_stone: Smooth Metamorphic Desert Stone
     smooth_metamorphic_forest_stone: Smooth Metamorphic Forest Stone
     smooth_metamorphic_fungal_stone: Smooth Metamorphic Fungal Stone
@@ -2436,19 +2436,19 @@ _templates:
     smooth_metamorphic_plains_stone: Smooth Metamorphic Plains Stone
     smooth_metamorphic_swamp_stone: Smooth Metamorphic Swamp Stone
     smooth_metamorphic_taiga_stone: Smooth Metamorphic Taiga Stone
-    smooth_moon_stone: Smooth Moon Stone
+    smooth_moon_stone: Smooth Lunea Stone
     smooth_netherite: Smooth Netherite
     smooth_netherrack: Smooth Netherrack
     smooth_novite_block: Smooth Novite
     smooth_obsidian: Smooth Obsidian
     smooth_packed_mud: Smooth Packed Mud
-    smooth_pluto_stone: Smooth Pluto Stone
+    smooth_pluto_stone: Smooth Noxara Stone
     smooth_prismarine: Smooth Prismarine
     smooth_purpur: Smooth Purpur
     smooth_red_quartz: Smooth Red Quartz
     smooth_resin: Smooth Resin
     smooth_resonant_gneiss: Smooth Resonant Gneiss
-    smooth_saturn_ring_stone: Smooth Saturn Ring Stone
+    smooth_saturn_ring_stone: Smooth Velis Ring Stone
     smooth_sculkstone: Smooth Sculk Stone
     smooth_shimmer_quartz: Smooth Shimmer Quartz
     smooth_shimmerrock: Smooth Shimmerrock
@@ -2456,11 +2456,11 @@ _templates:
     smooth_soulchalk: Smooth Soulchalk
     smooth_stone_bricks: Smooth Stone Bricks
     smooth_sunny_quartz: Smooth Sunny Quartz
-    smooth_titan_stone: Smooth Titan Stone
+    smooth_titan_stone: Smooth Ambrin Stone
     smooth_titanium_block: Smooth Titanium
     smooth_tuff: Smooth Tuff
-    smooth_venus_sandstone: Smooth Venus Sandstone
-    smooth_venus_stone: Smooth Venus Stone
+    smooth_venus_sandstone: Smooth Vespera Sandstone
+    smooth_venus_stone: Smooth Vespera Stone
     snow_bricks: Snow Bricks
     spruce_mosaic: Spruce Mosaic
     stripped_bifrost_log: Stripped Bifrost Log
@@ -2518,10 +2518,10 @@ _templates:
     sunny_quartz_bricks: Sunny Quartz Bricks
     terracotta_bricks: Terracotta Bricks
     thunderous_mosaic: Thunderous Mosaic
-    titan_stone_bricks: Titan Stone Bricks
+    titan_stone_bricks: Ambrin Stone Bricks
     treated_wood_mosaic: Treated Wood Mosaic
-    venus_sandstone_bricks: Venus Sandstone Bricks
-    venus_stone_bricks: Venus Stone Bricks
+    venus_sandstone_bricks: Vespera Sandstone Bricks
+    venus_stone_bricks: Vespera Stone Bricks
     vivid_mosaic: Vivid Mosaic
     warped_mosaic: Warped Mosaic
     waxed_exposed_polished_copper: Waxed Exposed Polished Copper

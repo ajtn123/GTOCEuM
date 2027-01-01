@@ -1,0 +1,23 @@
+{
+  "advancements.nether.fast_travel.description": "借道下界，在云汐星上跨越 7 千米",
+  "advancements.nether.ride_strider_in_overworld_lava.description": "骑着炽足兽，在云汐星的熔岩湖上来一趟长——途旅行",
+  "advancements.nether.uneasy_alliance.description": "从下界救出一只恶魂，护送它平安抵达云汐星……再干掉它",
+  "block.minecraft.banner.globe.black": "黑色云汐星",
+  "block.minecraft.banner.globe.blue": "蓝色云汐星",
+  "block.minecraft.banner.globe.brown": "棕色云汐星",
+  "block.minecraft.banner.globe.cyan": "青色云汐星",
+  "block.minecraft.banner.globe.gray": "灰色云汐星",
+  "block.minecraft.banner.globe.green": "绿色云汐星",
+  "block.minecraft.banner.globe.light_blue": "淡蓝色云汐星",
+  "block.minecraft.banner.globe.light_gray": "淡灰色云汐星",
+  "block.minecraft.banner.globe.lime": "黄绿色云汐星",
+  "block.minecraft.banner.globe.magenta": "品红色云汐星",
+  "block.minecraft.banner.globe.orange": "橙色云汐星",
+  "block.minecraft.banner.globe.pink": "粉红色云汐星",
+  "block.minecraft.banner.globe.purple": "紫色云汐星",
+  "block.minecraft.banner.globe.red": "红色云汐星",
+  "block.minecraft.banner.globe.white": "白色云汐星",
+  "block.minecraft.banner.globe.yellow": "黄色云汐星",
+  "flat_world_preset.minecraft.overworld": "云汐星",
+  "item.minecraft.globe_banner_pattern.new": "云汐星旗帜图案"
+}

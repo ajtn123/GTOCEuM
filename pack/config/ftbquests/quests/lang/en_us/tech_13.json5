@@ -81,7 +81,7 @@
   ],
   "quest.0000000000AD1010.title": "Launch!",
   "quest.0000000000AD1010.quest_desc": [
-    "Place the silo on a planet and load 64 modules. On Earth a launch takes ten seconds at 31,457,280 EU/t and 512 CWU/t.",
+    "Place the silo on a planet and load 64 modules. A launch from Pelara takes ten seconds at 31,457,280 EU/t and 512 CWU/t.",
     "It is the most expensive machine so far, with 64 UXV circuits, 128 UIV emitters and 32 Atomic Archives. Research takes 256 interstellar points. Scan a module and 11,796,478 CWU remain."
   ],
   "quest.0000000000AD1011.quest_desc": [

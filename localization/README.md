@@ -6,6 +6,7 @@ Write the game's texts in the YAML files here. Scripts convert them into the fil
 | --- | --- | --- |
 | `mit/<language>/quests/<chapter>.yaml` | The quests | `pack/config/ftbquests/quests/lang/<language>/<chapter>.json5` |
 | `mit/<language>/core.yaml` | Names, tooltips and messages of GTOCEuM's own features | `gtoceum_core/<language>.json`, together with the names in `gto/<language>/names.json` |
+| `mit/<language>/planet_names.yaml` | [Planet names](#planet-names) for the pack, grouped by the mod that supplies each text | `planet_names/<namespace>/lang/<language>.json` |
 | `gto/<language>/core.yaml` | Texts with GTOCore's wording, also where GTOCEuM changed it | The same file |
 | `gto/<language>/tooltips.yaml` | Lines of GTOCore's machine tooltips that GTOCEuM changed or leaves out | `gtoceum_tooltips/<language>.json`, together with GTOCore's other lines |
 | `mit/<language>/mods/<mod ID>.yaml` | Texts that GTOCEuM adds to a [mod in `mods/`](#mods-in-mods) | `src/localization/<mod ID>/<language>.json` in that mod |
@@ -26,6 +27,16 @@ Only new content needs `./dev.ps1 port-names`, which reads GTOCore's names from 
 The scripts write English and Simplified Chinese. To add another language to Core, add a JSON file named for its Minecraft language code, such as `gtoceum_core/ja_jp.json`.
 
 `check-tools` also finds keys in core's code without a text, Chinese in an English text, texts whose languages have different values or numbers, a bare `%` beside a value, which would show the whole text as code, and [wordings](#terms) that the pack does not use.
+
+### Planet names
+
+Use the [star chart](../docs/core/space.md#star-chart) for player-facing names. Keep the original IDs in
+commands, dimension data, resource paths and translation keys. The forked mods keep their standalone names.
+
+In `planet_names.yaml`, put each key under the namespace of the language file that supplies it.
+Several mods supply `dimension.minecraft.overworld`. Give every copy the same text because Minecraft
+loads a separate stack of resources for each namespace. Core puts these files in its built-in Stellaris
+pack. The build also uses the English names for Pelara and Lunea in Stellaris's wiki and SD card data.
 
 ### Mods in `mods/`
 

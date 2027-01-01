@@ -23,12 +23,12 @@ Fifteen tech chapters with 441 quests follow this pack's own recipes from flint 
 | [Tech II](../../pack/config/ftbquests/quests/chapters/tech_2.json5) | LV | 20 | The first electric machines, the Electric Blast Furnace and aluminium |
 | [Tech III](../../pack/config/ftbquests/quests/chapters/tech_3.json5) | MV | 29 | Silicon wafers, polyethylene, the Ancient Reactor, the first ME network and stainless steel |
 | [Tech IV](../../pack/config/ftbquests/quests/chapters/tech_4.json5) | HV | 28 | The cleanroom, large multiblocks, titanium, ME autocrafting and wireless access |
-| [Tech V](../../pack/config/ftbquests/quests/chapters/tech_5.json5) | EV | 32 | The first rocket, Earth orbit, the Moon, Mars, Mercury and Venus, the platinum metals and the first research |
-| [Tech VI](../../pack/config/ftbquests/quests/chapters/tech_6.json5) | IV | 29 | The assembly line and its research, naquadah, larger machines and Ceres |
-| [Tech VII](../../pack/config/ftbquests/quests/chapters/tech_7.json5) | LuV | 24 | The first fusion reactor, crystal processors, data orbs, lasers, Io and Ganymede |
-| [Tech VIII](../../pack/config/ftbquests/quests/chapters/tech_8.json5) | ZPM | 29 | The Research Data Center, special ceramics, wetware, Enceladus, Titan, Pluto and Saturn Ring |
-| [Tech IX](../../pack/config/ftbquests/quests/chapters/tech_9.json5) | UV | 30 | Nanites, fibers, circuits by the line, Glacio, Solar Surface, the Space Station and the Space Elevator |
-| [Tech X](../../pack/config/ftbquests/quests/chapters/tech_10.json5) | UHV | 34 | Elevator modules, Barnarda C, bioware, optical processors and the fourth fusion reactor |
+| [Tech V](../../pack/config/ftbquests/quests/chapters/tech_5.json5) | EV | 32 | The first rocket, Pelara Orbit, Lunea, Ravia, Ardis and Vespera, the platinum metals and the first research |
+| [Tech VI](../../pack/config/ftbquests/quests/chapters/tech_6.json5) | IV | 29 | The assembly line and its research, naquadah, larger machines and Lithen |
+| [Tech VII](../../pack/config/ftbquests/quests/chapters/tech_7.json5) | LuV | 24 | The first fusion reactor, crystal processors, data orbs, lasers, Pyren and Neris |
+| [Tech VIII](../../pack/config/ftbquests/quests/chapters/tech_8.json5) | ZPM | 29 | The Research Data Center, special ceramics, wetware, Nivelle, Ambrin, Noxara and the Rings of Velis |
+| [Tech IX](../../pack/config/ftbquests/quests/chapters/tech_9.json5) | UV | 30 | Nanites, fibers, circuits by the line, Glacio, Lumen Surface, the Space Station and the Space Elevator |
+| [Tech X](../../pack/config/ftbquests/quests/chapters/tech_10.json5) | UHV | 34 | Elevator modules, Viridia, bioware, optical processors and the fourth fusion reactor |
 | [Tech XI](../../pack/config/ftbquests/quests/chapters/tech_11.json5) | UEV | 24 | The Stellar Forge, optical computers, antimatter and the Hyper Reactor |
 | [Tech XII](../../pack/config/ftbquests/quests/chapters/tech_12.json5) | UIV | 33 | Bedrock, exotic processors, planet drilling and the first Dyson swarm module |
 | [Tech XIII](../../pack/config/ftbquests/quests/chapters/tech_13.json5) | UXV | 34 | The Dyson sphere, space probes, cosmic processors and Starmetal |
@@ -88,7 +88,7 @@ Tech and magic prerequisites follow the recipes. If a quest cannot be done witho
 
 [Mineralogy](../../pack/config/ftbquests/quests/chapters/mineralogy.json5) is a field guide and a collection for the team. It never gates technology or magic. The book opens at the field notebook. The ten method entries below it cover indicators, ore bodies, prospecting, Blacklight, washing, sampling, surveying, open pits, density maps and satellite leads. The first two use reading checkmarks. The others check equipment, so handling a tool is enough to complete its entry.
 
-There is one quest for each of the 407 entries in the [mineral catalog](../core/ores.md#mineral-catalog). Mineralogy contributes 217 materials, including its 213 additional specimens, Fluorite, Wolframite, Phosphorite and Moon Cheese. GregTech supplies 148 entries and Core supplies 42. Ore hosts and gem grades share a single quest. Any player can record a sample for the team without consuming it.
+There is one quest for each of the 407 entries in the [mineral catalog](../core/ores.md#mineral-catalog). Mineralogy contributes 217 materials, including its 213 additional specimens, Fluorite, Wolframite, Phosphorite and Lunea Cheese. GregTech supplies 148 entries and Core supplies 42. Ore hosts and gem grades share a single quest. Any player can record a sample for the team without consuming it.
 
 | Frame | Samples | Completion |
 | --- | ---: | --- |

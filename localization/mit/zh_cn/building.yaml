@@ -7,7 +7,7 @@ block.gtoceum_core.chromatic_glass_pane: 虹彩玻璃窗格
 block.gtoceum_core.basalt_bricks: 玄武岩砖
 block.gtoceum_core.cracked_basalt_bricks: 裂纹玄武岩砖
 block.gtoceum_core.mossy_basalt_bricks: 生苔的玄武岩砖
-block.gtoceum_core.mars_red_stone_bricks: 火星红岩砖
+block.gtoceum_core.mars_red_stone_bricks: 赤原星红岩砖
 
 _templates:
   building_forms:
@@ -439,13 +439,13 @@ _templates:
     magnesite: 菱镁矿
     gloom_sculk: 幽暗幽匿
     potent_sculk: 强效幽匿
-    lunar: 月木
-    lunar_rock: 月球岩
-    moon_stone: 月岩
-    moon_cobblestone: 月球圆石
-    polished_moon_stone: 磨制月岩
-    moon_stone_bricks: 月岩砖
-    moon_cracked_stone_bricks: 裂纹月岩砖
+    lunar: 汐月木
+    lunar_rock: 汐月岩块
+    moon_stone: 汐月岩
+    moon_cobblestone: 汐月圆石
+    polished_moon_stone: 磨制汐月岩
+    moon_stone_bricks: 汐月岩砖
+    moon_cracked_stone_bricks: 裂纹汐月岩砖
     desh: 戴斯
     raw_desh: 粗戴斯
     desh_plating: 戴斯镀板
@@ -454,31 +454,31 @@ _templates:
     titanium_plating: 钛镀板
     novite: 诺瓦矿
     raw_novite: 粗诺瓦矿
-    moon_deepslate: 月球深板岩
-    mars_stone: 火星岩
-    mars_red_canyon_stone: 火星红峡谷岩
-    mars_red_cliff_stone: 火星红崖岩
-    mars_weathered_stone: 火星风化岩
-    mars_regolith: 火星表土
-    mars_regolith_bricks: 火星表土砖
+    moon_deepslate: 汐月深板岩
+    mars_stone: 赤原星岩
+    mars_red_canyon_stone: 赤原星红峡谷岩
+    mars_red_cliff_stone: 赤原星红崖岩
+    mars_weathered_stone: 赤原星风化岩
+    mars_regolith: 赤原星表土
+    mars_regolith_bricks: 赤原星表土砖
     ash_stone: 灰烬岩
     casus_astrum_stone: 坠星岩
     dark_cobblestone: 暗色圆石
     astrum_vitreus: 星璃
     meteorite: 陨铁石
-    ceres_stone: 谷神星岩石
-    enceladus_stone: 土卫二岩石
-    ganymede_stone: 木卫三岩石
+    ceres_stone: 岩屿星岩石
+    enceladus_stone: 雪泉岩石
+    ganymede_stone: 冰澜岩石
     glacio_stone: 霜原星岩石
-    io_stone: 木卫一岩石
-    mercury_stone: 水星岩石
+    io_stone: 熔潮岩石
+    mercury_stone: 灼岩星岩石
     permafrost: 永冻土
-    pluto_stone: 冥王星岩石
-    saturn_ring_stone: 土星环岩石
+    pluto_stone: 暮雪星岩石
+    saturn_ring_stone: 绫光星环岩石
     sky_stone: 天穹石
-    titan_stone: 土卫六岩石
-    venus_sandstone: 金星砂岩
-    venus_stone: 金星岩石
+    titan_stone: 雾珀岩石
+    venus_sandstone: 烟霞星砂岩
+    venus_stone: 烟霞星岩石
     metamorphic_desert_stone: 变质沙漠石头
     metamorphic_desert_cobblestone: 变质沙漠圆石
     metamorphic_desert_bricks: 变质沙漠石砖
@@ -1520,8 +1520,8 @@ _templates:
     zirconium_diboride: 二硼化锆
     bamboo_wood: 六面竹块
     stripped_bamboo_wood: 六面去皮竹块
-    mars_red_stone_bricks: 火星红岩砖
-    mars_cobblestone: 火星圆石
+    mars_red_stone_bricks: 赤原星红岩砖
+    mars_cobblestone: 赤原星圆石
     bifrost_wood: 六面树皮彩虹桥木
     black_iridescent_wood: 六面树皮黑色虹彩木
     blue_iridescent_wood: 六面树皮蓝色虹彩木
@@ -1575,7 +1575,7 @@ _templates:
     brown_terracotta_bricks: 棕色陶瓦砖
     calcite_bricks: 方解石砖
     casus_astrum_stone_bricks: 坠星岩砖
-    ceres_stone_bricks: 谷神星岩石砖
+    ceres_stone_bricks: 岩屿星岩石砖
     cherry_mosaic: 樱花木马赛克
     chimestone_bricks: 鸣音石砖
     chiseled_ae2_sky_stone_block: 雕纹陨石
@@ -1594,7 +1594,7 @@ _templates:
     chiseled_fluix_block: 雕纹福鲁伊克斯块
     chiseled_gloomstone: 雕纹幽暗石
     chiseled_granite: 雕纹花岗岩
-    chiseled_mars_stone: 雕纹火星岩
+    chiseled_mars_stone: 雕纹赤原星岩
     chiseled_mud_bricks: 雕纹泥砖
     chiseled_obsidian: 雕纹黑曜石
     chiseled_packed_ice: 雕纹浮冰
@@ -1612,7 +1612,7 @@ _templates:
     cobbled_dripstone: 滴水石圆石
     cobbled_end_stone: 末地石圆石
     cobbled_granite: 花岗岩圆石
-    cobbled_moon_deepslate: 月球深板岩圆石
+    cobbled_moon_deepslate: 汐月深板岩圆石
     cobbled_tuff: 凝灰岩圆石
     cracked_ae2_sky_stone_brick: 裂纹陨石砖
     cracked_ae2_sky_stone_small_brick: 裂纹陨石砖块
@@ -1627,7 +1627,7 @@ _templates:
     cracked_brown_terracotta_bricks: 裂纹棕色陶瓦砖
     cracked_calcite_bricks: 裂纹方解石砖
     cracked_casus_astrum_stone_bricks: 裂纹坠星岩砖
-    cracked_ceres_stone_bricks: 裂纹谷神星岩石砖
+    cracked_ceres_stone_bricks: 裂纹岩屿星岩石砖
     cracked_certus_quartz_bricks: 裂纹赛特斯石英砖
     cracked_chimestone_bricks: 裂纹鸣音石砖
     cracked_coke_oven_bricks: 裂纹焦炉砖块
@@ -1641,13 +1641,13 @@ _templates:
     cracked_echolith_brick: 裂纹回声石砖
     cracked_elementium_quartz_bricks: 裂纹源质石英砖
     cracked_elf_quartz_bricks: 裂纹精灵石英砖
-    cracked_enceladus_stone_bricks: 裂纹土卫二岩石砖
+    cracked_enceladus_stone_bricks: 裂纹雪泉岩石砖
     cracked_end_stone_bricks: 裂纹末地石砖
     cracked_far_orbits_sky_stone_bricks: 裂纹天穹石砖
     cracked_firebricks: 裂纹耐火砖块
     cracked_fluix_bricks: 裂纹福鲁伊克斯砖
     cracked_gaia_quartz_bricks: 裂纹盖亚石英砖
-    cracked_ganymede_stone_bricks: 裂纹木卫三岩石砖
+    cracked_ganymede_stone_bricks: 裂纹冰澜岩石砖
     cracked_gilded_sourcestone_large_bricks: 裂纹镀金魔源石：大砖块
     cracked_gilded_sourcestone_small_bricks: 裂纹镀金魔源石：小砖块
     cracked_glacio_stone_bricks: 裂纹霜原星岩石砖
@@ -1656,17 +1656,17 @@ _templates:
     cracked_gray_terracotta_bricks: 裂纹灰色陶瓦砖
     cracked_green_terracotta_bricks: 裂纹绿色陶瓦砖
     cracked_ice_bricks: 裂纹冰砖
-    cracked_io_stone_bricks: 裂纹木卫一岩石砖
+    cracked_io_stone_bricks: 裂纹熔潮岩石砖
     cracked_lavender_quartz_bricks: 裂纹熏香石英砖
     cracked_light_blue_terracotta_bricks: 裂纹淡蓝色陶瓦砖
     cracked_light_gray_terracotta_bricks: 裂纹淡灰色陶瓦砖
     cracked_lime_terracotta_bricks: 裂纹黄绿色陶瓦砖
     cracked_magenta_terracotta_bricks: 裂纹品红色陶瓦砖
     cracked_mana_quartz_bricks: 裂纹魔力石英砖
-    cracked_mars_red_stone_bricks: 裂纹火星红岩砖
-    cracked_mars_regolith_bricks: 裂纹火星表土砖
-    cracked_mars_stone_bricks: 裂纹火星岩砖
-    cracked_mercury_stone_bricks: 裂纹水星岩石砖
+    cracked_mars_red_stone_bricks: 裂纹赤原星红岩砖
+    cracked_mars_regolith_bricks: 裂纹赤原星表土砖
+    cracked_mars_stone_bricks: 裂纹赤原星岩砖
+    cracked_mercury_stone_bricks: 裂纹灼岩星岩石砖
     cracked_metamorphic_desert_bricks: 裂纹变质沙漠石砖
     cracked_metamorphic_forest_bricks: 裂纹变质森林石砖
     cracked_metamorphic_fungal_bricks: 裂纹变质菌丝石砖
@@ -1675,13 +1675,13 @@ _templates:
     cracked_metamorphic_plains_bricks: 裂纹变质平原石砖
     cracked_metamorphic_swamp_bricks: 裂纹变质沼泽石砖
     cracked_metamorphic_taiga_bricks: 裂纹变质雪原石砖
-    cracked_moon_deepslate_bricks: 裂纹月球深板岩砖
+    cracked_moon_deepslate_bricks: 裂纹汐月深板岩砖
     cracked_mud_bricks: 裂纹泥砖
     cracked_obsidian_bricks: 裂纹黑曜石砖
     cracked_orange_terracotta_bricks: 裂纹橙色陶瓦砖
     cracked_packed_ice_bricks: 裂纹浮冰砖
     cracked_pink_terracotta_bricks: 裂纹粉红色陶瓦砖
-    cracked_pluto_stone_bricks: 裂纹冥王星岩石砖
+    cracked_pluto_stone_bricks: 裂纹暮雪星岩石砖
     cracked_polished_ae2_sky_stone_brick: 裂纹磨制陨石砖
     cracked_polished_ae2_sky_stone_small_brick: 裂纹磨制陨石砖块
     cracked_polished_amethyst_bricks: 裂纹磨制紫水晶砖
@@ -1696,7 +1696,7 @@ _templates:
     cracked_polished_brown_terracotta_bricks: 裂纹磨制棕色陶瓦砖
     cracked_polished_calcite_bricks: 裂纹磨制方解石砖
     cracked_polished_casus_astrum_stone_bricks: 裂纹磨制坠星岩砖
-    cracked_polished_ceres_stone_bricks: 裂纹磨制谷神星岩石砖
+    cracked_polished_ceres_stone_bricks: 裂纹磨制岩屿星岩石砖
     cracked_polished_certus_quartz_bricks: 裂纹磨制赛特斯石英砖
     cracked_polished_chimestone_bricks: 裂纹磨制鸣音石砖
     cracked_polished_coke_oven_bricks: 裂纹磨制焦炉砖块
@@ -1712,13 +1712,13 @@ _templates:
     cracked_polished_echolith_brick: 裂纹磨制回声石砖
     cracked_polished_elementium_quartz_bricks: 裂纹磨制源质石英砖
     cracked_polished_elf_quartz_bricks: 裂纹磨制精灵石英砖
-    cracked_polished_enceladus_stone_bricks: 裂纹磨制土卫二岩石砖
+    cracked_polished_enceladus_stone_bricks: 裂纹磨制雪泉岩石砖
     cracked_polished_end_stone_bricks: 裂纹磨制末地石砖
     cracked_polished_far_orbits_sky_stone_bricks: 裂纹磨制天穹石砖
     cracked_polished_firebricks: 裂纹磨制耐火砖块
     cracked_polished_fluix_bricks: 裂纹磨制福鲁伊克斯砖
     cracked_polished_gaia_quartz_bricks: 裂纹磨制盖亚石英砖
-    cracked_polished_ganymede_stone_bricks: 裂纹磨制木卫三岩石砖
+    cracked_polished_ganymede_stone_bricks: 裂纹磨制冰澜岩石砖
     cracked_polished_gilded_sourcestone_large_bricks: 裂纹磨制镀金魔源石：大砖块
     cracked_polished_gilded_sourcestone_small_bricks: 裂纹磨制镀金魔源石：小砖块
     cracked_polished_glacio_stone_bricks: 裂纹磨制霜原星岩石砖
@@ -1727,7 +1727,7 @@ _templates:
     cracked_polished_gray_terracotta_bricks: 裂纹磨制灰色陶瓦砖
     cracked_polished_green_terracotta_bricks: 裂纹磨制绿色陶瓦砖
     cracked_polished_ice_bricks: 裂纹磨制冰砖
-    cracked_polished_io_stone_bricks: 裂纹磨制木卫一岩石砖
+    cracked_polished_io_stone_bricks: 裂纹磨制熔潮岩石砖
     cracked_polished_lavender_quartz_bricks: 裂纹磨制熏香石英砖
     cracked_polished_light_blue_terracotta_bricks: 裂纹磨制淡蓝色陶瓦砖
     cracked_polished_light_concrete_bricks: 裂纹磨制淡色混凝土砖
@@ -1737,10 +1737,10 @@ _templates:
     cracked_polished_magenta_terracotta_bricks: 裂纹磨制品红色陶瓦砖
     cracked_polished_mana_quartz_bricks: 裂纹磨制魔力石英砖
     cracked_polished_marble_bricks: 裂纹磨制大理岩砖
-    cracked_polished_mars_red_stone_bricks: 裂纹磨制火星红岩砖
-    cracked_polished_mars_regolith_bricks: 裂纹磨制火星表土砖
-    cracked_polished_mars_stone_bricks: 裂纹磨制火星岩砖
-    cracked_polished_mercury_stone_bricks: 裂纹磨制水星岩石砖
+    cracked_polished_mars_red_stone_bricks: 裂纹磨制赤原星红岩砖
+    cracked_polished_mars_regolith_bricks: 裂纹磨制赤原星表土砖
+    cracked_polished_mars_stone_bricks: 裂纹磨制赤原星岩砖
+    cracked_polished_mercury_stone_bricks: 裂纹磨制灼岩星岩石砖
     cracked_polished_metamorphic_desert_bricks: 裂纹磨制变质沙漠石砖
     cracked_polished_metamorphic_forest_bricks: 裂纹磨制变质森林石砖
     cracked_polished_metamorphic_fungal_bricks: 裂纹磨制变质菌丝石砖
@@ -1749,15 +1749,15 @@ _templates:
     cracked_polished_metamorphic_plains_bricks: 裂纹磨制变质平原石砖
     cracked_polished_metamorphic_swamp_bricks: 裂纹磨制变质沼泽石砖
     cracked_polished_metamorphic_taiga_bricks: 裂纹磨制变质雪原石砖
-    cracked_polished_moon_deepslate_bricks: 裂纹磨制月球深板岩砖
-    cracked_polished_moon_stone_bricks: 裂纹磨制月岩砖
+    cracked_polished_moon_deepslate_bricks: 裂纹磨制汐月深板岩砖
+    cracked_polished_moon_stone_bricks: 裂纹磨制汐月岩砖
     cracked_polished_mud_bricks: 裂纹磨制泥砖
     cracked_polished_nether_bricks: 裂纹磨制下界砖块
     cracked_polished_obsidian_bricks: 裂纹磨制黑曜石砖
     cracked_polished_orange_terracotta_bricks: 裂纹磨制橙色陶瓦砖
     cracked_polished_packed_ice_bricks: 裂纹磨制浮冰砖
     cracked_polished_pink_terracotta_bricks: 裂纹磨制粉红色陶瓦砖
-    cracked_polished_pluto_stone_bricks: 裂纹磨制冥王星岩石砖
+    cracked_polished_pluto_stone_bricks: 裂纹磨制暮雪星岩石砖
     cracked_polished_prismarine_bricks: 裂纹磨制海晶石砖
     cracked_polished_purple_terracotta_bricks: 裂纹磨制紫色陶瓦砖
     cracked_polished_purpur_bricks: 裂纹磨制紫珀砖
@@ -1769,7 +1769,7 @@ _templates:
     cracked_polished_resin_bricks: 裂纹磨制树脂砖块
     cracked_polished_resonant_gneiss_brick: 裂纹磨制共鸣片麻岩砖
     cracked_polished_sandstone_bricks: 裂纹磨制砂岩砖
-    cracked_polished_saturn_ring_stone_bricks: 裂纹磨制土星环岩石砖
+    cracked_polished_saturn_ring_stone_bricks: 裂纹磨制绫光星环岩石砖
     cracked_polished_sculk_stone_bricks: 裂纹磨制幽匿岩砖
     cracked_polished_shimmer_quartz_bricks: 裂纹磨制微光石英砖
     cracked_polished_shimmerrock_bricks: 裂纹磨制微光石砖
@@ -1789,10 +1789,10 @@ _templates:
     cracked_polished_stone_bricks: 裂纹磨制石砖
     cracked_polished_sunny_quartz_bricks: 裂纹磨制金黄石英砖
     cracked_polished_terracotta_bricks: 裂纹磨制陶瓦砖
-    cracked_polished_titan_stone_bricks: 裂纹磨制土卫六岩石砖
+    cracked_polished_titan_stone_bricks: 裂纹磨制雾珀岩石砖
     cracked_polished_tuff_bricks: 裂纹磨制凝灰岩砖
-    cracked_polished_venus_sandstone_bricks: 裂纹磨制金星砂岩砖
-    cracked_polished_venus_stone_bricks: 裂纹磨制金星岩石砖
+    cracked_polished_venus_sandstone_bricks: 裂纹磨制烟霞星砂岩砖
+    cracked_polished_venus_stone_bricks: 裂纹磨制烟霞星岩石砖
     cracked_polished_white_terracotta_bricks: 裂纹磨制白色陶瓦砖
     cracked_polished_yellow_terracotta_bricks: 裂纹磨制黄色陶瓦砖
     cracked_prismarine_bricks: 裂纹海晶石砖
@@ -1805,7 +1805,7 @@ _templates:
     cracked_resin_bricks: 裂纹树脂砖块
     cracked_resonant_gneiss_brick: 裂纹共鸣片麻岩砖
     cracked_sandstone_bricks: 裂纹砂岩砖
-    cracked_saturn_ring_stone_bricks: 裂纹土星环岩石砖
+    cracked_saturn_ring_stone_bricks: 裂纹绫光星环岩石砖
     cracked_sculk_stone_bricks: 裂纹幽匿岩砖
     cracked_shimmer_quartz_bricks: 裂纹微光石英砖
     cracked_shimmerrock_bricks: 裂纹微光石砖
@@ -1829,10 +1829,10 @@ _templates:
     cracked_square_red_granite_bricks: 裂纹红花岗岩方形砖
     cracked_sunny_quartz_bricks: 裂纹金黄石英砖
     cracked_terracotta_bricks: 裂纹陶瓦砖
-    cracked_titan_stone_bricks: 裂纹土卫六岩石砖
+    cracked_titan_stone_bricks: 裂纹雾珀岩石砖
     cracked_tuff_bricks: 裂纹凝灰岩砖
-    cracked_venus_sandstone_bricks: 裂纹金星砂岩砖
-    cracked_venus_stone_bricks: 裂纹金星岩石砖
+    cracked_venus_sandstone_bricks: 裂纹烟霞星砂岩砖
+    cracked_venus_stone_bricks: 裂纹烟霞星岩石砖
     cracked_white_terracotta_bricks: 裂纹白色陶瓦砖
     cracked_yellow_terracotta_bricks: 裂纹黄色陶瓦砖
     crimson_mosaic: 绯红木马赛克
@@ -1845,7 +1845,7 @@ _templates:
     cut_blaze_quartz: 切制烈焰石英块
     cut_calcite: 切制方解石
     cut_casus_astrum_stone: 切制坠星岩
-    cut_ceres_stone: 切制谷神星岩石
+    cut_ceres_stone: 切制岩屿星岩石
     cut_chimestone: 切制鸣音石
     cut_corporea_block: 切制多媒体块
     cut_dark_concrete: 切制深色混凝土
@@ -1858,23 +1858,23 @@ _templates:
     cut_echolith: 切制回声石
     cut_elementium_quartz_block: 切制源质石英块
     cut_elf_quartz: 切制精灵石英块
-    cut_enceladus_stone: 切制土卫二岩石
+    cut_enceladus_stone: 切制雪泉岩石
     cut_end_stone: 切制末地石
     cut_far_orbits_sky_stone: 切制天穹石
     cut_fluix_block: 切制福鲁伊克斯块
     cut_gaia_quartz_block: 切制盖亚石英块
-    cut_ganymede_stone: 切制木卫三岩石
+    cut_ganymede_stone: 切制冰澜岩石
     cut_glacio_stone: 切制霜原星岩石
     cut_gloomstone: 切制幽暗石
     cut_granite: 切制花岗岩
-    cut_io_stone: 切制木卫一岩石
+    cut_io_stone: 切制熔潮岩石
     cut_lavender_quartz: 切制熏香石英块
     cut_light_concrete: 切制淡色混凝土
     cut_livingrock: 切制活石
     cut_mana_quartz: 切制魔力石英块
     cut_marble: 切制大理岩
-    cut_mars_stone: 切制火星岩
-    cut_mercury_stone: 切制水星岩石
+    cut_mars_stone: 切制赤原星岩
+    cut_mercury_stone: 切制灼岩星岩石
     cut_metamorphic_desert_stone: 切制变质沙漠石
     cut_metamorphic_forest_stone: 切制变质森林石
     cut_metamorphic_fungal_stone: 切制变质菌丝石
@@ -1883,13 +1883,13 @@ _templates:
     cut_metamorphic_plains_stone: 切制变质平原石
     cut_metamorphic_swamp_stone: 切制变质沼泽石
     cut_metamorphic_taiga_stone: 切制变质雪原石
-    cut_moon_deepslate: 切制月球深板岩
-    cut_moon_stone: 切制月岩
+    cut_moon_deepslate: 切制汐月深板岩
+    cut_moon_stone: 切制汐月岩
     cut_netherrack: 切制下界岩
     cut_obsidian: 切制黑曜石
     cut_packed_ice: 切制浮冰
     cut_packed_mud: 切制泥坯
-    cut_pluto_stone: 切制冥王星岩石
+    cut_pluto_stone: 切制暮雪星岩石
     cut_prismarine: 切制海晶石
     cut_purpur: 切制紫珀块
     cut_quartz: 切制石英块
@@ -1897,7 +1897,7 @@ _templates:
     cut_red_quartz: 切制红色石英块
     cut_resin: 切制树脂块
     cut_resonant_gneiss: 切制共鸣片麻岩
-    cut_saturn_ring_stone: 切制土星环岩石
+    cut_saturn_ring_stone: 切制绫光星环岩石
     cut_sculkstone: 切制幽匿岩
     cut_shimmer_quartz: 切制微光石英块
     cut_shimmerrock: 切制微光石
@@ -1906,10 +1906,10 @@ _templates:
     cut_sourcestone: 切制魔源石
     cut_stone: 切制石头
     cut_sunny_quartz: 切制金黄石英块
-    cut_titan_stone: 切制土卫六岩石
+    cut_titan_stone: 切制雾珀岩石
     cut_tuff: 切制凝灰岩
-    cut_venus_sandstone: 切制金星砂岩
-    cut_venus_stone: 切制金星岩石
+    cut_venus_sandstone: 切制烟霞星砂岩
+    cut_venus_stone: 切制烟霞星岩石
     cyan_iridescent_mosaic: 青色虹彩木马赛克
     cyan_terracotta_bricks: 青色陶瓦砖
     dark_oak_mosaic: 深色橡木马赛克
@@ -1920,12 +1920,12 @@ _templates:
     dry_mosaic: 干枯木马赛克
     echo_mosaic: 回响木马赛克
     elf_quartz_bricks: 精灵石英砖
-    enceladus_stone_bricks: 土卫二岩石砖
+    enceladus_stone_bricks: 雪泉岩石砖
     exposed_polished_copper: 斑驳的磨制铜块
     exposed_smooth_copper: 斑驳的平滑铜块
     far_orbits_sky_stone_bricks: 天穹石砖
     fluix_bricks: 福鲁伊克斯砖
-    ganymede_stone_bricks: 木卫三岩石砖
+    ganymede_stone_bricks: 冰澜岩石砖
     glacio_stone_bricks: 霜原星岩石砖
     glazed_terracotta: 原色带釉陶瓦
     gloom_sculk_pack_mosaic: 幽暗幽匿木马赛克
@@ -1939,7 +1939,7 @@ _templates:
     ice_bricks: 冰砖
     infernal_mosaic: 狱火木马赛克
     infused_mosaic: 灌注木马赛克
-    io_stone_bricks: 木卫一岩石砖
+    io_stone_bricks: 熔潮岩石砖
     jungle_mosaic: 丛林木马赛克
     lavender_quartz_bricks: 熏香石英砖
     light_blue_iridescent_mosaic: 淡蓝色虹彩木马赛克
@@ -1949,14 +1949,14 @@ _templates:
     lime_iridescent_mosaic: 黄绿色虹彩木马赛克
     lime_terracotta_bricks: 黄绿色陶瓦砖
     livingwood_mosaic: 活木马赛克
-    lunar_mosaic: 月木马赛克
+    lunar_mosaic: 汐月木马赛克
     magenta_iridescent_mosaic: 品红色虹彩木马赛克
     magenta_terracotta_bricks: 品红色陶瓦砖
     mana_quartz_bricks: 魔力石英砖
     mangrove_mosaic: 红树木马赛克
-    mars_stone_bricks: 火星岩砖
-    mercury_stone_bricks: 水星岩石砖
-    moon_deepslate_bricks: 月球深板岩砖
+    mars_stone_bricks: 赤原星岩砖
+    mercury_stone_bricks: 灼岩星岩石砖
+    moon_deepslate_bricks: 汐月深板岩砖
     mossy_ae2_sky_stone_brick: 生苔的陨石砖
     mossy_ae2_sky_stone_small_brick: 生苔的陨石砖块
     mossy_amethyst_bricks: 生苔的紫水晶砖
@@ -1970,7 +1970,7 @@ _templates:
     mossy_brown_terracotta_bricks: 生苔的棕色陶瓦砖
     mossy_calcite_bricks: 生苔的方解石砖
     mossy_casus_astrum_stone_bricks: 生苔的坠星岩砖
-    mossy_ceres_stone_bricks: 生苔的谷神星岩石砖
+    mossy_ceres_stone_bricks: 生苔的岩屿星岩石砖
     mossy_certus_quartz_bricks: 生苔的赛特斯石英砖
     mossy_chimestone_bricks: 生苔的鸣音石砖
     mossy_cobbled_andesite: 生苔的安山岩圆石
@@ -1995,13 +1995,13 @@ _templates:
     mossy_echolith_brick: 生苔的回声石砖
     mossy_elementium_quartz_bricks: 生苔的源质石英砖
     mossy_elf_quartz_bricks: 生苔的精灵石英砖
-    mossy_enceladus_stone_bricks: 生苔的土卫二岩石砖
+    mossy_enceladus_stone_bricks: 生苔的雪泉岩石砖
     mossy_end_stone_bricks: 生苔的末地石砖
     mossy_far_orbits_sky_stone_bricks: 生苔的天穹石砖
     mossy_firebricks: 生苔的耐火砖块
     mossy_fluix_bricks: 生苔的福鲁伊克斯砖
     mossy_gaia_quartz_bricks: 生苔的盖亚石英砖
-    mossy_ganymede_stone_bricks: 生苔的木卫三岩石砖
+    mossy_ganymede_stone_bricks: 生苔的冰澜岩石砖
     mossy_gilded_sourcestone_large_bricks: 生苔的镀金魔源石：大砖块
     mossy_gilded_sourcestone_small_bricks: 生苔的镀金魔源石：小砖块
     mossy_glacio_stone_bricks: 生苔的霜原星岩石砖
@@ -2010,17 +2010,17 @@ _templates:
     mossy_gray_terracotta_bricks: 生苔的灰色陶瓦砖
     mossy_green_terracotta_bricks: 生苔的绿色陶瓦砖
     mossy_ice_bricks: 生苔的冰砖
-    mossy_io_stone_bricks: 生苔的木卫一岩石砖
+    mossy_io_stone_bricks: 生苔的熔潮岩石砖
     mossy_lavender_quartz_bricks: 生苔的熏香石英砖
     mossy_light_blue_terracotta_bricks: 生苔的淡蓝色陶瓦砖
     mossy_light_gray_terracotta_bricks: 生苔的淡灰色陶瓦砖
     mossy_lime_terracotta_bricks: 生苔的黄绿色陶瓦砖
     mossy_magenta_terracotta_bricks: 生苔的品红色陶瓦砖
     mossy_mana_quartz_bricks: 生苔的魔力石英砖
-    mossy_mars_red_stone_bricks: 生苔的火星红岩砖
-    mossy_mars_regolith_bricks: 生苔的火星表土砖
-    mossy_mars_stone_bricks: 生苔的火星岩砖
-    mossy_mercury_stone_bricks: 生苔的水星岩石砖
+    mossy_mars_red_stone_bricks: 生苔的赤原星红岩砖
+    mossy_mars_regolith_bricks: 生苔的赤原星表土砖
+    mossy_mars_stone_bricks: 生苔的赤原星岩砖
+    mossy_mercury_stone_bricks: 生苔的灼岩星岩石砖
     mossy_metamorphic_desert_bricks: 生苔的变质沙漠石砖
     mossy_metamorphic_forest_bricks: 生苔的变质森林石砖
     mossy_metamorphic_fungal_bricks: 生苔的变质菌丝石砖
@@ -2029,15 +2029,15 @@ _templates:
     mossy_metamorphic_plains_bricks: 生苔的变质平原石砖
     mossy_metamorphic_swamp_bricks: 生苔的变质沼泽石砖
     mossy_metamorphic_taiga_bricks: 生苔的变质雪原石砖
-    mossy_moon_deepslate_bricks: 生苔的月球深板岩砖
-    mossy_moon_stone_bricks: 生苔的月岩砖
+    mossy_moon_deepslate_bricks: 生苔的汐月深板岩砖
+    mossy_moon_stone_bricks: 生苔的汐月岩砖
     mossy_mud_bricks: 生苔的泥砖
     mossy_nether_bricks: 生苔的下界砖块
     mossy_obsidian_bricks: 生苔的黑曜石砖
     mossy_orange_terracotta_bricks: 生苔的橙色陶瓦砖
     mossy_packed_ice_bricks: 生苔的浮冰砖
     mossy_pink_terracotta_bricks: 生苔的粉红色陶瓦砖
-    mossy_pluto_stone_bricks: 生苔的冥王星岩石砖
+    mossy_pluto_stone_bricks: 生苔的暮雪星岩石砖
     mossy_polished_ae2_sky_stone_brick: 生苔的磨制陨石砖
     mossy_polished_ae2_sky_stone_small_brick: 生苔的磨制陨石砖块
     mossy_polished_amethyst_bricks: 生苔的磨制紫水晶砖
@@ -2053,7 +2053,7 @@ _templates:
     mossy_polished_brown_terracotta_bricks: 生苔的磨制棕色陶瓦砖
     mossy_polished_calcite_bricks: 生苔的磨制方解石砖
     mossy_polished_casus_astrum_stone_bricks: 生苔的磨制坠星岩砖
-    mossy_polished_ceres_stone_bricks: 生苔的磨制谷神星岩石砖
+    mossy_polished_ceres_stone_bricks: 生苔的磨制岩屿星岩石砖
     mossy_polished_certus_quartz_bricks: 生苔的磨制赛特斯石英砖
     mossy_polished_chimestone_bricks: 生苔的磨制鸣音石砖
     mossy_polished_coke_oven_bricks: 生苔的磨制焦炉砖块
@@ -2069,13 +2069,13 @@ _templates:
     mossy_polished_echolith_brick: 生苔的磨制回声石砖
     mossy_polished_elementium_quartz_bricks: 生苔的磨制源质石英砖
     mossy_polished_elf_quartz_bricks: 生苔的磨制精灵石英砖
-    mossy_polished_enceladus_stone_bricks: 生苔的磨制土卫二岩石砖
+    mossy_polished_enceladus_stone_bricks: 生苔的磨制雪泉岩石砖
     mossy_polished_end_stone_bricks: 生苔的磨制末地石砖
     mossy_polished_far_orbits_sky_stone_bricks: 生苔的磨制天穹石砖
     mossy_polished_firebricks: 生苔的磨制耐火砖块
     mossy_polished_fluix_bricks: 生苔的磨制福鲁伊克斯砖
     mossy_polished_gaia_quartz_bricks: 生苔的磨制盖亚石英砖
-    mossy_polished_ganymede_stone_bricks: 生苔的磨制木卫三岩石砖
+    mossy_polished_ganymede_stone_bricks: 生苔的磨制冰澜岩石砖
     mossy_polished_gilded_sourcestone_large_bricks: 生苔的磨制镀金魔源石：大砖块
     mossy_polished_gilded_sourcestone_small_bricks: 生苔的磨制镀金魔源石：小砖块
     mossy_polished_glacio_stone_bricks: 生苔的磨制霜原星岩石砖
@@ -2084,7 +2084,7 @@ _templates:
     mossy_polished_gray_terracotta_bricks: 生苔的磨制灰色陶瓦砖
     mossy_polished_green_terracotta_bricks: 生苔的磨制绿色陶瓦砖
     mossy_polished_ice_bricks: 生苔的磨制冰砖
-    mossy_polished_io_stone_bricks: 生苔的磨制木卫一岩石砖
+    mossy_polished_io_stone_bricks: 生苔的磨制熔潮岩石砖
     mossy_polished_lavender_quartz_bricks: 生苔的磨制熏香石英砖
     mossy_polished_light_blue_terracotta_bricks: 生苔的磨制淡蓝色陶瓦砖
     mossy_polished_light_concrete_bricks: 生苔的磨制淡色混凝土砖
@@ -2094,10 +2094,10 @@ _templates:
     mossy_polished_magenta_terracotta_bricks: 生苔的磨制品红色陶瓦砖
     mossy_polished_mana_quartz_bricks: 生苔的磨制魔力石英砖
     mossy_polished_marble_bricks: 生苔的磨制大理岩砖
-    mossy_polished_mars_red_stone_bricks: 生苔的磨制火星红岩砖
-    mossy_polished_mars_regolith_bricks: 生苔的磨制火星表土砖
-    mossy_polished_mars_stone_bricks: 生苔的磨制火星岩砖
-    mossy_polished_mercury_stone_bricks: 生苔的磨制水星岩石砖
+    mossy_polished_mars_red_stone_bricks: 生苔的磨制赤原星红岩砖
+    mossy_polished_mars_regolith_bricks: 生苔的磨制赤原星表土砖
+    mossy_polished_mars_stone_bricks: 生苔的磨制赤原星岩砖
+    mossy_polished_mercury_stone_bricks: 生苔的磨制灼岩星岩石砖
     mossy_polished_metamorphic_desert_bricks: 生苔的磨制变质沙漠石砖
     mossy_polished_metamorphic_forest_bricks: 生苔的磨制变质森林石砖
     mossy_polished_metamorphic_fungal_bricks: 生苔的磨制变质菌丝石砖
@@ -2106,15 +2106,15 @@ _templates:
     mossy_polished_metamorphic_plains_bricks: 生苔的磨制变质平原石砖
     mossy_polished_metamorphic_swamp_bricks: 生苔的磨制变质沼泽石砖
     mossy_polished_metamorphic_taiga_bricks: 生苔的磨制变质雪原石砖
-    mossy_polished_moon_deepslate_bricks: 生苔的磨制月球深板岩砖
-    mossy_polished_moon_stone_bricks: 生苔的磨制月岩砖
+    mossy_polished_moon_deepslate_bricks: 生苔的磨制汐月深板岩砖
+    mossy_polished_moon_stone_bricks: 生苔的磨制汐月岩砖
     mossy_polished_mud_bricks: 生苔的磨制泥砖
     mossy_polished_nether_bricks: 生苔的磨制下界砖块
     mossy_polished_obsidian_bricks: 生苔的磨制黑曜石砖
     mossy_polished_orange_terracotta_bricks: 生苔的磨制橙色陶瓦砖
     mossy_polished_packed_ice_bricks: 生苔的磨制浮冰砖
     mossy_polished_pink_terracotta_bricks: 生苔的磨制粉红色陶瓦砖
-    mossy_polished_pluto_stone_bricks: 生苔的磨制冥王星岩石砖
+    mossy_polished_pluto_stone_bricks: 生苔的磨制暮雪星岩石砖
     mossy_polished_prismarine_bricks: 生苔的磨制海晶石砖
     mossy_polished_purple_terracotta_bricks: 生苔的磨制紫色陶瓦砖
     mossy_polished_purpur_bricks: 生苔的磨制紫珀砖
@@ -2126,7 +2126,7 @@ _templates:
     mossy_polished_resin_bricks: 生苔的磨制树脂砖块
     mossy_polished_resonant_gneiss_brick: 生苔的磨制共鸣片麻岩砖
     mossy_polished_sandstone_bricks: 生苔的磨制砂岩砖
-    mossy_polished_saturn_ring_stone_bricks: 生苔的磨制土星环岩石砖
+    mossy_polished_saturn_ring_stone_bricks: 生苔的磨制绫光星环岩石砖
     mossy_polished_sculk_stone_bricks: 生苔的磨制幽匿岩砖
     mossy_polished_shimmer_quartz_bricks: 生苔的磨制微光石英砖
     mossy_polished_shimmerrock_bricks: 生苔的磨制微光石砖
@@ -2146,10 +2146,10 @@ _templates:
     mossy_polished_stone_bricks: 生苔的磨制石砖
     mossy_polished_sunny_quartz_bricks: 生苔的磨制金黄石英砖
     mossy_polished_terracotta_bricks: 生苔的磨制陶瓦砖
-    mossy_polished_titan_stone_bricks: 生苔的磨制土卫六岩石砖
+    mossy_polished_titan_stone_bricks: 生苔的磨制雾珀岩石砖
     mossy_polished_tuff_bricks: 生苔的磨制凝灰岩砖
-    mossy_polished_venus_sandstone_bricks: 生苔的磨制金星砂岩砖
-    mossy_polished_venus_stone_bricks: 生苔的磨制金星岩石砖
+    mossy_polished_venus_sandstone_bricks: 生苔的磨制烟霞星砂岩砖
+    mossy_polished_venus_stone_bricks: 生苔的磨制烟霞星岩石砖
     mossy_polished_white_terracotta_bricks: 生苔的磨制白色陶瓦砖
     mossy_polished_yellow_terracotta_bricks: 生苔的磨制黄色陶瓦砖
     mossy_prismarine_bricks: 生苔的海晶石砖
@@ -2162,7 +2162,7 @@ _templates:
     mossy_resin_bricks: 生苔的树脂砖块
     mossy_resonant_gneiss_brick: 生苔的共鸣片麻岩砖
     mossy_sandstone_bricks: 生苔的砂岩砖
-    mossy_saturn_ring_stone_bricks: 生苔的土星环岩石砖
+    mossy_saturn_ring_stone_bricks: 生苔的绫光星环岩石砖
     mossy_sculk_stone_bricks: 生苔的幽匿岩砖
     mossy_shimmer_quartz_bricks: 生苔的微光石英砖
     mossy_shimmerrock_bricks: 生苔的微光石砖
@@ -2186,10 +2186,10 @@ _templates:
     mossy_square_red_granite_bricks: 生苔的红花岗岩方形砖
     mossy_sunny_quartz_bricks: 生苔的金黄石英砖
     mossy_terracotta_bricks: 生苔的陶瓦砖
-    mossy_titan_stone_bricks: 生苔的土卫六岩石砖
+    mossy_titan_stone_bricks: 生苔的雾珀岩石砖
     mossy_tuff_bricks: 生苔的凝灰岩砖
-    mossy_venus_sandstone_bricks: 生苔的金星砂岩砖
-    mossy_venus_stone_bricks: 生苔的金星岩石砖
+    mossy_venus_sandstone_bricks: 生苔的烟霞星砂岩砖
+    mossy_venus_stone_bricks: 生苔的烟霞星岩石砖
     mossy_white_terracotta_bricks: 生苔的白色陶瓦砖
     mossy_yellow_terracotta_bricks: 生苔的黄色陶瓦砖
     mutated_mosaic: 变异木马赛克
@@ -2202,7 +2202,7 @@ _templates:
     pale_oak_mosaic: 苍白橡木马赛克
     pink_iridescent_mosaic: 粉红色虹彩木马赛克
     pink_terracotta_bricks: 粉红色陶瓦砖
-    pluto_stone_bricks: 冥王星岩石砖
+    pluto_stone_bricks: 暮雪星岩石砖
     polished_ae2_sky_stone_block: 磨制陨石
     polished_ae2_sky_stone_brick: 磨制陨石砖
     polished_ae2_sky_stone_small_brick: 磨制陨石砖块
@@ -2223,8 +2223,8 @@ _templates:
     polished_calcite_bricks: 磨制方解石砖
     polished_casus_astrum_stone: 磨制坠星岩
     polished_casus_astrum_stone_bricks: 磨制坠星岩砖
-    polished_ceres_stone: 磨制谷神星岩石
-    polished_ceres_stone_bricks: 磨制谷神星岩石砖
+    polished_ceres_stone: 磨制岩屿星岩石
+    polished_ceres_stone_bricks: 磨制岩屿星岩石砖
     polished_certus_quartz_block: 磨制赛特斯石英块
     polished_certus_quartz_bricks: 磨制赛特斯石英砖
     polished_chimestone_bricks: 磨制鸣音石砖
@@ -2247,8 +2247,8 @@ _templates:
     polished_elementium_quartz_bricks: 磨制源质石英砖
     polished_elf_quartz: 磨制精灵石英块
     polished_elf_quartz_bricks: 磨制精灵石英砖
-    polished_enceladus_stone: 磨制土卫二岩石
-    polished_enceladus_stone_bricks: 磨制土卫二岩石砖
+    polished_enceladus_stone: 磨制雪泉岩石
+    polished_enceladus_stone_bricks: 磨制雪泉岩石砖
     polished_end_stone: 磨制末地石
     polished_end_stone_bricks: 磨制末地石砖
     polished_far_orbits_sky_stone: 磨制天穹石
@@ -2258,8 +2258,8 @@ _templates:
     polished_fluix_bricks: 磨制福鲁伊克斯砖
     polished_gaia_quartz_block: 磨制盖亚石英块
     polished_gaia_quartz_bricks: 磨制盖亚石英砖
-    polished_ganymede_stone: 磨制木卫三岩石
-    polished_ganymede_stone_bricks: 磨制木卫三岩石砖
+    polished_ganymede_stone: 磨制冰澜岩石
+    polished_ganymede_stone_bricks: 磨制冰澜岩石砖
     polished_gilded_sourcestone_large_bricks: 磨制镀金魔源石：大砖块
     polished_gilded_sourcestone_small_bricks: 磨制镀金魔源石：小砖块
     polished_glacio_stone: 磨制霜原星岩石
@@ -2270,8 +2270,8 @@ _templates:
     polished_gray_terracotta_bricks: 磨制灰色陶瓦砖
     polished_green_terracotta_bricks: 磨制绿色陶瓦砖
     polished_ice_bricks: 磨制冰砖
-    polished_io_stone: 磨制木卫一岩石
-    polished_io_stone_bricks: 磨制木卫一岩石砖
+    polished_io_stone: 磨制熔潮岩石
+    polished_io_stone_bricks: 磨制熔潮岩石砖
     polished_lavender_quartz: 磨制熏香石英块
     polished_lavender_quartz_bricks: 磨制熏香石英砖
     polished_light_blue_terracotta_bricks: 磨制淡蓝色陶瓦砖
@@ -2283,12 +2283,12 @@ _templates:
     polished_mana_quartz: 磨制魔力石英块
     polished_mana_quartz_bricks: 磨制魔力石英砖
     polished_marble_bricks: 磨制大理岩砖
-    polished_mars_red_stone_bricks: 磨制火星红岩砖
-    polished_mars_regolith_bricks: 磨制火星表土砖
-    polished_mars_stone: 磨制火星岩
-    polished_mars_stone_bricks: 磨制火星岩砖
-    polished_mercury_stone: 磨制水星岩石
-    polished_mercury_stone_bricks: 磨制水星岩石砖
+    polished_mars_red_stone_bricks: 磨制赤原星红岩砖
+    polished_mars_regolith_bricks: 磨制赤原星表土砖
+    polished_mars_stone: 磨制赤原星岩
+    polished_mars_stone_bricks: 磨制赤原星岩砖
+    polished_mercury_stone: 磨制灼岩星岩石
+    polished_mercury_stone_bricks: 磨制灼岩星岩石砖
     polished_metamorphic_desert_bricks: 磨制变质沙漠石砖
     polished_metamorphic_desert_stone: 磨制变质沙漠石
     polished_metamorphic_forest_bricks: 磨制变质森林石砖
@@ -2305,9 +2305,9 @@ _templates:
     polished_metamorphic_swamp_stone: 磨制变质沼泽石
     polished_metamorphic_taiga_bricks: 磨制变质雪原石砖
     polished_metamorphic_taiga_stone: 磨制变质雪原石
-    polished_moon_deepslate: 磨制月球深板岩
-    polished_moon_deepslate_bricks: 磨制月球深板岩砖
-    polished_moon_stone_bricks: 磨制月岩砖
+    polished_moon_deepslate: 磨制汐月深板岩
+    polished_moon_deepslate_bricks: 磨制汐月深板岩砖
+    polished_moon_stone_bricks: 磨制汐月岩砖
     polished_mud_bricks: 磨制泥砖
     polished_nether_bricks: 磨制下界砖块
     polished_netherrack: 磨制下界岩
@@ -2317,8 +2317,8 @@ _templates:
     polished_packed_ice_bricks: 磨制浮冰砖
     polished_packed_mud: 磨制泥坯
     polished_pink_terracotta_bricks: 磨制粉红色陶瓦砖
-    polished_pluto_stone: 磨制冥王星岩石
-    polished_pluto_stone_bricks: 磨制冥王星岩石砖
+    polished_pluto_stone: 磨制暮雪星岩石
+    polished_pluto_stone_bricks: 磨制暮雪星岩石砖
     polished_prismarine: 磨制海晶石
     polished_prismarine_bricks: 磨制海晶石砖
     polished_purple_terracotta_bricks: 磨制紫色陶瓦砖
@@ -2337,8 +2337,8 @@ _templates:
     polished_resonant_gneiss_brick: 磨制共鸣片麻岩砖
     polished_sandstone: 磨制砂岩
     polished_sandstone_bricks: 磨制砂岩砖
-    polished_saturn_ring_stone: 磨制土星环岩石
-    polished_saturn_ring_stone_bricks: 磨制土星环岩石砖
+    polished_saturn_ring_stone: 磨制绫光星环岩石
+    polished_saturn_ring_stone_bricks: 磨制绫光星环岩石砖
     polished_sculk_stone_bricks: 磨制幽匿岩砖
     polished_sculkstone: 磨制幽匿岩
     polished_shimmer_quartz: 磨制微光石英块
@@ -2364,13 +2364,13 @@ _templates:
     polished_sunny_quartz: 磨制金黄石英块
     polished_sunny_quartz_bricks: 磨制金黄石英砖
     polished_terracotta_bricks: 磨制陶瓦砖
-    polished_titan_stone: 磨制土卫六岩石
-    polished_titan_stone_bricks: 磨制土卫六岩石砖
+    polished_titan_stone: 磨制雾珀岩石
+    polished_titan_stone_bricks: 磨制雾珀岩石砖
     polished_tuff_bricks: 磨制凝灰岩砖
-    polished_venus_sandstone: 磨制金星砂岩
-    polished_venus_sandstone_bricks: 磨制金星砂岩砖
-    polished_venus_stone: 磨制金星岩石
-    polished_venus_stone_bricks: 磨制金星岩石砖
+    polished_venus_sandstone: 磨制烟霞星砂岩
+    polished_venus_sandstone_bricks: 磨制烟霞星砂岩砖
+    polished_venus_stone: 磨制烟霞星岩石
+    polished_venus_stone_bricks: 磨制烟霞星岩石砖
     polished_white_terracotta_bricks: 磨制白色陶瓦砖
     polished_yellow_terracotta_bricks: 磨制黄色陶瓦砖
     purple_iridescent_mosaic: 紫色虹彩木马赛克
@@ -2382,7 +2382,7 @@ _templates:
     red_terracotta_bricks: 红色陶瓦砖
     rubber_mosaic: 橡胶木马赛克
     sandstone_bricks: 砂岩砖
-    saturn_ring_stone_bricks: 土星环岩石砖
+    saturn_ring_stone_bricks: 绫光星环岩石砖
     scorched_mosaic: 焦灼木马赛克
     sculk_mosaic: 幽匿木马赛克
     sealing_mosaic: 封印木马赛克
@@ -2397,7 +2397,7 @@ _templates:
     smooth_blaze_quartz: 平滑烈焰石英块
     smooth_calcite: 平滑方解石
     smooth_casus_astrum_stone: 平滑坠星岩
-    smooth_ceres_stone: 平滑谷神星岩石
+    smooth_ceres_stone: 平滑岩屿星岩石
     smooth_chimestone: 平滑鸣音石
     smooth_copper: 平滑铜块
     smooth_corporea_block: 平滑多媒体块
@@ -2412,22 +2412,22 @@ _templates:
     smooth_echolith: 平滑回声石
     smooth_elf_quartz: 平滑精灵石英块
     smooth_emerald: 平滑绿宝石块
-    smooth_enceladus_stone: 平滑土卫二岩石
+    smooth_enceladus_stone: 平滑雪泉岩石
     smooth_end_stone: 平滑末地石
     smooth_far_orbits_sky_stone: 平滑天穹石
-    smooth_ganymede_stone: 平滑木卫三岩石
+    smooth_ganymede_stone: 平滑冰澜岩石
     smooth_glacio_stone: 平滑霜原星岩石
     smooth_gloomstone: 平滑幽暗石
     smooth_gold: 平滑金块
     smooth_granite: 平滑花岗岩
-    smooth_io_stone: 平滑木卫一岩石
+    smooth_io_stone: 平滑熔潮岩石
     smooth_iron: 平滑铁块
     smooth_lapis: 平滑青金石块
     smooth_lavender_quartz: 平滑熏香石英块
     smooth_livingrock: 平滑活石
     smooth_mana_quartz: 平滑魔力石英块
-    smooth_mars_stone: 平滑火星岩
-    smooth_mercury_stone: 平滑水星岩石
+    smooth_mars_stone: 平滑赤原星岩
+    smooth_mercury_stone: 平滑灼岩星岩石
     smooth_metamorphic_desert_stone: 平滑变质沙漠石
     smooth_metamorphic_forest_stone: 平滑变质森林石
     smooth_metamorphic_fungal_stone: 平滑变质菌丝石
@@ -2436,19 +2436,19 @@ _templates:
     smooth_metamorphic_plains_stone: 平滑变质平原石
     smooth_metamorphic_swamp_stone: 平滑变质沼泽石
     smooth_metamorphic_taiga_stone: 平滑变质雪原石
-    smooth_moon_stone: 平滑月岩
+    smooth_moon_stone: 平滑汐月岩
     smooth_netherite: 平滑下界合金块
     smooth_netherrack: 平滑下界岩
     smooth_novite_block: 平滑诺瓦矿块
     smooth_obsidian: 平滑黑曜石
     smooth_packed_mud: 平滑泥坯
-    smooth_pluto_stone: 平滑冥王星岩石
+    smooth_pluto_stone: 平滑暮雪星岩石
     smooth_prismarine: 平滑海晶石
     smooth_purpur: 平滑紫珀块
     smooth_red_quartz: 平滑红色石英块
     smooth_resin: 平滑树脂块
     smooth_resonant_gneiss: 平滑共鸣片麻岩
-    smooth_saturn_ring_stone: 平滑土星环岩石
+    smooth_saturn_ring_stone: 平滑绫光星环岩石
     smooth_sculkstone: 平滑幽匿岩
     smooth_shimmer_quartz: 平滑微光石英块
     smooth_shimmerrock: 平滑微光石
@@ -2456,11 +2456,11 @@ _templates:
     smooth_soulchalk: 平滑灵魂白垩岩
     smooth_stone_bricks: 平滑石砖
     smooth_sunny_quartz: 平滑金黄石英块
-    smooth_titan_stone: 平滑土卫六岩石
+    smooth_titan_stone: 平滑雾珀岩石
     smooth_titanium_block: 平滑钛块
     smooth_tuff: 平滑凝灰岩
-    smooth_venus_sandstone: 平滑金星砂岩
-    smooth_venus_stone: 平滑金星岩石
+    smooth_venus_sandstone: 平滑烟霞星砂岩
+    smooth_venus_stone: 平滑烟霞星岩石
     snow_bricks: 雪砖
     spruce_mosaic: 云杉木马赛克
     stripped_bifrost_log: 去皮彩虹桥木原木
@@ -2518,10 +2518,10 @@ _templates:
     sunny_quartz_bricks: 金黄石英砖
     terracotta_bricks: 陶瓦砖
     thunderous_mosaic: 雷鸣木马赛克
-    titan_stone_bricks: 土卫六岩石砖
+    titan_stone_bricks: 雾珀岩石砖
     treated_wood_mosaic: 防腐木马赛克
-    venus_sandstone_bricks: 金星砂岩砖
-    venus_stone_bricks: 金星岩石砖
+    venus_sandstone_bricks: 烟霞星砂岩砖
+    venus_stone_bricks: 烟霞星岩石砖
     vivid_mosaic: 鲜艳木马赛克
     warped_mosaic: 诡异木马赛克
     waxed_exposed_polished_copper: 涂蜡的斑驳磨制铜块

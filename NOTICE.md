@@ -16,6 +16,7 @@ The header of the file says it. A file without one follows this table. All other
 | `core/src/main/resources/assets/minecraft/atlases/blocks.json` and `items.json` | MIT, original atlas entries for chromatic glass by GTOCEuM |
 | `core/src/main/resources/data/gtoceum_core/game/` | MIT |
 | `core/src/main/resources/space/stellaris/data/stellaris/planets/mars.json` | MIT, by [Stellaris](#stellaris) |
+| Stellaris names and journal entries in `localization/mit/*/planet_names.yaml`, wiki and SD card text packaged by `core/gradle/dependencies.gradle` | MIT, adapted from [Stellaris](#stellaris) |
 | `localization/gto/`, `localization/gtoceum_core/`, `localization/gtoceum_tooltips/` | GTO's wording from GTOCore and `localization/gto/` is under both of GTO's licenses, GTOCEuM's own from `localization/mit/` is MIT |
 | `core/gradlew`, `core/gradlew.bat`, `core/gradle/wrapper/` | Apache-2.0, by Gradle |
 | `mods/*`, `resources/pastoral-compat/` | Each has its own license and notice |
@@ -71,4 +72,4 @@ GTOCore does mark its code from Ender IO, SuperFactoryManager, Apotheosis, Just 
 
 ## Stellaris
 
-`mars.json` replaces the same file of [Stellaris](https://github.com/st0x0ef/stellaris-2.0) 2.0.12 and leaves out its module requirement. Copyright (c) 2026 st0x0ef, MIT License, with the same terms as GTOCEuM's.
+`mars.json` replaces the same file of [Stellaris](https://github.com/st0x0ef/stellaris-2.0) 2.0.12 and leaves out its module requirement. The built-in pack adapts the same release's names, wiki pages and SD card entries to the star chart. Copyright (c) 2026 st0x0ef, MIT License, with the same terms as GTOCEuM's.

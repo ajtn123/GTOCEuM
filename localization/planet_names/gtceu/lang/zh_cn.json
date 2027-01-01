@@ -1,0 +1,11 @@
+{
+  "block.gtceu.overworld_marker": "云汐星",
+  "dimension.minecraft.overworld": "云汐星",
+  "gtceu.machine.fusion_reactor.zpm.tooltip": "一轮红日落在云汐星",
+  "gtceu.machine.uev_gas_collector.tooltip": "§7根据所在维度采集流明星系中的不同气体",
+  "gtceu.machine.uhv_gas_collector.tooltip": "§7根据所在维度采集流明星系中的不同气体",
+  "gtceu.machine.uiv_gas_collector.tooltip": "§7根据所在维度采集流明星系中的不同气体",
+  "gtceu.machine.uv_gas_collector.tooltip": "§7根据所在维度采集流明星系中的不同气体",
+  "gtceu.machine.uxv_gas_collector.tooltip": "§7根据所在维度采集流明星系中的不同气体",
+  "gtceu.tooltip.creation_tick": "§7生成于云汐星的第 %d§7 刻"
+}

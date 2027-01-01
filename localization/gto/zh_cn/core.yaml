@@ -408,8 +408,8 @@ gtoceum_core:
     field_generator: 提前获得 HV 力场发生器
     sell_energy: 出售相当于 %s 1 A 电流 %s 分钟的能量
     buy_energy: 购入相当于 %s 1 A 电流 %s 分钟的能量
-    moon: 你的队伍已发现月球
-    moon_missing: 你的队伍需要先发现月球
+    moon: 你的队伍已发现汐月
+    moon_missing: 你的队伍需要先发现汐月
     once: 每个钱包仅限一次
     once_used: 已使用
     limited: 游戏时间 %2$s 分钟内限 %1$s 次，剩余 %3$s 次
@@ -835,10 +835,10 @@ gtoceum_core:
   flotation:
     repeat: 多线程重复配方：%s
   galaxy:
-    barnarda: 巴纳德星系
+    barnarda: 风栖星系
     none: 未知星系
-    proxima_centauri: 比邻星系
-    solar: 太阳系
+    proxima_centauri: 凝辉星系
+    solar: 流明星系
   gui:
     program:
       follow: 跟随控制器模式
@@ -1212,28 +1212,31 @@ item:
     affix_canvas: 词缀画布
     affix_essence: 词缀精粹
     enchantment_essence: 附魔精粹
-    barnarda_c_data_chip: 巴纳德C数据芯片
+    barnarda_c_data_chip: 青野星数据芯片
     cell_component_16m: 16M ME 存储组件
     cell_component_1m: 1M ME 存储组件
     cell_component_256m: 256M ME 存储组件
     cell_component_4m: 4M ME 存储组件
     cell_component_64m: 64M ME 存储组件
-    ceres_data_chip: 谷神星数据芯片
-    enceladus_data_chip: 土卫二数据芯片
+    ceres_data_chip: 岩屿星数据芯片
+    enceladus_data_chip: 雪泉数据芯片
     ev_4a_wireless_energy_receive_cover: EV 4A ME 能源接收器
     ev_wireless_energy_receive_cover: EV 1A ME 能源接收器
-    ganymede_data_chip: 木卫三数据芯片
+    ganymede_data_chip: 冰澜数据芯片
     glacio_data_chip: 霜原星数据芯片
     hv_4a_wireless_energy_receive_cover: HV 4A ME 能源接收器
     hv_wireless_energy_receive_cover: HV 1A ME 能源接收器
-    io_data_chip: 木卫一数据芯片
+    io_data_chip: 熔潮数据芯片
     iv_4a_wireless_energy_receive_cover: IV 4A ME 能源接收器
     iv_wireless_energy_receive_cover: IV 1A ME 能源接收器
     luv_4a_wireless_energy_receive_cover: LuV 4A ME 能源接收器
     luv_wireless_energy_receive_cover: LuV 1A ME 能源接收器
     lv_4a_wireless_energy_receive_cover: LV 4A ME 能源接收器
     lv_wireless_energy_receive_cover: LV 1A ME 能源接收器
-    mars_data_chip: 火星数据芯片
+    martian_raptor_liver: 赤原星迅猛龙肝脏
+    mercury_magma_monster_excitation_gland: 灼岩星岩浆怪激发腺体
+    pygroskin: 烟霞星猪灵皮肤组织
+    mars_data_chip: 赤原星数据芯片
     max_4a_wireless_energy_receive_cover: MAX 4A ME 能源接收器
     max_wireless_energy_receive_cover: MAX 1A ME 能源接收器
     me_interface_ii_part: ME 接口 II（线缆部件）
@@ -1253,20 +1256,20 @@ item:
     me_pattern_content_sort_machine: ME 样板内容访问终端
     me_2in1_terminal: ME 2合1终端
     me_disk: ME 存储磁盘
-    mercury_data_chip: 水星数据芯片
-    moon_data_chip: 月球数据芯片
+    mercury_data_chip: 灼岩星数据芯片
+    moon_data_chip: 汐月数据芯片
     mv_4a_wireless_energy_receive_cover: MV 4A ME 能源接收器
     mv_wireless_energy_receive_cover: MV 1A ME 能源接收器
     opv_4a_wireless_energy_receive_cover: OpV 4A ME 能源接收器
     opv_wireless_energy_receive_cover: OpV 1A ME 能源接收器
     pattern_wildcard: ME 样板通配符
     planet_data_chip: 空白星球数据芯片
-    pluto_data_chip: 冥王星数据芯片
-    saturn_ring_data_chip: 土星环数据芯片
-    solar_surface_data_chip: 太阳表面数据芯片
+    pluto_data_chip: 暮雪星数据芯片
+    saturn_ring_data_chip: 绫光星环数据芯片
+    solar_surface_data_chip: 流明表面数据芯片
     me_wireless_machine_configurator: ME无线机器配置器
     tesseract_target_marker: 超立方体目标标记器
-    titan_data_chip: 土卫六数据芯片
+    titan_data_chip: 雾珀数据芯片
     uev_4a_wireless_energy_receive_cover: UEV 4A ME 能源接收器
     uev_wireless_energy_receive_cover: UEV 1A ME 能源接收器
     uhv_4a_wireless_energy_receive_cover: UHV 4A ME 能源接收器
@@ -1277,7 +1280,7 @@ item:
     uv_wireless_energy_receive_cover: UV 1A ME 能源接收器
     uxv_4a_wireless_energy_receive_cover: UXV 4A ME 能源接收器
     uxv_wireless_energy_receive_cover: UXV 1A ME 能源接收器
-    venus_data_chip: 金星数据芯片
+    venus_data_chip: 烟霞星数据芯片
     wireless_facility_terminal: 无线 ME 设施管理终端
     zpm_4a_wireless_energy_receive_cover: ZPM 4A ME 能源接收器
     zpm_wireless_energy_receive_cover: ZPM 1A ME 能源接收器
@@ -1602,6 +1605,15 @@ recipe_type:
     neutron_compressor: 中子态素压缩
 tag_prefix:
   gtoceum_core:
+    ceres_stone: 岩屿星%s矿石
+    enceladus_stone: 雪泉%s矿石
+    ganymede_stone: 冰澜%s矿石
+    io_stone: 熔潮%s矿石
+    mars_stone: 赤原星%s矿石
+    mercury_stone: 灼岩星%s矿石
+    pluto_stone: 暮雪星%s矿石
+    titan_stone: 雾珀%s矿石
+    venus_stone: 烟霞星%s矿石
     glacio_stone: 霜原星%s矿石
-    moon_stone: 月球%s矿石
+    moon_stone: 汐月%s矿石
     contaminable_nanites: 污染的%s纳米蜂群

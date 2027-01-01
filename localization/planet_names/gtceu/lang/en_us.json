@@ -1,0 +1,11 @@
+{
+  "block.gtceu.overworld_marker": "Pelara",
+  "dimension.minecraft.overworld": "Pelara",
+  "gtceu.machine.fusion_reactor.zpm.tooltip": "A SUN ON PELARA",
+  "gtceu.machine.uev_gas_collector.tooltip": "§7Collects different gases in the Lumen System depending on the dimension",
+  "gtceu.machine.uhv_gas_collector.tooltip": "§7Collects different gases in the Lumen System depending on the dimension",
+  "gtceu.machine.uiv_gas_collector.tooltip": "§7Collects different gases in the Lumen System depending on the dimension",
+  "gtceu.machine.uv_gas_collector.tooltip": "§7Collects different gases in the Lumen System depending on the dimension",
+  "gtceu.machine.uxv_gas_collector.tooltip": "§7Collects different gases in the Lumen System depending on the dimension",
+  "gtceu.tooltip.creation_tick": "§7Created on Pelara at tick %d"
+}

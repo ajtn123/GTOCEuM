@@ -83,6 +83,10 @@ tasks.named('processResources', ProcessResources) {
             into "assets/${namespace}/lang"
         }
     }
+    from('../localization/planet_names') {
+        include '*/lang/*.json'
+        into 'space/stellaris/assets'
+    }
 }
 
 tasks.named('jar', Jar) {

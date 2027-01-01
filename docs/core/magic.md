@@ -86,7 +86,7 @@ A compact Manasteel structure with a heat hatch, buses, hatches and a Mana Input
 - **Elements:** crystal dusts turn into each other at 400 K on circuits 21 to 28 and into elemental gas at 650 K, or twice as much with better solvent at 800 K.
 - **Others:** Final Purifier, Wilden Essence, Blaze Rods, Herbs at 1,200 K and Eyes of Ender.
 
-**Crystals** come from two dikes in the Overworld between Y −60 and 20, marked by Perditio Crystals on the surface, and from Alfheim.
+**Crystals** come from two dikes on Pelara between Y −60 and 20, marked by Perditio Crystals on the surface, and from Alfheim.
 
 **Lenses:** GregTech's Lathe turns plates of Managlass, Alfglass and Bifrost into lenses.
 

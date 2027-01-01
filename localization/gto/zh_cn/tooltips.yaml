@@ -594,7 +594,7 @@ gtoceum_tooltips:
     4: 公式：4^(电压等级 - 1)
   planetary_gas_collector:
     1: 用于收集行星的大气（效率非常惊人）
-    2: 在地球的空间站中，可收集主世界、下界和末地的气体
+    2: 在云汐星轨道建造空间站，即可采集这颗行星、下界和末地的气体
     3: 在其他行星的空间站中，可收集该行星特有的大气气体
   plasma_condenser:
     2: 耗时乘数：1 / 1.1^玻璃等级
@@ -668,9 +668,11 @@ gtoceum_tooltips:
     13: 开启总线隔离的输入总线只使用各自内部的武器
     14: 安装输出仓后输出经验
   solar_storm_aggregation_reactor:
-    1: 只能在太阳表面工作
+    1: 只能在流明表面工作
     2: 只能在太阳风暴期间运行
     3:
+  space_3d_printer:
+    1: GTO 的工程师发现，在空间站的微重力环境下进行 3D 打印，省去了在云汐星上必需的支撑结构
   space_elevator:
     2: 最多可安装 12 个拓展模块
     3: 提升电压等级可缩短模块耗时
@@ -869,6 +871,7 @@ gtoceum_tooltips:
     magnetic_energy_reaction_furnace:
       4: 产生臭氧气息，如同雨后雷暴般清新而危险
     mantle_crusher:
+      1: 这台机器借云汐星的地幔之力粉碎一切
       4: 碎岩机模式：需要在输入仓中放入对应流体
     mass_generator:
       1: GTO 寰宇集团最近盛行物理学教育，很多员工把爱因斯坦作为自己的偶像
@@ -894,6 +897,7 @@ gtoceum_tooltips:
       5: 物质炼金术的巅峰之作，重新定义材料科学的边界
     molten_core:
       3: 超导线圈产生足以熔化时空的磁场，约束热核反应
+      6: 等离子体模式下的温度可超过流明表面温度
     nanites_integrated_processing_center:
       1: 纳米蜂群技术革命，让传统化工产线成为过去式
       5: 零浪费、零污染、零误差，完美制造的终极答案
@@ -917,6 +921,7 @@ gtoceum_tooltips:
       4: 原子核在中子旋涡中被强行激发，产生常规物理条件下不可能的反应
       5: 实时量子监控系统确保旋涡稳定，防止中子逃逸造成维度侵蚀
     neutronium_wire_cutting:
+      3: 连中子星物质都能轻松切开，云汐星上的材料更像黄油一样柔软
       6: 从此分割变得如同光线般精准
     nyarlathoteps_tentacle:
       3: GTO寰宇集团的终极造物——超越制造的制造
@@ -960,7 +965,9 @@ gtoceum_tooltips:
     rare_earth_centrifugal:
       2: 虽然效率有限，但为稀土工业奠定了重要基础
     road_of_heaven:
+      4: 碳纳米管缆绳比钻石更坚韧，一直延伸到云汐星赤道上空的静止轨道
       5: 等离子推进无人机以亚光速穿梭于小行星带采集稀有矿物
+      6: 让云汐星的文明遍及流明星系的每个角落
     sintering_furnace:
       1: 作为陶瓷生产中的核心设备，
       2: GTO集团设计人员为这台烧结炉奋战了无数日夜
@@ -977,7 +984,7 @@ gtoceum_tooltips:
       3: 物质筛选的智能革命
     space_elevator:
       1: GTO的工程师们仰望星空几十年，终于把通往宇宙的天梯变成了现实
-      2: 这座巨塔刺破云层，用碳纳米管缆绳把地球和太空紧紧连接在一起
+      2: 这座巨塔穿过云层，用碳纳米管缆绳将云汐星的地表与太空相连
       4: 现在采矿无人机可以沿着电梯直上云霄，源源不断地运回宇宙深处的矿产了
       5: 人类终于踏出了征服星辰的第一步，而GTO就是这历史时刻的见证者
     space_station:
@@ -990,6 +997,8 @@ gtoceum_tooltips:
       4: 透过玻璃，机器内有些许闪烁，似乎看到了来自薛定谔的猫的目光
     star_ultimate_material_forge_factory:
       5: 工业生产达到创世神的领域
+    super_blast_smelter:
+      2: 等离子线圈甚至比云汐星的地核还热
     superconducting_magnetic_presser:
       5: “この腕で、未来を打ち抜く”
     swarm_core:

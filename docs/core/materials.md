@@ -54,13 +54,13 @@ used 51 item IDs. The removed IDs have no registry aliases or migration rules.
 | Raw Elementium and its storage block | `masterfulbotany` | Core binds both GT8 prefixes to Masterful Botany. Botania still supplies the refined forms. |
 | Raw titanium, its block, ingot, nugget and storage block | `gtceu` | Stellaris suppliers refer to the GT8 entries. The Stellaris ore blocks remain distinct. |
 | Silicon and silicon block | `gtceu:silicon_ingot` and `gtceu:silicon_block` | The AE2 fork references the ingot directly. Stellaris uses that ingot and ExtendedAE uses the block. |
-| Seven planetary stones, six surface materials and the Barnarda C log and leaves | `stellaris_far_orbits` | The block converter omits all fifteen. The [incubator, macerator and chemical bath](space.md#ores-and-deposits) accept Far Orbits blocks directly. |
+| Seven planetary stones, six surface materials and the Viridia log and leaves | `stellaris_far_orbits` | The block converter omits all fifteen. The [incubator, macerator and chemical bath](space.md#ores-and-deposits) accept Far Orbits blocks directly. |
 
 For a mod built from source, change its registrations or its GT8 prefix bindings. For a binary
 mod, redirect the supplier before it registers a second entry. [StellarisMaterials](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/integration/stellaris/StellarisMaterials.java)
 shares the existing fluid, bucket and block hooks with titanium and silicon.
 [MaterialData](../../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/integration/MaterialData.java)
-applies those choices to the supplying mod's own server data, including the two lunar structure
+applies those choices to the supplying mod's own server data, including the two Lunea structure
 palettes. The [ExtendedAE binding](../../core/src/main/java/dev/gtoceum/core/ae/AEMaterials.java)
 uses the same mechanism. External data packs and saved chunks are untouched.
 

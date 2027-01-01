@@ -1,3 +1,4 @@
+import groovy.json.JsonSlurper
 import java.security.MessageDigest
 
 repositories {
@@ -45,6 +46,38 @@ def packMod = { String slug ->
     def coordinate = pin['mod-id'] ? "maven.modrinth:${pin['mod-id']}:${pin['version']}"
             : "curse.maven:${slug}-${pin['project-id']}:${pin['file-id']}"
     dependencies.create(coordinate) { transitive = false }
+}
+
+// Stellaris sends the English wiki and fallback SD card text as server data. Keep the
+// pinned pages and resource IDs. Only rename bodies in the visible text.
+def stellaris = configurations.detachedConfiguration(dependencies.create(packMod('stellaris')))
+tasks.named('processResources', ProcessResources) {
+    def labels = file('../localization/planet_names/stellaris/lang/en_us.json')
+    inputs.file(labels)
+    def names = new JsonSlurper().parse(labels, 'UTF-8')
+    def home = names['planet.stellaris.earth']
+    def moon = names['planet.stellaris.moon']
+    from({ zipTree(stellaris.singleFile) }) {
+        into 'space/stellaris'
+        include 'data/stellaris/wiki/infos/**/*.md', 'data/stellaris/sd_cards/*.json'
+        includeEmptyDirs = false
+        filteringCharset = 'UTF-8'
+        // Lowercase identifiers such as [ref=stellaris:planets/moon] must stay intact.
+        def mentions = ~/(?<![\w\/:])(?:off-earth|(?:[Tt]he )?(?:Earth|Overworld|[Mm]oon)|[Ll]unar|Luna)\b/
+        eachFile { entry ->
+            if (!(entry.file.getText('UTF-8') =~ mentions)) entry.exclude()
+        }
+        filter { String line ->
+            line.replace('The Moon atmosphere', "${moon}'s atmosphere")
+                    .replace('the Moon labs', "the $moon labs")
+                    .replace('the Moon vaccine', "the $moon vaccine")
+                    .replace('the Earth wiki', "the $home wiki")
+                    .replaceAll(mentions) { words ->
+                        if (words == 'off-earth') return "off-$home"
+                        words.endsWith('Earth') || words.endsWith('Overworld') ? home : moon
+                    }
+        }
+    }
 }
 
 // These libraries ship only inside another mod's JAR.

@@ -12,6 +12,22 @@ HEADER = '# SPDX-License-Identifier: MIT\n'
 
 
 class Translations(unittest.TestCase):
+    def test_planet_names_override_each_provider_only_in_the_pack(self):
+        key = 'dimension.minecraft.overworld'
+        entries = {'planet_names.ae2.' + key: 'Pelara', 'planet_names.gtceu.' + key: 'Pelara',
+                   'gtoceum_core.galaxy.solar': 'Lumen System'}
+        self.assertEqual(translations.core_texts(entries), {'gtoceum_core.galaxy.solar': 'Lumen System'})
+        files = translations.planet_files({'en_us': entries})
+        self.assertEqual({path.relative_to(translations.LOCALIZATION).as_posix(): json.loads(data)
+                          for path, data in files.items()},
+                         {f'planet_names/{mod}/lang/en_us.json': {key: 'Pelara'} for mod in ('ae2', 'gtceu')})
+        for other in (key, 'planet_names.ftblibrary.' + key):
+            with self.assertRaisesRegex(ValueError, 'Conflicting planet names'):
+                translations.planet_files({'en_us': entries | {other: 'Overworld'}})
+        for bad in ('planet_names.bad/path.key', 'planet_names.missing_key'):
+            with self.assertRaisesRegex(ValueError, 'Invalid planet name'):
+                translations.planet_files({'en_us': {bad: 'Pelara'}})
+
     def test_nested_keys_are_joined(self):
         branch = {'block': {'a': 'A', 'gui': {'_value': 'GUI', '0': 'Zero'}}, 'x.y': 'XY'}
         self.assertEqual(dict(translations.flatten(branch)),

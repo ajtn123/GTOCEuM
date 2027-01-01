@@ -81,7 +81,7 @@ quests:
       title: The Ancient Reactor
       quest_desc:
         - Iron and ender pearls fuse into pulsating alloy in an alloy smelter. A block of it, four steel plates and four gold plates make the core.
-        - Lay a flat 3x3 square in the Overworld with the core in the middle, diamond blocks in the corners and steel blocks on the sides. Right-click the core with an empty hand to enter the Ancient World. The block you arrive on takes you back.
+        - Lay a flat 3x3 square on Pelara with the core in the middle, diamond blocks in the corners and steel blocks on the sides. Right-click the core with an empty hand to enter the Ancient World. The block you arrive on takes you back.
     A31015:
       title: Presses from the past
       quest_desc:

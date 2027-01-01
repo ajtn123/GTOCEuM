@@ -408,8 +408,8 @@ gtoceum_core:
     field_generator: An early HV field generator
     sell_energy: Sells the energy of 1 A at %s for %s minutes
     buy_energy: Buys the energy of 1 A at %s for %s minutes
-    moon: Your team has discovered the Moon
-    moon_missing: Your team has to discover the Moon first
+    moon: Your team has discovered Lunea
+    moon_missing: Your team has to discover Lunea first
     once: Only once for each wallet
     once_used: Already used
     limited: "%s times in %s minutes of game time, %s left"
@@ -835,10 +835,10 @@ gtoceum_core:
   flotation:
     repeat: "Repeat Recipes across Threads: %s"
   galaxy:
-    barnarda: Barnard’s Star
+    barnarda: Sylven System
     none: Outside known star systems
-    proxima_centauri: Proxima Centauri
-    solar: Solar System
+    proxima_centauri: Isen System
+    solar: Lumen System
   gui:
     program:
       follow: Follow Controller Mode
@@ -1212,28 +1212,31 @@ item:
     affix_canvas: Affix Canvas
     affix_essence: Affix Essence
     enchantment_essence: Enchantment Essence
-    barnarda_c_data_chip: Barnarda C Data Chip
+    barnarda_c_data_chip: Viridia Data Chip
     cell_component_16m: 16M ME Storage Component
     cell_component_1m: 1M ME Storage Component
     cell_component_256m: 256M ME Storage Component
     cell_component_4m: 4M ME Storage Component
     cell_component_64m: 64M ME Storage Component
-    ceres_data_chip: Ceres Data Chip
-    enceladus_data_chip: Enceladus Data Chip
+    ceres_data_chip: Lithen Data Chip
+    enceladus_data_chip: Nivelle Data Chip
     ev_4a_wireless_energy_receive_cover: EV 4A ME Energy Receiver
     ev_wireless_energy_receive_cover: EV 1A ME Energy Receiver
-    ganymede_data_chip: Ganymede Data Chip
+    ganymede_data_chip: Neris Data Chip
     glacio_data_chip: Glacio Data Chip
     hv_4a_wireless_energy_receive_cover: HV 4A ME Energy Receiver
     hv_wireless_energy_receive_cover: HV 1A ME Energy Receiver
-    io_data_chip: Io Data Chip
+    io_data_chip: Pyren Data Chip
     iv_4a_wireless_energy_receive_cover: IV 4A ME Energy Receiver
     iv_wireless_energy_receive_cover: IV 1A ME Energy Receiver
     luv_4a_wireless_energy_receive_cover: LuV 4A ME Energy Receiver
     luv_wireless_energy_receive_cover: LuV 1A ME Energy Receiver
     lv_4a_wireless_energy_receive_cover: LV 4A ME Energy Receiver
     lv_wireless_energy_receive_cover: LV 1A ME Energy Receiver
-    mars_data_chip: Mars Data Chip
+    martian_raptor_liver: Ravia Raptor Liver
+    mercury_magma_monster_excitation_gland: Ardis Magma Monster Excitation Gland
+    pygroskin: Pygroskin
+    mars_data_chip: Ravia Data Chip
     max_4a_wireless_energy_receive_cover: MAX 4A ME Energy Receiver
     max_wireless_energy_receive_cover: MAX 1A ME Energy Receiver
     me_interface_ii_part: ME Interface II (Cable Part)
@@ -1253,20 +1256,20 @@ item:
     me_pattern_content_sort_machine: ME Pattern Content Access Terminal
     me_2in1_terminal: ME 2-in-1 Terminal
     me_disk: ME Storage Disk
-    mercury_data_chip: Mercury Data Chip
-    moon_data_chip: Moon Data Chip
+    mercury_data_chip: Ardis Data Chip
+    moon_data_chip: Lunea Data Chip
     mv_4a_wireless_energy_receive_cover: MV 4A ME Energy Receiver
     mv_wireless_energy_receive_cover: MV 1A ME Energy Receiver
     opv_4a_wireless_energy_receive_cover: OpV 4A ME Energy Receiver
     opv_wireless_energy_receive_cover: OpV 1A ME Energy Receiver
     pattern_wildcard: ME Pattern Wildcard
     planet_data_chip: Blank Planet Data Chip
-    pluto_data_chip: Pluto Data Chip
-    saturn_ring_data_chip: Saturn Ring Data Chip
-    solar_surface_data_chip: Solar Surface Data Chip
+    pluto_data_chip: Noxara Data Chip
+    saturn_ring_data_chip: Rings of Velis Data Chip
+    solar_surface_data_chip: Lumen Surface Data Chip
     me_wireless_machine_configurator: ME Wireless Machine Configurator
     tesseract_target_marker: Tesseract Target Marker
-    titan_data_chip: Titan Data Chip
+    titan_data_chip: Ambrin Data Chip
     uev_4a_wireless_energy_receive_cover: UEV 4A ME Energy Receiver
     uev_wireless_energy_receive_cover: UEV 1A ME Energy Receiver
     uhv_4a_wireless_energy_receive_cover: UHV 4A ME Energy Receiver
@@ -1277,7 +1280,7 @@ item:
     uv_wireless_energy_receive_cover: UV 1A ME Energy Receiver
     uxv_4a_wireless_energy_receive_cover: UXV 4A ME Energy Receiver
     uxv_wireless_energy_receive_cover: UXV 1A ME Energy Receiver
-    venus_data_chip: Venus Data Chip
+    venus_data_chip: Vespera Data Chip
     wireless_facility_terminal: Wireless ME Facility Management Terminal
     zpm_4a_wireless_energy_receive_cover: ZPM 4A ME Energy Receiver
     zpm_wireless_energy_receive_cover: ZPM 1A ME Energy Receiver
@@ -1602,6 +1605,15 @@ recipe_type:
     neutron_compressor: Neutron Compressor
 tag_prefix:
   gtoceum_core:
+    ceres_stone: Lithen %s Ore
+    enceladus_stone: Nivelle %s Ore
+    ganymede_stone: Neris %s Ore
+    io_stone: Pyren %s Ore
+    mars_stone: Ravia %s Ore
+    mercury_stone: Ardis %s Ore
+    pluto_stone: Noxara %s Ore
+    titan_stone: Ambrin %s Ore
+    venus_stone: Vespera %s Ore
     glacio_stone: Glacio %s Ore
-    moon_stone: Moon %s Ore
+    moon_stone: Lunea %s Ore
     contaminable_nanites: Contaminated %s Nano Swarm

@@ -23,7 +23,7 @@ quests:
     B91005:
       title: Five crystals
       quest_desc:
-        - Two dikes cut through the Overworld between Y -60 and 20. One holds earth and air, Gnome and Sylph, the other fire and water, Salamander and Undine. Both are half Perditio, and Perditio rocks on the surface show you where to dig.
+        - Two dikes cut through the rock on Pelara between Y -60 and 20. One holds earth and air, Gnome and Sylph, the other fire and water, Salamander and Undine. Both are half Perditio, and Perditio rocks on the surface show you where to dig.
         - "One dust of each of the other four makes the one you lack: 400 K, 1600 mana, circuits 21 to 25."
     B91006:
       title: The elements breathe

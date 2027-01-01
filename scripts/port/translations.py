@@ -25,6 +25,7 @@ MERGE = SCRIPTS / 'port/localization.gradle'  # Each mod in mods/ gets a copy.
 QUESTS = PACK / 'config/ftbquests/quests'
 LANGUAGES = ('en_us', 'zh_cn')
 TOOLTIPS = 'gtoceum_tooltips'
+PLANET_NAMES = 'planet_names'
 # Folder -> the license in the first line of its files
 LICENSES = {'mit': 'MIT', 'gto': 'PolyForm-Noncommercial-1.0.0 AND CC-BY-NC-SA-4.0'}
 WRITTEN_NUMBER = re.compile(r'\d,\d{3}(?!\d)|\d ?(?:thousand|[mb]illion|trillion|quadrillion|[万亿])')
@@ -155,7 +156,33 @@ def merged(mod, language):
 
 def core_texts(texts):
     """The texts of one language for core's own language file."""
-    return {key: text for key, text in texts.items() if not key.startswith(('quests.', TOOLTIPS + '.'))}
+    return {key: text for key, text in texts.items()
+            if not key.startswith(('quests.', TOOLTIPS + '.', PLANET_NAMES + '.'))}
+
+
+def planet_files(texts):
+    """In the pack only, override each provider of a planet name in its own namespace.
+
+    Minecraft reads a stack per namespace. A key in just gtoceum_core can lose to a lower-priority
+    pack in another namespace, even when the exact same translation key is used there.
+    """
+    files = {}
+    for language, entries in texts.items():
+        by_namespace = defaultdict(dict)
+        providers = {}
+        for key, text in entries.items():
+            if key.startswith(PLANET_NAMES + '.'):
+                namespace, _, name = key.removeprefix(PLANET_NAMES + '.').partition('.')
+                if not re.fullmatch('[a-z0-9_-]+', namespace) or not name:
+                    raise ValueError(f'Invalid planet name provider or key: {key}')
+                # All copies of one key must agree regardless of namespace load order.
+                if providers.setdefault(name, entries.get(name, text)) != text:
+                    raise ValueError(f'Conflicting planet names for {name} in {language}')
+                by_namespace[namespace][name] = text
+        for namespace, names in by_namespace.items():
+            path = LOCALIZATION / PLANET_NAMES / namespace / 'lang' / f'{language}.json'
+            files[path] = styled(language, dict(sorted(names.items())))
+    return files
 
 
 def building_names(template):
@@ -306,7 +333,7 @@ def converted():
     """{path: content} of all converted files, and the tooltip lines that need port-machines."""
     templates, mods = load()
     texts = mods[CORE]
-    return (core_files(templates, texts) | quest_files(texts) | tooltip_files(texts) | mod_files(mods),
+    return (core_files(templates, texts) | planet_files(texts) | quest_files(texts) | tooltip_files(texts) | mod_files(mods),
             unported_tooltips(texts))
 
 

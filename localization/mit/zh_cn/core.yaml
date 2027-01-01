@@ -9,18 +9,18 @@ dimension:
   masterfulbotany:
     alfheim: 亚尔夫海姆
   stellaris:
-    earth_orbit: 地球轨道
-    moon: 月球
-    mars: 火星
+    earth_orbit: 云汐星轨道
+    moon: 汐月
+    mars: 赤原星
   world_of_silence:
     otherside: 异界
 
 planet:
   stellaris:
-    earth: 地球
-    earth_orbit: 地球轨道
-    moon: 月球
-    mars: 火星
+    earth: 云汐星
+    earth_orbit: 云汐星轨道
+    moon: 汐月
+    mars: 赤原星
 
 biome:
   stellaris:
@@ -43,7 +43,7 @@ block:
     mega_bath_tank: 大容量洗涤模块
     large_crystallization_chamber: 精密冷却模块
     mana_to_source_converter: 魔力转魔源转换器
-    ancient_return_anchor: 返回主世界
+    ancient_return_anchor: 返回云汐星
     ev_me_eu_output: EV ME EU 输出接口
     hv_me_eu_output: HV ME EU 输出接口
     iv_me_eu_output: IV ME EU 输出接口
@@ -92,16 +92,16 @@ block:
     opv_source_output_hatch: OpV 魔源输出仓
   # Stellaris has no texts for these blocks
   stellaris:
-    mars_red_canyon_stone: 火星红峡谷石
-    mars_red_cliff_stone: 火星红崖石
-    mars_red_stone_bricks_pillar: 火星红色石砖柱
-    mars_regolith: 火星表皮
-    mars_regolith_bricks: 火星表皮砖
-    mars_sand: 火星沙
-    mars_stone: 火星石
-    mars_stone_iron_ore: 火星铁矿石
-    mars_weathered_sand: 风化火星沙
-    mars_weathered_stone: 风化火星石
+    mars_red_canyon_stone: 赤原星红峡谷岩
+    mars_red_cliff_stone: 赤原星红崖岩
+    mars_red_stone_bricks_pillar: 赤原星红岩砖柱
+    mars_regolith: 赤原星表土
+    mars_regolith_bricks: 赤原星表土砖
+    mars_sand: 赤原星沙
+    mars_stone: 赤原星岩
+    mars_stone_iron_ore: 赤原星铁矿石
+    mars_weathered_sand: 风化赤原星沙
+    mars_weathered_stone: 赤原星风化岩
 
 ftbquests:
   task:
@@ -158,7 +158,7 @@ gtoceum_core:
     needs_relics: 首次进入亚尔夫海姆时需携带全部 12 件遗物。缺少：%s。
     gate:
       off: 大门已关闭
-      wrong_world: 大门只能在主世界开启
+      wrong_world: 大门只能在云汐星上开启
       disabled: 服务器已禁用亚尔夫海姆
       no_frame: 大门需要在本机器周围搭好完整的精灵门框架
       no_mana: 大门现有 %s 魔力，开启需要 %s
@@ -521,7 +521,7 @@ gtoceum_core:
     order_missing: 检查缺失材料并请求可合成的材料
     private: 仅所有者可无线访问。潜行右击以共享给队伍。
     provider: 供应器 %s/%s · %s
-    reactor: 在主世界中，将钢块放在核心四周，在四角摆放钻石块。
+    reactor: 在云汐星上，将钢块放在核心四周，在四角摆放钻石块。
     routes: "%s 个目标。空手潜行右击以取出标记器。"
     send: 编码并发送至所选供应器
     sent: 已发送 %s 个样板
@@ -710,8 +710,8 @@ gtoceum_core:
     dyson_status: "%s · 已发射：%s/%s · 损坏：%s%% · %s EU/t"
     foreign: 该空间站属于其他队伍
     gas: "%s 号电路 · %s mB %s"
-    hazard_help: 请穿戴密封太空服。土星环还需要已充电的纳米纤维或夸克物质套装胸甲。太阳表面及其轨道需要已充电的夸克物质套装胸甲。
-    hazard_ring: 土星环辐射！请穿戴密封太空服和已充电的纳米纤维或夸克物质套装胸甲（25.6 EU/t）。
+    hazard_help: 请穿戴密封太空服。绫光星环还需要已充电的纳米纤维或夸克物质套装胸甲。流明表面及其轨道需要已充电的夸克物质套装胸甲。
+    hazard_ring: 绫光星环辐射！请穿戴密封太空服和已充电的纳米纤维或夸克物质套装胸甲（25.6 EU/t）。
     hazard_solar: 太阳辐射！请穿戴密封太空服和已充电的夸克物质套装胸甲（102.4 EU/t）。
     hazard_temperature: 极端温度！请穿戴密封太空服或进入供氧舱。
     lift: 需要连接运行中的太空电梯及至少 %s 动力模块
@@ -809,16 +809,16 @@ item:
     sulfur_creeper_sample: 硫磺苦力怕样本
     thermal_radiation_shield: 隔热防辐射护盾
   stellaris:
-    mars_red_canyon_stone: 火星红峡谷石
-    mars_red_cliff_stone: 火星红崖石
-    mars_red_stone_bricks_pillar: 火星红色石砖柱
-    mars_regolith: 火星表皮
-    mars_regolith_bricks: 火星表皮砖
-    mars_sand: 火星沙
-    mars_stone: 火星石
-    mars_stone_iron_ore: 火星铁矿石
-    mars_weathered_sand: 风化火星沙
-    mars_weathered_stone: 风化火星石
+    mars_red_canyon_stone: 赤原星红峡谷岩
+    mars_red_cliff_stone: 赤原星红崖岩
+    mars_red_stone_bricks_pillar: 赤原星红岩砖柱
+    mars_regolith: 赤原星表土
+    mars_regolith_bricks: 赤原星表土砖
+    mars_sand: 赤原星沙
+    mars_stone: 赤原星岩
+    mars_stone_iron_ore: 赤原星铁矿石
+    mars_weathered_sand: 风化赤原星沙
+    mars_weathered_stone: 赤原星风化岩
 
 key:
   ae2:

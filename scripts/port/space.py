@@ -54,7 +54,8 @@ def seed_reservoirs():
 
 def port():
     out = Outputs('space')
+    # The shared pack carries 26.1.2 client resources (84.0) and server data (101.1).
     out.json(SPACE / 'stellaris/pack.mcmeta', {'pack': {
-        'description': 'GTOCEuM planet records', 'min_format': [101, 1], 'max_format': [101, 1]}})
+        'description': 'GTOCEuM planet records and names', 'min_format': [84, 0], 'max_format': [101, 1]}})
     out.close()
     print('Stellaris planet records')

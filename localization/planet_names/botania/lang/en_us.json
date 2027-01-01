@@ -1,0 +1,9 @@
+{
+  "botania.page.elvenLenses0": "Alfheim has its own traditions for working with mana. Try them out with these $(l:mana/lens)$(item)Mana Lenses$(0)$(/l).$(p)Their effects are more specialized than those of the lenses common on Pelara.",
+  "botania.page.enderAir1": "Mix air from the $(thing)End$(0) with the atmosphere of $(thing)Pelara$(0) and the result is poisonous to some creatures of the Nether, including $(thing)Ghasts$(0).$(p)A single $(item)Ender Air Bottle$(0) holds too little to hurt one, but enough to irritate it.$(p)Aim for the eyes",
+  "botania.page.enderEssenceFromEndstone": "Even in the air of $(thing)Pelara$(0), $(l:basics/pure_daisy)purifying$(/l) $(item)End Stone$(0) yields a very pure sample of Ender Essence as a byproduct",
+  "botania.page.enderEssenceGhastIrritation": "Clouds of $(item)Ender Essence$(0) in the air of $(thing)Pelara$(0) are toxic to some Nether creatures, including $(thing)Ghasts$(0).$(p)An ordinary container holds only enough to irritate them.$(p)Pure essence is particularly hard on the eyes",
+  "botania.page.explorationModule0": "The $(thing)Exploration$(0) module (ID $(thing)exploration$(0)) adds small magical landmarks to Pelara. Look for ruins, broken trees, lakes, mushrooms, overgrown plants and tiny islands.",
+  "botania.page.tinyPlanet2": "More of a planet than Noxara",
+  "botania.page.waterRod1": "Keep Pelara clean. Even an ocean has its limits."
+}

@@ -32,16 +32,16 @@
   ],
   "quest.0000000000A51009.quest_desc": [
     "Mix 1,000 mB of oxygen with 1,000 mB of dimethylhydrazine for 3,000 mB of rocket fuel. Ammonia, methanol and hypochlorous acid lead to dimethylhydrazine.",
-    "A launch with this drive burns 1,000 mB. Take the fuel for the way back in the cells, and store 16,000 mB more for the lunar survey."
+    "A launch with this drive burns 1,000 mB. Take the fuel for the way back in the cells, and store 16,000 mB more for the survey of Lunea."
   ],
   "quest.0000000000A5100A.title": "Dressed for vacuum",
   "quest.0000000000A5100A.quest_desc": [
     "Install the oxygen module in your helmet. Electrolyze water and fill the module directly with the oxygen.",
     "The first module holds 1,200 mB. Watch it, and stay near the rocket on the first trip."
   ],
-  "quest.0000000000A5100B.title": "Earth orbit",
+  "quest.0000000000A5100B.title": "Pelara Orbit",
   "quest.0000000000A5100B.quest_desc": [
-    "Earth orbit needs no survey. Pick it on the destination screen and launch.",
+    "No survey is needed to reach orbit around Pelara. Select \"Pelara Orbit\" on the destination screen and launch.",
     "There is no gravity and no air up here. Bring building blocks for a platform, a machine or two and a battery to run them."
   ],
   "quest.0000000000A5100C.quest_desc": [
@@ -59,14 +59,14 @@
   ],
   "quest.0000000000A5100F.title": "One small step",
   "quest.0000000000A5100F.quest_desc": [
-    "Run the survey on circuit 1 with the satellite, the chip, the tier 1 drive and 16,000 mB of rocket fuel. Scan the recorded chip in an MV or better scanner to open the Moon for your team, then put the drive back into the rocket.",
-    "The Moon has neodymium, bauxite and uranium ores. A fluid drilling rig finds helium and helium-3 there."
+    "Run the survey on circuit 1 with the satellite, the chip, the tier 1 drive and 16,000 mB of rocket fuel. Scan the recorded chip in an MV or better scanner to open Lunea for your team, then put the drive back into the rocket.",
+    "Lunea has neodymium, bauxite and uranium ores. A fluid drilling rig finds helium and helium-3 there."
   ],
   "quest.0000000000A51020.title": "The red planet",
   "quest.0000000000A51020.quest_desc": [
     "The tier 2 drive needs 12 stronger plates. A forming press makes one from a Heavy Duty Plate 1, a double titanium plate and two double Damascus steel plates.",
     "It burns RP-1, 1,250 mB per launch. Distill coal tar and coke dust into kerosene, distill the kerosene again and mix the result with liquid oxygen at 1,920 EU/t.",
-    "Survey Mars on circuit 2. It has scheelite, lithium, platinum and palladium, and radon for your quantum eyes waits under its rock."
+    "Survey Ravia on circuit 2. It has scheelite, lithium, platinum and palladium, and radon for your quantum eyes waits under its rock."
   ],
   "quest.0000000000A51010.quest_desc": [
     "Bathe six scheelite dust in 2,000 mB of hydrochloric acid and electrolyze the tungstic acid for tungsten. Mix it with steel dust.",
@@ -121,8 +121,8 @@
   ],
   "quest.0000000000A51019.title": "The inner planets",
   "quest.0000000000A51019.quest_desc": [
-    "The tier 3 drive takes two EV sensors, two EV emitters and tungsten steel armor. It burns a mix of hydrazine and methanol. Survey Venus on circuit 3 and Mercury on circuit 4.",
-    "Venus has desh and molybdenum, Mercury has calorite, cobalt and platinum. Deuterium waits under the rock of Mercury."
+    "The tier 3 drive takes two EV sensors, two EV emitters and tungsten steel armor. It burns a mix of hydrazine and methanol. Survey Vespera on circuit 3 and Ardis on circuit 4.",
+    "Vespera has desh and molybdenum, Ardis has calorite, cobalt and platinum. Deuterium waits under the rock of Ardis."
   ],
   "quest.0000000000A5101A.title": "Remote Mining Controller",
   "quest.0000000000A5101A.quest_desc": [

@@ -201,10 +201,10 @@ A Palm-Sized Bank opens a wallet with 37 technician coins and sells membership c
 
 - **Voltages:** handing in a machine hull unlocks the energy trades of its tier. The LV hull also unlocks the LV Super Tank and Super Chest.
 - **Energy** comes from the arrays of the station's [ME network](power.md). A trade moves all of its energy or does not happen.
-- **Moon:** the oxygen module needs the Moon to be discovered by the team. GTO uses a quest for that.
+- **Lunea** must be discovered by the team before it can make the oxygen module. GTO uses a quest for that.
 - **Coins** come from loot, games, the weekly check-in and the Virtual Coin Miner. Both slot machines return about 95%.
 - **Turkish Blocks:** a new row leaves two to five cells empty, fewer on higher levels. GTO rounds these odds down, so that it almost never leaves five from the 20th row on.
-- **Overseer Coke:** jump on a working single-block machine after a drink to advance its recipe. The first tiers are loot. The canner makes the small ones from lunar cheese, golden apples and cider.
+- **Overseer Coke:** jump on a working single-block machine after a drink to advance its recipe. The first tiers are loot. The canner makes the small ones from Lunea cheese, golden apples and cider.
 
 Goods of missing mods are left out. Pipes cannot reach the station, as in GTO, and it has no tanks, because no trade uses fluids.
 

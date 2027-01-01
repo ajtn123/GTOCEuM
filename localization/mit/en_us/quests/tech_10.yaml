@@ -15,10 +15,10 @@ quests:
       title: Another sun
       quest_desc:
         - Only the Assembler Module can make the tier 8 drive. It needs your tier 7 drive, four UV field generators and 16000 mB of Glacio air. An LV gas collector on circuit 9 gathers that on the spot.
-        - Barnarda C circles another star. Survey it first. It has naquadah and plutonium-239, and even trees.
+        - Viridia orbits Sylven. Survey it first. It has naquadah and plutonium-239, and even trees.
     AA1004:
       quest_desc:
-        - This alloy breathes the air of Barnarda C. An EV gas collector on circuit 6 gathers 500 mB/t there.
+        - This alloy breathes the air of Viridia. An EV gas collector on circuit 6 gathers 500 mB/t there.
         - The Alloy Blast Smelter must reach 10800 K, which tritanium coils do. One batch pours 30 ingots and takes 33 minutes and 45 seconds at 491520 EU/t, or 22 minutes and 36.75 seconds with neon, so run several.
     AA101E:
       title: Particle smasher

@@ -594,7 +594,7 @@ gtoceum_tooltips:
     4: "Formula: 4^(voltage tier - 1)"
   planetary_gas_collector:
     1: Collects gases from the atmosphere of planets (with an amazing efficiency)
-    2: In a space station of the Earth, it collects gases of the Overworld, the Nether and the End
+    2: A station orbiting Pelara can collect gases from Pelara, the Nether and the End
     3: In a space station of another planet, it collects the gases of its atmosphere
   plasma_condenser:
     2: "Duration Multiplier: 1 / 1.1^glass tier"
@@ -668,9 +668,11 @@ gtoceum_tooltips:
     13: Distinct input buses only use the weapons inside themselves
     14: Outputs XP into an output hatch
   solar_storm_aggregation_reactor:
-    1: Only works on the surface of the Sun
+    1: Only works on the surface of Lumen
     2: Only runs during solar storms
     3:
+  space_3d_printer:
+    1: GTO engineers found that in the microgravity of a space station, a 3D printer can do without the supports it needs on Pelara
   space_elevator:
     2: Takes up to 12 expansion modules
     3: A higher voltage tier makes the modules faster
@@ -869,6 +871,7 @@ gtoceum_tooltips:
     magnetic_energy_reaction_furnace:
       4: Gives off a scent of ozone, fresh yet dangerous like the air after a thunderstorm
     mantle_crusher:
+      1: This machine harnesses the crushing force of Pelara’s mantle
       4: "Rock Crusher mode: needs the matching fluid in an input hatch"
     mass_generator:
       1: Physics has recently become popular at GTO Universe Group, and many employees idolize Einstein
@@ -894,6 +897,7 @@ gtoceum_tooltips:
       5: Pinnacle of material alchemy, redefining the boundaries of materials science
     molten_core:
       3: Superconducting coils generate magnetic fields strong enough to melt spacetime, containing thermonuclear reactions
+      6: In plasma mode, temperatures can exceed those on the surface of Lumen
     nanites_integrated_processing_center:
       1: A revolution of nano swarm technology, making traditional chemical production lines obsolete
       5: Zero waste, zero pollution, zero error — the ultimate answer to perfect manufacturing
@@ -917,6 +921,7 @@ gtoceum_tooltips:
       4: Atomic nuclei are forcibly excited in the neutron vortex, producing reactions impossible under normal physics
       5: Real-time quantum monitoring keeps the vortex stable, preventing neutron escape and dimensional erosion
     neutronium_wire_cutting:
+      3: It slices through neutron star matter with ease and cuts through materials from Pelara like butter
       6: From now on, cutting is as precise as a beam of light
     nyarlathoteps_tentacle:
       3: GTO Universe Group's ultimate creation — manufacturing beyond manufacturing
@@ -960,7 +965,9 @@ gtoceum_tooltips:
     rare_earth_centrifugal:
       2: Though its efficiency is limited, it lays an important foundation for the rare earth industry
     road_of_heaven:
+      4: Stronger than diamond, the carbon nanotube cable reaches a stationary orbit above Pelara’s equator
       5: Plasma-propelled drones travel at sub-light speed through asteroid belts, collecting rare minerals
+      6: Carry the civilization of Pelara to every corner of the Lumen System
     sintering_furnace:
       1: As this is the core equipment of ceramic production,
       2: GTO Group's designers worked countless days and nights on this sintering furnace
@@ -977,7 +984,7 @@ gtoceum_tooltips:
       3: Intelligent revolution in material sifting
     space_elevator:
       1: GTO engineers looked at the stars for decades, finally turning the celestial ladder into reality
-      2: This giant tower pierces the clouds, connecting Earth and space with carbon nanotube cables
+      2: This tower rises through the clouds, linking the surface of Pelara to space with carbon nanotube cables
       4: Now mining drones ascend along the elevator, bringing back minerals from the depths of space
       5: Humankind finally takes the first step to conquer the stars, with GTO witnessing this historic moment
     space_station:
@@ -990,6 +997,8 @@ gtoceum_tooltips:
       4: Through the glass, faint flickers inside seem to reveal the gaze of Schrödinger's cat
     star_ultimate_material_forge_factory:
       5: Industrial production enters the realm of the gods of creation
+    super_blast_smelter:
+      2: The plasma coils run hotter than the core of Pelara
     superconducting_magnetic_presser:
       5: "\"With this arm, I'll shoot through the future\""
     swarm_core:

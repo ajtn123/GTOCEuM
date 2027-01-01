@@ -29,8 +29,8 @@
     "Connect the Eye to an ME Energy Storage Array and give it a World Data Scanner record and a programmed circuit from 1 to 4. A run takes 1,024,000 mB of cosmic element, 1,024,000,000 mB each of hydrogen and helium and, on circuit 1, 21,110,623,243,468,800 EU. Twelve draconium rods pay for that. Each step up doubles the speed and costs eight times as much."
   ],
   "quest.0000000000AF1007.quest_desc": [
-    "Start with the Overworld, then the Moon, then the End. The Eye needs 17 runs plus four for each tier before it takes on the next worlds, and those cost more. From tier 3 every run leaves 65,536 mB of raw star matter plasma per tier.",
-    "Io and Ganymede are tier 6 and the first to yield spacetime. In a Large Crystallization Chamber, soak an infinity catalyst in 1,000 mB of spacetime at 8,053,063,680 EU/t. Fit a 16 A OpV energy hatch for the current and a second, standard OpV energy hatch to raise the recipe tier to MAX."
+    "Simulate Pelara first, then Lunea and the End. The Eye needs 17 runs plus four for each tier before it takes on the next worlds, and those cost more. From tier 3 every run leaves 65,536 mB of raw star matter plasma per tier.",
+    "Pyren and Neris are tier 6 and the first to yield spacetime. In a Large Crystallization Chamber, soak an infinity catalyst in 1,000 mB of spacetime at 8,053,063,680 EU/t. Fit a 16 A OpV energy hatch for the current and a second, standard OpV energy hatch to raise the recipe tier to MAX."
   ],
   "quest.0000000000AF1008.title": "Thirty-two materials, one point",
   "quest.0000000000AF1008.quest_desc": [

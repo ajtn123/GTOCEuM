@@ -106,7 +106,7 @@ brighter edges on Echo Slade, Blackstone and Deepslate. Fluorescence still requi
 
 In the Tropical Bauxite Cap, rounded nodules mark Bauxite, ochre bands mark Limonite and branching
 green cracks mark Garnierite. The Anima Leylines use amber cores, broken arcs, lavender blades and
-violet stars for the four glowing ores. On the Moon, silver grains with dark edges distinguish
+violet stars for the four glowing ores. On Lunea, silver grains with dark edges distinguish
 Cassiterite Sand from the rock. The Cheese Stratum uses Mineralogy's `moon_stone_cheese_ore`.
 
 The [32 inventory icons](../../resources/pastoral-compat/src/specimen-items.mjs) cover 14 raw pieces,

@@ -59,7 +59,7 @@ Prism downloads the pinned mods itself. **Publish only `pack.mrpack`.** The othe
 | `.\dev.ps1 verify-pack [test]` | GameTests in the staged pack, a comparison of production routes before and after reload, and the [19 survival builds](progression/survival.md#stages) | The same with all mods |
 | `.\dev.ps1 verify-space` | Worlds, ores, oxygen, stations, the elevator and restarts | A dedicated server |
 | `.\dev.ps1 verify-logins` | Two players at once: cells, terminals, JEI, claims, quests, tunnels, menus | A server and two clients |
-| `.\dev.ps1 verify-flight` | A flight to the Moon and back, a leaking shelter, maps | A client |
+| `.\dev.ps1 verify-flight` | A flight to Lunea and back, a leaking shelter, maps | A client |
 | `.\dev.ps1 verify-effects` | [Machine effects](pack/rendering.md#machine-effects), as screenshots | A client |
 
 `verify-core` and `verify-pack` take the name of one [test](../core/src/gameTest/resources/data/gtoceum_core/test_instance/), for example `gto_research_branches`. Commands for the pack stage it first. `--reuse` skips that, which is right only if no JAR or setting has changed. `--build-local` builds the mods before.
@@ -138,7 +138,7 @@ exercise all three Chemistry structures after reload.
 
 ### Space
 
-`verify-space` makes a new server that only listens on this computer, with seed 271828 or `--seed N`. It crafts the first tools and the first ME cell from what the world gives, looks for ore and fluids on every world, mines on the Moon, and moves a player with the elevator. Then it restarts the server and checks that machines, storage and paid jobs survive.
+`verify-space` makes a new server that only listens on this computer, with seed 271828 or `--seed N`. It crafts the first tools and the first ME cell from what the world gives, looks for ore and fluids on every world, mines on Lunea, and moves a player with the elevator. Then it restarts the server and checks that machines, storage and paid jobs survive.
 
 - `--start-only` stops after the [first crafting table](progression/survival.md#first-crafting-table).
 - `--restore-backup` also loads a backup by FTB Backups and repeats the checks.
@@ -183,15 +183,15 @@ The screenshots in `local/dev/` start with `GridEast-` and `GridWest-`. Look at 
 
 ### Flight
 
-`verify-flight` gives the pilot a suit and two 1,000 mB fuel cells on Earth.
+`verify-flight` gives the pilot a suit and two 1,000 mB fuel cells on Pelara.
 It supplies a rocket and launch pad for each leg, turns off monsters and
 flies by itself. **Do not touch the controls.**
-The test checks thrust, altitude, health and oxygen, including a walk on the
-Moon. It skips crafting the equipment and recovering the rocket.
+The test checks thrust, altitude, health and oxygen, including a walk on
+Lunea. It skips crafting the equipment and recovering the rocket.
 
 The test waits for each of the eleven screens to render before taking
 its picture in `local/dev/verify-flight*.png`. The client must receive the
-Saturn Ring warning and draw the text on two separate frames. This gives
+Rings of Velis warning and draw the text on two separate frames. This gives
 the cached HUD time to display the new message.
 The camera follows the rocket during ascent and returns to its previous
 position at the destination menu. The test uses the staged shader
@@ -228,6 +228,6 @@ definitions and each pack's compiled ore inventory to the working tree. It also 
 family tags by gem grade. Both modes verify the removal of named ore and scattered ore placements,
 including the target states and replacement rules of the 28 native placements
 covered by 18 veins. Structures, mixed terrain and crystal growth have separate generation paths.
-The `mineralogy` GameTest checks ore blocks, variety tags and processing, regional weights, lunar ground
+The `mineralogy` GameTest checks ore blocks, variety tags and processing, regional weights, Lunea ground
 filters, dike positions and biome attachments. The `gto_space_progression` test checks the GT8 cheese ore, its drops and reversible food storage.
 Run it in both the core and full pack profiles after a build.

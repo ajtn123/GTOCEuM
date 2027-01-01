@@ -1,0 +1,23 @@
+{
+  "advancements.nether.fast_travel.description": "Take a shortcut through the Nether to cover 7 km on Pelara",
+  "advancements.nether.ride_strider_in_overworld_lava.description": "Saddle up for a loooong Strider ride across a lava lake on Pelara",
+  "advancements.nether.uneasy_alliance.description": "Escort a Ghast safely from the Nether to Pelara… then kill it",
+  "block.minecraft.banner.globe.black": "Black Pelara Globe",
+  "block.minecraft.banner.globe.blue": "Blue Pelara Globe",
+  "block.minecraft.banner.globe.brown": "Brown Pelara Globe",
+  "block.minecraft.banner.globe.cyan": "Cyan Pelara Globe",
+  "block.minecraft.banner.globe.gray": "Gray Pelara Globe",
+  "block.minecraft.banner.globe.green": "Green Pelara Globe",
+  "block.minecraft.banner.globe.light_blue": "Light Blue Pelara Globe",
+  "block.minecraft.banner.globe.light_gray": "Light Gray Pelara Globe",
+  "block.minecraft.banner.globe.lime": "Lime Pelara Globe",
+  "block.minecraft.banner.globe.magenta": "Magenta Pelara Globe",
+  "block.minecraft.banner.globe.orange": "Orange Pelara Globe",
+  "block.minecraft.banner.globe.pink": "Pink Pelara Globe",
+  "block.minecraft.banner.globe.purple": "Purple Pelara Globe",
+  "block.minecraft.banner.globe.red": "Red Pelara Globe",
+  "block.minecraft.banner.globe.white": "White Pelara Globe",
+  "block.minecraft.banner.globe.yellow": "Yellow Pelara Globe",
+  "flat_world_preset.minecraft.overworld": "Pelara",
+  "item.minecraft.globe_banner_pattern.new": "Pelara Globe Banner Pattern"
+}

@@ -10,7 +10,7 @@ The pack's own balance rules and the checks behind them. `.\dev.ps1 audit-balanc
 | Orbital machines | The Planetary Gas Collector, Space 3D Printer and Space Station Energy Conversion Module come from the Rocket Assembler with Laser Space Engineering. |
 | Drives and elevators | The tier 7 drive needs Super Rocket Tech. The elevator controller, assembler module and resource collection module need Space Elevator, the probe receiver Space Probe Reception Technology. |
 | Really Max Battery | The assembler module's recipe stays open without Ultimate Battery II, as in GTOCore. It needs a tier 3 power module and 8,388,608 EU/t. |
-| Moon | Optional. All assembly recipes and research nodes can be reached without it, but Earth orbit is needed. |
+| Lunea | Optional. All assembly recipes and research nodes can be reached without it, but Pelara Orbit is needed. |
 | AE2 | The first cell, controller and bridge pair need the Ancient World. Creative Energy Cells that players craft give no power. |
 | Snow | Machines take a whole snow block for water or ice. A single layer used to be enough, which made water from nothing. |
 | Mana Infuser | Copying coal takes 2,100 mana and a blaze rod 2,000, as in the Mana Pool Station. For less, an Endoflame could pay for the copy by burning it. |
@@ -38,7 +38,7 @@ The Matter Condenser takes 256,000 units. At EV, the Molecular Transformer makes
 
 The [ritual](../forks/ars-meteorites.md) provides a repeatable source of industrial ores. Its 34 industrial recipes reuse 332 ordinary ore blocks from Mineralogy's deposits. Specimens, trace minerals and rare pockets stay in the field. Source cost scales with the size of the meteorite, expected ore yield and the value assigned to the deposit.
 
-The 21 space recipes require Dimension Data recorded locally with a World Data Scanner. The EV Robot Arm goes into crafting a lunar attunement. Both the attunement and Moon record stay on their pedestals. Each new cast consumes one tablet and pays Source for its actual shape. A higher [pylon tier](../forks/ars-meteorites.md#size-and-throughput) unlocks larger sizes and faster casting. The default stone mix and Nether recipes need no survey.
+The 21 space recipes require Dimension Data recorded locally with a World Data Scanner. The EV Robot Arm goes into crafting a Lunea attunement. Both the attunement and Lunea record stay on their pedestals. Each new cast consumes one tablet and pays Source for its actual shape. A higher [pylon tier](../forks/ars-meteorites.md#size-and-throughput) unlocks larger sizes and faster casting. The default stone mix and Nether recipes need no survey.
 
 `.\dev.ps1 audit-meteorites` removes flights from the progression graph and grants every possible block from each reachable Core recipe. The audit fails if a surveyed recipe runs, a planetary ore becomes available, or a drop unlocks a new world, research, voltage or elevator tier.
 

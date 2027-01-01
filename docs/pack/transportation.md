@@ -51,11 +51,11 @@ The source draws up to 8,192 EU/t from HV or higher ME energy inputs or storage.
 
 Within one dimension, ME travel costs 8 EU per block of straight-line 3D distance. Across dimensions, only the [space route distance](../../core/src/main/java/dev/gtoceum/core/api/space/SpaceBody.java) counts, at 32,768 EU per route unit with a minimum of one unit. Endpoint coordinates have no effect on cross-dimensional fares. AE2's wireless terminal drain multiplier scales both fares, rounded up to at least 1 EU.
 
-At default settings a local 100-block trip costs 800 EU, an Overworld–Nether trip costs 32,768 EU and an Overworld–Moon trip costs 98,304 EU.
+At default settings a local 100-block trip costs 800 EU, a Pelara–Nether trip costs 32,768 EU and a Pelara–Lunea trip costs 98,304 EU.
 
 ## Teleports and magic
 
-Survival players can use FTB Essentials travel commands within their current dimension. The one cross-dimension exception is `/home` to a location they previously saved with `/sethome`. A player can return home from the Moon, for example, but cannot use `/back` to return to the Moon. The [pack settings](../../pack/config/ftbessentials.json5) retain the default cooldowns and zero warm-up.
+Survival players can use FTB Essentials travel commands within their current dimension. The one cross-dimension exception is `/home` to a location they previously saved with `/sethome`. A player can return home from Lunea, for example, but cannot use `/back` to return to Lunea. The [pack settings](../../pack/config/ftbessentials.json5) retain the default cooldowns and zero warm-up.
 
 | Command | Default cooldown | Behavior |
 | --- | ---: | --- |
@@ -82,15 +82,15 @@ Ars Nouveau offers Summon Steed, Leap, Launch, Blink and Glide. A [Warp Scroll](
 
 | Drive | Approximate equipment stage | Destinations |
 | --- | --- | --- |
-| T1 | HV recipes with EV components | Moon |
-| T2 | EV | Mars |
-| T3 | EV | Venus, Mercury |
-| T4 | IV | Ceres |
-| T5 | LuV | Io, Ganymede |
-| T6 | ZPM | Enceladus, Titan, Pluto, Saturn Ring |
-| T7 | ZPM | Glacio, Solar Surface |
-| T8 | UV elevator assembler | Barnarda C |
+| T1 | HV recipes with EV components | Lunea |
+| T2 | EV | Ravia |
+| T3 | EV | Vespera, Ardis |
+| T4 | IV | Lithen |
+| T5 | LuV | Pyren, Neris |
+| T6 | ZPM | Nivelle, Ambrin, Noxara, Rings of Velis |
+| T7 | ZPM | Glacio, Lumen Surface |
+| T8 | UV elevator assembler | Viridia |
 
-The first Moon survey satellite and drive together require six Advanced Power Thrusters. The survey consumes the satellite and 16,000 mB of fuel, and retains the drive. Scan the recorded chip to unlock the body and its orbit for the team. Higher drives cover lower destinations. Earth and Earth orbit are available without a GTO drive.
+The first Lunea survey satellite and drive together require six Advanced Power Thrusters. The survey consumes the satellite and 16,000 mB of fuel, and retains the drive. Scan the recorded chip to unlock the body and its orbit for the team. Higher drives cover lower destinations. Pelara and Pelara Orbit are available without a GTO drive.
 
 See [flight and life support](../core/space.md), [drive recipes](../../core/src/main/java/dev/gtoceum/core/api/space/SpaceRecipes.java), [destination tiers](../../core/src/main/java/dev/gtoceum/core/api/space/SpaceBody.java) and [passenger transfer](../../core/src/main/java/dev/gtoceum/core/api/space/SpaceElevatorMachine.java).

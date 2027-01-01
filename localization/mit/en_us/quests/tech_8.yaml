@@ -102,12 +102,12 @@ quests:
         - The first crystal holds 4096 bytes, this one 131072. A single mechanics point takes 1024 bytes and a biology point 4096, so you will need the space.
         - Build a second ZPM scanner when you can. Two of them are merged into the first UV scanner.
     A81016:
-      title: Worlds past Jupiter
+      title: Worlds past Orvane
       quest_desc:
         - The drive takes four LuV sensors, four LuV field generators and 16 dense calorite plates. Mix blue ice, cetane-boosted diesel and explosive hydrazine for its cryogenic fuel.
-        - Enceladus has titanium and platinum ores. Titan has desh, chromite and benzene. Pluto has naquadah, plutonium-239 and nitric acid. Look for trinium compound in Pluto’s Radioactive Core veins. Each new tier 6 survey earns 64 interstellar engineering points.
+        - Nivelle has titanium and platinum ores. Ambrin has desh, chromite and benzene. Noxara has naquadah, plutonium-239 and nitric acid. Look for trinium compound in Noxara’s Radioactive Core veins. Each new tier 6 survey earns 64 interstellar engineering points.
     A81017:
-      title: The rings of Saturn
+      title: The Rings of Velis
       quest_desc:
         - Fit the deflector to the rocket. You also need a charged Nano-Fiber or Quark-Matter chestplate, with a battery fitted in the Equipment Foundry, because the ring drains 25.6 EU/t.
         - There are no ore veins here. Meteorites drift through the ring instead, and each kind carries different ores.
