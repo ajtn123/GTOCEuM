@@ -107,8 +107,6 @@ public final class Shops {
         return new Trade(stack).takes(Currency.TECH, price).gives(stack);
     }
 
-    private static Trade gift(ItemStack stack) { return new Trade(stack).gives(stack); }
-
     private ItemStack enchant(ItemStack stack, ResourceKey<Enchantment> key, int level) {
         registries.lookupOrThrow(Registries.ENCHANTMENT).get(key).ifPresent(enchantment -> stack.enchant(enchantment, level));
         return stack;
@@ -244,8 +242,6 @@ public final class Shops {
 
     private void supplies() {
         shop("supplies");
-        shelf("free");
-        for (var color : DyeColor.values()) add(gift(item("minecraft:" + color.getName() + "_concrete", 64)).note("free_blocks"));
         shelf("flowers");
         for (var color : DyeColor.values()) add(sale(item("botania:" + color.getName() + "_mystical_flower", 16), 16));
     }

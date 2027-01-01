@@ -7,6 +7,7 @@ quests:
       quest_desc:
         - Eight steel plates make the casing. Two wrought iron plates, a steel plate and two tin cables finish the hull.
         - Every LV machine starts with one. Low voltage is 32 V, and a tin cable loses 1 V per block.
+        - Choose one color for your team and claim 9 stacks of concrete (576 blocks) at once. Leave 9 inventory slots free.
     A21002:
       quest_desc:
         - Two iron rods, a magnetic iron rod, four copper wires and two tin cables. Pistons, pumps, conveyors and robot arms are all built around it, so make plenty.
@@ -14,6 +15,7 @@ quests:
       quest_desc:
         - It makes 32 EU/t and uses 64 mB/t of steam at full power.
         - A Low Pressure Steam Solid Boiler makes 6 mB/t and a High-Pressure one 15 mB/t. With less steam than it needs, the turbine simply runs part of the time.
+        - Choose one color for your team and claim 9 stacks of concrete (576 blocks) at once. Leave 9 inventory slots free.
     A21004:
       title: LV components
       quest_desc:
@@ -23,6 +25,7 @@ quests:
       quest_desc:
         - It works with fluids such as glue and molten metal, which a crafting table cannot hold. Buses and fluid hatches are made here.
         - Many recipes differ only by a circuit number. Click the circuit button at the left of a machine's window and pick the number. This costs no item.
+        - Choose one color for your team and claim 9 stacks of concrete (576 blocks) at once. Leave 9 inventory slots free.
     A21006:
       title: Metalworking
       quest_desc:

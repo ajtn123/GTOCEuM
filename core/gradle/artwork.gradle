@@ -108,8 +108,7 @@ tasks.register('checkArtwork', JavaExec) {
             def model = parser.parse(definition).model
             if (model.type != 'minecraft:model') return
             def id = definition.name - '.json'
-            // CoreClientEvents adds block previews and tier numbers to these two sets at draw time.
-            if (model.model == 'extendedae:item/infinity_cobblestone_cell' && id ==~ /infinity_.+_cell/) return
+            // CoreClientEvents draws the tier numbers.
             if (model.model == 'ae2:item/speed_card' && id ==~ /speed_card_(ii|iii|iv|v)/) return
             if (model.model.startsWith('gtoceum_core:')) {
                 def file = new File(root, 'models/' + model.model.substring('gtoceum_core:'.length()) + '.json')

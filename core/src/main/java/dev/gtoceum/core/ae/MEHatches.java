@@ -24,7 +24,6 @@ import dev.gtoceum.core.CoreRegistration;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.fml.ModList;
 
 final class MEHatches {
     /** The storage access hatches besides the plain one. */
@@ -82,10 +81,6 @@ final class MEHatches {
         EnergyAccessHatch.registerSubstation();
         part("me_void_box", "ME Void Box", GTValues.MV, "me_output_bus",
                 VoidBox::new, "gtoceum_core.ae.void_box.0", "gtoceum_core.ae.void_box.1").register();
-        if (ModList.get().isLoaded("extendedae")) {
-            part("infinite_resource_provider", "Infinite Resource Provider", GTValues.MV, "me_input_bus",
-                    info -> new InfiniteProvider(info), "gtoceum_core.ae.infinite_provider").register();
-        }
         extended("me_extend_pattern_buffer_v2", "ME Extend Pattern Buffer", GTValues.UV, 108);
         extended("me_extend_pattern_buffer_ultra_v2", "ME Extend Pattern Buffer Ultra", GTValues.UHV, 324);
     }

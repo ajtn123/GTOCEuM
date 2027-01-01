@@ -94,7 +94,6 @@ block:
     me_storage_access_hatch: ME 存储访问仓
     me_super_computer_core: ME 超级计算机核心
     me_wildcard_pattern_buffer_v2: ME通配符样板总成
-    infinite_resource_provider: 无限资源供应器
     me_big_storage_access_hatch: ME大存储访问仓
     me_configurable_storage_access_hatch: ME可配置存储访问仓
     me_energy_access_hatch: ME能源访问仓
@@ -386,7 +385,6 @@ gtoceum_core:
       starter: 工坊用品
       lotteries: 抽奖
       materials: 材料
-      free: 免费建筑方块
       flowers: 神秘花
       sell: 出售能源
       buy: 购入能源
@@ -408,7 +406,6 @@ gtoceum_core:
     coke: 喝下后在工作中的机器上跳跃可以加速机器
     titanium: 可用于制作最初的 HV 机器外壳
     field_generator: 提前获得 HV 力场发生器
-    free_blocks: 免费续杯
     sell_energy: 出售相当于 %s 1 A 电流 %s 分钟的能量
     buy_energy: 购入相当于 %s 1 A 电流 %s 分钟的能量
     moon: 你的队伍已发现月球

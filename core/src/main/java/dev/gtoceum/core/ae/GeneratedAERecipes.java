@@ -2,7 +2,6 @@
 // src/main/java/com/gtocore/data/recipe/ae2/AE2.java
 // src/main/java/com/gtocore/integration/ae/SpeedCards.java
 // src/main/java/com/gtocore/data/recipe/MachineRecipe.java
-// src/main/java/com/gtocore/data/recipe/GTMTRecipe.java
 // src/main/java/com/gtocore/data/recipe/MEHatchRecipes.java
 // src/main/java/com/gtocore/data/recipe/classified/Vanilla.java
 // src/main/java/com/gtocore/data/recipe/classified/Assembler.java
@@ -1017,17 +1016,6 @@ final class GeneratedAERecipes {
                     .EUt(GTValues.VA[GTValues.HV])
                     .duration(100)
                     .save(CoreRecipes.output());
-
-            VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("infinite_resource_provider"), new ItemStack(RegistriesUtils.getItem("gtoceum_core:infinite_resource_provider")),
-                "ABA",
-                "CDC",
-                "FEF",
-                'A', Items.WATER_BUCKET,
-                'B', Items.LAVA_BUCKET,
-                'C', CustomTags.MV_CIRCUITS,
-                'D', GTMachines.HULL[GTValues.MV].asItem(),
-                'E', GTItems.ELECTRIC_PUMP_MV,
-                'F', GTItems.ROBOT_ARM_MV);
         }
         if (ModList.get().isLoaded("merequester")) {
             ASSEMBLER_RECIPES.recipeBuilder(CoreRecipes.id("requester"))

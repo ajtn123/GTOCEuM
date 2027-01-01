@@ -94,7 +94,6 @@ block:
     me_storage_access_hatch: ME Storage Access Hatch
     me_super_computer_core: ME Super Computer Core
     me_wildcard_pattern_buffer_v2: ME Wildcard Pattern Buffer
-    infinite_resource_provider: Infinite Resource Provider
     me_big_storage_access_hatch: ME Big Storage Access Hatch
     me_configurable_storage_access_hatch: ME Configurable Storage Access Hatch
     me_energy_access_hatch: ME Energy Access Hatch
@@ -386,7 +385,6 @@ gtoceum_core:
       starter: For the Workshop
       lotteries: Lotteries
       materials: Materials
-      free: Free Building Blocks
       flowers: Mystical Flowers
       sell: Sell Energy
       buy: Buy Energy
@@ -408,7 +406,6 @@ gtoceum_core:
     coke: Drink it and jump on a working machine to speed it up
     titanium: For the first HV hulls
     field_generator: An early HV field generator
-    free_blocks: Free Refills
     sell_energy: Sells the energy of 1 A at %s for %s minutes
     buy_energy: Buys the energy of 1 A at %s for %s minutes
     moon: Your team has discovered the Moon

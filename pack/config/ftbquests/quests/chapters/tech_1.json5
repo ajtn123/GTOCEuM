@@ -50,6 +50,13 @@
           "type": "xp",
           "xp": 50,
           "team_reward": false
+        },
+        {
+          "id": "0000000000A13E01",
+          "type": "choice",
+          "table_id": 10567424,
+          "team_reward": true,
+          "auto": "disabled"
         }
       ]
     },
@@ -212,6 +219,13 @@
           "type": "xp",
           "xp": 50,
           "team_reward": false
+        },
+        {
+          "id": "0000000000A13E02",
+          "type": "choice",
+          "table_id": 10567424,
+          "team_reward": true,
+          "auto": "disabled"
         }
       ]
     },
@@ -475,6 +489,13 @@
           "type": "xp",
           "xp": 50,
           "team_reward": false
+        },
+        {
+          "id": "0000000000A13E03",
+          "type": "choice",
+          "table_id": 10567424,
+          "team_reward": true,
+          "auto": "disabled"
         }
       ]
     },

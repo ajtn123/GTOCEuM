@@ -59,8 +59,7 @@ final class ExtendedTransferTest {
         h.setBlock(PORT.above(), AEBlocks.CREATIVE_ENERGY_CELL.block());
         h.setBlock(PORT, BuiltInRegistries.BLOCK.getOptional(Identifier.parse("extendedae:ex_io_port")).orElseThrow());
         var cells = drive(h, PORT.below()).getInternalInventory();
-        cells.setItemDirect(1, new ItemStack(BuiltInRegistries.ITEM.getOptional(
-                CoreAE.id("infinity_white_concrete_cell")).orElseThrow()));
+        cells.setItemDirect(1, appeng.items.storage.CreativeCellItem.ofItems(Items.WHITE_CONCRETE));
     }
 
     private static DriveBlockEntity drive(GameTestHelper h, BlockPos pos) {
@@ -147,7 +146,7 @@ final class ExtendedTransferTest {
         var filled = StorageCells.getCellInventory(port.getInternalInventory().getStackInSlot(0), null);
         h.assertTrue(filled != null && filled.getAvailableStacks().get(oak) == 32768
                         && filled.getAvailableStacks().get(concrete) == 0,
-                "Adjacent infinity cell should neither mint concrete nor block finite transfers");
+                "Adjacent creative cell should neither mint concrete nor block finite transfers");
     }
 
     static void assemblers(GameTestHelper h, IPatternDetails details) {

@@ -78,7 +78,9 @@ The other tech quests reach magic through these. In return, the Everlasting Guil
 
 ### Rules for both lines
 
-The layout and the English and Chinese texts of the tech and magic chapters are original, because GTO reserves all rights to its quest texts. Tasks only look at items and never take them. Item rewards are small supplies, paid once per team. Experience goes to each player. No reward skips a step of the chapter.
+The layout and the English and Chinese texts of the tech and magic chapters are original, because GTO reserves all rights to its quest texts. Tasks only look at items and never take them. Item rewards are paid once per team. Experience goes to each player.
+
+Six milestones provide building concrete. The first tools, solid boiler, steel, LV hull, steam turbine and LV assembler each unlock one team claim. Choose one of [16 colors](../../pack/config/ftbquests/quests/reward_tables/concrete.json5) per milestone and receive nine stacks of that color (576 blocks) at once. The team can repeat colors and leave choices unclaimed. Steam and LV each provide 27 stacks, a total of 3,456 blocks per team. FTB stores the table ID as a hexadecimal string and reads the choice reference as a decimal number.
 
 Tech and magic prerequisites follow the recipes. If a quest cannot be done without the items, research or landing of another quest, that quest is among its prerequisites, directly or through others. Keep it that way when a recipe or a quest changes. A machine part that only happens to be a task of the other line, such as the Stabilizer Core, needs no link.
 

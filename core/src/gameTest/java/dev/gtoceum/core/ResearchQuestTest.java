@@ -7,7 +7,9 @@ import dev.ftb.mods.ftbquests.quest.Chapter;
 import dev.ftb.mods.ftbquests.quest.Quest;
 import dev.ftb.mods.ftbquests.quest.ServerQuestFile;
 import dev.ftb.mods.ftbquests.quest.TeamData;
+import dev.ftb.mods.ftbquests.quest.reward.ChoiceReward;
 import dev.ftb.mods.ftbquests.quest.reward.ItemReward;
+import dev.ftb.mods.ftbquests.quest.reward.RewardAutoClaim;
 import dev.ftb.mods.ftbquests.quest.task.DimensionTask;
 import dev.ftb.mods.ftbquests.quest.task.ItemTask;
 import dev.ftb.mods.ftbquests.quest.task.TaskType;
@@ -41,6 +43,7 @@ final class ResearchQuestTest {
                         "Group title of " + group.getCodeString() + " in " + language);
             }
         }
+        concrete(h, file);
         // Tech I to XV, then Magic I to XV
         int[] sizes = {27, 20, 29, 28, 32, 29, 24, 29, 30, 34, 24, 33, 34, 33, 35,
                 26, 27, 28, 24, 31, 31, 29, 37, 24, 34, 30, 32, 27, 27, 25};
@@ -88,6 +91,33 @@ final class ResearchQuestTest {
                 .collect(java.util.stream.Collectors.toSet());
         h.assertTrue(relics.containsAll(dev.gtoceum.core.integration.magic.AlfheimEntry.RELICS),
                 "The quests ask for every relic, not only " + relics);
+    }
+
+    private static void concrete(GameTestHelper h, ServerQuestFile file) {
+        var table = file.getRewardTable(0xA13F00L);
+        h.assertTrue(table != null && table.getWeightedRewards().size() == 16, "Concrete reward table");
+        var colors = new java.util.HashSet<Identifier>();
+        for (var color : net.minecraft.world.item.DyeColor.values()) {
+            colors.add(Identifier.withDefaultNamespace(color.getName() + "_concrete"));
+        }
+        for (var entry : table.getWeightedRewards()) {
+            h.assertTrue(entry.getReward() instanceof ItemReward item && item.getCount() == 9 * 64
+                    && colors.remove(BuiltInRegistries.ITEM.getKey(item.getItem().getItem())), "Nine stacks of the chosen color");
+        }
+        var ids = new java.util.HashSet<String>();
+        for (long chapter : List.of(0xA10000L, 0xA20000L)) {
+            int count = 0;
+            for (var quest : file.getChapter(chapter).getQuests()) {
+                for (var reward : quest.getRewards()) {
+                    if (!(reward instanceof ChoiceReward choice) || choice.getTable() != table) continue;
+                    h.assertTrue(ids.add(choice.getCodeString()) && choice.isTeamReward()
+                            && choice.getAutoClaimType() == RewardAutoClaim.DISABLED,
+                            "Independent team choice " + choice.getCodeString());
+                    count++;
+                }
+            }
+            h.assertTrue(count == 3, "Expected three concrete choices in " + Long.toHexString(chapter));
+        }
     }
 
     private static ItemStack specimen(String name) {

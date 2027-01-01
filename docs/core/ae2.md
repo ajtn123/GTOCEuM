@@ -35,7 +35,7 @@ also covers Stellaris.
 
 ## Recipes
 
-`port-ae` converts 93 recipes of the normal preset. Ten need ExtendedAE and one ME Requester. [`AEProgression`](../../core/src/main/java/dev/gtoceum/core/ae/AEProgression.java) adds the access controller, Pattern Wildcard and pattern buffers. They cover processors, components from 1K to 256M, storage and crafting cores, terminals, the computer, disks and the Tesseract. AE2's processor shortcuts are removed once the replacement has loaded. Converting parts and blocks and copying presses still work.
+`port-ae` converts 92 recipes of the normal preset. Nine need ExtendedAE and one ME Requester. [`AEProgression`](../../core/src/main/java/dev/gtoceum/core/ae/AEProgression.java) adds the access controller, Pattern Wildcard and pattern buffers. They cover processors, components from 1K to 256M, storage and crafting cores, terminals, the computer, disks and the Tesseract. AE2's processor shortcuts are removed once the replacement has loaded. Converting parts and blocks and copying presses still work.
 
 - GTOCore's coordinate card is a Memory Card here, its matrix parts are molecular assemblers and speed cards, and the first interface tier is AE2's own.
 - Matrix paint takes Matter Balls, which a 1k component makes from 256 cobblestone each.
@@ -79,9 +79,14 @@ also covers Stellaris.
 | ME Configurable Storage Access Hatch | Limits or reserves up to 81 resources. |
 | ME Energy Substation, Access Hatch | Turns the substation's EU into AE. Each glass tier adds 30%. The extension doubles it and allows laser hatches. |
 | ME Void Box | Destroys marked resources, or all while none is marked. It can make matter balls or singularities of them. |
-| Infinite Resource Provider | Supplies the resources of 18 infinity cells. It needs ExtendedAE. |
 
 GTOCore's virtual item supply machine is deprecated and needs GTMThings. Its access hatch for algae is replaced by normal buses.
+
+## Moving water through an ME network
+
+For multiblocks that accept ME hatches, use the HV ME Output Hatch on the producer and an EV ME Stocking Input Hatch on each consumer. The output hatch tries to insert the entire buffered amount every 40 ticks by default. It can buffer up to 2,147,483,647 mB of each fluid. A full network leaves the excess in the hatch. The stocking hatch refreshes its view every 40 ticks by default and extracts from the network when a recipe runs. An ordinary ME Input Hatch instead refills a configured local stock.
+
+Allow space for the whole delivery between updates. At 20 ticks per second, a source producing 64 buckets per second sends batches of 128 buckets. The pack uses unlimited channels, but the network still needs power and free storage.
 
 ## Storage
 

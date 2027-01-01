@@ -30,17 +30,6 @@ public final class CoreClientEvents {
     @SubscribeEvent
     public static void transferCardTiers(net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent event) {
         if (!GtoceumCore.hasAE2Fork()) return;
-        if (net.neoforged.fml.ModList.get().isLoaded("extendedae")) {
-            dev.gtoceum.core.ae.InfinityCells.forEach((cell, block) ->
-                    event.register(cell, (graphics, font, stack, x, y) -> {
-                        graphics.pose().pushMatrix();
-                        graphics.pose().translate(x + 8, y + 8);
-                        graphics.pose().scale(0.5f);
-                        graphics.item(block.getDefaultInstance(), 0, 0);
-                        graphics.pose().popMatrix();
-                        return true;
-                    }));
-        }
         for (var card : dev.gtoceum.core.ae.CoreAE.SPEED_CARDS) {
             String number = java.util.List.of("II", "III", "IV", "V").get(card.get().transferTier() - 1);
             event.register(card.get(), (graphics, font, stack, x, y) -> {
@@ -51,13 +40,8 @@ public final class CoreClientEvents {
     }
 
     @SubscribeEvent
-    public static void infinityDrives(net.neoforged.neoforge.client.event.RegisterBlockStateModels event) {
+    public static void manaCellModels(net.neoforged.neoforge.client.event.RegisterBlockStateModels event) {
         if (GtoceumCore.hasAE2Fork()) ManaKeyRenderer.registerCells();
-        if (GtoceumCore.hasAE2Fork() && net.neoforged.fml.ModList.get().isLoaded("extendedae")) {
-            var model = net.minecraft.resources.Identifier.parse("extendedae:block/drive/infinity_cobblestone_cell");
-            dev.gtoceum.core.ae.InfinityCells.forEach((cell, block) ->
-                    appeng.api.client.StorageCellModels.registerModel(cell, model));
-        }
     }
 
     @SubscribeEvent

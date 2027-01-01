@@ -80,7 +80,7 @@ For cleanroom recipes, the processing plant needs a cleanroom around it. It does
 
 - The **steam vent hatch** holds the next recipe while its front is blocked.
 - **Void output** parts delete what they take. Outputs go to the part with the highest priority first. The filtered ones take a GregTech filter.
-- The **infinite water hatch** never runs dry, and pipes cannot drain it. The Infinite Parallel Control Hatch and the Void Energy Hatch have no recipe.
+- Feed water through an ordinary fluid input hatch. An EV single input holds 128 buckets. A separate EV Super Tank holds 32,768 buckets and can keep the hatch supplied through pipes. Each recipe still needs enough water in the machine when it starts. The Infinite Parallel Control Hatch and the Void Energy Hatch have no recipe.
 - The **IO Mirror Hatch** copies an item, fluid or dual hatch of the same team in the same dimension. Link it with a data stick.
 - The **rotor hatch** refills empty rotor holders of an idle mega turbine.
 - The **Exhaust Fan** is a muffler that needs three free blocks in front.

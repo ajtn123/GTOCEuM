@@ -33,7 +33,6 @@ public final class AEProgression {
 
     static void add() {
         ManaAE.recipes();
-        if (net.neoforged.fml.ModList.get().isLoaded("extendedae")) InfinityCells.recipes();
         if (CoreAE.QUEST != null) {
             VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), CoreAE.id("quest_ae_detector"),
                     new ItemStack(CoreAE.QUEST.get()), "ABA", "CDC", "ABA",

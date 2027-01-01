@@ -6,7 +6,7 @@ from collections import defaultdict
 from audit.activities import build, reactor_fluids
 from audit.electrochemistry import check_cells
 from audit.graph import (
-    COLORS, CORE, GT, MC, UNLIMITED, bill, constraints, group, resolve, tier_voltage, without_machines, without_recipes,
+    CORE, GT, MC, UNLIMITED, bill, constraints, group, resolve, tier_voltage, without_machines, without_recipes,
     without_sources)
 from building import building_recipes
 
@@ -89,10 +89,9 @@ ITEMS = {
               'me_input_buffer_part_machine_v2 me_export_buffer_v2 me_extend_pattern_buffer_v2 '
               'me_extend_pattern_buffer_ultra_v2 me_muffler_hatch_v2 me_big_storage_access_hatch '
               'me_io_storage_access_hatch me_configurable_storage_access_hatch me_energy_access_hatch '
-              'me_energy_substation me_void_box infinite_resource_provider me_storage_access_hatch_replacer '
+              'me_energy_substation me_void_box me_storage_access_hatch_replacer '
               'me_bigint_storage_access_hatch_replacer me_io_port_storage_access_hatch_replacer '
               'ex_pattern_buffer_upgrader ex_pattern_buffer_ultra_upgrader'),
-    'ME concrete cells': [f'{CORE}infinity_{color}_concrete_cell' for color in COLORS],
 }
 
 # Recipes that must run at some point.
@@ -202,7 +201,7 @@ def milestones(graph):
                                 CORE + 'me_teleportation_endpoint': 2, 'ae2:quantum_ring': 16,
                                 'ae2:quantum_link': 2, 'ae2:quantum_entangled_singularity': 2}),
         ('ME expansion', 'EV', False, one(*group(CORE, 'speed_card_iii me_interface_iii_part '
-                                            'me_pattern_content_sort_machine infinity_white_concrete_cell'))),
+                                            'me_pattern_content_sort_machine'))),
         ('Moon', 'EV', False, {**one(GT + 'ev_electric_motor', CORE + 'moon_data_chip', CORE + 'rocket_drive_1',
                                     *group('stellaris:', 'engineering_station rocket rocket_launch_pad '
                                            'space_suit_helmet space_suit_chestplate space_suit_leggings '

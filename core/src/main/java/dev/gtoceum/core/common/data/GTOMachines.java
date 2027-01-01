@@ -858,14 +858,6 @@ public final class GTOMachines {
             .workableTieredHullRenderer(GTCEu.id("block/machines/parallel_hatch"))
             .register();
 
-    public static final MachineEntry<MachineDefinition> INFINITE_WATER_HATCH = machine("infinite_water_hatch", "无限水仓", InfiniteWaterHatchPartMachine::new)
-            .tier(IV)
-            .allRotation()
-            .abilities(PartAbility.IMPORT_FLUIDS)
-            .tips(Tips.stat(Component.translatable("gtceu.part_sharing.enabled")))
-            .renderer(() -> new OverlayTieredMachineRenderer(IV, GTCEu.id("block/machine/part/reservoir_hatch")))
-            .register();
-
     public static final MachineEntry<MachineDefinition> INFINITE_INTAKE_HATCH = machine("infinite_intake_hatch", "无限进气仓", InfiniteIntakeHatchPartMachine::new)
             .tier(ULV)
             .allRotation()

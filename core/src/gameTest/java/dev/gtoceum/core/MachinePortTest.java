@@ -173,7 +173,6 @@ import dev.gtoceum.core.common.machine.multiblock.electric.nano.NanoPhagocytosis
 import dev.gtoceum.core.common.machine.multiblock.electric.nano.NanitesIntegratedMachine;
 import dev.gtoceum.core.common.machine.multiblock.generator.CombustionEngineMachine;
 import dev.gtoceum.core.common.machine.multiblock.generator.TurbineMachine;
-import dev.gtoceum.core.common.machine.multiblock.part.InfiniteWaterHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.LargeSteamHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.SteamFluidHatchPartMachine;
 import dev.gtoceum.core.common.machine.multiblock.part.SteamVentHatchMachine;
@@ -443,7 +442,7 @@ public final class MachinePortTest {
 
     /**
      * GTOCore's multiblock parts: the void output bus deletes the outputs it takes and passes on its priority, the
-     * filtered void buses take their kinds of filter, the infinite water hatch never runs dry, and a screwdriver's
+     * filtered void buses take their kinds of filter, the EV input hatch drains its finite supply, and a screwdriver's
      * swap turns a steam fluid input hatch into the output hatch with its fluid.
      */
     @SuppressWarnings("unchecked")
@@ -495,14 +494,18 @@ public final class MachinePortTest {
                 "The unfiltered Void Output Bus must not take a filter");
 
         BlockPos waterPos = new BlockPos(3, 2, 1);
-        helper.setBlock(waterPos, GTOMachines.INFINITE_WATER_HATCH.get().getBlock());
-        var water = (InfiniteWaterHatchPartMachine) MetaMachine.getMachine(helper.getLevel(),
-                helper.absolutePos(waterPos));
-        for (int i = 0; i < 3; i++) {
-            helper.assertTrue(water.tank.drainInternal(new FluidStack(Fluids.WATER, 1_000_000_000),
-                    IFluidHandler.FluidAction.EXECUTE).getAmount() == 1_000_000_000,
-                    "The Infinite Water Hatch must never run dry");
+        for (var id : java.util.List.of("gtceu:reservoir_hatch", "gtceu:infinite_water_cover",
+                "gtoceum_core:infinite_water_hatch")) {
+            helper.assertTrue(!net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(
+                    net.minecraft.resources.Identifier.parse(id)), id + " must be absent");
         }
+        helper.setBlock(waterPos, GTMachines.FLUID_IMPORT_HATCH[GTValues.EV].get().getBlock());
+        var water = (FluidHatchPartMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(waterPos));
+        var supply = new FluidStack(Fluids.WATER, 129_000);
+        helper.assertTrue(water.tank.fill(supply, IFluidHandler.FluidAction.EXECUTE) == 128_000
+                && water.tank.drainInternal(supply, IFluidHandler.FluidAction.EXECUTE).getAmount() == 128_000
+                && water.tank.drainInternal(supply, IFluidHandler.FluidAction.EXECUTE).isEmpty(),
+                "EV input must supply only the water inserted");
 
         BlockPos steamPos = new BlockPos(4, 2, 1);
         helper.setBlock(steamPos, GTOMachines.STEAM_FLUID_INPUT_HATCH.get().getBlock());

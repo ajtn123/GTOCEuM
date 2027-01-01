@@ -187,7 +187,7 @@ public final class EffectGallery {
             hatch("tip_forge", "nano_forge"), hatch("tip_center", "data_center"),
             hatch("tip_turbine", "steam_mega_turbine"), hatch("tip_overclock", "uev_overclock_hatch"),
             hatch("tip_full", "data_center"),
-            hatch("popup_pattern", "me_input_buffer_part_machine_v2"), hatch("infinite_resource_provider"),
+            hatch("popup_pattern", "me_input_buffer_part_machine_v2"),
             shot("wind_mill", () -> GTOMachines.WIND_MILL_TURBINE[GTValues.LV].get(), 4, 2, 1, 0, 0, 0),
             shot("grind_balls", MultiBlockD.ISA_MILL, 0, 0, 0, 0, 0, 0),
             window("plant_restart", MultiBlockA.CHEMICAL_PLANT))

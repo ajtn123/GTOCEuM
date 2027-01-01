@@ -129,6 +129,9 @@ KEPT = {
 
 
 def select(source, text):
+    # Water comes through ordinary fluid input hatches.
+    if source == 'GTOMachines.java':
+        text = without(text, ['INFINITE_WATER_HATCH'])
     if kept := KEPT.get(source):
         fields = set(re.findall(r'\b(?:Multiblock)?MachineDefinition(?:\[\])?\s+([A-Z][A-Z0-9_]*)\s*=',
                                 Source(text).masked))

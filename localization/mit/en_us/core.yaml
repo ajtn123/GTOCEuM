@@ -546,10 +546,6 @@ gtoceum_core:
       chance: "Recovery Chance: %s%%"
       slot: Muffler hatch of LuV or higher. It sets the recovery tier.
       cores: 4 to 16 Integrated Control Cores of the muffler's tier raise the recovery chance
-    infinite_provider:
-      _value: §7Supplies the network with the resources of 18 infinity cells and takes any amount of them back
-      on: Supplied
-      off: Not supplied
     replacer:
       busy: The network cannot take back the ingredients in this pattern buffer.
       storage: §7Sneak-right-click an ME Storage Access Hatch to replace it. The disk and its contents stay.

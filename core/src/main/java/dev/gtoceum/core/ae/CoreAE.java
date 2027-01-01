@@ -163,7 +163,6 @@ public final class CoreAE {
         for (int size : new int[] {1, 4, 16, 64, 256}) {
             ITEMS.registerItem("cell_component_" + size + "m", p -> new StorageComponentItem(p, size * 1024));
         }
-        if (net.neoforged.fml.ModList.get().isLoaded("extendedae")) InfinityCells.register(ITEMS);
         replacer("me_storage_access_hatch_replacer", "me_storage_access_hatch", false);
         replacer("me_bigint_storage_access_hatch_replacer", "me_big_storage_access_hatch", false);
         replacer("me_io_port_storage_access_hatch_replacer", "me_io_storage_access_hatch", false);

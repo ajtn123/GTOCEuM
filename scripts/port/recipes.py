@@ -47,15 +47,16 @@ ENTRY_POINTS = [
     'classified.$ClassifiedRecipe', 'Temporary',
     *(source.removesuffix('.java').replace('/', '.') for source in magic_recipes.LOADERS),
     'magic.BotaniaRecipes', 'magic.ArsNouveauRecipes', 'magic.MagicRecipesA', 'magic.MagicRecipesB']
-# Recipes that core adds by hand
-HAND_PORTED = {
+# Recipes replaced by hand or retired from the pack.
+EXCLUDED_RECIPES = {
     # The drinks in TradeRecipes use plain golden apples, regular apple cider and Mineralogy's lunar cheese.
     'processing/ColaRecipes.java': ['malic_acid_dust', 'malic_acid_d4ust', 'gto_exclusive_cola_lactic_acid',
                                     'gto_overseer_coke_'],
     'classified/AssemblyLineA.java': ['virtual_coin_miner'],
     # StarterMagicRecipes only adds these with Botania.
     'classified/Polarizer.java': ['magnetized_mana_cookie'],
-    'classified/Vanilla.java': ['mana_beam_assembler'],
+    'classified/Vanilla.java': ['mana_beam_assembler', 'infinite_water_hatch'],
+    'GTMTRecipe.java': ['infinite_resource_provider'],
 }
 CHANGES = [
     "Moved from com.gtocore to dev.gtoceum.core. Imports point to NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. "
@@ -115,11 +116,11 @@ def blame(file, source, position, reason):
     return {span: omission(file.text[slice(*span)], reason) for span in whole_recipe(source, position)}
 
 
-def leave_out_hand_ported(file):
-    for name in HAND_PORTED.get(file.source, ()):
+def leave_out_excluded(file):
+    for name in EXCLUDED_RECIPES.get(file.source, ()):
         spans = magic.recipe_statements(file.text, Source(file.text), re.escape(name))
         if len(spans) != 1:
-            raise ValueError(f'Review the recipe {name} of {file.source}, which core adds by hand')
+            raise ValueError(f'Review the recipe {name} of {file.source}, excluded from the port')
         file.edit({spans[0]: None})
 
 
@@ -240,7 +241,7 @@ def converted(nodes):
     own = [Ported(source, OUT / source, bind_fluids(write())) for source, write in magic_recipes.LOADERS.items()]
     ported = [port_loader(source) for source in SOURCES]
     for file in ported:
-        leave_out_hand_ported(file)
+        leave_out_excluded(file)
         leave_out_mods(file)
     known = {recipe for file in own
              for recipe in re.findall(r'\b([A-Z_]+)_RECIPES\.recipeBuilder\(CoreRecipes\.id\("(\w+)"\)', file.text)}

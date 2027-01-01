@@ -28,9 +28,9 @@ Four Acceleration Cards around a circuit make the next tier. Sneak-use a card on
 
 They work in import and export buses, I/O ports and ExtendedAE's buses. Different cards give the average of their factors. With redstone pulses a bus still moves one batch.
 
-## Infinity cells
+## Building resources
 
-[Infinity cells](../../core/src/main/java/dev/gtoceum/core/ae/InfinityCells.java) each supply one of the 16 concrete colors without limit. Make one in an EV Assembler with a 1M component, four EV Rock Crushers, four EV Macerators, four Infinite Water Covers and 9,216 mB of the matching dye.
+Water and cobblestone enter the network through regular storage or import buses. ExtendedAE's unlimited water and cobblestone cells remain available in creative mode. The pack removes their recipes and recipe advancements. Teams can choose their first 54 stacks of concrete in the [Steam and LV quests](quests.md).
 
 ## Terminals and parts
 

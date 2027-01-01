@@ -73,7 +73,7 @@ ore variants separately and fails on a new missing ore or a missing machine.
 | LV | A turbine, hull, assembler and storage | A basic circuit, a motor, the ULV Super Chest and Tank |
 | MV | Electric Blast Furnace, Dark Steel | A hull, motor, scanner and Precision Steam Mechanism |
 | HV and AE2 | [Ancient Reactor](../core/ae2.md#ancient-world) and suspicious Sky Stone | A whole ME network with autocrafting, wireless terminals and two [teleportation endpoints](../pack/transportation.md#me-teleportation) with a Quantum Bridge |
-| ME expansion | Infinity cells for concrete | A tier III speed card and interface, Pattern Content Access Terminal and all 16 concrete colors |
+| ME expansion | Faster processing and pattern editing | A tier III speed card and interface and the Pattern Content Access Terminal |
 | EV and Moon | Earth orbit, the Quantum Eye, Satellite Control Center, lunar survey | The flight equipment and fuel without landing on any planet |
 | IV | Recording assembly templates | Motor, scanner, Recipe Exporter, MK I crystal, Rocket Assembler |
 | LuV | Better chemistry and assembly | Motor and Chemical Plant |

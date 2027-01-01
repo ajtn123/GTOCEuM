@@ -92,7 +92,15 @@ final class ProgressionTest {
         if (mods.isLoaded("ae2importexportcard")) CardCraftingTest.check(helper);
         if (CoreAE.hasWirelessPages()) WirelessPageTest.check(helper);
         if (mods.isLoaded("extendedae")) {
-            InfinityCellsTest.check(helper);
+            helper.assertTrue(!BuiltInRegistries.ITEM.containsKey(CoreAE.id("infinite_resource_provider")),
+                    "Infinite Resource Provider must be absent");
+            for (var id : List.of("extendedae:infinity_water_cell", "extendedae:infinity_cobblestone_cell")) {
+                helper.assertTrue(BuiltInRegistries.ITEM.containsKey(Identifier.parse(id)), "Missing creative item " + id);
+            }
+            for (var color : net.minecraft.world.item.DyeColor.values()) {
+                var id = CoreAE.id("infinity_" + color.getName() + "_concrete_cell");
+                helper.assertTrue(!BuiltInRegistries.ITEM.containsKey(id), id + " must be absent");
+            }
             ProviderReturnTest.check(helper, pos);
         }
         else helper.succeed();
@@ -184,7 +192,6 @@ final class ProgressionTest {
                 "shapeless/me_storage_access_hatch_replacer", "shapeless/me_bigint_storage_access_hatch_replacer",
                 "shapeless/me_io_port_storage_access_hatch_replacer", "shapeless/ex_pattern_buffer_upgrader",
                 "shapeless/ex_pattern_buffer_ultra_upgrader"}) checks.add(path);
-        if (ModList.get().isLoaded("extendedae")) checks.add("shaped/infinite_resource_provider");
         // The building worlds have their own collector and scrubber recipes.
         Map.of("gas_collector/flat", VoidTransporterMachine.FLAT, "gas_collector/void", VoidTransporterMachine.VOID,
                 "air_scrubber/flat_scrubber", VoidTransporterMachine.FLAT,

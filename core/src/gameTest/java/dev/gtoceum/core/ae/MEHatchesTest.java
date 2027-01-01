@@ -636,25 +636,6 @@ final class MEHatchesTest {
         });
     }
 
-    /** Kept apart, because its classes need ExtendedAE. */
-    static final class Provider {
-        static void check(GameTestHelper h) {
-            network(h);
-            InfiniteProvider provider = hatch(h, "infinite_resource_provider", Direction.NORTH);
-            provider.cells.setStackInSlot(4, new ItemStack(item("infinity_white_concrete_cell")));
-            var concrete = AEItemKey.of(Items.WHITE_CONCRETE);
-            h.runAfterDelay(40, () -> {
-                var network = store(provider.getMainNode());
-                h.assertTrue(network.isInfinite(concrete) && extract(network, concrete, 1L << 40) == 1L << 40
-                        && insert(provider, concrete, 1L << 40) == 1L << 40 && insert(provider, IRON, 1) == 0, "Supply");
-                provider.setEnabled(4, false);
-                h.assertTrue(extract(network, concrete, 1) == 0, "A disabled slot must not supply");
-                MachinePortTest.openWindow(h, provider);
-                h.succeed();
-            });
-        }
-    }
-
     static void energy(GameTestHelper h) {
         var definition = (MultiblockMachineDefinition) GTRegistries.MACHINES.getValue(CoreAE.id("me_energy_substation"));
         var tower = MachinePortTest.form(h, definition, new BlockPos(6, 3, 3));

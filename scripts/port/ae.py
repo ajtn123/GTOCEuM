@@ -15,7 +15,6 @@ LOADERS = {
     'data/recipe/ae2/AE2.java': None,
     'integration/ae/SpeedCards.java': {'speed_card'},
     'data/recipe/MachineRecipe.java': {'me_disk_storage', 'me_disk_box', 'me_void_box'},
-    'data/recipe/GTMTRecipe.java': {'infinite_resource_provider'},
     'data/recipe/MEHatchRecipes.java': {
         'me_muffler_hatch', 'me_export_buffer', 'me_tag_filter_stock_bus_part_machine',
         'me_tag_filter_stock_hatch_part_machine', 'me_tag_filter_input_bus_part_machine',
@@ -99,7 +98,6 @@ ITEMS = {
     'OptionalMachine.ME_EXPORT_BUFFER': 'me_export_buffer_v2',
     'CustomMachines.ME_EXPORT_BUFFER': 'me_export_buffer_v2',
     'GTAEMachines.ME_VOID_BOX': 'me_void_box',
-    'GTAEMachines.INFINITE_RESOURCE_PROVIDER': 'infinite_resource_provider',
     'GTAEMachines.ME_TAG_FILTER_STOCK_BUS': 'me_tag_filter_stock_bus_v2',
     'GTAEMachines.ME_TAG_FILTER_STOCK_HATCH': 'me_tag_filter_stock_hatch_v2',
     'GTAEMachines.ME_TAG_FILTER_INPUT_BUS': 'me_tag_filter_input_bus_v2',
@@ -199,8 +197,6 @@ def port():
         for name, statement in statements(loader, names):
             statement = convert(name, statement)
             mod = next((mod for mod in groups if mod and f'"{mod}:' in statement), '')
-            if name == 'infinite_resource_provider':
-                mod = 'extendedae'
             groups['' if name in UNGUARDED else mod].append(statement)
     for machine, item in CONVERTERS.items():
         groups[''].append(f'''VanillaRecipeHelper.addShapelessRecipe(GtoceumCore.id("{item}"),

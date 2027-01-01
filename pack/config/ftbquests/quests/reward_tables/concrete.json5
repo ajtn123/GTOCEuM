@@ -1,0 +1,149 @@
+{
+  "id": "0000000000A13F00",
+  "rewards": [
+    {
+      "id": "0000000000A13F01",
+      "type": "item",
+      "item": {
+        "id": "minecraft:white_concrete",
+        "count": 1
+      },
+      "count": 576
+    },
+    {
+      "id": "0000000000A13F02",
+      "type": "item",
+      "item": {
+        "id": "minecraft:light_gray_concrete",
+        "count": 1
+      },
+      "count": 576
+    },
+    {
+      "id": "0000000000A13F03",
+      "type": "item",
+      "item": {
+        "id": "minecraft:gray_concrete",
+        "count": 1
+      },
+      "count": 576
+    },
+    {
+      "id": "0000000000A13F04",
+      "type": "item",
+      "item": {
+        "id": "minecraft:black_concrete",
+        "count": 1
+      },
+      "count": 576
+    },
+    {
+      "id": "0000000000A13F05",
+      "type": "item",
+      "item": {
+        "id": "minecraft:brown_concrete",
+        "count": 1
+      },
+      "count": 576
+    },
+    {
+      "id": "0000000000A13F06",
+      "type": "item",
+      "item": {
+        "id": "minecraft:red_concrete",
+        "count": 1
+      },
+      "count": 576
+    },
+    {
+      "id": "0000000000A13F07",
+      "type": "item",
+      "item": {
+        "id": "minecraft:orange_concrete",
+        "count": 1
+      },
+      "count": 576
+    },
+    {
+      "id": "0000000000A13F08",
+      "type": "item",
+      "item": {
+        "id": "minecraft:yellow_concrete",
+        "count": 1
+      },
+      "count": 576
+    },
+    {
+      "id": "0000000000A13F09",
+      "type": "item",
+      "item": {
+        "id": "minecraft:lime_concrete",
+        "count": 1
+      },
+      "count": 576
+    },
+    {
+      "id": "0000000000A13F0A",
+      "type": "item",
+      "item": {
+        "id": "minecraft:green_concrete",
+        "count": 1
+      },
+      "count": 576
+    },
+    {
+      "id": "0000000000A13F0B",
+      "type": "item",
+      "item": {
+        "id": "minecraft:cyan_concrete",
+        "count": 1
+      },
+      "count": 576
+    },
+    {
+      "id": "0000000000A13F0C",
+      "type": "item",
+      "item": {
+        "id": "minecraft:light_blue_concrete",
+        "count": 1
+      },
+      "count": 576
+    },
+    {
+      "id": "0000000000A13F0D",
+      "type": "item",
+      "item": {
+        "id": "minecraft:blue_concrete",
+        "count": 1
+      },
+      "count": 576
+    },
+    {
+      "id": "0000000000A13F0E",
+      "type": "item",
+      "item": {
+        "id": "minecraft:purple_concrete",
+        "count": 1
+      },
+      "count": 576
+    },
+    {
+      "id": "0000000000A13F0F",
+      "type": "item",
+      "item": {
+        "id": "minecraft:magenta_concrete",
+        "count": 1
+      },
+      "count": 576
+    },
+    {
+      "id": "0000000000A13F10",
+      "type": "item",
+      "item": {
+        "id": "minecraft:pink_concrete",
+        "count": 1
+      },
+      "count": 576
+    }
+  ]
+}

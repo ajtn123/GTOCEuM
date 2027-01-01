@@ -8,6 +8,7 @@ quests:
       quest_desc:
         - Break gravel for flint and leaves for sticks. One flint above a stick makes the knife. Cut short grass with it to get plant fiber.
         - The axe takes two flint, a plant fiber and a stick. Fell a tree and craft a table from the planks.
+        - Choose one color for your team and claim 9 stacks of concrete (576 blocks) at once. Leave 9 inventory slots free. Steam and LV each offer three choices. You can pick a different color each time, for 54 stacks in total.
     A11002:
       quest_desc:
         - Two flint and five stone. It grinds ingots, coal, clay blocks and bricks into dust.
@@ -24,6 +25,7 @@ quests:
       quest_desc:
         - It burns furnace fuel and turns water into steam. Bronze pipes carry the steam to your machines.
         - Never let it run dry. When water reaches a hot, empty boiler, the boiler explodes. Let it cool down first.
+        - Choose one color for your team and claim 9 stacks of concrete (576 blocks) at once. Leave 9 inventory slots free.
     A11006:
       quest_desc:
         - Two furnaces, six small bronze pipes and a Bricked Bronze Hull. Three copper and one tin ingot now give four bronze.
@@ -53,6 +55,7 @@ quests:
       quest_desc:
         - Molds, LV casings and pistons all take steel. Keep the furnace running while you work on circuit boards.
         - One coke replaces two coal and finishes sooner.
+        - Choose one color for your team and claim 9 stacks of concrete (576 blocks) at once. Leave 9 inventory slots free.
     A1100D:
       quest_desc:
         - Twenty-five Coke Oven Bricks around an empty center, with the controller in the middle of one side. The controller takes four more.

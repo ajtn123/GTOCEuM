@@ -546,10 +546,6 @@ gtoceum_core:
       chance: 回收概率：%s%%
       slot: 放入 LuV 或更高等级的消声仓，决定回收等级
       cores: 放入 4 至 16 个与消声仓同级的集成控制核心可提高回收概率
-    infinite_provider:
-      _value: §7为网络提供 18 个无限元件中的资源，并可接收任意数量的同种资源
-      on: 提供中
-      off: 不提供
     replacer:
       busy: 网络无法收回此样板总成中的原料。
       storage: §7潜行右击 ME 存储访问仓以替换它。磁盘及其内容会保留。

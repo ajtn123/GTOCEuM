@@ -38,7 +38,9 @@ public final class AEMaterials {
             Identifier.parse("extendedae:quartz_blend_normal"),
             Identifier.parse("extendedae:quartz_blend_alt"),
             Identifier.parse("extendedae:silicon_compress"),
-            Identifier.parse("extendedae:silicon_decompress"));
+            Identifier.parse("extendedae:silicon_decompress"),
+            Identifier.parse("extendedae:infinity_water_cell"),
+            Identifier.parse("extendedae:infinity_cobblestone_cell"));
 
     private static final String STORAGE = "silicon_block";
     private static final Identifier SILICON_BLOCK = Identifier.parse("gtceu:silicon_block");

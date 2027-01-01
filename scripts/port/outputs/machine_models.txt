@@ -227,7 +227,6 @@ src/main/resources/assets/gtoceum_core/blockstates/industrial_flotation_cell.jso
 src/main/resources/assets/gtoceum_core/blockstates/industrial_platform_deployment_tools.json
 src/main/resources/assets/gtoceum_core/blockstates/infinite_intake_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/infinite_parallel_hatch.json
-src/main/resources/assets/gtoceum_core/blockstates/infinite_water_hatch.json
 src/main/resources/assets/gtoceum_core/blockstates/infinity_fluid_drilling_rig.json
 src/main/resources/assets/gtoceum_core/blockstates/integrated_assembler.json
 src/main/resources/assets/gtoceum_core/blockstates/integrated_ore_processor.json
@@ -1436,7 +1435,6 @@ src/main/resources/assets/gtoceum_core/items/industrial_flotation_cell.json
 src/main/resources/assets/gtoceum_core/items/industrial_platform_deployment_tools.json
 src/main/resources/assets/gtoceum_core/items/infinite_intake_hatch.json
 src/main/resources/assets/gtoceum_core/items/infinite_parallel_hatch.json
-src/main/resources/assets/gtoceum_core/items/infinite_water_hatch.json
 src/main/resources/assets/gtoceum_core/items/infinity_fluid_drilling_rig.json
 src/main/resources/assets/gtoceum_core/items/integrated_assembler.json
 src/main/resources/assets/gtoceum_core/items/integrated_ore_processor.json
@@ -3315,8 +3313,6 @@ src/main/resources/assets/gtoceum_core/models/block/machine/infinite_parallel_ha
 src/main/resources/assets/gtoceum_core/models/block/machine/infinite_parallel_hatch/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/infinite_parallel_hatch/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/infinite_parallel_hatch/part_3.json
-src/main/resources/assets/gtoceum_core/models/block/machine/infinite_water_hatch.json
-src/main/resources/assets/gtoceum_core/models/block/machine/infinite_water_hatch/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/infinity_fluid_drilling_rig.json
 src/main/resources/assets/gtoceum_core/models/block/machine/infinity_fluid_drilling_rig/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/infinity_fluid_drilling_rig/part_1.json
@@ -6625,7 +6621,6 @@ src/main/resources/assets/gtoceum_core/models/item/industrial_flotation_cell.jso
 src/main/resources/assets/gtoceum_core/models/item/industrial_platform_deployment_tools.json
 src/main/resources/assets/gtoceum_core/models/item/infinite_intake_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/infinite_parallel_hatch.json
-src/main/resources/assets/gtoceum_core/models/item/infinite_water_hatch.json
 src/main/resources/assets/gtoceum_core/models/item/infinity_fluid_drilling_rig.json
 src/main/resources/assets/gtoceum_core/models/item/integrated_assembler.json
 src/main/resources/assets/gtoceum_core/models/item/integrated_ore_processor.json
