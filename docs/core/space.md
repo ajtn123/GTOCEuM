@@ -59,10 +59,12 @@ spanned both axes in all four maps. Sea ice and small islands may still block a 
 
 ## Viridia
 
-Viridia keeps Far Orbits' terrain, stone and breathable atmosphere. Core reads the biomes and
-tree features from the installed game and Terralith at startup. The eight local biomes have IDs
-under `gtoceum_core:viridia/`. The climate bands and surface rules come from
-[`scripts/port/space.py`](../../scripts/port/space.py). Run `port-space` after editing them.
+Far Orbits generates Viridia (Barnarda C) with breathable air, stone and eight local biomes
+under `stellaris_far_orbits:barnarda_c/`. It reads the biome and tree definitions from the
+installed game and Terralith at startup. Both clients and servers need Terralith 2.6.2 or
+later and Lithostitched 1.8.1 or later. The climate bands and surface rules come from
+[`scripts/barnarda_c.py`](../../mods/stellaris-far-orbits/scripts/barnarda_c.py) in Far Orbits.
+Use its `port_gto_worlds.py` to rebuild the dimension and noise settings.
 
 | Habitats | Source | Base water output |
 | --- | --- | --- |
@@ -71,7 +73,8 @@ under `gtoceum_core:viridia/`. The climate bands and surface rules come from
 | Warm River | Terralith | 100% |
 | Beach, Lukewarm Ocean, Deep Lukewarm Ocean | Minecraft | 100% |
 
-The three `gtceu:water_pump/` biome tags assign these yields without enabling structures.
+Core's three `gtceu:water_pump/` biome tags assign these yields without enabling structures.
+Run `port-space` after editing the pump groups in [space.py](../../scripts/port/space.py).
 Precipitation still gives the usual 50% bonus. The planet omits vanilla ores and ore veins,
 geodes, fossils, monster rooms, Apotheosis boss dungeons and rogue spawners. Mineralogy
 still places [eight veins](../../mods/gregtech-mineralogy/src/main/resources/veins/barnarda_c)

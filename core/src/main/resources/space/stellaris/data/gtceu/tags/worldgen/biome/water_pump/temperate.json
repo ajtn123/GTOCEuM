@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "stellaris_far_orbits:barnarda_c/yosemite_lowlands",
+      "required": false
+    },
+    {
+      "id": "stellaris_far_orbits:barnarda_c/blooming_valley",
+      "required": false
+    },
+    {
+      "id": "stellaris_far_orbits:barnarda_c/cloud_forest",
+      "required": false
+    }
+  ]
+}

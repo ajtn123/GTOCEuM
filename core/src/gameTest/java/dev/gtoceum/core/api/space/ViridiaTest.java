@@ -6,7 +6,6 @@ import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
 import com.gregtechceu.gtceu.utils.GTUtil;
 import com.mojang.serialization.JsonOps;
-import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -39,7 +38,7 @@ final class ViridiaTest {
             "beach", 1000, "lukewarm_ocean", 1000, "deep_lukewarm_ocean", 1000, "warm_river", 1000,
             "orchid_swamp", 800, "blooming_valley", 250, "cloud_forest", 250, "yosemite_lowlands", 250);
 
-    static void check(GameTestHelper h, boolean terralith) {
+    static void check(GameTestHelper h) {
         var level = h.getLevel();
         var server = level.getServer();
         var log = wood("log");
@@ -64,7 +63,6 @@ final class ViridiaTest {
 
         grow(h, sapling, log, leaves);
 
-        if (!terralith) return;
         // The flat GameTest preset omits planetary levels. Decode the active pack with the real registries.
         var registries = level.registryAccess();
         var world = SpaceBody.BARNARDA_C.surface().identifier();
@@ -86,12 +84,12 @@ final class ViridiaTest {
         h.assertValueEqual(biomes.size(), WATER.size(), "Viridia biome count");
         for (var biome : biomes) {
             var key = biome.unwrapKey().orElseThrow().identifier();
-            String name = key.getPath().substring("viridia/".length());
-            h.assertTrue(key.equals(GtoceumCore.id("viridia/" + name)) && WATER.containsKey(name)
+            String name = key.getPath().substring(key.getPath().lastIndexOf('/') + 1);
+            h.assertTrue(key.equals(world.withSuffix("/" + name)) && WATER.containsKey(name)
                     && GTUtil.getPumpBiomeModifier(biome) == WATER.get(name), "Water yield in " + key);
             var features = biome.value().getGenerationSettings().features().stream().flatMap(set -> set.stream())
                     .map(holder -> holder.unwrapKey().orElseThrow().identifier().toString()).toList();
-            h.assertTrue(features.contains("gtoceum_core:viridia/oaks") == name.equals("yosemite_lowlands")
+            h.assertTrue(features.contains(world + "/oaks") == name.equals("yosemite_lowlands")
                     && !features.contains("terralith:yosemite/oaks"), "Local lowland trees in " + key);
             h.assertTrue(features.stream().noneMatch(id -> id.contains("monster_room") || id.contains("boss_dungeon")
                     || id.contains("rogue_spawner") || id.startsWith("minecraft:ore_")), "Unwanted features in " + key);
@@ -99,7 +97,7 @@ final class ViridiaTest {
         var trees = registries.lookupOrThrow(Registries.CONFIGURED_FEATURE);
         for (String tree : List.of("oak", "oak_mega")) {
             for (boolean local : List.of(false, true)) {
-                var id = local ? GtoceumCore.id("viridia/" + tree) : Identifier.parse("terralith:yosemite/" + tree);
+                var id = local ? world.withSuffix("/" + tree) : Identifier.parse("terralith:yosemite/" + tree);
                 var entry = trees.getOrThrow(ResourceKey.create(Registries.CONFIGURED_FEATURE, id)).value();
                 var config = (TreeConfiguration) entry.config();
                 h.assertTrue(config.trunkProvider.getState(level, level.getRandom(), BlockPos.ZERO).is(local ? log : Blocks.OAK_LOG)

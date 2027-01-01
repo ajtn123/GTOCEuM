@@ -213,7 +213,14 @@ planet_names:
     advancements.nether.uneasy_alliance.description: Escort a Ghast safely from the Nether to Pelara… then kill it
 
   stellaris_far_orbits:
-    biome.stellaris_far_orbits.barnarda_c_biome: Viridia Surface
+    biome.stellaris_far_orbits.barnarda_c.yosemite_lowlands: Viridia Yosemite Lowlands
+    biome.stellaris_far_orbits.barnarda_c.warm_river: Viridia Warm River
+    biome.stellaris_far_orbits.barnarda_c.blooming_valley: Viridia Blooming Valley
+    biome.stellaris_far_orbits.barnarda_c.cloud_forest: Viridia Cloud Forest
+    biome.stellaris_far_orbits.barnarda_c.orchid_swamp: Viridia Orchid Swamp
+    biome.stellaris_far_orbits.barnarda_c.beach: Viridia Beach
+    biome.stellaris_far_orbits.barnarda_c.lukewarm_ocean: Viridia Lukewarm Ocean
+    biome.stellaris_far_orbits.barnarda_c.deep_lukewarm_ocean: Viridia Deep Lukewarm Ocean
     biome.stellaris_far_orbits.ceres_biome: Lithen Surface
     biome.stellaris_far_orbits.enceladus_biome: Nivelle Surface
     biome.stellaris_far_orbits.ganymede_biome: Neris Surface
@@ -268,6 +275,7 @@ planet_names:
     dimension.stellaris_far_orbits.titan_orbit: Ambrin Orbit
     dimension.stellaris_far_orbits.venus: Vespera
     dimension.stellaris_far_orbits.venus_orbit: Vespera Orbit
+    pack.stellaris_far_orbits.barnarda_c: Viridia Biomes
     planet.stellaris_far_orbits.barnarda_c: Viridia
     planet.stellaris_far_orbits.barnarda_c_orbit: Viridia Orbit
     planet.stellaris_far_orbits.ceres: Lithen

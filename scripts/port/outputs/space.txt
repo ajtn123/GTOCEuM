@@ -1,4 +1,5 @@
 src/main/resources/space/pelara/continents.json
+src/main/resources/space/stellaris/data/gtceu/tags/worldgen/biome/water_pump/aquatic.json
+src/main/resources/space/stellaris/data/gtceu/tags/worldgen/biome/water_pump/temperate.json
+src/main/resources/space/stellaris/data/gtceu/tags/worldgen/biome/water_pump/wet.json
 src/main/resources/space/stellaris/pack.mcmeta
-src/main/resources/space/viridia/climate.json
-src/main/resources/space/viridia/surface.json

@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "stellaris_far_orbits:barnarda_c/warm_river",
+      "required": false
+    },
+    {
+      "id": "stellaris_far_orbits:barnarda_c/beach",
+      "required": false
+    },
+    {
+      "id": "stellaris_far_orbits:barnarda_c/lukewarm_ocean",
+      "required": false
+    },
+    {
+      "id": "stellaris_far_orbits:barnarda_c/deep_lukewarm_ocean",
+      "required": false
+    }
+  ]
+}

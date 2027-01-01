@@ -26,7 +26,15 @@ dimension:
     mercury_orbit: Mercury Orbit
 biome:
   stellaris_far_orbits:
-    barnarda_c_biome: Barnarda C Surface
+    barnarda_c:
+      yosemite_lowlands: Barnarda C Yosemite Lowlands
+      warm_river: Barnarda C Warm River
+      blooming_valley: Barnarda C Blooming Valley
+      cloud_forest: Barnarda C Cloud Forest
+      orchid_swamp: Barnarda C Orchid Swamp
+      beach: Barnarda C Beach
+      lukewarm_ocean: Barnarda C Lukewarm Ocean
+      deep_lukewarm_ocean: Barnarda C Deep Lukewarm Ocean
     ceres_biome: Ceres Surface
     enceladus_biome: Enceladus Surface
     ganymede_biome: Ganymede Surface
@@ -54,3 +62,6 @@ block:
     mercury_stone: Mercury Stone
     barnarda_c_sapling: Barnarda C Sapling
     barnarda_c_planks: Barnarda C Planks
+pack:
+  stellaris_far_orbits:
+    barnarda_c: Barnarda C Biomes

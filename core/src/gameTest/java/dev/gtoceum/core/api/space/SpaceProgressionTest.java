@@ -217,9 +217,8 @@ public final class SpaceProgressionTest {
         boolean stellaris = mods.isLoaded("stellaris");
         boolean far = mods.isLoaded("stellaris_far_orbits");
         boolean planetaryOres = stellaris && far;
-        boolean terralith = mods.isLoaded("terralith");
-        if (terralith) PelaraTest.check(helper);
-        if (far) ViridiaTest.check(helper, terralith);
+        if (mods.isLoaded("terralith")) PelaraTest.check(helper);
+        if (far) ViridiaTest.check(helper);
         var assembler = helper.getLevel().getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE,
                 dev.gtoceum.core.GtoceumCore.id("shaped/rocket_assembler")));
         var orbital = recipes.byType(GTORecipeTypes.ROCKET_ASSEMBLER_RECIPES.get());

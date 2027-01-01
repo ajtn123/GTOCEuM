@@ -33,7 +33,7 @@ final class PelaraTerrain {
         var local = GtoceumCore.id("pelara/continents");
         remapped.put(CONTINENTS, local);
         output.accept(file(local), curve);
-        var settings = PlanetTerrainPack.terrain(SETTINGS, vanilla);
+        var settings = PelaraTerrainPack.terrain(SETTINGS, vanilla);
         if (!redirect(settings.getAsJsonObject("noise_router"))) {
             throw new IllegalStateException("Terralith's Overworld no longer uses " + CONTINENTS);
         }
@@ -48,7 +48,7 @@ final class PelaraTerrain {
     private Identifier local(Identifier id) {
         var found = remapped.get(id);
         if (found != null) return found;
-        var function = PlanetTerrainPack.terrain(file(id), vanilla);
+        var function = PelaraTerrainPack.terrain(file(id), vanilla);
         var replacement = id;
         if (redirect(function)) {
             replacement = GtoceumCore.id("pelara/" + id.getNamespace() + "/" + id.getPath());

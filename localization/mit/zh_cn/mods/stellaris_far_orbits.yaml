@@ -26,7 +26,15 @@ dimension:
     mercury_orbit: 水星轨道
 biome:
   stellaris_far_orbits:
-    barnarda_c_biome: 巴纳德C地表
+    barnarda_c:
+      yosemite_lowlands: 巴纳德C约塞米蒂低地
+      warm_river: 巴纳德C暖水河
+      blooming_valley: 巴纳德C繁盛峡谷
+      cloud_forest: 巴纳德C云白森林
+      orchid_swamp: 巴纳德C兰花沼泽
+      beach: 巴纳德C沙滩
+      lukewarm_ocean: 巴纳德C温水海洋
+      deep_lukewarm_ocean: 巴纳德C温水深海
     ceres_biome: 谷神星地表
     enceladus_biome: 土卫二地表
     ganymede_biome: 木卫三地表
@@ -54,3 +62,6 @@ block:
     mercury_stone: 水星岩石
     barnarda_c_sapling: 巴纳德C树苗
     barnarda_c_planks: 巴纳德C木板
+pack:
+  stellaris_far_orbits:
+    barnarda_c: 巴纳德C群系

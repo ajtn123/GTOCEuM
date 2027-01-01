@@ -23,16 +23,6 @@ planet:
     mars: 赤原星
 
 biome:
-  gtoceum_core:
-    viridia:
-      yosemite_lowlands: 青野星约塞米蒂低地
-      warm_river: 青野星暖水河
-      blooming_valley: 青野星繁盛峡谷
-      cloud_forest: 青野星云白森林
-      orchid_swamp: 青野星兰花沼泽
-      beach: 青野星沙滩
-      lukewarm_ocean: 青野星温水海洋
-      deep_lukewarm_ocean: 青野星温水深海
   stellaris:
     red_desert: 红色沙漠
 
@@ -893,6 +883,6 @@ pack:
     ae2: GTOCEuM AE2 进程
     integrations: GTOCEuM 模组联动资源
     planet_records: GTOCEuM 星球数据
-    terrain: 云汐星与青野星地貌
+    terrain: 云汐星地貌
     ultimine: GTOCEuM 连锁挖掘设备保护
     source_gems: GTOCEuM 魔源宝石

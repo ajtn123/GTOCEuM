@@ -23,16 +23,6 @@ planet:
     mars: Ravia
 
 biome:
-  gtoceum_core:
-    viridia:
-      yosemite_lowlands: Viridia Yosemite Lowlands
-      warm_river: Viridia Warm River
-      blooming_valley: Viridia Blooming Valley
-      cloud_forest: Viridia Cloud Forest
-      orchid_swamp: Viridia Orchid Swamp
-      beach: Viridia Beach
-      lukewarm_ocean: Viridia Lukewarm Ocean
-      deep_lukewarm_ocean: Viridia Deep Lukewarm Ocean
   stellaris:
     red_desert: Red Desert
 
@@ -893,6 +883,6 @@ pack:
     ae2: GTOCEuM AE2 Progression
     integrations: GTOCEuM Mod Integration Resources
     planet_records: GTOCEuM Planet Data
-    terrain: Pelara and Viridia Landscapes
+    terrain: Pelara Landscapes
     ultimine: GTOCEuM Ultimine Equipment Protection
     source_gems: GTOCEuM Source Gems
