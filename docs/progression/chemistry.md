@@ -69,11 +69,8 @@ recipe type. Give both jobs output space and enough power to run at the same tim
 The Hub uses its coils for parallel work. Budget the full recipe power for each parallel.
 The ordinary Cracking Unit and the Large Cracking Bank share the coil discount.
 
-**Upgrading an existing world.** Leave the former Large Cracker, Cracker Hub or Mega Bath Tank
-in its original position. It becomes the fitting. Place the matching GT8 controller one block
-in front, facing out. Use an idle controller so it can take over any paid work. Keep the old
-shell and inventories. A paid job waits for the layout that started it if you remove the section.
-To finish the batch, restore that layout before changing modes or dismantling the line.
+Removing the section pauses work that has already consumed its inputs. Restore the same
+layout to resume the batch without supplying the inputs again.
 
 The Magnetic Energy Reaction Furnace still gates Cosmic Singularity production. Wood
 Distillation still uses its own controller and separate liquid and gas outlets.

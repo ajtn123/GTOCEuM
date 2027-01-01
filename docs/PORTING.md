@@ -5,7 +5,8 @@ GTOCEuM Core (`gtoceum_core`) rebuilds GTOCore's gameplay on GregTech Modern 8. 
 ## Decisions
 
 - **Licenses:** ported files keep GTOCore's license, and everything else is MIT. [Licensing](LICENSING.md#adding-a-file)
-- **Namespaces** follow the registration owner. Core uses `gtoceum_core`. Materials and their generated forms can also belong to `gtceu`, `gregtech_chemistry` or `gregtech_mineralogy`. Old worlds are not migrated.
+- **Namespaces** follow the registration owner. Core uses `gtoceum_core`. Materials and their generated forms can also belong to `gtceu`, `gregtech_chemistry` or `gregtech_mineralogy`.
+- **World saves.** Until the first public release, develop Core and the mods against the current save format only. Do not add migrations from earlier builds, aliases for removed registry IDs or readers for obsolete files and tags. Use a fresh development world after an incompatible change. Keep normal saving, reloading, chunk unloading and interrupted machine recovery working. Preserve compatibility with current dependencies and data packs.
 - **GTOLib** is private. Use GregTech Modern 8's equivalent, or write a small type from how GTOCore uses it.
 - **GregTech** changes only through hooks in [the fork](forks/gregtech-modern.md#rules).
 - **Preset:** only GTO's normal difficulty.

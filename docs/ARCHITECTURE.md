@@ -76,7 +76,7 @@ structure, HV craft and overclocking remain in GT8.
 registers the leaching lid and manifold, flotation aerator, rare earth cascade, precision cooling section and two dryer upgrades as single-vessel parts.
 Another three [production sections](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/machine/structure/ProductionSection.java)
 fit the GT8 Cracking Unit and Large Chemical Bath. The same controller can form the normal
-structure or an entire upgraded layout. The section occupies the former controller position.
+structure or an entire upgraded layout. The section sits directly behind the controller.
 [Installation and recovery](progression/chemistry.md#upgrading-a-cracking-unit-or-large-chemical-bath)
 describe the host position and how to finish a paid charge after a layout change.
 

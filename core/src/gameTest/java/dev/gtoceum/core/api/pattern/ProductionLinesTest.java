@@ -21,7 +21,6 @@ import dev.gtoceum.core.common.machine.multiblock.part.ProgrammableHatchPartMach
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -107,48 +106,27 @@ public final class ProductionLinesTest {
         var fitting = FactoryLines.part(host, ProcessFitting.class);
         var socket = fitting.getBlockPos();
         test.assertTrue(socket.equals(host.getBlockPos().relative(host.getFrontFacing().getOpposite())),
-                "The original controller socket must sit directly behind the new one");
-        var oldBlock = fitting.getBlockState();
+                "The fitting must sit directly behind the controller");
+        var fittingState = fitting.getBlockState();
         int elapsed = logic.getProgress();
         var lookup = level.registryAccess();
-        var oldJobs = logic.getSyncDataHolder().serializeNBT(lookup);
         // A downgrade cannot finish the paid parallel jobs on a basic controller.
-        stock.getSyncDataHolder().deserializeNBT(lookup, oldJobs.copy());
+        stock.getSyncDataHolder().deserializeNBT(lookup, logic.getSyncDataHolder().serializeNBT(lookup));
         stock.serverTick();
         test.assertTrue(stock.isWaiting() && stock.getProgress() == elapsed && stock.runningRecipes() == 2,
                 "A basic layout must keep the paid batch paused");
         stock.resetRecipeLogic();
-        if (!cracking) {
-            // The old washer may have been saved with an incomplete shell. Serialize GT's actual
-            // interrupted queue separately from the active Hub case and reload it through the fitting.
-            host.invalidateStructure();
-            oldJobs = logic.getSyncDataHolder().serializeNBT(lookup);
-            test.assertFalse(oldJobs.getBooleanOr("isActive", false), "Interrupted job was still active");
-            host.checkAndFormStructure();
-            test.assertTrue(logic.runningRecipes() == 2, "A repaired legacy washer lost its interrupted queue");
-        }
-        oldJobs.remove("paid");
-        logic.resetRecipeLogic();
         host.invalidateStructure();
+        var interrupted = logic.getSyncDataHolder().serializeNBT(lookup);
+        test.assertFalse(interrupted.getBooleanOr("isActive", false), "Interrupted job was still active");
         level.removeBlock(socket, false);
         host.checkAndFormStructure();
         test.assertFalse(host.isFormed(), "Removed fitting still granted upgraded capacity");
-        level.setBlockAndUpdate(socket, oldBlock);
+        level.setBlockAndUpdate(socket, fittingState);
         if (host.isFormed()) host.invalidateStructure();
-        var restored = (ProcessFitting) level.getBlockEntity(socket);
-        var original = new CompoundTag();
-        original.put("recipeLogic", oldJobs);
-        restored.loadAdditional(original, lookup);
-        var saved = restored.getSyncDataHolder().serializeNBT(lookup);
-        test.assertTrue(!saved.getCompoundOrEmpty("formerJobs").isEmpty(), "A fitting must hold old paid jobs until reassembly");
-        restored.loadAdditional(saved, lookup);
+        logic.getSyncDataHolder().deserializeNBT(lookup, interrupted);
         host.checkAndFormStructure();
-        test.assertTrue(host.isFormed() && logic.runningRecipes() == 2 && logic.getProgress() == elapsed
-                && restored.getSyncDataHolder().serializeNBT(lookup).getCompoundOrEmpty("formerJobs").isEmpty(),
-                "An existing controller must transfer both jobs and their progress exactly once");
-        host.invalidateStructure();
-        host.checkAndFormStructure();
-        test.assertTrue(logic.runningRecipes() == 2 && logic.getProgress() == elapsed,
+        test.assertTrue(host.isFormed() && logic.runningRecipes() == 2 && logic.getProgress() == elapsed,
                 "Repair must preserve the paid jobs without duplicate input");
         for (int i = 0; i < 800 && logic.runningRecipes() > 0; i++) {
             power.changeEnergy(power.getEnergyCapacity());

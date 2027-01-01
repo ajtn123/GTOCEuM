@@ -76,7 +76,7 @@ public final class Piece {
             return this;
         }
 
-        /** Put a controller one cell in front of an existing fitting, retaining the old shell's coordinates. */
+        /** Put the controller one cell in front of the fitting along the aisle axis. */
         public Builder controllerInFrontOf(char fitting, char controller) {
             int[] cell = find(String.valueOf(fitting));
             if (cell == null || find(String.valueOf(controller)) != null) {

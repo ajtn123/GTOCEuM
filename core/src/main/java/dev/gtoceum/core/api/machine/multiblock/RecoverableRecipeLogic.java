@@ -14,8 +14,6 @@ public class RecoverableRecipeLogic extends RecipeLogic {
     @SaveField private final List<GTRecipe> interrupted = new ArrayList<>();
     @SaveField private int interruptedProgress;
 
-    protected boolean hasInterruptedJobs() { return !interrupted.isEmpty(); }
-
     void beforeInvalidation() {
         if (isRemote() || lastRecipe == null || !isActive() || !interrupted.isEmpty()) return;
         interruptedProgress = progress;

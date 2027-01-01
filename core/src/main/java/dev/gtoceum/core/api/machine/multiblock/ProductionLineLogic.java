@@ -43,12 +43,6 @@ public final class ProductionLineLogic extends ThreadedRecipeLogic {
                     case WASHING_SECTION -> Layout.WASHING;
                     default -> throw new IllegalStateException("Unexpected production fitting " + fitting.type());
                 };
-                if (!hasInterruptedJobs() && runningRecipes() == 0 && fitting.transferJobs(this)) {
-                    paid = installed;
-                    machine.setChanged();
-                    getSyncDataHolder().resyncAllFields();
-                    updateTickSubscription();
-                }
                 break;
             }
             if (installed != Layout.HUB && machine instanceof CoilMultiblockMachine) machine.setActiveRecipeType(0);
