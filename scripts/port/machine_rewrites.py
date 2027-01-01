@@ -116,6 +116,13 @@ HAND_WRITTEN = {
         'ORBITAL_NANOPRECISION_PROCESSING_CHAMBER', 'SPACE_DRONE_DOCK', 'SPACE_BIO_RESEARCH_MODULE',
         'SPACE_3D_PRINTER'],
 }
+# Machines that the pack does without
+RETIRED = {
+    # Water comes through ordinary fluid input hatches.
+    'GTOMachines.java': ['INFINITE_WATER_HATCH'],
+    # It only leads to GTOCore's void and flat worlds, which the pack leaves out.
+    'machines/MultiBlockG.java': ['VOID_TRANSPORTER'],
+}
 # The only machines ported from these files
 KEPT = {
     # The first mana machines. MagicMultiblocks and MagicPorts have most others.
@@ -129,16 +136,13 @@ KEPT = {
 
 
 def select(source, text):
-    # Water comes through ordinary fluid input hatches.
-    if source == 'GTOMachines.java':
-        text = without(text, ['INFINITE_WATER_HATCH'])
     if kept := KEPT.get(source):
         fields = set(re.findall(r'\b(?:Multiblock)?MachineDefinition(?:\[\])?\s+([A-Z][A-Z0-9_]*)\s*=',
                                 Source(text).masked))
         if missing := kept - fields:
             raise ValueError(f'GTOCore no longer has these machines: {missing}')
         text = without(text, fields - kept)
-    return without(text, HAND_WRITTEN.get(source, ()))
+    return without(text, [*RETIRED.get(source, ()), *HAND_WRITTEN.get(source, ())])
 
 
 @cache
@@ -456,6 +460,7 @@ def multiblock_f(text):
 @adapted('machines/MultiBlockG.java')
 def multiblock_g(text):
     text = add_import(text, 'dev.gtoceum.core.common.chemistry.CrystallizationMachine')
+    text = add_import(text, 'dev.gtoceum.core.common.machine.multiblock.electric.NetherReactorCoreMachine')
     text = in_definition(text, 'CRYSTALLIZATION_CHAMBER', {
         'CoilMultiblockMachine.createCoilMachine(false, true)': 'CrystallizationMachine::new',
         '.overclock()': '.tips(Component.translatable("gtoceum_core.crystal.install"))\n            .overclock()'})
@@ -490,7 +495,7 @@ def multiblock_g(text):
     return replace(text, {
         'blocks(ANCIENT_REACTOR_CORE.get())': 'blocks(dev.gtoceum.core.ae.CoreAE.ancientReactor())',
         'VoidTransporterMachine.create(2, 1920, VoidTransporterMachine.teleportToDimension('
-        'GTODimensions.THE_NETHER, new BlockPos(0, 63, 0)))': 'VoidTransporterMachine.create(2, 1920)',
+        'GTODimensions.THE_NETHER, new BlockPos(0, 63, 0)))': 'NetherReactorCoreMachine::new',
         'VNF[tier] + " Processing Array"': 'VN[tier] + " Processing Array"',
         '.structure(MultiblockMEStorageMachine::structure)\n'
         '            .blockBuilder(b -> b.properties(p -> p.explosionResistance(100)))':

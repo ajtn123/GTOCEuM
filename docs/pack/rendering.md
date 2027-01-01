@@ -152,7 +152,7 @@ The Large Source Jar fits a 3×3×3 unit. The centre column draws the base, glas
 | Mana pools and arcade | Pool rims surround the fill surface. Cabinets retain their individual game displays and inventory transforms. |
 | Fluids | 31 fluids use 43 animated sheets. 12 have separate still and flowing animations. The remaining 19 are custom GregTech material sprites. |
 | Machine families | 81 sets across 215 machines, each with front, side, back, top and bottom faces in idle, working, waiting and suspended states. Each face has a matching glow mask. The generator's energy port stays on the front and its machine symbol is on the back. |
-| Individual controllers | 286 distinct front symbols and 46 additional panels on the 21 machines with side, top, bottom or rear fittings. Each panel has four states and matching glow masks. |
+| Individual controllers | 287 distinct front symbols and 50 additional panels on the 22 machines with side, top, bottom or rear fittings. Each panel has four states and matching glow masks. |
 | Machine parts | 100 face designs across 611 machines. Mana uses a drop, Source a cut gem, item buses a parcel and fluid hatches a drop above a chute. Filters and tag filters have different symbols. |
 | Recessed parts | Six optical assemblies have stepped apertures. Six instruments have inset displays, eleven data holders have deep slots and four vents have grille bars in front of the fan or coolant lines. |
 | Recipe progress | 101 sheets of 20×40 pixels for 104 types. Process illustrations replace 91 explicit arrows and four defaults. A pickaxe marks orbital mining and station construction. A spiral bit marks drilling. The three furnaces share an electric arc. The unpacker, recycler and mass fabricator each have their own symbol. |

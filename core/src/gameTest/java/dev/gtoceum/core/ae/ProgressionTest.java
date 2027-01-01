@@ -4,7 +4,6 @@ package dev.gtoceum.core.ae;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 import appeng.api.AECapabilities;
@@ -19,9 +18,7 @@ import appeng.items.parts.PartItem;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
-import com.gregtechceu.gtceu.common.recipe.condition.DimensionCondition;
 import dev.gtoceum.core.GtoceumCore;
-import dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidTransporterMachine;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -201,17 +198,6 @@ final class ProgressionTest {
                 "shapeless/me_storage_access_hatch_replacer", "shapeless/me_bigint_storage_access_hatch_replacer",
                 "shapeless/me_io_port_storage_access_hatch_replacer", "shapeless/ex_pattern_buffer_upgrader",
                 "shapeless/ex_pattern_buffer_ultra_upgrader"}) checks.add(path);
-        // The building worlds have their own collector and scrubber recipes.
-        Map.of("gas_collector/flat", VoidTransporterMachine.FLAT, "gas_collector/void", VoidTransporterMachine.VOID,
-                "air_scrubber/flat_scrubber", VoidTransporterMachine.FLAT,
-                "air_scrubber/void_scrubber", VoidTransporterMachine.VOID).forEach((path, dimension) -> {
-                    checks.add(path);
-                    manager.byKey(ResourceKey.create(Registries.RECIPE, CoreAE.id(path))).ifPresent(holder -> {
-                        if (((GTRecipe) holder.value()).conditions.stream().noneMatch(condition ->
-                                condition instanceof DimensionCondition only && only.getDimension() == dimension))
-                            failures.add(path + " in every dimension");
-                    });
-                });
         int tier = 0;
         for (int size : new int[] {1, 4, 16, 64, 256}) {
             checks.add("assembler/cell_component_" + size + "m");

@@ -681,13 +681,10 @@ def chances(text):
     return text
 
 
-def dimensions(source, text):
+def dimensions(text):
+    """Core's and vanilla's keys for GTOCore's dimensions. The pack has no void and no flat world. GTOCore scans the End
+    and the Nether there, but api/recipe/DimensionRecords scans them on site, so those two recipes stay out."""
     text = text.replace('GTODimensions.ANCIENT_WORLD)', 'dev.gtoceum.core.ae.AncientWorld.DIMENSION)')
-    # The two building worlds a Void Transporter opens. Their scanner recipes for Nether and End data stay out: those
-    # dimensions are scanned on site, see api/recipe/DimensionRecords.
-    if source != 'classified/WorldDataScanner.java':
-        text = re.sub(r'\.dimension\(GTODimensions\.(FLAT|VOID)\)', r'.dimension(dev.gtoceum.core.common.machine.'
-                      r'multiblock.electric.voidseries.VoidTransporterMachine.\1)', text)
     # A dimension record must compare all stack components. A plain item ingredient aliases all three records.
     levels = {'OVERWORLD': 'OVERWORLD', 'THE_NETHER': 'NETHER', 'THE_END': 'END'}
     names = '|'.join(levels)
@@ -978,7 +975,7 @@ def convert(source, classes, nodes):
         text = re.sub(r"('H', )(MultiStepItemHelper\.toMultiStepItem\(GTOItems\.HOT_IRON_INGOT\.asStack\(\), \d+, 2\))",
                       r'\1MultiStepItemHelper.exact(\2)', text)
     text = receivers(research_gates(conditions(text), nodes))
-    text = recipe_ids(stacks(dimensions(source, chances(class_names(text)))))
+    text = recipe_ids(stacks(dimensions(chances(class_names(text)))))
     text = after.apply(source, magic.guard(source, text))
     text = crafting(text.replace('.save()', '.save(CoreRecipes.output())'))
     # GTOCore's catalyst: one catalyst item of the material, used up whole from a bus and by one durability point from a

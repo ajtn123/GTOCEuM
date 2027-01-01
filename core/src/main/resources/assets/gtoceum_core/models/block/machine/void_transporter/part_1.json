@@ -1,8 +1,0 @@
-{
-  "parent": "gtceu:block/machine/template/cube_all/sided",
-  "textures": {
-    "all": "gtoceum_core:block/reinforced_obsidian",
-    "overlay_front": "gtoceum_core:block/controllers/void_transporter/overlay_front_active",
-    "overlay_front_emissive": "gtoceum_core:block/controllers/void_transporter/overlay_front_active_emissive"
-  }
-}

@@ -6,7 +6,7 @@
 // - A store of light that its machine keeps, rather than amounts passed in and out. Adding to a nearly full store does
 //   not overflow.
 // - Any kind of light is taken in GTOCore's order: sunlight, moonlight, void flux, then Stellarm.
-// - Stellarm is gathered in orbit. The Otherside and the Void dimension are not in the pack.
+// - Stellarm is gathered in orbit. The Void dimension is not in the pack, and the Otherside has no rate of its own.
 package dev.gtoceum.core.common.machine.mana;
 
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;

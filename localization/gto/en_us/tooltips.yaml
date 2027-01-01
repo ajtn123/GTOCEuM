@@ -133,7 +133,6 @@ gtoceum_tooltips:
     purify_level: "Purified Water Grade: "
     recommended_use_it_to: "Recommended for "
     requires_the_corresponding_fluid_to_be: Needs the matching fluid in an input hatch
-    right_click_obsidian_to_send_it: Right-click the obsidian to travel to the Void World, or crying obsidian to travel to the Flat World
     right_click_the_core_to_send_2: Right-click the core to travel to the Nether
     the_number_of_nano_swarms_in: The number of nano swarms in the machine, doubled for each tier that the machine is above the recipe
     unconditionally_accelerates_machine_operation_speed: Speeds up the machine under all conditions

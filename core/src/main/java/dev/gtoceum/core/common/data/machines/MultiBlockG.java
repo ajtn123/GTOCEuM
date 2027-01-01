@@ -49,11 +49,11 @@ import dev.gtoceum.core.common.data.translation.GTOMachineStories;
 import dev.gtoceum.core.common.data.translation.GTOMachineTooltips;
 import dev.gtoceum.core.common.machine.multiblock.electric.DrawingTowerMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.MolecularAssemblyFactoryMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.NetherReactorCoreMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.SuperMolecularAssemblerMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.TreeGrowthSimulator;
 import dev.gtoceum.core.common.machine.multiblock.electric.adventure.BossSummonerMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.processing.ProcessingArrayMachine;
-import dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidTransporterMachine;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.AlgaeFarmMachine;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.LargeCokeOvenMachine;
 import dev.gtoceum.core.common.machine.multiblock.storage.*;
@@ -219,7 +219,7 @@ public final class MultiBlockG {
             .workableCasingRenderer(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"), GTCEu.id("block/multiblock/fusion_reactor"))
             .register();
 
-    public static final MachineEntry<MultiblockMachineDefinition> NETHER_REACTOR_CORE = multiblock("nether_reactor_core", "下界反应核", VoidTransporterMachine.create(2, 1920))
+    public static final MachineEntry<MultiblockMachineDefinition> NETHER_REACTOR_CORE = multiblock("nether_reactor_core", "下界反应核", NetherReactorCoreMachine::new)
             .nonYAxisRotation()
             .recipeTypes(DUMMY_RECIPES)
             .tips(Tips.stat(Component.translatable("gtceu.universal.tooltip.voltage_in", FormattingUtil.formatNumbers(VA[EV]), GTValues.VNF[EV])))
@@ -234,24 +234,6 @@ public final class MultiBlockG {
                             .where('C', controller(definition)))
                     .build())
             .workableCasingRenderer(RLUtils.mc("block/gold_block"), GtoceumCore.id("block/multiblock/nether_reactor_core"))
-            .register();
-
-    public static final MachineEntry<MultiblockMachineDefinition> VOID_TRANSPORTER = multiblock("void_transporter", "虚空传送器", VoidTransporterMachine.create(0, 480))
-            .nonYAxisRotation()
-            .recipeTypes(DUMMY_RECIPES)
-            .tips(Tips.stat(Component.translatable("gtceu.universal.tooltip.voltage_in", FormattingUtil.formatNumbers(VA[HV]), GTValues.VNF[HV])))
-            .tip(TipRole.CONTROL_RIGHT, "gtoceum_tooltips.common.right_click_obsidian_to_send_it")
-            .block(GTOBlocks.REINFORCED_OBSIDIAN)
-            .structure(definition -> Structure
-                    .root(MultiBlockFileReader.piece("void_transporter").build())
-                    .symbols(Symbols.create()
-                            .where('~', controller(definition))
-                            .where('A', blocks(GTOBlocks.REINFORCED_OBSIDIAN.get())
-                                    .or(abilities(INPUT_ENERGY).setExactLimit(1)))
-                            .where('B', blocks(dev.gtoceum.core.ae.CoreAE.ancientReactor()))
-                            .where('C', blocks(Blocks.OBSIDIAN).or(blocks(Blocks.CRYING_OBSIDIAN))))
-                    .build())
-            .workableCasingRenderer(GtoceumCore.id("block/reinforced_obsidian"), GTCEu.id("block/multiblock/implosion_compressor"))
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> BOSS_SUMMONER = multiblock("boss_summoner", "BOSS召唤器", BossSummonerMachine::new)

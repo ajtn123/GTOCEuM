@@ -1136,7 +1136,6 @@ src/main/resources/assets/gtoceum_core/blockstates/void_fluid_drilling_rig.json
 src/main/resources/assets/gtoceum_core/blockstates/void_miner.json
 src/main/resources/assets/gtoceum_core/blockstates/void_output_bus.json
 src/main/resources/assets/gtoceum_core/blockstates/void_output_hatch.json
-src/main/resources/assets/gtoceum_core/blockstates/void_transporter.json
 src/main/resources/assets/gtoceum_core/blockstates/water_purification_plant.json
 src/main/resources/assets/gtoceum_core/blockstates/wide_slot_machine.json
 src/main/resources/assets/gtoceum_core/blockstates/wireless_charger.json
@@ -2346,7 +2345,6 @@ src/main/resources/assets/gtoceum_core/items/void_fluid_drilling_rig.json
 src/main/resources/assets/gtoceum_core/items/void_miner.json
 src/main/resources/assets/gtoceum_core/items/void_output_bus.json
 src/main/resources/assets/gtoceum_core/items/void_output_hatch.json
-src/main/resources/assets/gtoceum_core/items/void_transporter.json
 src/main/resources/assets/gtoceum_core/items/water_purification_plant.json
 src/main/resources/assets/gtoceum_core/items/wide_slot_machine.json
 src/main/resources/assets/gtoceum_core/items/wireless_charger.json
@@ -6205,11 +6203,6 @@ src/main/resources/assets/gtoceum_core/models/block/machine/void_output_bus.json
 src/main/resources/assets/gtoceum_core/models/block/machine/void_output_bus/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/void_output_hatch.json
 src/main/resources/assets/gtoceum_core/models/block/machine/void_output_hatch/part_0.json
-src/main/resources/assets/gtoceum_core/models/block/machine/void_transporter.json
-src/main/resources/assets/gtoceum_core/models/block/machine/void_transporter/part_0.json
-src/main/resources/assets/gtoceum_core/models/block/machine/void_transporter/part_1.json
-src/main/resources/assets/gtoceum_core/models/block/machine/void_transporter/part_2.json
-src/main/resources/assets/gtoceum_core/models/block/machine/void_transporter/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/water_purification_plant.json
 src/main/resources/assets/gtoceum_core/models/block/machine/water_purification_plant/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/water_purification_plant/part_1.json
@@ -7544,7 +7537,6 @@ src/main/resources/assets/gtoceum_core/models/item/void_fluid_drilling_rig.json
 src/main/resources/assets/gtoceum_core/models/item/void_miner.json
 src/main/resources/assets/gtoceum_core/models/item/void_output_bus.json
 src/main/resources/assets/gtoceum_core/models/item/void_output_hatch.json
-src/main/resources/assets/gtoceum_core/models/item/void_transporter.json
 src/main/resources/assets/gtoceum_core/models/item/water_purification_plant.json
 src/main/resources/assets/gtoceum_core/models/item/wide_slot_machine.json
 src/main/resources/assets/gtoceum_core/models/item/wireless_charger.json

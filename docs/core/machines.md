@@ -191,7 +191,7 @@ units can keep treating water.
 | Wireless Charger | Charges the equipment of its team nearby. With an HV field generator it also charges inventories with a charging cover on the same ME network. |
 | Energy Injector | Charges one item per job and keeps its other data. |
 | Industrial Platform Deployment Tools | 37 layouts, paid with industrial components. Use it to start or pause, and sneak-use it to cancel without a refund. An obstacle or an unloaded chunk pauses the work. |
-| Nether Reactor Core, Void Transporter | A trip to the Nether at EV or to the flat and void worlds at HV, for 409,600 EU. They look for an open landing and remember the way back. |
+| Nether Reactor Core | A trip to the Nether at EV, for 409,600 EU. It looks for an open landing and remembers the way back. |
 
 The God Forge turns its ring for 100 mB of water a second, the Large Hadron Collider is only a structure, and the Solar Storm Aggregation Reactor has no recipes in GTOCore. None of them makes anything.
 

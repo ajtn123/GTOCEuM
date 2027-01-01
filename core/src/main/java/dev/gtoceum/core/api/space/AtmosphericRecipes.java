@@ -9,7 +9,6 @@ import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.api.recipe.DimensionRecords;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
-import dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidTransporterMachine;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
@@ -24,11 +23,7 @@ public final class AtmosphericRecipes {
 
     public static void register() {
         for (var entry : Atmospheres.SURFACE) {
-            var world = switch (entry.site()) {
-                case FLAT -> VoidTransporterMachine.FLAT;
-                case VOID -> VoidTransporterMachine.VOID;
-                default -> destination(entry, false);
-            };
+            var world = destination(entry, false);
             if (world != null) GTORecipeTypes.GAS_COLLECTOR_RECIPES.recipeBuilder(CoreRecipes.id(entry.name()))
                     .dimension(world).circuitMeta(entry.circuit()).outputFluids(sample(entry))
                     .EUt(entry.power()).duration(entry.ticks()).save(CoreRecipes.output());

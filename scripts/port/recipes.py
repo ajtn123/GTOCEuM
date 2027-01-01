@@ -55,7 +55,9 @@ EXCLUDED_RECIPES = {
     'classified/AssemblyLineA.java': ['virtual_coin_miner'],
     # StarterMagicRecipes only adds these with Botania.
     'classified/Polarizer.java': ['magnetized_mana_cookie'],
-    'classified/Vanilla.java': ['mana_beam_assembler', 'infinite_water_hatch'],
+    'classified/Vanilla.java': ['mana_beam_assembler', 'infinite_water_hatch', 'void_transporter'],
+    # These clean the air of GTOCore's void and flat worlds, which the pack leaves out.
+    'MiscRecipe.java': ['void_scrubber', 'flat_scrubber'],
     'GTMTRecipe.java': ['infinite_resource_provider'],
 }
 CHANGES = [

@@ -253,9 +253,6 @@ def storage(graph, source):
     # repeatable Ancient World loot table. Access requires the complete 3x3 reactor.
     source('ancient', ['visit/' + CORE + 'ancient_world'], OW, CORE + 'ancient_reactor_core',
            MC + 'diamond_block', GT + 'steel_block')
-    # The transporter charges above 480 EU/t. The block on top of it picks the world.
-    for world, block in [('void', 'obsidian'), ('flat', 'crying_obsidian')]:
-        source('transport_' + world, ['visit/' + CORE + world], OW, CORE + 'void_transporter', 'power/3', MC + block)
     source('archaeology', group('ae2:', 'silicon_press logic_processor_press engineering_processor_press '
                                         'calculation_processor_press fluix_upgrade_smithing_template '
                                         'certus_quartz_crystal fluix_crystal'),

@@ -3969,8 +3969,7 @@ public final class MachinePortTest {
                 if (dev.gtoceum.core.common.block.BlockMap.HERMETIC_CASING.values().stream().anyMatch(b -> b.get() == block))
                     state = GTBlocks.HERMETIC_CASING_IV.get().defaultBlockState();
             }
-            if ((definition == MultiBlockG.NETHER_REACTOR_CORE.get() || definition == MultiBlockG.VOID_TRANSPORTER.get())
-                    && PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
+            if (definition == MultiBlockG.NETHER_REACTOR_CORE.get() && PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
                 state = GTMachines.ENERGY_INPUT_HATCH[GTValues.EV].get().getBlock().defaultBlockState();
             if (definition == GeneratorMultiblock.ADVANCED_HYPER_REACTOR.get()) {
                 if (PartAbility.IMPORT_FLUIDS.isApplicable(state.getBlock()))

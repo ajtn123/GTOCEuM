@@ -197,7 +197,7 @@ The silo's recipe takes GregTech's energy clusters for the Extremely MAX Battery
 
 ## Gas, ore and probes
 
-- [Mineralogy’s collection table](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/Atmospheres.java) covers three GT8 atmospheres, four planetary surface recipes, two special dimensions, six remote recipes and 13 circuit choices for the Planetary Gas Collector.
+- [Mineralogy’s collection table](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/Atmospheres.java) covers three GT8 atmospheres, four planetary surface recipes, six remote recipes and 13 circuit choices for the Planetary Gas Collector.
 - **Debris:** the Space Drone Dock has recipes for six drone tiers in each of three galaxies.
 - **Space Probe Receiver:** in orbit with 9×9 free blocks above. Circuit 1 gives Heavy Lepton Mixture, 2 Starlight and 3 Cosmic Element, for better probes each. A free sphere of at least 200 launches multiplies the result by its full hundreds.
 - The **Planetary Mining Network** manages 24 [physical sites](mining.md) and runs up to four heads. It checks Dimension Data for remote destinations and pauses excavation while an ME Output Bus still has items to transfer.

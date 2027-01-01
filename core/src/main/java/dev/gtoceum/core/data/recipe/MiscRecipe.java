@@ -226,21 +226,7 @@ public final class MiscRecipe {
                 .dimension(Level.OVERWORLD)
                 .save(CoreRecipes.output());
 
-        AIR_SCRUBBER_RECIPES.recipeBuilder(CoreRecipes.id("void_scrubber"))
-                .circuitMeta(11)
-                .inputFluids(new FluidStack(Fluids.WATER, 1000))
-                .duration(200)
-                .EUt(VHA[LV])
-                .dimension(dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidTransporterMachine.VOID)
-                .save(CoreRecipes.output());
 
-        AIR_SCRUBBER_RECIPES.recipeBuilder(CoreRecipes.id("flat_scrubber"))
-                .circuitMeta(12)
-                .inputFluids(new FluidStack(Fluids.WATER, 1000))
-                .duration(200)
-                .EUt(VHA[LV])
-                .dimension(dev.gtoceum.core.common.machine.multiblock.electric.voidseries.VoidTransporterMachine.FLAT)
-                .save(CoreRecipes.output());
 
         AIR_SCRUBBER_RECIPES.recipeBuilder(CoreRecipes.id("end_scrubber"))
                 .circuitMeta(3)
