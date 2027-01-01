@@ -95,7 +95,7 @@ Core changes these files while they load, in `LegacyDataFixes`, `RecipeFixes` an
 | Apothic Attributes 3.1.0 | The missing caption for the dodge sound |
 | OpenBlocks Elevator 1.16.4 | Two broken language files are completed (Czech, British English). |
 | Bilingual Tooltips 1.0.1 | Repeated keys in a language file no longer stop it from loading. |
-| Minecraft 26.1.2 | Two missing old names in the language files are ignored. |
+| Minecraft 26.1.2 | When the client reloads translations, [Core](../../core/src/main/java/dev/gtoceum/core/mixin/ClientLanguageMixin.java) skips a rename if its old key is absent. This applies only to the profiling prompt (`debug.profiling.start.rebindable`) and the lava source conversion rule (`gamerule.lavaSourceConversion`). |
 
 **Harmless log messages:** Mixin refmap warnings (26.1 needs none), and one error about an empty refmap from AE2 Toggleable View Cell. Botania's models for Sophisticated Storage. FTB Library's missing mob icons in development.
 
