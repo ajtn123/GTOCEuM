@@ -4,13 +4,13 @@ package dev.gtoceum.core.api.space;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
+import dev.gtoceum.core.FluidTransfers;
 import dev.gtoceum.core.MachinePortTest;
 import dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine;
 import dev.gtoceum.core.common.data.GTOItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import com.gregtechceu.gtceu.common.item.behavior.IntCircuitBehaviour;
 
 public final class SatelliteCenterTest {
@@ -35,7 +35,7 @@ public final class SatelliteCenterTest {
         var hatch = machine.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
                 .map(FluidHatchPartMachine.class::cast).filter(h -> h.tank.getHandlerIO() == IO.IN)
                 .findFirst().orElseThrow();
-        hatch.tank.fill(fuel, IFluidHandler.FluidAction.EXECUTE);
+        FluidTransfers.fill(hatch.tank, fuel);
         var energy = machine.getEnergyContainer();
         energy.changeEnergy(energy.getEnergyCapacity());
     }

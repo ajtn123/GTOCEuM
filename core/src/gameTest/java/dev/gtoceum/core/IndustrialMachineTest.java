@@ -4,6 +4,7 @@ package dev.gtoceum.core;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableFluidTank;
+import com.gregtechceu.gtceu.api.transfer.resource.FluidHandlerResourceHandler;
 import com.gregtechceu.gtceu.api.recipe.RecipeCondition;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
@@ -34,6 +35,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 
 import java.util.Comparator;
 
@@ -134,7 +136,7 @@ final class IndustrialMachineTest {
         var feed = tower.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
                 .map(FluidHatchPartMachine.class::cast).filter(p -> p.tank.getHandlerIO() == IO.IN)
                 .findFirst().orElseThrow().tank;
-        var outlet = tower.getFirstValid();
+        var outlet = FluidHandlerResourceHandler.of(tower.getFirstValid());
         helper.assertTrue(contacts.size() == 2 && outlet != null, "Thermal tower needs two baths and a usable outlet");
         var hot = contacts.getFirst().tank;
         var cold = contacts.getLast().tank;
@@ -161,7 +163,7 @@ final class IndustrialMachineTest {
             bath.tank.setFluidInTank(0, full.copyWithAmount(999));
             for (int i = 0; i < 3; i++) logic.serverTick();
             helper.assertTrue(logic.isWaiting() && logic.getProgress() == 4 && logic.getLastRecipe() == paid &&
-                    !condition.check(paid, logic) && outlet.getFluidInTank(0).isEmpty(),
+                    !condition.check(paid, logic) && outlet.getAmountAsLong(0) == 0,
                     "Losing either contact must hold the same paid batch without early output");
             bath.tank.setFluidInTank(0, full);
         }
@@ -181,11 +183,11 @@ final class IndustrialMachineTest {
         hot.setFluidInTank(0, GTMaterials.Lava.getFluid(1000));
         helper.assertTrue(condition.check(paid, logic), "A saved thermal condition must see restored heat");
         for (int i = 4; i < duration - 1; i++) logic.serverTick();
-        helper.assertTrue(logic.isWorking() && logic.getProgress() == duration - 1 && outlet.getFluidInTank(0).isEmpty(),
+        helper.assertTrue(logic.isWorking() && logic.getProgress() == duration - 1 && outlet.getAmountAsLong(0) == 0,
                 "The original batch must complete every remaining tick");
         logic.serverTick();
         logic.serverTick();
-        var product = outlet.getFluidInTank(0);
+        var product = FluidUtil.getStack(outlet, 0);
         helper.assertTrue(logic.isIdle() && product.is(GTMaterials.DistilledWater.getFluid()) && product.getAmount() == 520,
                 "Restored heat delivers one 520 mB distillate from the original 576 mB charge");
         checkDistillationCuts(helper, tower, feed);

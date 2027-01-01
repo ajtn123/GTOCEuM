@@ -2,8 +2,11 @@
 package dev.gtoceum.core;
 
 import appeng.integration.modules.curios.CuriosIntegration;
+import com.gregtechceu.gtceu.api.transfer.resource.ItemHandlerResourceHandler;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import top.theillusivec4.curios.api.CuriosCapability;
 
 /** Only loaded in pack fixtures. Use the actual slot validators and live equipped stacks. */
@@ -23,11 +26,15 @@ public final class EquippedCells {
         // Fake players never receive Curios' login callback.
         if (inventory.getCurios().isEmpty() && player instanceof net.neoforged.neoforge.common.util.FakePlayer)
             inventory.loadDatapacks();
+        var item = ItemResource.of(cell);
         for (var entry : inventory.getCurios().entrySet()) {
-            var slots = entry.getValue().getStacks();
-            for (int i = 0; i < slots.getSlots(); i++) {
-                if (!slots.getStackInSlot(i).isEmpty() || !slots.isItemValid(i, cell)) continue;
-                if (!slots.insertItem(i, cell, false).isEmpty()) continue;
+            var slots = new ItemHandlerResourceHandler(entry.getValue().getStacks());
+            for (int i = 0; i < slots.size(); i++) {
+                if (!slots.getResource(i).isEmpty() || !slots.isValid(i, item)) continue;
+                try (var tx = Transaction.openRoot()) {
+                    if (slots.insert(i, item, cell.getCount(), tx) != cell.getCount()) continue;
+                    tx.commit();
+                }
                 var installed = CuriosIntegration.getStack(player, entry.getKey(), i);
                 if (!ItemStack.isSameItemSameComponents(installed, cell))
                     throw new IllegalStateException("AE2 could not locate the equipped cell " + entry.getKey());

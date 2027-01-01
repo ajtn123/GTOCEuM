@@ -28,6 +28,7 @@ import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.mojang.authlib.GameProfile;
+import dev.gtoceum.core.FluidTransfers;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import net.minecraft.core.BlockPos;
@@ -47,7 +48,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BrushableBlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /** Supply the GT workshop and raw parts. Obtain the two presses and sky stone from a generated Ancient World. */
 public final class EarlyStorageTest {
@@ -229,12 +229,12 @@ public final class EarlyStorageTest {
                 finds.get(AEItems.SILICON_PRESS.asItem()));
         if (!AEItems.SILICON_PRESS.is(laser.importItems.getStackInSlot(1)))
             throw new IllegalStateException("Silicon press consumed");
-        circuit.importFluids.fill(GTMaterials.SolderingAlloy.getFluid(144), IFluidHandler.FluidAction.EXECUTE);
+        FluidTransfers.fill(circuit.importFluids, GTMaterials.SolderingAlloy.getFluid(144));
         var processor = process(circuit, logicPrint, silicon, new ItemStack(Items.REDSTONE), GTItems.VACUUM_TUBE.asStack());
         if (!AEItems.LOGIC_PROCESSOR.is(processor)) throw new IllegalStateException("Missing Logic Processor");
         var dust = dust(0);
         dust.grow(dust(0).getCount());
-        assembler.importFluids.fill(GTMaterials.Tin.getFluid(72), IFluidHandler.FluidAction.EXECUTE);
+        FluidTransfers.fill(assembler.importFluids, GTMaterials.Tin.getFluid(72));
         var component = process(assembler, GTItems.VACUUM_TUBE.asStack(2),
                 ChemicalHelper.get(TagPrefix.plate, GTMaterials.NetherQuartz, 2), processor,
                 ChemicalHelper.get(TagPrefix.plate, GTMaterials.Redstone, 2), dust,

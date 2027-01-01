@@ -19,6 +19,7 @@ import com.gregtechceu.gtceu.common.item.behavior.TurbineRotorBehaviour;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.RotorHolderPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.SteamItemBusPartMachine;
+import dev.gtoceum.core.FluidTransfers;
 import dev.gtoceum.core.MachinePortTest;
 import dev.gtoceum.core.common.data.GTOFluids;
 import dev.gtoceum.core.common.data.GTOMachines;
@@ -34,7 +35,6 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
 /** The generators' extensions, and the large steam machines' overclocks. */
 public final class GeneratorSteamTest {
@@ -62,7 +62,7 @@ public final class GeneratorSteamTest {
             for (var turbine : java.util.List.of(plain, extended)) {
                 for (var part : turbine.getParts()) {
                     if (part instanceof FluidHatchPartMachine hatch && hatch.tank.getHandlerIO() == IO.IN) {
-                        hatch.tank.fill(GTMaterials.RocketFuel.getFluid(Integer.MAX_VALUE), FluidAction.EXECUTE);
+                        FluidTransfers.fill(hatch.tank, GTMaterials.RocketFuel.getFluid(Integer.MAX_VALUE));
                         break;
                     }
                 }
@@ -105,7 +105,7 @@ public final class GeneratorSteamTest {
             hatch[0] = turbine.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
                     .map(FluidHatchPartMachine.class::cast).filter(part -> part.tank.getHandlerIO() == IO.IN)
                     .findFirst().orElseThrow();
-            hatch[0].tank.fill(GTMaterials.RocketFuel.getFluid(Integer.MAX_VALUE), FluidAction.EXECUTE);
+            FluidTransfers.fill(hatch[0].tank, GTMaterials.RocketFuel.getFluid(Integer.MAX_VALUE));
             turbine.getRecipeLogic().findAndHandleRecipe();
             helper.assertTrue(turbine.getRecipeLogic().isWorking(), "The turbine starts: " +
                     turbine.getRecipeLogic().getBestFailureReason() + " with " + magical + ", rotor " +
@@ -177,7 +177,7 @@ public final class GeneratorSteamTest {
             var input = bus(machine, IO.IN);
             input.getInventory().setStackInSlot(0, new ItemStack(Items.COBBLESTONE, 64));
             var hatch = (LargeSteamHatchPartMachine) MetaMachine.getMachine(helper.getLevel(), at);
-            hatch.tank.fill(hatch.f.copyWithAmount(Integer.MAX_VALUE), FluidAction.EXECUTE);
+            FluidTransfers.fill(hatch.tank, hatch.f.copyWithAmount(Integer.MAX_VALUE));
             var recipe = helper.getLevel().getServer().getRecipeManager().recipeMap()
                     .byType((GTRecipeType) machine.getRecipeType()).stream().map(holder -> (GTRecipe) holder.value())
                     .filter(candidate -> com.gregtechceu.gtceu.api.recipe.RecipeHelper.matchRecipe(machine, candidate).isSuccess())

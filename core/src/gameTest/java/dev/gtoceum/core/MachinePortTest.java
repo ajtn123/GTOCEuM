@@ -92,10 +92,13 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.registries.RegisterEvent;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import dev.gtoceum.core.api.machine.multiblock.IParallelMachine;
 import dev.gtoceum.core.api.machine.multiblock.ITierCasingMachine;
@@ -435,9 +438,9 @@ public final class MachinePortTest {
         var hatch = (LargeSteamHatchPartMachine) MetaMachine.getMachine(helper.getLevel(),
                 helper.absolutePos(steamPos));
         helper.assertTrue(hatch != null, "The Large Steam Input Hatch must place");
-        helper.assertTrue(hatch.tank.fill(GTMaterials.Steam.getFluid(1000), IFluidHandler.FluidAction.SIMULATE) == 1000,
+        helper.assertTrue(FluidTransfers.fill(hatch.tank, GTMaterials.Steam.getFluid(1000), true) == 1000,
                 "The Large Steam Input Hatch must take steam");
-        helper.assertTrue(hatch.tank.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.SIMULATE) == 0,
+        helper.assertTrue(FluidTransfers.fill(hatch.tank, new FluidStack(Fluids.WATER, 1000), true) == 0,
                 "The Large Steam Input Hatch must not take water");
         helper.succeed();
     }
@@ -504,7 +507,7 @@ public final class MachinePortTest {
         helper.setBlock(waterPos, GTMachines.FLUID_IMPORT_HATCH[GTValues.EV].get().getBlock());
         var water = (FluidHatchPartMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(waterPos));
         var supply = new FluidStack(Fluids.WATER, 129_000);
-        helper.assertTrue(water.tank.fill(supply, IFluidHandler.FluidAction.EXECUTE) == 128_000
+        helper.assertTrue(FluidTransfers.fill(water.tank, supply) == 128_000
                 && water.tank.drainInternal(supply, IFluidHandler.FluidAction.EXECUTE).getAmount() == 128_000
                 && water.tank.drainInternal(supply, IFluidHandler.FluidAction.EXECUTE).isEmpty(),
                 "EV input must supply only the water inserted");
@@ -513,7 +516,7 @@ public final class MachinePortTest {
         helper.setBlock(steamPos, GTOMachines.STEAM_FLUID_INPUT_HATCH.get().getBlock());
         var steam = (SteamFluidHatchPartMachine) MetaMachine.getMachine(helper.getLevel(),
                 helper.absolutePos(steamPos));
-        helper.assertTrue(steam.tank.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE) == 1000,
+        helper.assertTrue(FluidTransfers.fill(steam.tank, new FluidStack(Fluids.WATER, 1000)) == 1000,
                 "The Steam Fluid Input Hatch must take water");
         helper.assertTrue(steam.swapIO(), "The Steam Fluid Input Hatch must swap");
         var swapped = MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(steamPos));
@@ -1064,7 +1067,7 @@ public final class MachinePortTest {
                 .filter(FluidHatchPartMachine.class::isInstance).map(FluidHatchPartMachine.class::cast)
                 .filter(part -> part.tank.getHandlerIO() == IO.IN)
                 .findFirst().orElseThrow();
-        hatch.tank.fill(GTMaterials.Blaze.getFluid(1000), IFluidHandler.FluidAction.EXECUTE);
+        FluidTransfers.fill(hatch.tank, GTMaterials.Blaze.getFluid(1000));
         helper.assertTrue(furnace.burnUpkeep(), "With blaze the furnace burns a second's worth");
         int left = hatch.tank.getFluidInTank(0).getAmount();
         helper.assertTrue(left == 1000 - furnace.getBlazePerSecond(),
@@ -1093,7 +1096,7 @@ public final class MachinePortTest {
                 .filter(FluidHatchPartMachine.class::isInstance).map(FluidHatchPartMachine.class::cast)
                 .filter(part -> part.tank.getHandlerIO() == IO.IN)
                 .findFirst().orElseThrow();
-        hatch.tank.fill(GTMaterials.Ice.getFluid(1000), IFluidHandler.FluidAction.EXECUTE);
+        FluidTransfers.fill(hatch.tank, GTMaterials.Ice.getFluid(1000));
         helper.assertTrue(freezer.burnUpkeep(), "With ice the freezer burns a second's worth");
         int left = hatch.tank.getFluidInTank(0).getAmount();
         helper.assertTrue(left == 1000 - freezer.getIcePerSecond(),
@@ -1111,7 +1114,7 @@ public final class MachinePortTest {
                 .filter(FluidHatchPartMachine.class::isInstance).map(FluidHatchPartMachine.class::cast)
                 .filter(part -> part.tank.getHandlerIO() == IO.IN)
                 .findFirst().orElseThrow();
-        hatch.tank.fill(GTMaterials.Steam.getFluid(100), IFluidHandler.FluidAction.EXECUTE);
+        FluidTransfers.fill(hatch.tank, GTMaterials.Steam.getFluid(100));
         var recipe = pump.createCustomRecipe();
         int production = pump.getFluidProduction();
         helper.assertTrue(production > 0, "The test biome lets the pump work");
@@ -1188,13 +1191,13 @@ public final class MachinePortTest {
         var batch = helper.getLevel().getServer().getRecipeManager().recipeMap()
                 .byType(GTORecipeTypes.DISSOLUTION_TREATMENT_RECIPES.get()).stream().map(holder -> holder.value())
                 .filter(r -> r.id.getPath().endsWith("/rhenium_sulfuric_solution")).findFirst().orElseThrow();
-        feed.fill(GTOMaterials.MolybdenumFlue.getFluid(30000), IFluidHandler.FluidAction.EXECUTE);
+        FluidTransfers.fill(feed, GTOMaterials.MolybdenumFlue.getFluid(30000));
         helper.assertTrue(!com.gregtechceu.gtceu.api.recipe.RecipeHelper.matchRecipe(tank, batch).isSuccess(),
                 "Missing solvent must prevent startup");
-        feed.fill(GTMaterials.Water.getFluid(2500), IFluidHandler.FluidAction.EXECUTE);
+        FluidTransfers.fill(feed, GTMaterials.Water.getFluid(2500));
         var balanced = tank.doModifyRecipe(batch);
         helper.assertTrue(balanced != null && !balanced.outputs.isEmpty(), "Balanced fluid hatch");
-        feed.fill(GTMaterials.Water.getFluid(1), IFluidHandler.FluidAction.EXECUTE);
+        FluidTransfers.fill(feed, GTMaterials.Water.getFluid(1));
         var excess = tank.doModifyRecipe(batch);
         helper.assertTrue(excess != null && !excess.outputs.isEmpty() && excess.duration == balanced.duration
                 && excess.getInputEUt().equals(balanced.getInputEUt()), "Excess solvent must leave the batch unchanged");
@@ -1210,8 +1213,8 @@ public final class MachinePortTest {
         var extendedFeed = extended.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
                 .map(FluidHatchPartMachine.class::cast).filter(part -> part.tank.getHandlerIO() == IO.IN)
                 .findFirst().orElseThrow().tank;
-        extendedFeed.fill(GTOMaterials.MolybdenumFlue.getFluid(30000), IFluidHandler.FluidAction.EXECUTE);
-        extendedFeed.fill(GTMaterials.Water.getFluid(2501), IFluidHandler.FluidAction.EXECUTE);
+        FluidTransfers.fill(extendedFeed, GTOMaterials.MolybdenumFlue.getFluid(30000));
+        FluidTransfers.fill(extendedFeed, GTMaterials.Water.getFluid(2501));
         var extendedBatch = extended.doModifyRecipe(batch);
         helper.assertTrue(extendedBatch != null && !extendedBatch.outputs.isEmpty()
                 && tank.rejectRecipe(extendedBatch) != null && tank.rejectRecipe(batch) == null,
@@ -1281,7 +1284,6 @@ public final class MachinePortTest {
                 .findFirst().orElseThrow();
         input.setStackInSlot(0, new ItemStack(Items.PHANTOM_SPAWN_EGG));
         var logic = extractor.getRecipeLogic();
-        var action = IFluidHandler.FluidAction.EXECUTE;
         var nutrient = cc.aoii.chemistry.material.ChemicalMaterials.NUTRIENT_DISTILLATION.getFluid();
         extractor.getEnergyContainer().changeEnergy(10_000_000);
         helper.assertTrue(logic.checkMatchedRecipeAvailable(job), "Start extraction with a reusable sample");
@@ -1290,9 +1292,9 @@ public final class MachinePortTest {
         for (int tick = 0; tick < 650 && output.getStackInSlot(0).isEmpty(); tick++) {
             long time = logic.getTotalContinuousRunningTime();
             if (logic.getProgress() % 20 == 0)
-                feed.fill(new FluidStack(nutrient, 1000), action);
+                FluidTransfers.fill(feed, new FluidStack(nutrient, 1000));
             var stage = BiologicalExtractionMachine.stage(time);
-            if (stage != null) feed.fill(new FluidStack(stage, 1000), action);
+            if (stage != null) FluidTransfers.fill(feed, new FluidStack(stage, 1000));
             extractor.getEnergyContainer().changeEnergy(1_000_000);
             logic.serverTick();
             if (time < 400) helper.assertTrue(output.getStackInSlot(0).isEmpty(), "Cold extractor produced a reward");
@@ -1300,7 +1302,7 @@ public final class MachinePortTest {
         helper.assertTrue(output.getStackInSlot(0).is(Items.PHANTOM_MEMBRANE) &&
                 output.getStackInSlot(0).getCount() == 2, "First warm extraction must yield exactly two membranes, time " +
                 logic.getTotalContinuousRunningTime() + " progress " + logic.getProgress() + " status " + logic.getStatus());
-        feed.fill(new FluidStack(nutrient, 1000), action);
+        FluidTransfers.fill(feed, new FluidStack(nutrient, 1000));
         extractor.getEnergyContainer().changeEnergy(1_000_000);
         logic.serverTick();
         var progress = logic.getProgress();
@@ -1310,7 +1312,7 @@ public final class MachinePortTest {
         helper.assertTrue(extractor.isFormed() && logic.isWorking() && logic.getProgress() == progress,
                 "Paid extraction must survive structural repair");
         for (int tick = 0; tick < 220 && output.getStackInSlot(0).getCount() == 2; tick++) {
-            if (logic.getProgress() % 20 == 0) feed.fill(new FluidStack(nutrient, 1000), action);
+            if (logic.getProgress() % 20 == 0) FluidTransfers.fill(feed, new FluidStack(nutrient, 1000));
             extractor.getEnergyContainer().changeEnergy(1_000_000);
             logic.serverTick();
         }
@@ -1484,8 +1486,7 @@ public final class MachinePortTest {
                 .filter(FluidHatchPartMachine.class::isInstance).map(FluidHatchPartMachine.class::cast)
                 .filter(part -> part.tank.getHandlerIO() == IO.IN)
                 .findFirst().orElseThrow();
-        hatch.tank.fill(new FluidStack(WaterPurificationPlantMachine.grade(2), 10000),
-                IFluidHandler.FluidAction.EXECUTE);
+        FluidTransfers.fill(hatch.tank, new FluidStack(WaterPurificationPlantMachine.grade(2), 10000));
         long eut = unit.prepare(128);
         helper.assertTrue(eut == 128, "128 EU/t pays for 64 mB at 4 EU/t per 2 mB, used " + eut);
         var input = com.gregtechceu.gtceu.api.recipe.RecipeHelper.getInputFluids(unit.getPreparedRecipe());
@@ -1546,8 +1547,7 @@ public final class MachinePortTest {
         var unitWork = unit.getRecipeLogic();
         helper.startSequence().thenIdle(10).thenExecute(() -> {
             helper.assertFalse(plantWork.isWorking(), "Without water the plant waits");
-            hatch.tank.fill(new FluidStack(WaterPurificationPlantMachine.grade(2), 1000),
-                    IFluidHandler.FluidAction.EXECUTE);
+            FluidTransfers.fill(hatch.tank, new FluidStack(WaterPurificationPlantMachine.grade(2), 1000));
         }).thenIdle(10).thenExecute(() -> {
             helper.assertTrue(plantWork.isWorking() && unitWork.isWorking(),
                     "Water that arrives in a unit starts the plant, " + plantWork.getBestFailureReason());
@@ -1661,13 +1661,13 @@ public final class MachinePortTest {
         var better = WaterPurificationPlantMachine.grade(grade);
         long eut = 5000 * unit.multiple;
 
-        input.tank.fill(new FluidStack(GTOMaterials.Ozone.getFluid(), 20000), IFluidHandler.FluidAction.EXECUTE);
-        input.tank.fill(new FluidStack(water, 1), IFluidHandler.FluidAction.EXECUTE);
+        FluidTransfers.fill(input.tank, new FluidStack(GTOMaterials.Ozone.getFluid(), 20000));
+        FluidTransfers.fill(input.tank, new FluidStack(water, 1));
         helper.assertTrue(unit.prepare(eut) == 0, name + " gives nothing for 1 mB of water, so it does not run");
-        input.tank.fill(new FluidStack(water, 9999), IFluidHandler.FluidAction.EXECUTE);
+        FluidTransfers.fill(input.tank, new FluidStack(water, 9999));
         helper.assertTrue(unit.prepare(eut) == eut && unit.getSuccessChance() == plain,
                 name + " runs without boosting water, at " + unit.getSuccessChance() + "%");
-        input.tank.fill(new FluidStack(better, 1000), IFluidHandler.FluidAction.EXECUTE);
+        FluidTransfers.fill(input.tank, new FluidStack(better, 1000));
         fill(outputs, new FluidStack(Fluids.LAVA, 1));
         helper.assertTrue(unit.prepare(eut) == 0 && amount(inputs, better) == 1000,
                 name + " leaves its boosting water while the output is full, " + amount(inputs, better));
@@ -1720,10 +1720,10 @@ public final class MachinePortTest {
         var water = fluidHatches(unit, IO.IN).getFirst().tank;
         var coolant = fluidHatches(unit, IO.IN).getLast().tank;
         var outputs = fluidHatches(unit, IO.OUT);
-        coolant.fill(GTMaterials.Helium.getFluid(FluidStorageKeys.LIQUID, 1000), IFluidHandler.FluidAction.EXECUTE);
+        FluidTransfers.fill(coolant, GTMaterials.Helium.getFluid(FluidStorageKeys.LIQUID, 1000));
         unit.tickHeat();
         helper.assertTrue(coolant.getFluidInTank(0).getAmount() == 1000, "Without water the unit takes no helium");
-        water.fill(new FluidStack(WaterPurificationPlantMachine.grade(4), 500), IFluidHandler.FluidAction.EXECUTE);
+        FluidTransfers.fill(water, new FluidStack(WaterPurificationPlantMachine.grade(4), 500));
         helper.assertTrue(unit.prepare(4000) == 4000, "500 mB at 16 EU/t per 2 mB take 4,000 EU/t");
         unit.tickHeat();
         helper.assertTrue(unit.getHeat() == 4, "100 mB of liquid helium cools 298 K to the 4 K floor, read " +
@@ -1910,7 +1910,7 @@ public final class MachinePortTest {
                 .map(FluidHatchPartMachine.class::cast).toList();
         var cold = tanks.stream().filter(h -> h.tank.getHandlerIO() == IO.IN).findFirst().orElseThrow().tank;
         var hot = tanks.stream().filter(h -> h.tank.getHandlerIO() == IO.OUT).findFirst().orElseThrow().tank;
-        cold.fill(GTMaterials.SodiumPotassium.getFluid(160), IFluidHandler.FluidAction.EXECUTE);
+        FluidTransfers.fill(cold, GTMaterials.SodiumPotassium.getFluid(160));
         for (int i = 0; i < hot.getTanks(); i++) hot.setFluidInTank(i, GTMaterials.Water.getFluid(1000));
         reactor.updateHeat();
         helper.assertTrue(cold.getFluidInTank(0).getAmount() == 160 && reactor.temperature() == 308,
@@ -1922,7 +1922,7 @@ public final class MachinePortTest {
                 work.getProgress() > 0 && reactor.temperature() == 308, "Cooling advances work and returns hot coolant");
         hot.setFluidInTank(0, FluidStack.EMPTY);
         for (int i = 0; i < 104; i++) reactor.updateHeat();
-        cold.fill(GTMaterials.SodiumPotassium.getFluid(160), IFluidHandler.FluidAction.EXECUTE);
+        FluidTransfers.fill(cold, GTMaterials.SodiumPotassium.getFluid(160));
         reactor.updateHeat();
         helper.assertTrue(reactor.temperature() == 828 && cold.getFluidInTank(0).isEmpty() &&
                 hot.getFluidInTank(0).is(GTOMaterials.SupercriticalSodiumPotassium.getFluid()) &&
@@ -3167,7 +3167,7 @@ public final class MachinePortTest {
                     "A dry center cannot consume power");
             var tank = center.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
                     .map(FluidHatchPartMachine.class::cast).findFirst().orElseThrow().tank;
-            helper.assertTrue(tank.fill(GTMaterials.PCBCoolant.getFluid(200), IFluidHandler.FluidAction.EXECUTE) == 200,
+            helper.assertTrue(FluidTransfers.fill(tank, GTMaterials.PCBCoolant.getFluid(200)) == 200,
                     "The data center must accept coolant");
             var input = receiver.getTrait(NotifiableComputationContainer.class);
             helper.assertTrue(input.requestCWUt(16, true) == 4,
@@ -3426,19 +3426,31 @@ public final class MachinePortTest {
         furnace.checkAndFormStructure();
         helper.assertTrue(furnace.isFormed() && furnace.getParts().size() == 5,
                 "Five primitive hatches must form " + furnace.getDefaultPatternState().getErrors());
-        var hatch = MetaMachine.getMachine(level, positions.getFirst());
-        var access = hatch.getItemHandlerCap(null, false);
+        var access = level.getCapability(Capabilities.Item.BLOCK, positions.getFirst(), null);
         int output = furnace.importItems.getSlots();
-        helper.assertTrue(access != null && access.getSlots() == output + furnace.exportItems.getSlots() &&
-                access.insertItem(0, new ItemStack(Items.IRON_INGOT), false).isEmpty() &&
-                furnace.importItems.getStackInSlot(0).is(Items.IRON_INGOT) && access.extractItem(0, 1, false).isEmpty(),
-                "Automation can deposit into the controller without extracting unprocessed inputs");
+        var iron = ItemResource.of(Items.IRON_INGOT);
+        var brick = ItemResource.of(Items.BRICK);
+        helper.assertTrue(access != null && access.size() == output + furnace.exportItems.getSlots(),
+                "Automation must see the controller's inputs and outputs");
+        try (var tx = Transaction.openRoot()) {
+            helper.assertTrue(access.insert(0, iron, 1, tx) == 1, "Furnace input must accept iron");
+            tx.commit();
+        }
+        try (var tx = Transaction.openRoot()) {
+            helper.assertTrue(furnace.importItems.getStackInSlot(0).is(Items.IRON_INGOT) &&
+                    access.extract(0, iron, 1, tx) == 0, "Automation must not extract unprocessed inputs");
+        }
         furnace.exportItems.storage.setStackInSlot(0, new ItemStack(Items.BRICK, 2));
-        helper.assertTrue(access.extractItem(output, 1, false).is(Items.BRICK) &&
-                furnace.exportItems.getStackInSlot(0).getCount() == 1, "Furnace output must be shared");
+        try (var tx = Transaction.openRoot()) {
+            helper.assertTrue(access.extract(output, brick, 1, tx) == 1, "Furnace output must be accessible");
+            tx.commit();
+        }
+        helper.assertTrue(furnace.exportItems.getStackInSlot(0).getCount() == 1, "Furnace output must be shared");
         furnace.invalidateStructure();
-        helper.assertTrue(access.extractItem(output, 1, false).isEmpty() &&
-                furnace.exportItems.getStackInSlot(0).getCount() == 1, "Detached proxy retains no access");
+        try (var tx = Transaction.openRoot()) {
+            helper.assertTrue(access.extract(output, brick, 1, tx) == 0 &&
+                    furnace.exportItems.getStackInSlot(0).getCount() == 1, "Detached proxy retains no access");
+        }
         helper.succeed();
     }
 
@@ -3481,9 +3493,9 @@ public final class MachinePortTest {
         var tank = (LargeSteamStorageTank) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(tankPos));
         helper.assertTrue(tank.getTank().getTankCapacity(0) == Integer.MAX_VALUE,
                 "The steam tank holds as much as a GregTech Modern 8 tank can");
-        helper.assertTrue(tank.getTank().fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.SIMULATE)
+        helper.assertTrue(FluidTransfers.fill(tank.getTank(), new FluidStack(Fluids.WATER, 1000), true)
                 == 0, "The steam tank does not take water");
-        helper.assertTrue(tank.getTank().fill(GTMaterials.Steam.getFluid(1000), IFluidHandler.FluidAction.SIMULATE)
+        helper.assertTrue(FluidTransfers.fill(tank.getTank(), GTMaterials.Steam.getFluid(1000), true)
                 == 1000, "The steam tank takes steam");
         helper.succeed();
     }

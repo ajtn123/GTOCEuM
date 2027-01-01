@@ -20,13 +20,15 @@ import com.gregtechceu.gtceu.common.machine.multiblock.electric.research.HPCAMac
 import com.gregtechceu.gtceu.common.machine.multiblock.electric.research.NetworkSwitchMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.EnergyHatchPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
+import dev.gtoceum.core.FluidTransfers;
 import dev.gtoceum.core.MachinePortTest;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+
+import static net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE;
 
 /** Exercise the live tick scheduler, including hatch auto-IO and optical allocation reset. */
 public final class OpticalGridTest {
@@ -35,7 +37,6 @@ public final class OpticalGridTest {
     private static final int LAUNCHES = 40;
     private static final long STARTER = 32L * GTValues.V[GTValues.MAX];
     private static final int START = 200;
-    private static final IFluidHandler.FluidAction EXECUTE = IFluidHandler.FluidAction.EXECUTE;
 
     public static void check(GameTestHelper helper) {
         var pos = new BlockPos(26, 50, 26);
@@ -293,31 +294,31 @@ public final class OpticalGridTest {
 
         private static void pump(GameTestHelper helper, WorkableTieredMachine from, WorkableTieredMachine to,
                                  FluidStack request) {
-            var stock = from.exportFluids.drain(request, IFluidHandler.FluidAction.SIMULATE);
+            var stock = FluidTransfers.drain(from.exportFluids, request, true);
             if (stock.isEmpty()) return;
-            int accepted = to.importFluids.fill(stock, EXECUTE);
-            if (accepted > 0) helper.assertTrue(from.exportFluids.drain(stock.copyWithAmount(accepted), EXECUTE)
+            int accepted = FluidTransfers.fill(to.importFluids, stock);
+            if (accepted > 0) helper.assertTrue(FluidTransfers.drain(from.exportFluids, stock.copyWithAmount(accepted), false)
                     .getAmount() == accepted, "Precursor transfer mismatch");
         }
 
         void produce(GameTestHelper helper, IEnergyContainer source) {
             mixerPower += transfer(helper, source, blender.energyContainer, GTValues.V[GTValues.UIV]);
             blender.importItems.storage.insertItem(0, ChemicalHelper.get(TagPrefix.dust, GTMaterials.Lazurite, 8), false);
-            blender.importFluids.fill(GTMaterials.DistilledWater.getFluid(4000), EXECUTE);
+            FluidTransfers.fill(blender.importFluids, GTMaterials.DistilledWater.getFluid(4000));
             for (int i = 0; i < mixers.length; i++) {
                 var mixer = mixers[i];
                 var reactor = reactors[i];
                 mixerPower += transfer(helper, source, reactor.energyContainer, GTValues.V[GTValues.UIV]);
                 reactor.importItems.storage.insertItem(0, ChemicalHelper.get(TagPrefix.dust, GTMaterials.Biphenyl, 8), false);
-                reactor.importFluids.fill(GTMaterials.Chlorine.getFluid(8000), EXECUTE);
-                reactor.exportFluids.drain(GTMaterials.HydrochloricAcid.getFluid(8000), EXECUTE);
+                FluidTransfers.fill(reactor.importFluids, GTMaterials.Chlorine.getFluid(8000));
+                FluidTransfers.drain(reactor.exportFluids, GTMaterials.HydrochloricAcid.getFluid(8000), false);
                 mixerPower += transfer(helper, source, mixer.energyContainer, GTValues.V[GTValues.UIV]);
                 pump(helper, reactor, mixer, GTMaterials.PolychlorinatedBiphenyl.getFluid(1000));
                 pump(helper, blender, mixer, GTOMaterials.CoolantLiquid.getFluid(250));
-                var batch = mixer.exportFluids.drain(GTMaterials.PCBCoolant.getFluid(1000), IFluidHandler.FluidAction.SIMULATE);
+                var batch = FluidTransfers.drain(mixer.exportFluids, GTMaterials.PCBCoolant.getFluid(1000), true);
                 if (!batch.isEmpty()) {
                     int accepted = tank.tank.fillInternal(batch, EXECUTE);
-                    if (accepted > 0) helper.assertTrue(mixer.exportFluids.drain(batch.copyWithAmount(accepted), EXECUTE)
+                    if (accepted > 0) helper.assertTrue(FluidTransfers.drain(mixer.exportFluids, batch.copyWithAmount(accepted), false)
                             .getAmount() == accepted, "Coolant transfer mismatch");
                     produced += accepted;
                 }

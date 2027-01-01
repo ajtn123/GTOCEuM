@@ -23,7 +23,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import java.util.UUID;
 
@@ -98,12 +101,25 @@ public final class ArrayTest {
             var access = (dev.gtoceum.core.common.machine.multiblock.part.MachineAccessInterfacePartMachine)
                     MetaMachine.getMachine(level, base.above(2));
             access.onUse(new ExtendedUseOnContext(player, InteractionHand.MAIN_HAND, hit));
-            var port = access.getItemHandlerCap(Direction.UP, true);
-            helper.assertTrue(port.extractItem(0, 2, true).getCount() == 2 && port.getStackInSlot(0).getCount() == 4
-                    && port.insertItem(0, new ItemStack(Items.WHEAT), false).is(Items.WHEAT), "Simulated and invalid transfers");
-            var removed = port.extractItem(0, 2, false);
-            helper.assertTrue(removed.getCount() == 2 && array.getParallelLimit() == 2
-                    && port.insertItem(0, removed, false).isEmpty(), "Pipes share the controller stack");
+            var port = level.getCapability(Capabilities.Item.BLOCK, base.above(2), Direction.UP);
+            var macerator = ItemResource.of(machine.asStack());
+            helper.assertTrue(port != null && port.size() == 1 && port.getResource(0).equals(macerator),
+                    "Pipes must see the installed macerators");
+            try (var tx = Transaction.openRoot()) {
+                helper.assertTrue(port.extract(0, macerator, 2, tx) == 2, "Simulated machine removal");
+            }
+            helper.assertTrue(port.getAmountAsLong(0) == 4 && array.getParallelLimit() == 4,
+                    "Rolled-back removal lost machines");
+            try (var tx = Transaction.openRoot()) {
+                helper.assertTrue(port.insert(0, ItemResource.of(Items.WHEAT), 1, tx) == 0 &&
+                        port.extract(0, macerator, 2, tx) == 2, "Only machines can transfer");
+                tx.commit();
+            }
+            try (var tx = Transaction.openRoot()) {
+                helper.assertTrue(array.getParallelLimit() == 2 && port.insert(0, macerator, 2, tx) == 2,
+                        "Pipes share the controller stack");
+                tx.commit();
+            }
             helper.assertTrue(player.getMainHandItem().isEmpty() && array.getParallelLimit() == 4 &&
                     array.getRecipeType() == GTRecipeTypes.MACERATOR_RECIPES.get(), "Four installed macerators");
             var input = ((ItemBusPartMachine) MetaMachine.getMachine(level, base.west())).getInventory().storage;
@@ -114,8 +130,11 @@ public final class ArrayTest {
             var logic = array.getRecipeLogic();
             logic.findAndHandleRecipe();
             helper.assertTrue(logic.isWorking() && logic.getLastRecipe().parallels == 4, "Start four parallel operations");
-            helper.assertTrue(port.extractItem(0, 4, false).isEmpty()
-                    && port.insertItem(0, machine.asStack(), false).getCount() == 1, "Lock the machine stack during work");
+            try (var tx = Transaction.openRoot()) {
+                helper.assertTrue(port.extract(0, macerator, 4, tx) == 0 && port.insert(0, macerator, 1, tx) == 0,
+                        "Lock the machine stack during work");
+                tx.commit();
+            }
             for (int t = 0; t < 210 && output.getStackInSlot(0).isEmpty(); t++) logic.serverTick();
             helper.assertTrue(output.getStackInSlot(0).is(Items.WHEAT_SEEDS) && output.getStackInSlot(0).getCount() == 32
                     && input.getStackInSlot(0).isEmpty(), "Four wheat become 32 seeds");

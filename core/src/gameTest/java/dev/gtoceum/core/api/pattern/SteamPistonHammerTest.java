@@ -12,6 +12,7 @@ import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.SteamItemBusPartMachine;
 
+import dev.gtoceum.core.FluidTransfers;
 import dev.gtoceum.core.common.data.GTOMachines;
 import dev.gtoceum.core.common.data.machines.MultiBlockA;
 import dev.gtoceum.core.common.machine.multiblock.part.LargeSteamHatchPartMachine;
@@ -25,7 +26,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -99,7 +99,7 @@ public final class SteamPistonHammerTest {
         var hatch = controller.getParts().stream().filter(LargeSteamHatchPartMachine.class::isInstance)
                 .map(LargeSteamHatchPartMachine.class::cast).findFirst()
                 .orElseThrow(() -> new IllegalStateException("The Steam Piston Hammer must have its steam hatch"));
-        hatch.tank.fill(GTMaterials.Steam.getFluid(10000), IFluidHandler.FluidAction.EXECUTE);
+        FluidTransfers.fill(hatch.tank, GTMaterials.Steam.getFluid(10000));
         var logic = ((IRecipeLogicMachine) controller).getRecipeLogic();
         logic.findAndHandleRecipe();
         helper.assertTrue(logic.isWorking(), "The Steam Piston Hammer must run a forge hammer recipe: " +

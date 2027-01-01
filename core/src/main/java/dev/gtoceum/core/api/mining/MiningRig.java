@@ -32,7 +32,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import com.gregtechceu.gtceu.utils.GTTransferUtils;
 
 import java.util.List;
 

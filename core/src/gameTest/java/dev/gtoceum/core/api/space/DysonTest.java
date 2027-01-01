@@ -8,7 +8,7 @@ import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableLaserContainer;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import dev.gtoceum.core.FluidTransfers;
 import dev.gtoceum.core.common.data.GTOMachines;
 import net.minecraft.core.Direction;
 import com.gregtechceu.gtceu.common.blockentity.OpticalPipeBlockEntity;
@@ -81,7 +81,7 @@ public final class DysonTest {
             pipe.setConnection(front.getOpposite(), true, false);
             var power = array.getEnergyContainer();
             power.changeEnergy(power.getEnergyCapacity());
-            coolant(array).tank.fill(GTMaterials.PCBCoolant.getFluid(100000), IFluidHandler.FluidAction.EXECUTE);
+            FluidTransfers.fill(coolant(array).tank, GTMaterials.PCBCoolant.getFluid(100000));
         });
         return array;
     }

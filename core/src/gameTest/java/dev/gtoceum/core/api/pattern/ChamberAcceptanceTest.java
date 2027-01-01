@@ -12,6 +12,7 @@ import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.DualHatchPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
+import dev.gtoceum.core.FluidTransfers;
 import dev.gtoceum.core.common.chemistry.ChamberCharge;
 import dev.gtoceum.core.common.chemistry.ChamberInformation;
 import dev.gtoceum.core.common.chemistry.ChamberStock;
@@ -25,7 +26,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -143,7 +143,8 @@ public final class ChamberAcceptanceTest {
     }
 
     private void collect(int slot, FluidStack expected) {
-        var actual = out[slot].tank.drain(Integer.MAX_VALUE, FluidAction.EXECUTE);
+        var tank = out[slot].tank;
+        var actual = FluidTransfers.drain(tank, tank.getFluidInTank(0).copy(), false);
         test.assertTrue(actual.is(expected.getFluid()) && actual.getAmount() == expected.getAmount() &&
                         out[slot].tank.isEmpty() && in[slot].tank.isEmpty() && logic.batch(slot) == null,
                 "Chamber " + (char) ('A' + slot) + " expected " + expected + " once, received " + actual);
@@ -461,7 +462,7 @@ public final class ChamberAcceptanceTest {
                                 out[0].tank.getFluidInTank(0).getAmount() == 1,
                         "Retrying a full destination must leave the stored products and blocker intact");
             }
-            out[0].tank.drain(1, FluidAction.EXECUTE);
+            FluidTransfers.drain(out[0].tank, out[0].tank.getFluidInTank(0).copyWithAmount(1), false);
             logic.markLastRecipeDirty();
             run(2, 0);
             test.assertTrue(logic.batch(0) == null && out[0].tank.getFluidInTank(0).getAmount() == 2000 &&

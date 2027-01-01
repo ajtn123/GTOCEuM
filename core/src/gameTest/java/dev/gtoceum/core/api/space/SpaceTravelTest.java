@@ -7,7 +7,6 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.api.machine.WorkableTieredMachine;
 import net.minecraft.world.level.block.BucketPickup;
 import net.minecraft.world.item.Items;
-import static net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE;
 import com.gregtechceu.gtceu.common.data.GTItemModules;
 import com.gregtechceu.gtceu.api.capability.GTCapabilityHelper;
 import net.minecraft.world.entity.EntityType;
@@ -22,6 +21,7 @@ import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredientExtensions;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.mojang.authlib.GameProfile;
 import com.mojang.serialization.JsonOps;
+import dev.gtoceum.core.FluidTransfers;
 import dev.gtoceum.core.GtoceumCore;
 import dev.architectury.fluid.FluidStack;
 import net.minecraft.world.level.block.Blocks;
@@ -174,10 +174,10 @@ final class SpaceTravelTest {
         }
         if (buckets != 2) throw new IllegalStateException("No two natural water sources near spawn");
         var splitter = (WorkableTieredMachine) MetaMachine.getMachine(level, WORKSHOP);
-        if (splitter.importFluids.fill(GTMaterials.Water.getFluid(1000 * buckets), EXECUTE) != 2000)
+        if (FluidTransfers.fill(splitter.importFluids, GTMaterials.Water.getFluid(1000 * buckets)) != 2000)
             throw new IllegalStateException("Water import failed");
         runBatches(splitter, GTMaterials.Oxygen.getFluid(2000));
-        var output = splitter.exportFluids.drain(GTMaterials.Oxygen.getFluid(2000), EXECUTE);
+        var output = FluidTransfers.drain(splitter.exportFluids, GTMaterials.Oxygen.getFluid(2000), false);
         if (output.getAmount() != 2000) throw new IllegalStateException("Life support output missing");
         GtoceumCore.LOGGER.info("Two natural water buckets yielded 2000 mB of life support oxygen");
         return FluidStack.create(output.getFluid(), output.getAmount());
@@ -196,7 +196,7 @@ final class SpaceTravelTest {
             power.changeEnergy(power.getEnergyCapacity() - power.getEnergyStored());
             logic.serverTick();
         }
-        if (machine.exportFluids.drain(target, net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.SIMULATE)
+        if (FluidTransfers.drain(machine.exportFluids, target, true)
                 .getAmount() != target.getAmount()) throw new IllegalStateException("Missing " + target + " from " +
                 machine.getDefinition().getId() + " input " + machine.importFluids.getContents() + " output " +
                 machine.exportFluids.getContents() + " status " + logic.getStatus() + " " + logic.getBestFailureReason());
