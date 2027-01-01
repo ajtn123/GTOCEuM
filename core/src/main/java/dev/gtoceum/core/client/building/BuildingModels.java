@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.client.building;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.gregtechceu.gtceu.api.block.MaterialBlock;
@@ -213,7 +214,8 @@ public final class BuildingModels {
                 json = pane(first, shape);
             } else if (shape.equals("pillar") || shape.equals("vertical_slab") || shape.startsWith("quarter_")
                     || surface.layers().size() > 1 || first.tint() >= 0) {
-                json = BuildingGeometry.make(surface, shape);
+                json = entry.form() == Form.BUTTON || entry.form() == Form.PRESSURE_PLATE
+                        ? layeredControl(surface, shape) : BuildingGeometry.make(surface, shape);
             } else {
                 json = new JsonObject();
                 var textures = new JsonObject();
@@ -230,6 +232,30 @@ public final class BuildingModels {
             GTDynamicResourcePack.addBlockModel(id, json);
             return id;
         });
+    }
+
+    /** Project each material tint mask onto the vanilla control, including its pressed and inventory models. */
+    private JsonObject layeredControl(BuildingSurface surface, String shape) {
+        var model = template("models/block/" + shape).deepCopy();
+        var slots = model.getAsJsonObject("textures");
+        BuildingSurface.bind(slots, "particle", surface.side());
+        var elements = new JsonArray();
+        for (int i = 0; i < surface.layers().size(); i++) {
+            var layer = surface.layers().get(i);
+            String slot = "layer" + i;
+            BuildingSurface.bind(slots, slot, layer.side());
+            for (var original : model.getAsJsonArray("elements")) {
+                var element = original.getAsJsonObject().deepCopy();
+                for (var face : element.getAsJsonObject("faces").entrySet()) {
+                    var value = face.getValue().getAsJsonObject();
+                    value.addProperty("texture", "#" + slot);
+                    if (layer.tint() >= 0) value.addProperty("tintindex", layer.tint());
+                }
+                elements.add(element);
+            }
+        }
+        model.add("elements", elements);
+        return model;
     }
 
     private JsonObject pane(BuildingSurface.Layer layer, String shape) {
