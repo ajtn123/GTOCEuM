@@ -13,7 +13,10 @@ import dev.gtoceum.core.common.building.BuildingBlocks;
 import dev.gtoceum.core.common.building.BuildingFamily;
 import dev.gtoceum.core.common.building.BuildingFamily.Entry;
 import dev.gtoceum.core.common.building.BuildingFamily.Form;
+import dev.gtoceum.core.common.building.BuildingSigns;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.Sheets;
+import net.minecraft.world.level.block.SignBlock;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceProvider;
 import net.neoforged.api.distmarker.Dist;
@@ -42,7 +45,7 @@ public final class BuildingModels {
     @SubscribeEvent
     public static void colors(RegisterColorHandlersEvent.BlockTintSources event) {
         for (var entry : BuildingBlocks.entries()) {
-            if (entry.source() instanceof MaterialBlock material) {
+            if (entry.source() instanceof MaterialBlock material && entry.family().surface().equals("material")) {
                 GTBlockTint tint = (state, level, pos, index) -> material.material.getLayerARGB(index);
                 event.register(tint.toSources(), entry.block());
             }
@@ -54,7 +57,7 @@ public final class BuildingModels {
         GTDynamicResourcePack.addNamespace(GtoceumCore.ID);
         var generator = new BuildingModels();
         for (var entry : BuildingBlocks.entries()) {
-            if (entry.source() instanceof MaterialBlock material) {
+            if (entry.source() instanceof MaterialBlock material && entry.family().surface().equals("material")) {
                 GTItemTints.register((stack, index) -> material.material.getLayerARGB(index), entry.block());
             }
             generator.emit(entry);
@@ -68,6 +71,34 @@ public final class BuildingModels {
         // A storage block may use an opaque metal icon. Its pane needs GT's clear mask and the material's tint.
         if (entry.form() == Form.PANE && entry.family().surface().equals("material")) {
             surface = new BuildingSurface(List.of(new BuildingSurface.Layer("gtceu:block/material_sets/glass/block", 0)));
+        }
+        if (entry.block() instanceof SignBlock sign) {
+            // Sheets can initialize before mod registration. Also use Ars' original sign art when available.
+            Sheets.addWoodType(sign.type());
+            if (entry.family().name().equals("archwood")) {
+                Sheets.SIGN_SPRITES.put(sign.type(), Sheets.SIGN_MAPPER.apply(Identifier.parse("ars_nouveau:archwood")));
+            }
+            var particle = new JsonObject();
+            var textures = new JsonObject();
+            textures.addProperty("particle", surface.side());
+            particle.add("textures", textures);
+            var id = entry.id().withPrefix("block/building/");
+            GTDynamicResourcePack.addBlockModel(id, particle);
+            var variants = new JsonObject();
+            variants.add("", variant(id, 0));
+            var state = new JsonObject();
+            state.add("variants", variants);
+            GTDynamicResourcePack.addBlockState(entry.id(), state);
+            GTDynamicResourcePack.addBlockState(BuildingSigns.wallId(entry), state);
+            icon(entry);
+            return;
+        }
+        if (entry.form() == Form.DOOR || entry.form() == Form.TRAPDOOR) {
+            var path = entry.id().withPrefix("block/building/").toString();
+            var layer = entry.form() == Form.DOOR
+                    ? new BuildingSurface.Layer(path + "_bottom", path + "_top", path + "_bottom", -1)
+                    : new BuildingSurface.Layer(path, -1);
+            surface = new BuildingSurface(List.of(layer));
         }
         if (entry.form() == Form.VERTICAL_SLAB) {
             var half = model(surface, entry, "vertical_slab");
@@ -85,7 +116,12 @@ public final class BuildingModels {
             return;
         }
         String reference = switch (entry.form()) {
-            case BLOCK -> "stone";
+            // Stone randomly mirrors faces. Use a fixed cube for reliefs, parquet and continuous brick joints.
+            case BLOCK -> entry.family().name().equals("glazed_terracotta") ? "white_glazed_terracotta"
+                    : surface.side().startsWith("gtoceum_core:block/building/") ? "stone_bricks" : "stone";
+            case LOG -> "oak_log";
+            case DOOR -> "oak_door";
+            case TRAPDOOR -> "oak_trapdoor";
             case BARK, PILLAR -> "oak_wood";
             case STAIRS, QUARTER_SLAB -> "stone_stairs";
             case SLAB -> "stone_slab";
@@ -102,14 +138,31 @@ public final class BuildingModels {
         JsonObject state = template("blockstates/" + reference).deepCopy();
         bind(state, entry, surface);
         GTDynamicResourcePack.addBlockState(entry.id(), state);
+        if (entry.form() == Form.DOOR) {
+            icon(entry);
+            return;
+        }
         String inventory = switch (entry.form()) {
             case WALL, BUTTON, FENCE, SHELF -> reference + "_inventory";
             case PANE -> "glass_pane_side";
+            case TRAPDOOR -> "oak_trapdoor_bottom";
             default -> reference;
         };
         var item = entry.form() == Form.PANE ? model(surface, entry, "pane_inventory")
                 : resolve(surface, entry, inventory);
         GTDynamicResourcePack.addClientItem(entry.id(), item);
+    }
+
+    private static void icon(Entry entry) {
+        var id = entry.id().withPrefix("item/");
+        var texture = entry.id().getPath().equals("archwood_sign") ? Identifier.parse("ars_nouveau:item/archwood_sign") : id;
+        var json = new JsonObject();
+        var slots = new JsonObject();
+        slots.addProperty("layer0", texture.toString());
+        json.addProperty("parent", "minecraft:item/generated");
+        json.add("textures", slots);
+        GTDynamicResourcePack.addModel(id, json);
+        GTDynamicResourcePack.addClientItem(entry.id(), id);
     }
 
     private JsonObject template(String path) {
@@ -168,6 +221,7 @@ public final class BuildingModels {
                 for (String slot : new String[] {"texture", "side", "wall", "all", "particle"}) {
                     BuildingSurface.bind(textures, slot, first.side());
                 }
+                if (shape.equals("template_glazed_terracotta")) textures.addProperty("pattern", first.side());
                 BuildingSurface.bind(textures, "top", first.top());
                 BuildingSurface.bind(textures, "end", first.top());
                 BuildingSurface.bind(textures, "bottom", first.bottom());

@@ -120,3 +120,23 @@ tasks.register('checkArtwork', JavaExec) {
         }
     }
 }
+
+def finishes = file('src/artwork/finishes.tsv')
+def buildingArt = layout.buildDirectory.file('generated/artwork/building.zip')
+def buildingSprites = tasks.register('generateBuildingArt', JavaExec) {
+    classpath = sourceSets.artwork.runtimeClasspath
+    mainClass = 'dev.gtoceum.artwork.BuildingArt'
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    jvmArgs '-Djava.awt.headless=true'
+    inputs.file(finishes)
+    outputs.file(buildingArt)
+    doFirst {
+        buildingArt.get().asFile.parentFile.mkdirs()
+        args finishes.absolutePath, buildingArt.get().asFile.absolutePath
+    }
+}
+
+tasks.named('processResources', ProcessResources) {
+    dependsOn buildingSprites
+    from(zipTree(buildingArt))
+}

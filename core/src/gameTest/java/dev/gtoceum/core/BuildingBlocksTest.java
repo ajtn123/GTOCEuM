@@ -4,6 +4,7 @@ package dev.gtoceum.core;
 import com.gregtechceu.gtceu.api.block.MaterialBlock;
 import dev.gtoceum.core.common.block.BlockMap;
 import dev.gtoceum.core.common.building.BuildingBlocks;
+import dev.gtoceum.core.common.building.BuildingSigns;
 import dev.gtoceum.core.common.building.BuildingFamily;
 import dev.gtoceum.core.common.building.BuildingFamily.Form;
 import dev.gtoceum.core.common.building.QuarterSlabBlock;
@@ -49,6 +50,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 
 import java.util.EnumMap;
 import java.util.EnumSet;
@@ -90,8 +92,20 @@ final class BuildingBlocksTest {
                 case VERTICAL_SLAB -> drops(h, state.setValue(VerticalSlabBlock.DOUBLE, true), pos, 2);
                 case QUARTER_SLAB -> h.assertTrue(block instanceof QuarterSlabBlock && state.is(QUARTERS),
                         "Quarter slab tag and behavior for " + id);
+                case SIGN, HANGING_SIGN -> {
+                    var type = entry.form() == Form.SIGN ? BlockEntityType.SIGN : BlockEntityType.HANGING_SIGN;
+                    var wall = BuiltInRegistries.BLOCK.getValue(BuildingSigns.wallId(entry));
+                    h.assertTrue(type.isValid(state) && type.isValid(wall.defaultBlockState()) && wall.asItem() == item,
+                            "Both sign placements for " + id);
+                    drops(h, wall.defaultBlockState(), pos, 1);
+                }
                 case SHELF -> h.assertTrue(BlockEntityType.SHELF.isValid(state), "Shelf inventory for " + id);
                 default -> {}
+            }
+            if (entry.form() == Form.LOG || entry.form() == Form.BARK && id.getPath().startsWith("stripped_")) {
+                var bark = entry.form() == Form.LOG ? entry.source() : find(id.getPath().substring("stripped_".length()));
+                var strip = BuiltInRegistries.BLOCK.wrapAsHolder(bark).getData(NeoForgeDataMaps.STRIPPABLES);
+                h.assertTrue(strip != null && strip.strippedBlock() == block, "Axe stripping for " + id);
             }
             if (entry.source() == Blocks.REDSTONE_BLOCK) {
                 for (var variant : block.getStateDefinition().getPossibleStates()) {
@@ -132,6 +146,15 @@ final class BuildingBlocksTest {
                 var wood = new ItemStack(BuiltInRegistries.ITEM.getValue(input));
                 var stick = new ItemStack(Items.STICK);
                 var in = switch (entry.form()) {
+                    case DOOR -> CraftingInput.of(2, 3, List.of(wood, wood, wood, wood, wood, wood));
+                    case HANGING_SIGN -> {
+                        var logId = entry.family().name().equals("archwood")
+                                ? Identifier.parse("ars_nouveau:stripped_blue_archwood_log")
+                                : GtoceumCore.id("stripped_" + input.getPath().replace("_planks", "_log"));
+                        var log = new ItemStack(BuiltInRegistries.ITEM.getValue(logId));
+                        var chain = new ItemStack(Items.IRON_CHAIN);
+                        yield CraftingInput.of(3, 3, List.of(chain, ItemStack.EMPTY, chain, log, log, log, log, log, log));
+                    }
                     case BARK -> CraftingInput.of(2, 2, List.of(wood, wood, wood, wood));
                     case FENCE -> CraftingInput.of(3, 2, List.of(wood, stick, wood, wood, stick, wood));
                     case FENCE_GATE -> CraftingInput.of(3, 2, List.of(stick, wood, stick, stick, wood, stick));
@@ -139,7 +162,7 @@ final class BuildingBlocksTest {
                 };
                 var match = manager.getRecipeFor(RecipeType.CRAFTING, in, level).orElseThrow();
                 var result = match.value().assemble(in);
-                int amount = entry.form() == Form.FENCE_GATE ? 1 : 3;
+                int amount = entry.form() == Form.FENCE_GATE ? 1 : entry.form() == Form.HANGING_SIGN ? 6 : 3;
                 h.assertTrue(match.id().identifier().equals(recipeId) && result.is(item) && result.getCount() == amount,
                         "Crafting recipe shadowed or wrong output " + recipeId + " by " + match.id());
                 ++crafts;
@@ -277,8 +300,9 @@ final class BuildingBlocksTest {
                 }
                 default -> {}
             }
-            // Wooden buttons and plates use the vanilla controls' own fire behavior.
-            if (entry.form() == Form.BUTTON || entry.form() == Form.PRESSURE_PLATE) continue;
+            // Controls, signs and doors follow the corresponding vanilla blocks.
+            if (EnumSet.of(Form.BUTTON, Form.PRESSURE_PLATE, Form.SIGN, Form.HANGING_SIGN, Form.DOOR,
+                    Form.TRAPDOOR).contains(entry.form())) continue;
             h.assertTrue(state.isFlammable(level, pos, face) == material.isFlammable(level, pos, face)
                     && state.getFlammability(level, pos, face) == material.getFlammability(level, pos, face)
                     && state.getFireSpreadSpeed(level, pos, face) == material.getFireSpreadSpeed(level, pos, face),

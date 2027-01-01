@@ -22,7 +22,8 @@ import java.util.stream.Collectors;
 /** Each family copies a single registered source block. */
 public record BuildingFamily(String name, Identifier source, List<Form> forms, String surface) {
     public enum Form {
-        BLOCK, BARK, STAIRS, SLAB, VERTICAL_SLAB, QUARTER_SLAB, WALL, PILLAR, FENCE, FENCE_GATE, BUTTON, PRESSURE_PLATE, PANE, SHELF
+        BLOCK, BARK, STAIRS, SLAB, VERTICAL_SLAB, QUARTER_SLAB, WALL, PILLAR, FENCE, FENCE_GATE, BUTTON, PRESSURE_PLATE, PANE, SHELF,
+        LOG, DOOR, TRAPDOOR, SIGN, HANGING_SIGN
     }
 
     public record Entry(BuildingFamily family, Form form, Identifier id, Block source, Block block) {}
@@ -40,7 +41,7 @@ public record BuildingFamily(String name, Identifier source, List<Form> forms, S
             .collect(Collectors.toUnmodifiableMap(Woodcut::input, Woodcut::result));
 
     public Identifier id(Form form) {
-        if (form == Form.BLOCK || form == Form.BARK) return GtoceumCore.id(name);
+        if (form == Form.BLOCK || form == Form.BARK || form == Form.LOG) return GtoceumCore.id(name);
         String stem = name.endsWith("_bricks") ? name.substring(0, name.length() - 1) : name;
         return GtoceumCore.id(stem + "_" + form.name().toLowerCase(Locale.ROOT));
     }

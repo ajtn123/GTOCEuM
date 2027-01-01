@@ -22,9 +22,9 @@ def generateBuildingData = tasks.register('generateBuildingData') {
     outputs.file(buildingData)
     doLast {
         def tags = [:].withDefault { new LinkedHashSet<String>() }
-        def waxables = [:], oxidizables = [:]
+        def waxables = [:], oxidizables = [:], strippables = [:]
         def forms = ['stairs', 'slab', 'vertical_slab', 'quarter_slab', 'wall', 'pillar', 'block', 'bark', 'shelf',
-                     'fence', 'fence_gate', 'button', 'pressure_plate', 'pane']
+                     'fence', 'fence_gate', 'button', 'pressure_plate', 'pane', 'log', 'door', 'trapdoor', 'sign', 'hanging_sign']
         def ids = new HashSet<String>()
         def cuts = new HashSet<String>()
         def output = buildingData.get().asFile
@@ -53,13 +53,26 @@ def generateBuildingData = tasks.register('generateBuildingData') {
                 def metal = stem.endsWith('copper') || stem in ['iron', 'gold', 'netherite', 'desh', 'titanium', 'novite']
                 def uncut = stem.endsWith('_bricks') ? stem.dropRight(1) : stem
                 for (String form : names.split(',')) {
-                    String path = form in ['block', 'bark'] ? stem : "${uncut}_${form}"
+                    String path = form in ['block', 'bark', 'log'] ? stem : "${uncut}_${form}"
                     String id = "gtoceum_core:${path}"
                     if (!(form in forms) || !ids.add(id)) throw new GradleException("Bad building form or duplicate: ${id}")
                     def half = form in ['slab', 'vertical_slab']
                     String input = 'block' in names.split(',') && form != 'block' ? "gtoceum_core:${stem}" : source
                     def recipe = ['neoforge:conditions': [exists(input), exists(id)]]
-                    if (form == 'bark') {
+                    if (form == 'log' || (form == 'bark' && stem.startsWith('stripped_'))) {
+                        String bark = form == 'log' ? source : 'gtoceum_core:' + stem.substring('stripped_'.length())
+                        strippables[bark] = ['neoforge:conditions': [exists(id)], stripped_block: id]
+                    }
+                    if (form == 'door') {
+                        recipe += [type: 'minecraft:crafting_shaped', category: 'building', pattern: ['##', '##', '##'],
+                                   key: ['#': input], result: [id: id, count: 3]]
+                    } else if (form == 'hanging_sign') {
+                        def logs = stem == 'archwood' ? ['blue', 'red', 'green', 'purple'].collect {
+                            'ars_nouveau:stripped_' + it + '_archwood_log'
+                        } : 'gtoceum_core:stripped_' + source.split(':')[1].replace('_planks', '_log')
+                        recipe += [type: 'minecraft:crafting_shaped', category: 'building', pattern: ['c c', '###', '###'],
+                                   key: ['#': logs, c: 'minecraft:iron_chain'], result: [id: id, count: 6]]
+                    } else if (form == 'bark') {
                         recipe += [type: 'minecraft:crafting_shaped', category: 'building', pattern: ['##', '##'],
                                    key: ['#': input], result: [id: id, count: 3]]
                     } else if (wood && form in ['fence', 'fence_gate']) {
@@ -80,6 +93,9 @@ def generateBuildingData = tasks.register('generateBuildingData') {
                     }
                     functions << [function: 'minecraft:explosion_decay']
                     def drop = [type: 'minecraft:item', name: id, functions: functions]
+                    if (form == 'door') {
+                        drop.conditions = [[condition: 'minecraft:block_state_property', block: id, properties: [half: 'lower']]]
+                    }
                     write("gtoceum_core/loot_table/blocks/${path}", ['neoforge:conditions': [exists(id)],
                             type: 'minecraft:block', pools: [[rolls: 1, entries: [drop]]]])
 
@@ -90,7 +106,21 @@ def generateBuildingData = tasks.register('generateBuildingData') {
                     if (mining != '-') for (String tool : mining.split(',')) {
                         tags["minecraft/tags/block/${tool}".toString()] << id
                     }
+                    if (source in ['minecraft:warped_planks', 'minecraft:crimson_planks']) {
+                        tags['minecraft/tags/item/non_flammable_wood'] << id
+                    }
                     switch (form) {
+                        case 'door': both('minecraft', 'wooden_doors'); break
+                        case 'trapdoor': both('minecraft', 'wooden_trapdoors'); break
+                        case 'sign':
+                        case 'hanging_sign':
+                            def hanging = form == 'hanging_sign'
+                            String wall = 'gtoceum_core:' + stem + '_wall_' + form
+                            tags['minecraft/tags/block/mineable/axe'] << wall
+                            tags[hanging ? 'minecraft/tags/block/ceiling_hanging_signs' : 'minecraft/tags/block/standing_signs'] << id
+                            tags[hanging ? 'minecraft/tags/block/wall_hanging_signs' : 'minecraft/tags/block/wall_signs'] << wall
+                            tags[hanging ? 'minecraft/tags/item/hanging_signs' : 'minecraft/tags/item/signs'] << id
+                            break
                         case 'stairs': both('minecraft', wood ? 'wooden_stairs' : 'stairs'); break
                         case 'slab': both('minecraft', wood ? 'wooden_slabs' : 'slabs'); break
                         case 'vertical_slab': both('gtoceum_core', 'vertical_slabs'); break
@@ -147,6 +177,7 @@ def generateBuildingData = tasks.register('generateBuildingData') {
                 write(name, tag)
             }
             tags.each { name, values -> write(name, [values: values.collect { [id: it, required: false] }]) }
+            write('neoforge/data_maps/block/strippables', [values: strippables])
             [waxables: waxables, oxidizables: oxidizables].each { name, values ->
                 values.each { from, to ->
                     if (!ids.contains(to.values().first().toString())) throw new GradleException("Missing ${name} for ${from}")

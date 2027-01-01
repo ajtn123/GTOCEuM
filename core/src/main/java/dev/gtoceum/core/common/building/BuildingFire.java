@@ -4,6 +4,7 @@ package dev.gtoceum.core.common.building;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -41,6 +42,17 @@ interface BuildingFire extends IBlockExtension {
     @Override
     default boolean ignitedByLava(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
         return dry(state) && fireSource().ignitedByLava(level, pos, face);
+    }
+
+    final class Full extends Block implements BuildingFire {
+        private final BlockState source;
+
+        Full(BlockState source, Properties properties) {
+            super(properties);
+            this.source = source;
+        }
+
+        @Override public BlockState fireSource() { return source; }
     }
 
     final class Stairs extends StairBlock implements BuildingFire {

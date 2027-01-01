@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
+import net.minecraft.world.level.block.WeatheringCopperFullBlock;
 import net.minecraft.world.level.block.WeatheringCopperSlabBlock;
 import net.minecraft.world.level.block.WeatheringCopperStairBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
@@ -24,6 +25,7 @@ final class CopperShapes {
     static Block create(Form form, Block source, WeatherState age, Properties properties) {
         if (age != WeatherState.OXIDIZED) properties.randomTicks();
         return switch (form) {
+            case BLOCK -> new WeatheringCopperFullBlock(age, properties);
             case STAIRS -> new WeatheringCopperStairBlock(age, source.defaultBlockState(), properties);
             case SLAB -> new WeatheringCopperSlabBlock(age, properties);
             case VERTICAL_SLAB -> new Vertical(age, properties);

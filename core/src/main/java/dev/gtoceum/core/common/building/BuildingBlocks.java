@@ -12,12 +12,16 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.GlazedTerracottaBlock;
 import net.minecraft.world.level.block.PressurePlateBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
@@ -49,6 +53,7 @@ public final class BuildingBlocks {
         // Wait for Registrate and GT's material blocks. A Core-only run has fewer families than the pack.
         bus.addListener(EventPriority.LOWEST, BuildingBlocks::register);
         bus.addListener(BuildingBlocks::shelves);
+        bus.addListener(BuildingSigns::entities);
     }
 
     private static void register(RegisterEvent event) {
@@ -62,7 +67,9 @@ public final class BuildingBlocks {
                     var properties = properties(source, form).setId(ResourceKey.create(Registries.BLOCK, id));
                     var block = create(family, form, source, properties);
                     registry.register(id, block);
-                    ENTRIES.add(new Entry(family, form, id, source, block));
+                    var entry = new Entry(family, form, id, source, block);
+                    ENTRIES.add(entry);
+                    if (form == Form.SIGN || form == Form.HANGING_SIGN) BuildingSigns.registerWall(entry, registry);
                 }
             }
             GtoceumCore.LOGGER.info("Registered {} building blocks", ENTRIES.size());
@@ -73,8 +80,12 @@ public final class BuildingBlocks {
                 var properties = new Item.Properties().setId(key).useBlockDescriptionPrefix();
                 var form = entry.form();
                 var slab = form == Form.VERTICAL_SLAB || form == Form.QUARTER_SLAB ? entry.family().woodenSlab() : null;
-                registry.register(entry.id(), slab == null ? new BlockItem(entry.block(), properties)
-                        : new WoodenSlabItem(entry.block(), properties, slab, form == Form.QUARTER_SLAB));
+                registry.register(entry.id(), switch (form) {
+                    case DOOR -> new DoubleHighBlockItem(entry.block(), properties);
+                    case SIGN, HANGING_SIGN -> BuildingSigns.item(entry, properties);
+                    default -> slab == null ? new BlockItem(entry.block(), properties)
+                            : new WoodenSlabItem(entry.block(), properties, slab, form == Form.QUARTER_SLAB);
+                });
             }
         });
         event.register(Registries.CREATIVE_MODE_TAB, registry -> registry.register(GtoceumCore.id("building"),
@@ -122,8 +133,12 @@ public final class BuildingBlocks {
         };
         var source = base.defaultBlockState();
         return switch (form) {
-            case BLOCK -> new Block(p);
-            case BARK, PILLAR -> new BuildingFire.Pillar(source, p);
+            case BLOCK -> family.name().equals("glazed_terracotta") ? new GlazedTerracottaBlock(p)
+                    : new BuildingFire.Full(source, p);
+            case DOOR -> new DoorBlock(type, p.noOcclusion().strength(3).pushReaction(PushReaction.DESTROY));
+            case TRAPDOOR -> new TrapDoorBlock(type, p.noOcclusion().strength(3));
+            case SIGN, HANGING_SIGN -> BuildingSigns.create(family, form, p);
+            case BARK, LOG, PILLAR -> new BuildingFire.Pillar(source, p);
             case STAIRS -> new BuildingFire.Stairs(source, p);
             case SLAB -> new BuildingFire.Slab(source, p);
             case VERTICAL_SLAB -> new BuildingFire.Vertical(source, p);

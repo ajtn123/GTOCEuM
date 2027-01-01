@@ -196,8 +196,8 @@ and the two height profiles in the Nether debris vein.
 ### Building blocks
 
 [families.tsv](../core/src/building/families.tsv) lists the forms Core supplies. Each line gives the stable
-ID stem, source block IDs, forms, sprite IDs and mining tags. List the preferred source first. A second source
-adds another way to make the same item. If none of the sources are registered, Core skips the entire line.
+ID stem, one source block ID, forms, sprite IDs and mining tags. If the source is absent, Core skips
+the entire line. Put a new base block before any finishes that use it as their source.
 Only the block registry establishes availability. Leftover resources in a mod can supply a sprite.
 For example, Core cuts `stellaris:mars_stone` into `gtoceum_core:mars_cobblestone` using the existing
 `stellaris:block/mars_cobblestone` sprite. Include `block` and its shapes on the same line to make those
@@ -205,8 +205,8 @@ shapes from the new block.
 
 [BuildingBlocks](../core/src/main/java/dev/gtoceum/core/common/building/BuildingBlocks.java) registers blocks and
 items after the material registries. [building.gradle](../core/gradle/building.gradle) generates one-way recipes,
-loot tables, tags and copper data maps at build time. The crafting table makes six-sided wood, fences and gates.
-The stonecutter makes the remaining forms. A full block yields two horizontal or vertical slabs, or four
+loot tables, tags and data maps for copper and axe stripping at build time. The crafting table makes
+six-sided wood, fences, gates, doors and hanging signs. The stonecutter makes the remaining forms. A full block yields two horizontal or vertical slabs, or four
 quarter slabs. Breaking a double slab returns both pieces.
 
 [woodcuts.tsv](../core/src/building/woodcuts.tsv) adds single-input stonecutter recipes for existing wooden
@@ -234,7 +234,20 @@ has the block tag for connections, without the fuel item tag.
 
 [BuildingModels](../core/src/main/java/dev/gtoceum/core/client/building/BuildingModels.java) builds models
 on each client resource reload. The sprite field accepts one ID, a comma-separated side/top/bottom triple, or
-`material` for a GT material's layers and tints. Minecraft and installed mods supply the sprites.
+`material` for a GT material's layers and tints. Core uses Minecraft and mod sprites where possible.
+
+[BuildingArt](../core/src/artwork/java/dev/gtoceum/artwork/BuildingArt.java) draws the other sprites
+from the [finish palettes](../core/src/artwork/finishes.tsv) during `generateBuildingArt`. The RGB
+swatches describe the material in the first frame. Waxed copper uses the corresponding unwaxed sprite.
+Stripped logs use a separate end grain. Six-sided stripped wood uses just the side grain.
+
+To override these in Pastoral Compat, put PNGs under `assets/gtoceum_core/textures/`. Use
+`block/building/<stem>.png` for a finish, `block/building/<stem>_top.png` for log ends and
+`block/building/<wood>_door_top.png`, `_door_bottom.png` and `_trapdoor.png` for woodwork.
+Icons use `item/<item_id>.png`. Sign boards use `entity/signs/<wood>.png` and
+`entity/signs/hanging/<wood>.png`. The hanging sign editor uses `gui/hanging_signs/<wood>.png`.
+Ordinary archwood signs reuse the Ars Nouveau entity sprite and icon. The wall placement of each
+sign shares the same item and loot table. Include matching `.png.mcmeta` for animated replacements.
 
 The 61 glass families use stairs, slabs, vertical slabs, quarter slabs, walls and panes. Keep the 17
 Minecraft and three Botania panes. [GlassBlocks](../core/src/main/java/dev/gtoceum/core/common/building/GlassBlocks.java)

@@ -81,7 +81,7 @@ public final class BuildingModelsTest {
                 checkName(mc, entry.block().getName().getString());
             }
             items++;
-            if (entry.source() instanceof MaterialBlock source) {
+            if (entry.source() instanceof MaterialBlock source && entry.family().surface().equals("material")) {
                 var tint = mc.getBlockColors().getTintSource(entry.block().defaultBlockState(), 0);
                 int expected = GTItemTints.opaqueIfRGB(source.material.getLayerARGB(0));
                 if (tint == null || tint.color(entry.block().defaultBlockState()) != expected ||

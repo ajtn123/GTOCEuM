@@ -52,10 +52,19 @@ def check_core_jar():
     """Checks core's licenses and that its JAR has all generated art, but not the classes that draw it."""
     path = core_jar()
     licenses.check([path])
-    with ZipFile(path) as archive, ZipFile(CORE / 'build/generated/artwork/odyssey.zip') as artwork:
+    sprites, animations = set(), set()
+    with ZipFile(path) as archive:
         entries = set(archive.namelist())
-        sprites = {name for name in artwork.namelist() if name.endswith('.png')}
-        animations = {name for name in artwork.namelist() if name.endswith('.png.mcmeta')}
+        for filename in ('odyssey.zip', 'building.zip'):
+            with ZipFile(CORE / 'build/generated/artwork' / filename) as artwork:
+                images = {name for name in artwork.namelist() if name.endswith('.png')}
+                if not images or sprites.intersection(images):
+                    raise ValueError(f'Empty or overlapping artwork in {filename}')
+                sprites.update(images)
+                animations.update(name for name in artwork.namelist() if name.endswith('.png.mcmeta'))
+                for entry in artwork.infolist():
+                    if entry.filename in entries and archive.getinfo(entry.filename).CRC != entry.CRC:
+                        raise ValueError(f'Stale sprite or metadata in {path.name}: {entry.filename}')
         missing = (sprites | animations) - entries
     if any(entry.startswith('dev/gtoceum/artwork/') for entry in entries):
         raise ValueError(f'{path.name} contains the classes that draw the art. Only the build needs them.')
