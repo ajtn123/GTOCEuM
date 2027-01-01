@@ -14,6 +14,7 @@
 //   production because MythicBotany was not in its development runs.
 // - Pass the pack's processing materials to Mineralogy for byproducts and washing.
 // - AEMaterials groups AE2 bindings with the Fluix declaration.
+// - Use Masterful Botany's mined Elementium and its storage block when available.
 // - GregTech items are looked up with ChemicalHelper.getItemOrThrow: GregTech resolves these suppliers while tags load,
 //   before item components are bound, so no ItemStack may be made.
 package dev.gtoceum.core.common.data.material;
@@ -30,6 +31,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.registries.DeferredBlock;
 
 import static com.gregtechceu.gtceu.api.data.tag.TagPrefix.*;
 import static com.gregtechceu.gtceu.common.data.GTItems.CARBON_FIBERS;
@@ -74,6 +76,8 @@ public final class MaterialIgnored {
         item(ingot, Terrasteel, "botania:terrasteel_ingot");
         item(nugget, Terrasteel, "botania:terrasteel_nugget");
         block(block, Terrasteel, "botania:terrasteel_block");
+        item(rawOre, Elementium, "masterfulbotany:raw_elementium");
+        block(rawOreBlock, Elementium, "masterfulbotany:raw_elementium_block");
         item(ingot, Elementium, "botania:elementium_ingot");
         item(nugget, Elementium, "botania:elementium_nugget");
         block(block, Elementium, "botania:elementium_block");
@@ -142,7 +146,8 @@ public final class MaterialIgnored {
     /** Uses another mod's block for a block prefix and material, if that mod is loaded. */
     public static void block(TagPrefixEntry prefix, MaterialRegistryEntry material, String id) {
         var key = Identifier.parse(id);
-        ignore(prefix, material, key, () -> BuiltInRegistries.BLOCK.getValue(key));
+        // GT recognizes a block holder when populating both block and item tags. A lambda only fills item tags.
+        ignore(prefix, material, key, DeferredBlock.createBlock(key));
     }
 
     private static void ignore(TagPrefixEntry prefix, MaterialRegistryEntry material, Identifier key,

@@ -170,7 +170,6 @@ public final class AEProgression {
     }
 
     public static void removeReplaced(Consumer<Identifier> removal) {
-        AEMaterials.RETIRED_RECIPES.forEach(removal);
         replacements().forEach((original, replacement) -> {
             if (CoreRecipes.wasAdded(replacement)) removal.accept(Identifier.parse(original));
         });

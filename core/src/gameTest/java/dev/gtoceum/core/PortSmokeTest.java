@@ -3,7 +3,7 @@ package dev.gtoceum.core;
 
 import cc.aoii.chemistry.Chemistry;
 import cc.aoii.chemistry.material.ChemicalMaterials;
-import cc.aoii.chemistry.integration.stellaris.StellarisFluids;
+import cc.aoii.chemistry.integration.stellaris.StellarisMaterials;
 
 import dev.gtoceum.core.common.machine.multiblock.GeneratorSteamTest;
 
@@ -48,7 +48,6 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -307,6 +306,20 @@ public final class PortSmokeTest {
         helper.assertFalse(ChemicalHelper.get(TagPrefix.dustSmall.get(), GTMaterials.Iron.get()).isEmpty(),
             "Iron must keep its small dust");
 
+        helper.assertTrue(ChemicalHelper.get(TagPrefix.nugget, GTMaterials.Copper).is(Items.COPPER_NUGGET)
+                && !BuiltInRegistries.ITEM.containsKey(Identifier.parse("gtceu:copper_nugget")),
+                "GT must use vanilla copper nuggets");
+        if (ModList.get().isLoaded("masterfulbotany")) {
+            for (var path : List.of("raw_elementium", "raw_elementium_block")) {
+                var prefix = path.endsWith("_block") ? TagPrefix.rawOreBlock : TagPrefix.rawOre;
+                var actual = ChemicalHelper.get(prefix, GTOMaterials.Elementium);
+                helper.assertTrue(actual.is(BuiltInRegistries.ITEM.getOptional(
+                        Identifier.fromNamespaceAndPath("masterfulbotany", path)).orElseThrow())
+                        && !BuiltInRegistries.ITEM.containsKey(GtoceumCore.id(path))
+                        && !BuiltInRegistries.BLOCK.containsKey(GtoceumCore.id(path)), "Duplicate " + path);
+            }
+        }
+
         // Other mods' items stand in for GregTech's
         if (ModList.get().isLoaded("ae2")) {
             helper.assertTrue(ChemicalHelper.get(TagPrefix.gem.get(), GTOMaterials.Fluix.get()).getItem()
@@ -391,8 +404,17 @@ public final class PortSmokeTest {
         helper.assertTrue(BlockMap.MACHINECASINGMAP.size() == 15, "Expected GregTech's machine casings ULV to MAX");
         helper.assertTrue(GTOBlocks.IRIDIUM_CASING.getDefaultState().is(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH),
             "Casings must be mined like GregTech's");
-        helper.assertTrue(GTOBlocks.TITAN_GRUNT.getDefaultState().is(BlockTags.MINEABLE_WITH_SHOVEL),
-            "Sand blocks must be mined with a shovel");
+        for (var path : List.of("ceres_stone", "enceladus_stone", "ganymede_stone", "io_stone", "pluto_stone",
+                "saturn_ring_stone", "titan_stone", "ceres_grunt", "ganymede_grunt", "io_ash", "pluto_grunt",
+                "saturn_ring_grunt", "titan_grunt", "barnarda_c_log", "barnarda_c_leaves")) {
+            helper.assertFalse(BuiltInRegistries.ITEM.containsKey(GtoceumCore.id(path))
+                    || BuiltInRegistries.BLOCK.containsKey(GtoceumCore.id(path)), "Duplicate planetary block " + path);
+            if (ModList.get().isLoaded("stellaris_far_orbits")) {
+                var nativeId = Identifier.fromNamespaceAndPath("stellaris_far_orbits", path);
+                helper.assertTrue(BuiltInRegistries.ITEM.containsKey(nativeId) && BuiltInRegistries.BLOCK.containsKey(nativeId),
+                        "Missing planetary block " + nativeId);
+            }
+        }
         var drops = GTOBlocks.IRIDIUM_CASING.getDefaultState().getDrops(new LootParams.Builder(helper.getLevel())
             .withParameter(LootContextParams.ORIGIN, helper.absoluteVec(BlockPos.ZERO.getCenter()))
             .withParameter(LootContextParams.TOOL, ItemStack.EMPTY));
@@ -627,22 +649,21 @@ public final class PortSmokeTest {
                     "Missing or inconsistent chemical identity for " + key);
         }
         if (ModList.get().isLoaded("stellaris")) {
-            for (String name : StellarisFluids.SOURCES.keySet()) {
-                for (String variant : List.of(name, "flowing_" + name)) {
-                    var target = StellarisFluids.fluid(variant);
-                    var fluid = BuiltInRegistries.FLUID.getOptional(target).orElseThrow();
-                    helper.assertTrue(BuiltInRegistries.FLUID.getValue(Identifier.fromNamespaceAndPath("stellaris",
-                            variant)) == fluid && BuiltInRegistries.FLUID.getKey(fluid).equals(target),
-                            "Stellaris must resolve to " + target);
-                    helper.assertFalse(fluid.defaultFluidState().is(net.minecraft.tags.FluidTags.WATER),
-                            "Industrial fluid in the water tag " + target);
-                }
-                if (!name.equals("oxygen")) {
-                    var bucket = BuiltInRegistries.ITEM.getOptional(StellarisFluids.bucket(name + "_bucket")).orElseThrow();
-                    helper.assertTrue(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(
-                            "stellaris", name + "_bucket")) == bucket, "Missing native loot alias for " + name);
-                }
-            }
+            StellarisMaterials.FLUIDS.forEach((name, target) -> {
+                var fluid = BuiltInRegistries.FLUID.getOptional(target).orElseThrow();
+                helper.assertFalse(BuiltInRegistries.FLUID.containsKey(Identifier.fromNamespaceAndPath("stellaris", name)),
+                        "Duplicate fluid " + name);
+                helper.assertFalse(fluid.defaultFluidState().is(net.minecraft.tags.FluidTags.WATER),
+                        "Industrial fluid in the water tag " + target);
+            });
+            StellarisMaterials.ITEMS.forEach((name, target) -> helper.assertTrue(
+                    BuiltInRegistries.ITEM.containsKey(target)
+                            && !BuiltInRegistries.ITEM.containsKey(Identifier.fromNamespaceAndPath("stellaris", name)),
+                    "Expected only " + target + " for Stellaris item " + name));
+            StellarisMaterials.BLOCKS.forEach((name, target) -> helper.assertTrue(
+                    BuiltInRegistries.BLOCK.containsKey(target)
+                            && !BuiltInRegistries.BLOCK.containsKey(Identifier.fromNamespaceAndPath("stellaris", name)),
+                    "Expected only " + target + " for Stellaris block " + name));
         }
         if (ModList.get().isLoaded("extrabotany")) {
             var mana = ChemicalMaterials.Mana.FLUIDED_MANA.getFluid();

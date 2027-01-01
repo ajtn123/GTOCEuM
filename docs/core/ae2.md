@@ -25,7 +25,13 @@ Each successful attempt places at most one budding block. In the Ancient World i
 
 [AEMaterials](../../core/src/main/java/dev/gtoceum/core/ae/AEMaterials.java) defines Fluix and connects the crystal, dust and storage forms of Fluix and Certus Quartz to AE2. GT's Ender Pearl dust uses AE2 Ender Dust.
 
-GregTech supplies silicon dust, ingots, blocks and plates. The pack removes the Certus dust and quartz blend furnace shortcuts, the blend recipes and ExtendedAE's silicon block conversions. The recycler yields dust and the researcher buys GT ingots. The [pack data](../../core/src/main/resources/ae_progression/data/c/tags/item/storage_blocks/silicon.json) excludes ExtendedAE's block from the storage tag used by GT cutting recipes. A laser engraver and the Silicon Press turn a GT plate into AE2 Printed Silicon.
+GregTech supplies silicon dust, ingots, blocks and plates. The AE2 fork uses `gtceu:silicon_ingot`
+for its silicon definition, common tag and researcher trade. It omits the Certus dust furnace
+shortcuts. [AEMaterials](../../core/src/main/java/dev/gtoceum/core/ae/AEMaterials.java) binds
+ExtendedAE's storage block to `gtceu:silicon_block` and excludes the blend recipes and redundant
+storage conversions from ExtendedAE's own data. The recycler yields dust. A laser engraver and
+the Silicon Press turn a GT plate into AE2 Printed Silicon. The [ownership table](materials.md#shared-materials)
+also covers Stellaris.
 
 ## Recipes
 

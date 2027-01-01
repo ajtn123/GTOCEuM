@@ -41,19 +41,21 @@ final class Incubator {
                 .addData(GTORecipeDataKeys.FILTER_CASING, 2)
                 .save(CoreRecipes.output());
 
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("variation_wood"))
-                .inputItems(GTOBlocks.BARNARDA_C_LOG.asItem(), 64)
-                .inputItems(Blocks.CRIMSON_STEM.asItem(), 16)
-                .inputItems(TagPrefix.dust, GTMaterials.Wood, 64)
-                .inputItems(TagPrefix.dust, GTMaterials.Lapotron)
-                .inputFluids(GTOMaterials.UnknowWater, 10000)
-                .inputFluids(GTMaterials.Biomass, 1000)
-                .outputItems(GTOBlocks.VARIATION_WOOD.asItem(), 64)
-                .EUt(1966080)
-                .duration(2400)
-                .addData(GTORecipeDataKeys.FILTER_CASING, 3)
-                .addData(GTORecipeDataKeys.RADIOACTIVITY, 440)
-                .save(CoreRecipes.output());
+        if (CoreRecipes.hasMods("stellaris_far_orbits")) {
+            INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("variation_wood"))
+                    .inputItems(CoreRecipes.modItem("stellaris_far_orbits:barnarda_c_log"), 64)
+                    .inputItems(Blocks.CRIMSON_STEM.asItem(), 16)
+                    .inputItems(TagPrefix.dust, GTMaterials.Wood, 64)
+                    .inputItems(TagPrefix.dust, GTMaterials.Lapotron)
+                    .inputFluids(GTOMaterials.UnknowWater, 10000)
+                    .inputFluids(GTMaterials.Biomass, 1000)
+                    .outputItems(GTOBlocks.VARIATION_WOOD.asItem(), 64)
+                    .EUt(1966080)
+                    .duration(2400)
+                    .addData(GTORecipeDataKeys.FILTER_CASING, 3)
+                    .addData(GTORecipeDataKeys.RADIOACTIVITY, 440)
+                    .save(CoreRecipes.output());
+        }
 
 
         INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("stem_cells"))
@@ -161,19 +163,21 @@ final class Incubator {
                 .addData(GTORecipeDataKeys.RADIOACTIVITY, 380)
                 .save(CoreRecipes.output());
 
-        INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("variation_wood1"))
-                .inputItems(GTOBlocks.BARNARDA_C_LOG.asItem(), 64)
-                .inputItems(Blocks.WARPED_STEM.asItem(), 16)
-                .inputItems(TagPrefix.dust, GTMaterials.Wood, 64)
-                .inputItems(TagPrefix.dust, GTMaterials.Lapotron)
-                .inputFluids(GTOMaterials.UnknowWater, 10000)
-                .inputFluids(GTMaterials.Biomass, 1000)
-                .outputItems(GTOBlocks.VARIATION_WOOD.asItem(), 64)
-                .EUt(1966080)
-                .duration(2400)
-                .addData(GTORecipeDataKeys.FILTER_CASING, 3)
-                .addData(GTORecipeDataKeys.RADIOACTIVITY, 440)
-                .save(CoreRecipes.output());
+        if (CoreRecipes.hasMods("stellaris_far_orbits")) {
+            INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("variation_wood1"))
+                    .inputItems(CoreRecipes.modItem("stellaris_far_orbits:barnarda_c_log"), 64)
+                    .inputItems(Blocks.WARPED_STEM.asItem(), 16)
+                    .inputItems(TagPrefix.dust, GTMaterials.Wood, 64)
+                    .inputItems(TagPrefix.dust, GTMaterials.Lapotron)
+                    .inputFluids(GTOMaterials.UnknowWater, 10000)
+                    .inputFluids(GTMaterials.Biomass, 1000)
+                    .outputItems(GTOBlocks.VARIATION_WOOD.asItem(), 64)
+                    .EUt(1966080)
+                    .duration(2400)
+                    .addData(GTORecipeDataKeys.FILTER_CASING, 3)
+                    .addData(GTORecipeDataKeys.RADIOACTIVITY, 440)
+                    .save(CoreRecipes.output());
+        }
 
         INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("super_cerebrum"))
                 .inputItems(GTOItems.CEREBRUM)

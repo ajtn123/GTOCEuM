@@ -109,7 +109,6 @@ material:
 pack:
   gregtech_chemistry:
     standalone: 格雷科技化工独立版控制器
-    stellaris: 格雷科技化工：Stellaris
 recipe_type:
   gregtech_chemistry:
     compact_gas_compressor: 紧凑型气体压缩机

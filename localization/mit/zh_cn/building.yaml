@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Family names for the registry in core/src/building/families.tsv.
 itemGroup.gtoceum_core.building: GTOCEuM 建筑方块
-gtoceum_core.building.glass_plate: 加工板材，无法直接放置
+gtoceum_core.building.glass_plate: §7加工板材无法直接放置，做窗户请用玻璃窗格
 material.gtoceum_core.chromatic_glass: 虹彩玻璃
 block.gtoceum_core.chromatic_glass_pane: 虹彩玻璃窗格
 block.gtoceum_core.basalt_bricks: 玄武岩砖

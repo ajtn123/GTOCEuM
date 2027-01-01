@@ -130,6 +130,12 @@ A [satellite survey](mining.md) forecasts large deposits. Physical excavation re
 actually present. The Eye of Harmony's industrial reward list excludes specimens, biome-only veins
 and explicit blocks such as native Stellaris ores. Edible cheese has no dust or industrial processing chain.
 
+Far Orbits supplies both layers of the [Saturn Ring](../../mods/stellaris-far-orbits/src/main/resources/data/stellaris_far_orbits/worldgen/noise_settings/saturn_ring.json).
+The surface yields `stellaris_far_orbits:saturn_ring_grunt` directly. The underlying
+`stellaris_far_orbits:saturn_ring_stone` macerates into four of the same fragments.
+The chemical bath consumes one fragment and 100 mB of sulfuric acid for one Asteroid Fragment Dust
+and 100 mB of titanyl sulfate. The bath takes 400 ticks at 1,920 EU/t.
+
 - The Ancient World has the Anima Tree Leyline, the Overworld two crystal dikes and Alfheim seven livingrock veins.
 - **Moon Cheese** competes with the other pack minerals on the Moon at Y 84 to 94. Its dike can replace both stone and sand. GT8 generates the lunar cheese ore, which drops edible cheese. Silk Touch keeps the ore. The dike also places one storage block per four ore blocks on average. Nine pieces of cheese craft into one block and back.
 - **Tartarite** lies below the lava of the Solar Surface. Mining circuit 31 carries Vibranium. Circuit 32 carries Starmetal, whose plasma comes from the stellar forge first.
@@ -150,4 +156,4 @@ The machine rises a tier after 17 plus four times its tier runs of that tier. St
 | Legendarium plasma | Soul crystals, through celenegil |
 | BlazeCube plasma | Apotheosis gem dust and sculk catalysts in the stellar forge |
 | Dragon breath | Extracted from Apothic Enchanting's infused breath |
-| Barnarda C logs | Far Orbits' logs, one for one by crafting, for the incubator |
+| Barnarda C logs | The incubator consumes 64 Far Orbits logs directly in each of the two variation wood recipes. |

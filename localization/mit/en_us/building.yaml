@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Family names for the registry in core/src/building/families.tsv.
 itemGroup.gtoceum_core.building: GTOCEuM Building Blocks
-gtoceum_core.building.glass_plate: Crafting material. Use a glass pane for windows.
+gtoceum_core.building.glass_plate: §7Crafting material only. Use a glass pane for windows.
 material.gtoceum_core.chromatic_glass: Chromatic Glass
 block.gtoceum_core.chromatic_glass_pane: Chromatic Glass Pane
 block.gtoceum_core.basalt_bricks: Basalt Bricks

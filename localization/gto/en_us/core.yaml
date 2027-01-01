@@ -162,7 +162,6 @@ block:
     biochemical_extraction: Biochemical Extractor
     biochemical_reaction: Biochemical Reaction Chamber
     boss_summoner: Boss Summoner
-    ceres_grunt: Ceres Regolith
     chain_command_block_broken: Nearly Broken Chain Command Block
     chemical_vapor_deposition: Chemical Vapor Deposition System
     command_block_broken: Nearly Broken Command Block
@@ -191,7 +190,6 @@ block:
     enhance_hyper_mechanical_casing: Enhanced Hyper Machine Casing
     ev_cluster: §5Advanced Cluster Mill III§r
     ev_rolling: §5Advanced Rolling Mill III§r
-    ganymede_grunt: Ganymede Regolith
     gas_mega_turbine: Mega Gas Turbine
     hastelloy_n_75_casing: Hastelloy N75 Casing
     hastelloy_n_75_gearbox: Hastelloy N75 Gearbox Casing
@@ -258,10 +256,8 @@ block:
     ph_sensor: pH Sensor
     physical_vapor_deposition: Physical Vapor Deposition System
     plasma_extraction: Plasma Extraction Tank
-    pluto_grunt: Pluto Regolith
     rocket_large_turbine: Large Rocket Engine Turbine
     rocket_mega_turbine: Mega Rocket Engine Turbine
-    saturn_ring_grunt: Saturn Ring Regolith
     smart_siftering_hub: Smart Sifting Hub
     space_station: Explorer Space Station Controller
     spatially_transcendent_gravitational_lens_block: Spatially Transcendent Gravitational Lens Block
@@ -271,7 +267,6 @@ block:
     superconducting_electromagnetism: Superconducting Electromagnetic Factory
     supercritical_mega_steam_turbine: Mega Supercritical Steam Turbine
     three_dimensional_printer: 3D Printer
-    titan_grunt: Titan Regolith
     titanium_alloy_internal: Titanium Alloy Internal Frame
     titanium_alloy_tb6_mechanical_block: Titanium Alloy TB6 Machine Casing
     uev_cluster: §aEpic Cluster Mill II§r

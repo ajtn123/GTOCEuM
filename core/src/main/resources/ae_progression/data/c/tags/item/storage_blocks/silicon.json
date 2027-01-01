@@ -1,4 +1,3 @@
 {
-  "values": ["gtceu:silicon_block"],
-  "remove": ["extendedae:silicon_block"]
+  "values": ["gtceu:silicon_block"]
 }

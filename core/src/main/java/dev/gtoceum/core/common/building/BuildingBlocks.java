@@ -55,9 +55,8 @@ public final class BuildingBlocks {
         event.register(Registries.BLOCK, registry -> {
             var blocks = BuiltInRegistries.BLOCK;
             for (var family : BuildingFamily.load()) {
-                var input = family.inputs().stream().filter(blocks::containsKey).findFirst();
-                if (input.isEmpty()) continue;
-                var source = blocks.getValue(input.get());
+                if (!blocks.containsKey(family.source())) continue;
+                var source = blocks.getValue(family.source());
                 for (var form : family.forms()) {
                     var id = family.id(form);
                     var properties = properties(source, form).setId(ResourceKey.create(Registries.BLOCK, id));

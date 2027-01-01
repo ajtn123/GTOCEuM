@@ -248,7 +248,7 @@ public final class CoreChemistry {
             case EXOTIC_HEAVY_RESIDUES -> GTOMaterials.ExoticHeavyResidues.getId();
             case UELIBRIUM -> GTOMaterials.Uelibrium.getId();
             case ASTEROID_FRAGMENT -> GTOMaterials.AsteroidFragment.getId();
-            case SATURN_RING_GRUNT -> GTOBlocks.SATURN_RING_GRUNT.getId();
+            case SATURN_RING_GRUNT -> optional(CoreRecipes.optionalItem("stellaris_far_orbits:saturn_ring_grunt"));
             case MICROFOCUS_X_RAY_TUBE -> GTOItems.MICROFOCUS_X_RAY_TUBE.getId();
             case SEPARATION_ELECTROMAGNET -> GTOItems.SEPARATION_ELECTROMAGNET.getId();
             case PROTONATED_FULLERENE_SIEVING_MATRIX -> GTOItems.PROTONATED_FULLERENE_SIEVING_MATRIX.getId();

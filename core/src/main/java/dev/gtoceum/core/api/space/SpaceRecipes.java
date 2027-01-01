@@ -6,16 +6,15 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes: Use drives for launches and return data to a separate scanner. Chemistry supplies both cryogenic fuels.
 // Declare chemical workpieces through the installed Chemistry recipe writer.
+// Feed the Far Orbits log directly to the incubator without a conversion recipe.
 package dev.gtoceum.core.api.space;
 
 import cc.aoii.chemistry.reaction.SpecialReaction.Process;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
-import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.api.research.ResearchNode;
-import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
@@ -40,9 +39,6 @@ public final class SpaceRecipes {
                             dev.gtoceum.core.api.recipe.DimensionRecords.stack(SpaceBody.GLACIO.surface())))
                     .outputItems(GTOItems.GLACIO_SPIRIT).EUt(7680).duration(1600).save(CoreRecipes.output());
         }
-        var log = CoreRecipes.optionalItem("stellaris_far_orbits:barnarda_c_log");
-        if (log != null) VanillaRecipeHelper.addShapelessRecipe(CoreRecipes.output(),
-                CoreRecipes.id("barnarda_c_log"), GTOBlocks.BARNARDA_C_LOG.asStack(), log);
         special(Process.FRACTIONATION, DISTILLATION_RECIPES,
                 CoreRecipes.id("io_ash"), 1210, 1920)
                 .recover(com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper.get(

@@ -19,8 +19,8 @@ import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-/** Explicit allow-list. A second input is an alternative recipe, never another set of outputs. */
-public record BuildingFamily(String name, List<Identifier> inputs, List<Form> forms, String surface) {
+/** Each family copies a single registered source block. */
+public record BuildingFamily(String name, Identifier source, List<Form> forms, String surface) {
     public enum Form {
         BLOCK, BARK, STAIRS, SLAB, VERTICAL_SLAB, QUARTER_SLAB, WALL, PILLAR, FENCE, FENCE_GATE, BUTTON, PRESSURE_PLATE, PANE, SHELF
     }
@@ -46,7 +46,7 @@ public record BuildingFamily(String name, List<Identifier> inputs, List<Form> fo
     }
 
     public boolean wood() {
-        return inputs.getFirst().getPath().endsWith("_planks");
+        return source.getPath().endsWith("_planks");
     }
 
     public boolean glass() {
@@ -56,14 +56,13 @@ public record BuildingFamily(String name, List<Identifier> inputs, List<Form> fo
     /** Resolve the actual horizontal item, including Botania's separate log and plank slabs. */
     public @Nullable Identifier woodenSlab() {
         if (wood() && forms.contains(Form.SLAB)) return id(Form.SLAB);
-        return WOODEN_SLABS.get(inputs.getFirst());
+        return WOODEN_SLABS.get(source);
     }
 
     public static List<BuildingFamily> load() {
         return readTable("families.tsv", 5, fields -> {
-            var inputs = Arrays.stream(fields[1].split(",")).map(Identifier::parse).toList();
             var forms = Arrays.stream(fields[2].split(",")).map(s -> Form.valueOf(s.toUpperCase(Locale.ROOT))).toList();
-            return new BuildingFamily(fields[0], inputs, forms, fields[3]);
+            return new BuildingFamily(fields[0], Identifier.parse(fields[1]), forms, fields[3]);
         });
     }
 

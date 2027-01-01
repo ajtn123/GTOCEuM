@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# name	input block IDs (primary first)	new forms	texture (side[,top,bottom]) or material	mining tags
+# name	source block ID	new forms	texture (side[,top,bottom]) or material	mining tags
 stone	minecraft:stone	vertical_slab,quarter_slab,wall,pillar	minecraft:block/stone	mineable/pickaxe
 cobblestone	minecraft:cobblestone	vertical_slab,quarter_slab	minecraft:block/cobblestone	mineable/pickaxe
 mossy_cobblestone	minecraft:mossy_cobblestone	vertical_slab,quarter_slab	minecraft:block/mossy_cobblestone	mineable/pickaxe
@@ -418,8 +418,8 @@ moon_cracked_stone_bricks	stellaris:moon_cracked_stone_bricks	stairs,slab,vertic
 desh	stellaris:desh_block	stairs,quarter_slab,wall,button,pressure_plate	stellaris:block/desh_block	mineable/pickaxe,needs_stone_tool
 raw_desh	stellaris:raw_desh_block	stairs,slab,vertical_slab,quarter_slab,wall	stellaris:block/raw_desh_block	mineable/pickaxe,needs_stone_tool
 desh_plating	stellaris:desh_plating_block	quarter_slab,wall	stellaris:block/desh_plating_block	mineable/pickaxe,needs_stone_tool
-titanium	stellaris:titanium_block,gtceu:titanium_block	quarter_slab,wall,button,pressure_plate	stellaris:block/titanium_block	mineable/pickaxe,needs_stone_tool
-raw_titanium	stellaris:raw_titanium_block,gtceu:raw_titanium_block	stairs,slab,vertical_slab,quarter_slab,wall	stellaris:block/raw_titanium_block	mineable/pickaxe,needs_stone_tool
+titanium	gtceu:titanium_block	quarter_slab,wall,button,pressure_plate	material	mineable/pickaxe,needs_stone_tool
+raw_titanium	gtceu:raw_titanium_block	stairs,slab,vertical_slab,quarter_slab,wall	material	mineable/pickaxe,needs_stone_tool
 titanium_plating	stellaris:titanium_plating_block	quarter_slab,wall	stellaris:block/titanium_plating_block	mineable/pickaxe,needs_stone_tool
 novite	stellaris:novite_block	stairs,slab,vertical_slab,quarter_slab,wall,button,pressure_plate	stellaris:block/novite_block	mineable/pickaxe,needs_stone_tool
 raw_novite	stellaris:raw_novite_block	stairs,slab,vertical_slab,quarter_slab,wall	stellaris:block/raw_novite_block	mineable/pickaxe,needs_stone_tool
@@ -435,17 +435,17 @@ casus_astrum_stone	stellaris:casus_astrum_stone	vertical_slab,quarter_slab,wall	
 dark_cobblestone	stellaris:dark_cobblestone	stairs,slab,vertical_slab,quarter_slab,wall	stellaris:block/dark_cobblestone	mineable/pickaxe
 astrum_vitreus	stellaris:astrum_vitreus_block	stairs,slab,vertical_slab,quarter_slab,wall	stellaris:block/astrum_vitreus_block	mineable/pickaxe
 meteorite	stellaris:meteorite	stairs,slab,vertical_slab,quarter_slab,wall	stellaris:block/meteorite	mineable/pickaxe
-ceres_stone	gtoceum_core:ceres_stone,stellaris_far_orbits:ceres_stone	stairs,slab,vertical_slab,quarter_slab,wall	gtoceum_core:block/stone/ceres_stone	mineable/pickaxe
-enceladus_stone	gtoceum_core:enceladus_stone,stellaris_far_orbits:enceladus_stone	stairs,slab,vertical_slab,quarter_slab,wall	gtoceum_core:block/stone/enceladus_stone	mineable/pickaxe
-ganymede_stone	gtoceum_core:ganymede_stone,stellaris_far_orbits:ganymede_stone	stairs,slab,vertical_slab,quarter_slab,wall	gtoceum_core:block/stone/ganymede_stone	mineable/pickaxe
+ceres_stone	stellaris_far_orbits:ceres_stone	stairs,slab,vertical_slab,quarter_slab,wall	stellaris_far_orbits:block/ceres_stone	mineable/pickaxe
+enceladus_stone	stellaris_far_orbits:enceladus_stone	stairs,slab,vertical_slab,quarter_slab,wall	stellaris_far_orbits:block/enceladus_stone	mineable/pickaxe
+ganymede_stone	stellaris_far_orbits:ganymede_stone	stairs,slab,vertical_slab,quarter_slab,wall	stellaris_far_orbits:block/ganymede_stone	mineable/pickaxe
 glacio_stone	stellaris_far_orbits:glacio_stone	stairs,slab,vertical_slab,quarter_slab,wall	stellaris_far_orbits:block/glacio_stone	mineable/pickaxe
-io_stone	gtoceum_core:io_stone,stellaris_far_orbits:io_stone	stairs,slab,vertical_slab,quarter_slab,wall	gtoceum_core:block/stone/io_stone	mineable/pickaxe
+io_stone	stellaris_far_orbits:io_stone	stairs,slab,vertical_slab,quarter_slab,wall	stellaris_far_orbits:block/io_stone	mineable/pickaxe
 mercury_stone	stellaris_far_orbits:mercury_stone	stairs,slab,vertical_slab,quarter_slab,wall	stellaris_far_orbits:block/mercury_stone	mineable/pickaxe
 permafrost	stellaris_far_orbits:permafrost	stairs,slab,vertical_slab,quarter_slab,wall	stellaris_far_orbits:block/permafrost	mineable/pickaxe
-pluto_stone	gtoceum_core:pluto_stone,stellaris_far_orbits:pluto_stone	stairs,slab,vertical_slab,quarter_slab,wall	gtoceum_core:block/stone/pluto_stone	mineable/pickaxe
-saturn_ring_stone	gtoceum_core:saturn_ring_stone,stellaris_far_orbits:saturn_ring_stone	stairs,slab,vertical_slab,quarter_slab,wall	gtoceum_core:block/stone/saturn_ring_stone	mineable/pickaxe
+pluto_stone	stellaris_far_orbits:pluto_stone	stairs,slab,vertical_slab,quarter_slab,wall	stellaris_far_orbits:block/pluto_stone	mineable/pickaxe
+saturn_ring_stone	stellaris_far_orbits:saturn_ring_stone	stairs,slab,vertical_slab,quarter_slab,wall	stellaris_far_orbits:block/saturn_ring_stone	mineable/pickaxe
 sky_stone	stellaris_far_orbits:sky_stone	stairs,slab,vertical_slab,quarter_slab,wall	stellaris_far_orbits:block/sky_stone	mineable/pickaxe
-titan_stone	gtoceum_core:titan_stone,stellaris_far_orbits:titan_stone	stairs,slab,vertical_slab,quarter_slab,wall	gtoceum_core:block/stone/titan_stone	mineable/pickaxe
+titan_stone	stellaris_far_orbits:titan_stone	stairs,slab,vertical_slab,quarter_slab,wall	stellaris_far_orbits:block/titan_stone	mineable/pickaxe
 venus_sandstone	stellaris_far_orbits:venus_sandstone	stairs,slab,vertical_slab,quarter_slab,wall	stellaris_far_orbits:block/venus_sandstone	mineable/pickaxe
 venus_stone	stellaris_far_orbits:venus_stone	stairs,slab,vertical_slab,quarter_slab,wall	stellaris_far_orbits:block/venus_stone	mineable/pickaxe
 metamorphic_desert_stone	botania:metamorphic_desert_stone	vertical_slab,quarter_slab,pillar,button,pressure_plate	botania:block/metamorphic_desert_stone	mineable/pickaxe
@@ -539,7 +539,7 @@ botania_vivid	botania:vivid_planks	vertical_slab,quarter_slab,wall,fence,fence_g
 dragonstone	botania:dragonstone_block	stairs,slab,vertical_slab,quarter_slab,wall,pillar	botania:block/dragonstone_block	mineable/pickaxe
 raw_dragonstone	gtoceum_core:raw_dragonstone_block	stairs,slab,vertical_slab,quarter_slab,wall	material	mineable/pickaxe,needs_stone_tool
 elementium	botania:elementium_block	stairs,slab,vertical_slab,quarter_slab,wall	botania:block/elementium_block	mineable/pickaxe
-raw_elementium	masterfulbotany:raw_elementium_block,gtoceum_core:raw_elementium_block	stairs,slab,vertical_slab,quarter_slab,wall	masterfulbotany:block/raw_elementium_block	mineable/pickaxe,needs_iron_tool
+raw_elementium	masterfulbotany:raw_elementium_block	stairs,slab,vertical_slab,quarter_slab,wall	masterfulbotany:block/raw_elementium_block	mineable/pickaxe,needs_iron_tool
 mana_diamond	botania:mana_diamond_block	stairs,slab,vertical_slab,quarter_slab,wall,pillar	botania:block/mana_diamond_block	mineable/pickaxe
 raw_mana_diamond	gtoceum_core:raw_mana_diamond_block	stairs,slab,vertical_slab,quarter_slab,wall	material	mineable/pickaxe,needs_stone_tool
 manasteel	botania:manasteel_block	stairs,slab,vertical_slab,quarter_slab,wall	botania:block/manasteel_block	mineable/pickaxe
@@ -552,7 +552,7 @@ shadowium	extrabotany:shadowium_block	stairs,slab,vertical_slab,quarter_slab,wal
 alfsteel	masterfulbotany:alfsteel_block	stairs,slab,vertical_slab,quarter_slab,wall	masterfulbotany:block/alfsteel_block	mineable/pickaxe,needs_iron_tool
 tatami	farmersdelight:tatami	stairs,slab,vertical_slab,quarter_slab,wall	farmersdelight:block/tatami_mat_half	-
 entro	extendedae:entro_block	stairs,slab,vertical_slab,quarter_slab,wall,pillar	extendedae:block/entro_block	mineable/pickaxe
-silicon	extendedae:silicon_block,gtceu:silicon_block	stairs,slab,vertical_slab,quarter_slab,wall	extendedae:block/silicon_block	mineable/pickaxe
+silicon	gtceu:silicon_block	stairs,slab,vertical_slab,quarter_slab,wall	material	mineable/pickaxe
 abs	gregtech_chemistry:abs_block	stairs,slab,vertical_slab,quarter_slab,wall	material	mineable/pickaxe,needs_stone_tool
 boron_oxygen_framework	gregtech_chemistry:boron_oxygen_framework_block	stairs,slab,vertical_slab,quarter_slab,wall	material	mineable/pickaxe,needs_stone_tool
 bpdc_ni_ppy_hydrogel	gregtech_chemistry:bpdc_ni_ppy_hydrogel_block	stairs,slab,vertical_slab,quarter_slab,wall	material	mineable/pickaxe,needs_stone_tool

@@ -10,6 +10,7 @@
 //   texture paths are not repeated here.
 // - Render layers are left out: 26.1 picks a block's layer from its textures.
 // - Use Chemistry’s entries and resources for its enclosures, glass and pipe casings.
+// - Far Orbits supplies the planetary terrain and Barnarda C tree blocks.
 // - Glass casings are TransparentBlocks, as GregTech Modern 8's are.
 // - The Laureril mana pools and source jars are in dev.gtoceum.core.integration.magic.
 // - Wireless tower units store their tier and role. The controller saves the energy. Left out until their features:
@@ -60,10 +61,6 @@ public final class GTOBlocks {
     public static final BlockEntry<Block>[] STAR_STONE = starStones(12);
     public static final BlockEntry<RotatedPillarBlock> VARIATION_WOOD = block("variation_wood", RotatedPillarBlock::new,
             p -> p.mapColor(MapColor.COLOR_PURPLE).instrument(NoteBlockInstrument.BASS).strength(1000).sound(SoundType.WOOD));
-    public static final BlockEntry<RotatedPillarBlock> BARNARDA_C_LOG = block("barnarda_c_log", RotatedPillarBlock::new,
-            p -> p.mapColor(MapColor.COLOR_PURPLE).instrument(NoteBlockInstrument.BASS).strength(100).sound(SoundType.WOOD));
-    public static final BlockEntry<Block> BARNARDA_C_LEAVES = block("barnarda_c_leaves", Block::new,
-            p -> p.mapColor(MapColor.PLANT).strength(50).sound(SoundType.GRASS).noOcclusion());
     public static final BlockEntry<Block> REINFORCED_OBSIDIAN = block("reinforced_obsidian", Block::new,
             props -> props.sound(SoundType.STONE).strength(50, 2000).requiresCorrectToolForDrops().mapColor(MapColor.COLOR_BLACK).instrument(NoteBlockInstrument.BASEDRUM));
     public static final BlockEntry<Block> BLAZE_CASING = casing("blaze_casing");
@@ -78,13 +75,6 @@ public final class GTOBlocks {
     public static final BlockEntry<Block> ACCELERATOR_RF_CHAMBER_CASING_UV = casing("accelerator_rf_chamber_casing_uv");
     public static final BlockEntry<Block> ACCELERATOR_RF_CHAMBER_CASING_UHV = casing("accelerator_rf_chamber_casing_uhv");
     public static final BlockEntry<Block> LAW_FILTER_CASING = cleanroomFilter("law_filter_casing", CleanroomFilterType.FILTER_CASING_LAW);
-    public static final BlockEntry<Block> TITAN_STONE = stone("titan_stone");
-    public static final BlockEntry<Block> PLUTO_STONE = stone("pluto_stone");
-    public static final BlockEntry<Block> IO_STONE = stone("io_stone");
-    public static final BlockEntry<Block> GANYMEDE_STONE = stone("ganymede_stone");
-    public static final BlockEntry<Block> ENCELADUS_STONE = stone("enceladus_stone");
-    public static final BlockEntry<Block> CERES_STONE = stone("ceres_stone");
-    public static final BlockEntry<Block> SATURN_RING_STONE = stone("saturn_ring_stone");
     public static final BlockEntry<Block> ESSENCE_BLOCK = stone("essence_block");
     public static final BlockEntry<Block> COMMAND_BLOCK_BROKEN = stone("command_block_broken");
     public static final BlockEntry<Block> CHAIN_COMMAND_BLOCK_BROKEN = stone("chain_command_block_broken");
@@ -92,12 +82,6 @@ public final class GTOBlocks {
     public static final BlockEntry<Block> DRACONIUM_BLOCK_CHARGED = stone("draconium_block_charged");
     public static final BlockEntry<Block> SHINING_OBSIDIAN = stone("shining_obsidian");
     public static final BlockEntry<Block> ENDER_OBSIDIAN = stone("ender_obsidian");
-    public static final BlockEntry<Block> TITAN_GRUNT = sand("titan_grunt");
-    public static final BlockEntry<Block> PLUTO_GRUNT = sand("pluto_grunt");
-    public static final BlockEntry<Block> IO_ASH = sand("io_ash");
-    public static final BlockEntry<Block> SATURN_RING_GRUNT = sand("saturn_ring_grunt");
-    public static final BlockEntry<Block> GANYMEDE_GRUNT = sand("ganymede_grunt");
-    public static final BlockEntry<Block> CERES_GRUNT = sand("ceres_grunt");
     public static final BlockEntry<Block> SPEEDING_PIPE = casing("speeding_pipe");
     public static final BlockEntry<Block> MOLECULAR_COIL = casing("molecular_coil");
     public static final BlockEntry<Block> SPACE_ELEVATOR_INTERNAL_SUPPORT = casing("space_elevator_internal_support");

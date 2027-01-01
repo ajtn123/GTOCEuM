@@ -200,14 +200,22 @@ final class SupplyAudit {
         if (SpaceBody.SATURN_RING.installed()) {
             var stone = BuiltInRegistries.ITEM.getOptional(Identifier.parse("stellaris_far_orbits:saturn_ring_stone"))
                     .orElseThrow().getDefaultInstance();
+            var fragments = BuiltInRegistries.ITEM.getOptional(Identifier.parse("stellaris_far_orbits:saturn_ring_grunt"))
+                    .orElseThrow().getDefaultInstance();
             helper.assertTrue(recipes.byType(com.gregtechceu.gtceu.common.data.GTRecipeTypes.MACERATOR_RECIPES.get())
                     .stream().map(holder -> holder.value()).anyMatch(recipe ->
                             recipe.id.equals(GtoceumCore.id("macerator/saturn_ring_grunt")) &&
                             recipe.getInputContents(ItemRecipeCapability.CAP).stream()
                                     .anyMatch(input -> ItemRecipeCapability.CAP.of(input.content()).test(stone)) &&
                             RecipeHelper.getOutputItems(recipe).stream().anyMatch(stack -> stack.getCount() == 4 &&
-                                    item(stack).equals("gtoceum_core:saturn_ring_grunt"))),
+                                    stack.is(fragments.getItem()))),
                     "Macerate the actual Saturn Ring terrain drop into four fragments");
+            helper.assertTrue(recipes.byType(com.gregtechceu.gtceu.common.data.GTRecipeTypes.CHEMICAL_BATH_RECIPES.get())
+                    .stream().map(holder -> holder.value()).anyMatch(recipe ->
+                            recipe.id.equals(GtoceumCore.id("chemical_bath/asteroid_fragment_dust")) &&
+                            recipe.getInputContents(ItemRecipeCapability.CAP).stream()
+                                    .anyMatch(input -> ItemRecipeCapability.CAP.of(input.content()).test(fragments))),
+                    "Wash the surface drop without a Core intermediate");
         }
         if (!SpaceBody.SOLAR_SURFACE.installed()) return;
         for (int tier = 1; tier <= 10; tier++) helper.assertTrue(tiers.contains(tier), "Unreachable simulation tier " + tier);
@@ -334,7 +342,7 @@ final class SupplyAudit {
         var required = new ArrayList<>(List.of("ulv_electric_motor", "ulv_electric_piston", "ulv_conveyor_module",
                 "ulv_robot_arm", "ulv_electric_pump", "ulv_fluid_regulator", "precision_steam_mechanism"));
         if (Boolean.getBoolean("gtoceum.smoke.reload")) required.addAll(List.of("planet_scan_satellite",
-                "planet_data_chip", "satellite_control_center", "rocket_drive_1", "barnarda_c_log",
+                "planet_data_chip", "satellite_control_center", "rocket_drive_1", "variation_wood",
                 "greenhouse", "incubator", "speeding_pipe", "warped_ender_pearl", "super_blast_smelter",
                 "glacio_spirit", "pygro_sample", "pygro_brute_sample", "mogler_sample", "sulfur_creeper_sample",
                 "digestion_tank", "dissolving_tank", "biochemical_extraction", "pigment_mixer",
@@ -353,7 +361,7 @@ final class SupplyAudit {
         }
         if (Boolean.getBoolean("gtoceum.smoke.reload")) {
             for (String key : List.of("fluid/gregtech_chemistry:isobutylene", "gregtech_chemistry:dicarboxy_biphenyl_dust",
-                    "gtoceum_core:saturn_ring_grunt", "fluid/gregtech_chemistry:flocculation_waste_solution",
+                    "stellaris_far_orbits:saturn_ring_grunt", "fluid/gregtech_chemistry:flocculation_waste_solution",
                     "fluid/gregtech_chemistry:hot_sodium_potassium", "fluid/gregtech_chemistry:supercritical_sodium_potassium"))
                 helper.assertTrue(supplied.contains(key), "Missing baseline industrial route for " + key);
         }

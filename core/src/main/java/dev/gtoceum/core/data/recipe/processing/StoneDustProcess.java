@@ -15,7 +15,6 @@ import cc.aoii.chemistry.reaction.SpecialReaction.Process;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import dev.gtoceum.core.api.recipe.CoreRecipes;
-import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTOMaterials;
 
 import static cc.aoii.chemistry.recipe.SpecialRecipe.special;
@@ -27,12 +26,14 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.*;
 
 public final class StoneDustProcess {
     public static void init() {
-        special(Process.RECLAMATION, MACERATOR_RECIPES,
-                CoreRecipes.id("saturn_ring_grunt"), 200, 30)
-                .feed(java.util.Objects.requireNonNullElse(CoreRecipes.optionalItem("stellaris_far_orbits:saturn_ring_stone"), GTOBlocks.SATURN_RING_STONE.asItem()))
-                .yieldItem(GTOBlocks.SATURN_RING_GRUNT.asItem(), 4)
-                .recover(TagPrefix.dust, GTOMaterials.Cruptix, 1)
-                .register(CoreRecipes.output());
+        if (CoreRecipes.hasMods("stellaris_far_orbits")) {
+            special(Process.RECLAMATION, MACERATOR_RECIPES,
+                    CoreRecipes.id("saturn_ring_grunt"), 200, 30)
+                    .feed(CoreRecipes.modItem("stellaris_far_orbits:saturn_ring_stone"))
+                    .yieldItem(CoreRecipes.modItem("stellaris_far_orbits:saturn_ring_grunt"), 4)
+                    .recover(TagPrefix.dust, GTOMaterials.Cruptix, 1)
+                    .register(CoreRecipes.output());
+        }
         special(Process.ELECTROLYSIS, ELECTROLYZER_RECIPES,
                 CoreRecipes.id("livingsteel_dust1"), 2000, 768)
                 .feed(TagPrefix.dust, GTOMaterials.AsteroidFragment, 37)

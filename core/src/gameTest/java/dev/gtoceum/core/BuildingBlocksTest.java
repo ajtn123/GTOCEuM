@@ -110,48 +110,40 @@ final class BuildingBlocksTest {
                     h.assertTrue(WeatheringCopper.getPrevious(next).orElseThrow() == block, "Scrape " + id);
                 }
             }
-            var inputs = entry.family().inputs();
-            if (entry.form() != Form.BLOCK && entry.family().forms().contains(Form.BLOCK)) {
-                inputs = List.of(entry.family().id(Form.BLOCK));
+            var input = entry.form() != Form.BLOCK && entry.family().forms().contains(Form.BLOCK)
+                    ? entry.family().id(Form.BLOCK) : entry.family().source();
+            h.assertTrue(BuiltInRegistries.ITEM.containsKey(input), "No source item for " + id);
+            var recipeId = id.withPrefix("building/");
+            var recipe = manager.byKey(ResourceKey.create(Registries.RECIPE, recipeId)).orElseThrow(
+                    () -> new IllegalStateException("Missing recipe " + recipeId)).value();
+            if (recipe instanceof StonecutterRecipe cutting) {
+                var in = new SingleRecipeInput(new ItemStack(BuiltInRegistries.ITEM.getValue(input)));
+                var result = cutting.assemble(in);
+                int amount = switch (entry.form()) {
+                    case SLAB, VERTICAL_SLAB -> 2;
+                    case QUARTER_SLAB -> 4;
+                    default -> 1;
+                };
+                h.assertTrue(cutting.matches(in, level) && result.is(item) && result.getCount() == amount,
+                        "One-way cut " + recipeId);
+                ++cuts;
+            } else {
+                h.assertTrue(recipe.getType() == RecipeType.CRAFTING, "No machine route for " + id);
+                var wood = new ItemStack(BuiltInRegistries.ITEM.getValue(input));
+                var stick = new ItemStack(Items.STICK);
+                var in = switch (entry.form()) {
+                    case BARK -> CraftingInput.of(2, 2, List.of(wood, wood, wood, wood));
+                    case FENCE -> CraftingInput.of(3, 2, List.of(wood, stick, wood, wood, stick, wood));
+                    case FENCE_GATE -> CraftingInput.of(3, 2, List.of(stick, wood, stick, stick, wood, stick));
+                    default -> throw new IllegalStateException("Unexpected crafting recipe " + id);
+                };
+                var match = manager.getRecipeFor(RecipeType.CRAFTING, in, level).orElseThrow();
+                var result = match.value().assemble(in);
+                int amount = entry.form() == Form.FENCE_GATE ? 1 : 3;
+                h.assertTrue(match.id().identifier().equals(recipeId) && result.is(item) && result.getCount() == amount,
+                        "Crafting recipe shadowed or wrong output " + recipeId + " by " + match.id());
+                ++crafts;
             }
-            int before = cuts + crafts;
-            for (int i = 0; i < inputs.size(); i++) {
-                var input = inputs.get(i);
-                if (!BuiltInRegistries.ITEM.containsKey(input)) continue;
-                String suffix = i == 0 ? "" : "_from_" + input.toString().replace(':', '_');
-                var recipeId = id.withPrefix("building/").withSuffix(suffix);
-                var recipe = manager.byKey(ResourceKey.create(Registries.RECIPE, recipeId)).orElseThrow(
-                        () -> new IllegalStateException("Missing recipe " + recipeId)).value();
-                if (recipe instanceof StonecutterRecipe cutting) {
-                    var in = new SingleRecipeInput(new ItemStack(BuiltInRegistries.ITEM.getValue(input)));
-                    var result = cutting.assemble(in);
-                    int amount = switch (entry.form()) {
-                        case SLAB, VERTICAL_SLAB -> 2;
-                        case QUARTER_SLAB -> 4;
-                        default -> 1;
-                    };
-                    h.assertTrue(cutting.matches(in, level) && result.is(item) && result.getCount() == amount,
-                            "One-way cut " + recipeId);
-                    ++cuts;
-                } else {
-                    h.assertTrue(recipe.getType() == RecipeType.CRAFTING, "No machine route for " + id);
-                    var wood = new ItemStack(BuiltInRegistries.ITEM.getValue(input));
-                    var stick = new ItemStack(Items.STICK);
-                    var in = switch (entry.form()) {
-                        case BARK -> CraftingInput.of(2, 2, List.of(wood, wood, wood, wood));
-                        case FENCE -> CraftingInput.of(3, 2, List.of(wood, stick, wood, wood, stick, wood));
-                        case FENCE_GATE -> CraftingInput.of(3, 2, List.of(stick, wood, stick, stick, wood, stick));
-                        default -> throw new IllegalStateException("Unexpected crafting recipe " + id);
-                    };
-                    var match = manager.getRecipeFor(RecipeType.CRAFTING, in, level).orElseThrow();
-                    var result = match.value().assemble(in);
-                    int amount = entry.form() == Form.FENCE_GATE ? 1 : 3;
-                    h.assertTrue(match.id().identifier().equals(recipeId) && result.is(item) && result.getCount() == amount,
-                            "Crafting recipe shadowed or wrong output " + recipeId + " by " + match.id());
-                    ++crafts;
-                }
-            }
-            h.assertTrue(cuts + crafts > before, "No usable source item for " + id);
             count++;
         }
         h.assertTrue(find("smooth_stone_stairs") != Blocks.AIR && find("smooth_stone_wall") != Blocks.AIR,
@@ -347,7 +339,7 @@ final class BuildingBlocksTest {
         int shapes = 0;
         for (var family : BuildingFamily.load()) {
             if (!family.glass()) continue;
-            var source = family.inputs().getFirst();
+            var source = family.source();
             if (!BuiltInRegistries.BLOCK.containsKey(source)) continue;
             var needed = EnumSet.of(Form.STAIRS, Form.SLAB, Form.VERTICAL_SLAB, Form.QUARTER_SLAB, Form.WALL, Form.PANE);
             if (!family.forms().contains(Form.PANE)) {
@@ -429,12 +421,12 @@ final class BuildingBlocksTest {
                     && !name.contains("petrified_oak"), "Excluded legacy family " + name);
             h.assertTrue(!family.forms().contains(Form.STAIRS) || family.forms().contains(Form.QUARTER_SLAB),
                     "Quarter slab for every new stair family " + family.name());
-            boolean available = family.inputs().stream().anyMatch(BuiltInRegistries.BLOCK::containsKey);
+            boolean available = BuiltInRegistries.BLOCK.containsKey(family.source());
             for (var form : family.forms()) {
                 var id = family.id(form);
                 h.assertTrue(BuiltInRegistries.BLOCK.containsKey(id) == available
                                 && BuiltInRegistries.ITEM.containsKey(id) == available,
-                        "Registration for " + id + " must follow the source registry " + family.inputs());
+                        "Registration for " + id + " must follow the source registry " + family.source());
                 if (available) expected++;
             }
         }

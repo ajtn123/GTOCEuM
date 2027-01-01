@@ -4,6 +4,10 @@
 
 The rules are those of the [GregTech fork](gregtech-modern.md#rules). GTO's old fork needs EMI, FastCollection and its own libraries. This one keeps AE2's guide, job tracking, pausing and pattern selection. [AE2 in core](../core/ae2.md) has the machines, recipes and progression.
 
+The pack fork requires GregTech Modern 8 at runtime. Its silicon definition, researcher trade
+and common tag all refer to `gtceu:silicon_ingot`. The [processor recipes](../core/ae2.md)
+use silicon plates in the laser engraver.
+
 ## Storage
 
 - **Cells:** a configurable number of types, stack multipliers and 64-bit amounts. The ten standard cells have twice the bytes.

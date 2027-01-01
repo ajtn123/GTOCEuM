@@ -7,7 +7,7 @@ import appeng.api.stacks.AEFluidKey;
 import appeng.api.storage.StorageCells;
 import appeng.core.definitions.AEItems;
 import cc.aoii.chemistry.fluid.ChemicalPhases;
-import cc.aoii.chemistry.integration.stellaris.StellarisFluids;
+import cc.aoii.chemistry.integration.stellaris.StellarisMaterials;
 import cc.aoii.chemistry.material.IndustrialGases;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
@@ -58,10 +58,10 @@ final class FluidTransportTest {
         bucket(h, Items.LAVA_BUCKET.getDefaultInstance(), Fluids.LAVA);
         bucket(h, Items.MILK_BUCKET.getDefaultInstance(), NeoForgeMod.MILK.get());
         if (ModList.get().isLoaded("stellaris")) {
-            for (var name : StellarisFluids.SOURCES.keySet()) {
+            for (var name : StellarisMaterials.SOURCES.keySet()) {
                 if (name.equals("oxygen")) continue;
-                var item = BuiltInRegistries.ITEM.getOptional(StellarisFluids.bucket(name + "_bucket")).orElseThrow();
-                bucket(h, item.getDefaultInstance(), BuiltInRegistries.FLUID.getOptional(StellarisFluids.fluid(name)).orElseThrow());
+                var item = BuiltInRegistries.ITEM.getOptional(StellarisMaterials.ITEMS.get(name + "_bucket")).orElseThrow();
+                bucket(h, item.getDefaultInstance(), BuiltInRegistries.FLUID.getOptional(StellarisMaterials.fluid(name)).orElseThrow());
             }
         }
 

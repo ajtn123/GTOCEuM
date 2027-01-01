@@ -327,7 +327,7 @@ def flights(graph, data, source):
         stone = level + '_stone'
         if stone in graph['items']:
             source('terrain/' + level, [stone], 'visit/' + level)
-        # The terrain drops Far Orbits' selector. The similarly named Core dust is a different item.
+        # The surface drop is both the meteorite selector and the chemical bath feed.
         if level == 'stellaris_far_orbits:saturn_ring' and level + '_grunt' in graph['items']:
             source('ring_surface', [level + '_grunt'], 'visit/' + level)
     source('barnarda_forest', ['stellaris_far_orbits:barnarda_c_log'],

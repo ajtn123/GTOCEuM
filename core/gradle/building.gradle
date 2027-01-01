@@ -7,8 +7,8 @@ import java.util.zip.ZipOutputStream
 // Source of truth for the registry, the data pack and port-lang. Do not check in thousands of JSON files.
 def families = file('src/building/families.tsv')
 def woodcuts = file('src/building/woodcuts.tsv')
-// Five mining tags already have entries from port-blocks. Merge those at build time, leaving its files intact.
-def miningTags = ['mineable/axe', 'mineable/shovel', 'mineable/pickaxe', 'needs_diamond_tool', 'needs_stone_tool']
+// Four mining tags already have entries from port-blocks. Merge those at build time, leaving its files intact.
+def miningTags = ['mineable/axe', 'mineable/pickaxe', 'needs_diamond_tool', 'needs_stone_tool']
         .collectEntries { name ->
             String path = "minecraft/tags/block/${name}"
             [(path): file("src/main/resources/data/${path}.json")]
@@ -47,9 +47,9 @@ def generateBuildingData = tasks.register('generateBuildingData') {
             }
             families.eachLine('UTF-8') { line ->
                 if (line.isBlank() || line.startsWith('#')) return
-                def (stem, sources, names, texture, mining) = line.split('\t')
-                def inputs = sources.split(',')
-                def wood = inputs[0].endsWith('_planks')
+                def (stem, source, names, texture, mining) = line.split('\t')
+                if (source.contains(',')) throw new GradleException("Expected one source for ${stem}")
+                def wood = source.endsWith('_planks')
                 def metal = stem.endsWith('copper') || stem in ['iron', 'gold', 'netherite', 'desh', 'titanium', 'novite']
                 def uncut = stem.endsWith('_bricks') ? stem.dropRight(1) : stem
                 for (String form : names.split(',')) {
@@ -57,25 +57,21 @@ def generateBuildingData = tasks.register('generateBuildingData') {
                     String id = "gtoceum_core:${path}"
                     if (!(form in forms) || !ids.add(id)) throw new GradleException("Bad building form or duplicate: ${id}")
                     def half = form in ['slab', 'vertical_slab']
-                    // Require both input and output in the current mod set. Alternative inputs are one-way.
-                    def materials = 'block' in names.split(',') && form != 'block' ? ["gtoceum_core:${stem}"] : inputs
-                    materials.eachWithIndex { String input, int i ->
-                        def recipe = ['neoforge:conditions': [exists(input), exists(id)]]
-                        if (form == 'bark') {
-                            recipe += [type: 'minecraft:crafting_shaped', category: 'building', pattern: ['##', '##'],
-                                       key: ['#': input], result: [id: id, count: 3]]
-                        } else if (wood && form in ['fence', 'fence_gate']) {
-                            boolean gate = form == 'fence_gate'
-                            recipe += [type: 'minecraft:crafting_shaped', category: 'building',
-                                       pattern: gate ? ['s#s', 's#s'] : ['#s#', '#s#'],
-                                       key: ['#': input, s: 'minecraft:stick'], result: [id: id, count: gate ? 1 : 3]]
-                        } else {
-                            int amount = form == 'quarter_slab' ? 4 : half ? 2 : 1
-                            recipe += cutting(input, id, amount)
-                        }
-                        def name = i == 0 ? path : "${path}_from_${input.replace(':', '_')}"
-                        write("gtoceum_core/recipe/building/${name}", recipe)
+                    String input = 'block' in names.split(',') && form != 'block' ? "gtoceum_core:${stem}" : source
+                    def recipe = ['neoforge:conditions': [exists(input), exists(id)]]
+                    if (form == 'bark') {
+                        recipe += [type: 'minecraft:crafting_shaped', category: 'building', pattern: ['##', '##'],
+                                   key: ['#': input], result: [id: id, count: 3]]
+                    } else if (wood && form in ['fence', 'fence_gate']) {
+                        boolean gate = form == 'fence_gate'
+                        recipe += [type: 'minecraft:crafting_shaped', category: 'building',
+                                   pattern: gate ? ['s#s', 's#s'] : ['#s#', '#s#'],
+                                   key: ['#': input, s: 'minecraft:stick'], result: [id: id, count: gate ? 1 : 3]]
+                    } else {
+                        int amount = form == 'quarter_slab' ? 4 : half ? 2 : 1
+                        recipe += cutting(input, id, amount)
                     }
+                    write("gtoceum_core/recipe/building/${path}", recipe)
                     def functions = []
                     if (half) {
                         def twice = form == 'slab' ? [type: 'double'] : ['double': 'true']
@@ -122,7 +118,7 @@ def generateBuildingData = tasks.register('generateBuildingData') {
                             }
                             break
                     }
-                    if (inputs[0] ==~ /minecraft:(exposed_|weathered_|oxidized_)?(cut_)?copper(_block)?/ && stem != 'raw_copper') {
+                    if (source ==~ /minecraft:(exposed_|weathered_|oxidized_)?(cut_)?copper(_block)?/ && stem != 'raw_copper') {
                         waxables[id] = [waxed: "gtoceum_core:waxed_${path}"]
                         def stages = ['', 'exposed_', 'weathered_', 'oxidized_']
                         int stage = stages.findLastIndexOf { path.startsWith(it) }

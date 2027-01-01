@@ -23,7 +23,7 @@ class MeteoriteTests(unittest.TestCase):
         ring = recipe['survey']
         selector = ring + '_grunt'
         self.assertIn(selector, (recipe['input'], recipe['catalysts']))
-        graph = dict(items={'gtoceum_core:saturn_ring_grunt'},
+        graph = dict(items=set(),
                      drives={'1': dict(fuel='fuel1'), '6': dict(fuel='fuel6')})
         found = {}
 

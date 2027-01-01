@@ -164,7 +164,7 @@ public final class CoreClientEvents {
                 (plate.material == GTMaterials.Glass.value() || plate.material == GTOMaterials.ChromaticGlass.value() ||
                         plate.material == GTOMaterials.ElfGlass.value() || plate.material == GTOMaterials.ManaGlass.value())) {
             tooltip.add(Math.min(1, tooltip.size()),
-                    Component.translatable("gtoceum_core.building.glass_plate").withStyle(ChatFormatting.GRAY));
+                    Component.translatable("gtoceum_core.building.glass_plate"));
         }
         if (key.startsWith(ITEM_PREFIX) || key.startsWith(BLOCK_PREFIX)) {
             long capacity = DataCrystal.capacity(stack);

@@ -150,10 +150,13 @@ final class ProgressionTest {
         var silicon = TagKey.create(Registries.ITEM, Identifier.parse("c:silicon"));
         var storage = TagKey.create(Registries.ITEM, Identifier.parse("c:storage_blocks/silicon"));
         if (!item("gtceu:silicon_ingot").getDefaultInstance().is(silicon)
-                || AEItems.SILICON.asItem().getDefaultInstance().is(silicon)
+                || AEItems.SILICON.asItem() != item("gtceu:silicon_ingot")
+                || BuiltInRegistries.ITEM.containsKey(Identifier.parse("ae2:silicon"))
                 || !item("gtceu:silicon_block").getDefaultInstance().is(storage)) failures.add("silicon tags");
-        if (ModList.get().isLoaded("extendedae") && item("extendedae:silicon_block").getDefaultInstance().is(storage))
-            failures.add("ExtendedAE block still usable in GT silicon recipes");
+        var oldStorage = Identifier.parse("extendedae:silicon_block");
+        if (BuiltInRegistries.ITEM.containsKey(oldStorage) || BuiltInRegistries.BLOCK.containsKey(oldStorage)) {
+            failures.add("duplicate ExtendedAE silicon block");
+        }
         AEProgression.replacements().forEach((original, replacement) -> {
             var id = Identifier.parse(original);
             if (!ModList.get().isLoaded(id.getNamespace())) return;
@@ -223,7 +226,7 @@ final class ProgressionTest {
                     if (items.length == 0 || items[0].is(Items.BARRIER)) failures.add(path + " " + ingredient);
                     if (siliconPrint) for (var input : items) {
                         if (input.is(item("gtceu:silicon_plate"))) takesPlate = true;
-                        if (input.is(AEItems.SILICON.asItem())) failures.add("raw AE silicon in the laser engraver");
+                        if (input.is(item("gtceu:silicon_ingot"))) failures.add("silicon ingot in the laser engraver");
                     }
                 }
                 if (siliconPrint && !takesPlate) failures.add("missing GT silicon plate");

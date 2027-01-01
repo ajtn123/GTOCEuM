@@ -23,7 +23,6 @@ HELPERS = {
     **dict.fromkeys(['createActiveCasing', 'createAcceleratorCoil'], ('ActiveBlock', 'active({0})')),
     'createActiveTierCasing': ('ActiveBlock', 'active({0}, {4}, {5})'),
     'createStoneBlock': ('Block', 'stone({0})'),
-    'createSandBlock': ('Block', 'sand({0})'),
 }
 # The block() calls of a plain block: properties stay, the rest is data or done by CoreBlocks.
 PLAIN_BLOCK_CALLS = {'properties', 'tag', 'blockstate', 'item', 'simpleItem', 'build', 'register', 'addLayer'}
@@ -32,10 +31,15 @@ PLAIN_FACTORIES = {'Block::new', 'RotatedPillarBlock::new'}
 FILTER_TYPES = {'LAW_FILTER_CASING': 'FILTER_CASING_LAW'}
 # Capacity variants of Botania's and Ars Nouveau's containers, written by hand in core's integration.magic package
 MAGIC_STORAGE = {'LAURERIL_MANA_POOL', 'LARGE_LAURERIL_MANA_POOL', 'STANDARD_LAURERIL_JAR', 'LARGE_LAURERIL_JAR'}
+# Far Orbits supplies these blocks, their world generation, drops and block items.
+FAR_ORBITS = (
+    'ceres_stone', 'enceladus_stone', 'ganymede_stone', 'io_stone',
+    'pluto_stone', 'saturn_ring_stone', 'titan_stone', 'ceres_grunt',
+    'ganymede_grunt', 'io_ash', 'pluto_grunt', 'saturn_ring_grunt',
+    'titan_grunt', 'barnarda_c_log', 'barnarda_c_leaves')
 STAR_STONES = [f'star_stone_{grade}' for grade in range(1, 13)]  # GlowingBlock.createStarStone()
 # Blocks that borrow a vanilla model
-NATURAL = {'barnarda_c_leaves': 'azalea_leaves', 'barnarda_c_log': 'warped_stem',
-           'variation_wood': 'stripped_crimson_hyphae'}
+NATURAL = {'variation_wood': 'stripped_crimson_hyphae'}
 
 CHANGES = [
     "Moved from com.gtocore to dev.gtoceum.core. Blocks register through GTOCEuM Core's registrate, under "
@@ -45,6 +49,7 @@ CHANGES = [
     'texture paths are not repeated here.',
     "Render layers are left out: 26.1 picks a block's layer from its textures.",
     "Use Chemistry’s entries and resources for its enclosures, glass and pipe casings.",
+    "Far Orbits supplies the planetary terrain and Barnarda C tree blocks.",
     "Glass casings are TransparentBlocks, as GregTech Modern 8's are.",
     'The Laureril mana pools and source jars are in dev.gtoceum.core.integration.magic.',
 ]
@@ -107,7 +112,7 @@ def read():
     blocks.update(dict.fromkeys(STAR_STONES, 'generated'))
     declarations.append(f'    public static final BlockEntry<Block>[] STAR_STONE = starStones({len(STAR_STONES)});')
     for typ, field, init in statements(source, 'BlockEntry'):
-        if field in MAGIC_STORAGE:
+        if field in MAGIC_STORAGE or field.lower() in FAR_ORBITS:
             continue
         helper, args, chain = call(init) if re.match(r'\w+\(', init) else ('custom', [], '')
         block_id = string(args[0]) if args and args[0].startswith('"') else field.lower()

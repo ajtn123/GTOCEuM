@@ -230,6 +230,17 @@ def space_essence(text):
     return replace(text, {'TagUtils.createItemTag(GtoceumCore.id("vein_essence"))': 'GTOItems.ESSENCE_SEED'})
 
 
+@after('classified/Incubator.java', 'processing/StoneDustProcess.java')
+def far_orbits_terrain(text):
+    """Use harvested terrain directly. Omit only the recipes that require the optional dimension pack."""
+    text = sub(r'(?m)^        ((?:INCUBATOR|MACERATOR)_RECIPES\.recipeBuilder\(CoreRecipes\.id\("'
+               r'(?:variation_wood1?|saturn_ring_grunt)"\)\)[^;]+;)',
+               lambda m: '        if (CoreRecipes.hasMods("stellaris_far_orbits")) {\n            '
+               + m[1].replace('\n', '\n    ') + '\n        }', text, 2 if 'variation_wood' in text else 1)
+    return re.sub(r'GTOBlocks\.(BARNARDA_C_LOG|SATURN_RING_STONE|SATURN_RING_GRUNT)\.asItem\(\)',
+                  lambda m: f'CoreRecipes.modItem("stellaris_far_orbits:{m[1].lower()}")', text)
+
+
 @after('classified/ExpertFluidProcessing.java', 'magic/BotaniaRecipes.java')
 def mineral_ores(text):
     """Replace mined materials without redirecting recipes for the refined chemicals."""
@@ -778,14 +789,6 @@ def extractor(text):
         'RegistriesUtils.getItem("mythicbotany:gjallar_horn_empty")': 'emptyHorn',
         # Shared inputs also have native recipes. Give the GTO product a selector.
         sunshine: sunshine + '.circuitMeta(1)'})
-
-
-@after('processing/StoneDustProcess.java')
-def stone_dust_process(text):
-    # Far Orbits owns the terrain and its loot. Keep the standalone block for core-only runs.
-    return replace(text, {'GTOBlocks.SATURN_RING_STONE.asItem()': 'java.util.Objects.requireNonNullElse('
-                          'CoreRecipes.optionalItem("stellaris_far_orbits:saturn_ring_stone"), '
-                          'GTOBlocks.SATURN_RING_STONE.asItem())'})
 
 
 @after('processing/StoneDustProcess.java')

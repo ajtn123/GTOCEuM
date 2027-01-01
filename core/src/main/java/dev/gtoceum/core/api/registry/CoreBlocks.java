@@ -104,14 +104,6 @@ public final class CoreBlocks {
                 .register();
     }
 
-    /** A natural sand-like block. It does not fall. */
-    public static BlockEntry<Block> sand(String id) {
-        return REGISTRATE.block(id, Block::new)
-                .initialProperties(() -> Blocks.SAND)
-                .item(BlockItem::new).build()
-                .register();
-    }
-
     /** GTOCore's Star Stones, I to XII. Each grade is brighter than the one before, from light level 4 to 15. */
     @SuppressWarnings("unchecked")
     public static BlockEntry<Block>[] starStones(int grades) {

@@ -162,7 +162,6 @@ block:
     biochemical_extraction: 生物提取机
     biochemical_reaction: 生化反应室
     boss_summoner: Boss召唤器
-    ceres_grunt: 谷神星表皮
     chain_command_block_broken: 即将打破的连锁命令方块
     chemical_vapor_deposition: 化学气相沉积系统
     command_block_broken: 即将打破的命令方块
@@ -191,7 +190,6 @@ block:
     enhance_hyper_mechanical_casing: 强化超能机械方块
     ev_cluster: §5进阶多辊式轧机 III§r
     ev_rolling: §5进阶辊轧机 III§r
-    ganymede_grunt: 木卫三表皮
     gas_mega_turbine: 特大燃气涡轮
     hastelloy_n_75_casing: 哈斯特洛依合金N75防水机械方块
     hastelloy_n_75_gearbox: 哈斯特洛依合金N75齿轮箱机械方块
@@ -258,10 +256,8 @@ block:
     ph_sensor: pH 传感器
     physical_vapor_deposition: 物理气相沉积系统
     plasma_extraction: 等离子体萃取罐
-    pluto_grunt: 冥王星表皮
     rocket_large_turbine: 大型火箭引擎涡轮
     rocket_mega_turbine: 特大火箭引擎涡轮
-    saturn_ring_grunt: 土星环碎岩
     smart_siftering_hub: 智能筛选中枢
     space_station: 探索者号空间站控制器
     spatially_transcendent_gravitational_lens_block: 超空间引力透镜方块
@@ -271,7 +267,6 @@ block:
     superconducting_electromagnetism: 超导电磁工厂
     supercritical_mega_steam_turbine: 特大超临界蒸汽涡轮
     three_dimensional_printer: 3D打印机
-    titan_grunt: 土卫六表皮
     titanium_alloy_internal: 钛合金内部框架
     titanium_alloy_tb6_mechanical_block: 钛合金TB6机械方块
     uev_cluster: §a史诗多辊式轧机 II§r

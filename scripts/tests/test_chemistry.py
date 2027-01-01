@@ -1247,12 +1247,20 @@ class ChemistryIntegrationTests(unittest.TestCase):
             elif 'void register(RecipeBook book)' in text:
                 self.assertEqual(len(re.findall(r'(?m)^ +register\(book\);', text)), 1, name)
 
-    def test_stellaris_fluids_are_removed_from_water(self):
-        tags = read_json(ASSETS / 'stellaris/data/minecraft/tags/fluid/water.json')
-        fluids = ['gtceu:' + name for name in ('oil', 'diesel', 'rocket_fuel', 'oxygen', 'hydrogen')]
-        fluids += ['gregtech_chemistry:blue_liquid', 'gregtech_chemistry:astrum_liquidus']
-        self.assertEqual(tags['values'], [])
-        self.assertCountEqual(tags['remove'], fluids + [key.replace(':', ':flowing_') for key in fluids])
+    def test_stellaris_industrial_fluids_never_contribute_to_water(self):
+        integration = ADDON.parent / 'integration/stellaris'
+        materials = (integration / 'StellarisMaterials.java').read_text()
+        for source, target in (('oil', 'oil'), ('diesel', 'diesel'), ('fuel', 'rocket_fuel'),
+                               ('oxygen', 'oxygen'), ('hydrogen', 'hydrogen')):
+            self.assertIn(f'"{source}", gt("{target}")', materials)
+        for name in ('blue_liquid', 'astrum_liquidus'):
+            self.assertIn(f'"{name}", Chemistry.id("{name}")', materials)
+        self.assertIn('fluids.put("flowing_" + name, target.withPrefix("flowing_"))', materials)
+        # Drop only Stellaris's file. Water contributions from every other pack still apply.
+        source = (integration / 'StellarisIntegration.java').read_text()
+        self.assertIn('excluded.add(Identifier.withDefaultNamespace("tags/fluid/water.json"))', source)
+        self.assertIn('MaterialData.register("stellaris", targets, excluded, structures)', source)
+        self.assertFalse((ASSETS / 'stellaris/data/minecraft/tags/fluid/water.json').exists())
 
     def test_native_reactor_items_keep_gt8_fallback_and_apple_material_data(self):
         base = (ADDON / 'base/ReactorRecipes.java').read_text()

@@ -122,3 +122,16 @@ type = "required"
 versionRange = "[0.2.0-dev,)"
 ordering = "AFTER"
 side = "BOTH"
+
+# Building forms read their source block during the block registry event.
+[[dependencies.gtoceum_core]]
+modId = "masterfulbotany"
+type = "optional"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.gtoceum_core]]
+modId = "stellaris_far_orbits"
+type = "optional"
+ordering = "AFTER"
+side = "BOTH"

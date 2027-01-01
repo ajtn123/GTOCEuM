@@ -109,7 +109,6 @@ material:
 pack:
   gregtech_chemistry:
     standalone: GregTech Chemistry Standalone Controllers
-    stellaris: "GregTech Chemistry: Stellaris"
 recipe_type:
   gregtech_chemistry:
     compact_gas_compressor: Compact Gas Compressor
