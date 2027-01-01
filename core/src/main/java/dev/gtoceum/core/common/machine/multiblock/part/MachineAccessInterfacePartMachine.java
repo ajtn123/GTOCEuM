@@ -10,11 +10,14 @@ import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.part.TieredPartMachine;
-import com.gregtechceu.gtceu.common.machine.trait.ItemHandlerProxyTrait;
+import com.gregtechceu.gtceu.api.machine.trait.ICapabilityTrait;
+import com.gregtechceu.gtceu.api.machine.trait.MachineTrait;
+import com.gregtechceu.gtceu.api.transfer.item.ItemInventory;
 import com.gregtechceu.gtceu.utils.ExtendedUseOnContext;
 import dev.gtoceum.core.common.machine.multiblock.electric.processing.ProcessingArrayMachine;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Nullable;
 
 public final class MachineAccessInterfacePartMachine extends TieredPartMachine {
@@ -32,60 +35,55 @@ public final class MachineAccessInterfacePartMachine extends TieredPartMachine {
     }
 
     // Pipes can retain the capability after a repair. Always resolve the current controller.
-    private final class MachineSlot extends ItemHandlerProxyTrait {
-        MachineSlot() { super(IO.BOTH); }
+    private final class MachineSlot extends MachineTrait implements ItemInventory, ICapabilityTrait {
+        @Override public IO getCapabilityIO() { return IO.BOTH; }
+        @Override public int size() { return 1; }
 
-        @Override public int getSlots() { return 1; }
-
-        @Override public int getSlotLimit(int slot) {
+        @Override public ItemResource getResource(int slot) {
             var owner = array();
-            return slot == 0 && owner != null ? owner.machineLimit() : 0;
+            return slot == 0 && owner != null ? ItemResource.of(owner.machines()) : ItemResource.EMPTY;
         }
 
-        @Override public ItemStack getStackInSlot(int slot) {
+        @Override public long getAmountAsLong(int slot) {
             var owner = array();
-            return slot == 0 && owner != null ? owner.machines() : ItemStack.EMPTY;
+            return slot == 0 && owner != null ? owner.machines().getCount() : 0;
         }
 
-        @Override public boolean isItemValid(int slot, ItemStack stack) {
+        @Override public long getCapacityAsLong(int slot, ItemResource item) {
             var owner = array();
-            return slot == 0 && owner != null && owner.accepts(stack.copyWithCount(1));
+            if (slot != 0 || owner == null) return 0;
+            if (item.isEmpty()) return owner.machineLimit();
+            return owner.accepts(item.toStack()) ? Math.min(owner.machineLimit(), item.getMaxStackSize()) : 0;
         }
 
-        @Override public void setStackInSlot(int slot, ItemStack stack) {
+        @Override public boolean isValid(int slot, ItemResource item) {
             var owner = array();
-            if (slot == 0 && owner != null) owner.setMachines(stack);
+            return slot == 0 && owner != null && (item.isEmpty() || owner.accepts(item.toStack()));
         }
 
-        @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+        @Override public void set(int slot, ItemResource item, int amount) {
             var owner = array();
-            if (owner == null || !owner.canChangeMachines() || stack.isEmpty() || !isItemValid(slot, stack)) return stack;
+            if (slot == 0 && owner != null) owner.setMachines(item.toStack(amount));
+        }
+
+        @Override public int insert(int slot, ItemResource item, int amount, TransactionContext tx) {
+            var owner = array();
+            if (slot != 0 || amount <= 0 || owner == null || item.isEmpty()) return 0;
             var old = owner.machines();
-            if (!old.isEmpty() && !ItemStack.isSameItemSameComponents(old, stack)) return stack;
-            int space = Math.min(owner.machineLimit(), stack.getMaxStackSize()) - old.getCount();
-            if (space <= 0) return stack;
-            int count = Math.min(stack.getCount(), space);
-            if (!simulate) owner.setMachines(stack.copyWithCount(old.getCount() + count));
-            return stack.copyWithCount(stack.getCount() - count);
+            if (!old.isEmpty() && !item.matches(old)) return 0;
+            int space = Math.min(owner.machineLimit(), item.getMaxStackSize()) - old.getCount();
+            int count = Math.min(amount, space);
+            return count > 0 && owner.setMachines(item.toStack(old.getCount() + count), tx) ? count : 0;
         }
 
-        @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
+        @Override public int extract(int slot, ItemResource item, int amount, TransactionContext tx) {
             var owner = array();
-            if (slot != 0 || amount <= 0 || owner == null || !owner.canChangeMachines()) return ItemStack.EMPTY;
+            if (slot != 0 || amount <= 0 || owner == null || item.isEmpty()) return 0;
             var old = owner.machines();
-            var result = old.split(amount);
-            if (!simulate && !result.isEmpty()) owner.setMachines(old);
-            return result;
-        }
-
-        @Override public boolean isEmpty() { return getStackInSlot(0).isEmpty(); }
-
-        @Override public ItemStack insertItemInternal(int slot, ItemStack stack, boolean simulate) {
-            return insertItem(slot, stack, simulate);
-        }
-
-        @Override public ItemStack extractItemInternal(int slot, int amount, boolean simulate) {
-            return extractItem(slot, amount, simulate);
+            if (!item.matches(old)) return 0;
+            int count = Math.min(amount, old.getCount());
+            old.shrink(count);
+            return owner.setMachines(old, tx) ? count : 0;
         }
     }
 

@@ -12,10 +12,12 @@ import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
+import com.gregtechceu.gtceu.api.transfer.resource.TransferJournal;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.utils.ExtendedUseOnContext;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -23,6 +25,10 @@ import java.util.List;
 public abstract class MachineArray extends TierCasingMultiblockMachine {
     private final int limit;
     @SaveField @SyncToClient protected ItemStack installed = ItemStack.EMPTY;
+
+    // All access hatches on the controller share one saved stack and one transaction journal.
+    private final TransferJournal<ItemStack> machineChanges =
+            new TransferJournal<>(this::machines, previous -> installed = previous, this::machinesChanged);
 
     protected MachineArray(BlockEntityCreationInfo info, int limit, String... keys) {
         super(info, keys);
@@ -82,6 +88,17 @@ public abstract class MachineArray extends TierCasingMultiblockMachine {
     public void setMachines(ItemStack stack) {
         if (!canChangeMachines() || !stack.isEmpty() && !accepts(stack)) return;
         installed = stack.copy();
+        machinesChanged();
+    }
+
+    public boolean setMachines(ItemStack stack, TransactionContext tx) {
+        if (!canChangeMachines() || !stack.isEmpty() && !accepts(stack)) return false;
+        machineChanges.updateSnapshots(tx);
+        installed = stack.copy();
+        return true;
+    }
+
+    private void machinesChanged() {
         getRecipeLogic().markLastRecipeDirty();
         getRecipeLogic().updateTickSubscription();
         getSyncDataHolder().markClientSyncFieldDirty("installed");

@@ -933,9 +933,16 @@ public final class MachinePortTest {
         activator.setEV(25_000_000);
         ItemStack graphite = ChemicalHelper.get(TagPrefix.dust, GTMaterials.Graphite.get());
         graphite.setCount(4);
+        bus.getInventory().storage.insertItem(0, graphite, true);
+        helper.assertTrue(activator.getEV() == 25_000_000 && bus.getInventory().storage.getStackInSlot(0).isEmpty(),
+                "A simulated moderator insertion cannot absorb energy");
         bus.getInventory().storage.insertItem(0, graphite, false);
         helper.assertTrue(activator.getEV() == 5_000_000 && bus.getInventory().storage.getStackInSlot(0).getCount() == 2,
                 "Two graphite dust absorb 20 of 25 MeV, read " + activator.getEV() + " eV");
+
+        bus.getInventory().storage.insertItem(0, graphite.copyWithCount(1), false);
+        helper.assertTrue(activator.getEV() == 0 && bus.getInventory().storage.getStackInSlot(0).getCount() == 2,
+                "A separate insertion can absorb the remaining 5 MeV");
 
         BlockPos acceleratorPos = new BlockPos(0, 8, 0);
         helper.setBlock(acceleratorPos, GTOMachines.NEUTRON_ACCELERATOR[GTValues.LV].get().getBlock());
@@ -2010,10 +2017,10 @@ public final class MachinePortTest {
         var hangar = (dev.gtoceum.core.common.machine.multiblock.part.DroneHatchPartMachine)
                 center.getParts().stream().filter(p -> p instanceof dev.gtoceum.core.common.machine.multiblock.part.DroneHatchPartMachine)
                         .findFirst().orElseThrow();
-        var drone = GTOItems.HV_DRONE.asStack();
-        var charge = com.gregtechceu.gtceu.api.capability.GTCapabilityHelper.getElectricItem(drone);
-        charge.charge(10000, GTValues.HV, true, false);
-        hangar.getInventory().storage.setStackInSlot(0, drone);
+        var storage = hangar.getInventory().storage;
+        storage.setStackInSlot(0, GTOItems.HV_DRONE.asStack());
+        var installed = com.gregtechceu.gtceu.api.capability.GTCapabilityHelper.getElectricItem(storage.getStackInSlot(0));
+        installed.charge(10000, GTValues.HV, true, false);
         var pos = new BlockPos(9, 12, 9);
         helper.setBlock(pos, GTMachines.MAINTENANCE_HATCH.get().getBlock());
         var hatch = (com.gregtechceu.gtceu.common.machine.multiblock.part.MaintenanceHatchPartMachine)
@@ -2021,12 +2028,13 @@ public final class MachinePortTest {
         hatch.setOwnerUUID(java.util.UUID.randomUUID());
         hatch.setMaintenanceProblems((byte) 0);
         for (int i = 0; i < 81; i++) center.dispatch();
-        helper.assertTrue(charge.getCharge() == 10000 && hatch.getMaintenanceProblems() == 0, "Skip other teams");
+        helper.assertTrue(installed.getCharge() == 10000 && hatch.getMaintenanceProblems() == 0, "Skip other teams");
         hatch.setOwnerUUID(owner);
         for (int i = 0; i < 81; i++) center.dispatch();
+        var drone = storage.extractItem(0, 1, false);
+        var charge = com.gregtechceu.gtceu.api.capability.GTCapabilityHelper.getElectricItem(drone);
         helper.assertTrue(charge.getCharge() == 10000 - GTValues.VA[GTValues.HV] && hatch.getMaintenanceProblems() == 63,
                 "One service flight " + charge.getCharge() + " maintenance " + hatch.getMaintenanceProblems());
-        hangar.getInventory().storage.setStackInSlot(0, ItemStack.EMPTY);
         var level = helper.getLevel();
         var carrier = net.neoforged.neoforge.common.util.FakePlayerFactory.get(level,
                 new com.mojang.authlib.GameProfile(owner, "Drone-Test"));

@@ -112,6 +112,11 @@ public final class ArrayTest {
                             "Nested insertion must see the pending removal");
                 }
                 helper.assertTrue(port.getAmountAsLong(0) == 2, "Aborting the inner transfer changed the outer one");
+                try (var nested = Transaction.open(tx)) {
+                    helper.assertTrue(port.insert(0, macerator, 1, nested) == 1, "Retry the inner transfer");
+                    nested.commit();
+                }
+                helper.assertTrue(port.getAmountAsLong(0) == 3, "The inner commit should be visible to the outer transfer");
             }
             helper.assertTrue(port.getAmountAsLong(0) == 4 && array.getParallelLimit() == 4,
                     "Rolled-back removal lost machines");

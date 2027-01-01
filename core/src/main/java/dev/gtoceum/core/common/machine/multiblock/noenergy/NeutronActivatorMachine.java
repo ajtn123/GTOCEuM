@@ -40,6 +40,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.transfer.transaction.RootCommitJournal;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import brachy.modularui.api.drawable.Text;
 import brachy.modularui.api.widget.IWidget;
@@ -194,6 +196,7 @@ public class NeutronActivatorMachine extends WorkableMultiblockMachine implement
     private void absorptionUpdate() {
         if (absorbing || eV <= 0) return;
         absorbing = true;
+        int before = eV;
         try {
             for (ItemBusPartMachine bus : busMachines) {
                 var storage = bus.getInventory().storage;
@@ -201,12 +204,21 @@ public class NeutronActivatorMachine extends WorkableMultiblockMachine implement
                     ItemStack stack = storage.getStackInSlot(i);
                     if (stack.isEmpty() || !isModerator(stack.getItem())) continue;
                     int consume = (int) Math.clamp(eV / MODERATOR_EV, 1L, stack.getCount());
-                    storage.extractItem(i, consume, false);
-                    eV = Math.max(eV - MODERATOR_EV * consume, 0);
+                    int used = storage.extractItem(i, consume, false).getCount();
+                    eV = Math.max(eV - MODERATOR_EV * used, 0);
                 }
             }
         } finally {
-            absorbing = false;
+            if (before != eV && Transaction.getLifecycle() == Transaction.Lifecycle.ROOT_CLOSING) {
+                // NeoForge queues the extraction's notifications behind this insertion callback. Release
+                // the guard after them so one delivery cannot consume the remaining energy a second time.
+                try (var tx = Transaction.openRoot()) {
+                    new RootCommitJournal(() -> absorbing = false).updateSnapshots(tx);
+                    tx.commit();
+                }
+            } else {
+                absorbing = false;
+            }
         }
     }
 

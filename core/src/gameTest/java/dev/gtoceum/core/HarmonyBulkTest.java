@@ -88,12 +88,12 @@ final class HarmonyBulkTest {
                 helper.assertTrue(!logic.checkMatchedRecipeAvailable(job) && tower.stored().equals(cost.subtract(rate)),
                         "A second lookup cannot bypass the tick budget");
                 for (int i = 0; i < feeds.length; i++)
-                    helper.assertTrue(slots[i].getFluidAmount() == feeds[i].amount(), "Premature gas debit " + i);
+                    helper.assertTrue(slots[i].getAmountAsLong(0) == feeds[i].amount(), "Premature gas debit " + i);
                 helper.runAfterDelay(1, () -> {
                     helper.assertTrue((logic.isWorking() || logic.checkMatchedRecipeAvailable(job)) && tower.stored().signum() == 0,
                             "The next transfer must start the simulation exactly once");
                     for (int i = 0; i < feeds.length; i++)
-                        helper.assertTrue(slots[i].getFluidAmount() == 0, "Unpaid fluid " + i);
+                        helper.assertTrue(slots[i].getAmountAsLong(0) == 0, "Unpaid fluid " + i);
                     helper.assertTrue(!input.getStackInSlot(1).isEmpty(), "Consumed survey record");
                     long start = System.nanoTime();
                     for (var stack : RecipeHelper.getOutputItems(job)) expected.merge(AEItemKey.of(stack), (long) stack.getCount(), Long::sum);

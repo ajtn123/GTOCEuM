@@ -116,9 +116,21 @@ Machine tooltips are written inside GTOCore's Java files. `port-machines` moves 
 | `@SaveToDisk` | `@SaveField` | [DataCenter](../core/src/main/java/dev/gtoceum/core/common/machine/multiblock/electric/research/DataCenter.java) |
 | `getPos()` | `getBlockPos()` | [DiskBay](../core/src/main/java/dev/gtoceum/core/ae/DiskBay.java) |
 | A part with an inventory | `ItemPartMachine` | [ItemPartMachine](../core/src/main/java/dev/gtoceum/core/api/machine/part/ItemPartMachine.java) |
+| An item or fluid port | NeoForge `ResourceHandler<ItemResource>` or `ResourceHandler<FluidResource>` | [Machine access hatch](../core/src/main/java/dev/gtoceum/core/common/machine/multiblock/part/MachineAccessInterfacePartMachine.java), [steam pump cover](../core/src/main/java/dev/gtoceum/core/common/cover/SteamPumpCover.java) |
 | A research requirement | `ResearchNode.require("id")` | [AssemblyLine](../core/src/main/java/dev/gtoceum/core/data/recipe/classified/AssemblyLine.java) |
 | An assembly line template | The node's condition. GregTech finds the recipe by its ID. | [ResearchTemplate](../core/src/main/java/dev/gtoceum/core/api/research/ResearchTemplate.java) |
 | The inputs of a machine | `getCapabilitiesFlat(…)` | [CrystalScanner](../core/src/main/java/dev/gtoceum/core/api/research/scanning/CrystalScanner.java) |
 | Taking from import hatches | `RecipeHelper.matchContents`, then `handleRecipeIO` with `IO.IN`. Draining from outside fails on input tanks. | [DataCenter](../core/src/main/java/dev/gtoceum/core/common/machine/multiblock/electric/research/DataCenter.java) |
 
 Keep a recipe's time, EU/t, chances, conditions and outputs. Look up registry entries only when they are ready. Add a [GameTest](../core/src/gameTest/java/dev/gtoceum/core/) for new behavior.
+
+### Moving items and fluids
+
+Pass the caller’s transaction through every step of a transfer. A simulation closes its transaction without committing.
+For a fixed batch, commit only when both ends accepted the full amount. If multiple ports share a stack, keep the
+journal on its owner and notify the machine on the outer commit. [ArrayTest](../core/src/gameTest/java/dev/gtoceum/core/ArrayTest.java)
+checks that cancelling the outer transaction also undoes a committed inner change.
+
+Use the sided block capability for automation. For ModularUI, give the slot its writable storage or an explicit
+`IndexModifier` for menu updates. [ItemPartMachine](../core/src/main/java/dev/gtoceum/core/api/machine/part/ItemPartMachine.java)
+uses the underlying inventory so players can take ingredients back from an input port.

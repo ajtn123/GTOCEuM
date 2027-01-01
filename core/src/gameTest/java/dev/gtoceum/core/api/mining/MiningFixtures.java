@@ -13,6 +13,8 @@ import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import java.util.UUID;
 
@@ -83,12 +85,27 @@ public final class MiningFixtures {
                 "A survey must count live blocks without mining them");
         helper.assertTrue(site.work.start(), "Survey must return to an unapproved plan");
         var output = logic.getCachedItemHandler();
-        for (int i = 0; i < output.getSlots(); i++) output.setStackInSlot(i, new ItemStack(Items.DIRT, 64));
+        var dirt = ItemResource.of(Items.DIRT);
+        try (var tx = Transaction.openRoot()) {
+            // Empty the previous shaft's drops before filling the same miner for the pit test.
+            for (int slot = 0; slot < output.size(); slot++) {
+                int count = output.getAmountAsInt(slot);
+                if (count > 0) helper.assertValueEqual(output.extract(slot, output.getResource(slot), count, tx),
+                        count, "Collect the previous shaft's output");
+            }
+            helper.assertValueEqual(output.insert(dirt, Integer.MAX_VALUE, tx), 64 * output.size(),
+                    "Fill every output slot before the storage test");
+            tx.commit();
+        }
         logic.serverTick();
         helper.assertTrue(level.getBlockState(top).is(Blocks.STONE) && site.work.cuts.remaining() == 0 &&
                         site.reason.equals("storage"),
                 "Full storage must not remove any block");
-        for (int i = 0; i < output.getSlots(); i++) output.setStackInSlot(i, ItemStack.EMPTY);
+        try (var tx = Transaction.openRoot()) {
+            helper.assertValueEqual(output.extract(dirt, Integer.MAX_VALUE, tx), 64 * output.size(),
+                    "Free the output slots after the blocked cut");
+            tx.commit();
+        }
         site.retry = 0;
         for (int i = 0; i < 8 && site.work.busy(); i++) logic.serverTick();
         helper.assertTrue(site.work.mined == 3 && site.work.ore == 1 && site.work.cuts.remaining() == 3 &&

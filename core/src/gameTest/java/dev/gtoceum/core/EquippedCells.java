@@ -2,12 +2,13 @@
 package dev.gtoceum.core;
 
 import appeng.integration.modules.curios.CuriosIntegration;
-import com.gregtechceu.gtceu.api.transfer.resource.ItemHandlerResourceHandler;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
+import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.CuriosCapability;
+import top.theillusivec4.curios.api.SlotContext;
 
 /** Only loaded in pack fixtures. Use the actual slot validators and live equipped stacks. */
 public final class EquippedCells {
@@ -28,11 +29,12 @@ public final class EquippedCells {
             inventory.loadDatapacks();
         var item = ItemResource.of(cell);
         for (var entry : inventory.getCurios().entrySet()) {
-            var slots = new ItemHandlerResourceHandler(entry.getValue().getStacks());
-            for (int i = 0; i < slots.size(); i++) {
-                if (!slots.getResource(i).isEmpty() || !slots.isValid(i, item)) continue;
+            for (int i = 0; i < entry.getValue().getSlots(); i++) {
+                var slot = new SlotContext(entry.getKey(), player, i, false, true);
+                var access = slot.getItemAccess();
+                if (access == null || !access.getResource().isEmpty() || !CuriosApi.isStackValid(slot, cell)) continue;
                 try (var tx = Transaction.openRoot()) {
-                    if (slots.insert(i, item, cell.getCount(), tx) != cell.getCount()) continue;
+                    if (access.insert(item, cell.getCount(), tx) != cell.getCount()) continue;
                     tx.commit();
                 }
                 var installed = CuriosIntegration.getStack(player, entry.getKey(), i);

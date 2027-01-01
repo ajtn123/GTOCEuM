@@ -10,7 +10,6 @@ import com.gregtechceu.gtceu.api.cover.CoverDefinition;
 import com.gregtechceu.gtceu.api.cover.CoverBehavior;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.TickableSubscription;
-import com.gregtechceu.gtceu.api.transfer.resource.FluidHandlerResourceHandler;
 import dev.gtoceum.core.common.machine.multiblock.generator.AirIntake;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -39,7 +38,7 @@ public final class AirVentCover extends CoverBehavior {
                 var air = AirIntake.air(level);
                 if (air == null) return;
                 // Access the host directly so this face never queries its own cover.
-                var tank = FluidHandlerResourceHandler.of(coverHolder.getFluidHandlerCap(attachedSide, false));
+                var tank = coverHolder.getFluidHandlerCap(attachedSide, false);
                 if (tank == null) return;
                 try (var tx = Transaction.openRoot()) {
                     tank.insert(FluidResource.of(air), 200, tx);

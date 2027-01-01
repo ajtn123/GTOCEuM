@@ -15,7 +15,18 @@
 | Recipes | The mixin hooks `ReloadableServerResources.loadResources`, because clients have no recipes. |
 | JEI | A slot that JEI does not know draws its first item itself. Without this, the parts list of multiblocks is empty. |
 
-Fluid slots still use NeoForge's old fluid interfaces, because a change would break ModularUI's API.
+## Item and fluid slots
+
+Slots use NeoForge's `ResourceHandler<ItemResource>` and `ResourceHandler<FluidResource>`.
+For direct menu updates, pass a `StacksResourceHandler`, a [SlotStorage](../../mods/modularui/src/main/java/brachy/modularui/utils/handlers/SlotStorage.java)
+or an explicit `IndexModifier`. When a menu changes the stack returned by `ModularSlot.getItem()`,
+call `setChanged()` to write the copy back.
+
+[FluidSlotSyncHandler](../../mods/modularui/src/main/java/brachy/modularui/value/sync/FluidSlotSyncHandler.java)
+restricts each slot to its tank index. The server moves the cursor's container contents and the fluid in one
+transaction per container. Only a phantom filter can accept a fluid selection directly from the client.
+
+## Build
 
 EMI, REI, Embeddium and Sodium support are excluded from the build. To bring one back, add its library to `dependencies.gradle`.
 

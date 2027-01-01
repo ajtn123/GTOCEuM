@@ -4,7 +4,6 @@ package dev.gtoceum.core;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableFluidTank;
-import com.gregtechceu.gtceu.api.transfer.resource.FluidHandlerResourceHandler;
 import com.gregtechceu.gtceu.api.recipe.RecipeCondition;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
@@ -136,7 +135,7 @@ final class IndustrialMachineTest {
         var feed = tower.getParts().stream().filter(FluidHatchPartMachine.class::isInstance)
                 .map(FluidHatchPartMachine.class::cast).filter(p -> p.tank.getHandlerIO() == IO.IN)
                 .findFirst().orElseThrow().tank;
-        var outlet = FluidHandlerResourceHandler.of(tower.getFirstValid());
+        var outlet = tower.getFirstValid();
         helper.assertTrue(contacts.size() == 2 && outlet != null, "Thermal tower needs two baths and a usable outlet");
         var hot = contacts.getFirst().tank;
         var cold = contacts.getLast().tank;

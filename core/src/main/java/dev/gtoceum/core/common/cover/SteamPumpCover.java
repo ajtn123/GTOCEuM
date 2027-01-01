@@ -7,11 +7,12 @@ package dev.gtoceum.core.common.cover;
 
 import com.gregtechceu.gtceu.api.capability.ICoverable;
 import com.gregtechceu.gtceu.api.cover.CoverDefinition;
-import com.gregtechceu.gtceu.api.transfer.fluid.IFluidHandlerModifiable;
 import com.gregtechceu.gtceu.common.cover.PumpCover;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.utils.GTTransferUtils;
 import net.minecraft.core.Direction;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
 
 public final class SteamPumpCover extends PumpCover {
     public SteamPumpCover(CoverDefinition definition, ICoverable host, Direction side) {
@@ -19,7 +20,8 @@ public final class SteamPumpCover extends PumpCover {
     }
 
     @Override
-    protected int transferAny(IFluidHandlerModifiable source, IFluidHandlerModifiable destination, int limit) {
+    protected int transferAny(ResourceHandler<FluidResource> source, ResourceHandler<FluidResource> destination,
+                              int limit) {
         var steam = GTMaterials.Steam.getFluid();
         return GTTransferUtils.transferFluidsFiltered(source, destination,
                 stack -> stack.is(steam) && filterHandler.test(stack), limit);
