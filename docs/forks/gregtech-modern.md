@@ -83,7 +83,7 @@ Left out: the KubeJS events and bindings, the EMI fix, Russian texts, the new la
 - **Dual hatches** keep their color when a screwdriver turns them, and a spray can stops at a different machine.
 - **Energy totals** stop at the largest 64-bit number. A buffer of huge batteries charges until each is full.
 - **Network switches** ask again after an empty request, because another consumer can find new computation later in the same tick. `gto_optical_grid` covers this.
-- **Hooks for core:** tick rates in mana with `MANAt`, other steams in steam multiblocks (`createSteamEnergy`), miners for other targets than ore (`IMiner`), JEI catalysts per recipe category, `getDisplayEUt()` for Jade, a third tank in the mixer and a second fluid in the chemical bath.
+- **Hooks for core:** tick rates in mana with `MANAt`, other steams in steam multiblocks (`createSteamEnergy`), miners for other targets than ore (`IMiner`), JEI catalysts per recipe category, `getDisplayEUt()` for Jade, a third tank in the mixer, a second fluid in the chemical bath, and parts that clean their machine beside a cleanroom around it (`setPartProvider`).
 - **Art:** [`tools/gto-sprites.mjs`](../../mods/gregtech-modern/tools/gto-sprites.mjs) draws the textures of the added items and buttons. `MachineLight` draws [glowing effects](../pack/rendering.md#shader-compatibility) with and without shaders.
 
 ## Not taken from GTO

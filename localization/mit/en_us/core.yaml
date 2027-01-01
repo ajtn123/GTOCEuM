@@ -236,7 +236,7 @@ gtoceum_core:
     ambient: Ambient
     temperature: "Temperature: %s K"
     temperature_limit: "Temperature: %s / %s K"
-    coil: "Coil Heat Capacity: %s K"
+    coil: "Heat Capacity: %s K"
     amplifier: "Power Amplifier: %sx"
     accelerator: "Base Recipe Duration: %s%%"
     grid: "ME network · Nodes: %s · Energy Storage Arrays: %s"

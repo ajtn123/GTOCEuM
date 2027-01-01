@@ -22,7 +22,7 @@ GTOLib is private, and GregTech Modern 8 lacks the structure API of GTOCore's Gr
 ## Speed and parallels
 
 - **Parallel Hatch:** large electric machines run as many recipes as the hatch allows. Core adds the hatches from UHV to MAX.
-- **Coils:** parallels double for every 900 K. Machines that check the temperature refuse hotter recipes. If their tooltip says so, each voltage tier above MV adds 100 K.
+- **Coils:** parallels double for every 900 K. Machines refuse recipes hotter than they are. If their tooltip says so, each voltage tier above MV adds 100 K. Three take any temperature, as in GTOCore: Crystal Builder, Chemical Vapor Deposition and Integrated Vapor Deposition System. Test: `gto_machine_heat`.
 - **Glass and casings:** a glass-tiered machine runs 4^(glass tier) recipes. The lowest tier in the structure counts, because GregTech Modern 8 does not report mixed tiers. A recipe that needs a higher tier says so.
 - **Several recipes at once:** cross-recipe machines take a Thread Hatch. Each job picks its own inputs, mode and recipe.
 - **Repairs:** electric and coil machines keep paid work while the structure is repaired and go on with the same output. Stopping or removing the controller ends the work.
@@ -36,6 +36,7 @@ GTOLib is private, and GregTech Modern 8 lacks the structure API of GTOCore's Gr
 | Chemical plant, polymerization reactor | 5% less time and EU/t per coil tier above Cupronickel |
 | Physical vapor deposition | Time falls with the square root of the glass tier |
 | Chemical vapor deposition | Time falls with coil temperature, down to 20% |
+| Giant sintering array | Time × ln 900 ÷ ln (coil temperature): 91% at 1,800 K, 59% at 96,000 K |
 | Thermo press, plasma condenser | Time ×0.9 per hermetic tier, or ÷1.1 per glass tier |
 | Engraving laser plant | Parallel Hatches, and welding five times as fast. Precision engraving runs once at a time. |
 | Vacuum drying furnace | Blast furnace heat bonuses while vacuum drying |
@@ -47,6 +48,8 @@ GTOLib is private, and GregTech Modern 8 lacks the structure API of GTOCore's Gr
 
 Levels 1 and 2 are GregTech's cleanroom and sterile cleanroom. Level 3, the law cleanroom, is a GregTech cleanroom with law filter casings. Each level includes the lower ones. The sterile and law cleaning maintenance hatches give theirs to one multiblock.
 
+For cleanroom recipes, the processing plant needs a cleanroom around it. It does not form with a cleaning maintenance hatch. In GTOCore it forms, but the hatch has no effect. Cleanrooms refuse the cleaning maintenance hatches and accept the environment control hatch. Test: `gto_plant_cleanroom`.
+
 ## Vacuum and gravity
 
 - **Vacuum tiers** come from a part of the multiblock or a machine beside it. Electric pumps reach their tier plus one while they work. Steam pumps reach tier 1 after a minute, or 30 seconds at high pressure, which reaches tier 2 after another. The Vacuum Maintenance Hatch gives tier 4.
@@ -54,7 +57,7 @@ Levels 1 and 2 are GregTech's cleanroom and sterile cleanroom. Level 3, the law 
 - [Orbits and stations](space.md) can satisfy both.
 - Sneak-use an open vacuum tube on a running pump to seal it.
 
-**Maintenance hatches.** The load regulating ones change the recipe duration by a factor of 0.8 to 1.2, after overclocking. The environment control hatch has slots for a heater (273 to 4,800 K), a gravity or vacuum hatch and a cleaning hatch. Without a heater it takes heat in through its front.
+**Maintenance hatches.** The load regulating ones change the recipe duration by a factor of 0.8 to 1.2, after overclocking. The environment control hatch has slots for a heater (273 to 4,800 K), a gravity hatch, a vacuum hatch and a cleaning hatch. The cleaning hatch has no effect in a processing plant. Without a heater it takes heat in through its front.
 
 ## Early industry
 

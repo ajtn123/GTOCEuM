@@ -19,8 +19,10 @@ import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.api.research.ResearchNode;
 import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
 import dev.gtoceum.core.api.registry.MachineRegisterUtils;
+import dev.gtoceum.core.api.tooltip.Tips;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.ItemLike;
 
 import static com.gregtechceu.gtceu.api.machine.multiblock.PartAbility.*;
@@ -103,6 +105,7 @@ public final class SpaceInfrastructure {
         var builder = smelting ? MachineRegisterUtils.multiblock(id, null, OrbitalSmelter::new)
                 : MachineRegisterUtils.multiblock(id, null, OrbitalMachine::new);
         if (id.equals("space_3d_printer")) builder.tips(GTOMachineTooltipsA.space3DPrinterTooltips);
+        if (smelting) builder.tips(Tips.bonus(Component.translatable("gtceu.machine.electric_blast_furnace.tooltip.2")));
         return builder
                 .nonYAxisRotation().recipeTypes(types).block(GTOBlocks.SPACE_STATION_CONTROL_CASING)
                 .structure(definition -> {

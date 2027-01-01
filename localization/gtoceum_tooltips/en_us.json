@@ -621,7 +621,7 @@
   "gtoceum_tooltips.primitive_distillation_tower.6": "Heat Management",
   "gtoceum_tooltips.primitive_distillation_tower.7": "Needs more than 400 K to run recipes",
   "gtoceum_tooltips.processing_plant.1": "The tier of the small machine must match the energy hatch. §bTwo energy hatches§r raise it by one.",
-  "gtoceum_tooltips.processing_plant.2": "Only a cleanroom gives it a clean environment, not a Cleaning Maintenance Hatch",
+  "gtoceum_tooltips.processing_plant.2": "Does not form with a cleaning maintenance hatch of any kind. Only a cleanroom gives it a clean environment.",
   "gtoceum_tooltips.processing_plant.3": "Recipe Tier",
   "gtoceum_tooltips.processing_plant.4": "Recipe tier = the lower one of the small machine and the whole structure",
   "gtoceum_tooltips.processing_plant.5": "Doubles the parallels",

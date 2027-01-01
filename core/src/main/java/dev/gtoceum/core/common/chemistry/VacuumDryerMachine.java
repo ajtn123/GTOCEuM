@@ -35,6 +35,7 @@ public final class VacuumDryerMachine extends CoilCrossRecipeMultiblockMachine {
 
     public VacuumDryerMachine(BlockEntityCreationInfo info) {
         super(info, new DryerLogic(), machine -> ((VacuumDryerMachine) machine).parallelLimit());
+        checkTemperature(true);
     }
 
     public DryingChamber equipment() {
@@ -45,8 +46,9 @@ public final class VacuumDryerMachine extends CoilCrossRecipeMultiblockMachine {
         return getRecipeType() == GTORecipeTypes.DEHYDRATOR_RECIPES.get() ? Mode.DEHYDRATION : Mode.VACUUM;
     }
 
+    /** The voltage bonus lets the dryer run hotter recipes. Only its coils raise the parallels, as in GTOCore. */
     private long parallelLimit() {
-        return chamber.parallels(selected(), getCoilParallel());
+        return chamber.parallels(selected(), coilParallel(getCoilType().getCoilTemperature()));
     }
 
     @Override

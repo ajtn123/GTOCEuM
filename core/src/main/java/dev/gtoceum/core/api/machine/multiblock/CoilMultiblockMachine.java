@@ -76,13 +76,19 @@ public class CoilMultiblockMachine extends CoilWorkableElectricMultiblockMachine
     }
 
     /**
-     * Makes the machine refuse recipes hotter than its temperature, as GTOLib's checked temperature machines do, and
-     * with the voltage bonus, adds GregTech's 100 K for each voltage tier above MV to its temperature.
+     * Sets GTOLib's two heat switches, whose meaning follows from the machines that GTOCore sets them on. The voltage
+     * bonus adds GregTech's 100 K for each voltage tier above MV to the machine's temperature. The check refuses
+     * recipes hotter than that temperature.
      */
-    public CoilMultiblockMachine checkTemperature(boolean voltageBonus) {
-        this.checkTemperature = true;
+    public CoilMultiblockMachine heat(boolean voltageBonus, boolean checkTemperature) {
         this.voltageBonus = voltageBonus;
+        this.checkTemperature = checkTemperature;
         return this;
+    }
+
+    /** Refuses recipes hotter than the machine, with or without the voltage bonus. */
+    public CoilMultiblockMachine checkTemperature(boolean voltageBonus) {
+        return heat(voltageBonus, true);
     }
 
     /** The machine's temperature: its coils', plus 100 K per voltage tier above MV with the voltage bonus. */
@@ -103,14 +109,16 @@ public class CoilMultiblockMachine extends CoilWorkableElectricMultiblockMachine
 
     /** GTOCore's coil parallel: it doubles for every 900 K of the machine's temperature. */
     public long getCoilParallel() {
-        return 1L << Math.clamp(getTemperature() / 900, 0, 62);
+        return coilParallel(getTemperature());
     }
 
-    /**
-     * A coil machine running one recipe at a time. GTOLib's two flags are not known from GTOCore's usage and are
-     * ignored.
-     */
-    public static MachineInstanceFactory<CoilMultiblockMachine> createCoilMachine(boolean first, boolean second) {
-        return CoilMultiblockMachine::new;
+    protected static long coilParallel(int temperature) {
+        return 1L << Math.clamp(temperature / 900, 0, 62);
+    }
+
+    /** A coil machine running one recipe at a time. */
+    public static MachineInstanceFactory<CoilMultiblockMachine> createCoilMachine(boolean voltageBonus,
+                                                                                  boolean checkTemperature) {
+        return info -> new CoilMultiblockMachine(info).heat(voltageBonus, checkTemperature);
     }
 }

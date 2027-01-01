@@ -79,24 +79,21 @@ public class CoilCrossRecipeMultiblockMachine extends CoilMultiblockMachine {
      */
     public static MachineInstanceFactory<CoilCrossRecipeMultiblockMachine> createCheckedTemperatureParallel(
             boolean voltageBonus) {
+        return createParallel(voltageBonus, true, CoilMultiblockMachine::getCoilParallel);
+    }
+
+    /** A machine whose parallel limit is its Parallel Hatch's, refusing recipes hotter than it. */
+    public static MachineInstanceFactory<CoilCrossRecipeMultiblockMachine> createHatchParallel(boolean voltageBonus) {
+        return createParallel(voltageBonus, true, CoilMultiblockMachine::getHatchParallel);
+    }
+
+    /** A machine whose parallel limit the function gives. */
+    public static MachineInstanceFactory<CoilCrossRecipeMultiblockMachine> createParallel(
+            boolean voltageBonus, boolean checkTemperature, ToLongFunction<? super CoilMultiblockMachine> parallelLimit) {
         return info -> {
-            var machine = new CoilCrossRecipeMultiblockMachine(info, CoilMultiblockMachine::getCoilParallel);
-            machine.checkTemperature(voltageBonus);
+            var machine = new CoilCrossRecipeMultiblockMachine(info, parallelLimit);
+            machine.heat(voltageBonus, checkTemperature);
             return machine;
         };
-    }
-
-    /** A machine whose parallel limit is its Parallel Hatch's. GTOLib's flag is not known and is ignored. */
-    public static MachineInstanceFactory<CoilCrossRecipeMultiblockMachine> createHatchParallel(boolean flag) {
-        return info -> new CoilCrossRecipeMultiblockMachine(info, CoilMultiblockMachine::getHatchParallel);
-    }
-
-    /**
-     * A machine whose parallel limit the function gives. GTOLib's two flags are not known from GTOCore's usage and
-     * are ignored.
-     */
-    public static MachineInstanceFactory<CoilCrossRecipeMultiblockMachine> createParallel(
-            boolean first, boolean second, ToLongFunction<? super CoilMultiblockMachine> parallelLimit) {
-        return info -> new CoilCrossRecipeMultiblockMachine(info, parallelLimit);
     }
 }

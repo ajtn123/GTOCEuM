@@ -536,6 +536,7 @@ public final class MultiBlockH {
             .tips(GTOMachineStories.GiantSinteringArrayTooltips)
             .glassParallelTooltips()
             .laserTooltips()
+            .recipeModifier(ProductionModifiers.SINTERING)
             .recipeTypes(GTORecipeTypes.SINTERING_FURNACE_RECIPES)
             .block(GTOBlocks.NAQUADAH_ALLOY_CASING)
             .structure(definition -> Structure
@@ -668,8 +669,9 @@ public final class MultiBlockH {
             .register();
 
     // 纺丝机
-    public static final MachineEntry<MultiblockMachineDefinition> FIBER_EXTRUDER = multiblock("fiber_extruder", "纺丝机", CoilCustomParallelMultiblockMachine.createParallelCoil(m -> 1L << (long) (m.getTemperature() / 900.0D), true, true))
+    public static final MachineEntry<MultiblockMachineDefinition> FIBER_EXTRUDER = multiblock("fiber_extruder", "纺丝机", CoilCustomParallelMultiblockMachine.createParallelCoil(CoilMultiblockMachine::getCoilParallel, true, true))
             .nonYAxisRotation()
+            .tips(Tips.bonus(Component.translatable("gtceu.machine.electric_blast_furnace.tooltip.2")))
             .coilParallelTooltips()
             .tips(GTOMachineStories.FiberExtruderTooltips)
             .recipeTypes(GTORecipeTypes.FIBER_EXTRUSION_RECIPES)

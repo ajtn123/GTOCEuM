@@ -255,6 +255,7 @@ public final class MultiBlockD {
 
     public static final MachineEntry<MultiblockMachineDefinition> BLAZE_BLAST_FURNACE = multiblock("blaze_blast_furnace", "烈焰高炉", BlazeBlastFurnaceMachine::new)
             .allRotation()
+            .tips(Tips.bonus(Component.translatable("gtceu.machine.electric_blast_furnace.tooltip.2")))
             .recipeTypes(GTRecipeTypes.BLAST_RECIPES)
             .durationMultiplierTooltips(0.5)
             .tips(GTOMachineStories.BlazeBlastFurnaceTooltips)
@@ -444,7 +445,7 @@ public final class MultiBlockD {
                                     .or(abilities(IMPORT_FLUIDS))
                                     .or(abilities(EXPORT_FLUIDS))
                                     .or(abilities(INPUT_ENERGY).setMaxGlobalLimited(4).setPreviewCount(1))
-                                    .or(abilities(MAINTENANCE).setExactLimit(1)))
+                                    .or(ProcessingPlantMachine.maintenance().setExactLimit(1)))
                             .where('c', GTOPredicates.integralFramework())
                             .where('A', blocks(GTOBlocks.MULTI_FUNCTIONAL_CASING.get())
                                     .or(GTOPredicates.autoIOAbilities(definition.getRecipeTypes()))

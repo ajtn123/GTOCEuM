@@ -52,6 +52,11 @@ def definition(text, field, edit):
     return text[:start] + edit(text[start:end]) + text[end:]
 
 
+# Some machines have the voltage bonus to their temperature, but GTOCore's tooltips do not say so.
+HEAT_TIP = ('.tips(Tips.bonus(Component.translatable("gtceu.machine.electric_blast_furnace.tooltip.2")))\n'
+            '            ')
+
+
 def in_definition(text, field, replacements):
     return definition(text, field, lambda body: replace(body, replacements))
 
@@ -400,6 +405,10 @@ def multiblock_c(text):
 @adapted('machines/MultiBlockD.java')
 def multiblock_d(text):
     text = recovery(text, 'ISA_MILL', 'MufflerRecovery::first')
+    text = in_definition(text, 'BLAZE_BLAST_FURNACE', {'.recipeTypes(': HEAT_TIP + '.recipeTypes('})
+    # GTOCore's plant forms with a cleaning hatch and then ignores it. Here it does not form, so the player sees why.
+    text = in_definition(text, 'PROCESSING_PLANT', {
+        'abilities(MAINTENANCE)': 'ProcessingPlantMachine.maintenance()'})
     text = recovery(text, 'COLD_ICE_FREEZER', '(m, r) -> ChemicalHelper.get(TagPrefix.dust, GTMaterials.Ice)')
     text = replace(optional_blocks(text, 'FARMLAND', 'farmersdelight:rich_soil'), {
         '.or(Predicates.abilities(': '.or(abilities(',
@@ -494,6 +503,13 @@ def multiblock_g(text):
 @adapted('machines/MultiBlockH.java')
 def multiblock_h(text):
     text = modifiers(text, THERMO_PRESS='.parallelizableOverclock().recipeModifier(ProductionModifiers.PRESS)')
+    # Its tooltip promises this bonus, but its definition does not name it.
+    text = in_definition(text, 'GIANT_SINTERING_ARRAY', {
+        '.laserTooltips()': '.laserTooltips()\n            .recipeModifier(ProductionModifiers.SINTERING)'})
+    # From 57600 K on, its own formula starts again at one parallel.
+    text = in_definition(text, 'FIBER_EXTRUDER', {
+        'm -> 1L << (long) (m.getTemperature() / 900.0D)': 'CoilMultiblockMachine::getCoilParallel',
+        '.coilParallelTooltips()': HEAT_TIP + '.coilParallelTooltips()'})
     metals = {'gtceu:magnetic_neodymium_block': 'GTMaterials.NeodymiumMagnetic',
               'gtceu:magnetic_samarium_block': 'GTMaterials.SamariumMagnetic',
               'gtocore:energetic_netherite_block': 'GTOMaterials.EnergeticNetherite'}

@@ -406,7 +406,11 @@ def wood_recipes(text):
 
 @before('generated/GlassRecipe.java')
 def glass_recipe(text):
-    return replace(text, {'BlockEntry<Block> block': 'BlockEntry<? extends Block> block'})
+    return replace(text, {
+        'BlockEntry<Block> block': 'BlockEntry<? extends Block> block',
+        # Melting quark glass would take 106800 K. The hottest coils reach 96000 K.
+        'Math.max(800, (int) (material.getBlastTemperature() * 0.6))':
+            'Math.clamp((int) (material.getBlastTemperature() * 0.6), 800, 96000)'})
 
 
 @before('classified/FluidSolidfication.java')

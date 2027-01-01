@@ -612,7 +612,7 @@ gtoceum_tooltips:
     8:
   processing_plant:
     1: The tier of the small machine must match the energy hatch. §bTwo energy hatches§r raise it by one.
-    2: Only a cleanroom gives it a clean environment, not a Cleaning Maintenance Hatch
+    2: Does not form with a cleaning maintenance hatch of any kind. Only a cleanroom gives it a clean environment.
     4: Recipe tier = the lower one of the small machine and the whole structure
     5: Doubles the parallels
   radiation_hatch:

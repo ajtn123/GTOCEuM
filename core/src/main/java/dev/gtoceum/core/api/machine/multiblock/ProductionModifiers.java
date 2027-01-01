@@ -37,6 +37,14 @@ public final class ProductionModifiers {
         return Math.max(0.2, 0.8 * Math.pow(0.4, (temperature - 5400) / 9000.0));
     }
 
+    /** The Giant Sintering Array runs faster with hotter coils. Its voltage bonus does not count here. */
+    public static final RecipeModifier SINTERING = (machine, recipe) ->
+            duration(recipe, sinteringDuration(((CoilMultiblockMachine) machine).getCoilType().getCoilTemperature()));
+
+    public static double sinteringDuration(int coilTemperature) {
+        return Math.log(900) / Math.log(coilTemperature);
+    }
+
     public static RecipeModifier coilDiscount(double minimum) {
         return (machine, recipe) -> {
             double factor = Math.max(minimum, 1 - 0.05 * ((CoilMultiblockMachine) machine).getCoilTier());

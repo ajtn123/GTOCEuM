@@ -674,7 +674,7 @@ public final class FactoryLines {
         for (var coil : sockets(dryer, "vacuum_drying_furnace", '~', 'B'))
             level.setBlockAndUpdate(coil, GTBlocks.COIL_HSSG.get().defaultBlockState());
         dryer.checkAndFormStructure();
-        if (!dryer.isFormed() || dryer.getTemperature() != 5400)
+        if (!dryer.isFormed() || dryer.getTemperature() != 5700) // 5400 K coils and 300 K for IV
             throw new IllegalStateException("Dryer coil installation " + dryer.getDefaultPatternState().getErrors());
         return dryer;
     }

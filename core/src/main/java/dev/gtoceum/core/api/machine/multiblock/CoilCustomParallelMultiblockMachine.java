@@ -21,13 +21,12 @@ public class CoilCustomParallelMultiblockMachine extends CoilMultiblockMachine {
     }
 
     public static MachineInstanceFactory<CoilCustomParallelMultiblockMachine> createParallelCoil(
-            ToLongFunction<? super CoilMultiblockMachine> parallelLimit) {
-        return info -> new CoilCustomParallelMultiblockMachine(info, parallelLimit);
-    }
-
-    /** GTOLib's two flags are not known from GTOCore's usage and are ignored. */
-    public static MachineInstanceFactory<CoilCustomParallelMultiblockMachine> createParallelCoil(
-            ToLongFunction<? super CoilMultiblockMachine> parallelLimit, boolean first, boolean second) {
-        return createParallelCoil(parallelLimit);
+            ToLongFunction<? super CoilMultiblockMachine> parallelLimit, boolean voltageBonus,
+            boolean checkTemperature) {
+        return info -> {
+            var machine = new CoilCustomParallelMultiblockMachine(info, parallelLimit);
+            machine.heat(voltageBonus, checkTemperature);
+            return machine;
+        };
     }
 }

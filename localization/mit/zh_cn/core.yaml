@@ -236,7 +236,7 @@ gtoceum_core:
     ambient: 环境真空
     temperature: 温度：%s K
     temperature_limit: 温度：%s / %s K
-    coil: 线圈热容：%s K
+    coil: 热容：%s K
     amplifier: 功率放大器：%sx
     accelerator: 基础配方耗时：%s%%
     grid: ME 网络 · 节点：%s · 能源存储阵列：%s

@@ -1823,11 +1823,9 @@ public final class MachinePortTest {
                 MultiBlockA.VACUUM_DRYING_FURNACE.get());
         helper.assertTrue(furnace.isFormed(), "The Vacuum Drying Furnace must form from its previewed blocks");
         int coil = furnace.getCoilType().getCoilTemperature();
-        helper.assertTrue(furnace.getTemperature() == coil, "Without the voltage bonus the temperature is the coils'");
-        helper.assertTrue(furnace.getCoilParallel() == 1L << (coil / 900), "The coil parallel doubles every 900 K");
-        GTRecipe hot = com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder.ofRaw()
-                .blastFurnaceTemp(coil + 1).duration(20).build();
-        helper.assertTrue(furnace.rejectRecipe(hot) == null, "Drying heat is checked by the recipe modifier");
+        int bonus = 100 * Math.max(0, furnace.getTier() - GTValues.MV);
+        helper.assertTrue(furnace.getTemperature() == coil + bonus,
+                "The voltage bonus adds 100 K per tier above MV, read " + furnace.getTemperature());
         var tooHot = GTORecipeTypes.VACUUM_DRYING_RECIPES.get().recipeBuilder(GtoceumCore.id("hot_drying"))
                 .blastFurnaceTemp(coil + 10000).duration(20).EUt(8).build();
         helper.assertTrue(ProductionModifiers.DRYER.applyModifier(furnace, tooHot) == null,
@@ -1845,14 +1843,16 @@ public final class MachinePortTest {
                 && Math.abs(ProductionModifiers.depositionDuration(14400) - 0.32) < 1e-8
                 && ProductionModifiers.depositionDuration(23400) == 0.2, "CVD heat scaling and floor");
         furnace.checkTemperature(false);
+        helper.assertTrue(furnace.getTemperature() == coil, "Without the voltage bonus the temperature is the coils'");
+        helper.assertTrue(furnace.getCoilParallel() == 1L << (coil / 900), "The coil parallel doubles every 900 K");
+        GTRecipe hot = com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder.ofRaw()
+                .blastFurnaceTemp(coil + 1).duration(20).build();
         helper.assertTrue(furnace.rejectRecipe(hot) != null, "A checked machine refuses a recipe hotter than its coils");
         GTRecipe warm = com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder.ofRaw()
                 .blastFurnaceTemp(coil).duration(20).build();
         helper.assertTrue(furnace.rejectRecipe(warm) == null, "A checked machine runs a recipe at its temperature");
-        furnace.checkTemperature(true);
-        int bonus = 100 * Math.max(0, furnace.getTier() - GTValues.MV);
-        helper.assertTrue(furnace.getTemperature() == coil + bonus,
-                "The voltage bonus adds 100 K per tier above MV, read " + furnace.getTemperature());
+        furnace.heat(true, false);
+        helper.assertTrue(furnace.rejectRecipe(hot) == null, "An unchecked machine runs a recipe of any temperature");
     }
 
     private static void checkResearch(GameTestHelper helper) {

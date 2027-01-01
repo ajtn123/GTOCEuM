@@ -122,7 +122,8 @@ public final class MagicMultiblocks {
                     .tips(Component.translatable("gtoceum_core.machine.mana_alloy_blast_smelter.tooltip.0"),
                             Component.translatable("gtoceum_core.machine.mana_alloy_blast_smelter.tooltip.1"),
                             Component.translatable("gtoceum_core.machine.mana_alloy_blast_smelter.tooltip.2"),
-                            Component.translatable("gtoceum_core.machine.mana_alloy_blast_smelter.tooltip.3"))
+                            Component.translatable("gtoceum_core.machine.mana_alloy_blast_smelter.tooltip.3"),
+                            Component.translatable("gtceu.machine.electric_blast_furnace.tooltip.2"))
                     .recipeModifier(ProductionModifiers.HALF_DURATION)
                     .recipeTypes(GTORecipeTypes.ALLOY_BLAST_RECIPES)
                     .block(GTOBlocks.MANASTEEL_CASING)

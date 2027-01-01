@@ -339,7 +339,7 @@ The room converts the blocks below its controller each second. With a block bus 
 Use a stack of equal machines on a formed controller to install or swap it, or use the Machine Access Interface, which pipes can reach too. A running array locks its stack, and a broken controller drops it.
 
 - **Processing Array:** 16 single-block machines at IV, 64 at LuV. The lowest glass tier limits their tier. They set recipe type, voltage and parallels.
-- **Processing plant:** takes one machine of its tier. The extension raises the parallels from four to eight times the tier.
+- **Processing plant:** takes one machine of its tier. The extension raises the parallels from four to eight times the tier. Only a [cleanroom](machines.md#cleanrooms) around it gives it a clean environment.
 - **Generator Array:** four generators of one kind at 1.3 times their voltage. It throws side products away. Use an ME dynamo for wireless output.
 
 Tests: `gto_processing_array`, `gto_threaded_wiremill`.

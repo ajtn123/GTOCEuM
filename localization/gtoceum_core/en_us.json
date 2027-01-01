@@ -9733,7 +9733,7 @@
   "gtoceum_core.jade.ambient": "Ambient",
   "gtoceum_core.jade.amplifier": "Power Amplifier: %sx",
   "gtoceum_core.jade.block_properties": "Hardness: %s · Blast Resistance: %s",
-  "gtoceum_core.jade.coil": "Coil Heat Capacity: %s K",
+  "gtoceum_core.jade.coil": "Heat Capacity: %s K",
   "gtoceum_core.jade.flow": "Last 20 ticks · In: %s EU · Out: %s EU",
   "gtoceum_core.jade.grid": "ME network · Nodes: %s · Energy Storage Arrays: %s",
   "gtoceum_core.jade.mana_output": "Mana Output: %s/t",

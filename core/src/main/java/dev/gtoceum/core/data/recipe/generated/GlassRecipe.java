@@ -67,7 +67,7 @@ public final class GlassRecipe {
                 CoreRecipes.id("borosilicate_glass_" + material.getName()), 200, GTValues.VA[tier])
                 .feed(block.asItem())
                 .yieldFluid(fluidStack)
-                .kelvin(Math.max(800, (int) (material.getBlastTemperature() * 0.6)))
+                .kelvin(Math.clamp((int) (material.getBlastTemperature() * 0.6), 800, 96000))
                 .register(CoreRecipes.output());
     }
 }

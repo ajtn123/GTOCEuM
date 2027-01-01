@@ -84,7 +84,7 @@ Chemistry defines thirteen [flotation feeds](../mods/gregtech-chemistry/src/main
 Core adds [two later treatments](../core/src/main/java/dev/gtoceum/core/common/recipe/FlotationReagents.java)
 per feed when building the catalog, and provides the milled ore prefix during recipe registration.
 The [dryer](../core/src/main/java/dev/gtoceum/core/common/chemistry/VacuumDryerMachine.java)
-records the coil temperature and mode-specific fittings on each paid batch. Chemistry's
+records its temperature and mode-specific fittings on each paid batch. Chemistry's
 [equipment rules](../mods/gregtech-chemistry/src/main/java/cc/aoii/chemistry/machine/DryingChamber.java)
 check restored jobs against the current heat and vacuum supply.
 

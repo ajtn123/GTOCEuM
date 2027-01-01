@@ -23,14 +23,15 @@ public class CoilTieredCasingMultiblockMachine extends CoilMultiblockMachine imp
         this.tierCasings = new TierCasings(tierKeys);
     }
 
-    /**
-     * A machine whose parallel limit is 4 to the power of its glass tier. GTOLib's two flags are not known from
-     * GTOCore's usage and are ignored.
-     */
-    public static MachineInstanceFactory<CoilTieredCasingMultiblockMachine> createGlassTieredParallel(boolean first,
-                                                                                                      boolean second) {
-        return info -> new CoilTieredCasingMultiblockMachine(info, TierCasingCrossRecipeMultiblockMachine::glassParallel,
-                GTORecipeDataKeys.GLASS_TIER);
+    /** A machine whose parallel limit is 4 to the power of its glass tier. */
+    public static MachineInstanceFactory<CoilTieredCasingMultiblockMachine> createGlassTieredParallel(
+            boolean voltageBonus, boolean checkTemperature) {
+        return info -> {
+            var machine = new CoilTieredCasingMultiblockMachine(info,
+                    TierCasingCrossRecipeMultiblockMachine::glassParallel, GTORecipeDataKeys.GLASS_TIER);
+            machine.heat(voltageBonus, checkTemperature);
+            return machine;
+        };
     }
 
     @Override

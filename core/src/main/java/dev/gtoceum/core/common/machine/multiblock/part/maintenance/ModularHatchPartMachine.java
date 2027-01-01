@@ -36,9 +36,11 @@ import dev.gtoceum.core.api.machine.multiblock.SyncedText;
 import dev.gtoceum.core.api.machine.part.IVacuumPartMachine;
 import dev.gtoceum.core.api.space.SpaceEnvironment;
 import dev.gtoceum.core.common.data.GTOMachines;
+import dev.gtoceum.core.common.machine.multiblock.electric.processing.ProcessingPlantMachine;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.function.IntConsumer;
 import java.util.function.IntSupplier;
@@ -51,7 +53,8 @@ public final class ModularHatchPartMachine extends ACMHatchPartMachine implement
     private static final int AMBIENT = 293, MIN_TEMPERATURE = 273, MAX_TEMPERATURE = 4800, MAX_GRAVITY = 100;
     private static final int VACUUM_TIER = 4, HEAT_CAPACITY = 4;
 
-    private final CleanroomProviderTrait provider = attachTrait(new CleanroomProviderTrait(Set.of()));
+    /** Not attached to the hatch, because a cleanroom refuses machines that have this trait. */
+    private final CleanroomProviderTrait provider = new CleanroomProviderTrait(Set.of());
     @SaveField
     private final CustomItemStackHandler modules = new CustomItemStackHandler(MODULES.length) {
 
@@ -179,34 +182,28 @@ public final class ModularHatchPartMachine extends ACMHatchPartMachine implement
 
     // Cleanroom
 
-    private void connect(MultiblockControllerMachine controller) {
-        if (provider.isActive()) controller.getTraitOptional(CleanroomReceiverTrait.class)
-                .ifPresent(receiver -> receiver.setCleanroomProvider(provider));
-    }
-
-    private static void disconnect(MultiblockControllerMachine controller) {
-        controller.getTraitOptional(CleanroomReceiverTrait.class).ifPresent(CleanroomReceiverTrait::removeCleanroom);
+    /** The Processing Plant refuses cleaning hatches. It takes this one for its other modules. */
+    private static Optional<CleanroomReceiverTrait> receiver(MultiblockControllerMachine controller) {
+        return controller instanceof ProcessingPlantMachine ? Optional.empty() :
+                controller.getTraitOptional(CleanroomReceiverTrait.class);
     }
 
     private void updateCleanroom() {
-        boolean was = provider.isActive();
         var type = room(modules.getStackInSlot(FILTER));
         provider.setProvidedTypes(type == null ? Set.of() : Set.of(type));
         provider.setActive(type != null);
-        if (type != null) getControllers().forEach(this::connect);
-        else if (was) getControllers().forEach(ModularHatchPartMachine::disconnect);
     }
 
     @Override
     public void addedToController(MultiblockControllerMachine controller, String name) {
         super.addedToController(controller, name);
         updateCleanroom();
-        connect(controller);
+        receiver(controller).ifPresent(receiver -> receiver.setPartProvider(provider));
     }
 
     @Override
     public void removedFromController(MultiblockControllerMachine controller) {
-        if (provider.isActive()) disconnect(controller);
+        receiver(controller).ifPresent(receiver -> receiver.setPartProvider(null));
         super.removedFromController(controller);
     }
 
