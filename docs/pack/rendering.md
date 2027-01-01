@@ -2,6 +2,28 @@
 
 The pack uses normal Minecraft item models and animated atlas sprites. Shader packs are optional. Core draws its own textures while it is built and uses [none of GTO’s](../LICENSING.md#sources).
 
+## Connected textures
+
+The staged client includes [Fusion](../../pack/mods/fusion-connected-textures.pw.toml).
+On each resource reload, [ConnectedSprites](../../core/src/main/java/dev/gtoceum/core/client/ConnectedSprites.java)
+assembles two layouts from the active packs. Texture authors can keep the original sprite paths.
+
+- GregTech uses Fusion's `pieced` layout. Keep the single face and its `gtceu.connection_texture` metadata.
+  The companion image holds four tiles per frame in a 2×2 grid. The top row contains the interior and
+  vertical strip, the bottom row the horizontal strip and corners. Animated strips run downwards.
+  The neighbor must have the same apparent block state and a visible face. An opaque block hiding the
+  neighbor can therefore end the border even if it uses a different casing material.
+- AE2 uses the `simple` layout for the borders of both Quartz Glass and Vibrant Quartz Glass.
+  Keep all 15 `quartz_glass_frameXXXX` sprites at the same resolution. A fully surrounded face needs
+  no border. AE2 still chooses the random glass surface and suppresses faces between adjacent blocks.
+
+[The client renderer](../../core/src/main/java/dev/gtoceum/core/client/FusionFaces.java) feeds the final faces
+to Fusion, including casings that GregTech substitutes when a multiblock forms. Standalone runs without
+Fusion use the forks' own renderers. The conversion leaves Pastoral's OptiFine rules untouched.
+
+Run `runClient -Pgame_run_root=<staged pack directory> -Pverify_fusion=true` to check the live block atlas
+and model output without entering a world.
+
 ## Pastoral Compat
 
 [Pastoral Compat](../../resources/pastoral-compat/README.md) supplies modded ores, stonework, planetary surfaces, trees and crops. GregTech applies material tints to the ore masks. Stellaris titanium uses the active stone and deepslate textures behind the deposit. [Preview the textures](../../resources/pastoral-compat/preview.png).

@@ -1,5 +1,6 @@
 {
   "sources": [
+    { "type": "gtoceum_core:connected_sprites" },
     {
       "type": "gtoceum_core:chromatic_glass",
       "items": false

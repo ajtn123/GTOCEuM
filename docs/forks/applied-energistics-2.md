@@ -39,6 +39,8 @@ A machine with the node service `ICraftingCpuProvider` can hold several CPUs and
 
 ## Hooks and world
 
+- `QuartzGlassModel.setFrameRenderer` lets the [Fusion renderer](../pack/rendering.md#connected-textures) draw the connected borders on both types of quartz glass.
+
 - `WirelessTerminalAccessEvent` runs when the server checks a wireless link, `InterdimensionalLinkEvent` before a link between dimensions. Core uses them for access rules and solar storms. A blocked link splits the network until it is allowed again.
 - The brushable `ae2:suspicious_sky_stone` is here, its loot and [the Ancient World](../core/ae2.md#ancient-world) in core.
 - The Spatial Anchor's overlay is drawn by code of the fork. Upstream's comes from PneumaticCraft, whose GPL [does not go with core](../LICENSING.md#adding-a-file).

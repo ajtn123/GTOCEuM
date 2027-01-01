@@ -13,5 +13,6 @@ public final class CoreClient {
 
     public CoreClient() {
         DynamicRenderManager.register(GtoceumCore.id("effect"), MachineEffect.TYPE);
+        if (net.neoforged.fml.ModList.get().isLoaded("fusion")) FusionFaces.install();
     }
 }

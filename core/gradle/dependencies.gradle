@@ -110,6 +110,7 @@ dependencies {
             'ftb-essentials', 'ftb-filter-system', 'ftb-library-forge', 'ftb-quests-forge', 'ftb-ultimine-forge',
             'ftb-teams-forge', // Team progress uses the effective party ID.
             'inventory-essentials',
+            'fusion-connected-textures',
             'iris',
             'jade',
             'jei', 'just-enough-characters',
