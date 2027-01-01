@@ -92,7 +92,7 @@ All four machines use the biome at the controller and the same precipitation che
 | Sandy | 17% |
 | Other | 10% |
 
-Local rain or snow multiplies the result by 1.5. The Primitive Water Pump rates 1, 2 or 4 buckets/s depending on its hatch. The Thermal Power Pump rates 256 buckets/s and needs one mB of steam for each mB of water.
+Local rain or snow multiplies the result by 1.5. The Primitive Water Pump rates 1, 2 or 4 buckets/s depending on its hatch. The Thermal Power Pump has a base output of 16 buckets/s and needs one mB of steam for each mB of water.
 
 The MV Atmospheric Condenser collects up to 4 buckets/s before precipitation at 16 EU/t. It has a 16-bucket output tank. At full rate it uses 80 EU per bucket. In plains it collects 1 bucket/s in dry weather and 1.5 buckets/s during precipitation.
 

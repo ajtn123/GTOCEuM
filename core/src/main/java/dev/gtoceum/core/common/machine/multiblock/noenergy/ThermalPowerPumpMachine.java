@@ -41,7 +41,7 @@ public final class ThermalPowerPumpMachine extends WorkableMultiblockMachine
 
     /** Water per second in mB, before the steam limit. */
     public int getFluidProduction() {
-        return GTUtil.getPumpWaterProduction(getLevel(), getBlockPos(), 256);
+        return GTUtil.getPumpWaterProduction(getLevel(), getBlockPos(), 16);
     }
 
     @Override

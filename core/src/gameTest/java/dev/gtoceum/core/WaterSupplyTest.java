@@ -48,7 +48,7 @@ final class WaterSupplyTest {
         h.assertTrue(GTUtil.getPumpWaterProduction(ocean, false, 4) == 4000
                 && GTUtil.getPumpWaterProduction(ocean, true, 4) == 6000, "Coastal condensation");
         h.assertTrue(GTUtil.getPumpWaterProduction(ocean, true, 131072) == 196608000, "MAX rain output");
-        h.assertTrue(GTUtil.getPumpWaterProduction(biomes.getOrThrow(Biomes.NETHER_WASTES), true, 256) == 0,
+        h.assertTrue(GTUtil.getPumpWaterProduction(biomes.getOrThrow(Biomes.NETHER_WASTES), true, 16) == 0,
                 "No water from Nether biomes");
 
         BlockPos pos = new BlockPos(1, 2, 1);
