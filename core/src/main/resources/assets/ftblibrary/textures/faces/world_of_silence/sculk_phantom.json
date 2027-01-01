@@ -1,0 +1,5 @@
+{
+  "texture": "world_of_silence:textures/entities/phantom.png",
+  "slice": {"x": 5, "y": 5, "width": 7, "height": 3},
+  "default_image_size": {"width": 64, "height": 64}
+}

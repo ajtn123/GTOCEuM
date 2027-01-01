@@ -1,0 +1,5 @@
+{
+  "texture": "stellaris:textures/entity/heart_of_luna.png",
+  "slice": {"x": 14, "y": 14, "width": 27, "height": 12},
+  "default_image_size": {"width": 256, "height": 256}
+}

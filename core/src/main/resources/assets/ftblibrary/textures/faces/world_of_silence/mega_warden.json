@@ -1,0 +1,5 @@
+{
+  "texture": "world_of_silence:textures/entities/megawarden.png",
+  "slice": {"x": 10, "y": 42, "width": 16, "height": 16},
+  "default_image_size": {"width": 128, "height": 128}
+}

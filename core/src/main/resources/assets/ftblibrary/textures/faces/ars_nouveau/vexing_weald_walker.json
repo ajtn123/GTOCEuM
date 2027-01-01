@@ -1,0 +1,5 @@
+{
+  "texture": "ars_nouveau:textures/entity/vexing_weald_walker.png",
+  "slice": {"x": 28, "y": 68, "width": 16, "height": 8},
+  "default_image_size": {"width": 128, "height": 128}
+}

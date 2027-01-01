@@ -891,6 +891,7 @@ affix:
 pack:
   gtoceum_core:
     ae2: GTOCEuM AE2 进程
+    integrations: GTOCEuM 模组联动资源
     planet_records: GTOCEuM 星球数据
     terrain: 云汐星与青野星地貌
     source_gems: GTOCEuM 魔源宝石

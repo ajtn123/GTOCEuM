@@ -1,0 +1,5 @@
+{
+  "texture": "stellaris:textures/entity/star_crawler.png",
+  "slice": {"x": 16, "y": 16, "width": 16, "height": 10},
+  "default_image_size": {"width": 256, "height": 256}
+}

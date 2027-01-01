@@ -86,7 +86,7 @@ Core removes the recipe of its Dimension Changer, which would lead to the End wi
 
 ## Fixes for other mods
 
-Core changes these files while they load, in `LegacyDataFixes`, `RecipeFixes` and the client's localization code. No file of another mod is copied.
+Core adjusts data and resources at load time. The [client integration pack](../../core/src/main/java/dev/gtoceum/core/client/IntegrationResources.java) uses the installed mods' own resources.
 
 | Mod | Fix |
 | --- | --- |
@@ -95,6 +95,10 @@ Core changes these files while they load, in `LegacyDataFixes`, `RecipeFixes` an
 | Apothic Attributes 3.1.0 | The missing caption for the dodge sound |
 | OpenBlocks Elevator 1.16.4 | Two broken language files are completed (Czech, British English). |
 | Bilingual Tooltips 1.0.1 | Repeated keys in a language file no longer stop it from loading. |
+| Jade and Balm | When a translation only supplies the old FML mod description key, the language loader also supplies its value to NeoForge's mod list. |
+| ExtendedAE | GuideME shows GregTech's silicon ingot and block in the installed languages. Core omits the old quartz blend page because its recipes are disabled. |
+| Botania | Skip the optional backpack and storage model definitions when their respective Sophisticated mods are absent. |
+| FTB Library | [Entity icon settings](../../core/src/main/resources/assets/ftblibrary/textures/faces) select faces from existing textures and skins for 50 mobs. |
 | Minecraft 26.1.2 | When the client reloads translations, [Core](../../core/src/main/java/dev/gtoceum/core/mixin/ClientLanguageMixin.java) skips a rename if its old key is absent. This applies only to the profiling prompt (`debug.profiling.start.rebindable`) and the lava source conversion rule (`gamerule.lavaSourceConversion`). |
 
 ## Known startup messages
@@ -103,8 +107,7 @@ Core changes these files while they load, in `LegacyDataFixes`, `RecipeFixes` an
 | --- | --- |
 | Mixin reports that a reference map could not be read | Minecraft 26.1.2 uses Mojang names at runtime. Some mods still request the old name mappings. Check any separate injection or mixin application failure. |
 | `Invalid REFMAP JSON in :` followed by an empty reference map for `ae2_toggleable_view_cell.mixins.json` | AE2 Toggleable View Cell 1.0.1 returns an empty filename from `getRefMapperConfig()`. Mixin logs a parse error and continues without that map. |
-| Botania models with unknown loaders or item model types from `sophisticatedbackpacks` and `sophisticatedstorage` | The client scans 15 block models and 20 item models for backpacks, barrels, chests and tanks. Neither optional mod is installed, so Botania disables the integration and these models go unused. |
-| FTB Library reports `Missing entity icon settings` | In development mode, the library logs mobs that lack a custom icon or settings file. It then uses its default icon settings. This only affects how the icon is drawn. |
+| Obsolete mod metadata | NeoForge reports old `logoFile` entries during development. Global Packs still declares the deprecated `lowcodefml` loader. These entries belong to the corresponding mod jars. |
 
 ## Adding or removing mods
 

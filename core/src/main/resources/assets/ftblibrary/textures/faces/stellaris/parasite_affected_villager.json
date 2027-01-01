@@ -1,0 +1,5 @@
+{
+  "texture": "stellaris:textures/entity/mob_parasite_affected_villager.png",
+  "slice": {"x": 8, "y": 8, "width": 8, "height": 10},
+  "default_image_size": {"width": 64, "height": 64}
+}

@@ -1,0 +1,5 @@
+{
+  "texture": "ars_nouveau:textures/entity/wilden_stalker.png",
+  "slice": {"x": 16, "y": 56, "width": 8, "height": 7},
+  "default_image_size": {"width": 128, "height": 128}
+}

@@ -891,6 +891,7 @@ affix:
 pack:
   gtoceum_core:
     ae2: GTOCEuM AE2 Progression
+    integrations: GTOCEuM Mod Integration Resources
     planet_records: GTOCEuM Planet Data
     terrain: Pelara and Viridia Landscapes
     source_gems: GTOCEuM Source Gems

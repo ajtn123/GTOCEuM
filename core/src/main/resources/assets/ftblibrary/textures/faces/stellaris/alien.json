@@ -1,0 +1,5 @@
+{
+  "texture": "stellaris:textures/entity/alien/alien.png",
+  "slice": {"x": 8, "y": 8, "width": 8, "height": 9},
+  "default_image_size": {"width": 128, "height": 128}
+}

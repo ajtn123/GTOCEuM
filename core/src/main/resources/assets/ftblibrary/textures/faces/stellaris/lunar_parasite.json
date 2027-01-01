@@ -1,0 +1,5 @@
+{
+  "texture": "stellaris:textures/entity/mob_lunar_parasite.png",
+  "slice": {"x": 4, "y": 4, "width": 6, "height": 6},
+  "default_image_size": {"width": 64, "height": 64}
+}

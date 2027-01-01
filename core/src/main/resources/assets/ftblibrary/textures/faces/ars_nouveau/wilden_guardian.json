@@ -1,0 +1,5 @@
+{
+  "texture": "ars_nouveau:textures/entity/wilden_guardian.png",
+  "slice": {"x": 40, "y": 29, "width": 8, "height": 7},
+  "default_image_size": {"width": 128, "height": 128}
+}

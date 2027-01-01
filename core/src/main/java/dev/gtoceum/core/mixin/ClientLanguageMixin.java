@@ -55,5 +55,10 @@ abstract class ClientLanguageMixin {
             }
         }
         original.call(new DeprecatedTranslationsInfo(info.removed(), renames), translations);
+        // Some locales still supply the mod list description under FML's old key.
+        for (String mod : Set.of("jade", "balm")) {
+            translations.computeIfAbsent("neoforge.screen.mods.info.description." + mod,
+                    key -> translations.get("fml.menu.mods.info.description." + mod));
+        }
     }
 }

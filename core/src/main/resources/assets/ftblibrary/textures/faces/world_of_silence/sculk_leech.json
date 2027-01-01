@@ -1,0 +1,5 @@
+{
+  "texture": "world_of_silence:textures/entities/sculk-wurm.png",
+  "slice": {"x": 22, "y": 3, "width": 3, "height": 4},
+  "default_image_size": {"width": 32, "height": 32}
+}

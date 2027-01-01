@@ -1,0 +1,5 @@
+{
+  "texture": "ars_nouveau:textures/entity/wilden_chimera.png",
+  "slice": {"x": 134, "y": 108, "width": 16, "height": 13},
+  "default_image_size": {"width": 256, "height": 256}
+}

@@ -1,0 +1,5 @@
+{
+  "texture": "ars_nouveau:textures/entity/amethyst_golem.png",
+  "slice": {"x": 0, "y": 0, "width": 12, "height": 12},
+  "default_image_size": {"width": 64, "height": 64}
+}

@@ -1,0 +1,5 @@
+{
+  "texture": "ars_nouveau:textures/entity/starbuncle_yellow.png",
+  "slice": {"x": 16, "y": 10, "width": 5, "height": 4},
+  "default_image_size": {"width": 32, "height": 32}
+}

@@ -1,0 +1,5 @@
+{
+  "texture": "ars_nouveau:textures/entity/book_wyrm_purple.png",
+  "slice": {"x": 18, "y": 0, "width": 5, "height": 4},
+  "default_image_size": {"width": 64, "height": 64}
+}

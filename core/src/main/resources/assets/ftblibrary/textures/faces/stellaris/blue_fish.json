@@ -1,0 +1,5 @@
+{
+  "texture": "stellaris:textures/entity/mob_blue_fish.png",
+  "slice": {"x": 0, "y": 10, "width": 10, "height": 8},
+  "default_image_size": {"width": 64, "height": 64}
+}

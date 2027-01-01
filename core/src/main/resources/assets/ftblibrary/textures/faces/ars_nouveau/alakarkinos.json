@@ -1,0 +1,5 @@
+{
+  "texture": "ars_nouveau:textures/entity/alakarkinos.png",
+  "slice": {"x": 35, "y": 0, "width": 12, "height": 7},
+  "default_image_size": {"width": 128, "height": 128}
+}

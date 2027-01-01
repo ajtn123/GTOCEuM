@@ -1,0 +1,5 @@
+{
+  "texture": "stellaris:textures/entity/mob_luna_shadow.png",
+  "slice": {"x": 8, "y": 35, "width": 8, "height": 7},
+  "default_image_size": {"width": 128, "height": 128}
+}

@@ -1,0 +1,5 @@
+{
+  "texture": "world_of_silence:textures/entities/sculk_slime.png",
+  "slice": {"x": 6, "y": 22, "width": 6, "height": 6},
+  "default_image_size": {"width": 64, "height": 32}
+}
