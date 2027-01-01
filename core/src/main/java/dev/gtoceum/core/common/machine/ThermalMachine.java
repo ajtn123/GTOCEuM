@@ -138,7 +138,7 @@ public final class ThermalMachine extends SimpleTieredMachine implements CustomR
             for (var side : Direction.values()) {
                 if (pos.equals(getBlockPos()) && !contact(side)) continue;
                 var next = pos.relative(side);
-                if (seen.contains(next) || !getLevel().hasChunkAt(next)) continue;
+                if (seen.contains(next) || !getLevel().isLoaded(next)) continue;
                 if (getLevel().getBlockState(next).is(GTOBlocks.NORMAL_HEAT_PIPE.get())) {
                     seen.add(next);
                     pending.add(next);

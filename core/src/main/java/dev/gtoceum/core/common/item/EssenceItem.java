@@ -13,6 +13,7 @@ package dev.gtoceum.core.common.item;
 import com.mojang.serialization.Codec;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import dev.gtoceum.core.GtoceumCore;
+import dev.gtoceum.core.api.tooltip.ItemDetails;
 import dev.gtoceum.core.common.data.GTOCreativeModeTabs;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
@@ -22,8 +23,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -130,12 +129,11 @@ public final class EssenceItem extends Item {
     }
 
     /** Holds up to three affixes to put on equipment. */
-    public static final class Canvas extends Item {
+    public static final class Canvas extends Item implements ItemDetails {
         private Canvas(Properties properties) { super(properties); }
 
         @Override
-        public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
-                                    Consumer<Component> tooltip, TooltipFlag flag) {
+        public void appendDetails(ItemStack stack, Consumer<Component> tooltip) {
             for (var affix : affixes(stack)) tooltip.accept(Component.translatable("affix." + affix).append(" · ")
                     .append(Component.translatable("affix." + affix + ".suffix"))
                     .withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));

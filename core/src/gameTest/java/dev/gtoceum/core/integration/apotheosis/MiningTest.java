@@ -13,13 +13,13 @@ import dev.gtoceum.core.GtoceumCore;
 import dev.shadowsoffire.apotheosis.affix.AffixHelper;
 import dev.shadowsoffire.apotheosis.affix.AffixInstance;
 import dev.shadowsoffire.apotheosis.affix.AffixRegistry;
+import dev.shadowsoffire.apotheosis.loot.LootCategory;
 import dev.shadowsoffire.apotheosis.loot.RarityRegistry;
 import dev.shadowsoffire.apotheosis.socket.SocketHelper;
 import dev.shadowsoffire.apotheosis.socket.gem.Gem;
 import dev.shadowsoffire.apotheosis.socket.gem.GemInstance;
 import dev.shadowsoffire.apotheosis.socket.gem.GemRegistry;
 import dev.shadowsoffire.apotheosis.socket.gem.Purity;
-import dev.shadowsoffire.apotheosis.socket.gem.bonus.special.DropTransformBonus;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -92,12 +92,13 @@ public final class MiningTest {
 
     /** The Gem of the Royal Family turns the drops of an ore into one of its byproducts, but not a mined ore block. */
     private static void royalty(GameTestHelper h, Gem gem, BlockPos pos) {
-        h.assertTrue(gem.getBonuses().stream().anyMatch(OreByproductGemBonus.class::isInstance) &&
-                gem.getBonuses().stream().noneMatch(DropTransformBonus.class::isInstance) && gem.getBonuses().size() == 4,
-                "Only the gem's mining bonus is replaced");
-        var sent = Gem.CODEC.encodeStart(h.getLevel().registryAccess().createSerializationContext(NbtOps.INSTANCE), gem).getOrThrow();
-        h.assertTrue(sent.toString().contains("gtoceum_core:ore_byproduct"), "Clients get the changed gem");
         var pick = new ItemStack(Items.DIAMOND_PICKAXE);
+        h.assertTrue(gem.getBonus(LootCategory.forItem(pick)) instanceof OreByproductGemBonus,
+                "The active mining bonus must match the replacement");
+        var sent = Gem.CODEC.encodeStart(h.getLevel().registryAccess().createSerializationContext(NbtOps.INSTANCE), gem).getOrThrow();
+        var bonuses = sent.asCompound().orElseThrow().getListOrEmpty("bonuses");
+        h.assertTrue(bonuses.size() == 4 && bonuses.toString().contains("gtoceum_core:ore_byproduct")
+                && !bonuses.toString().contains("apotheosis:drop_transform"), "Clients get only the changed mining bonus");
         SocketHelper.setSockets(pick, 1);
         var stack = gem.toStack(Purity.PERFECT);
         pick = SocketHelper.socketGemInItem(pick, stack);

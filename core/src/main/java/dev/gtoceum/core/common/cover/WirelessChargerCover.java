@@ -53,7 +53,7 @@ public final class WirelessChargerCover extends CoverBehavior {
         if (!(coverHolder.getLevel() instanceof ServerLevel level)
                 || !(coverHolder.getHolder() instanceof MetaMachine host)) return;
         var pos = host.getBlockPos().relative(attachedSide);
-        if (!level.hasChunkAt(pos)) return;
+        if (!level.isLoaded(pos)) return;
         var node = GridHelper.getExposedNode(level, pos, attachedSide.getOpposite());
         if (node == null || !node.isActive()) return;
         for (var charger : node.getGrid().getMachines(AreaChargerMachine.class)) {

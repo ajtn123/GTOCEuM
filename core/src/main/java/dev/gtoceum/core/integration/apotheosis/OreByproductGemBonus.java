@@ -69,18 +69,21 @@ public final class OreByproductGemBonus extends GemBonus {
     /** Puts this bonus in the place of the gem's copper to gold one. Clients get the changed gem from the server. */
     @SuppressWarnings("unchecked")
     private static void replace(Gem gem) {
-        var old = gem.getBonuses().stream().filter(DropTransformBonus.class::isInstance).findFirst();
-        if (old.isEmpty()) return;
-        var bonus = new OreByproductGemBonus(old.get().getGemClass(),
-                Map.of(Purity.FLAWED, 0.15f, Purity.NORMAL, 0.2f, Purity.FLAWLESS, 0.25f, Purity.PERFECT, 0.4f));
         try {
-            // Apotheosis can add a bonus to a gem, but not take one away.
+            // Apotheosis can add a bonus, but cannot replace an existing one. Change both the
+            // serialized list and its lookup index, leaving bonuses from other mods intact.
             var bonuses = Gem.class.getDeclaredField("bonuses");
-            var byCategory = Gem.class.getDeclaredField("bonusMap");
             bonuses.setAccessible(true);
+            var current = (List<GemBonus>) bonuses.get(gem);
+            var old = current.stream().filter(DropTransformBonus.class::isInstance).findFirst().orElse(null);
+            if (old == null) return;
+            var bonus = new OreByproductGemBonus(old.getGemClass(),
+                    Map.of(Purity.FLAWED, 0.15f, Purity.NORMAL, 0.2f, Purity.FLAWLESS, 0.25f, Purity.PERFECT, 0.4f));
+            var byCategory = Gem.class.getDeclaredField("bonusMap");
             byCategory.setAccessible(true);
-            bonuses.set(gem, List.copyOf(gem.getBonuses().stream().map(each -> each == old.get() ? bonus : each).toList()));
-            ((Map<LootCategory, GemBonus>) byCategory.get(gem)).replaceAll((category, each) -> each == old.get() ? bonus : each);
+            var index = (Map<LootCategory, GemBonus>) byCategory.get(gem);
+            bonuses.set(gem, current.stream().map(each -> each == old ? bonus : each).toList());
+            index.replaceAll((category, each) -> each == old ? bonus : each);
         } catch (ReflectiveOperationException e) {
             GtoceumCore.LOGGER.error("Could not change the bonus of {}", ROYALTY, e);
         }

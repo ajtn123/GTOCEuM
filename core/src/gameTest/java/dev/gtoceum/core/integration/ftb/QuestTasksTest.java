@@ -12,6 +12,7 @@ import dev.ftb.mods.ftbquests.quest.task.TaskType;
 import io.netty.buffer.Unpooled;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.neoforged.neoforge.network.connection.ConnectionType;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
 import java.util.UUID;
@@ -65,7 +66,7 @@ public final class QuestTasksTest {
                                   Json5Object config, AbstractBooleanTask result) {
         var registries = helper.getLevel().registryAccess();
         source.readData(config, registries);
-        var buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), registries);
+        var buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), registries, ConnectionType.NEOFORGE);
         try {
             source.writeNetData(buffer);
             result.readNetData(buffer);

@@ -80,7 +80,7 @@ final class ClientCompatibility {
             var category = NaniteCategories.forModule(i + 1);
             var type = GTRecipeJEICategory.TYPES.apply(category);
             var jobs = manager.createRecipeLookup(type).get().toList();
-            var catalysts = manager.createRecipeCatalystLookup(type).getItemStack().map(ItemStack::getItem).toList();
+            var catalysts = manager.createCraftingStationLookup(type).getItemStack().map(ItemStack::getItem).toList();
             if (jobs.isEmpty() || jobs.stream().anyMatch(job -> job.recipeCategory != category)
                     || !catalysts.contains(center) || !catalysts.contains(modules.get(i).asItem())
                     || modules.stream().filter(entry -> catalysts.contains(entry.asItem())).count() != 1)

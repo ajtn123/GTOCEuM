@@ -56,7 +56,7 @@ public final class ManaDistributorMachine extends NoEnergyMultiblockMachine {
         long available = ManaHatches.stored(sources);
         for (var pos : targets) {
             if (available <= 0) return;
-            if (!level.hasChunkAt(pos)) continue;
+            if (!level.isLoaded(pos)) continue;
             var target = acceptor(MetaMachine.getMachine(level, pos));
             if (target == null) continue;
             long moved = target.insert(available, true);

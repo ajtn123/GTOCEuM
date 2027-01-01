@@ -60,7 +60,7 @@ public final class RedstoneTimerMachine extends MetaMachine implements IMuiMachi
         var front = getFrontFacing();
         var pos = getBlockPos().relative(front);
         var level = getLevel();
-        if (level == null || !level.hasChunkAt(pos)) return false;
+        if (level == null || !level.isLoaded(pos)) return false;
         var state = level.getBlockState(pos);
         boolean powered = level.getSignal(pos, front) > 0
                 || state.is(Blocks.REDSTONE_WIRE) && state.getValue(RedStoneWireBlock.POWER) > 0;

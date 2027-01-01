@@ -38,11 +38,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.data.AtlasIds;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
@@ -371,7 +371,7 @@ public final class MachineEffect extends DynamicRender<MetaMachine, MachineEffec
         float middle = height / 2;
         stack.translate(0, middle + (middle - 8) * Mth.sin(tick / 160), 0);
         stack.scale(size, size, size);
-        var quads = buffer.getBuffer(RenderTypes.entityCutout(TextureAtlas.LOCATION_BLOCKS));
+        var quads = buffer.getBuffer(RenderTypes.entityCutout(blockAtlas()));
         var hull = sprite(Blocks.IRON_BLOCK);
         int light = LightCoordsUtil.FULL_BRIGHT;
         Shapes.box(stack.last(), quads, hull, light, -1.5F, -1.5F, -1.5F, 1.5F, 1.5F, 1.5F);
@@ -384,7 +384,7 @@ public final class MachineEffect extends DynamicRender<MetaMachine, MachineEffec
                                  MultiBufferSource buffer) {
         var back = machine.getFrontFacing().getOpposite();
         int light = light(machine, back);
-        var quads = buffer.getBuffer(RenderTypes.entityCutout(TextureAtlas.LOCATION_BLOCKS));
+        var quads = buffer.getBuffer(RenderTypes.entityCutout(blockAtlas()));
         var blade = sprite(switch (machine.blades()) {
             case 0 -> Blocks.OAK_PLANKS;
             case 3 -> Blocks.COAL_BLOCK;
@@ -408,7 +408,7 @@ public final class MachineEffect extends DynamicRender<MetaMachine, MachineEffec
     private static void grindBalls(BallHatchPartMachine machine, float tick, PoseStack stack,
                                    MultiBufferSource buffer) {
         int light = light(machine, machine.getFrontFacing());
-        var quads = buffer.getBuffer(RenderTypes.entityCutout(TextureAtlas.LOCATION_BLOCKS));
+        var quads = buffer.getBuffer(RenderTypes.entityCutout(blockAtlas()));
         var plate = sprite(Blocks.IRON_BLOCK);
         var ball = sprite(Blocks.POLISHED_DEEPSLATE);
         stack.translate(0.5F, 0.5F, 0.5F);
@@ -437,6 +437,10 @@ public final class MachineEffect extends DynamicRender<MetaMachine, MachineEffec
                 LevelRenderer.getLightCoords(machine.getLevel(), machine.getBlockPos().relative(side));
     }
 
+    static Identifier blockAtlas() {
+        return Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS).location();
+    }
+
     private static TextureAtlasSprite sprite(Block block) {
         return Minecraft.getInstance().getModelManager().getBlockStateModelSet()
                 .getParticleMaterial(block.defaultBlockState()).sprite();
@@ -458,7 +462,7 @@ public final class MachineEffect extends DynamicRender<MetaMachine, MachineEffec
     private static void pool(Set<BlockPos> cells, @Nullable Fluid fluid, PoseStack stack, MultiBufferSource buffer,
                              int overlay) {
         if (cells.isEmpty() || fluid == null) return;
-        POOLS.drawBlocks(cells, stack, buffer.getBuffer(RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS)),
+        POOLS.drawBlocks(cells, stack, buffer.getBuffer(RenderTypes.entityTranslucent(blockAtlas())),
                 fluid, RenderUtil.FluidTextureType.STILL, overlay, LightCoordsUtil.FULL_BRIGHT);
     }
 

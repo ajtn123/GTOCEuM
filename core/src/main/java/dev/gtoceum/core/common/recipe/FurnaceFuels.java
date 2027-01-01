@@ -17,7 +17,7 @@ import dev.gtoceum.core.GtoceumCore;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.fluids.FluidUtil;
+import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -56,7 +56,7 @@ public final class FurnaceFuels implements GTRecipeType.ICustomRecipeLogic {
 
     private @Nullable GTRecipe recipe(ItemStack stack) {
         // Upstream burns no buckets. Lava has its own fluid recipe.
-        if (stack.isEmpty() || FluidUtil.getFluidContained(stack).isPresent()) return null;
+        if (stack.isEmpty() || !FluidUtil.getFirstStackContained(stack).isEmpty()) return null;
         int burnTime = GTUtil.getItemBurnTime(stack);
         if (burnTime <= 0) return null;
         // A reload can change burn times, so they are part of the key.

@@ -23,7 +23,7 @@ public final class GridReadings {
     public static CompoundTag read(ServerPlayer viewer, BlockPos pos, Direction side) {
         var data = new CompoundTag();
         var level = viewer.level();
-        if (!level.hasChunkAt(pos)) return data;
+        if (!level.isLoaded(pos)) return data;
         IGridNode node;
         if (level.getBlockEntity(pos) instanceof MetaMachine machine) {
             node = WirelessGrid.inspect(machine, viewer);

@@ -53,7 +53,7 @@ public final class BeamAccessPartMachine extends MultiblockPartMachine {
             var level = getLevel();
             for (int step = 1; step <= distance && remaining-- > 0; step++) {
                 var pos = start.relative(side, step);
-                if (!level.hasChunkAt(pos)) break;
+                if (!level.isLoaded(pos)) break;
                 if (level.isEmptyBlock(pos)) continue;
                 var source = MetaMachine.getMachine(level, pos);
                 if (source instanceof BeamGeneratorMachine generator && generator.getFrontFacing() == side.getOpposite()) {

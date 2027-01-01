@@ -88,7 +88,7 @@ public final class WirelessEnergySubstationMachine extends MultiblockControllerM
     private static int edge(Level level, BlockPos origin, Direction direction, int min, int max) {
         for (int offset = min; offset <= max; offset++) {
             var pos = origin.relative(direction, offset);
-            if (!level.hasChunkAt(pos)) break;
+            if (!level.isLoaded(pos)) break;
             if (level.getBlockState(pos).is(GTOBlocks.WIRELESS_ENERGY_TOWER_FRAME.get())) return offset;
         }
         return 0;

@@ -23,11 +23,11 @@ import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.recipe.transfer.IRecipeTransferError;
 import mezz.jei.api.recipe.transfer.IRecipeTransferHandler;
 import mezz.jei.api.recipe.transfer.IRecipeTransferHandlerHelper;
+import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
@@ -50,7 +50,7 @@ import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
 
 @JeiPlugin
 public final class ResearchJeiPlugin implements IModPlugin {
-    public static final RecipeType<ResearchGuide> TYPE = new RecipeType<>(GtoceumCore.id("research"), ResearchGuide.class);
+    public static final IRecipeType<ResearchGuide> TYPE = IRecipeType.create(GtoceumCore.id("research"), ResearchGuide.class);
 
     @Override public Identifier getPluginUid() { return TYPE.getUid(); }
 
@@ -87,8 +87,8 @@ public final class ResearchJeiPlugin implements IModPlugin {
     }
 
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration registry) {
-        registry.addRecipeCatalyst(ExResearchMachines.DATA_CENTER.asStack(), TYPE);
-        registry.addRecipeCatalyst(ExResearchMachines.PRIMORDIAL_SCANNING_STATION.asStack(), TYPE);
+        registry.addCraftingStation(TYPE, ExResearchMachines.DATA_CENTER.asStack(),
+                ExResearchMachines.PRIMORDIAL_SCANNING_STATION.asStack());
     }
 
     @Override public void registerRecipeTransferHandlers(IRecipeTransferRegistration registry) {
@@ -100,7 +100,7 @@ public final class ResearchJeiPlugin implements IModPlugin {
             implements IRecipeTransferHandler<PatternEncodingTermMenu, ResearchGuide> {
         @Override public Class<PatternEncodingTermMenu> getContainerClass() { return PatternEncodingTermMenu.class; }
         @Override public Optional<MenuType<PatternEncodingTermMenu>> getMenuType() { return Optional.of(PatternEncodingTermMenu.TYPE); }
-        @Override public RecipeType<ResearchGuide> getRecipeType() { return TYPE; }
+        @Override public IRecipeType<ResearchGuide> getRecipeType() { return TYPE; }
         @Override public IRecipeTransferError transferRecipe(PatternEncodingTermMenu menu, ResearchGuide page,
                 IRecipeSlotsView slots, Player player, boolean max, boolean transfer) {
             return helper.createInternalError();
@@ -112,7 +112,7 @@ public final class ResearchJeiPlugin implements IModPlugin {
     }
 
     private record Category(IDrawable icon, IDrawable sample, IDrawable carrier) implements IRecipeCategory<ResearchGuide> {
-        @Override public RecipeType<ResearchGuide> getRecipeType() { return TYPE; }
+        @Override public IRecipeType<ResearchGuide> getRecipeType() { return TYPE; }
         @Override public Component getTitle() { return text("research"); }
         @Override public IDrawable getIcon() { return icon; }
         @Override public int getWidth() { return 172; }
@@ -130,7 +130,7 @@ public final class ResearchJeiPlugin implements IModPlugin {
             }
             if (page.recordsTemplates) {
                 layout.addSlot(RecipeIngredientRole.CRAFTING_STATION, 64, 33).setStandardSlotBackground()
-                        .addItemStack(ResearchTemplate.carrier(page.node))
+                        .add(ResearchTemplate.carrier(page.node))
                         .addRichTooltipCallback((slot, tip) -> tip.add(text("record")));
             }
             if (page.hasProducts()) {

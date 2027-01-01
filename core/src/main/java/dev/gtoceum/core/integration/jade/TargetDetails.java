@@ -8,6 +8,7 @@ package dev.gtoceum.core.integration.jade;
 import appeng.api.stacks.AEFluidKey;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.AEKey;
+import com.gregtechceu.gtceu.core.mixins.BlockPropertiesAccessor;
 import dev.gtoceum.core.GtoceumCore;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -55,10 +56,12 @@ final class TargetDetails {
         @Override public void appendTooltip(ITooltip tooltip, BlockAccessor block, IPluginConfig config) {
             if (block.getBlock() instanceof LiquidBlock) return;
             var state = block.getBlockState();
+            // Jade shows the base resistance. There is no explosion context while looking at a block.
+            var properties = (BlockPropertiesAccessor) block.getBlock().properties();
             float hardness = state.getDestroySpeed(block.getLevel(), block.getPosition());
             tooltip.add(Component.translatable("gtoceum_core.jade.block_properties", hardness < 0
                     ? Component.translatable("gtoceum_core.jade.unbreakable") : formatNumbers(hardness),
-                    formatNumbers(block.getBlock().getExplosionResistance())));
+                    formatNumbers(properties.getExplosionResistance())));
         }
     }
 

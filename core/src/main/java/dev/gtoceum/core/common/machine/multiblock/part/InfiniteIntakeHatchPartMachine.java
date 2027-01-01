@@ -30,7 +30,7 @@ public final class InfiniteIntakeHatchPartMachine extends FluidHatchPartMachine 
     public void intake() {
         if (!isWorkingEnabled() || !(getLevel() instanceof ServerLevel level)) return;
         var front = getBlockPos().relative(getFrontFacing());
-        if (!level.hasChunkAt(front) || !level.isEmptyBlock(front)) return;
+        if (!level.isLoaded(front) || !level.isEmptyBlock(front)) return;
         var air = AirIntake.air(level);
         if (air != null) tank.fillInternal(new FluidStack(air, 8000), IFluidHandler.FluidAction.EXECUTE);
     }

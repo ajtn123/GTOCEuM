@@ -28,7 +28,7 @@ final class Backfill {
         if (!access.permitted(pos)) return "protected";
         if (!level.getBlockState(pos).isAir()) return "occupied";
         var supply = rig.machine.getBlockPos().relative(site.supply);
-        if (!rig.level.hasChunkAt(supply)) return "supply";
+        if (!rig.level.isLoaded(supply)) return "supply";
         var feed = rig.level == level ? access : new MineAccess(rig.level, site.operator);
         if (!feed.permitted(supply)) return "protected";
         var handler = rig.level.getCapability(Capabilities.Item.BLOCK, supply, site.supply.getOpposite());

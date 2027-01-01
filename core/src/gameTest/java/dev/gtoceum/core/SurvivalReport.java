@@ -676,7 +676,7 @@ final class SurvivalReport {
                 "coils", coils, "handTools", reusable, "drives", drives, "records", records, "selectors", selectors));
         var registry = BuiltInRegistries.ITEM.keySet().stream().map(Identifier::toString).sorted().toList();
         boolean villagerCapturing = net.neoforged.fml.ModList.get().isLoaded("apothic_spawners") &&
-                !net.minecraft.world.entity.EntityType.VILLAGER.builtInRegistryHolder().is(net.minecraft.tags.TagKey.create(
+                !BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(net.minecraft.world.entity.EntityType.VILLAGER).is(net.minecraft.tags.TagKey.create(
                         net.minecraft.core.registries.Registries.ENTITY_TYPE,
                         Identifier.parse("apothic_spawners:blacklisted_from_spawners"))) &&
                 net.minecraft.world.item.SpawnEggItem.byId(net.minecraft.world.entity.EntityType.VILLAGER).isPresent();

@@ -18,7 +18,6 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 
 import org.jetbrains.annotations.Nullable;
@@ -77,7 +76,7 @@ public final class IsaMillMachine extends ElectricMultiblockMachine {
         if (ball.isEmpty()) return;
         var unbreaking = getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
                 .getOrThrow(Enchantments.UNBREAKING);
-        int level = EnchantmentHelper.getItemEnchantmentLevel(unbreaking, ball) + 1;
+        int level = ball.getEnchantmentLevel(unbreaking) + 1;
         int damage = ball.getDamageValue() + Math.max(parallels, 1) / level + 1;
         if (damage < ball.getMaxDamage()) {
             ball = ball.copy();

@@ -197,7 +197,7 @@ public final class PlatformDeploymentMachine extends MetaMachine {
             if (state != null && !state.isAir()) {
                 var offset = new BlockPos(x - layout.width / 2, y, z + 1).rotate(turn);
                 var pos = getBlockPos().offset(offset);
-                if (!place(player, pos, state.rotate(turn))) {
+                if (!place(player, pos, state.rotate(player.level(), pos, turn))) {
                     operator = null;
                     player.sendOverlayMessage(Component.translatable("gtoceum_core.platform.blocked", pos.toShortString()));
                     break;
@@ -216,7 +216,7 @@ public final class PlatformDeploymentMachine extends MetaMachine {
 
     private static boolean place(ServerPlayer player, BlockPos pos, BlockState state) {
         var level = player.level();
-        if (!level.isInWorldBounds(pos) || !level.getWorldBorder().isWithinBounds(pos) || !level.hasChunkAt(pos)
+        if (!level.isInWorldBounds(pos) || !level.getWorldBorder().isWithinBounds(pos) || !level.isLoaded(pos)
                 || !level.mayInteract(player, pos) || !player.mayUseItemAt(pos, Direction.UP, new ItemStack(state.getBlock())))
             return false;
         var previous = level.getBlockState(pos);

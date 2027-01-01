@@ -70,7 +70,7 @@ public final class BotaniaHatches extends MachineTrait {
         for (var side : Direction.values()) {
             var target = getBlockPos().relative(side);
             if (mana.getStored() == 0) return;
-            if (!getLevel().hasChunkAt(target)) continue;
+            if (!getLevel().isLoaded(target)) continue;
             var receiver = getLevel().getCapability(BotaniaCapabilities.MANA_RECEIVER, target, side.getOpposite());
             if (receiver == null || receiver.isFull() || !receiver.canReceiveManaFromBursts()) continue;
             if (receiver instanceof BotaniaManaPort other && other.isOutputtingPower()) continue; // Not back and forth.
@@ -83,7 +83,7 @@ public final class BotaniaHatches extends MachineTrait {
         if (mana.getStored() == 0 || getMachine() instanceof IControllable control && !control.isWorkingEnabled()) return;
         var side = getMachine().getFrontFacing();
         var target = getBlockPos().relative(side);
-        if (!getLevel().hasChunkAt(target)) return;
+        if (!getLevel().isLoaded(target)) return;
         var receiver = getLevel().getCapability(BotaniaCapabilities.MANA_RECEIVER, target, side.getOpposite());
         if (!(receiver instanceof ManaPool pool) || pool.isFull()) return;
         var sparkTarget = getLevel().getCapability(BotaniaCapabilities.SPARK_ATTACHABLE, target, Direction.UP);

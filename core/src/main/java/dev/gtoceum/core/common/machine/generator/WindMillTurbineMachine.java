@@ -91,7 +91,7 @@ public final class WindMillTurbineMachine extends TieredMachine {
             var pos = origin.offset(facing.getAxis() == Direction.Axis.Z ? x : 0, y,
                     facing.getAxis() == Direction.Axis.X ? x : 0);
             var blade = pos.relative(facing.getOpposite());
-            if (!getLevel().hasChunkAt(blade) || !getLevel().isEmptyBlock(blade)) return false;
+            if (!getLevel().isLoaded(blade) || !getLevel().isEmptyBlock(blade)) return false;
             if (!pos.equals(origin) && MetaMachine.getMachine(getLevel(), pos) instanceof WindMillTurbineMachine other
                     && other.getFrontFacing() == facing && !other.rotor.isEmpty()) return false;
         }

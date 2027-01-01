@@ -57,7 +57,7 @@ public final class MachineAccessPort extends TieredPartMachine {
                 !level.dimension().identifier().toString().equals(tag.getStringOr("gto_line_world", "")) ||
                 !tag.contains("gto_line_pos")) return null;
         var pos = BlockPos.of(tag.getLongOr("gto_line_pos", 0));
-        return level.hasChunkAt(pos) ? MetaMachine.getMachine(level, pos) : null;
+        return level.isLoaded(pos) ? MetaMachine.getMachine(level, pos) : null;
     }
 
     private MultiblockControllerMachine host() {
@@ -80,7 +80,7 @@ public final class MachineAccessPort extends TieredPartMachine {
 
     GTRecipe step(ProcessingEncapsulatorMachine center) {
         var pos = BlockPos.of(source);
-        if (!terminal || host() != center || recorded.isEmpty() || !getLevel().hasChunkAt(pos)) return null;
+        if (!terminal || host() != center || recorded.isEmpty() || !getLevel().isLoaded(pos)) return null;
         return MetaMachine.getMachine(getLevel(), pos) instanceof MachineAccessPort link ?
                 link.resolve(center, recorded) : null;
     }

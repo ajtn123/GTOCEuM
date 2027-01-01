@@ -203,7 +203,7 @@ public final class ResearchCommand {
             }
         } else {
             var level = source.getLevel().getServer().getLevel(pos.dimension());
-            if (level == null || !level.hasChunkAt(pos.pos()) ||
+            if (level == null || !level.isLoaded(pos.pos()) ||
                     !(MetaMachine.getMachine(level, pos.pos()) instanceof DataCenter center) ||
                     !team.equals(TeamResearch.team(center.getOwnerUUID())) || !center.isFormed()) {
                 source.sendFailure(text("center_not_formed"));

@@ -101,7 +101,7 @@ public final class StationNode extends TieredEnergyMachine {
             }
             for (var direction : Direction.values()) {
                 var pos = node.getBlockPos().relative(direction);
-                if (!seen.contains(pos) && level.hasChunkAt(pos) &&
+                if (!seen.contains(pos) && level.isLoaded(pos) &&
                         MetaMachine.getMachine(level, pos) instanceof StationNode next && owned(next, team)) {
                     if (seen.size() >= 32) return new Network(null, seen.size(), extensions, environment, dock, converters);
                     seen.add(pos);
@@ -131,7 +131,7 @@ public final class StationNode extends TieredEnergyMachine {
         var team = TeamResearch.team(machine.getOwnerUUID());
         for (var direction : Direction.values()) {
             var pos = machine.getBlockPos().relative(direction);
-            if (level.hasChunkAt(pos) && MetaMachine.getMachine(level, pos) instanceof StationNode node &&
+            if (level.isLoaded(pos) && MetaMachine.getMachine(level, pos) instanceof StationNode node &&
                     node.part.isDock() && owned(node, team)) {
                 var net = node.network();
                 if (requireConversion ? net.conversion() : net.ready()) return true;

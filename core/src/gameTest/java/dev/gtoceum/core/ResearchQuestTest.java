@@ -21,6 +21,7 @@ import io.netty.buffer.Unpooled;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.neoforged.neoforge.network.connection.ConnectionType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -249,7 +250,7 @@ final class ResearchQuestTest {
         h.assertTrue(copy.canSubmit(team, player) && !copy.canSubmit(other, player), "Team research isolation");
         json.addProperty("node", "invalid_test_node");
         copy.readData(json, registries);
-        var buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), registries);
+        var buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), registries, ConnectionType.NEOFORGE);
         try {
             copy.writeNetData(buffer);
             task.readNetData(buffer);

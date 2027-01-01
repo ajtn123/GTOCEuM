@@ -24,7 +24,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -184,7 +183,7 @@ public final class GodForgeRing {
                 (float) Math.toRadians(angle + (moving ? partialTick : 0)), back.getStepX(), back.getStepY(),
                 back.getStepZ()));
         var pose = stack.last();
-        var quads = buffer.getBuffer(RenderTypes.entityCutout(TextureAtlas.LOCATION_BLOCKS));
+        var quads = buffer.getBuffer(RenderTypes.entityCutout(MachineEffect.blockAtlas()));
         var normal = new Vector3f();
         var point = new Vector3f();
         float[] data = mesh.elements();

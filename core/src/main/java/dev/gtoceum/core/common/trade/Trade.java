@@ -7,7 +7,9 @@
 package dev.gtoceum.core.common.trade;
 
 import appeng.api.networking.IGridNode;
+import com.gregtechceu.gtceu.api.transfer.item.CustomItemStackHandler;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.GTTransferUtils;
 import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -15,8 +17,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.Nullable;
 
 import java.math.BigInteger;
@@ -31,8 +31,8 @@ public final class Trade {
     private static final int TICKS_PER_MINUTE = 1200;
 
     /** Who trades, and where the goods come from and go to. */
-    public record Context(ServerLevel level, BlockPos pos, UUID customer, IItemHandlerModifiable input,
-                          IItemHandlerModifiable output, @Nullable IGridNode power) {
+    public record Context(ServerLevel level, BlockPos pos, UUID customer, CustomItemStackHandler input,
+                          CustomItemStackHandler output, @Nullable IGridNode power) {
         public Wallets wallets() { return Wallets.get(level.getServer()); }
 
         long now() { return level.getServer().overworld().getGameTime(); }
@@ -235,7 +235,7 @@ public final class Trade {
         return unlock < 0 || context.wallets().marked(context.customer, voltage(unlock));
     }
 
-    private static int count(IItemHandlerModifiable from, ItemStack wanted) {
+    private static int count(CustomItemStackHandler from, ItemStack wanted) {
         long count = 0;
         for (int slot = 0; slot < from.getSlots(); slot++) {
             var stack = from.getStackInSlot(slot);
@@ -289,7 +289,7 @@ public final class Trade {
         return times;
     }
 
-    private static void remove(IItemHandlerModifiable from, ItemStack wanted, int amount) {
+    private static void remove(CustomItemStackHandler from, ItemStack wanted, int amount) {
         for (int slot = 0; slot < from.getSlots() && amount > 0; slot++) {
             var stack = from.getStackInSlot(slot);
             if (!ItemStack.isSameItemSameComponents(stack, wanted)) continue;
@@ -303,7 +303,7 @@ public final class Trade {
     private static void deliver(Context context, ItemStack goods, int amount) {
         while (amount > 0) {
             int size = Math.min(amount, goods.getMaxStackSize());
-            var rest = ItemHandlerHelper.insertItemStacked(context.output, goods.copyWithCount(size), false);
+            var rest = GTTransferUtils.insertItem(context.output, goods.copyWithCount(size), false);
             if (!rest.isEmpty()) Block.popResource(context.level, context.pos.above(), rest);
             amount -= size;
         }

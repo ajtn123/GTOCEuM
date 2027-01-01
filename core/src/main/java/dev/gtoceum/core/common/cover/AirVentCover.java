@@ -34,7 +34,7 @@ public final class AirVentCover extends CoverBehavior {
             ticks = coverHolder.subscribeServerTick(ticks, () -> {
                 if (coverHolder.getOffsetTimer() % 20 != 0) return;
                 var pos = coverHolder.getBlockPos().relative(attachedSide);
-                if (!level.hasChunkAt(pos) || !level.isEmptyBlock(pos)) return;
+                if (!level.isLoaded(pos) || !level.isEmptyBlock(pos)) return;
                 var air = AirIntake.air(level);
                 var tank = coverHolder.getFluidHandlerCap(attachedSide, false);
                 if (air != null && tank != null)

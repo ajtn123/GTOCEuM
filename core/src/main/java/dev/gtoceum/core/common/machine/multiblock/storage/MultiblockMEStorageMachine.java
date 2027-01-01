@@ -85,7 +85,7 @@ public class MultiblockMEStorageMachine extends MultiblockControllerMachine impl
             int count = 0;
             for (int n = 1; n <= 14; n++) {
                 var next = pos.relative(direction, n);
-                if (!level.hasChunkAt(next)) return IntList.of();
+                if (!level.isLoaded(next)) return IntList.of();
                 var block = level.getBlockState(next).getBlock();
                 if (block == GTBlocks.STEEL_HULL.get() || block == GTOMachines.VAULT_HATCH.get().getBlock()) {
                     count = n;

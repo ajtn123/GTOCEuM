@@ -105,7 +105,7 @@ public final class TargetMarker extends Item {
         private ServerLevel resolve(ServerLevel level, Target target) {
             var remote = level.getServer().getLevel(target.address().dimension());
             var pos = target.address().pos();
-            if (remote == null || !remote.hasChunkAt(pos) || NetworkMachine.stormBetween(level, remote)) return null;
+            if (remote == null || !remote.isLoaded(pos) || NetworkMachine.stormBetween(level, remote)) return null;
             var entity = remote.getBlockEntity(pos);
             return entity == null || entity instanceof NetworkMachine ? null : remote;
         }

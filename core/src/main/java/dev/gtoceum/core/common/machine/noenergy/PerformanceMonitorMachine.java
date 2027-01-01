@@ -52,7 +52,7 @@ public final class PerformanceMonitorMachine extends MetaMachine {
     private TickManagerService attachedGrid(ServerLevel level) {
         Direction front = getFrontFacing();
         var rear = getBlockPos().relative(front.getOpposite());
-        if (!level.hasChunkAt(rear)) return null;
+        if (!level.isLoaded(rear)) return null;
         var node = GridHelper.getExposedNode(level, rear, front);
         return node != null && node.getGrid().getTickManager() instanceof TickManagerService service ? service : null;
     }

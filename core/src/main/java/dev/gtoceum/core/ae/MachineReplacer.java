@@ -14,6 +14,7 @@ import java.util.function.Supplier;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.common.machine.owner.MachineOwner;
 import com.gregtechceu.gtceu.integration.ae2.machine.MEPatternBufferPartMachine;
+import dev.gtoceum.core.api.tooltip.ItemDetails;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,15 +22,13 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /** Sneak-use turns a placed machine into another of its kind and returns the old block. */
-final class MachineReplacer extends Item {
+final class MachineReplacer extends Item implements ItemDetails {
     private final Supplier<? extends Block> target;
     private final boolean patterns;
 
@@ -135,9 +134,7 @@ final class MachineReplacer extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
-            Consumer<Component> lines, TooltipFlag flags) {
+    public void appendDetails(ItemStack stack, Consumer<Component> lines) {
         lines.accept(Component.translatable("gtoceum_core.ae.replacer." + (patterns ? "patterns" : "storage")));
-        super.appendHoverText(stack, context, display, lines, flags);
     }
 }

@@ -76,7 +76,10 @@ public final class AlfheimGate extends MachineTrait {
         var level = (ServerLevel) getLevel();
         if (!open && !scan) return;
         // A gate at a chunk border waits for its whole frame instead of closing and paying to open again.
-        if (!level.hasChunksAt(getBlockPos().offset(-2, 0, -2), getBlockPos().offset(2, 4, 2))) return;
+        var base = getBlockPos();
+        // The 5x5 footprint spans at most two chunks on each axis.
+        if (!level.isLoaded(base.offset(-2, 0, -2)) || !level.isLoaded(base.offset(-2, 0, 2)) ||
+                !level.isLoaded(base.offset(2, 0, -2)) || !level.isLoaded(base.offset(2, 0, 2))) return;
         if (scan) {
             scanned = true;
             plane = framed(level, plane) ? plane : framed(level, Direction.Axis.X) ? Direction.Axis.X :
@@ -151,7 +154,7 @@ public final class AlfheimGate extends MachineTrait {
     private List<BlockPos> findPools(ServerLevel level) {
         var found = new ArrayList<BlockPos>();
         for (var pos : BlockPos.withinManhattan(getBlockPos(), PYLON_RANGE, PYLON_RANGE, PYLON_RANGE)) {
-            if (level.hasChunkAt(pos) && level.getBlockState(pos).is(BotaniaBlocks.naturaPylon)) found.add(pos.below());
+            if (level.isLoaded(pos) && level.getBlockState(pos).is(BotaniaBlocks.naturaPylon)) found.add(pos.below());
         }
         return found;
     }
@@ -159,7 +162,7 @@ public final class AlfheimGate extends MachineTrait {
     private List<ManaPool> donors() {
         var donors = new ArrayList<ManaPool>();
         for (var pos : pools) {
-            if (getLevel().hasChunkAt(pos) && getLevel().getCapability(BotaniaCapabilities.MANA_RECEIVER, pos,
+            if (getLevel().isLoaded(pos) && getLevel().getCapability(BotaniaCapabilities.MANA_RECEIVER, pos,
                     Direction.UP) instanceof ManaPool pool && pool.getCurrentMana() > 0) donors.add(pool);
         }
         return donors;

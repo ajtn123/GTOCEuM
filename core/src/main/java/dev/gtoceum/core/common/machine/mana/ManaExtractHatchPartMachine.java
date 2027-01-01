@@ -35,7 +35,7 @@ public final class ManaExtractHatchPartMachine extends MultiblockPartMachine {
     private void pull() {
         long space = Math.min(rate, mana.getCapacity() - mana.getStored());
         var pos = getBlockPos().relative(getFrontFacing());
-        if (space <= 0 || !getLevel().hasChunkAt(pos)) return;
+        if (space <= 0 || !getLevel().isLoaded(pos)) return;
         var side = getFrontFacing().getOpposite();
         if (ModList.get().isLoaded("botania")) space -= ManaPull.Botania.pull(getLevel(), pos, side, mana, space);
         if (space > 0 && ModList.get().isLoaded("ars_nouveau")) ManaPull.Ars.pull(getLevel(), pos, side, mana, space);

@@ -134,7 +134,7 @@ public final class ElevatorModuleMachine extends ElectricMultiblockMachine {
         var front = getFrontFacing();
         for (Direction side : new Direction[]{front.getClockWise(), front.getCounterClockWise()}) {
             var pos = getBlockPos().relative(side, 3);
-            if (level.hasChunkAt(pos) && MetaMachine.getMachine(level, pos) instanceof SpaceElevatorMachine lift &&
+            if (level.isLoaded(pos) && MetaMachine.getMachine(level, pos) instanceof SpaceElevatorMachine lift &&
                     lift.isFormed() && (!mega || lift.supportsMegaModules()) &&
                     lift.getFrontFacing() == front && StationNode.owned(lift, team)) return lift;
         }

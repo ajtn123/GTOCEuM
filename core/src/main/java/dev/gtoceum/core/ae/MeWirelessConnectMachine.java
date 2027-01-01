@@ -70,7 +70,7 @@ public final class MeWirelessConnectMachine extends MetaMachine implements IGrid
         var pos = data.read("anchor", GlobalPos.CODEC).orElse(null);
         if (pos == null || !data.contains("network") || !(getLevel() instanceof ServerLevel level)) return null;
         var world = level.getServer().getLevel(pos.dimension());
-        if (world == null || !world.hasChunkAt(pos.pos())) return null;
+        if (world == null || !world.isLoaded(pos.pos())) return null;
         if (!(MetaMachine.getMachine(world, pos.pos()) instanceof MeWirelessConnectMachine target)
                 || target == this || target.isRemoved() || !target.address.equals(data) || !permits(target.getOwnerUUID()))
             return null;

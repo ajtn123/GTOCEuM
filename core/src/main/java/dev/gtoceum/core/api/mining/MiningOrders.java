@@ -142,7 +142,7 @@ public final class MiningOrders {
                 player.isSpectator() || !player.mayBuild() || !player.getMainHandItem().is(Items.COMPASS)) return;
         if (!session.accept(local.getServer().getTickCount())) return;
         var pos = session.controller.pos();
-        if (!local.hasChunkAt(pos) || !player.blockPosition().closerThan(pos, 7.0)) return;
+        if (!local.isLoaded(pos) || !player.blockPosition().closerThan(pos, 7.0)) return;
         var machine = MetaMachine.getMachine(local, pos);
         if (!supports(machine) || !(machine instanceof IRecipeLogicMachine source)) return;
         if (!source.isRecipeLogicAvailable()) {

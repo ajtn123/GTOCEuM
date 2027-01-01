@@ -17,6 +17,7 @@ import dev.gtoceum.core.api.machine.multiblock.TierCasings;
 import dev.gtoceum.core.api.machine.trait.CustomRecipeLogic;
 import dev.gtoceum.core.common.data.GTOFluids;
 import dev.gtoceum.core.common.data.GTORecipeDataKeys;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
@@ -93,7 +94,7 @@ public final class SlaughterhouseMachine extends ElectricMultiblockMachine imple
             return BossSummonerMachine.invader(level, getBlockPos(), getOwnerUUID(), tier, false);
         var pool = circuit == 1 ? PASSIVE : HOSTILE;
         var type = selector.isEmpty() ? pool[level.getRandom().nextInt(pool.length)] : SpawnEggItem.getType(selector);
-        if (type == null || type.builtInRegistryHolder().is(Tags.EntityTypes.BOSSES) || type == EntityType.WITHER || type == EntityType.ENDER_DRAGON)
+        if (type == null || BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(type).is(Tags.EntityTypes.BOSSES) || type == EntityType.WITHER || type == EntityType.ENDER_DRAGON)
             return null;
         return type.create(level, EntitySpawnReason.LOAD) instanceof Mob mob ? mob : null;
     }

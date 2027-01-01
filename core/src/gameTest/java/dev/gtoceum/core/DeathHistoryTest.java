@@ -9,6 +9,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.neoforged.neoforge.network.connection.ConnectionType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
@@ -41,7 +42,7 @@ final class DeathHistoryTest {
             death.getEquipment().put(EquipmentSlot.HEAD, preview);
             deaths.add(death);
         }
-        var buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess());
+        var buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess(), ConnectionType.NEOFORGE);
         try {
             new MessageOpenHistory(deaths).toBytes(buffer);
             helper.assertTrue(buffer.readableBytes() < 1 << 20, "Corpse history payload size");

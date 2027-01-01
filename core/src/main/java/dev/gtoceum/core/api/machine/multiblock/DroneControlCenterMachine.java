@@ -8,12 +8,12 @@ import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.MaintenanceHatchPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.MufflerPartMachine;
+import com.gregtechceu.gtceu.utils.GTTransferUtils;
 import dev.gtoceum.core.api.research.TeamResearch;
 import dev.gtoceum.core.common.data.GTOItems;
 import dev.gtoceum.core.common.machine.multiblock.part.DroneHatchPartMachine;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /** Sweep loaded chunks incrementally, charging the drone only for a completed service. */
 public final class DroneControlCenterMachine extends ElectricMultiblockMachine {
@@ -72,8 +72,8 @@ public final class DroneControlCenterMachine extends ElectricMultiblockMachine {
                         if (slot == source.getSlots()) continue;
                         var stack = source.extractItem(slot, 64, true);
                         var target = output.getInventory().storage;
-                        if (stack.isEmpty() || !ItemHandlerHelper.insertItemStacked(target, stack, true).isEmpty()) continue;
-                        ItemHandlerHelper.insertItemStacked(target, source.extractItem(slot, stack.getCount(), false), false);
+                        if (stack.isEmpty() || !GTTransferUtils.insertItem(target, stack, true).isEmpty()) continue;
+                        GTTransferUtils.insertItem(target, source.extractItem(slot, stack.getCount(), false), false);
                         muffler.setChanged();
                     } else continue;
                     battery.discharge(cost, tier, true, false, false);

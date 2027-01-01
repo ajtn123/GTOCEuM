@@ -8,6 +8,7 @@ import com.gregtechceu.gtceu.api.machine.SimpleTieredMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine;
 import com.gregtechceu.gtceu.api.mui.factory.MachineUIFactory;
+import com.gregtechceu.gtceu.api.transfer.item.CustomItemStackHandler;
 import com.gregtechceu.gtceu.common.blockentity.OpticalPipeBlockEntity;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMachines;
@@ -58,7 +59,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingEvent;
-import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.network.connection.ConnectionType;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
@@ -122,7 +122,7 @@ public final class TradeTest {
         return trade(helper, "goods", trade -> trade.gain.items.stream().anyMatch(stack -> stack.is(item)));
     }
 
-    private static int count(IItemHandler goods, Item item) {
+    private static int count(CustomItemStackHandler goods, Item item) {
         int count = 0;
         for (int slot = 0; slot < goods.getSlots(); slot++) {
             if (goods.getStackInSlot(slot).is(item)) count += goods.getStackInSlot(slot).getCount();
@@ -235,7 +235,7 @@ public final class TradeTest {
         }
         if (ModList.get().isLoaded("apothic_enchanting")) {
             var shield = sale(helper, Items.SHIELD).gain.items.stream().filter(stack -> stack.is(Items.SHIELD)).findFirst().orElseThrow();
-            equal(helper, 2, shield.getEnchantments().size(), "Enchantments on the shield");
+            equal(helper, 2, shield.getTagEnchantments().size(), "Enchantments on the shield");
         }
 
         // Coins go in and out of the wallet, through the window.
@@ -397,7 +397,7 @@ public final class TradeTest {
                     + miner.getRecipeLogic().getBestFailureReason());
             equal(helper, 2, coins.mined(team), "Mined coins");
             equal(helper, 400, coins.missing(team), "Work missing for the next coin");
-            equal(helper, 2, count(bus, coin), "Osmium coins in the output bus");
+            equal(helper, 2, count(bus.storage, coin), "Osmium coins in the output bus");
             helper.succeed();
         });
     }

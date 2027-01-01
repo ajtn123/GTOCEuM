@@ -19,6 +19,7 @@ LOADED = 'net.neoforged.fml.ModList.get().isLoaded("%s")'
 # Renames in all files ------------------------------------------------------------------------------------------------
 
 RENAMED = {
+    'FluidStorageKeys.MOLTEN': 'FluidStorageKeys.LIQUID',
     # GregTech Modern has no machines for these, so core does.
     'GCYMMachines.LARGE_CRUSHER.': 'dev.gtoceum.core.common.data.machines.MagicMultiblocks.LARGE_CRUSHER.',
     # The retired Ad Astra duct supplied the pressure line inside the larger stainless pipe.

@@ -55,7 +55,7 @@ public final class EncapsulatorExecutionModuleMachine extends ElectricMultiblock
     public GTRecipe nextStep() {
         if (!linked || !isFormed() || isRemote()) return null;
         var pos = BlockPos.of(address);
-        if (!getLevel().hasChunkAt(pos) || !(MetaMachine.getMachine(getLevel(), pos) instanceof ProcessingEncapsulatorMachine center)
+        if (!getLevel().isLoaded(pos) || !(MetaMachine.getMachine(getLevel(), pos) instanceof ProcessingEncapsulatorMachine center)
                 || !MachineAccessPort.sameTeam(this, center)) return null;
         var steps = center.program();
         if (steps == null || !signature.equals(signature(steps))) return null;

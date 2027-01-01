@@ -74,7 +74,8 @@ final class ProductionRecoveryTest {
         var first = RecipeHelper.getOutputItems(roll);
         var retry = RecipeHelper.getOutputItems(recycler.createCustomRecipe());
         h.assertTrue(roll.duration == 2500 && first.stream().mapToInt(ItemStack::getCount).sum() == 125
-                && ItemStack.listMatches(first, retry), "Exactly one stable output per scrap box, including the remainder");
+                && first.size() == retry.size()
+                && java.util.stream.IntStream.range(0, first.size()).allMatch(i -> ItemStack.matches(first.get(i), retry.get(i))), "Exactly one stable output per scrap box, including the remainder");
         boolean salvage = false;
         for (int seed = 1; seed < 4096 && !salvage; seed += 2) {
             salvage = RecipeHelper.getOutputItems(RecyclerMachine.unpack(64, seed)).stream()

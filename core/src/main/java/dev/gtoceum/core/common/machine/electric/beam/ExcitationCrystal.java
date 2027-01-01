@@ -29,7 +29,7 @@ public final class ExcitationCrystal extends MetaMachine {
         if (paid[face] >= cost) return true;
         for (var side : Direction.values()) {
             var pos = getBlockPos().relative(side);
-            if (getLevel().hasChunkAt(pos) && MetaMachine.getMachine(getLevel(), pos) instanceof CrystalExciterMachine exciter &&
+            if (getLevel().isLoaded(pos) && MetaMachine.getMachine(getLevel(), pos) instanceof CrystalExciterMachine exciter &&
                     exciter.pay(cost - paid[face])) {
                 paid[face] = cost;
                 return true;

@@ -448,7 +448,7 @@ public class CompositeMaterialsProcessing {
                 CoreRecipes.id("silicon_carbide_fiber_reinforced_nickel_based_composite_rough_blank"), 200, 32700)
                 .feed(GTOTagPrefix.FIBER_MESH, GTOMaterials.SiliconCarbide, 4)
                 .yieldItem(GTOTagPrefix.ROUGH_BLANK, GTOMaterials.SiliconCarbideFiberReinforcedNickelBasedComposite)
-                .feed(GTOMaterials.InconelX750.getFluid(FluidStorageKeys.MOLTEN, 1296))
+                .feed(GTOMaterials.InconelX750.getFluid(FluidStorageKeys.LIQUID, 1296))
                 .circuit(2)
                 .register(CoreRecipes.output());
 

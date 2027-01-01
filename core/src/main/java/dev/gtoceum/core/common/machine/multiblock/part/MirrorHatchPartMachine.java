@@ -83,7 +83,7 @@ public final class MirrorHatchPartMachine extends TieredPartMachine {
     }
 
     private MultiblockPartMachine resolve(BlockPos pos) {
-        if (!getLevel().hasChunkAt(pos)) return null;
+        if (!getLevel().isLoaded(pos)) return null;
         var target = MetaMachine.getMachine(getLevel(), pos);
         if (!supported(target) || !owns(getOwnerUUID(), target)) return null;
         return (MultiblockPartMachine) target;

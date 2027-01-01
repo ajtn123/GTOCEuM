@@ -53,7 +53,7 @@ public final class SourceHatches extends MachineTrait {
 
     private void pushSource(Direction side) {
         var target = getBlockPos().relative(side);
-        if (!getLevel().hasChunkAt(target)) return;
+        if (!getLevel().isLoaded(target)) return;
         var jar = getLevel().getCapability(CapabilityRegistry.SOURCE_CAPABILITY, target, side.getOpposite());
         if (jar instanceof SourceManaPort other && other.canExtract()) return; // Not back and forth.
         if (jar != null) ManaUnification.transferSource(port, jar, rate, false);

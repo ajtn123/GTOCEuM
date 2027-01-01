@@ -29,7 +29,7 @@ public final class ProbeReceiver extends ElectricMultiblockMachine {
         for (int x = -radius; x <= radius; x++) {
             for (int z = -radius; z <= radius; z++) {
                 var pos = center.offset(x, 0, z);
-                if (!level.hasChunkAt(pos) ||
+                if (!level.isLoaded(pos) ||
                         level.getHeight(Heightmap.Types.WORLD_SURFACE, pos.getX(), pos.getZ()) > pos.getY()) return false;
             }
         }

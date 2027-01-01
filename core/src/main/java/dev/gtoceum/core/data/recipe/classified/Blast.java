@@ -32,7 +32,7 @@ final class Blast {
                 CoreRecipes.id("molten_stainless_steel"), 480, 120)
                 .feed(TagPrefix.dust, GTMaterials.StainlessSteel, 8)
                 .feedFluid(GTMaterials.StainlessSteel, 1152)
-                .yieldFluid(GTMaterials.StainlessSteel.getFluid(FluidStorageKeys.MOLTEN, 2304))
+                .yieldFluid(GTMaterials.StainlessSteel.getFluid(FluidStorageKeys.LIQUID, 2304))
                 .kelvin(2428)
                 .circuit(3)
                 .register(CoreRecipes.output());
@@ -41,7 +41,7 @@ final class Blast {
                 CoreRecipes.id("molten_manganese_phosphide"), 400, 120)
                 .feed(TagPrefix.dust, GTMaterials.ManganesePhosphide, 8)
                 .feedFluid(GTMaterials.ManganesePhosphide, 1152)
-                .yieldFluid(GTMaterials.ManganesePhosphide.getFluid(FluidStorageKeys.MOLTEN, 2304))
+                .yieldFluid(GTMaterials.ManganesePhosphide.getFluid(FluidStorageKeys.LIQUID, 2304))
                 .kelvin(1200)
                 .circuit(3)
                 .register(CoreRecipes.output());

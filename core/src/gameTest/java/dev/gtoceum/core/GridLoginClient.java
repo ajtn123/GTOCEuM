@@ -319,7 +319,7 @@ public final class GridLoginClient {
         driveTicks = driveReady = 0;
         var screen = new net.minecraft.client.gui.screens.inventory.InventoryScreen(event.getPlayer());
         var ghost = new brachy.modularui.widgets.slot.ModularSlot(
-                new net.neoforged.neoforge.items.ItemStackHandler(1), 0);
+                new com.gregtechceu.gtceu.api.transfer.item.CustomItemStackHandler(1), 0);
         ghost.initialize(null, true);
         if (!net.blay09.mods.inventoryessentials.InventoryEssentialsIgnores.shouldIgnoreSlot(screen, ghost)) {
             throw new AssertionError("Inventory gestures must skip ghost slots");

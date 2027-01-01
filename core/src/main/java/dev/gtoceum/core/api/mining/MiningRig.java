@@ -32,7 +32,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import com.gregtechceu.gtceu.utils.GTTransferUtils;
 
 import java.util.List;
 
@@ -46,7 +46,7 @@ final class MiningRig {
     final int tier;
     final int radius;
     final int sites;
-    private IItemHandlerModifiable output;
+    private NotifiableAccountedInvWrapper output;
     private ItemStack pick;
     private MEOutputBusPartMachine me;
     private Boolean backlog;
@@ -194,7 +194,7 @@ final class MiningRig {
     void deliver(List<ItemStack> stacks) {
         for (var stack : stacks) {
             var leftover = me != null ? me.getInventory().insertItemInternal(0, stack, false) :
-                    ItemHandlerHelper.insertItemStacked(output, stack, false);
+                    GTTransferUtils.insertItem(output, stack, false);
             // A neighbour can change storage during a block update after successful simulation.
             if (!leftover.isEmpty()) Block.popResource(level, machine.getBlockPos().above(), leftover);
         }

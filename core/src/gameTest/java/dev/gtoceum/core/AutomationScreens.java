@@ -77,7 +77,7 @@ final class AutomationScreens {
                     throw new AssertionError("Pattern search did not isolate row 32, got " + active + " active slots");
                 var jei = JEIPlugin.instance();
                 var cobble = new ItemStack(Items.COBBLESTONE);
-                var ingredient = jei.getIngredientManager().createTypedIngredient(VanillaTypes.ITEM_STACK, cobble).orElseThrow();
+                var ingredient = jei.getIngredientManager().createTypedIngredient(VanillaTypes.ITEM_STACK, cobble, false).orElseThrow();
                 var targets = jei.getScreenHelper().getGhostIngredientHandlers(screen).stream()
                         .flatMap(handler -> handler.getTargetsTyped(screen, ingredient, true).stream()).toList();
                 if (targets.size() != 9) throw new AssertionError("Expected nine JEI ghost targets, found " + targets.size());

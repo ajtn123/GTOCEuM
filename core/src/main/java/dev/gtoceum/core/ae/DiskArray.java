@@ -33,7 +33,7 @@ final class DiskArray {
         BlockPos result = null;
         for (var side : Direction.values()) {
             var pos = center.relative(side);
-            if (!level.hasChunkAt(pos) || !block.test(level.getBlockState(pos))) continue;
+            if (!level.isLoaded(pos) || !block.test(level.getBlockState(pos))) continue;
             if (result != null) return null;
             result = pos;
         }
@@ -56,7 +56,7 @@ final class DiskArray {
             var pos = queue.remove();
             for (var side : Direction.values()) {
                 var next = pos.relative(side);
-                if (!level.hasChunkAt(next) || !seen.add(next)) continue;
+                if (!level.isLoaded(next) || !seen.add(next)) continue;
                 var state = level.getBlockState(next);
                 if (isController(state)) {
                     if (!pos.equals(controller)) return 0;
@@ -81,7 +81,7 @@ final class DiskArray {
         long total = 0;
         for (var side : Direction.values()) {
             var pos = controller.relative(side);
-            if (!level.hasChunkAt(pos)) continue;
+            if (!level.isLoaded(pos)) continue;
             var block = level.getBlockState(pos).getBlock();
             for (var entry : BlockMap.HERMETIC_CASING.int2ObjectEntrySet()) {
                 if (block == entry.getValue().get()) multiplier = Math.max(multiplier, entry.getIntKey() + 1);

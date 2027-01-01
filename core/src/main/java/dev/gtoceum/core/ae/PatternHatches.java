@@ -29,7 +29,7 @@ import com.gregtechceu.gtceu.utils.ExtendedUseOnContext;
 import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionResult;
-import net.neoforged.neoforge.fluids.FluidUtil;
+import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 import com.gregtechceu.gtceu.api.machine.feature.IRecipeLogicMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
@@ -99,9 +99,9 @@ final class PatternHatches {
             var player = context.getPlayer();
             if (!wildcard || player == null || !player.isShiftKeyDown()) return super.onUse(context);
             var stack = context.getItemInHand();
-            var sample = FluidUtil.getFluidContained(stack);
+            var sample = FluidUtil.getFirstStackContained(stack);
             var entry = ChemicalHelper.getMaterialEntry(stack.getItem());
-            Material material = sample.isPresent() ? ChemicalHelper.getMaterial(sample.get().getFluid()) :
+            Material material = !sample.isEmpty() ? ChemicalHelper.getMaterial(sample.getFluid()) :
                     entry == null ? null : entry.material();
             if (material == null && !stack.isEmpty()) return super.onUse(context);
             if (!isRemote() && WirelessGrid.belongsTo(getOwner(), player.getUUID())) {

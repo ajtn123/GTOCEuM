@@ -8,6 +8,7 @@ package dev.gtoceum.core.common.trade;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.gtoceum.core.GtoceumCore;
+import dev.gtoceum.core.api.tooltip.ItemDetails;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentType;
@@ -17,8 +18,6 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -30,7 +29,7 @@ import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 /** Lets its holder's wallet pay in a Trading Station. The players on the card may spend from it. */
-public final class MembershipCard extends Item {
+public final class MembershipCard extends Item implements ItemDetails {
     public record Member(UUID id, String name) {
         static final Codec<Member> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 UUIDUtil.CODEC.fieldOf("id").forGetter(Member::id),
@@ -72,8 +71,7 @@ public final class MembershipCard extends Item {
     public static @Nullable Account account(ItemStack card) { return card.get(ACCOUNT.get()); }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> lines,
-                                TooltipFlag flag) {
+    public void appendDetails(ItemStack stack, Consumer<Component> lines) {
         var account = account(stack);
         if (account == null) {
             lines.accept(Trade.text("card.blank"));

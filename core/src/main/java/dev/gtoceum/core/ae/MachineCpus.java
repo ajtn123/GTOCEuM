@@ -40,7 +40,7 @@ final class MachineCpus implements ICraftingCpuProvider {
             BlockPos controller = null;
             for (var side : Direction.values()) {
                 var pos = origin.relative(side);
-                if (!level.hasChunkAt(pos) || !level.getBlockState(pos).is(CoreAE.SUPER.get())) continue;
+                if (!level.isLoaded(pos) || !level.getBlockState(pos).is(CoreAE.SUPER.get())) continue;
                 if (controller != null) return EMPTY;
                 controller = pos;
             }
@@ -56,7 +56,7 @@ final class MachineCpus implements ICraftingCpuProvider {
                 var from = open.remove();
                 for (var side : Direction.values()) {
                     var pos = from.relative(side);
-                    if (!seen.add(pos) || !level.hasChunkAt(pos)) continue;
+                    if (!seen.add(pos) || !level.isLoaded(pos)) continue;
                     var state = level.getBlockState(pos);
                     if (state.is(CoreAE.SUPER.get()) || state.is(CoreAE.CPU.get()) && !pos.equals(origin)) return EMPTY;
                     if (from.equals(controller)) {

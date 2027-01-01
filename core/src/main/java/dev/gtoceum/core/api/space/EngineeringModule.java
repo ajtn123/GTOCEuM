@@ -29,7 +29,7 @@ public final class EngineeringModule extends ElectricMultiblockMachine {
         var front = lift.getFrontFacing();
         for (int side : new int[]{-3, 3}) {
             var pos = lift.getBlockPos().relative(front.getClockWise(), side);
-            if (level.hasChunkAt(pos) && MetaMachine.getMachine(level, pos) instanceof EngineeringModule module &&
+            if (level.isLoaded(pos) && MetaMachine.getMachine(level, pos) instanceof EngineeringModule module &&
                     module.isFormed() && module.getFrontFacing() == front && StationNode.owned(module, owner)) {
                 int threshold = Math.max(1, dev.gtoceum.core.config.GTORules.SPACE_DATA_WORKS.get() * 4 / (3 + lift.getTier()));
                 long total = (owner.equals(module.team) ? module.remainder : 0L) + works;
@@ -47,7 +47,7 @@ public final class EngineeringModule extends ElectricMultiblockMachine {
         if (body == null || body.orbit() == null) return false;
         var orbit = level.getServer().getLevel(body.orbit());
         var pos = lift.getBlockPos();
-        if (orbit == null || !orbit.hasChunkAt(pos)) return false;
+        if (orbit == null || !orbit.isLoaded(pos)) return false;
         for (var other : orbit.getChunkAt(pos).getBlockEntities().keySet()) {
             if (other.getX() == pos.getX() && other.getZ() == pos.getZ() &&
                     MetaMachine.getMachine(orbit, other) instanceof StationNode node &&

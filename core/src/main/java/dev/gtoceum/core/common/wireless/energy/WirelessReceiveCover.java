@@ -96,7 +96,7 @@ public final class WirelessReceiveCover extends CoverBehavior implements Wireles
         if (need < voltage) return;
         if (carry < need) {
             var adjacent = host.getBlockPos().relative(attachedSide);
-            if (!level.hasChunkAt(adjacent)) return;
+            if (!level.isLoaded(adjacent)) return;
             var node = appeng.api.networking.GridHelper.getExposedNode(level, adjacent, attachedSide.getOpposite());
             carry += WirelessGrid.transfer(node, tier, need - carry, false, level.getGameTime());
         }

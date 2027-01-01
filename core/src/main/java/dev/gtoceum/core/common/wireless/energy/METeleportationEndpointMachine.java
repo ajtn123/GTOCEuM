@@ -62,7 +62,7 @@ public final class METeleportationEndpointMachine extends MetaMachine implements
         var owner = TeamResearch.team(getOwnerUUID());
         return !isRemoved() && node != null && node.isActive() && owner != null
                 && owner.equals(TeamResearch.team(player.getUUID()))
-                && getLevel() instanceof ServerLevel level && level.hasChunkAt(getBlockPos())
+                && getLevel() instanceof ServerLevel level && level.isLoaded(getBlockPos())
                 && level.getBlockEntity(getBlockPos()) == this && level.mayInteract(player, getBlockPos());
     }
 

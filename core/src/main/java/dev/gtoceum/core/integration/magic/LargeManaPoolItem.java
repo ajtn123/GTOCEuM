@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 package dev.gtoceum.core.integration.magic;
 
+import dev.gtoceum.core.api.tooltip.ItemDetails;
 import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
@@ -11,8 +12,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -23,7 +22,7 @@ import java.util.function.Consumer;
 import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
 
 /** Places all nine cells, or nothing. Against a pool of the same kind, the new unit lines up with it. */
-public final class LargeManaPoolItem extends BlockItem {
+public final class LargeManaPoolItem extends BlockItem implements ItemDetails {
     public LargeManaPoolItem(LargeManaPool block, Properties properties) {
         super(block, properties);
     }
@@ -71,9 +70,7 @@ public final class LargeManaPoolItem extends BlockItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
-                                Consumer<Component> lines, TooltipFlag flag) {
-        super.appendHoverText(stack, context, display, lines, flag);
+    public void appendDetails(ItemStack stack, Consumer<Component> lines) {
         lines.accept(Component.translatable("gtoceum_core.mana_pool.capacity",
                 formatNumbers(((LargeManaPool) getBlock()).unitCapacity)).withStyle(ChatFormatting.GRAY));
         lines.accept(Component.translatable("gtoceum_core.mana_pool.merging").withStyle(ChatFormatting.GRAY));
