@@ -96,8 +96,8 @@ Core adjusts data and resources at load time. The [client integration pack](../.
 | OpenBlocks Elevator 1.16.4 | Two broken language files are completed (Czech, British English). |
 | Bilingual Tooltips 1.0.1 | Repeated keys in a language file no longer stop it from loading. |
 | Jade and Balm | When a translation only supplies the old FML mod description key, the language loader also supplies its value to NeoForge's mod list. |
-| ExtendedAE | GuideME shows GregTech's silicon ingot and block in the installed languages. Core omits the old quartz blend page because its recipes are disabled. |
-| Botania | Skip the optional backpack and storage model definitions when their respective Sophisticated mods are absent. |
+| ExtendedAE | GuideME shows GregTech's silicon ingot and block in the installed languages. Core omits the old quartz blend page because its recipes are disabled. Without AppliedE, it skips the unregistered EMC interface part's model. |
+| Botania | Skip backpack and storage models when their respective Sophisticated mods are absent. Skip unregistered motor and inkwell item models when Create and Thaumaturge are absent, respectively. |
 | FTB Library | [Entity icon settings](../../core/src/main/resources/assets/ftblibrary/textures/faces) select faces from existing textures and skins for 50 mobs. |
 | Minecraft 26.1.2 | When the client reloads translations, [Core](../../core/src/main/java/dev/gtoceum/core/mixin/ClientLanguageMixin.java) skips a rename if its old key is absent. This applies only to the profiling prompt (`debug.profiling.start.rebindable`) and the lava source conversion rule (`gamerule.lavaSourceConversion`). |
 

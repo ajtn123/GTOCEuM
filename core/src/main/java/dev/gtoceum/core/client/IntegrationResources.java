@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import com.mojang.serialization.JsonOps;
 import dev.gtoceum.core.GtoceumCore;
 import net.minecraft.SharedConstants;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackLocationInfo;
@@ -30,6 +31,7 @@ import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -61,17 +63,26 @@ public final class IntegrationResources extends EmptyPackResources {
         super(info, new PackMetadataSection(info.title(), SharedConstants.getCurrentVersion().packVersion(PackType.CLIENT_RESOURCES).minorRange()));
         var mods = ModList.get();
         var blocked = new ArrayList<IdentifierPattern>();
-        // Botania disables the items, but Minecraft still reads their optional loader definitions.
+        // Minecraft loads item models even when an optional integration never registered the item.
         if (mods.isLoaded("botania")) {
             if (!mods.isLoaded("sophisticatedbackpacks")) blocked.add(path("botania", BOTANIA + "backpack[.]json$"));
             if (!mods.isLoaded("sophisticatedstorage")) blocked.add(path("botania", BOTANIA + "(?:barrel|chest|tank)[.]json$"));
+            if (!mods.isLoaded("create")) skipUnregistered(blocked, "botania", "mana_motor");
+            if (!mods.isLoaded("thaumaturge")) skipUnregistered(blocked, "botania", "mana_inkwell");
         }
+        if (mods.isLoaded(EXTENDED) && !mods.isLoaded("appliede")) skipUnregistered(blocked, EXTENDED, "ex_emc_interface_part");
         if (mods.isLoaded(EXTENDED) && GtoceumCore.hasAE2Fork()) {
             // The blend recipes have been retired. Keep the storage page in every installed language.
             blocked.add(path(EXTENDED, GUIDE + "quartz_blend[.]md$"));
             siliconPages();
         }
         filters = ResourceFilterSection.TYPE.withValue(new ResourceFilterSection(blocked));
+    }
+
+    private static void skipUnregistered(Collection<IdentifierPattern> blocked, String namespace, String item) {
+        if (!BuiltInRegistries.ITEM.containsKey(Identifier.fromNamespaceAndPath(namespace, item))) {
+            blocked.add(path(namespace, "^items/" + item + "[.]json$"));
+        }
     }
 
     private static IdentifierPattern path(String namespace, String pattern) {
