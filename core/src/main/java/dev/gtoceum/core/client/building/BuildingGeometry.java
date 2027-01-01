@@ -23,7 +23,7 @@ final class BuildingGeometry {
         }
     }
 
-    private static JsonArray point(double x, double y, double z) {
+    private static JsonArray point(int x, int y, int z) {
         var a = new JsonArray(3);
         a.add(x);
         a.add(y);
@@ -31,7 +31,7 @@ final class BuildingGeometry {
         return a;
     }
 
-    private void box(double x, double y, double z, double x2, double y2, double z2, String... hidden) {
+    private void box(int x, int y, int z, int x2, int y2, int z2, String... hidden) {
         var skip = List.of(hidden);
         for (int i = 0; i < surface.layers().size(); ++i) {
             var part = new JsonObject();
@@ -104,15 +104,10 @@ final class BuildingGeometry {
                 model.box(5, 0, 0, 11, 13, 4, "south");
                 model.box(5, 0, 12, 11, 13, 16, "north");
             }
-            case "button" -> model.box(5, 0, 6, 11, 2, 10);
-            case "button_pressed" -> model.box(5, 0, 6, 11, 1.02, 10);
-            case "button_inventory" -> model.box(5, 6, 6, 11, 10, 10);
-            case "pressure_plate_up" -> model.box(1, 0, 1, 15, 1, 15);
-            case "pressure_plate_down" -> model.box(1, 0, 1, 15, 0.5, 15);
             default -> throw new IllegalArgumentException("Unsupported layered model " + shape);
         }
         var json = new JsonObject();
-        json.addProperty("parent", "minecraft:block/" + (shape.equals("pressure_plate_up") ? "thin_block" : "block"));
+        json.addProperty("parent", "minecraft:block/block");
         json.add("textures", model.textures);
         json.add("elements", model.elements);
         return json;
