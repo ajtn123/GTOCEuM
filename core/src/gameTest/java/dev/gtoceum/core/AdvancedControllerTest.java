@@ -10,11 +10,9 @@ import com.gregtechceu.gtceu.common.data.GTItems;
 import dev.gtoceum.core.common.data.machines.MultiBlockC;
 import dev.gtoceum.core.common.data.machines.MultiBlockD;
 import dev.gtoceum.core.common.data.machines.MultiBlockI;
-import dev.gtoceum.core.common.data.machines.MultiBlockG;
 import dev.gtoceum.core.common.machine.multiblock.electric.AdvancedFusionReactorMachine;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import dev.gtoceum.core.common.machine.multiblock.electric.EnergyInjectorMachine;
-import dev.gtoceum.core.common.machine.multiblock.electric.NetherReactorCoreMachine;
 import dev.gtoceum.core.common.machine.multiblock.electric.SolarStormAggregationReactor;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.GodForgeMachine;
 import dev.gtoceum.core.common.machine.multiblock.noenergy.NeutronVortexMachine;
@@ -24,22 +22,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 
 final class AdvancedControllerTest {
-    static void transport(GameTestHelper helper) {
-        var transporter = (NetherReactorCoreMachine) MachinePortTest.form(helper, MultiBlockG.NETHER_REACTOR_CORE.get(),
-                new BlockPos(14, 3, 6));
-        helper.assertTrue(transporter.isFormed(), "Nether Reactor Core forms");
-        var source = transporter.getEnergyContainer();
-        long consumed = 0;
-        for (int tick = 0; tick < 900 && transporter.stored() < NetherReactorCoreMachine.COST; tick++) {
-            source.addEnergy(2048);
-            long before = source.getEnergyStored();
-            transporter.chargeTick();
-            consumed += before - source.getEnergyStored();
-        }
-        helper.assertTrue(transporter.stored() == NetherReactorCoreMachine.COST && consumed == transporter.stored(),
-                "Charge once without excess draw " + transporter.stored());
-        transporter.invalidateStructure();
-        helper.assertTrue(transporter.stored() == 0, "Invalidate the transport buffer");
+    static void fusion(GameTestHelper helper) {
         var fusion = (AdvancedFusionReactorMachine) MachinePortTest.form(helper,
                 MultiBlockD.KUANGBIAO_ONE_GIANT_NUCLEAR_FUSION_REACTOR.get(), new BlockPos(35, 16, 33));
         helper.assertTrue(fusion.isFormed() && fusion.getTier() == GTValues.LuV && fusion.startupCapacity() > 0,

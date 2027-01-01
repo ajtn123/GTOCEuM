@@ -15,7 +15,7 @@ import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import java.util.List;
 import java.util.UUID;
 
-final class CommandTravelTest {
+public final class CommandTravelTest {
     private CommandTravelTest() {}
 
     static void local(ServerPlayer player) {
@@ -41,7 +41,7 @@ final class CommandTravelTest {
             throw new AssertionError("Cross-dimension command moved the player or consumed cooldown: " + target.getDimensionId());
     }
 
-    static void dimensions(ServerLevel earth) {
+    public static void dimensions(ServerLevel earth) {
         var moon = earth.getServer().getLevel(SpaceBody.MOON.surface());
         if (moon == null) throw new IllegalStateException("Missing Moon for command checks");
         var player = FakePlayerFactory.get(earth, new GameProfile(UUID.randomUUID(), "Home-Tester"));

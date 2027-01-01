@@ -594,7 +594,6 @@ src/main/resources/assets/gtoceum_core/blockstates/nanites_circuit_assembly_fact
 src/main/resources/assets/gtoceum_core/blockstates/nanites_integrated_processing_center.json
 src/main/resources/assets/gtoceum_core/blockstates/nano_forge.json
 src/main/resources/assets/gtoceum_core/blockstates/nano_phagocytosis_plant.json
-src/main/resources/assets/gtoceum_core/blockstates/nether_reactor_core.json
 src/main/resources/assets/gtoceum_core/blockstates/neutron_activator.json
 src/main/resources/assets/gtoceum_core/blockstates/neutron_compressor.json
 src/main/resources/assets/gtoceum_core/blockstates/neutron_forging_anvil.json
@@ -1803,7 +1802,6 @@ src/main/resources/assets/gtoceum_core/items/nanites_circuit_assembly_factory.js
 src/main/resources/assets/gtoceum_core/items/nanites_integrated_processing_center.json
 src/main/resources/assets/gtoceum_core/items/nano_forge.json
 src/main/resources/assets/gtoceum_core/items/nano_phagocytosis_plant.json
-src/main/resources/assets/gtoceum_core/items/nether_reactor_core.json
 src/main/resources/assets/gtoceum_core/items/neutron_activator.json
 src/main/resources/assets/gtoceum_core/items/neutron_compressor.json
 src/main/resources/assets/gtoceum_core/items/neutron_forging_anvil.json
@@ -4503,11 +4501,6 @@ src/main/resources/assets/gtoceum_core/models/block/machine/nano_phagocytosis_pl
 src/main/resources/assets/gtoceum_core/models/block/machine/nano_phagocytosis_plant/part_1.json
 src/main/resources/assets/gtoceum_core/models/block/machine/nano_phagocytosis_plant/part_2.json
 src/main/resources/assets/gtoceum_core/models/block/machine/nano_phagocytosis_plant/part_3.json
-src/main/resources/assets/gtoceum_core/models/block/machine/nether_reactor_core.json
-src/main/resources/assets/gtoceum_core/models/block/machine/nether_reactor_core/part_0.json
-src/main/resources/assets/gtoceum_core/models/block/machine/nether_reactor_core/part_1.json
-src/main/resources/assets/gtoceum_core/models/block/machine/nether_reactor_core/part_2.json
-src/main/resources/assets/gtoceum_core/models/block/machine/nether_reactor_core/part_3.json
 src/main/resources/assets/gtoceum_core/models/block/machine/neutron_activator.json
 src/main/resources/assets/gtoceum_core/models/block/machine/neutron_activator/part_0.json
 src/main/resources/assets/gtoceum_core/models/block/machine/neutron_activator/part_1.json
@@ -6995,7 +6988,6 @@ src/main/resources/assets/gtoceum_core/models/item/nanites_circuit_assembly_fact
 src/main/resources/assets/gtoceum_core/models/item/nanites_integrated_processing_center.json
 src/main/resources/assets/gtoceum_core/models/item/nano_forge.json
 src/main/resources/assets/gtoceum_core/models/item/nano_phagocytosis_plant.json
-src/main/resources/assets/gtoceum_core/models/item/nether_reactor_core.json
 src/main/resources/assets/gtoceum_core/models/item/neutron_activator.json
 src/main/resources/assets/gtoceum_core/models/item/neutron_compressor.json
 src/main/resources/assets/gtoceum_core/models/item/neutron_forging_anvil.json

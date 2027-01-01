@@ -61,7 +61,12 @@ public final class SpaceWorldVerification {
                 } finally {
                     if (forced) server.submit(() -> earth.setChunkForced(0, 0, false)).join();
                 }
-                server.submit(() -> dev.gtoceum.core.TransportWorldTest.check(server.overworld())).join();
+                // GameTestServer does not load the custom level stems that these trips need.
+                server.submit(() -> {
+                    dev.gtoceum.core.common.wireless.energy.EndpointTest.dimensions(server.overworld());
+                    if (net.neoforged.fml.ModList.get().isLoaded("ftbessentials"))
+                        dev.gtoceum.core.CommandTravelTest.dimensions(server.overworld());
+                }).join();
                 if (net.neoforged.fml.ModList.get().isLoaded("masterfulbotany"))
                     server.submit(() -> dev.gtoceum.core.integration.magic.AlfheimTest.worlds(server)).join();
                 var earlyStorage = EarlyStorageTest.prepare(server);

@@ -655,7 +655,6 @@ gtoceum_core:
       shown: Mining area shown
       hidden: Mining area hidden
   transport:
-    charge: "Transport Charge: %s / %s EU"
     local_only: This command only works within your current dimension. Use /home to return to your own saved home.
   mirror:
     recorded: Hatch location recorded

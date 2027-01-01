@@ -1,6 +1,0 @@
-{
-  "parent": "gtoceum_core:block/machine/nether_reactor_core",
-  "textures": {
-    "particle": "gtoceum_core:block/gold_block"
-  }
-}

@@ -351,7 +351,7 @@ public final class MachinePortTest {
             tests.register(GtoceumCore.id("gto_max_production"), MaxProductionTest::check);
             tests.register(GtoceumCore.id("gto_nanite_module"), NaniteModuleTest::check);
             tests.register(GtoceumCore.id("gto_swarm_tiers"), MachinePortTest::checkSwarmTiers);
-            tests.register(GtoceumCore.id("gto_fusion_and_transport"), AdvancedControllerTest::transport);
+            tests.register(GtoceumCore.id("gto_advanced_fusion"), AdvancedControllerTest::fusion);
             tests.register(GtoceumCore.id("gto_neutron_vortex"), AdvancedControllerTest::check);
             tests.register(GtoceumCore.id("gto_forestry_and_parts"), ForestryAndPartsTest::check);
             tests.register(GtoceumCore.id("gto_industrial_machines"), IndustrialMachineTest::check);
@@ -3969,8 +3969,6 @@ public final class MachinePortTest {
                 if (dev.gtoceum.core.common.block.BlockMap.HERMETIC_CASING.values().stream().anyMatch(b -> b.get() == block))
                     state = GTBlocks.HERMETIC_CASING_IV.get().defaultBlockState();
             }
-            if (definition == MultiBlockG.NETHER_REACTOR_CORE.get() && PartAbility.INPUT_ENERGY.isApplicable(state.getBlock()))
-                state = GTMachines.ENERGY_INPUT_HATCH[GTValues.EV].get().getBlock().defaultBlockState();
             if (definition == GeneratorMultiblock.ADVANCED_HYPER_REACTOR.get()) {
                 if (PartAbility.IMPORT_FLUIDS.isApplicable(state.getBlock()))
                     state = GTMachines.FLUID_IMPORT_HATCH_4X[GTValues.IV].get().getBlock().defaultBlockState();

@@ -59,7 +59,6 @@ final class MachineFaces {
         MEGA_BATH_TANK(Shell.VESSEL, 0x49bcf8, "..====.. ...::... .======. .:o::o:. =#++++#= :##==##: :------: .::::::."),
         MOLECULAR_ASSEMBLY_FACTORY(Shell.TERMINAL, 0xb984fa, "##....## ##.==.## ..:..:.. .=.++.=. .=.++.=. ..:..:.. ##.==.## ##....##"),
         MOLECULAR_TRANSFORMER(Shell.COIL, 0x65e4c7, "........ ...++... ...##... ..=..=.. .:....:. +#....#+ ##====## ........"),
-        NETHER_REACTOR_CORE(Shell.KILN, 0xff406e, "..oooo.. .o####o. o##--##o o#-++-#o o#-++-#o o##--##o .o####o. ..oooo.."),
         NEUTRON_VORTEX(Shell.ROTOR, 0x9f81ff, "...####. .##...-# .#.##..# #..++-.# #.-++..# #..##.#. #-...##. .####..."),
         RARITY_FORGE(Shell.KILN, 0xffcf61, "..+###.. .+++###. ..###-.. ...#-... ======== .:::::=. ..:oo:.. .oooooo."),
         SUPERCONDUCTING_ELECTROMAGNETISM(Shell.COIL, 0x62c6ff, "..+..+.. .+....+. ==....== ##....oo ##....oo ##....oo .##==oo. ..::::.."),
