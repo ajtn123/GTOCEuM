@@ -8,7 +8,9 @@
   ],
   "task.0000000000B82001.title": "Any of the sixteen eyes",
   "quest.0000000000B81002.quest_desc": [
-    "Sand covers the oldest secrets. 15% of the chests under desert pyramids hold this eye, and 2.5% of the chests in dungeons."
+    "§7§oSand covers the oldest secrets.",
+    "",
+    "15% of the chests under desert pyramids hold this eye, and 2.5% of the chests in dungeons."
   ],
   "quest.0000000000B81003.quest_desc": [
     "Jungle temples guard it with arrows and levers. 40% of their chests hold the eye."
@@ -20,13 +22,19 @@
     "Pillagers keep it at the top of their outposts. 30% of the chests there hold it."
   ],
   "quest.0000000000B81006.quest_desc": [
-    "Somebody left it in a minecart. 20% of the chests in old mineshafts hold it, and 2.5% of the chests in dungeons."
+    "§7§oSomebody left it in a minecart.",
+    "",
+    "20% of the chests in old mineshafts hold it, and 2.5% of the chests in dungeons."
   ],
   "quest.0000000000B81007.quest_desc": [
-    "Pirates buried it. 30% of all buried treasures hold it, and the maps to them lie in shipwrecks. The treasure chest of a shipwreck has it with a chance of 5%."
+    "§7§oPirates buried it.",
+    "",
+    "30% of all buried treasures hold it, and the maps to them lie in shipwrecks. The treasure chest of a shipwreck has it with a chance of 5%."
   ],
   "quest.0000000000B81008.quest_desc": [
-    "Evokers see their spells through it. 5% of them drop it, and 10% of the chests in their woodland mansions hold one."
+    "§7§oEvokers see their spells through it.",
+    "",
+    "5% of all evokers drop it, and 10% of the chests in their woodland mansions hold one."
   ],
   "quest.0000000000B81009.quest_desc": [
     "10% of all witches drop a Witch Pupil. Set it into an Eye of Ender, and the eye sees again."
@@ -50,10 +58,14 @@
     "A cleric sells one at master level, for 16 emeralds and a rabbit's foot."
   ],
   "quest.0000000000B81010.quest_desc": [
-    "Two conduits, two glow ink sacs, an Eye of Ender and every living coral except the brain coral: a whole sea goes into this one."
+    "§7§oA whole sea goes into this one.",
+    "",
+    "Two conduits, two glow ink sacs, an Eye of Ender and every living coral except the brain coral."
   ],
   "quest.0000000000B81011.quest_desc": [
-    "It comes to those who enchant. Each time you use an enchanting table, one chance in 120 puts it into your inventory."
+    "§7§oIt comes to those who enchant.",
+    "",
+    "Each time you use an enchanting table, one chance in 120 puts it into your inventory."
   ],
   "quest.0000000000B81012.title": "Twelve of sixteen",
   "quest.0000000000B81012.quest_desc": [
@@ -66,7 +78,9 @@
     "Pixie Dust, vines and a bottle make Resolute Ivy. Crafted onto an item, it keeps that item with you through one death."
   ],
   "quest.0000000000B81014.quest_desc": [
-    "Metal as light as the sky: an Ender Air Bottle, a Dragonstone and a phantom membrane on the Terrestrial Agglomeration Plate, for 500,000 mana.",
+    "§7§oA metal as light as the sky.",
+    "",
+    "An Ender Air Bottle, a Dragonstone and a phantom membrane on the Terrestrial Agglomeration Plate, for 500,000 mana.",
     "Later magic builds casings, hammers and the first of the cosmic matters from it."
   ],
   "quest.0000000000B81015.quest_desc": [

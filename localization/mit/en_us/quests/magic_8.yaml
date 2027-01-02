@@ -12,8 +12,10 @@ quests:
     B82001:
       title: Any of the sixteen eyes
     B81002:
+      story:
+        - Sand covers the oldest secrets.
       quest_desc:
-        - Sand covers the oldest secrets. 15% of the chests under desert pyramids hold this eye, and 2.5% of the chests in dungeons.
+        - 15% of the chests under desert pyramids hold this eye, and 2.5% of the chests in dungeons.
     B81003:
       quest_desc:
         - Jungle temples guard it with arrows and levers. 40% of their chests hold the eye.
@@ -24,14 +26,20 @@ quests:
       quest_desc:
         - Pillagers keep it at the top of their outposts. 30% of the chests there hold it.
     B81006:
+      story:
+        - Somebody left it in a minecart.
       quest_desc:
-        - Somebody left it in a minecart. 20% of the chests in old mineshafts hold it, and 2.5% of the chests in dungeons.
+        - 20% of the chests in old mineshafts hold it, and 2.5% of the chests in dungeons.
     B81007:
+      story:
+        - Pirates buried it.
       quest_desc:
-        - Pirates buried it. 30% of all buried treasures hold it, and the maps to them lie in shipwrecks. The treasure chest of a shipwreck has it with a chance of 5%.
+        - 30% of all buried treasures hold it, and the maps to them lie in shipwrecks. The treasure chest of a shipwreck has it with a chance of 5%.
     B81008:
+      story:
+        - Evokers see their spells through it.
       quest_desc:
-        - Evokers see their spells through it. 5% of them drop it, and 10% of the chests in their woodland mansions hold one.
+        - 5% of all evokers drop it, and 10% of the chests in their woodland mansions hold one.
     B81009:
       quest_desc:
         - 10% of all witches drop a Witch Pupil. Set it into an Eye of Ender, and the eye sees again.
@@ -54,11 +62,15 @@ quests:
       quest_desc:
         - A cleric sells one at master level, for 16 emeralds and a rabbit's foot.
     B81010:
+      story:
+        - A whole sea goes into this one.
       quest_desc:
-        - "Two conduits, two glow ink sacs, an Eye of Ender and every living coral except the brain coral: a whole sea goes into this one."
+        - Two conduits, two glow ink sacs, an Eye of Ender and every living coral except the brain coral.
     B81011:
+      story:
+        - It comes to those who enchant.
       quest_desc:
-        - It comes to those who enchant. Each time you use an enchanting table, one chance in 120 puts it into your inventory.
+        - Each time you use an enchanting table, one chance in 120 puts it into your inventory.
     B81012:
       title: Twelve of sixteen
       quest_desc:
@@ -70,8 +82,10 @@ quests:
         - Right-click with an empty bottle anywhere in the End to fill it. Nearly everything up here begins with this air.
         - Pixie Dust, vines and a bottle make Resolute Ivy. Crafted onto an item, it keeps that item with you through one death.
     B81014:
+      story:
+        - A metal as light as the sky.
       quest_desc:
-        - "Metal as light as the sky: an Ender Air Bottle, a Dragonstone and a phantom membrane on the Terrestrial Agglomeration Plate, for 500000 mana."
+        - An Ender Air Bottle, a Dragonstone and a phantom membrane on the Terrestrial Agglomeration Plate, for 500000 mana.
         - Later magic builds casings, hammers and the first of the cosmic matters from it.
     B81015:
       quest_desc:

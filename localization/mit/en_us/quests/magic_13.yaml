@@ -39,9 +39,10 @@ quests:
         - "Sneak-right-click it with an empty hand to read what is missing. The laws of Alfheim hold here too: no gate lets you in without the mead."
     BD100A:
       title: Thirty-two victories
+      story:
+        - Alchemists looked for the Philosopher's Stone to make gold. You will find better uses.
       quest_desc:
         - Offer the elves 32 Hero Medals on circuit 7, in the Elf Exchange or the station. It costs 20000 mana, and they take 600 ticks to think it over.
-        - Alchemists looked for it to make gold. You will find better uses.
     BD100B:
       title: One more ring
       quest_desc:
@@ -60,19 +61,25 @@ quests:
         - "Four times as much: 32768 mana/t. It asks for an Alfsteel Pylon, a Magical Eye, a long rod of Gaia metal and four aerialite screws."
     BD100F:
       title: Hulls of orichalcos
+      story:
+        - Medals of heroes, turned into walls.
       quest_desc:
-        - Four orichalcos plates and four rods around a LuV Machine Hull. Medals of heroes, turned into walls.
+        - Four orichalcos plates and four rods around a LuV Machine Hull.
     BD1010:
       quest_desc:
         - Two Mana Prisms, The Universe, a Bifrost lens, four orichalcos screws and 2000 mB of animium on circuit 1 or 2.
         - Each passes on 32768 mana/t and holds 8388608.
     BD1011:
       title: Hulls of naquadah
-      quest_desc:
+      story:
         - Naquadah is no magic metal. But from here on, science and magic use the same walls.
-    BD1012:
       quest_desc:
-        - Eight Nether Stars around a diamond. Nobody has found out how magic hatches of ZPM and above ought to be built, so these have to do.
+        - Four naquadah plates and four rods around a ZPM Machine Hull.
+    BD1012:
+      story:
+        - Nobody has found out how magic hatches of ZPM and above ought to be built, so these have to do.
+      quest_desc:
+        - Eight Nether Stars around a diamond. A mana input or output hatch of ZPM or above takes eight of these.
         - "Sixty-four stars for one hatch: have the Mana Condenser make them."
     BD1013:
       quest_desc:
@@ -115,6 +122,8 @@ quests:
         - Inside, one rune is a pattern for nine.
     BD101B:
       title: Nine from stone
+      story:
+        - Nobody will ever count runes again.
       quest_desc:
         - One Livingrock, 3000 mB of animium and 1000 mB of Well water become nine copies of the rune you put in. It stays whole.
-        - Runes of sins and realms take 9000 mB of animium. Nobody will ever count runes again.
+        - Runes of sins and realms take 9000 mB of animium.

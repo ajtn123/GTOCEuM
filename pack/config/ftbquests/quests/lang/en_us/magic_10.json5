@@ -18,21 +18,31 @@
     "Medals are money too. The Elf Exchange sells another box for two of them on circuit 1, and bags of every kind for one on circuits 2 to 6."
   ],
   "quest.0000000000BA1004.quest_desc": [
-    "A metal for heroes. A Hero Medal, a Gilded Mashed Potato and a Gaia Spirit Ingot melt together on the Terrestrial Agglomeration Plate, for 500,000 mana.",
+    "§7§oA metal for heroes.",
+    "",
+    "A Hero Medal, a Gilded Mashed Potato and a Gaia Spirit Ingot melt together on the Terrestrial Agglomeration Plate, for 500,000 mana.",
     "The Runic Altar does it for 150,000, but wants a second Gaia Spirit Ingot and four Gaia Spirits. In the Industrial Altar the same recipe gives two ingots for each medal."
   ],
   "quest.0000000000BA1005.quest_desc": [
-    "Two orichalcos ingots and two Gaia Spirit Ingots around a Spirit Fragment. This matter is the last moment of the universe, and it is surprisingly heavy."
+    "§7§oThis matter is the last moment of the universe, and it is surprisingly heavy.",
+    "",
+    "Two orichalcos ingots and two Gaia Spirit Ingots around a Spirit Fragment."
   ],
   "quest.0000000000BA1006.quest_desc": [
-    "Two photonium ingots and two shadowium ingots around a Spirit Fragment. Before there was day and night, there was this."
+    "§7§oBefore there was day and night, there was this.",
+    "",
+    "Two photonium ingots and two shadowium ingots around a Spirit Fragment."
   ],
   "quest.0000000000BA1007.quest_desc": [
-    "Two terrasteel ingots and two aerialite ingots around a Spirit Fragment: earth and sky, a moment after the beginning."
+    "§7§oEarth and sky, a moment after the beginning.",
+    "",
+    "Two terrasteel ingots and two aerialite ingots around a Spirit Fragment."
   ],
   "quest.0000000000BA1008.title": "Everything there is",
   "quest.0000000000BA1008.quest_desc": [
-    "Put the beginning, the middle and the end of time on one Terrestrial Agglomeration Plate, and add 1,000,000 mana.",
+    "§7§oThe beginning, the middle and the end of time, all on one plate.",
+    "",
+    "The Origin, The Chaos and The End on one Terrestrial Agglomeration Plate, for 1,000,000 mana.",
     "LuV mana hatches take it, and so does the last of the great hammers."
   ],
   "quest.0000000000BA1009.quest_desc": [
@@ -52,7 +62,9 @@
   ],
   "quest.0000000000BA100C.title": "Blades from the mirror",
   "quest.0000000000BA100C.quest_desc": [
-    "Ego fought you with four blades. Here they are: a Terra Blade, Shadow Katana, Starcaller or Thundercaller with The Origin, two Gaia Spirits and an ingot of terrasteel or aerialite.",
+    "§7§oEgo fought you with four blades. Here they are.",
+    "",
+    "A Terra Blade, Shadow Katana, Starcaller or Thundercaller with The Origin, two Gaia Spirits and an ingot of terrasteel or aerialite.",
     "One of them is enough. All four know only their first owner."
   ],
   "task.0000000000BA2011.title": "Any of the four swords",
@@ -114,29 +126,45 @@
     "Wax keeps the spirits inside a metal. Quicksilver and laureril both need it."
   ],
   "quest.0000000000BA1019.quest_desc": [
+    "§7§oIt runs like water and is as hard as diamond.",
+    "",
     "Thirteen things in the Large Perfusion Device on circuit 5: a runerock plate, thaumium, astral silver, white wax, a Gaia Spirit Ingot, both fuels of the spirit, the four elemental essences, The Chaos and The Origin.",
-    "It runs like water and is as hard as diamond. Great machines will ask for it much later."
+    "Great machines will ask for it much later."
   ],
   "quest.0000000000BA101A.quest_desc": [
-    "The Vanir look after fields, woods and seas. Their rune is a terrasteel ingot and an Elven Gateway Core with the Runes of Earth, Spring and Pride, for 16,000 mana."
+    "§7§oThe Vanir look after fields, woods and seas.",
+    "",
+    "A terrasteel ingot and an Elven Gateway Core with the Runes of Earth, Spring and Pride, for 16,000 mana."
   ],
   "quest.0000000000BA101B.quest_desc": [
-    "There is nothing here but fire, and a giant who waits with his sword for the last day. A nether brick and a magma block with the Runes of Fire, Summer and Wrath, for 16,000 mana."
+    "§7§oThere is nothing here but fire, and a giant who waits with his sword for the last day.",
+    "",
+    "A nether brick and a magma block with the Runes of Fire, Summer and Wrath, for 16,000 mana."
   ],
   "quest.0000000000BA101C.quest_desc": [
-    "Fog, ice, and the spring from which all rivers come. An iron ingot and blue ice with the Runes of Water, Winter and Wrath, for 16,000 mana."
+    "§7§oFog, ice, and the spring from which all rivers come.",
+    "",
+    "An iron ingot and blue ice with the Runes of Water, Winter and Wrath, for 16,000 mana."
   ],
   "quest.0000000000BA101D.quest_desc": [
-    "Deep halls where the dwarves forge for the gods and ask a high price. A copper ingot and an iron block with the Runes of Earth, Winter and Sloth, for 16,000 mana."
+    "§7§oDeep halls where the dwarves forge for the gods and ask a high price.",
+    "",
+    "A copper ingot and an iron block with the Runes of Earth, Winter and Sloth, for 16,000 mana."
   ],
   "quest.0000000000BA101E.quest_desc": [
-    "The dead live here, and they live quietly. A gold ingot and the head of a zombie, skeleton, creeper, Wither skeleton or dragon with the Runes of Fire, Autumn and Envy, for 16,000 mana."
+    "§7§oThe dead live here, and they live quietly.",
+    "",
+    "A gold ingot and the head of a zombie, skeleton, creeper, Wither skeleton or dragon with the Runes of Fire, Autumn and Envy, for 16,000 mana."
   ],
   "quest.0000000000BA101F.quest_desc": [
-    "Beyond the river live the giants, and they are not good neighbors. A brick and blackstone with the Runes of Earth, Autumn and Gluttony, for 16,000 mana."
+    "§7§oBeyond the river live the giants, and they are not good neighbors.",
+    "",
+    "A brick and blackstone with the Runes of Earth, Autumn and Gluttony, for 16,000 mana."
   ],
   "quest.0000000000BA1020.quest_desc": [
-    "The world of people, and the one you know best. A manasteel ingot and a grass block with the Runes of Earth, Spring and Greed, for 16,000 mana."
+    "§7§oThe world of people, and the one you know best.",
+    "",
+    "A manasteel ingot and a grass block with the Runes of Earth, Spring and Greed, for 16,000 mana."
   ],
   "quest.0000000000BA1021.title": "Nine worlds, one metal",
   "quest.0000000000BA1021.quest_desc": [

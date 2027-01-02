@@ -109,21 +109,28 @@
   ],
   "quest.0000000000BE1018.title": "Four crystals, one circle",
   "quest.0000000000BE1018.quest_desc": [
+    "§7§oThe circle closes, and the tree is whole again.",
+    "",
     "The other three go the same way, but each needs UV once or twice. For its last body, every crystal borrows two pieces from the next: Origin Core the sand, Star Blood the shadow, Soul Jade the ashes and Remnant Spirit Stone the debris.",
-    "So the circle closes, and the tree is whole again. Put 16 of each aside for something that is going to bloom."
+    "Put 16 of each aside for something that is going to bloom."
   ],
   "quest.0000000000BE1019.title": "Written on life itself",
   "quest.0000000000BE1019.quest_desc": [
+    "§7§oThere are four plates in the world that show how the tree once grew, if you make them.",
+    "",
     "At ZPM, a Cutter gets a plate out of one flawless gem in ten. At UV, an exquisite gem always gives one. Then a laser engraves it through a Bifrost lens.",
-    "Both need a cleanroom, vacuum tier 4 and zero gravity. There are four plates in the world that show how the tree once grew, if you make them."
+    "Both need a cleanroom, vacuum tier 4 and zero gravity."
   ],
   "quest.0000000000BE101A.quest_desc": [
+    "§7§oNo number is too long for it.",
+    "",
     "A Mysteries Mana Machine Hull, an ME Source Jar, a Fluix Mana Pool, 32 Advanced Mana Distributors, a catalyst crystal and 1,000 mB of Star Vein Catalyst.",
-    "It stores any amount of mana for an ME network, which uses it as mana and as Source alike, and fills every machine beside it. No number on it will ever be too long for you."
+    "It stores any amount of mana for an ME network, which uses it as mana and as Source alike, and fills every machine beside it."
   ],
   "quest.0000000000BE101B.title": "Runes that walk",
   "quest.0000000000BE101B.quest_desc": [
-    "All four branches meet in a Nano Forge: ten of each solid catalyst, 30,000 mB of Star Vein Catalyst, 64 Runerock blocks, 64 Glowstone Nano Swarms, a managlass lens and 10,000 mB of Phantomic Electrolyte Buffer.",
-    "What comes out is small, obedient and able to read."
+    "§7§oSmall, obedient and able to read.",
+    "",
+    "All four branches meet in a Nano Forge: ten of each solid catalyst, 30,000 mB of Star Vein Catalyst, 64 Runerock blocks, 64 Glowstone Nano Swarms, a managlass lens and 10,000 mB of Phantomic Electrolyte Buffer."
   ]
 }

@@ -11,8 +11,10 @@
     "The Manipulation Essence survives 95% of the time, and half the time 300 mB of the solvent come back."
   ],
   "quest.0000000000BB1003.quest_desc": [
+    "§7§oLaureril holds more magic than any metal before it.",
+    "",
     "The Large Perfusion Device pours four metals into a plate of runerock: thaumium, white wax, infused gold and herbs. Circuit 5, 10,000 mana, done in 25 ticks.",
-    "Laureril holds more magic than any metal before it. You will build pools, jars and the frames of a great machine from it."
+    "You will build pools, jars and the frames of a great machine from it."
   ],
   "quest.0000000000BB1004.title": "Eight times as much",
   "quest.0000000000BB1004.quest_desc": [
@@ -36,8 +38,9 @@
   ],
   "quest.0000000000BB1008.title": "Tribute without a hunt",
   "quest.0000000000BB1008.quest_desc": [
-    "The Life Aggregator stays in the cauldron. A Wilden Slate, a Manipulation Essence, Arcane Sands and 4,000 mB of Wilden Essence go in with it, at 1,600 K.",
-    "No ritual, no torn-up field, and still a real tribute."
+    "§7§oNo ritual, no torn-up field, and still a real tribute.",
+    "",
+    "The Life Aggregator stays in the cauldron. A Wilden Slate, a Manipulation Essence, Arcane Sands and 4,000 mB of Wilden Essence go in with it, at 1,600 K."
   ],
   "quest.0000000000BB1009.title": "Liquid soul",
   "quest.0000000000BB1009.quest_desc": [
@@ -144,7 +147,9 @@
   ],
   "quest.0000000000BB101E.title": "What makes a hero",
   "quest.0000000000BB101E.quest_desc": [
+    "§7§oA medal, in the end, is only metal.",
+    "",
     "Strike a Hero Medal on a pedestal with any great hammer, or put both into the Industrial Altar on circuit 6. Four souls fall out.",
-    "With eight Enchantment Essences and eight Affix Essences, the Large Perfusion Device turns one soul into two on circuit 5. A medal, in the end, is only metal."
+    "With eight Enchantment Essences and eight Affix Essences, the Large Perfusion Device turns one soul into two on circuit 5."
   ]
 }

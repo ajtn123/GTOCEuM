@@ -59,8 +59,9 @@
     "Eight nether quartz around coal, redstone, blaze powder, a sunflower or a lilac give eight quartz of another color for building."
   ],
   "quest.0000000000B1100E.quest_desc": [
-    "1,337 mana wake a potato up. Right-click to pat it, or hand it an item to hold.",
-    "It does nothing useful and every base should have one."
+    "§7§oIt does nothing useful and every base should have one.",
+    "",
+    "1,337 mana wake a potato up. Right-click to pat it, or hand it an item to hold."
   ],
   "quest.0000000000B1100F.title": "Mana without fuel",
   "quest.0000000000B1100F.quest_desc": [

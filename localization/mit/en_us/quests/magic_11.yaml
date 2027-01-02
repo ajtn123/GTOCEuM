@@ -14,9 +14,11 @@ quests:
         - A terrasteel ingot and one dust of each of the four element crystals, in 500 mB of Cycle of Blossoms Solvent at 1200 K.
         - The Manipulation Essence survives 95% of the time, and half the time 300 mB of the solvent come back.
     BB1003:
+      story:
+        - Laureril holds more magic than any metal before it.
       quest_desc:
         - "The Large Perfusion Device pours four metals into a plate of runerock: thaumium, white wax, infused gold and herbs. Circuit 5, 10000 mana, done in 25 ticks."
-        - Laureril holds more magic than any metal before it. You will build pools, jars and the frames of a great machine from it.
+        - You will build pools, jars and the frames of a great machine from it.
     BB1004:
       title: Eight times as much
       quest_desc:
@@ -39,9 +41,10 @@ quests:
         - Then 16 Mince Meat and 1000 mB of Wilden Essence become 16 horns at 1400 K. Spikes and wings grow the same way.
     BB1008:
       title: Tribute without a hunt
+      story:
+        - No ritual, no torn-up field, and still a real tribute.
       quest_desc:
         - The Life Aggregator stays in the cauldron. A Wilden Slate, a Manipulation Essence, Arcane Sands and 4000 mB of Wilden Essence go in with it, at 1600 K.
-        - No ritual, no torn-up field, and still a real tribute.
     BB1009:
       title: Liquid soul
       quest_desc:
@@ -147,6 +150,8 @@ quests:
         - Circuit 10 puts any book on any item, up to ten enchantments. It does not ask whether they suit each other.
     BB101E:
       title: What makes a hero
+      story:
+        - A medal, in the end, is only metal.
       quest_desc:
         - Strike a Hero Medal on a pedestal with any great hammer, or put both into the Industrial Altar on circuit 6. Four souls fall out.
-        - With eight Enchantment Essences and eight Affix Essences, the Large Perfusion Device turns one soul into two on circuit 5. A medal, in the end, is only metal.
+        - With eight Enchantment Essences and eight Affix Essences, the Large Perfusion Device turns one soul into two on circuit 5.

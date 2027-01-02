@@ -36,8 +36,9 @@
   ],
   "quest.0000000000BD100A.title": "Thirty-two victories",
   "quest.0000000000BD100A.quest_desc": [
-    "Offer the elves 32 Hero Medals on circuit 7, in the Elf Exchange or the station. It costs 20,000 mana, and they take 600 ticks to think it over.",
-    "Alchemists looked for it to make gold. You will find better uses."
+    "§7§oAlchemists looked for the Philosopher's Stone to make gold. You will find better uses.",
+    "",
+    "Offer the elves 32 Hero Medals on circuit 7, in the Elf Exchange or the station. It costs 20,000 mana, and they take 600 ticks to think it over."
   ],
   "quest.0000000000BD100B.title": "One more ring",
   "quest.0000000000BD100B.quest_desc": [
@@ -57,7 +58,9 @@
   ],
   "quest.0000000000BD100F.title": "Hulls of orichalcos",
   "quest.0000000000BD100F.quest_desc": [
-    "Four orichalcos plates and four rods around a LuV Machine Hull. Medals of heroes, turned into walls."
+    "§7§oMedals of heroes, turned into walls.",
+    "",
+    "Four orichalcos plates and four rods around a LuV Machine Hull."
   ],
   "quest.0000000000BD1010.quest_desc": [
     "Two Mana Prisms, The Universe, a Bifrost lens, four orichalcos screws and 2,000 mB of animium on circuit 1 or 2.",
@@ -65,10 +68,14 @@
   ],
   "quest.0000000000BD1011.title": "Hulls of naquadah",
   "quest.0000000000BD1011.quest_desc": [
-    "Naquadah is no magic metal. But from here on, science and magic use the same walls."
+    "§7§oNaquadah is no magic metal. But from here on, science and magic use the same walls.",
+    "",
+    "Four naquadah plates and four rods around a ZPM Machine Hull."
   ],
   "quest.0000000000BD1012.quest_desc": [
-    "Eight Nether Stars around a diamond. Nobody has found out how magic hatches of ZPM and above ought to be built, so these have to do.",
+    "§7§oNobody has found out how magic hatches of ZPM and above ought to be built, so these have to do.",
+    "",
+    "Eight Nether Stars around a diamond. A mana input or output hatch of ZPM or above takes eight of these.",
     "Sixty-four stars for one hatch: have the Mana Condenser make them."
   ],
   "quest.0000000000BD1013.quest_desc": [
@@ -112,7 +119,9 @@
   ],
   "quest.0000000000BD101B.title": "Nine from stone",
   "quest.0000000000BD101B.quest_desc": [
+    "§7§oNobody will ever count runes again.",
+    "",
     "One Livingrock, 3,000 mB of animium and 1,000 mB of Well water become nine copies of the rune you put in. It stays whole.",
-    "Runes of sins and realms take 9,000 mB of animium. Nobody will ever count runes again."
+    "Runes of sins and realms take 9,000 mB of animium."
   ]
 }

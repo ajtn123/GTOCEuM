@@ -63,9 +63,10 @@ quests:
         - Nether quartz takes only 250 mana. Each rune of the seven sins needs one, the Terrestrial Agglomeration Plate a whole block.
         - Eight nether quartz around coal, redstone, blaze powder, a sunflower or a lilac give eight quartz of another color for building.
     B1100E:
+      story:
+        - It does nothing useful and every base should have one.
       quest_desc:
         - 1337 mana wake a potato up. Right-click to pat it, or hand it an item to hold.
-        - It does nothing useful and every base should have one.
     B1100F:
       title: Mana without fuel
       quest_desc:

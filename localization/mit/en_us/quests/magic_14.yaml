@@ -112,20 +112,27 @@ quests:
         - Star Vein Catalyst leaves a waste liquid. Distilled and leached again, it saves half of the way.
     BE1018:
       title: Four crystals, one circle
+      story:
+        - The circle closes, and the tree is whole again.
       quest_desc:
         - "The other three go the same way, but each needs UV once or twice. For its last body, every crystal borrows two pieces from the next: Origin Core the sand, Star Blood the shadow, Soul Jade the ashes and Remnant Spirit Stone the debris."
-        - So the circle closes, and the tree is whole again. Put 16 of each aside for something that is going to bloom.
+        - Put 16 of each aside for something that is going to bloom.
     BE1019:
       title: Written on life itself
+      story:
+        - There are four plates in the world that show how the tree once grew, if you make them.
       quest_desc:
         - At ZPM, a Cutter gets a plate out of one flawless gem in ten. At UV, an exquisite gem always gives one. Then a laser engraves it through a Bifrost lens.
-        - Both need a cleanroom, vacuum tier 4 and zero gravity. There are four plates in the world that show how the tree once grew, if you make them.
+        - Both need a cleanroom, vacuum tier 4 and zero gravity.
     BE101A:
+      story:
+        - No number is too long for it.
       quest_desc:
         - A Mysteries Mana Machine Hull, an ME Source Jar, a Fluix Mana Pool, 32 Advanced Mana Distributors, a catalyst crystal and 1000 mB of Star Vein Catalyst.
-        - It stores any amount of mana for an ME network, which uses it as mana and as Source alike, and fills every machine beside it. No number on it will ever be too long for you.
+        - It stores any amount of mana for an ME network, which uses it as mana and as Source alike, and fills every machine beside it.
     BE101B:
       title: Runes that walk
+      story:
+        - Small, obedient and able to read.
       quest_desc:
         - "All four branches meet in a Nano Forge: ten of each solid catalyst, 30000 mB of Star Vein Catalyst, 64 Runerock blocks, 64 Glowstone Nano Swarms, a managlass lens and 10000 mB of Phantomic Electrolyte Buffer."
-        - What comes out is small, obedient and able to read.

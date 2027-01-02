@@ -112,6 +112,8 @@ Two voices tell it, and each text ends with its sender. The Recovery Department 
 
 The [catalogs](#catalogs) have a third voice. The Marketing Department of GregTech™ prints them and signs only the first page of each. Its pages are jokes about the machines and add nothing to the events above, and they do not give away how Pelara broke.
 
+The magic quests keep their lines of flavor under `story` as well, such as "Pirates buried it." above the tip where to find the eye. These lines have no sender and add nothing to the events either.
+
 Keep new texts in line with these rules:
 
 - A clue may be unclear or misleading, but nothing in a story later turns out to be false. A catalog page says who makes a claim that is too good to be true, such as the label or the chairman.

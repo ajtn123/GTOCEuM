@@ -97,7 +97,7 @@ A quest's `story` is a second list beside its tips. What happened in the pack's 
         - Break gravel for flint and leaves for sticks.
 ```
 
-Write it so that one sees who speaks. [Story](../docs/pack/quests.md#story) tells what has happened in the pack's world so far.
+Write it so that one sees who speaks. Only a line of flavor in a magic quest needs no sender. [Story](../docs/pack/quests.md#story) tells what has happened in the pack's world so far.
 
 A quest can have a part in `gto/` and another in `mit/`, such as a story based on GTOCore's tooltip and tips of our own. `port-lang` joins the two lists of a key, with the paragraphs from `gto/` first. Any other key may only have one text, or `port-lang` stops.
 

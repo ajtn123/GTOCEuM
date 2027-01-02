@@ -89,18 +89,23 @@
   ],
   "quest.0000000000BC1013.title": "The blood of a wise man",
   "quest.0000000000BC1013.quest_desc": [
-    "Dwarves once killed wise Kvasir, who knew all nine worlds. A Wandering Trader will do in his place.",
-    "Lay out twelve runes around a tablet and wait until the trader stands beside it. A Soulscribe, an alfsteel nugget, a Managlass Vial and 20,000 mana do the rest."
+    "§7§oDwarves once killed wise Kvasir, who knew all nine worlds. A Wandering Trader will do in his place.",
+    "",
+    "Lay out twelve runes around a tablet and wait until a Wandering Trader stands beside it. A Soulscribe, an alfsteel nugget, a Managlass Vial and 20,000 mana do the rest."
   ],
   "quest.0000000000BC1014.title": "The mead of poets",
   "quest.0000000000BC1014.quest_desc": [
-    "Blood and honey. One sip, and you know the ways between the worlds. This knowledge stays with you, even beyond death."
+    "§7§oBlood and honey. One sip, and you know the ways between the worlds.",
+    "",
+    "You only have to drink it once. The knowledge stays with you, even beyond death, and without it no gate takes you to Alfheim."
   ],
   "quest.0000000000BC1015.title": "Into Alfheim",
   "quest.0000000000BC1015.quest_desc": [
+    "§7§oIn the land of the elves grow forests of dreamwood, and ruined apothecaries stand in the meadows.",
+    "",
     "The elves will open their world to a hero who carries all twelve relics around this page at once. They look at them only on your first visit.",
     "Then step into your own open gate and wait. It does not matter which gate you take.",
-    "In the land of the elves grow forests of dreamwood, and ruined apothecaries stand in the meadows. When night falls, witches and illusioners come."
+    "In Alfheim, witches and illusioners come at night."
   ],
   "quest.0000000000BC1016.title": "Three gods, one finger",
   "quest.0000000000BC1016.quest_desc": [
@@ -114,7 +119,9 @@
   ],
   "quest.0000000000BC1018.title": "Magic out of the rock",
   "quest.0000000000BC1018.quest_desc": [
-    "Livingrock hides what you used to make by hand. Dragonstone, elementium and infused gold lie between heights 24 and 74, manasteel, Mana Diamonds and Source Gems between 22 and 72.",
+    "§7§oLivingrock hides what you used to make by hand.",
+    "",
+    "In livingrock, Dragonstone, elementium and infused gold lie between heights 24 and 74, manasteel, Mana Diamonds and Source Gems between 22 and 72.",
     "Gaia Cores and thaumium grow between -18 and 56. Bathe the crushed cores in 500 mB of Flowing Ciphers, and 70% of them also give Gaia Dust."
   ],
   "quest.0000000000BC1019.title": "The dwarf's ring",
@@ -139,8 +146,9 @@
     "Hero's Splendor wants the essences of the three schools, 500 mB of Flowing Ciphers and 100 mB of Liquid Aether."
   ],
   "quest.0000000000BC101D.quest_desc": [
-    "Four pieces of Das Rheingold, four laureril, four quicksilver and a Ribbon, pressed in the shape of a ball.",
-    "It looks like the real thing, but it has no soul yet."
+    "§7§oIt looks like the real thing, but it has no soul yet.",
+    "",
+    "Four pieces of Das Rheingold, four laureril, four quicksilver and a Ribbon, pressed in the shape of a ball."
   ],
   "quest.0000000000BC101E.title": "Made, not won",
   "quest.0000000000BC101E.quest_desc": [
@@ -154,6 +162,8 @@
   ],
   "quest.0000000000BC1020.title": "Mana without limits",
   "quest.0000000000BC1020.quest_desc": [
-    "Relics are thirsty. Four orichalcos ingots, a Hero Medal, The Origin, The Chaos and The End turn a Greater Band of Mana into a band that you will never fill."
+    "§7§oRelics are thirsty.",
+    "",
+    "Four orichalcos ingots, a Hero Medal, The Origin, The Chaos and The End turn a Greater Band of Mana into a band that you will never fill."
   ]
 }

@@ -127,8 +127,10 @@
   ],
   "quest.0000000000B5101A.title": "Flight",
   "quest.0000000000B5101A.quest_desc": [
+    "§7§oA building site never had better scaffolding.",
+    "",
     "Three Wilden Wings, two diamonds, an ender pearl and a Vexing Archwood Log.",
-    "Jump within 60 blocks of the burning brazier, and you can fly for 60 seconds as in Creative mode. Each time costs 200 Source. A building site never had better scaffolding."
+    "Jump within 60 blocks of the burning brazier, and you can fly for 60 seconds as in Creative mode. Each time costs 200 Source."
   ],
   "quest.0000000000B5101B.title": "No monsters here",
   "quest.0000000000B5101B.quest_desc": [

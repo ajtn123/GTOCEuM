@@ -36,8 +36,9 @@
   ],
   "quest.0000000000BF1008.title": "The note that stays",
   "quest.0000000000BF1008.quest_desc": [
-    "A Nether Star holds the tune for five recipes, a Stabilizer Core for 10,000,000. In it, a Time Dilation Containment Unit stands between double plates of infuscolium and long rods of amprosium.",
-    "Nobody will ever hear the flower out of tune again."
+    "§7§oNobody will ever hear the flower out of tune again.",
+    "",
+    "A Nether Star holds the tune for five recipes, a Stabilizer Core for 10,000,000. In it, a Time Dilation Containment Unit stands between double plates of infuscolium and long rods of amprosium."
   ],
   "quest.0000000000BF1009.title": "Beyond the seventh",
   "quest.0000000000BF1009.quest_desc": [
@@ -45,7 +46,9 @@
     "One stone needs 100,000 of it on its way from VII to XII. You will need 40 of them, so bring more than one condenser."
   ],
   "quest.0000000000BF100A.quest_desc": [
-    "64 condensers and 64 UHV field generators become one voice in the flower. It wants a Nether Star every 5 ticks, for 12,000 ticks. Tune it first!",
+    "§7§o64 condensers become one voice.",
+    "",
+    "64 condensers and 64 UHV field generators go into the flower. It wants a Nether Star every 5 ticks, for 12,000 ticks. Tune it first!",
     "The spire stands on 24 Star Stones XII. It gathers 100 times as much light as a condenser, under any roof, and runs as many recipes at once as the light allows."
   ],
   "quest.0000000000BF100B.title": "An ocean every half second",
@@ -55,7 +58,9 @@
   ],
   "quest.0000000000BF100C.title": "Moonlight in the wires",
   "quest.0000000000BF100C.quest_desc": [
-    "One day the machines began to ask for magic, too. This is the first alloy that does not melt without it: eight metals in equal parts, infused gold and astral silver among them, at 10,400 K.",
+    "§7§oOne day the machines began to ask for magic, too.",
+    "",
+    "This is the first alloy that does not melt without magic: eight metals in equal parts, infused gold and astral silver among them, at 10,400 K.",
     "There is some of it in every emitter and sensor of UHV."
   ],
   "quest.0000000000BF100D.title": "Light that keeps its shape",
@@ -65,25 +70,35 @@
   ],
   "quest.0000000000BF100E.title": "The goddess in the furnace",
   "quest.0000000000BF100E.quest_desc": [
-    "Three dusts of astral silver and five of infused gold in a melt of 396, at 12,345 K. That is all it takes to make plain titanium shine like the moon."
+    "§7§oEight dusts, and plain titanium shines like the moon.",
+    "",
+    "Three dusts of astral silver and five of infused gold in a melt of 396, at 12,345 K."
   ],
   "quest.0000000000BF100F.title": "The smith of fire",
   "quest.0000000000BF100F.quest_desc": [
-    "Four parts of orichalcum and one of alfsteel, fused at 245,760 EU/t. The elves would call it a waste. The machines call it the hottest thing that they can stand on."
+    "§7§oThe elves would call it a waste. The machines call it the hottest thing that they can stand on.",
+    "",
+    "Four parts of orichalcum and one of alfsteel, fused at 245,760 EU/t."
   ],
   "quest.0000000000BF1010.title": "What the sculk remembers",
   "quest.0000000000BF1010.quest_desc": [
-    "A Soul-Touched Sculkshelf whispers, a seed of silicon listens. Echo Grass from the Otherside and 20,000 mB of Liquid Echo Shard lie between them, at 11,112 K.",
-    "Four crystals grow out of that, and each remembers somebody. The shelf can tell its story again and again."
+    "§7§oA Soul-Touched Sculkshelf whispers, a seed of silicon listens. Four crystals grow out of that, and each remembers somebody.",
+    "",
+    "A Soul-Touched Sculkshelf, a seed of silicon, Echo Grass from the Otherside and 20,000 mB of Liquid Echo Shard make four crystals at 11,112 K.",
+    "The shelf is not used up."
   ],
   "quest.0000000000BF1011.title": "Earth and fire",
   "quest.0000000000BF1011.quest_desc": [
+    "§7§oIt bends by less than a thought.",
+    "",
     "Titansteel, ytterbium and the crystals of earth, fire and entropy, in an Alloy Blast Smelter at 16,000 K.",
-    "It bends by less than a thought, and so every emitter and sensor of UXV is made with it."
+    "Every emitter and sensor of UXV is made with it."
   ],
   "quest.0000000000BF1012.title": "Blood of the Nether",
   "quest.0000000000BF1012.quest_desc": [
-    "An Epic Arc Generator strikes Blaze Quartz, netherrack and adamantium in a breath of Salamander Vapor. What falls down glows for years."
+    "§7§oIt glows for years.",
+    "",
+    "An Epic Arc Generator strikes Blaze Quartz, netherrack and adamantium in a breath of Salamander Vapor."
   ],
   "quest.0000000000BF1013.title": "Nine metals, five spells",
   "quest.0000000000BF1013.quest_desc": [
@@ -96,8 +111,10 @@
   ],
   "quest.0000000000BF1015.title": "They learned too much",
   "quest.0000000000BF1015.quest_desc": [
+    "§7§oThe swarm comes back very quiet, and nobody knows where it found the souls.",
+    "",
     "A Runerock Nano Swarm, 16 Manipulation Essences, 64 Pixie Dust, three Eyes of the Ancients and 232,000 mB of Fractal Petal Solvent, at 1,048,000 EU/t and 8,800 K.",
-    "The swarm comes back dirty and very quiet. With it come four Unstable Gaia Souls, and nobody knows where it found them."
+    "The swarm comes back dirty, together with four Unstable Gaia Souls."
   ],
   "quest.0000000000BF1016.title": "One tick of a hundred",
   "quest.0000000000BF1016.quest_desc": [
@@ -105,17 +122,22 @@
   ],
   "quest.0000000000BF1017.title": "From petals to forests",
   "quest.0000000000BF1017.quest_desc": [
-    "32 double plates each of alfsteel, Gaia metal and orichalcos carry the dome. Below it, crops and whole trees grow side by side, all of them at once, and better glass lets in more.",
-    "You have come a long way from eight petals in a stone bowl."
+    "§7§oYou have come a long way from eight petals in a stone bowl.",
+    "",
+    "32 double plates each of alfsteel, Gaia metal and orichalcos carry the dome. Below it, crops and whole trees grow side by side, all of them at once, and better glass lets in more."
   ],
   "quest.0000000000BF1018.title": "The pool without a bottom",
   "quest.0000000000BF1018.quest_desc": [
-    "Magic and machine meet for the last time, on a Terrestrial Agglomeration Plate. A MAX integrated control core, the seven runes of sin, four terrasteel blocks and four Gaia Spirits make a Mana Tablet endless.",
-    "That tablet, a second core, four blocks of dragonstone and four more Gaia Spirits do the same for a Fabulous Mana Pool. Each of the two takes 1,000,000 mana, and it is the last mana you will ever have to count."
+    "§7§oMagic and machine meet for the last time, and this is the last mana you will ever have to count.",
+    "",
+    "A MAX integrated control core, the seven runes of sin, four terrasteel blocks and four Gaia Spirits make a Mana Tablet endless on a Terrestrial Agglomeration Plate.",
+    "That tablet, a second core, four blocks of dragonstone and four more Gaia Spirits do the same for a Fabulous Mana Pool. Each of the two takes 1,000,000 mana."
   ],
   "quest.0000000000BF1019.title": "Ask and it is there",
   "quest.0000000000BF1019.quest_desc": [
+    "§7§oIt began with a flower in the grass, and now there is nothing left that you could run out of.",
+    "",
     "One more core, a Master Corporea Spark, a Rune of Mana, four blocks of elementium, Pixie Dust and Gaia Spirits, and 500,000 mana.",
-    "Whatever lies in the chest below this spark is never used up. It began with a flower in the grass, and now there is nothing left that you could run out of."
+    "Whatever lies in the chest below this spark is never used up."
   ]
 }

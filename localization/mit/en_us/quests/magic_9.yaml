@@ -37,9 +37,10 @@ quests:
         - At 800 K it draws twice as much vapor out of every crystal, on circuits 6 to 9, and in 95% of the runs 900 mB come back.
     B91008:
       title: The fifth element
-      quest_desc:
+      story:
         - Perditio holds all four elements at once, and Aether is what remains when they cancel out.
-        - "Eight dusts give 288 mB on circuit 5, or 576 mB with the better solvent on circuit 10. Store it well: the great works of later chapters ask for it by the bucket."
+      quest_desc:
+        - "Eight dusts of Perditio give 288 mB of Aether on circuit 5, or 576 mB with the better solvent on circuit 10. Store it well: the great works of later chapters ask for it by the bucket."
     B91009:
       quest_desc:
         - A 3x3x3 of Source Stone Casings that does the work of both Imbuement Chamber and Enchanting Apparatus. Mana and Source hatches fit equally well.
@@ -47,8 +48,10 @@ quests:
         - "It can also multiply flowers: eight of one color and 32 Floral Fertilizers become 256."
     B9100A:
       title: What the beasts left behind
+      story:
+        - Written in stone, the beasts are never lost.
       quest_desc:
-        - "A Block of Runerock, a Wilden Tribute and three each of horn, spike and wing make nine Wilden Slates. Written in stone, the beasts are never lost: a hotter cauldron will grow their parts again."
+        - A Block of Runerock, a Wilden Tribute and three each of horn, spike and wing make nine Wilden Slates. A hotter cauldron will grow the parts of the beasts again from them.
         - Eight blocks of blue ice turn an ender pearl into a Frozen Pearl. A vacuum freezer can do that too.
     B9100B:
       quest_desc:

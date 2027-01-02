@@ -39,17 +39,20 @@ quests:
         - "In a UEV bath, they grow into one giant together with 64 pieces of another crystal's debris and 12 dregs. Sift it: a 30% chance of eight exquisite gems, and 50% of 16 flawless ones."
     BF1008:
       title: The note that stays
+      story:
+        - Nobody will ever hear the flower out of tune again.
       quest_desc:
         - A Nether Star holds the tune for five recipes, a Stabilizer Core for 10000000. In it, a Time Dilation Containment Unit stands between double plates of infuscolium and long rods of amprosium.
-        - Nobody will ever hear the flower out of tune again.
     BF1009:
       title: Beyond the seventh
       quest_desc:
         - "From the eighth on, Star Stones drink nothing but starlight, and a Celestial Condenser finds that only in orbit: 40 every 10 ticks."
         - One stone needs 100000 of it on its way from VII to XII. You will need 40 of them, so bring more than one condenser.
     BF100A:
+      story:
+        - 64 condensers become one voice.
       quest_desc:
-        - 64 condensers and 64 UHV field generators become one voice in the flower. It wants a Nether Star every 5 ticks, for 12000 ticks. Tune it first!
+        - 64 condensers and 64 UHV field generators go into the flower. It wants a Nether Star every 5 ticks, for 12000 ticks. Tune it first!
         - The spire stands on 24 Star Stones XII. It gathers 100 times as much light as a condenser, under any roof, and runs as many recipes at once as the light allows.
     BF100B:
       title: An ocean every half second
@@ -58,8 +61,10 @@ quests:
         - Eight Stopgap Measures turn a 64 A Substation Hatch of ZPM to OpV into a mana hatch. A single one of UHV holds 536870912 mana.
     BF100C:
       title: Moonlight in the wires
+      story:
+        - One day the machines began to ask for magic, too.
       quest_desc:
-        - "One day the machines began to ask for magic, too. This is the first alloy that does not melt without it: eight metals in equal parts, infused gold and astral silver among them, at 10400 K."
+        - "This is the first alloy that does not melt without magic: eight metals in equal parts, infused gold and astral silver among them, at 10400 K."
         - There is some of it in every emitter and sensor of UHV.
     BF100D:
       title: Light that keeps its shape
@@ -68,26 +73,36 @@ quests:
         - Machines that think with light are built from it.
     BF100E:
       title: The goddess in the furnace
+      story:
+        - Eight dusts, and plain titanium shines like the moon.
       quest_desc:
-        - Three dusts of astral silver and five of infused gold in a melt of 396, at 12345 K. That is all it takes to make plain titanium shine like the moon.
+        - Three dusts of astral silver and five of infused gold in a melt of 396, at 12345 K.
     BF100F:
       title: The smith of fire
+      story:
+        - The elves would call it a waste. The machines call it the hottest thing that they can stand on.
       quest_desc:
-        - Four parts of orichalcum and one of alfsteel, fused at 245760 EU/t. The elves would call it a waste. The machines call it the hottest thing that they can stand on.
+        - Four parts of orichalcum and one of alfsteel, fused at 245760 EU/t.
     BF1010:
       title: What the sculk remembers
+      story:
+        - A Soul-Touched Sculkshelf whispers, a seed of silicon listens. Four crystals grow out of that, and each remembers somebody.
       quest_desc:
-        - A Soul-Touched Sculkshelf whispers, a seed of silicon listens. Echo Grass from the Otherside and 20000 mB of Liquid Echo Shard lie between them, at 11112 K.
-        - Four crystals grow out of that, and each remembers somebody. The shelf can tell its story again and again.
+        - A Soul-Touched Sculkshelf, a seed of silicon, Echo Grass from the Otherside and 20000 mB of Liquid Echo Shard make four crystals at 11112 K.
+        - The shelf is not used up.
     BF1011:
       title: Earth and fire
+      story:
+        - It bends by less than a thought.
       quest_desc:
         - Titansteel, ytterbium and the crystals of earth, fire and entropy, in an Alloy Blast Smelter at 16000 K.
-        - It bends by less than a thought, and so every emitter and sensor of UXV is made with it.
+        - Every emitter and sensor of UXV is made with it.
     BF1012:
       title: Blood of the Nether
+      story:
+        - It glows for years.
       quest_desc:
-        - An Epic Arc Generator strikes Blaze Quartz, netherrack and adamantium in a breath of Salamander Vapor. What falls down glows for years.
+        - An Epic Arc Generator strikes Blaze Quartz, netherrack and adamantium in a breath of Salamander Vapor.
     BF1013:
       title: Nine metals, five spells
       quest_desc:
@@ -99,25 +114,32 @@ quests:
         - Its hall takes 353 Alfsteel Casings, up to 304 Source Fiber Machine Casings, 48 Solaris Lenses, whole blocks of Star Blood and Soul Jade, and frames of photonic crystallite.
     BF1015:
       title: They learned too much
+      story:
+        - The swarm comes back very quiet, and nobody knows where it found the souls.
       quest_desc:
         - A Runerock Nano Swarm, 16 Manipulation Essences, 64 Pixie Dust, three Eyes of the Ancients and 232000 mB of Fractal Petal Solvent, at 1048000 EU/t and 8800 K.
-        - The swarm comes back dirty and very quiet. With it come four Unstable Gaia Souls, and nobody knows where it found them.
+        - The swarm comes back dirty, together with four Unstable Gaia Souls.
     BF1016:
       title: One tick of a hundred
       quest_desc:
         - The Large Alchemical Device has a second half. Six Transmutation Catalysts, five Amprosium Active Casings and a wall of 132 Corrosion-Resistant PPS Casings, and every brew is done in 1% of the time, for the same mana.
     BF1017:
       title: From petals to forests
+      story:
+        - You have come a long way from eight petals in a stone bowl.
       quest_desc:
         - 32 double plates each of alfsteel, Gaia metal and orichalcos carry the dome. Below it, crops and whole trees grow side by side, all of them at once, and better glass lets in more.
-        - You have come a long way from eight petals in a stone bowl.
     BF1018:
       title: The pool without a bottom
+      story:
+        - Magic and machine meet for the last time, and this is the last mana you will ever have to count.
       quest_desc:
-        - Magic and machine meet for the last time, on a Terrestrial Agglomeration Plate. A MAX integrated control core, the seven runes of sin, four terrasteel blocks and four Gaia Spirits make a Mana Tablet endless.
-        - That tablet, a second core, four blocks of dragonstone and four more Gaia Spirits do the same for a Fabulous Mana Pool. Each of the two takes 1000000 mana, and it is the last mana you will ever have to count.
+        - A MAX integrated control core, the seven runes of sin, four terrasteel blocks and four Gaia Spirits make a Mana Tablet endless on a Terrestrial Agglomeration Plate.
+        - That tablet, a second core, four blocks of dragonstone and four more Gaia Spirits do the same for a Fabulous Mana Pool. Each of the two takes 1000000 mana.
     BF1019:
       title: Ask and it is there
+      story:
+        - It began with a flower in the grass, and now there is nothing left that you could run out of.
       quest_desc:
         - One more core, a Master Corporea Spark, a Rune of Mana, four blocks of elementium, Pixie Dust and Gaia Spirits, and 500000 mana.
-        - Whatever lies in the chest below this spark is never used up. It began with a flower in the grass, and now there is nothing left that you could run out of.
+        - Whatever lies in the chest below this spark is never used up.
