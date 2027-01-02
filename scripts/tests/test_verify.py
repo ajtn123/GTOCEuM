@@ -186,6 +186,7 @@ class EffectTests(unittest.TestCase):
             (log + '\nFailed to load model gregtech_chemistry:models/block/machine/heated_reactor.json', names, None),
             (log + '\nMissing block model: gregtech_chemistry:block/machine/electrochemical_cell', names, None),
             (log + '\nMissing block model: minecraft:block/repeater', names, None),
+            (log + '\nnet.minecraft.client.renderer.Sheets loaded too early', names, None),
         ]:
             with self.subTest(bad=bad, images=images, only=only), self.assertRaises(ValueError):
                 effects.check_effects(bad, images, only, 'photon', 'test.log')
