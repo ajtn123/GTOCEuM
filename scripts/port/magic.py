@@ -241,62 +241,39 @@ def prepare(source, text):
 
 # Leaving out ---------------------------------------------------------------------------------------------------------
 
-NATIVE = 'native Botania and Ars Nouveau recipes stay as the mods ship them'
+# Titles in left_out.py
+NATIVE = 'Recipes of Botania and Ars Nouveau'
+TRADES = 'Bulk elven trades'
 NATIVE_BUILDERS = re.compile(r'\b(?:ElvenTrade|RuneRitual|Pedestal|Brew|Orechid|OrechidIgnem|Marimorphosis|PureDaisy|'
                              r'ManaInfusion|Imbuement|EnchantingApparatus)RecipeBuilder\.builder\(')
-TRADES = "the portal machines run the pack's own elven trades, at their native ratios and mana, instead of bulk copies"
-STARTER = None  # Made by StarterMagicRecipes or by magic_recipes.py: not an omission.
-# Patterns of recipe names that are deliberately left out
-SKIP = {
-    'magic/MagicRecipesA.java': [
-        (r'exp_obelisk|pulse_machine_maintenance_pedestal|.*_mana_hull|\w+_mana_generator|\w+_primitive_magic_energy|'
-         r'alchemy_cauldron|village_trading_station|stopgap_measures|wreath', STARTER),
-        (r'\w+_mana_assembler', 'use the Mana Beam Assembler or GregTech assemblers for these parts')],
-    'magic/MagicRecipesB.java': [
-        (r'add_mana_to_mana_tablet', 'charging a Mana Tablet with light makes mana from nothing')],
-}
 # Private methods that emit GregTech recipes. The others emit the mods' own recipe types.
 HELPERS = {'ElfExchangeRecipe', 'InfusionManaPoolRecipe', 'InfusionPureDaisyRecipe', 'IndustrialAltarRecipe1',
            'IndustrialAltarRecipe2', 'IndustrialAltarRecipe3', 'PedestalSmashRecipe', 'MultiblockImbuementRecipe',
            'MultiblockImbuementRecipe2'}
-RECIPE = re.compile(r'\b([A-Z_]+)_RECIPES\.recipeBuilder\(CoreRecipes\.id\("([^"]*)"|'
-                    r'\baddShape\w+\([^"\n]*?(?:\bid|GtoceumCore\.id|addShaped\w*)\("([^"]*)"')
-
-
-def recipe_statements(text, source, pattern):
-    """The spans of the statements that add recipes with these names."""
-    return [source.innermost(match.start()) for match in RECIPE.finditer(text)
-            if re.fullmatch(pattern, name := match[2] if match[1] else match[3])
-            or name.startswith('_') and re.fullmatch(pattern, 'x' + name)]
+RECIPE = re.compile(r'\b([A-Z_]+)_RECIPES\.recipeBuilder\(CoreRecipes\.id\("([^"]*)"')
 
 
 def omissions(file, curated):
-    """{span: reason} of what a converted loader leaves out: recipes that magic_recipes.py has, given as (type, name),
-    the mods' own recipe types and the deliberate omissions. The reason is None if the recipe is made elsewhere."""
+    """{span: title in left_out.py} of the mods' own kinds of recipe in a converted loader. The title is None for the
+    recipes that magic_recipes.py has, given as (type, name), and for what goes away with others."""
     text = file.text
     source, found = Source(text), {}
 
     def leave_out(pattern, reason):
         found.update((source.innermost(match.start()), reason) for match in re.finditer(pattern, text))
 
-    for pattern, reason in SKIP.get(file.source, ()):
-        found |= dict.fromkeys(recipe_statements(text, source, pattern), reason)
     for match in RECIPE.finditer(text):
-        if (match[1], match[2]) in curated:
+        if match.groups() in curated:
             found[source.innermost(match.start())] = None
-    if file.source == 'magic/MagicRecipesB.java':
-        # The three non-wireless stopgap recipes are registered by StarterMagicRecipes.
-        leave_out(r'(?s)VN\[value\].*?"_mana_(?:input|output|extract)_hatch"', STARTER)
     native = {name for name in re.findall(r'private static void (\w+)\(', text)} - HELPERS
     for name in sorted(native | {'ImbuementRecipe', 'EnchantingApparatusRecipe'}):
         leave_out(rf'(?<![\w.]){name}\(', NATIVE)
     # The Hero Medal trades start with a circuit, and the bulk copies of native trades with their name.
     leave_out(r'(?<![\w.])ElfExchangeRecipe\("', TRADES)
     leave_out(NATIVE_BUILDERS, NATIVE)
-    leave_out(NATIVE_BUILDERS.pattern + r'"pulsecore"', STARTER)
+    leave_out(NATIVE_BUILDERS.pattern + r'"pulsecore"', None)
     for variable in re.findall(r'\b\w+RecipeBuilder (\w+) = \w+RecipeBuilder\.builder\(', text):
-        leave_out(rf'\b{variable}\.', None)
-    leave_out(r'GTOValues\.MANAN\[i\]', STARTER)
+        leave_out(rf'\b{variable}\s*\.', None)
     # A helper method goes away with its calls.
     return {span: None if text.startswith('private static', span[0]) else reason
             for span, reason in found.items() if span}

@@ -1,32 +1,27 @@
 # SPDX-License-Identifier: MIT
 """Ports GTOCore's machine definitions into core/src/main/java/dev/gtoceum/core/common/data/.
 
-machine_rewrites.py adapts the definitions and tooltips.py their tooltips. javac.py then compiles them. At an error,
-the innermost builder call that only adds to a machine goes (a tooltip, a renderer, a part option), or else the whole
-definition. They wait for content that core has not ported yet: docs/generated/left-out-machines.md lists them, and
-the next run brings back what compiles by then.
+left_out.py has the machines to leave out. machine_rewrites.py adapts the other definitions and tooltips.py their
+tooltips. javac.py then compiles them. At an error, the innermost builder call that only adds to a machine goes (a
+tooltip, a renderer, a part option), or else the whole definition. docs/generated/left-out-machines.md lists them all.
 """
 import re
-from collections import Counter
 from pathlib import PurePosixPath
 
-from port import mbs, platforms, tooltips, translations
-from port.common import CORE_JAVA, GTO_JAVA, GTO_RESOURCES, RESOURCES, header
+from port import left_out, mbs, platforms, tooltips, translations
+from port.common import CORE_JAVA, GTO_RESOURCES, RESOURCES, header
 from port.java import Source, tidy_imports
-from port.javac import Classes, Omission, Ported, by_reason, compile_and_leave_out
-from port.machine_rewrites import FIELD, STRUCTURE_API, convert, member
+from port.javac import Classes, Omission, Ported, compile_and_leave_out, other_statement
+from port.machine_rewrites import DEFINITION, DEFINITIONS, FIELD, STRUCTURE_API, convert, member
 from workspace import ROOT, write_changed
 
 OUT = CORE_JAVA / 'common/data'
 REPORT = ROOT / 'docs/generated/left-out-machines.md'
 
-# GTOCore's machine definitions. Not ported: most mana machines, which are in MagicMultiblocks and MagicPorts, the AE2
-# machines, GTOCore's copies and changes of GregTech's machines (GTMachineModify and most of GCYMMachines), whose
-# changes need a comparison with GregTech Modern 8 one by one, and the space station protocols and modules
-# (StationModules, Towers, GTOMachineProtocols).
+# GTOCore's machine definitions. left_out.py says why the other files are not ported.
 SOURCES = ['GTOMachines.java', *(f'machines/{name}.java' for name in (
     *(f'MultiBlock{letter}' for letter in 'ABCDEFGHI'), 'GeneratorMultiblock', 'GeneratorMultiblockRegisters',
-    'SpaceMultiblock', 'ExResearchMachines', 'OptionalMachine', 'ManaMachine', 'GCYMMachines'))]
+    'ExResearchMachines', 'ManaMachine', 'GCYMMachines'))]
 # A class that would share its simple name with one of GregTech Modern 8's
 RENAMED = {'machines/GCYMMachines.java': 'machines/LargeMachines.java'}
 
@@ -80,17 +75,23 @@ mountedOn onWorking beforeWorking recipeModifier recipeModifiers slots upgradabl
 recoveryStaticItems
 atPort port portBefore portAfter or addTooltips setPreviewCount
 '''.split())
-# The machines whose priority only orders structure checks. The ME energy substation also has one but stays left out:
-# core's ME-managed power replaces it.
+# The machines whose priority only orders structure checks
 WITHOUT_PRIORITY = ('WirelessEnergySubstationMachine::structure', 'WirelessDimensionRepeaterMachine::new',
-                    'MEStorageMachine::new', 'WirelessChargerMachine::new')
+                    'WirelessChargerMachine::new')
 
 
 # Leaving out ---------------------------------------------------------------------------------------------------------
 
-def describe(text):
-    field = FIELD.match(text)
-    return field[1] if field else re.sub(r'\s+', ' ', text).strip()[:100]
+def leave_out_decided(file):
+    """Leaves out the machines and statements that left_out.py has decided on."""
+    source, edits = Source(file.text), {}
+    for match in DEFINITION.finditer(source.masked):
+        if reason := left_out.decided(left_out.MACHINES, file.source, match[1]):
+            edits[member(source, match.start())[0]] = [Omission(reason.title, match[1], 'machine')]
+    for position, reason in left_out.statements(left_out.MACHINES, file.source, file.text):
+        span = source.innermost(position)
+        edits[span] = other_statement(reason.title, file.text[slice(*span)])
+    file.edit(edits)
 
 
 def droppable_call(source, span, position):
@@ -109,21 +110,25 @@ def droppable_call(source, span, position):
 
 
 def blame(file, source, position, reason):
+    """{span: what to record} for what to leave out at a position. left_out.py knows most machines and builder calls."""
     span, is_field = member(source, position)
     if span is None:
         return {}
 
-    def omission(cut, kind, description=None):
-        return {cut: Omission(reason, description or describe(file.text[slice(*cut)]), kind)}
+    def omission(name, kind):
+        known = left_out.find(left_out.MACHINES, file.source, name)
+        return [Omission(known.title if known else reason, name, kind)]
 
     inner = source.innermost(position)
-    if file.source in tooltips.SOURCES:
-        return omission(inner, 'tip')
-    # In a helper, the builder that it returns loses the call, and everything else the statement.
-    builder = span if is_field else inner if source.masked.startswith('return', inner[0]) else None
-    if builder and (call := droppable_call(source, builder, position)):
-        return omission(call[0], 'call', f'{describe(file.text[slice(*span)])}: .{call[1]}(...)')
-    return omission(span, 'machine') if is_field else omission(inner, 'other')
+    if file.source not in tooltips.SOURCES:
+        # In a helper, the builder that it returns loses the call, and everything else the statement.
+        builder = span if is_field else inner if source.masked.startswith('return', inner[0]) else None
+        if builder and (call := droppable_call(source, builder, position)):
+            owner = FIELD.match(source.masked, *span) if is_field else re.search(r'(\w+)\(', source.masked[slice(*span)])
+            return {call[0]: omission(f'{owner[1]}.{call[1]}', 'builder call')}
+        if is_field:
+            return {span: omission(FIELD.match(source.masked, *span)[1], 'machine')}
+    return {inner: other_statement(reason, file.text[slice(*inner)])}
 
 
 # Generated files -----------------------------------------------------------------------------------------------------
@@ -145,29 +150,10 @@ def finish(file):
     # Conditions whose statements were all left out, and the rest of lines whose only call was
     text = re.sub(r'\n[ \t]*if \([^{};]*\) \{\s*\}[ \t]*(?=\n)', '', file.text)
     text = re.sub(r'\n{3,}', '\n\n', re.sub(r'\n[ \t]+(?=\n)', '', text))
-    changes = list(CHANGES)
-    if file.source in tooltips.SOURCES:
-        changes = tooltips.CHANGES
-    elif what := file.left_out({'machine': 'machine', 'call': 'builder call', 'other': 'other statement'}):
-        changes.append(f'Left out until what they use is ported: {what}. docs/generated/left-out-machines.md lists '
-                       'them.')
+    changes = list(tooltips.CHANGES if file.source in tooltips.SOURCES else CHANGES)
+    if what := file.left_out():
+        changes.append(f'Left out: {what}. docs/generated/left-out-machines.md has the reasons.')
     return header(f'common/data/{file.source}', 'port-machines', changes) + tidy_imports(text)
-
-
-def report(files):
-    lines = ['# GTOCore machines left out', '',
-             'Generated by `.\\dev.ps1 port-machines`. The ported machine definitions leave out the machines and '
-             'builder calls below until core has what they use. The next run brings back what compiles by then.', '']
-    for kind, title in {'machine': 'Machines', 'call': 'Builder calls', 'tip': 'Tooltip lines',
-                        'other': 'Other statements'}.items():
-        found = [(file.source, omission) for file in files for omission in file.omissions if omission.kind == kind]
-        lines += [f'## {title} ({len(found)})', '']
-        for reason, sources in by_reason(found):
-            entries = '; '.join(f'`{source}`: ' + ', '.join(f'`{text}`' for text in descriptions)
-                                for source, descriptions in sources.items())
-            lines.append(f'- {reason} ({sum(map(len, sources.values()))}): {entries}')
-        lines.append('')
-    write_changed(REPORT, '\n'.join(lines))
 
 
 # Conversion ----------------------------------------------------------------------------------------------------------
@@ -177,11 +163,19 @@ def converted(wording):
     paths = {source: RENAMED.get(source, source) for source in SOURCES + tooltips.SOURCES}
     names = [f'{CORE}.common.data.' + path.removesuffix('.java').replace('/', '.') for path in paths.values()]
     classes = Classes(names, STAND_INS)
-    files = [Ported(source, OUT / paths[source], convert(source, classes, wording)) for source in SOURCES]
+    files = []
+    for source in SOURCES:
+        file = Ported(source, OUT / paths[source], (DEFINITIONS / source).read_text())
+        # Before the imports are resolved, so that a new helper cannot register a second machine
+        leave_out_decided(file)
+        file.text = convert(source, file.text, classes, wording)
+        files.append(file)
     for source in tooltips.SOURCES:
-        text = tooltips.translation((GTO_JAVA / 'common/data' / source).read_text(), wording)
+        text = tooltips.translation((DEFINITIONS / source).read_text(), wording)
         text = classes.port_imports(text).replace('package com.gtocore.', 'package dev.gtoceum.core.')
-        files.append(Ported(source, OUT / paths[source], text.replace('"gtocore.', '"gtoceum_core.')))
+        file = Ported(source, OUT / paths[source], text.replace('"gtocore.', '"gtoceum_core.'))
+        leave_out_decided(file)
+        files.append(file)
     prune_tooltips(files)
     return files
 
@@ -199,7 +193,7 @@ def port():
     wording.write(set(re.findall(rf'"({tooltips.NAMESPACE}\.[a-z0-9_.]+)"', '\n'.join(file.text for file in files))))
     for file in files:
         write_changed(file.path, finish(file))
-    report(files)
+    counts = left_out.write(REPORT, 'GTOCore machines left out', 'port-machines', left_out.MACHINES,
+                            [(file.source, omission) for file in files for omission in file.omissions])
     kept = sum(len(re.findall(r'MachineEntry<MultiblockMachineDefinition> \w+ =', file.text)) for file in files)
-    counts = Counter(omission.kind for file in files for omission in file.omissions)
-    print(f'{len(files)} files; {kept} multiblocks kept; left out: {dict(counts)}')
+    print(f'{len(files)} files; {kept} multiblocks kept; left out: {counts}')

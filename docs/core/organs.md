@@ -101,7 +101,7 @@ Costs, tiers and strength differ from the organs.
 | Restock Implant | Restock on AE2 wireless terminals |
 | Prototype heart in the exoskeleton scan | [Bioware processor](../progression/research.md) |
 
-No survival production route depends on the organs. The [recipe report](../generated/left-out-recipes.md#package-gtoorganitems-does-not-exist) lists the skipped recipes.
+No survival production route depends on the organs. GTOCore's `OrganRecipes.java` has their recipes, which are not ported.
 
 ## If this is revisited
 

@@ -2,7 +2,7 @@
 
 GTOCEuM is in development. The [survival audit](progression/survival.md) covers the current mining drops and machine gates. **Nobody has played the pack from start to end yet.**
 
-`.\dev.ps1 status` counts what is ported and left out. The [porting page](PORTING.md#references) says which commits of GTO and the other projects the port follows.
+`.\dev.ps1 status` counts what is ported and what is missing. The [porting page](PORTING.md#references) says which commits of GTO and the other projects the port follows.
 
 ## What is there
 
@@ -14,8 +14,8 @@ GTOCEuM is in development. The [survival audit](progression/survival.md) covers 
 | [Chemistry in a running world](DEVELOPMENT.md#logins) | Client checks cover Creative inventory, fluid models, [JEI and machine controls](pack/rendering.md#chemistry-windows). Two [paid Plant orders](core/production.md#chemical-plant) survived a world restart, a backup restore and a two-player recipe reload with a chunk unload and reconnect. |
 | [Mineralogy](core/ores.md) | 157 grid veins and four special deposits across 20 worlds, plus 28 reservoirs, lake placements and atmospheric collection. All 213 specimens have [Pastoral ore textures](pack/rendering.md#mineral-textures). |
 | [Mining](core/mining.md) | Finite shafts, terraced pits, player-supplied backfill and remote work orders. The integration tests still need an in-game run. |
-| [Recipes](core/recipes.md) | Ported, except for mods and systems that the pack lacks |
-| [Machines](core/machines.md) | Ported. Every machine left out has a [reason](core/machine-coverage.md). |
+| [Recipes](core/recipes.md) | Ported. Each recipe left out has a [reason](generated/left-out-recipes.md), and a few are [still missing](generated/left-out-recipes.md#missing). |
+| [Machines](core/machines.md) | Ported. Each machine left out has a [reason](generated/left-out-machines.md). |
 | [Research](core/research.md) | All 153 nodes, templates, data centers and sampling |
 | [Space](core/space.md) | 15 worlds and 12 orbits, stations, the elevator, the Dyson sphere and the Eye of Harmony |
 | [AE2](core/ae2.md) and [power](core/power.md) | ME machines, the Pelara Mirror and power over ME networks |
@@ -32,6 +32,7 @@ GTOCEuM is in development. The [survival audit](progression/survival.md) covers 
 | Looks | Check [four states on 501 machine fronts](pack/rendering.md#reading-a-controller), the remaining [recipe panels](core/recipes.md#recipe-viewer), machine sounds, newest parts, machine effects, magic blocks and resonance machines with and without Photon. Check the [Chemistry windows](pack/rendering.md#chemistry-windows) with Photon and review Far Orbits' skies. |
 | Translations | Core and the mods in `mods/` have all their Chinese texts, except the guide of AE2 (125 pages), which only [I18nUpdateMod](pack/configuration.md#i18nupdatemod) adds. Other mods still lack about 9,200 even with it, most of them in Rechiseled, Botania and Stellaris. |
 | Servers | Run longer tests with several teams, chunk unloading and many players. Add extraction to the two-player ME power and optical computation test. |
+| GTOCore's content | Port the [recipes](generated/left-out-recipes.md#missing) and [machine tips](generated/left-out-machines.md#missing) that are still missing, or decide against them. |
 | Machines | Decide what becomes of the [machines without a use](core/machines.md#machines-without-a-use): give them recipes or an effect, or leave them out. Write [brief tips](core/machines.md#tooltips) for the 18 multiblocks that have none. |
 | Factories | Build the [supply of the Eye of Harmony](progression/factory.md#sustained-load) for real, and measure late factories before changing their costs. |
 | Space | Try more seeds than the two tested ones. |

@@ -11,13 +11,12 @@ from decimal import Decimal
 from itertools import accumulate, count
 from pathlib import PurePosixPath
 
-from port import names, style, translations
+from port import left_out, names, style, translations
 from port.common import HERE as CONVERTERS
-from status import MACHINES, snapshot
+from status import MACHINES, RECIPES, snapshot
 from workspace import CORE, ROOT, SCRIPTS, git
 lazy from dev import commands
 
-COVERAGE = 'docs/core/machine-coverage.md'
 TERMS = 'localization/README.md'
 TEXT = {'.gradle', '.in', '.java', '.md', '.mjs', '.ps1', '.py', '.toml', '.yaml', '.yml'}
 CHINESE = re.compile('[\u3400-\u9fff]')
@@ -220,18 +219,10 @@ def mentions(files):
                     yield f'{name}: dev.ps1 has no command {command}'
 
 
-def machine_decisions(files):
-    """Every machine and builder call that the converter leaves out has exactly one decision."""
-    def section(path, title):
-        return re.search(rf'(?ms)^## {title}\b.*?\n(.*?)(?=^## |\Z)', (ROOT / path).read_text())[1]
-
-    machine, call = '`([A-Z][A-Z0-9_]+)`', '`([a-z][a-zA-Z]+)`'
-    for title, left_out, decided in [
-            ('Machine decisions', re.findall(machine, section(MACHINES, 'Machines')), machine),
-            ('Builder calls', set(re.findall(r': \.([a-zA-Z]+)\(', section(MACHINES, 'Builder calls'))), call)]:
-        decisions = Counter(re.findall(decided, section(COVERAGE, title)))
-        for name in sorted(Counter(left_out) ^ decisions):
-            yield f'{COVERAGE}: {name} has {decisions[name]} decisions. The converter leaves out {len(left_out)} names.'
+def omissions(files):
+    """Everything that the converters leave out has a reason, and every reason is still needed."""
+    yield from left_out.problems(ROOT / MACHINES, left_out.MACHINES)
+    yield from left_out.problems(ROOT / RECIPES, left_out.RECIPES)
 
 
 def check_tools():
@@ -239,7 +230,7 @@ def check_tools():
     translations.check()
     files = tracked()
     problems = [problem for check in (texts, wordings, keys, research, converter_outputs, json5, java_licenses, links,
-                                      mentions, machine_decisions) for problem in check(files)]
+                                      mentions, omissions) for problem in check(files)]
     if problems:
         raise ValueError('\n'.join(problems))
     print('Checked the texts, licenses, links, converter reports and JSON5 files.')

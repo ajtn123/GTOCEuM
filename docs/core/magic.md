@@ -177,5 +177,5 @@ A Wreath, made from eight flowers around a Colorful Mystical Flower, can give Re
 
 ## Left out
 
-- GTOCore's wireless mana and amplifier hatches, tiered mana assemblers, Mana Heater and Laureril jar. Distributors, ME networks and the Advanced Heat Hatch do their work.
+- GTOCore's wireless mana and amplifier hatches, tiered mana assemblers and Mana Heater. Distributors, ME networks, the Mana Beam Assembler, GregTech's assemblers and the Advanced Heat Hatch do their work.
 - The Area Destruction Tools, which need GTOLib's explosions, and the Manasteel wing of the [organ system](organs.md)

@@ -20,7 +20,6 @@ What GTOCEuM Core has, how to use it and where it differs from GTOCore.
 | [Items, blocks and fluids](core/items-and-blocks.md) | Converted content, tools and equipment |
 | [Recipes](core/recipes.md) | Recipe types, IDs and differences |
 | [Machines](core/machines.md) | The structure system and the machines without a page of their own |
-| [Machine coverage](core/machine-coverage.md) | Why some of GTOCore's machines are left out |
 | [Production](core/production.md) | Heat, electrochemistry, extraction, arrays, fusion and nanites |
 | [Power](core/power.md) | Energy over ME networks |
 | [Research](core/research.md) | Scanning, data centers and computation |
@@ -56,7 +55,13 @@ What GTOCEuM Core has, how to use it and where it differs from GTOCore.
 
 ## Generated lists
 
-Scripts write these, so do not edit them: [machines left out](generated/left-out-machines.md), [recipes left out](generated/left-out-recipes.md), [dependencies](generated/dependency-forest.md).
+Scripts write these, so do not edit them:
+
+| Page | Contents |
+| --- | --- |
+| [Machines left out](generated/left-out-machines.md) | Which of GTOCore's machines and builder calls are missing, done another way or not wanted, and why |
+| [Recipes left out](generated/left-out-recipes.md) | The same for its recipes |
+| [Dependencies](generated/dependency-forest.md) | Which mod needs which |
 
 ## Writing
 

@@ -1,6 +1,6 @@
 # Machines
 
-`.\dev.ps1 port-machines` converts GTOCore's machine definitions, about 1,210 machines. [Machine coverage](machine-coverage.md) explains what it leaves out. Machines that need Botania are written by hand ([magic](magic.md)), like the [space](space.md), [ME](ae2.md) and arcade machines. Tests: `gto_machines` builds every structure, and most machines below have a test of their own, such as `gto_turbines` or `gto_isa_mill`.
+`.\dev.ps1 port-machines` converts GTOCore's machine definitions, about 1,210 machines. It lists [what it leaves out](../generated/left-out-machines.md), with the reasons. Machines that need Botania are written by hand ([magic](magic.md)), like the [space](space.md), [ME](ae2.md) and arcade machines. Tests: `gto_machines` builds every structure, and most machines below have a test of their own, such as `gto_turbines` or `gto_isa_mill`.
 
 ## How they are built
 
@@ -194,7 +194,7 @@ units can keep treating water.
 
 ### Machines without a use
 
-The God Forge turns its ring for 100 mB of water a second and the Large Hadron Collider is only a structure. The Solar Storm Aggregation Reactor, the Plasma Centrifuge and the Plasma Extraction Tank have no recipes. None of the five makes anything or can be crafted.
+The God Forge turns its ring for 100 mB of water a second and the Large Hadron Collider is only a structure. The Solar Storm Aggregation Reactor, the Plasma Centrifuge and the Plasma Extraction Tank have no recipes. None of the five makes anything or can be crafted, and neither can they in GTOCore.
 
 These can be crafted, but do little or nothing:
 
@@ -204,6 +204,7 @@ These can be crafted, but do little or nothing:
 | Cluster Mills, LV to OpV | One recipe, which makes 4 Mica Insulator Foils from a sheet | Also make foil from plates |
 | Large and Heavy Rolling Mills | Only the recipe of the Cluster Mills | Have the recipes of both mills |
 | Ion Activity Sensor | No machine takes it. | The same |
+| Exhaust Fan | An LV muffler hatch that needs three free blocks in front instead of one | Lets out the smoke that Normal Muffler Pipes bring from the muffler hatches |
 | UV Overclock Hatch | Halves the time per fourfold EU/t, as machines do without it. The hatches help from UHV on. | Helps, because machines without a hatch take 55% of the time |
 
 GTOCore's recipe loaders write the recipes of the mills for every material. The pack keeps [GregTech's loaders](recipes.md#gregtechs-own-recipes), which give these parts to the Bending Machine.

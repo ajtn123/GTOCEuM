@@ -2,8 +2,8 @@
 """Fits GTOCore's Java files to core: finds the classes they import, compiles them and leaves out what fails.
 
 Each round compiles all files of a converter. An error gets a known fix, or the converter names the statement to leave
-out, until the files compile. What is left out waits for content that core has not ported yet: running the converter
-again brings back what now compiles.
+out, until the files compile. left_out.py has the reasons for what is left out. Running the converter again brings back
+what now compiles.
 """
 import os
 import re
@@ -131,8 +131,19 @@ def class_names(text):
 
 class Omission(NamedTuple):
     reason: str
-    description: str
+    name: str
     kind: str
+
+
+KINDS = ('recipe', 'machine', 'builder call', 'other statement')
+# Imports, private members, local variables and conditions with nothing left. What uses them fails too, and has a name.
+UNNAMED = re.compile(r'\s*(?:(?:import|private)\b|if \([^;{]*\) \{\s*\}|'
+                     r'(?:final\s+)?(?!return\b|new\b|throw\b)[\w.]+(?:<[^;=]*>)?(?:\[\])*\s+\w+\s*=[^=])')
+
+
+def other_statement(reason, text):
+    """The omissions to record for a statement that is neither a recipe nor part of a machine."""
+    return [] if UNNAMED.match(text) else [Omission(reason, ' '.join(text.split()), 'other statement')]
 
 
 def outer_spans(spans):
@@ -154,13 +165,12 @@ class Ported:
     def edit(self, edits):
         """Applies {(start, end): replacement}, except inside a larger edit.
 
-        An Omission as the replacement leaves the text out and None does so without mentioning it, both together with
-        the lines that the text has to itself."""
+        A list of Omissions as the replacement records them and leaves the text out, together with the lines that it
+        has to itself. An empty list leaves it out without a mention."""
         for start, end in reversed(outer_spans(edits)):
             replacement = edits[start, end]
             if not isinstance(replacement, str):
-                if replacement:
-                    self.omissions.append(replacement)
+                self.omissions += replacement
                 line_start = self.text.rfind('\n', 0, start) + 1
                 line_end = self.text.find('\n', end)
                 line_end = len(self.text) if line_end < 0 else line_end
@@ -169,21 +179,11 @@ class Ported:
                 replacement = ''
             self.text = self.text[:start] + replacement + self.text[end:]
 
-    def left_out(self, kinds):
-        """What was left out, in words, from {kind: name}."""
-        counts = Counter(omission.kind for omission in self.omissions)
-        parts = [f'{counts[kind]} {name}{"s" if counts[kind] != 1 else ""}'
-                 for kind, name in kinds.items() if counts[kind]]
+    def left_out(self):
+        """What was left out, in words."""
+        counts = Counter(omission.kind for omission in set(self.omissions))
+        parts = [f'{counts[kind]} {kind}{"s" if counts[kind] != 1 else ""}' for kind in KINDS if counts[kind]]
         return ' and '.join([*[', '.join(parts[:-1])] * (len(parts) > 1), *parts[-1:]])
-
-
-def by_reason(omissions):
-    """[(reason, {source: descriptions})] of (source, omission) pairs, starting with the most frequent reason."""
-    reasons = defaultdict(lambda: defaultdict(list))
-    for source, omission in omissions:
-        reasons[omission.reason][source].append(omission.description)
-    return sorted(((reason, dict(sorted(sources.items()))) for reason, sources in reasons.items()),
-                  key=lambda entry: (-sum(map(len, entry[1].values())), entry[0]))
 
 
 # Fixes ---------------------------------------------------------------------------------------------------------------
@@ -313,9 +313,6 @@ def compile_errors(ported):
 
 
 def reason(message):
-    if message == 'package CustomItems does not exist':
-        # Its covers, virtual providers and terminal are left out with it.
-        return 'mod gtmthings, not in the pack'
     if match := re.search(r'symbol:\s+(\w+) (\w+)(\S*)', message):
         kind, name, arguments = match.groups()
         return f'{name}{arguments if re.fullmatch(r"[\w(),.<>\[\]]*", arguments) else "(...)"} ({kind})'
@@ -329,7 +326,7 @@ def rank(message):
 
 
 def compile_and_leave_out(ported, blame):
-    """Compiles the files until no error is left. `blame(file, source, position, reason)` returns {span: Omission}."""
+    """Compiles the files until no error is left. `blame(file, source, position, reason)` returns {span: Omissions}."""
     for number in range(1, 200):
         errors = compile_errors(ported)
         print(f'round {number}: {sum(map(len, errors.values()))} errors')

@@ -126,8 +126,8 @@ class ChemicalConversionTests(unittest.TestCase):
         self.assertEqual(classes.port_imports(imports).splitlines(),
                          [f'import {package}IonAmount;', '', f'import {package}HalfReaction;'])
         report = (ROOT / 'docs/generated/left-out-recipes.md').read_text()
-        self.assertNotIn('## IonCombinations (class)', report)
-        self.assertNotIn('recipe cryo_fuel`', report)
+        self.assertNotIn('IonCombinations', report)
+        self.assertNotIn('`cryo_fuel`', report)
 
     def test_ulv_reactor_crafts_are_delegated_exactly_once(self):
         source = ('VanillaRecipeHelper.addShapedRecipe(true, GTOCore.id("ulv_chemical_reactor"), '

@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: MIT
 """Rewrites GTOCore's machine definitions for core, NeoForge and GregTech Modern 8. machines.py compiles the result.
 
-`convert` leaves out the machines that core defines by hand, and points imports, renderers, structures and types to
-their counterparts. The functions under `adapted` adapt single files in between, while they have GTOCore's names.
+`convert` points imports, renderers, structures and types to their counterparts. The functions under `adapted` adapt
+single files in between, while they have GTOCore's names.
 """
 import re
 from functools import cache
@@ -91,59 +91,26 @@ def optional_blocks(text, fallback, *names):
 
 # Which machines ------------------------------------------------------------------------------------------------------
 
-# Machines that core defines by hand: in ArcadeMachines, in api/space, and TRAVEL_ANCHOR with the travel items.
-# They go before the imports are resolved, so that a new helper cannot register a second one.
-HAND_WRITTEN = {
-    'GTOMachines.java': ['VILLAGE_TRADING_STATION', 'CREATIVE_HEAT_SOURCE', 'TRAVEL_ANCHOR'],
-    'machines/ExResearchMachines.java': ['NICH_COMPUTING_COMPONENTS', 'NICH_COOLING_COMPONENTS',
-                                         'GWCA_COMPUTING_COMPONENTS', 'GWCA_COOLING_COMPONENTS'],
-    'machines/GeneratorMultiblock.java': [
-        'DYSON_SPHERE_LAUNCH_SILO', 'DYSON_SPHERE_RECEIVING_STATION',
-        *(f'PHOTOVOLTAIC_{kind}_{tier}' for kind in ('POWER_STATION', 'SAIL_CONTROLLER')
-          for tier in ('ENERGETIC', 'PULSATING', 'VIBRANT'))],
-    'machines/MultiBlockB.java': ['ROAD_OF_HEAVEN'],
-    'machines/MultiBlockC.java': ['PLANET_CORE_DRILLING'],
-    'machines/MultiBlockD.java': ['SPACE_ELEVATOR', 'ASSEMBLER_MODULE', 'RESOURCE_COLLECTION_MODULE',
-                                  'SPACE_PROBE_SURFACE_RECEPTION', 'ENGINEERED_DATA_MODULE'],
-    'machines/MultiBlockG.java': ['SATELLITE_CONTROL_CENTER'],
-    'machines/MultiBlockH.java': ['MEGA_RESOURCE_MINING', 'MEGA_ASSEMBLER', 'MEGA_ASSEMBLY_LINE'],
-    'machines/SpaceMultiblock.java': [
-        'LARGE_EXPANDABLE_SPACE_STATION_CORE_MODULE', 'SPACE_STATION_TRANSPARENT_DOCKING_MODULE',
-        'SPACE_STATION_OBSERVATION_DECK_MODULE', 'SPACE_STATION_ENERGY_CONVERSION_MODULE', 'SPACE_STATION',
-        'SPACE_STATION_EXTENSION_MODULE', 'SPACE_STATION_DOCKING_MODULE',
-        'SPACE_STATION_ENVIRONMENTAL_MAINTENANCE_MODULE', 'SPACE_ELEVATOR_CONNECTOR_MODULE',
-        'PLANETARY_GAS_COLLECTOR', 'ORBITAL_SMELTING_FACILITY', 'ORBITAL_FINE_MATERIALS_FACTORY',
-        'ORBITAL_NANOPRECISION_PROCESSING_CHAMBER', 'SPACE_DRONE_DOCK', 'SPACE_BIO_RESEARCH_MODULE',
-        'SPACE_3D_PRINTER'],
-}
-# Machines that the pack does without
-RETIRED = {
-    # Water comes through ordinary fluid input hatches.
-    'GTOMachines.java': ['INFINITE_WATER_HATCH'],
-    # They lead to GTOCore's void and flat worlds, which the pack leaves out, to the Nether and to its Ancient World.
-    # GTOCore stops Nether portals. The pack does not, and has an issued cell for the Pelara Mirror.
-    'machines/MultiBlockG.java': ['VOID_TRANSPORTER', 'NETHER_REACTOR_CORE', 'ANCIENT_REACTOR_CORE'],
-}
-# The only machines ported from these files
+# The only machines ported from these files. left_out.py says what happens to the others.
 KEPT = {
-    # The first mana machines. MagicMultiblocks and MagicPorts have most others.
     'machines/ManaMachine.java': {'MANA_HULL', 'MANA_INPUT_HATCH', 'MANA_OUTPUT_HATCH', 'MANA_GENERATOR',
                                   'PRIMITIVE_MAGIC_ENERGY'},
-    # The machines whose recipe types GregTech Modern 8 has no large machine for. Its Large Material Press covers the
-    # Large Bender and the Large Forming Press, and its own controllers replace the mega variants.
     'machines/GCYMMachines.java': {'LARGE_ROCK_CRUSHER', 'LARGE_ROLLING', 'LARGE_ARC_GENERATOR', 'LARGE_LAMINATOR',
                                    'LARGE_LASER_WELDER'},
 }
 
 
+DEFINITION = re.compile(r'\b(?:Multiblock)?MachineDefinition(?:\[\])?\s+([A-Z][A-Z0-9_]*)\s*=')
+
+
 def select(source, text):
+    """GTOCore's text with the machines in KEPT alone, if it names any for the file."""
     if kept := KEPT.get(source):
-        fields = set(re.findall(r'\b(?:Multiblock)?MachineDefinition(?:\[\])?\s+([A-Z][A-Z0-9_]*)\s*=',
-                                Source(text).masked))
+        fields = set(DEFINITION.findall(Source(text).masked))
         if missing := kept - fields:
             raise ValueError(f'GTOCore no longer has these machines: {missing}')
         text = without(text, fields - kept)
-    return without(text, [*RETIRED.get(source, ()), *HAND_WRITTEN.get(source, ())])
+    return text
 
 
 @cache
@@ -643,6 +610,8 @@ info -> new {THERMAL}(info, MAX, {THERMAL}.Kind.CREATIVE))
 
 @adapted('GTOMachines.java')
 def single_machines(text):
+    # Neither class has a machine for core.
+    text = sub(r'(?m)^ +(?:SpaceMultiblock|OptionalMachine)\.init\(\);.*\n', '', text, count=2)
     for field, (tier, recipes, overlay) in THERMAL_MACHINES.items():
         text = sub(rf'(?s)(MachineDefinition {field} = machine\("[^"]+", "[^"]+", ).*?(?=\.register\(\);)',
                    rf'''\1info -> new {THERMAL}(info, GTValues.{tier}, {THERMAL}.Kind.{field}))
@@ -756,8 +725,8 @@ TYPES = [
 # A machine in a structure: GTOCore's MachineDefinition.get() is its block, GregTech Modern 8's MachineEntry.get() its
 # definition, which GregTech's machines predicate takes. A reference is a field of a machine class, possibly an element
 # of a tiered array, or a machine field without its class.
-MACHINE_CLASSES = ('GTOMachines|ExResearchMachines|GTMachines|GTMultiMachines|GTAEMachines|SpaceMultiblock|'
-                   'GeneratorMultiblock|MultiBlock[A-I]')
+MACHINE_CLASSES = ('GTOMachines|ExResearchMachines|GTMachines|GTMultiMachines|GTAEMachines|GeneratorMultiblock|'
+                   'MultiBlock[A-I]')
 MACHINE = rf'(?:(?:{MACHINE_CLASSES})\.)?[A-Z][A-Z0-9_]*(?:\[[^\[\]()]+\])?\.get\(\)'
 LIMIT_AFTER_CALL = re.compile(r'\)\s*\.(?:setExactLimit|setMinGlobalLimited|setMaxGlobalLimited|setMinLayerLimited|'
                               r'setMaxLayerLimited)\(')
@@ -795,10 +764,9 @@ def recursive_limits(text):
     return text
 
 
-def convert(source, classes, wording):
-    """The text of a definition file for core, before the compiler has seen it."""
-    text = structure_api((DEFINITIONS / source).read_text())
-    text = renderers(imports(select(source, text), classes))
+def convert(source, text, classes, wording):
+    """GTOCore's text of a definition file for core, before the compiler has seen it."""
+    text = renderers(imports(structure_api(select(source, text)), classes))
     text = tooltips.inline(adapted.apply(source, text), wording)
     if 'StatKind.' in text:
         text = add_import(text, 'dev.gtoceum.core.api.tooltip.StatKind')

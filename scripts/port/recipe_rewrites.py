@@ -335,8 +335,11 @@ def expert_fluid_processing(text):
         'Material... extra': 'com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry... extra',
         'for (Material m : extra)': 'for (var m : extra)',
         'c.chancedOutput(TagPrefix.dust, m,': 'c.chancedOutput(TagPrefix.dust, m.get(),'})
-    # The explicit one-step probabilities are already the combined base yields.
-    return sub(r'\s*\.chanceFunction\(ExpertFluidProcessing::oneStepChance\)', '', text)
+    # The explicit one-step probabilities are already the combined base yields, so the two functions that work them out
+    # for a tier go.
+    text = sub(r'\s*\.chanceFunction\(ExpertFluidProcessing::oneStepChance\)', '', text)
+    return sub(r'(?ms)\n(?:^    //[^\n]*\n)?^    private static int (?:combined|oneStep)Chance\(.*?^    \}\n', '', text,
+               count=2)
 
 
 @before('OpticalRecipe.java')

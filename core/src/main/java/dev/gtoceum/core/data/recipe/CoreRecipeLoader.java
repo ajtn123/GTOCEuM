@@ -14,7 +14,6 @@ import dev.gtoceum.core.common.recipe.CoreReagents;
 
 import dev.gtoceum.core.data.recipe.research.ResearchRecipes;
 import dev.gtoceum.core.data.recipe.misc.ComponentRecipes;
-import dev.gtoceum.core.data.recipe.misc.SpaceStationRecipes;
 import dev.gtoceum.core.data.recipe.processing.NaquadahProcess;
 import dev.gtoceum.core.data.recipe.processing.CompositeMaterialsProcessing;
 import dev.gtoceum.core.data.recipe.generated.ElementCopying;
@@ -50,8 +49,6 @@ public final class CoreRecipeLoader {
         GCYRecipes.init();
         MachineRecipe.init();
         MiscRecipe.init();
-        SpaceStationRecipes.init();
-        OrganRecipes.init();
         FuelRecipe.init();
         cc.aoii.chemistry.recipe.BrineProcessing.register(CoreChemistry.book());
         cc.aoii.chemistry.recipe.MembraneProcessing.register(CoreChemistry.book(), CoreReagents.INSTANCE);

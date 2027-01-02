@@ -94,7 +94,7 @@ both addons' catalogs alone.
 | `port-meteorites` | Meteorites, after a full `verify-pack`, because it needs the pack's registries |
 
 - **Never edit a converted file.** Its header names the converter in `scripts/port/`. Rules for single recipes are in `recipe_rewrites.py`.
-- Machines and recipes that do not compile are left out and [listed](generated/left-out-machines.md). The next run tries them again.
+- What the port does without is left out for a reason in `left_out.py`, and the lists of [machines](generated/left-out-machines.md) and [recipes](generated/left-out-recipes.md) show it. What does not compile is left out too, and the next run tries it again. If it has no reason yet, `check-tools` asks for one: **Missing** if the pack should get it, **Done another way** or **Left out on purpose** if not. It also finds reasons that are no longer needed.
 - The same input must give the same output. `scripts/port/outputs/` lists the files that a converter owns, so it can remove old ones.
 - `java.py` reads Java source, `javac.py` asks the compiler what is missing. Look there before writing another parser.
 - After a run, read `git diff --stat`, then run `check-tools` and the tests of what changed.

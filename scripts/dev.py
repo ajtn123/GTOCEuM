@@ -75,7 +75,7 @@ def with_targets(command):
 
 def commands():
     cli = Commands()
-    with_json(cli.add('status', 'status:status', 'count what is ported and what is left out'))
+    with_json(cli.add('status', 'status:status', 'count what is ported and what is missing'))
     command = with_json(cli.add('port-diff', 'status:port_diff', 'compare these counts with those of a commit'))
     command.add_argument('base', nargs='?', default='HEAD', help='HEAD without it')
     with_json(cli.add('refs', 'refs:refs', 'compare the clones in local/original with references.toml'))

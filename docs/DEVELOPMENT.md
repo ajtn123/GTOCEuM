@@ -211,7 +211,7 @@ Core replaces the title and pause menus with Modern UI if that mod is there. `-D
 
 | Command | Result |
 | --- | --- |
-| `.\dev.ps1 status` | What is ported and what is left out |
+| `.\dev.ps1 status` | What is ported and what is still missing |
 | `.\dev.ps1 port-diff [commit]` | How these counts differ from a commit |
 | `.\dev.ps1 refs` | Whether the reference checkouts match the [pinned commits](PORTING.md#references) |
 | `.\dev.ps1 audit-…` | [Questions about progression](progression/survival.md#using-the-audits) |

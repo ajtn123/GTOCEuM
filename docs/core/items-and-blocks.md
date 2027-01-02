@@ -41,9 +41,6 @@ Charger covers, permanent upgrades and power amplifiers are on the [machine page
 
 ## Not in core
 
-| Feature | Reason |
-| --- | --- |
-| Monitor displays | GTOCore's screens for machines and networks. The [monitor system is All Rights Reserved](../LICENSING.md#sources). A replacement needs a design, code, texts and art of its own, or GregTech Odyssey's permission. |
-| GTMThings items | The wireless terminal, transfer covers, virtual providers and the virtual supply machine. The pack has no GTMThings. The [ME power network](power.md) and AE2 carry energy and items without wires. |
-| Organs and implants | [Described here](organs.md). The pack uses other items in their recipes. |
-| Warden armor, area destruction tools, nuke | They need a missing mod or a tool type of the private GTOLib. |
+The [list of recipes left out](../generated/left-out-recipes.md) says which of GTOCore's items are missing, which the pack has in another form and which it does without.
+
+GTOCore's monitors, its screens for machines and networks, are [All Rights Reserved](../LICENSING.md#sources). A replacement needs a design, code, texts and art of its own, or GregTech Odyssey's permission.
