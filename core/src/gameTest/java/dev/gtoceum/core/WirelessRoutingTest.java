@@ -8,15 +8,25 @@ import appeng.api.networking.GridHelper;
 import appeng.api.networking.IGridNode;
 import appeng.blockentity.misc.ChargerBlockEntity;
 import appeng.core.definitions.AEBlocks;
+import appeng.core.definitions.AEItems;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.GTCapabilityHelper;
+import com.gregtechceu.gtceu.api.capability.IElectricItem;
 import com.gregtechceu.gtceu.api.capability.compat.FeCompat;
+import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.machine.TieredEnergyMachine;
+import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
+import com.gregtechceu.gtceu.api.transfer.item.CustomItemStackHandler;
+import com.gregtechceu.gtceu.common.data.GTItems;
+import com.gregtechceu.gtceu.common.data.GTMachines;
+import com.gregtechceu.gtceu.common.machine.electric.BatteryBufferMachine;
+import com.gregtechceu.gtceu.common.machine.electric.WirelessChargerMachine;
+import dev.gtoceum.core.common.machine.multiblock.electric.EnergyInjectorMachine;
 import dev.gtoceum.core.common.machine.multiblock.storage.WirelessEnergySubstationMachine;
 import dev.gtoceum.core.common.wireless.energy.MEGridSupply;
 import dev.gtoceum.core.common.wireless.energy.WirelessGrid;
 import dev.gtoceum.core.common.wireless.energy.WirelessReceivers;
 import dev.gtoceum.core.common.wireless.energy.WirelessEnergyInterfaceMachine;
-import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -75,8 +85,59 @@ public final class WirelessRoutingTest {
                 charger.getAECurrentPower() == 32, "A 32 EU packet must charge an AE2 Charger by 32 AE through FE");
     }
 
+    private static void checkPackItemCharging(GameTestHelper helper) {
+        var terminal = AEItems.WIRELESS_TERMINAL.stack();
+        var handler = GTCapabilityHelper.getForgeEnergyItem(terminal);
+        var battery = GTCapabilityHelper.getElectricItem(GTItems.BATTERY_LV_LITHIUM.asStack());
+        helper.assertTrue(handler != null && handler.getAmountAsLong() == 0 && battery != null,
+                "Start with an uncharged AE2 terminal and an LV battery");
+        battery.charge(64, GTValues.LV, true, false);
+        helper.assertTrue(IElectricItem.chargeForgeEnergyItem(32, battery, handler, true, false, true) == 32 &&
+                handler.getAmountAsLong() == 0 && battery.getCharge() == 64, "A charging quote moves no power");
+        helper.assertTrue(IElectricItem.chargeItemStack(32, battery, terminal) == 32 &&
+                battery.getCharge() == 32 && AEItems.WIRELESS_TERMINAL.get().getAECurrentPower(terminal) == 32,
+                "The battery pays exactly what the terminal receives");
+
+        var pos = new BlockPos(1, 2, 7);
+        helper.setBlock(pos, GTMachines.MACERATOR[GTValues.LV].get().getBlock());
+        var machine = (TieredEnergyMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(pos));
+        var energy = machine.energyContainer;
+        long capacity = energy.getEnergyCapacity();
+        energy.setEnergyStored(capacity);
+        WirelessChargerMachine.chargeItem(terminal, 16, GTValues.LV, energy);
+        helper.assertTrue(energy.getEnergyStored() == capacity - 16 && handler.getAmountAsLong() == 48,
+                "Wireless charging debits the machine and updates the live stack");
+        var slot = new CustomItemStackHandler(terminal);
+        helper.assertTrue(energy.dischargeOrRechargeEnergyContainers(slot, 0, true) &&
+                energy.getEnergyStored() == capacity - 16 && handler.getAmountAsLong() == 48,
+                "Machine slot simulation leaves both sides alone");
+        helper.assertTrue(energy.dischargeOrRechargeEnergyContainers(slot, 0, false) &&
+                energy.getEnergyStored() == capacity - 48, "Machine slot charges once at LV");
+        terminal = slot.getStackInSlot(0);
+        helper.assertTrue(GTCapabilityHelper.getForgeEnergyItem(terminal).getAmountAsLong() == 80,
+                "The charged stack was written back");
+
+        helper.setBlock(pos, GTMachines.BATTERY_BUFFER_4[GTValues.LV].get().getBlock());
+        var buffer = (BatteryBufferMachine) MetaMachine.getMachine(helper.getLevel(), helper.absolutePos(pos));
+        buffer.getBatteryInventory().setStackInSlot(0, terminal);
+        helper.assertTrue(buffer.energyContainer.getEnergyStored() == 80 &&
+                buffer.energyContainer.acceptEnergyFromNetwork(null, 32, 1) == 1 &&
+                buffer.energyContainer.getEnergyStored() == 112, "The buffer charges the installed FE item");
+        var input = buffer.getBatteryInventory().getStackInSlot(0);
+        var recipe = EnergyInjectorMachine.charge(input, GTValues.LV, 32);
+        helper.assertTrue(recipe != null && buffer.energyContainer.getEnergyStored() == 112,
+                "The injector quotes a charge on a copy");
+        var filled = RecipeHelper.getOutputItems(recipe).getFirst();
+        var charged = GTCapabilityHelper.getForgeEnergyItem(filled);
+        helper.assertTrue(charged.getAmountAsLong() == charged.getCapacityAsLong() &&
+                EnergyInjectorMachine.charge(filled, GTValues.LV, 32) == null, "A full terminal cannot be billed twice");
+    }
+
     static void ports(GameTestHelper helper) {
-        if (Boolean.getBoolean("gtoceum.smoke.reload")) checkPackConversion(helper);
+        if (Boolean.getBoolean("gtoceum.smoke.reload")) {
+            checkPackConversion(helper);
+            checkPackItemCharging(helper);
+        }
         CraftedEnergyCellTest.check(helper);
         var level = helper.getLevel();
         var input = new BlockPos(3, 2, 3);

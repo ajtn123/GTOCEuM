@@ -36,8 +36,7 @@ public final class EnergyInjectorMachine extends ElectricMultiblockMachine imple
         } else {
             var storage = GTCapabilityHelper.getForgeEnergyItem(output);
             if (storage == null) return null;
-            // FeCompat first simulates the transfer and only inserts whole EU equivalents.
-            cost = FeCompat.insertEu(storage, Math.min(budget, Integer.MAX_VALUE / FeCompat.ratio(false)), false);
+            cost = FeCompat.insertEu(storage, budget, null);
         }
         if (cost <= 0 || ItemStack.isSameItemSameComponents(input, output)) return null;
         int ticks = (int) Math.ceilDiv(cost, voltage);

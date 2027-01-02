@@ -22,6 +22,7 @@
 - `neighborChanged` no longer gets the neighbor's position. `NeighborUpdateSource` records it, so pipes check only that side.
 - Saved data is in `data/gtceu/<name>.dat` of each dimension.
 - Item and fluid ports use NeoForge's [transactional transfers](../PORTING.md#moving-items-and-fluids). Sided ports enforce the machine's input and output rules. Recipes use the machine's own storage. A stocking bus or hatch draws from the live ME network at recipe execution.
+- FE ports use NeoForge's `EnergyHandler`. Machines and cables keep their EU voltages and amperages. Item charging transfers whole EU at the [configured rate](../pack/configuration.md#energy-conversion). A cable pays for whole packets, and the receiver's adapter carries any leftover FE into the next transfer.
 - Spoilage updates vanilla containers in place. For writable resource handlers it writes the new timestamp or spoilage result back to the slot.
 - The circuit tags from UEV to MAX exist but are empty, because 26.1 rejects a recipe with a missing tag. Core fills them.
 - 26.1 binds new tags only after the recipes. GregTech therefore makes its derived recipes and fills its lookups when the server finishes loading. Otherwise `/reload` fails with an unbound tag such as `c:acidic_osmium_solution`. Each reload starts from an empty dynamic pack. `DatapackReloadTest` covers this.
