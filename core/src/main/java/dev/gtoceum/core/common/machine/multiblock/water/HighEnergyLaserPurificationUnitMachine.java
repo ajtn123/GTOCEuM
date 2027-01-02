@@ -81,7 +81,7 @@ public final class HighEnergyLaserPurificationUnitMachine extends WaterPurificat
         int progress = getRecipeLogic().getProgress();
         boolean advance = progress > time;
         if (advance) {
-            time = progress + Purification.Laser.interval(GTValues.RNG::nextInt);
+            time = progress + Purification.Laser.interval(GTValues.random()::nextInt);
             index = TreatmentSupplies.nextLens(index);
         }
         boolean needsLens = advance || await > 0;
@@ -102,7 +102,7 @@ public final class HighEnergyLaserPurificationUnitMachine extends WaterPurificat
     public void afterWorking() {
         super.afterWorking();
         signal(0);
-        if (GTValues.RNG.nextInt(100) < chance) {
+        if (GTValues.random().nextInt(100) < chance) {
             outputFluid(WaterPurificationPlantMachine.grade(6), Purification.output(inputCount));
         }
     }
@@ -111,7 +111,7 @@ public final class HighEnergyLaserPurificationUnitMachine extends WaterPurificat
     protected boolean ready() {
         chance = 0;
         await = working = 0;
-        time = Purification.Laser.interval(GTValues.RNG::nextInt);
+        time = Purification.Laser.interval(GTValues.random()::nextInt);
         return true;
     }
 }

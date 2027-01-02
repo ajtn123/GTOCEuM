@@ -48,7 +48,7 @@ public final class AlgaeFarmMachine extends WorkableMultiblockMachine
 
     private static GTRecipe recipe(boolean raise, ItemStack output) {
         var builder = GTRecipeBuilder.ofRaw().duration(200)
-                .inputFluids(new FluidStack(Fluids.WATER, 100 * GTValues.RNG.nextInt(50) + 5000))
+                .inputFluids(new FluidStack(Fluids.WATER, 100 * GTValues.random().nextInt(50) + 5000))
                 .outputItems(output);
         if (raise) builder.inputFluids(GTMaterials.FermentedBiomass.getFluid(BIOMASS));
         return builder.build();
@@ -59,8 +59,9 @@ public final class AlgaeFarmMachine extends WorkableMultiblockMachine
         boolean raise = RecipeHelper.matchContents(this,
                 GTRecipeBuilder.ofRaw().inputFluids(GTMaterials.FermentedBiomass.getFluid(BIOMASS)).build())
                 .isSuccess();
+        var random = GTValues.random();
         int amount = raise ? 10 : 1;
-        amount += GTValues.RNG.nextInt(9 * amount);
+        amount += random.nextInt(9 * amount);
         List<Item> algae = algae();
         Item[] kind = new Item[1];
         long[] count = new long[1];
@@ -72,7 +73,7 @@ public final class AlgaeFarmMachine extends WorkableMultiblockMachine
             return recipe(raise, new ItemStack(kind[0], (int) Math.min(Integer.MAX_VALUE,
                     amount * Math.max(1, count[0] / 4))));
         }
-        return recipe(raise, new ItemStack(algae.get(GTValues.RNG.nextInt(algae.size())), amount));
+        return recipe(raise, new ItemStack(algae.get(random.nextInt(algae.size())), amount));
     }
 
     @Override

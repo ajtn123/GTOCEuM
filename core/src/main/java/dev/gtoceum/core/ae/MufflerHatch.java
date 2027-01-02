@@ -126,7 +126,7 @@ final class MufflerHatch extends MufflerPartMachine implements IGridConnectedMac
         int chance = getRecoveryChance();
         for (var stack : items) {
             if (stack.isEmpty()) continue;
-            int copies = chance / 100 + (GTValues.RNG.nextInt(100) < chance % 100 ? 1 : 0);
+            int copies = chance / 100 + (GTValues.random().nextInt(100) < chance % 100 ? 1 : 0);
             if (copies == 0) continue;
             buffer.storage.mergeLong(AEItemKey.of(stack), (long) copies * stack.getCount(), Long::sum);
             buffer.onChanged();

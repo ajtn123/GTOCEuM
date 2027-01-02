@@ -76,7 +76,7 @@ public final class GTODamageTypes {
         @Override
         public @NotNull Component getLocalizedDeathMessage(@NotNull LivingEntity livingEntity) {
             if (livingEntity instanceof Player player) {
-                return Component.translatable(GTValues.RNG.nextBoolean() ? BLAST_FURNACE_MSG_ID_1 : BLAST_FURNACE_MSG_ID_2, player.getDisplayName());
+                return Component.translatable(GTValues.random().nextBoolean() ? BLAST_FURNACE_MSG_ID_1 : BLAST_FURNACE_MSG_ID_2, player.getDisplayName());
             }
             return super.getLocalizedDeathMessage(livingEntity);
         }

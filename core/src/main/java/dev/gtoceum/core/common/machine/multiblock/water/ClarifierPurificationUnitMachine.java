@@ -83,7 +83,7 @@ public final class ClarifierPurificationUnitMachine extends WaterPurificationUni
     @Override
     public boolean beforeWorking(@Nullable GTRecipe recipe) {
         if (!super.beforeWorking(recipe)) return false;
-        count += Purification.sediment(inputCount, GTValues.RNG::nextInt);
+        count += Purification.sediment(inputCount, GTValues.random()::nextInt);
         return true;
     }
 }

@@ -53,7 +53,7 @@ public final class WindMillTurbineMachine extends TieredMachine {
             var level = getLevel();
             if (level.dimension() != Level.OVERWORLD) return;
             double weather = level.isThundering() ? 2 : level.isRaining() ? 1.5 : 1;
-            spin(weather * Math.sqrt(Math.max(0, getBlockPos().getY() + 4 * weather * GTValues.RNG.nextDouble())));
+            spin(weather * Math.sqrt(Math.max(0, getBlockPos().getY() + 4 * weather * GTValues.random().nextDouble())));
         });
     }
 

@@ -129,8 +129,9 @@ public final class AbsoluteBaryonicPerfectionPurificationUnitMachine extends Wat
     public boolean beforeWorking(@Nullable com.gregtechceu.gtceu.api.recipe.GTRecipe recipe) {
         if (!super.beforeWorking(recipe)) return false;
         flush();
-        int a = GTValues.RNG.nextInt(6);
-        int b = GTValues.RNG.nextInt(5);
+        var random = GTValues.random();
+        int a = random.nextInt(6);
+        int b = random.nextInt(5);
         if (b >= a) b++;
         setPair(a, b);
         return true;
