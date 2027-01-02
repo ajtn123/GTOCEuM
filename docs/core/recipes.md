@@ -144,7 +144,7 @@ GTOCore has changed copies of GregTech's recipe loaders. The pack keeps those of
 | Component Assembly Line | GregTech's assembler recipes for LV to IV stay. Each of these tiers also has eight recipes for 16 parts at its own voltage and casing tier. MAX has nine recipes for 64 parts at 2,013,265,920 EU/t for 12,000 ticks with MAX casings. The first MAX parts come from suprachronal assembly. |
 | First circuits | Craft an open vacuum tube and sneak-use it on a running steam vacuum pump to seal it. |
 | Superconductors | [Wires are made from bases](../progression/balance.md#superconductors) and finished. Repacking and fine wires stay. |
-| Bending | Circuit 1 makes foil and circuit 3 curved plates. |
+| Bending | Circuit 1 makes foil and circuit 3 curved plates. Plates and foil stay with the Bending Machine, where GTOCore uses its [Rolling and Cluster Mills](machines.md#machines-without-a-use). |
 | AE2 | The Matter Condenser has glass and iron the other way round, so that the tier 1 tank of Stellaris stays craftable. |
 | Drawers | The recipe only takes empty containers, so nothing inside is lost. |
 

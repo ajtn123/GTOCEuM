@@ -196,6 +196,18 @@ units can keep treating water.
 
 The God Forge turns its ring for 100 mB of water a second and the Large Hadron Collider is only a structure. The Solar Storm Aggregation Reactor, the Plasma Centrifuge and the Plasma Extraction Tank have no recipes. None of the five makes anything or can be crafted.
 
+These can be crafted, but do little or nothing:
+
+| Machine | In this pack | In GTOCore |
+| --- | --- | --- |
+| Rolling Mills, LV to OpV | No recipes. Only the IV and UHV ones are needed, as parts of the Large and Heavy Rolling Mills. | Make plates, double plates and dense plates |
+| Cluster Mills, LV to OpV | One recipe, which makes 4 Mica Insulator Foils from a sheet | Also make foil from plates |
+| Large and Heavy Rolling Mills | Only the recipe of the Cluster Mills | Have the recipes of both mills |
+| Ion Activity Sensor | No machine takes it. | The same |
+| UV Overclock Hatch | Halves the time per fourfold EU/t, as machines do without it. The hatches help from UHV on. | Helps, because machines without a hatch take 55% of the time |
+
+GTOCore's recipe loaders write the recipes of the mills for every material. The pack keeps [GregTech's loaders](recipes.md#gregtechs-own-recipes), which give these parts to the Bending Machine.
+
 ## Arcade and trading
 
 A Palm-Sized Bank opens a wallet with 37 technician coins and sells membership cards for 15. A card in a Trading Station lets its holder, and whoever they share it with, trade from that wallet. The first station is crafted from a card. Later tiers are bought in the station.
@@ -217,6 +229,7 @@ Machines show brief tips in a layout of core's own (`api.tooltip`): first the nu
 - `localization/gto/<language>/tooltips.yaml` holds the lines that this port words differently, because they are shorter here or the machine works differently. Run `port-lang` after an edit.
 - A text with the key `gtoceum_core.machine.<ID>.tooltip` needs no code. GregTech shows it below the name of the machine.
 - `VALUES` in `scripts/port/tooltips.py` has the values for GTOCore's difficulty settings.
+- 18 multiblocks have no brief tip yet and only show the line about the catalog: Alchemy Cauldron, Analysis and Research Center, Artificial Star, Dyson Sphere Launch Silo, Evaporation Plant, God Forge, Industrial Altar, Large Gas Collector, Large Hadron Collider, Large Perfusion Device, Large Steam Storage Tank, Liquefaction Furnace, Mana Beam Assembler, Mana Infuser, Processing Encapsulator, Pulse Machine Maintenance Pedestal, Rocket Assembler and Rune Engraving Chamber.
 - The test `gto_machine_tooltips` checks that every line has a text with the right number of values in both languages, that no tooltip has more than 16 lines and that the catalog has a page for every multiblock.
 
 ## Other differences from GTOCore
