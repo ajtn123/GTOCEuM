@@ -30,6 +30,7 @@ import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.mojang.authlib.GameProfile;
 import dev.gtoceum.core.FluidTransfers;
 import dev.gtoceum.core.GtoceumCore;
+import dev.gtoceum.core.PortableCellTest;
 import dev.gtoceum.core.common.data.GTOMaterials;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -82,6 +83,7 @@ public final class EarlyStorageTest {
         this.earth = earth;
         mirror = earth.getServer().getLevel(PelaraMirror.DIMENSION);
         if (mirror == null) throw new IllegalStateException("Missing Pelara Mirror");
+        PortableCellTest.mirrorBirds(earth, mirror);
         earth.setChunkForced(6, 6, true);
         earth.getChunk(6, 6);
         player = new FakePlayer(earth, new GameProfile(UUID.randomUUID(), "ME-Explorer")) {

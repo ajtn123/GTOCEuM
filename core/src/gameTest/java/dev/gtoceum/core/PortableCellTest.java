@@ -23,6 +23,9 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ClientInformation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -38,7 +41,7 @@ import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
-final class PortableCellTest {
+public final class PortableCellTest {
     private static final IActionSource SOURCE = IActionSource.empty();
 
     static void check(GameTestHelper h) {
@@ -80,14 +83,18 @@ final class PortableCellTest {
         h.succeed();
     }
 
+    private static ServerPlayer recruit(ServerLevel level, int index) {
+        var player = new ServerPlayer(level.getServer(), level,
+                new GameProfile(UUID.randomUUID(), "Recruit-" + index), ClientInformation.createDefault());
+        // NeoForge suppresses advancement triggers on FakePlayer. Only borrow its packet sink.
+        player.connection = FakePlayerFactory.get(level, new GameProfile(UUID.randomUUID(), "Reward-Sink")).connection;
+        return player;
+    }
+
     private static void rewards(GameTestHelper h) {
         var level = h.getLevel();
         for (int i = 0; i < 2; i++) {
-            var player = new net.minecraft.server.level.ServerPlayer(level.getServer(), level,
-                    new GameProfile(UUID.randomUUID(), "Recruit-" + i), net.minecraft.server.level.ClientInformation.createDefault());
-            // NeoForge suppresses advancement triggers on FakePlayer. Only borrow its packet sink.
-            player.connection = FakePlayerFactory.get(level,
-                    new GameProfile(UUID.randomUUID(), "Reward-Sink")).connection;
+            var player = recruit(level, i);
             var inv = player.getInventory();
             var trigger = CriteriaTriggers.INVENTORY_CHANGED;
             for (var id : List.of("minecraft:crafting_table", "minecraft:leather", "gtceu:bronze_ingot",
@@ -130,23 +137,29 @@ final class PortableCellTest {
             var reopened = terminal.getMenuHost(player, MenuLocators.forInventorySlot(0), null);
             reopened.getPortableCells().extractItem(4, 1, false);
             h.assertFalse(player.getAdvancements().getOrStartProgress(warranty).isDone(), "Reopening or removal voided warranty");
-            birds(h, player);
+            h.assertFalse(breedChickens(player), "Chickens bred outside the Mirror earned the advancement");
         }
     }
 
-    /** Chickens bred in the Pelara Mirror, and only there, earn the advancement that the last tech quest asks for. */
-    private static void birds(GameTestHelper h, net.minecraft.server.level.ServerPlayer player) {
-        var server = h.getLevel().getServer();
-        var birds = server.getAdvancements().get(dev.gtoceum.core.ae.CoreAE.id("mirror/birds"));
-        h.assertTrue(birds != null, "Missing advancement for birds in the Mirror");
-        for (var level : List.of(h.getLevel(), server.getLevel(dev.gtoceum.core.ae.PelaraMirror.DIMENSION))) {
-            player.setServerLevel(level);
-            var chicken = EntityType.CHICKEN.create(level, EntitySpawnReason.BREEDING);
-            CriteriaTriggers.BRED_ANIMALS.trigger(player, chicken, chicken, chicken);
-            h.assertTrue(player.getAdvancements().getOrStartProgress(birds).isDone() == (level != h.getLevel()),
-                    "Chickens bred in " + level.dimension().identifier());
+    private static boolean breedChickens(ServerPlayer player) {
+        var level = player.level();
+        var birds = level.getServer().getAdvancements().get(dev.gtoceum.core.ae.CoreAE.id("mirror/birds"));
+        if (birds == null) throw new AssertionError("Missing advancement for birds in the Mirror");
+        var chicken = EntityType.CHICKEN.create(level, EntitySpawnReason.BREEDING);
+        if (chicken == null) throw new AssertionError("Could not create a chicken in " + level.dimension().identifier());
+        CriteriaTriggers.BRED_ANIMALS.trigger(player, chicken, chicken, chicken);
+        return player.getAdvancements().getOrStartProgress(birds).isDone();
+    }
+
+    /** GameTestServer's flat preset omits datapack dimensions. Check both sides on the dedicated server. */
+    public static void mirrorBirds(ServerLevel home, ServerLevel mirror) {
+        for (int i = 0; i < 2; i++) {
+            var player = recruit(home, i);
+            if (breedChickens(player)) throw new AssertionError("Chickens bred on Pelara earned the advancement");
+            player.setServerLevel(mirror);
+            if (!breedChickens(player)) throw new AssertionError("Chickens bred in the Mirror did not earn the advancement");
+            player.setServerLevel(home);
         }
-        player.setServerLevel(h.getLevel());
     }
 
     private static void issued(GameTestHelper h, PortableCellItem item, PortableCellItem powered, AEKey key, int count) {
