@@ -150,8 +150,7 @@
   "quest.0000000000F21111.quest_desc": [
     "§7§oIt carries the smoke away. Where to is a question for your neighbors.",
     "",
-    "It takes the smoke of a muffler hatch whose exhaust faces it.",
-    "The fan itself needs 3 free blocks in front of it."
+    "It takes the place of an LV muffler hatch, with the same chance to recover waste. It needs 3 free blocks in front of it, a muffler hatch only 1."
   ],
   "quest.0000000000F21200.title": "Steam and Early Industry",
   "quest.0000000000F21200.quest_desc": [

@@ -34,9 +34,6 @@ quests:
       quest_desc:
         - 辐射剂量 =（材料的辐射 - 抑制量）×（1 + 槽中剩余材料数 / 64）。
         - 槽中没有剩余材料时，剂量会慢慢降至一半，然后归零。输入红石脉冲可立即清除。
-    F21111:  # exhaust_fan
-      quest_desc:
-        - 接收排气口朝向它的消声仓排出的烟雾。
 
     # Steam and Early Industry
     F21201:  # large_steam_hatches

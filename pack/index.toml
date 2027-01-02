@@ -190,7 +190,7 @@ hash = "3a333d8529ccbae77b1e482df5fbdc9f971d1f5fd507c0c273517c1bed8d2257"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/machines.json5"
-hash = "f373bb21fcb6296715654b9fc7fa7f2c5c29b73cfa075ee5d75dca71b4ab6ee9"
+hash = "751a4a1b365469bbb046cd9ccb822788356235b762784f71dbd1b535ef78f9dd"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/magic_1.json5"
@@ -330,7 +330,7 @@ hash = "63442df10fbd5e9d3dcb831ca1bc73698e1af2c91a4cb4fd964a1b22fbedc835"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/machines.json5"
-hash = "a32a2933f339b0a54f7f99e8bf7a64deecd6c5024f98d908359d4a8014b6dcb7"
+hash = "ca28db1bde9cceb5f7c5df5b3d3bbd87683c1882bdc08ac8a78ee0ca814e1782"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/magic_1.json5"

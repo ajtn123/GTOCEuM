@@ -153,7 +153,7 @@ quests:
       story:
         - It carries the smoke away. Where to is a question for your neighbors.
       quest_desc:
-        - The fan itself needs 3 free blocks in front of it.
+        - It takes the place of an LV muffler hatch, with the same chance to recover waste. It needs 3 free blocks in front of it, a muffler hatch only 1.
 
     F21200:
       title: Steam and Early Industry

@@ -61,7 +61,7 @@
   "gtoceum_tooltips.common.can_hold_obsidian_matrix_and_lower": "Can hold the §6Obsidian Matrix§r and lower-tier data storage media",
   "gtoceum_tooltips.common.can_only_run_s_tier_and": "Can only run %s-tier and below recipes",
   "gtoceum_tooltips.common.capacity": "Capacity: ",
-  "gtoceum_tooltips.common.connected_to_the_exhaust_pipe_of": "Takes in the smoke of a muffler hatch whose exhaust faces it",
+  "gtoceum_tooltips.common.connected_to_the_exhaust_pipe_of": "Works as an LV muffler hatch and needs 3 free blocks in front of it",
   "gtoceum_tooltips.common.deplition_rate_0": "Depletion Rate: 0%",
   "gtoceum_tooltips.common.determined_by_recipe_type": "Set by the recipe type",
   "gtoceum_tooltips.common.each_rotor_holder_above_s_adds": "Each rotor holder tier above %s adds 10%% efficiency and doubles the EU/t",

@@ -71,7 +71,7 @@ gtoceum_tooltips:
     can_hold_atomic_archive_and_lower: Can hold §2Atomic Archives§r and lower-tier data storage media
     can_hold_miniature_universe_and_lower: Can hold the §dMicrocosm§r and lower-tier data storage media
     can_hold_obsidian_matrix_and_lower: Can hold the §6Obsidian Matrix§r and lower-tier data storage media
-    connected_to_the_exhaust_pipe_of: Takes in the smoke of a muffler hatch whose exhaust faces it
+    connected_to_the_exhaust_pipe_of: Works as an LV muffler hatch and needs 3 free blocks in front of it
     deplition_rate_0: "Depletion Rate: 0%"
     determined_by_recipe_type: Set by the recipe type
     each_rotor_holder_above_s_adds: Each rotor holder tier above %s adds 10%% efficiency and doubles the EU/t

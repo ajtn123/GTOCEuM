@@ -71,7 +71,7 @@ gtoceum_tooltips:
     can_hold_atomic_archive_and_lower: 可以放入§2原子档案§r及以下等级的数据存储介质
     can_hold_miniature_universe_and_lower: 可以放入§d微缩宇宙§r及以下等级的数据存储介质
     can_hold_obsidian_matrix_and_lower: 可以放入§6黑曜石矩阵§r及以下等级的数据存储介质
-    connected_to_the_exhaust_pipe_of: 连接到消声仓的排气口，可将消声仓内的烟雾导出到此
+    connected_to_the_exhaust_pipe_of: 可代替 LV 消声仓，前方需要留出 3 格空位
     deplition_rate_0: 损耗率：0%
     determined_by_recipe_type: 由配方类型决定
     each_rotor_holder_above_s_adds: 转子支架等级每高出 %s 一级，效率增加 10%%，EU/t 翻倍

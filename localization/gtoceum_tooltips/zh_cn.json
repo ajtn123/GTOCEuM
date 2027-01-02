@@ -61,7 +61,7 @@
   "gtoceum_tooltips.common.can_hold_obsidian_matrix_and_lower": "可以放入§6黑曜石矩阵§r及以下等级的数据存储介质",
   "gtoceum_tooltips.common.can_only_run_s_tier_and": "只能运行 %s 级及以下配方",
   "gtoceum_tooltips.common.capacity": "容量：",
-  "gtoceum_tooltips.common.connected_to_the_exhaust_pipe_of": "连接到消声仓的排气口，可将消声仓内的烟雾导出到此",
+  "gtoceum_tooltips.common.connected_to_the_exhaust_pipe_of": "可代替 LV 消声仓，前方需要留出 3 格空位",
   "gtoceum_tooltips.common.deplition_rate_0": "损耗率：0%",
   "gtoceum_tooltips.common.determined_by_recipe_type": "由配方类型决定",
   "gtoceum_tooltips.common.each_rotor_holder_above_s_adds": "转子支架等级每高出 %s 一级，效率增加 10%%，EU/t 翻倍",

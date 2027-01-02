@@ -34,9 +34,6 @@ quests:
       quest_desc:
         - Its dose is (radiation of the material - inhibition) × (1 + materials left in the slot / 64).
         - When no material is left in the slot, the dose slowly falls to half and then ends. A redstone pulse clears it at once.
-    F21111:  # exhaust_fan
-      quest_desc:
-        - It takes the smoke of a muffler hatch whose exhaust faces it.
 
     # Steam and Early Industry
     F21201:  # large_steam_hatches
