@@ -4,9 +4,13 @@ quests:
   magic_14:
     title: "Magic XIV: Leylines"
     BE1001:
-      title: A tree made of stone
+      title: Roots of crystal
+      story:
+        - These crystals were never stone. On Pelara the Anima Tree is alive, and its roots pull back from every pickaxe. In the Mirror they came out as crystal, and crystal holds still.
+        - In Alfheim, they say, part of the tree died long ago. Its roots look the same.
+        - — Employee F-273
       quest_desc:
-        - Long before the first wizard, a tree of pure life grew through the Pelara Mirror. It turned to crystal, and its veins are still down there, from Y -60 to 100. Remnant Spirit Stone on the ground marks the place. Alfheim has such a leyline too.
+        - The leyline runs under the Pelara Mirror from Y -60 to 100. Remnant Spirit Stone on the ground marks the place. Alfheim has such leylines too.
         - Origin Core lies at the roots, below Y 0. Star Blood follows from -40 to 60, Soul Jade from -20 to 80, and Remnant Spirit Stone at the top, above 0.
     BE1002:
       title: Colder than winter

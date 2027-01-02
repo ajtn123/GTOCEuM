@@ -79,6 +79,9 @@ quests:
         - The next fusion computer alone takes 16. Let the line run overnight.
     AA1012:
       title: Learning from work
+      story:
+        - "Something was running on the day of the outing. The network still has the log: nine runs, all fine. The tenth entry is half a word."
+        - — Employee F-273
       quest_desc:
         - Set this module on the free side of the elevator, opposite one that works, and put a sample crystal in the holder. It needs no power.
         - At UV every 18 finished runs make one interstellar engineering point. A powered elevator connector in orbit at the same X and Z doubles that, and lets you ride up for free.

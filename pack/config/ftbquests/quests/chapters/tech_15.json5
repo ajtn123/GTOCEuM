@@ -1473,6 +1473,40 @@
           "team_reward": false
         }
       ]
+    },
+    {
+      "id": "0000000000AF1026",
+      "x": 13.5,
+      "y": 1.5,
+      "dependencies": [
+        "0000000000AF1020"
+      ],
+      "tasks": [
+        {
+          "id": "0000000000AF2041",
+          "type": "advancement",
+          "advancement": "gtoceum_core:mirror/birds",
+          "criterion": ""
+        }
+      ],
+      "rewards": [
+        {
+          "id": "0000000000AF3049",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:gold_medal",
+            "count": 1
+          },
+          "count": 1,
+          "team_reward": true
+        },
+        {
+          "id": "0000000000AF304A",
+          "type": "xp",
+          "xp": 2000,
+          "team_reward": false
+        }
+      ]
     }
   ]
 }

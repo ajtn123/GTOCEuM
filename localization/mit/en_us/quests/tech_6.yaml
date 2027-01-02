@@ -89,6 +89,9 @@ quests:
         - It runs 64 smelts at once in half the time, as long as liquid blaze flows in. At IV it uses 4 mB/t.
         - Four IV field generators are a lot to pay. High-speed steel and naquadah by the stack pay them back.
     A61011:
+      story:
+        - So that's what became of my liquid ice. I only went into the Mirror until the chairman calmed down.
+        - — Employee F-273
       quest_desc:
         - The freezer to match the blaze furnace. It cools 64 ingots at once and uses liquid ice at the same rate.
         - Ice costs next to nothing, so one small line feeds it for good.

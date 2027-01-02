@@ -856,6 +856,10 @@ advancement:
       motor:
         title: Change of Scenery
         description: Obtain an MV electric motor to receive a portable spatial cell.
+    mirror:
+      birds:
+        title: Now with Birds
+        description: Breed chickens in the Pelara Mirror.
 
 config:
   jade:

@@ -27,6 +27,9 @@ quests:
         - Hastelloy K243 parts, a long attuned tengam rod, 256 fine naquadria taranium wires, two taranium cables and 2304 mB each of astral titanium and super mutated solder.
     AD1009:
       title: Matter on tap
+      story:
+        - So that's what it was. That evening I sat on a hill in the Mirror while they put Pelara back together from it. I even waved.
+        - — Employee F-273
       quest_desc:
         - The Mass Fabricator turns a matter ball and 10 mB of UU amplifier into 10 mB of UU matter at 31457280 EU/t. It also grows celenegil from soul crystals.
         - Research takes 3300 material points. Scan the Matter Fabricator and 7864318 CWU remain.

@@ -117,6 +117,9 @@ quests:
         - More flux means faster work and more heat. At 2098 K the run is lost, so cool it with distilled water, liquid nitrogen or, best of all, liquid helium.
     A81019:
       title: Living material
+      story:
+        - Plants come out of a backup yellow. Animals don't come out at all. I tried it with a chicken once. The cell stayed empty, and the chicken took it personally.
+        - — Employee F-273
       quest_desc:
         - The Biochemical Reaction Chamber, built around a ZPM chemical reactor, makes the growth medium that everything alive depends on. Sterilize it in a fluid heater inside a cleanroom.
         - One osmiridium dust with 500 mB each of bacteria and sterile medium grows 32 stem cells.

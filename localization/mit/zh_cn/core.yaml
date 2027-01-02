@@ -856,6 +856,10 @@ advancement:
       motor:
         title: 换换风景
         description: 获得 MV 电动马达，领取便携式空间元件。
+    mirror:
+      birds:
+        title: 现在有鸟了
+        description: 在云汐镜像中繁殖鸡。
 
 config:
   jade:

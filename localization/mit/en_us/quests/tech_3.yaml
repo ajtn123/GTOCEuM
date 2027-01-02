@@ -79,11 +79,19 @@ quests:
         - Two mechanisms and a steam machine become its large version, such as the Large Steam Macerator or Furnace. Those run whole batches on steam alone and leave your EU for chips.
     A31014:
       title: Pelara, portable
+      story:
+        - "One per employee: the backup of Pelara, land only. Everyone carries their own way out now."
+        - Ore is not included. A copy of it would count as income, so Accounting keeps it on a cell of its own.
+        - — Recovery Department, GregTech™
       quest_desc:
         - Your first MV electric motor earns you a spatial cell. On Pelara, hold right-click for three seconds to enter the Pelara Mirror at the same X and Z. Do the same there to get back to where you stood.
         - If you lose the cell, make a new one from a block of pulsating alloy, four steel plates and four gold plates. Iron and ender pearls fuse into pulsating alloy in an alloy smelter.
     A31015:
-      title: Presses from the past
+      title: Packed in Sky Stone
+      story:
+        - Same hill, same river. No factory, no birds.
+        - The certus and the Sky Stone aren't copies. They're the storage itself, showing through the ground. I packed presses into it, in case someone has to start over.
+        - — Employee F-273
       quest_desc:
         - Search the Pelara Mirror between Y 20 and 120 for certus quartz. Check all three layers of the deposit for Suspicious Sky Stone, including the quartzite below and barite above.
         - Brush it like suspicious sand. Each block gives one of seven rewards, and four of them are the presses. Bring back some Sky Stone as well.
@@ -95,6 +103,10 @@ quests:
         - In the circuit assembler, one print, one printed silicon, redstone, a vacuum tube and 144 mB of soldering alloy make a processor.
     A31017:
       title: Your first ME network
+      story:
+        - One evening someone read the whole backup, hill by hill. Then the network went down, and my way out with it. You logged in, and now both are back.
+        - I'm going home. Thank you.
+        - — Employee F-273
       quest_desc:
         - Set an arc generator to circuit 2. A certus quartz crystal, nether quartz, redstone dust and 1000 mB of water make two fluix crystals. Circuit 1 charges a single certus quartz crystal.
         - The energy acceptor feeds EU into the network, one AE for each EU. The controller and the drive need an MV assembler, fluix plates and vanadium steel.

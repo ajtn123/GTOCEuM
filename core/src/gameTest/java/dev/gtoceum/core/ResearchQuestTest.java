@@ -28,6 +28,7 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 final class ResearchQuestTest {
@@ -46,7 +47,7 @@ final class ResearchQuestTest {
         }
         concrete(h, file);
         // Tech I to XV, then Magic I to XV
-        int[] sizes = {27, 20, 29, 28, 32, 29, 24, 29, 30, 34, 24, 33, 34, 33, 35,
+        int[] sizes = {27, 20, 29, 28, 32, 29, 24, 29, 30, 34, 24, 33, 34, 33, 36,
                 26, 27, 28, 24, 31, 31, 29, 37, 24, 34, 30, 32, 27, 27, 25};
         for (int i = 0; i < sizes.length; i++) {
             long id = i < 15 ? 0xA10000L + i * 0x10000L : 0xB10000L + (i - 15) * 0x10000L;
@@ -214,21 +215,20 @@ final class ResearchQuestTest {
         for (var language : List.of("en_us", "zh_cn")) {
             h.assertTrue(translations.getStringTranslation(file.getChapter(0xF10000L),
                     language, TranslationKey.TITLE).isPresent(), "Chapter title in " + language);
-            for (int i = 1; i <= 6; i++) {
+            for (int i = 1; i <= 7; i++) {
                 var milestone = file.getQuest(0xF11000L + i);
                 h.assertTrue(milestone.getRewards().isEmpty() && translations.getStringListTranslation(
                         milestone, language, TranslationKey.QUEST_DESC).isPresent(), "Quest link " + i + " in " + language);
             }
         }
-        for (int i = 1; i <= 5; i++) {
+        Map.of(1, "workbench", 2, "leather", 3, "bronze", 4, "steam", 5, "multiblock", 7, "motor").forEach((i, milestone) -> {
             var link = file.getTask(0xF12000L + i);
             h.assertTrue(link instanceof dev.ftb.mods.ftbquests.quest.task.AdvancementTask, "Advancement link " + i);
             var spec = new Json5Object();
             link.writeData(spec, level.registryAccess());
-            var milestone = List.of("workbench", "leather", "bronze", "steam", "multiblock").get(i - 1);
             h.assertTrue(("gtoceum_core:issue/" + milestone).equals(spec.get("advancement").getAsString()),
                     "Wrong reward link " + milestone);
-        }
+        });
         h.assertTrue(file.getTask(0xF12006L) instanceof ResearchTask, "Research link");
         chapters(h, file);
         naturalHistory(h, file);

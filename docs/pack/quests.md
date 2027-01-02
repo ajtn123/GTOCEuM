@@ -4,7 +4,7 @@ The quest book has [four groups](../../pack/config/ftbquests/quests/chapter_grou
 
 | Group | ID | Chapters | Quests |
 | --- | --- | --- | ---: |
-| Technology | `A00000` | Tech I to XV | 441 |
+| Technology | `A00000` | Tech I to XV | 442 |
 | Magic | `B00000` | Magic I to XV | 432 |
 | Natural History | `E00000` | Mineralogy | 455 |
 | Miscellaneous | `F00000` | GregTech | 7 |
@@ -15,7 +15,7 @@ The [GregTech chapter](../../pack/config/ftbquests/quests/chapters/gregtech.json
 
 ## Technology and magic
 
-Fifteen tech chapters with 441 quests follow this pack's own recipes from flint tools to MAX voltage. There is one chapter for steam and one for each voltage from LV up. Tech II to Tech XIII each lead to the machine hull of the next voltage. Together they ask for all 15 destinations and 102 of the 153 research nodes.
+Fifteen tech chapters with 442 quests follow this pack's own recipes from flint tools to MAX voltage. There is one chapter for steam and one for each voltage from LV up. Tech II to Tech XIII each lead to the machine hull of the next voltage. Together they ask for all 15 destinations and 102 of the 153 research nodes.
 
 | Chapter | Voltage | Quests | Covers |
 | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ Fifteen tech chapters with 441 quests follow this pack's own recipes from flint 
 | [Tech XII](../../pack/config/ftbquests/quests/chapters/tech_12.json5) | UIV | 33 | Bedrock, exotic processors, planet drilling and the first Dyson swarm module |
 | [Tech XIII](../../pack/config/ftbquests/quests/chapters/tech_13.json5) | UXV | 34 | The Dyson sphere, space probes, cosmic processors and Starmetal |
 | [Tech XIV](../../pack/config/ftbquests/quests/chapters/tech_14.json5) | OpV | 33 | Quantum chromodynamic charges, Infinity, supracausal processors and the Road of Heaven |
-| [Tech XV](../../pack/config/ftbquests/quests/chapters/tech_15.json5) | MAX | 35 | Antimatter power, the Eye of Harmony, MAX components, the draconic cores and the last research |
+| [Tech XV](../../pack/config/ftbquests/quests/chapters/tech_15.json5) | MAX | 36 | Antimatter power, the Eye of Harmony, MAX components, the draconic cores, the last research and the first birds in the Pelara Mirror |
 
 Fifteen magic chapters with 432 quests follow [magic progression](../core/magic.md) from the first petal to the pool that never runs dry. They cover Botania with its add-ons, Ars Nouveau, Apotheosis, the twelve eyes and core's own magic. The second column shows the machines that a chapter needs at most.
 
@@ -83,6 +83,21 @@ The layout and the English and Chinese texts of the tech and magic chapters are 
 Six milestones provide building concrete. The first tools, solid boiler, steel, LV hull, steam turbine and LV assembler each unlock one team claim. Choose one of [16 colors](../../pack/config/ftbquests/quests/reward_tables/concrete.json5) per milestone and receive nine stacks of that color (576 blocks) at once. The team can repeat colors and leave choices unclaimed. Steam and LV each provide 27 stacks, a total of 3,456 blocks per team. FTB stores the table ID as a hexadecimal string and reads the choice reference as a decimal number.
 
 Tech and magic prerequisites follow the recipes. If a quest cannot be done without the items, research or landing of another quest, that quest is among its prerequisites, directly or through others. Keep it that way when a recipe or a quest changes. A machine part that only happens to be a task of the other line, such as the Stabilizer Core, needs no link.
+
+### Story
+
+Eighteen tech quests, from the first flint axe to the last one of Tech XV, and one in Magic XIV also tell what happened to Pelara. The YAML keeps these texts under [`story`](../../localization/README.md#format), apart from the tips. No one needs them to finish a quest. This is what happened:
+
+1. GregTech™ copied Pelara into an ME network. This backup is the [Pelara Mirror](../core/ae2.md#pelara-mirror). Plants come out yellow, and animals and people do not come out at all. The living roots of the Anima Tree come out as crystal. Certus quartz and Sky Stone are no copies but the storage itself. Ore is missing, because a copy would count as income. Accounting keeps it on a cell of its own.
+2. On the same day, employee F-273 spilled liquid ice. The story of the Cold Ice Freezer says that this employee has disappeared. They hid from the chairman in the Mirror.
+3. The next day was the company outing. All of Pelara went to the Nether, villagers and livestock included. Meanwhile the first Bedrock Drilling Rig ran ten times. Then it broke the bedrock, and Pelara with it.
+4. By the evening the land was back from the Mirror and the ore from Accounting. Grass and sky came back yellow, so the design department painted them. Factories had never been in the backup. The network went down and shut F-273 in.
+5. The player is the first employee on site and works through the recovery plan, from one flint axe to one block of bedrock. Their first ME network lets F-273 go home. From Tech IV on, F-273 writes down what they find out. The quest for the rig in Tech XII tells the rest.
+
+Two voices tell it, and each text ends with its sender. The Recovery Department of GregTech™ writes memos without contractions. F-273 writes short notes with them. Keep new texts in line with these rules:
+
+- A clue may be unclear or misleading, but nothing in a story later turns out to be false.
+- The story does not depend on Stellaris or its worlds.
 
 ## Natural History
 

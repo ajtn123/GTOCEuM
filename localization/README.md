@@ -96,6 +96,8 @@ A quest's `story` is a second list beside its tips. What happened in the pack's 
         - Break gravel for flint and leaves for sticks.
 ```
 
+Write it so that one sees who speaks. [Story](../docs/pack/quests.md#story) tells what has happened in the pack's world so far.
+
 A task can have a `title` too, beside the quests and under the last six digits of its own ID, such as `B12002`. Use one for a filter that takes any of several items, because FTB Quests would call it "Smart Filter".
 
 Under `gtoceum_tooltips`, a key without a text leaves out that line of GTOCore's. `_templates` holds the words that `port-lang` replaces in GTOCore's names of wireless machines.

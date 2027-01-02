@@ -1,6 +1,9 @@
 {
   "chapter.0000000000A20000.title": "Tech II: Low voltage",
   "quest.0000000000A21001.quest_desc": [
+    "§7§oThe villagers were the first to move back. All they needed was planks. You will need steel.",
+    "§7§o— Recovery Department, GregTech™",
+    "",
     "Eight steel plates make the casing. Two wrought iron plates, a steel plate and two tin cables finish the hull.",
     "Every LV machine starts with one. Low voltage is 32 V, and a tin cable loses 1 V per block.",
     "Choose one color for your team and claim 9 stacks of concrete (576 blocks) at once. Leave 9 inventory slots free."

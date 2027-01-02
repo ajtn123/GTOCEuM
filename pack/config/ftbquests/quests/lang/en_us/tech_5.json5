@@ -100,6 +100,9 @@
   ],
   "quest.0000000000A51015.title": "The platinum metals",
   "quest.0000000000A51015.quest_desc": [
+    "§7§oAccounting showed me a receipt: all the ore of one planet, handed out on a single evening. They won't say what for.",
+    "§7§o— Employee F-273",
+    "",
     "A centrifuge splits platinum group sludge in aqua regia at 480 EU/t. Platinum and palladium come out first. The residues hold the other four metals.",
     "Sulfuric acid at 1,920 EU/t opens the inert mixture for ruthenium and rhodium. The rarest part ends in iridium and osmium. Keep every byproduct, because you will need all six."
   ],

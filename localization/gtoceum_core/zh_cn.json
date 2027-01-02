@@ -13,6 +13,8 @@
   "advancement.gtoceum_core.issue.warranty_void.title": "保修失效",
   "advancement.gtoceum_core.issue.workbench.description": "获得工作台，领取合成终端和便携式物品元件。将元件放入终端右侧的五个槽位。",
   "advancement.gtoceum_core.issue.workbench.title": "格雷科技™ 标准配发",
+  "advancement.gtoceum_core.mirror.birds.description": "在云汐镜像中繁殖鸡",
+  "advancement.gtoceum_core.mirror.birds.title": "现在有鸟了",
   "affix.gtoceum_core:fluid": "探液",
   "affix.gtoceum_core:fluid.desc": "每开采一块矿石，当前区块的基岩流体矿脉恢复 %s 次开采量，上限为初始储量的 %s%%",
   "affix.gtoceum_core:fluid.suffix": "储层",

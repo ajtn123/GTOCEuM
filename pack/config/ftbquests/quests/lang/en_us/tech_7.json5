@@ -45,6 +45,9 @@
     "With HSS-G coils and the smallest tower of 16 layers, a pull lasts 1 hour, 42 minutes and 2.75 seconds. Coils above 5,000 K speed it up, and every extra layer of the tower multiplies the effect. With naquadah coils, 96 layers finish in 34.25 seconds."
   ],
   "quest.0000000000A71006.quest_desc": [
+    "§7§oI went through the company archive on the network. There's a plan of every machine we ever built. Only one file is empty. It's called \"Bedrock\".",
+    "§7§o— Employee F-273",
+    "",
     "It serves every data stick inside to all the assembly lines you connect with optical cable. One set of blueprints is enough for the whole factory.",
     "Put the sticks into its Data Access Hatches, add an optical transmitter and give the lines an optical receiver."
   ],

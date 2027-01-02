@@ -5,6 +5,9 @@ quests:
     title: "Tech I: The age of steam"
     A11001:
       title: First tools
+      story:
+        - "Welcome to GregTech™. You are our first employee on site. Recovery plan, page 1: one flint axe."
+        - — Recovery Department, GregTech™
       quest_desc:
         - Break gravel for flint and leaves for sticks. One flint above a stick makes the knife. Cut short grass with it to get plant fiber.
         - The axe takes two flint, a plant fiber and a stick. Fell a tree and craft a table from the planks.

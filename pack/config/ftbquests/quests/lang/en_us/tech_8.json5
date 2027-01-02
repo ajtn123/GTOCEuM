@@ -114,6 +114,9 @@
   ],
   "quest.0000000000A81019.title": "Living material",
   "quest.0000000000A81019.quest_desc": [
+    "§7§oPlants come out of a backup yellow. Animals don't come out at all. I tried it with a chicken once. The cell stayed empty, and the chicken took it personally.",
+    "§7§o— Employee F-273",
+    "",
     "The Biochemical Reaction Chamber, built around a ZPM chemical reactor, makes the growth medium that everything alive depends on. Sterilize it in a fluid heater inside a cleanroom.",
     "One osmiridium dust with 500 mB each of bacteria and sterile medium grows 32 stem cells."
   ],

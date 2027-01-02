@@ -157,5 +157,13 @@
   "quest.0000000000AF1020.quest_desc": [
     "Four Suprachronal Mainframe Complexes, 16 Mega MAX Batteries, 16 MAX field generators, 512 femtoscale power IC wafers and a frame of constrained star matter, joined at 32,212,254,720 EU/t.",
     "It began with a flint axe. There is no next tier, so the rest is up to you."
+  ],
+  "quest.0000000000AF1026.title": "Now with birds",
+  "quest.0000000000AF1026.quest_desc": [
+    "§7§o\"No birds\", I wrote back then. Let's fix that.",
+    "§7§o— Employee F-273",
+    "",
+    "Animals cannot come along through the cell, but eggs can. Throw them in the Pelara Mirror. Each has a 12.5% chance to hatch.",
+    "Chicks are grown after 20 minutes. Feed two of them wheat seeds. Their first chick completes the quest."
   ]
 }

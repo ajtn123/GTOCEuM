@@ -138,6 +138,9 @@ quests:
         - Four Mass Fabricators in one shell. It runs different recipes side by side and accepts laser power and a parallel hatch.
         - 6400 material points and a scan of a Mass Fabricator leave 11796478 CWU. The build also takes four OpV circuits, eight unstable stars and an Extremely MAX Battery.
     AE101A:
+      story:
+        - "Notice to all employees on site: before you start, please check that the backup is up to date. The design department has the paint ready."
+        - — Recovery Department, GregTech™
       quest_desc:
         - With a MK V power module on the lift, use circuit 8 and four OpV motors in the Assembler Module to build the Planetary Mining Network.
         - Queue up to 24 compass-marked sites. Keep matching Dimension Data in an item input bus for each destination outside this dimension. Survey each site and press "Start". The network excavates real blocks without drilling fluid. Connect an ME output bus and leave room for the rock.

@@ -27,6 +27,9 @@
   ],
   "quest.0000000000A41007.title": "A room without dust",
   "quest.0000000000A41007.quest_desc": [
+    "§7§oI found my old office. It's a meadow now. The air is better than it used to be.",
+    "§7§o— Employee F-273",
+    "",
     "The smallest cleanroom is 5x5x5 blocks. Walls and floor are plascrete or cleanroom glass. The ceiling is a plascrete edge around eight filter casings, with the controller in the middle.",
     "It uses 30 EU/t while it cleans and 4 EU/t afterward. Send power, items and fluids through machine hulls in the walls. Generators and mufflers do not belong inside."
   ],

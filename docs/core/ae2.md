@@ -11,6 +11,8 @@ The Mirror is a copy of Pelara's land inside an ME network. It has the same hill
 
 [PelaraMirror](../../core/src/main/java/dev/gtoceum/core/ae/PelaraMirror.java) remembers that spot with the player, not in the cell, and generates the other side while the player holds it. A block of Pulsating Alloy with steel plates in the corners and gold plates on the sides makes a new cell. Without one, dying leads home, unless the bed is in the Mirror.
 
+No animal spawns there, but chickens hatch from thrown eggs. The first chick bred in the Mirror earns the hidden advancement **Now with Birds**, which the last quest of Tech XV asks for. The [quests](../pack/quests.md#story) also tell how the Mirror came to be.
+
 **Certus Quartz** lies between Quartzite and Barite in deposits centred at Y 20 to 120. Suspicious Sky Stone can occur in all three layers. Brushing it yields one of seven equally likely items. Four are the Logic, Calculation, Engineering and Silicon Presses. The other three are a Fluix Upgrade Template, a Certus Quartz Crystal and a Fluix Crystal. Larger masses of Sky Stone occur separately.
 
 As in GTO, AE2's meteorites do not appear on Pelara. The [Ars Meteorites ritual](../forks/ars-meteorites.md) calls them. The data is in [`ae_progression`](../../core/src/main/resources/ae_progression) and only loads with the AE2 fork.

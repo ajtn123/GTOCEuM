@@ -33,11 +33,18 @@ quests:
         - Bedrock drills are tipped with it, and UIV field generators are wound with it.
     AC1008:
       title: Making bedrock
+      story:
+        - "Recovery plan, last page: one block of bedrock. Then we can try again."
+        - — Recovery Department, GregTech™
       quest_desc:
         - In the Stellar Forge a naquadria charge crushes 1024 stone dust into one compressed stone dust. Each run also has a 1% chance to leave a bedrockium nugget.
         - The SPS machine melts 128 of those with 100000 mB of transcending matter, thulium and copernicium into a single bedrockium dust. Nine make a block, and a compressor at 31457280 EU/t turns the block into bedrock.
     AC1009:
       title: The bedrock rig
+      story:
+        - "Incident report: The first rig ran ten times. Then the bedrock broke, and Pelara with it. It was the day of the company outing, so nobody was home."
+        - By evening we had the land back from the Mirror, and the ore back from Accounting, against a receipt. Grass and sky came back yellow, so the design department repainted them. Factories were never in the backup.
+        - — Recovery Department, GregTech™
       quest_desc:
         - Four bedrock drills go into the rig and two more run it, so save up six blocks of bedrock. On circuit 1 two drills raise four bedrockium dust every 20 seconds, and a run has a 0.1% chance to wear them out. Each higher circuit doubles both numbers.
         - The rig needs bedrock nine blocks below its controller and each run has a 10% chance to break it, so keep spares. Research takes 64 mechanics points and a scan of a drill.

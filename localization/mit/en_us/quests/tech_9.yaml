@@ -93,6 +93,9 @@ quests:
         - The fifth step of the water line. Heat the water above 10000 K with helium plasma, then cool it below 10 K with liquid helium. Each full cycle adds 33% to the success rate.
         - Do not overshoot. At 12500 K the batch turns into supercritical steam.
     A91018:
+      story:
+        - "The villagers still complain about the company outing: the whole village in the Nether, livestock and all. When they came home in the evening, the grass was wet. Paint, by the smell."
+        - — Employee F-273
       quest_desc:
         - Oil and hydrogen go in, and methane, butane, propane, benzene, helium and more come out in one step. The controller takes a Chemical Plant, four Large Crackers and eight Large Fractionating Distilleries.
     A9101C:

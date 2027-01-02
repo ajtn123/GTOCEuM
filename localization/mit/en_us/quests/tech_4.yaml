@@ -30,6 +30,9 @@ quests:
         - Aluminium cable needs a thin PVC sheet, and so does everything that runs on EV.
     A41007:
       title: A room without dust
+      story:
+        - I found my old office. It's a meadow now. The air is better than it used to be.
+        - — Employee F-273
       quest_desc:
         - The smallest cleanroom is 5x5x5 blocks. Walls and floor are plascrete or cleanroom glass. The ceiling is a plascrete edge around eight filter casings, with the controller in the middle.
         - It uses 30 EU/t while it cleans and 4 EU/t afterward. Send power, items and fluids through machine hulls in the walls. Generators and mufflers do not belong inside.

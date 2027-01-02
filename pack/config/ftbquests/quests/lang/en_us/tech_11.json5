@@ -33,6 +33,9 @@
   ],
   "quest.0000000000AB1009.title": "A star in a box",
   "quest.0000000000AB1009.quest_desc": [
+    "§7§oThe chairman asked me whether the backup is up to date. The last time I heard that question, the company outing was the next day.",
+    "§7§o— Employee F-273",
+    "",
     "It sets off a charge around the material and holds the result as plasma. Any energy hatch may drive any recipe here, but the cheapest still draws 16,000,000 EU/t.",
     "The research takes 1,800 material points. Keep the forge busy, because every run after the first takes half as long, and never let its power fail. The explosion reaches 100 blocks."
   ],

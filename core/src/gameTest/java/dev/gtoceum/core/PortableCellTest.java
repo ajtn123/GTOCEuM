@@ -16,6 +16,7 @@ import com.mojang.authlib.GameProfile;
 import com.mojang.serialization.JsonOps;
 import java.util.List;
 import java.util.UUID;
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -24,6 +25,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -86,7 +89,7 @@ final class PortableCellTest {
             player.connection = FakePlayerFactory.get(level,
                     new GameProfile(UUID.randomUUID(), "Reward-Sink")).connection;
             var inv = player.getInventory();
-            var trigger = net.minecraft.advancements.CriteriaTriggers.INVENTORY_CHANGED;
+            var trigger = CriteriaTriggers.INVENTORY_CHANGED;
             for (var id : List.of("minecraft:crafting_table", "minecraft:leather", "gtceu:bronze_ingot",
                     "gtceu:lp_steam_macerator", "gtoceum_core:brick_kiln", "gtceu:mv_electric_motor")) {
                 var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(
@@ -127,7 +130,23 @@ final class PortableCellTest {
             var reopened = terminal.getMenuHost(player, MenuLocators.forInventorySlot(0), null);
             reopened.getPortableCells().extractItem(4, 1, false);
             h.assertFalse(player.getAdvancements().getOrStartProgress(warranty).isDone(), "Reopening or removal voided warranty");
+            birds(h, player);
         }
+    }
+
+    /** Chickens bred in the Pelara Mirror, and only there, earn the advancement that the last tech quest asks for. */
+    private static void birds(GameTestHelper h, net.minecraft.server.level.ServerPlayer player) {
+        var server = h.getLevel().getServer();
+        var birds = server.getAdvancements().get(dev.gtoceum.core.ae.CoreAE.id("mirror/birds"));
+        h.assertTrue(birds != null, "Missing advancement for birds in the Mirror");
+        for (var level : List.of(h.getLevel(), server.getLevel(dev.gtoceum.core.ae.PelaraMirror.DIMENSION))) {
+            player.setServerLevel(level);
+            var chicken = EntityType.CHICKEN.create(level, EntitySpawnReason.BREEDING);
+            CriteriaTriggers.BRED_ANIMALS.trigger(player, chicken, chicken, chicken);
+            h.assertTrue(player.getAdvancements().getOrStartProgress(birds).isDone() == (level != h.getLevel()),
+                    "Chickens bred in " + level.dimension().identifier());
+        }
+        player.setServerLevel(h.getLevel());
     }
 
     private static void issued(GameTestHelper h, PortableCellItem item, PortableCellItem powered, AEKey key, int count) {
