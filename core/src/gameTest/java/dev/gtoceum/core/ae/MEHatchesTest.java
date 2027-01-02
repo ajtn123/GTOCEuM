@@ -385,15 +385,22 @@ final class MEHatchesTest {
                         && drive.stored(WATER) == 100_000, "Enough product must stop the slot and return its stock "
                                 + drive.stored(IRON) + ", " + drive.stored(WATER) + ", state " + slot.state());
                 h.assertTrue(count(second.items, Items.COPPER_INGOT) == 5, "A second pattern must stock on its own");
-                extract(drive, GOLD, 1);
-                buffer.syncNow();
-                h.assertTrue(slot.state() == InputBuffer.RESTOCKING && count(slot.items, Items.IRON_INGOT) == 32, "Restart");
-                buffer.patterns.setStackInSlot(0, ItemStack.EMPTY);
-                buffer.syncNow();
-                h.assertTrue(slot.state() == InputBuffer.EMPTY && drive.stored(IRON) == 1000, "Removed pattern");
-                h.destroyBlock(CELL.north());
-                h.assertValueEqual(drive.stored(COPPER), 50L, "stock returned on removal");
-                h.succeed();
+                var storage = buffer.getMainNode().getGrid().getStorageService();
+                h.assertValueEqual(storage.getCachedInventory().get(GOLD), 10L, "Product at the stop threshold");
+                h.assertValueEqual(extract(drive, GOLD, 1), 1L, "Remove one finished product");
+                // AE2 invalidates its storage snapshot at the end of the server tick.
+                h.runAfterDelay(1, () -> {
+                    h.assertValueEqual(storage.getCachedInventory().get(GOLD), 9L, "Product below the stop threshold");
+                    buffer.syncNow();
+                    h.assertTrue(slot.state() == InputBuffer.RESTOCKING && count(slot.items, Items.IRON_INGOT) == 32,
+                            "Restart when the product count falls below the threshold");
+                    buffer.patterns.setStackInSlot(0, ItemStack.EMPTY);
+                    buffer.syncNow();
+                    h.assertTrue(slot.state() == InputBuffer.EMPTY && drive.stored(IRON) == 1000, "Removed pattern");
+                    h.destroyBlock(CELL.north());
+                    h.assertValueEqual(drive.stored(COPPER), 50L, "stock returned on removal");
+                    h.succeed();
+                });
             });
         });
     }
