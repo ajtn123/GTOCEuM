@@ -20,6 +20,7 @@ final class NetworkIcons extends Icon {
     boolean draw(String id) {
         switch (id) {
             case "gregtech_terminal" -> terminal(true);
+            case "gregtech_spatial_cell" -> spatial();
             case "wireless_facility_terminal" -> terminal(false);
             case "me_wireless_machine_configurator" -> remote();
             case "cell_magnet_card" -> card(PINK, 0);
@@ -111,6 +112,32 @@ final class NetworkIcons extends Icon {
             plate(c, 8, 22, 10, 4);
             box(TEAL, 21, 23, 3, 2);
         }
+    }
+
+    /** Cased like the issued terminal. Its screen shows half of Pelara and the Mirror's copy of it. */
+    private void spatial() {
+        plate(COPPER, 5, 4, 22, 26);
+        plate(SHELL, 6, 3, 20, 24);
+        for (int x : new int[]{5, 22}) for (int y : new int[]{3, 23}) plate(DARK, x, y, 5, 6);
+        plate(SCREEN, 8, 5, 16, 16);
+        // The copy has the Mirror's own colors of water and grass.
+        int[] half = {2, 4, 5, 5, 6, 6, 6, 6, 5, 5, 4, 2}, sea = {BLUE, 0x66ffcc}, land = {GREEN, 0xffff5e};
+        int[][] continents = {{2, 8, 2, 1}, {1, 9, 3, 3}, {2, 12, 2, 2}, {3, 15, 1, 1}};
+        for (int copy = 0; copy < 2; copy++) {
+            for (int i = 0; i < half.length; i++) {
+                mirrored(sea[copy], copy, 0, 7 + i, half[i], 1);
+                mirrored(lo(sea[copy]), copy, half[i] - 1, 7 + i, 1, 1);
+            }
+            for (int[] c : continents) mirrored(land[copy], copy, c[0], c[1], c[2], c[3]);
+        }
+        box(LIGHT, 15, 6, 2, 14);
+        box(INK, 11, 22, 10, 4);
+        box(CYAN, 12, 23, 8, 2);
+    }
+
+    /** A box at a distance from the middle, on the left or as its copy on the right. */
+    private void mirrored(int c, int copy, int distance, int y, int w, int h) {
+        box(c, copy == 1 ? 16 + distance : 16 - distance - w, y, w, h);
     }
 
     private void remote() {

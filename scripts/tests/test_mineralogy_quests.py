@@ -49,9 +49,9 @@ class MineralogyQuestTests(unittest.TestCase):
         self.assertEqual(self.chapter['id'], guide.code(0, 0))
         gt = read(QUESTS / 'chapters/gregtech.json5')
         self.assertEqual(gt['id'][-6:], 'F10000')
-        self.assertEqual([q['id'][-6:] for q in gt['quests']], [f'F11{i:03X}' for i in range(1, 7)])
+        self.assertEqual([q['id'][-6:] for q in gt['quests']], [f'F11{i:03X}' for i in (1, 2, 3, 4, 5, 7, 6)])
         self.assertEqual([q['tasks'][0]['type'] for q in gt['quests']],
-                         ['advancement'] * 5 + ['gtoceum_core:research'])
+                         ['advancement'] * 6 + ['gtoceum_core:research'])
         ids = {q['id'] for p in (QUESTS / 'chapters').glob('*.json5') for q in read(p)['quests']}
         for path in (QUESTS / 'chapters').glob('*.json5'):
             for q in read(path)['quests']:

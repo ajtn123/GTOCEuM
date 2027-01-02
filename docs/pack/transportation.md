@@ -74,7 +74,7 @@ Ars Nouveau offers Summon Steed, Leap, Launch, Blink and Glide. A [Warp Scroll](
 | Destination | Route |
 | --- | --- |
 | Nether | Vanilla Nether portal and linked portals for long-distance travel |
-| Pelara Mirror | [Ancient Reactor Core and Return Anchor](../core/ae2.md#pelara-mirror) |
+| Pelara Mirror | [Standard issue spatial cell](../core/ae2.md#pelara-mirror), there and back |
 | The Otherside | [Ancient city portal and Sculk Flint and Steel](mods.md#world-of-silence) |
 | End | End Remastered portal progression. The Dimension Changer recipe is disabled. |
 | Planetary surfaces and orbits | Stellaris rockets with a team survey, suitable drive, fuel and protective equipment |

@@ -50,17 +50,13 @@ public final class CoreAE {
                     .withMenuTitle(PatternContentTerminal::getName).buildUnregistered(id));
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(GtoceumCore.ID);
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(GtoceumCore.ID);
-    public static net.minecraft.world.level.block.Block ancientReactor() { return REACTOR.get(); }
-
-    static final DeferredBlock<PelaraMirror.Reactor> REACTOR = BLOCKS.registerBlock("ancient_reactor_core",
-            PelaraMirror.Reactor::new, () -> BlockBehaviour.Properties.of().strength(5, 10));
-    static final Supplier<PelaraMirror.Reactor> RETURN = BLOCKS.registerBlock("ancient_return_anchor",
-            PelaraMirror.Reactor::new, () -> BlockBehaviour.Properties.of().strength(5, 1200).noLootTable());
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, GtoceumCore.ID);
 
     public static final Supplier<IssueTerminal> ISSUE_TERMINAL = ITEMS.registerItem("gregtech_terminal",
             p -> new IssueTerminal(p.stacksTo(1)));
+    public static final Supplier<PelaraMirror.Cell> ISSUE_SPATIAL_CELL = ITEMS.registerItem("gregtech_spatial_cell",
+            p -> new PelaraMirror.Cell(p.stacksTo(1)));
     public static final Supplier<PartItem<ExchangeStorageMonitor>> MONITOR = ITEMS.registerItem("exchange_storage_monitor",
             p -> new PartItem<>(p, ExchangeStorageMonitor.class, ExchangeStorageMonitor::new));
     public static final Supplier<PartItem<PatternContentTerminal>> CONTENT = ITEMS.registerItem("me_pattern_content_sort_machine",
@@ -132,7 +128,6 @@ public final class CoreAE {
                 PackType.SERVER_DATA, Component.translatable("pack.gtoceum_core.ae2"), PackSource.BUILT_IN, true, Pack.Position.TOP));
         MirrorDeposit.register(bus, PelaraMirror.DIMENSION,
                 () -> AEBlocks.SKY_STONE_BLOCK.block(), () -> AEBlocks.SUSPICIOUS_SKY_STONE.block());
-        ITEMS.registerSimpleBlockItem(REACTOR);
         for (String suffix : List.of("ii", "iii", "iv", "v")) {
             int index = INTERFACES.size();
             SPEED_CARDS.add(ITEMS.registerItem("speed_card_" + suffix, p -> new AccelerationCard(p, index + 1)));

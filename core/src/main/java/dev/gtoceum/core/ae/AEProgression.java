@@ -33,6 +33,11 @@ public final class AEProgression {
 
     static void add() {
         ManaAE.recipes();
+        // Every player is issued one. This replaces a lost one, and nobody can recycle it.
+        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), CoreAE.id("gregtech_spatial_cell"),
+                new ItemStack(CoreAE.ISSUE_SPATIAL_CELL.get()), "ABA", "BCB", "ABA",
+                'A', new MaterialEntry(TagPrefix.plate, GTMaterials.Steel), 'B', new MaterialEntry(TagPrefix.plate, GTMaterials.Gold),
+                'C', new MaterialEntry(TagPrefix.block, GTOMaterials.PulsatingAlloy));
         if (CoreAE.QUEST != null) {
             VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), CoreAE.id("quest_ae_detector"),
                     new ItemStack(CoreAE.QUEST.get()), "ABA", "CDC", "ABA",

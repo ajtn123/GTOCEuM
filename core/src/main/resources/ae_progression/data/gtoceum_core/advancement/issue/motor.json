@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "gtceu:mv_electric_motor"
+    },
+    "title": {
+      "translate": "advancement.gtoceum_core.issue.motor.title"
+    },
+    "description": {
+      "translate": "advancement.gtoceum_core.issue.motor.description"
+    },
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gtceu:mv_electric_motor"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "loot": [
+      "gtoceum_core:issue/spatial"
+    ]
+  },
+  "parent": "gtoceum_core:issue/workbench"
+}

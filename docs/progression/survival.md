@@ -71,8 +71,8 @@ ore variants separately and fails on a new missing ore or a missing machine.
 | Bronze | Copper, tin and bronze, a boiler, alloy smelter, macerator, Primitive Blast Furnace | Water, fuel and the low-pressure machines |
 | ULV | Brick Kiln and hatch, the six ULV components, the first LV turbine and electronic circuit | Steam only. It can run nominal LV recipes for glass and steel. |
 | LV | A turbine, hull, assembler and storage | A basic circuit, a motor, the ULV Super Chest and Tank |
-| MV | Electric Blast Furnace, Dark Steel | A hull, motor, scanner and Precision Steam Mechanism |
-| HV and AE2 | [Ancient Reactor](../core/ae2.md#pelara-mirror) and suspicious Sky Stone | A whole ME network with autocrafting, wireless terminals and two [teleportation endpoints](../pack/transportation.md#me-teleportation) with a Quantum Bridge |
+| MV | Electric Blast Furnace, Dark Steel | A hull, motor, scanner, Precision Steam Mechanism and the [issued spatial cell](../core/portable-cells.md#standard-issue) |
+| HV and AE2 | [Pelara Mirror](../core/ae2.md#pelara-mirror) and suspicious Sky Stone | A whole ME network with autocrafting, wireless terminals and two [teleportation endpoints](../pack/transportation.md#me-teleportation) with a Quantum Bridge |
 | ME expansion | Faster processing and pattern editing | A tier III speed card and interface and the Pattern Content Access Terminal |
 | EV and Lunea | Pelara Orbit, the Quantum Eye, Satellite Control Center, survey of Lunea | The flight equipment and fuel without landing on any planet |
 | IV | Recording assembly templates | Motor, scanner, Recipe Exporter, MK I crystal, Rocket Assembler |

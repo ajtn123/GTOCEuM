@@ -1,6 +1,0 @@
-{
-  "values": [
-    { "id": "gtoceum_core:ancient_reactor_core", "required": false },
-    { "id": "gtoceum_core:ancient_return_anchor", "required": false }
-  ]
-}

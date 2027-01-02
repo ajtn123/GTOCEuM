@@ -88,7 +88,7 @@ final class PortableCellTest {
             var inv = player.getInventory();
             var trigger = net.minecraft.advancements.CriteriaTriggers.INVENTORY_CHANGED;
             for (var id : List.of("minecraft:crafting_table", "minecraft:leather", "gtceu:bronze_ingot",
-                    "gtceu:lp_steam_macerator", "gtoceum_core:brick_kiln")) {
+                    "gtceu:lp_steam_macerator", "gtoceum_core:brick_kiln", "gtceu:mv_electric_motor")) {
                 var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(
                         net.minecraft.resources.Identifier.parse(id));
                 var stack = new ItemStack(item);
@@ -104,6 +104,7 @@ final class PortableCellTest {
             }
             h.assertTrue(player.getInventory().countItem(AEItems.ISSUE_ITEM_CELL.asItem()) == 4
                     && inv.countItem(dev.gtoceum.core.ae.CoreAE.ISSUE_TERMINAL.get()) == 1
+                    && inv.countItem(dev.gtoceum.core.ae.CoreAE.ISSUE_SPATIAL_CELL.get()) == 1
                     && player.getInventory().countItem(AEItems.ISSUE_FLUID_CELL.asItem()) == 1,
                     "Incorrect personal reward count " + i);
 

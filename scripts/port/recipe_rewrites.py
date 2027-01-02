@@ -25,7 +25,6 @@ RENAMED = {
     # The retired Ad Astra duct supplied the pressure line inside the larger stainless pipe.
     '.inputItems("ad_astra:fluid_pipe_duct")': '.inputItems(TagPrefix.pipeNormalFluid, GTMaterials.TungstenSteel)',
     'Blocks.CHAIN.asItem()': 'net.minecraft.world.item.Items.IRON_CHAIN',
-    'MultiBlockG.ANCIENT_REACTOR_CORE.asItem()': 'dev.gtoceum.core.ae.CoreAE.ancientReactor().asItem()',
     'CraftingComponents.BUFFER.get(GTValues.LuV)':
         'com.gregtechceu.gtceu.common.data.GTMachines.BUFFER[GTValues.LuV].asItem()',
     '"torchmaster:frozen_pearl"': 'dev.gtoceum.core.api.registry.CoreItems.FROZEN_PEARL.asItem()',

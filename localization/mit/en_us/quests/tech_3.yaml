@@ -78,10 +78,10 @@ quests:
         - A dark steel gear, two ULV fluid regulators, two bronze rods, two small bronze gears and two small copper springs.
         - Two mechanisms and a steam machine become its large version, such as the Large Steam Macerator or Furnace. Those run whole batches on steam alone and leave your EU for chips.
     A31014:
-      title: The Ancient Reactor
+      title: Pelara, portable
       quest_desc:
-        - Iron and ender pearls fuse into pulsating alloy in an alloy smelter. A block of it, four steel plates and four gold plates make the core.
-        - Lay a flat 3x3 square on Pelara with the core in the middle, diamond blocks in the corners and steel blocks on the sides. Right-click the core with an empty hand to enter the Pelara Mirror. The block you arrive on takes you back.
+        - Your first MV electric motor earns you a spatial cell. On Pelara, hold right-click for three seconds to enter the Pelara Mirror at the same X and Z. Do the same there to get back to where you stood.
+        - If you lose the cell, make a new one from a block of pulsating alloy, four steel plates and four gold plates. Iron and ender pearls fuse into pulsating alloy in an alloy smelter.
     A31015:
       title: Presses from the past
       quest_desc:

@@ -45,7 +45,7 @@ class SpecialOreTest(unittest.TestCase):
         self.assertNotIn(MINERAL + 'taaffeite_ore', silk)
         self.assertNotIn(MINERAL + 'purified_taaffeite_ore', self.known(SILK, DIAMOND))
 
-    def test_fringe_finds_require_the_reactor_or_equipped_flight(self):
+    def test_fringe_finds_require_the_issued_cell_or_equipped_flight(self):
         mirror = {MINERAL + 'actinolite_ore': dict(tool=IRON, drop=MINERAL + 'raw_actinolite'),
                   MINERAL + 'sardonyx_ore': dict(tool=IRON, drop=MINERAL + 'raw_sardonyx'),
                   GT + 'certus_quartz_ore': dict(tool=IRON, drop=GT + 'raw_certus_quartz')}
@@ -55,10 +55,9 @@ class SpecialOreTest(unittest.TestCase):
         mines(dict(ores={}, fluids={}, specialOres={
             CORE + 'pelara_mirror': mirror,
             RING: {MINERAL + 'schreibersite_ore': dict(tool=IRON, drop=ring)}}), self.source)
-        structure = [IRON, MC + 'diamond_block', GT + 'steel_block']
         drops = {ore['drop'] for ore in mirror.values()}
-        self.assertTrue(drops.isdisjoint(self.known(*structure)))
-        self.assertTrue(drops.issubset(self.known(*structure, CORE + 'ancient_reactor_core')))
+        self.assertTrue(drops.isdisjoint(self.known(IRON)))
+        self.assertTrue(drops.issubset(self.known(IRON, GT + 'mv_electric_motor')))
         launch = {group[0] for group in self.graph['sources']['fly/' + RING]['inputs']}
         self.assertIn(ring, self.known(*launch, IRON))
         for gate in (CORE + 'saturn_ring_data_chip', CORE + 'rocket_drive_6', CORE + 'debris_deflector',

@@ -41,7 +41,6 @@ block:
     mega_bath_tank: 大容量洗涤模块
     large_crystallization_chamber: 精密冷却模块
     mana_to_source_converter: 魔力转魔源转换器
-    ancient_return_anchor: 返回云汐星
     ev_me_eu_output: EV ME EU 输出接口
     hv_me_eu_output: HV ME EU 输出接口
     iv_me_eu_output: IV ME EU 输出接口
@@ -509,17 +508,20 @@ gtoceum_core:
     card_limit: §7各级加速卡共享安装上限。潜行右击可替换最低级的加速卡。
     interface_page: ME 接口第 %s/4 页
     manage: 管理网络中的样板
+    mirror_cell:
+      use: §7在云汐星上长按右键三秒，即可进入云汐镜像中的同一地点。在镜像中再次长按即可返回。
+      contents: 内容：1 颗行星。不含矿石。
+      elsewhere: 此元件只能在云汐星和云汐镜像中使用
+      no_landing: 没有安全的落脚点。请移动几格后重试。
     marked: 目标：%s · %s（%s）
     next: 选择下一个样板供应器
     next_page: 切换至万能终端的下一页
-    no_landing: 目的地需要坚实的地面及其上方两格空位。
     no_orders: 无需再合成材料
     no_provider: 没有可用的样板供应器
     order: 请求此样板缺少的输入材料
     order_missing: 检查缺失材料并请求可合成的材料
     private: 仅所有者可无线访问。潜行右击以共享给队伍。
     provider: 供应器 %s/%s · %s
-    reactor: 在云汐星上，将钢块放在核心四周，在四角摆放钻石块。
     routes: "%s 个目标。空手潜行右击以取出标记器。"
     send: 编码并发送至所选供应器
     sent: 已发送 %s 个样板
@@ -780,6 +782,7 @@ item:
       of: 维度数据（%s）
     debris_deflector: 碎片偏转器
     frozen_pearl: 冰冻珍珠
+    gregtech_spatial_cell: 格雷科技™标准配发便携式空间元件
     gregtech_terminal: 格雷科技™标准配发合成终端
     mana_p2p_tunnel: 魔力P2P通道
     mana_storage_cell_1k: 1k魔力存储元件
@@ -850,6 +853,9 @@ advancement:
       multiblock:
         title: 建筑补给
         description: 获得砖窑或土高炉控制器，领取物品元件。
+      motor:
+        title: 换换风景
+        description: 获得 MV 电动马达，领取便携式空间元件。
 
 config:
   jade:

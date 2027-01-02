@@ -120,9 +120,9 @@ HAND_WRITTEN = {
 RETIRED = {
     # Water comes through ordinary fluid input hatches.
     'GTOMachines.java': ['INFINITE_WATER_HATCH'],
-    # They lead to GTOCore's void and flat worlds, which the pack leaves out, and to the Nether. GTOCore stops Nether
-    # portals. The pack does not.
-    'machines/MultiBlockG.java': ['VOID_TRANSPORTER', 'NETHER_REACTOR_CORE'],
+    # They lead to GTOCore's void and flat worlds, which the pack leaves out, to the Nether and to its Ancient World.
+    # GTOCore stops Nether portals. The pack does not, and has an issued cell for the Pelara Mirror.
+    'machines/MultiBlockG.java': ['VOID_TRANSPORTER', 'NETHER_REACTOR_CORE', 'ANCIENT_REACTOR_CORE'],
 }
 # The only machines ported from these files
 KEPT = {
@@ -493,7 +493,9 @@ def multiblock_g(text):
             '.tips(Component.translatable("gtoceum_core.charger.tooltip"))',
         'abilities(INPUT_ENERGY)': 'abilities(INPUT_ENERGY).setMinGlobalLimited(1, 1)'})
     return replace(text, {
-        'blocks(ANCIENT_REACTOR_CORE.get())': 'blocks(dev.gtoceum.core.ae.CoreAE.ancientReactor())',
+        # The block that made up most of the reactor core
+        'blocks(ANCIENT_REACTOR_CORE.get())':
+            'blocks(ChemicalHelper.getBlock(TagPrefix.block, GTOMaterials.PulsatingAlloy))',
         'VNF[tier] + " Processing Array"': 'VN[tier] + " Processing Array"',
         '.structure(MultiblockMEStorageMachine::structure)\n'
         '            .blockBuilder(b -> b.properties(p -> p.explosionResistance(100)))':

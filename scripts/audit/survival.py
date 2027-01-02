@@ -186,8 +186,8 @@ def milestones(graph):
         ('LV', 'LV', False, one(*group(GT, 'lv_steam_turbine lv_machine_hull basic_electronic_circuit '
                                        'lv_electric_motor lv_assembler ulv_super_chest ulv_super_tank'))),
         ('MV', 'MV', False, one(*group(GT, 'mv_scanner mv_machine_hull mv_electric_motor electric_blast_furnace'),
-                                CORE + 'precision_steam_mechanism')),
-        ('HV / ME', 'HV', False, {**one(GT + 'hv_electric_motor', CORE + 'ancient_reactor_core', MC + 'brush',
+                                *group(CORE, 'precision_steam_mechanism gregtech_spatial_cell'))),
+        ('HV / ME', 'HV', False, {**one(GT + 'hv_electric_motor', MC + 'brush',
                                         *group('ae2:', 'energy_acceptor controller drive fluix_glass_cable inscriber '
                                                'pattern_provider molecular_assembler crafting_unit '
                                                'item_storage_cell_1k wireless_access_point wireless_terminal '
@@ -197,7 +197,6 @@ def milestones(graph):
                                         *group('ae2importexportcard:', 'import_card export_card'),
                                         *group('extendedae:', 'tag_storage_bus tag_export_bus precise_export_bus '
                                                               'ex_io_port')),
-                                GT + 'steel_block': 4, MC + 'diamond_block': 4,
                                 CORE + 'me_teleportation_endpoint': 2, 'ae2:quantum_ring': 16,
                                 'ae2:quantum_link': 2, 'ae2:quantum_entangled_singularity': 2}),
         ('ME expansion', 'EV', False, one(*group(CORE, 'speed_card_iii me_interface_iii_part '

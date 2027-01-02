@@ -4,13 +4,18 @@ Core adds GTOCore's AE2 progression, machines and the Pelara Mirror on top of th
 
 ## Pelara Mirror
 
-Craft the Ancient Reactor Core from a block of Pulsating Alloy, steel plates in the corners and gold plates on the sides. On Pelara, put it in the middle of a flat 3×3 with diamond blocks in the corners and steel blocks on the sides, and use it with an empty hand. The Return Anchor on the other side leads back above the reactor, or to a safe place if it is gone.
+The Mirror is a copy of Pelara's land inside an ME network. It has the same hills, coasts and rivers, under a yellow sky and without any creature. A [standard issue spatial cell](portable-cells.md#standard-issue) leads there and back:
+
+- On Pelara, hold it for three seconds to arrive on the surface at the same X and Z.
+- In the Mirror, hold it for three seconds to get back to where you stood. If someone has built there, you arrive on top.
+
+[PelaraMirror](../../core/src/main/java/dev/gtoceum/core/ae/PelaraMirror.java) remembers that spot with the player, not in the cell, and generates the other side while the player holds it. A block of Pulsating Alloy with steel plates in the corners and gold plates on the sides makes a new cell. Without one, dying leads home, unless the bed is in the Mirror.
 
 **Certus Quartz** lies between Quartzite and Barite in deposits centred at Y 20 to 120. Suspicious Sky Stone can occur in all three layers. Brushing it yields one of seven equally likely items. Four are the Logic, Calculation, Engineering and Silicon Presses. The other three are a Fluix Upgrade Template, a Certus Quartz Crystal and a Fluix Crystal. Larger masses of Sky Stone occur separately.
 
 As in GTO, AE2's meteorites do not appear on Pelara. The [Ars Meteorites ritual](../forks/ars-meteorites.md) calls them. The data is in [`ae_progression`](../../core/src/main/resources/ae_progression) and only loads with the AE2 fork.
 
-Core uses vanilla Overworld terrain with one biome and puts a return block on the surface at the same X and Z. Core supplies the dimension and native AE2 blocks to [Mineralogy](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/gto/MirrorDeposit.java), which registers and places both features. Each chunk has a 1 in 2 chance of a Certus attempt and a 1 in 4 chance of a Sky Stone attempt. Each selected position in the Certus deposit has a 1 in 12 chance to hold Suspicious Sky Stone. GTOCore's original dimension generator is private and its ruins are not ported.
+The dimension uses the Overworld's terrain settings, which [PelaraTerrain](../../core/src/main/java/dev/gtoceum/core/api/space/PelaraTerrain.java) gives Pelara's coasts, and one biome. Core supplies the dimension and native AE2 blocks to [Mineralogy](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/gto/MirrorDeposit.java), which registers and places both features. Each chunk has a 1 in 2 chance of a Certus attempt and a 1 in 4 chance of a Sky Stone attempt. Each selected position in the Certus deposit has a 1 in 12 chance to hold Suspicious Sky Stone. GTOCore's original dimension generator is private and its ruins are not ported.
 
 ### Growing Certus Quartz
 
@@ -39,7 +44,7 @@ The MV assembler makes AE2's ten-slot ME Drive. Core removes ExtendedAE's crysta
 recipe for the twenty-slot ME Extended Drive and the crafting recipe and unlock for its Drive Upgrade.
 Both ExtendedAE items stay registered.
 
-`port-ae` converts 92 recipes of the normal preset. Nine need ExtendedAE and one ME Requester. [`AEProgression`](../../core/src/main/java/dev/gtoceum/core/ae/AEProgression.java) adds the access controller, Pattern Wildcard and pattern buffers. They cover processors, components from 1K to 256M, storage and crafting cores, terminals, the computer, disks and the Tesseract. AE2's processor shortcuts are removed once the replacement has loaded. Converting parts and blocks and copying presses still work.
+`port-ae` converts 91 recipes of the normal preset. Nine need ExtendedAE and one ME Requester. [`AEProgression`](../../core/src/main/java/dev/gtoceum/core/ae/AEProgression.java) adds the access controller, Pattern Wildcard and pattern buffers. They cover processors, components from 1K to 256M, storage and crafting cores, terminals, the computer, disks and the Tesseract. AE2's processor shortcuts are removed once the replacement has loaded. Converting parts and blocks and copying presses still work.
 
 - GTOCore's coordinate card is a Memory Card here, its matrix parts are molecular assemblers and speed cards, and the first interface tier is AE2's own.
 - Matrix paint takes Matter Balls, which a 1k component makes from 256 cobblestone each.

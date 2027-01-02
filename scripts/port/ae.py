@@ -21,7 +21,7 @@ LOADERS = {
         'me_tag_filter_input_hatch_part_machine', 'me_requestable_input_bus_machine',
         'me_requestable_input_hatch_machine', 'me_input_buffer_part_machine', 'me_extend_pattern_buffer',
         'me_extend_pattern_buffer_ultra'},
-    'data/recipe/classified/Vanilla.java': {'ancient_reactor_core', 'me_2in1_terminal', 'tesseract_target_marker',
+    'data/recipe/classified/Vanilla.java': {'me_2in1_terminal', 'tesseract_target_marker',
                                             'wireless_facility_management_terminal'},
     'data/recipe/classified/Assembler.java': {
         'me_storage_access_hatch', 'me_configurable_storage_access_hatch', 'me_energy_substation',
@@ -60,7 +60,6 @@ RENAMED = {
     'new MaterialEntry(plateDouble,': 'new MaterialEntry(TagPrefix.plateDouble,',
     'GTMachines.HULL[HV])': 'GTMachines.HULL[HV].asItem())',
     '(Item) FIELD_GENERATOR.get(GTValues.HV)': 'GTItems.FIELD_GENERATOR_HV.asItem()',
-    'MultiBlockG.ANCIENT_REACTOR_CORE': 'CoreAE.REACTOR.get()',
     'MultiBlockG.ME_DISK_STORAGE': 'CoreAE.ARRAY.get()',
     'MultiBlockG.ME_CPU': 'CoreAE.SUPER.get()',
     'GTAEMachines.ME_DISK_BOX': 'CoreAE.DISK.get()',

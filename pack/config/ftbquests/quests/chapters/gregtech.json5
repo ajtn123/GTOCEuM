@@ -70,8 +70,21 @@
       ]
     },
     {
-      "id": "0000000000F11006",
+      "id": "0000000000F11007",
       "x": 7.5,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "0000000000F12007",
+          "type": "advancement",
+          "advancement": "gtoceum_core:issue/motor",
+          "criterion": ""
+        }
+      ]
+    },
+    {
+      "id": "0000000000F11006",
+      "x": 9.0,
       "y": 0.0,
       "tasks": [
         {

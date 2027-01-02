@@ -49,6 +49,7 @@ These differences are intended, so do not undo them in a sync:
 - GTO's screens for tag filters, favorites, wireless statistics and machine windows are not ported.
 - The Void Transporter, its void and flat worlds and the recipes that only run there are left out.
 - The Nether Reactor Core is left out. GTOCore needs it because it stops Nether portals. The pack does not.
+- The Ancient Reactor Core is left out. An [issued cell](core/ae2.md#pelara-mirror) leads to the Pelara Mirror. The Boss Summoner has a block of Pulsating Alloy in its place.
 - **Sodium** stays at 0.9.2, and **Sodium Extra** at 0.9.5 with it, until Iris has a version for 26.1.2 that newer ones accept.
 
 ## Converters

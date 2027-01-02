@@ -18,6 +18,9 @@ quests:
     F11005:
       quest_desc:
         - Each player receives this cell through the personal advancement. Open the advancement screen to check your own progress.
+    F11007:
+      quest_desc:
+        - Each player receives this cell through the personal advancement. Open the advancement screen to check your own progress.
     F11006:
       quest_desc:
         - Scan a Data Access Hatch to unlock the Data Bank. Click the research task to view your team's progress.

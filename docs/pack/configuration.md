@@ -150,9 +150,8 @@ The [starter chapter](../../pack/config/ftbquests/quests/chapters/gregtech.json5
 [Equipment protection](../../core/src/main/java/dev/gtoceum/core/UltimineEquipment.java) adds registered
 GT machines, cables, pipes, coils, batteries, wireless tower units and connected devices from Core,
 AE2, ExtendedAE and ME Requester to `#ftbultimine:excluded_blocks`. The protection also covers other
-addons using GT machine or pipe classes. The [static entries](../../core/src/main/resources/data/ftbultimine/tags/block/excluded_blocks.json)
-cover the Ancient Reactor and return anchor. Ores, material storage blocks, ordinary casings and
-building shapes remain eligible. Players can still break equipment individually.
+addons using GT machine or pipe classes. Ores, material storage blocks, ordinary casings and building
+shapes remain eligible. Players can still break equipment individually.
 
 | Config | Default | Value | Why |
 | --- | --- | --- | --- |

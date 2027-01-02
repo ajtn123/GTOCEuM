@@ -177,7 +177,7 @@ final class ProgressionTest {
             checks.add(replacement);
             if (manager.byKey(ResourceKey.create(Registries.RECIPE, id)).isPresent()) failures.add("bypass " + id);
         });
-        for (var path : new String[] {"shaped/ancient_reactor_core", "shaped/me_disk_box", "shaped/me_disk_storage",
+        for (var path : new String[] {"shaped/gregtech_spatial_cell", "shaped/me_disk_box", "shaped/me_disk_storage",
                 "shaped/me_2in1_terminal", "shaped/facility_terminal", "shaped/wireless_facility_management_terminal",
                 "shaped/me_wireless_access_control", "shaped/tesseract_target_marker", "shapeless/pattern_wildcard",
                 "shapeless/cell_pickup_card", "shapeless/cell_magnet_card", "shapeless/cell_restock_card",

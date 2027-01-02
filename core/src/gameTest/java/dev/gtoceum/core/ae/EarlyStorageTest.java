@@ -36,6 +36,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Relative;
 import net.minecraft.world.item.Item;
@@ -43,16 +44,19 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BrushableBlockEntity;
-import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayer;
 
 /** Supply the GT workshop and raw parts. Obtain the two presses and sky stone from a generated Pelara Mirror. */
 public final class EarlyStorageTest {
-    private static final BlockPos REACTOR = new BlockPos(104, 206, 104);
-    private final ServerLevel earth, ancient;
+    private static final BlockPos FLOOR = new BlockPos(104, 206, 104);
+    private static final Vec3 START = Vec3.atBottomCenterOf(FLOOR.above());
+    private final ServerLevel earth, mirror;
     private final ServerPlayer player;
     private final Map<Item, ItemStack> finds = new HashMap<>();
     private final WorkableTieredMachine laser, circuit, assembler;
@@ -76,37 +80,34 @@ public final class EarlyStorageTest {
 
     private EarlyStorageTest(ServerLevel earth) {
         this.earth = earth;
-        ancient = earth.getServer().getLevel(PelaraMirror.DIMENSION);
-        if (ancient == null) throw new IllegalStateException("Missing Pelara Mirror");
+        mirror = earth.getServer().getLevel(PelaraMirror.DIMENSION);
+        if (mirror == null) throw new IllegalStateException("Missing Pelara Mirror");
         earth.setChunkForced(6, 6, true);
         earth.getChunk(6, 6);
         player = new FakePlayer(earth, new GameProfile(UUID.randomUUID(), "ME-Explorer")) {
             @Override public boolean teleportTo(ServerLevel target, double x, double y, double z, Set<Relative> relative,
                                                 float yaw, float pitch, boolean camera) {
-                // NeoForge's fake connection ignores the position packet. Use the coordinates the reactor sent.
+                // NeoForge's fake connection ignores the position packet. Use the coordinates the cell sent.
                 if (!super.teleportTo(target, x, y, z, relative, yaw, pitch, camera)) return false;
-                if (!relative.isEmpty()) throw new IllegalStateException("Expected absolute reactor coordinates");
+                if (!relative.isEmpty()) throw new IllegalStateException("Expected absolute coordinates");
                 setPos(x, y, z);
                 return true;
             }
         };
-        player.setPos(REACTOR.above().getCenter());
+        earth.setBlockAndUpdate(FLOOR, Blocks.STONE.defaultBlockState());
+        player.setPos(START);
         var steel = ChemicalHelper.get(TagPrefix.plate, GTMaterials.Steel);
         var gold = ChemicalHelper.get(TagPrefix.plate, GTMaterials.Gold);
         var alloy = ChemicalHelper.get(TagPrefix.block, GTOMaterials.PulsatingAlloy);
-        var core = craft(steel, gold, steel, gold, alloy, gold, steel, gold, steel);
-        if (!core.is(CoreAE.REACTOR.get().asItem())) throw new IllegalStateException("Ancient Reactor crafting conflict");
-        earth.setBlockAndUpdate(REACTOR, CoreAE.REACTOR.get().defaultBlockState());
-        if (use(earth, REACTOR) != InteractionResult.FAIL) throw new IllegalStateException("Unformed Ancient Reactor worked");
-        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
-            if (x == 0 && z == 0) continue;
-            var block = x * z == 0 ? ChemicalHelper.getBlockOrThrow(TagPrefix.block, GTMaterials.Steel) : Blocks.DIAMOND_BLOCK;
-            earth.setBlockAndUpdate(REACTOR.offset(x, 0, z), block.defaultBlockState());
-        }
-        laser = machine(REACTOR.north(4), GTMachines.LASER_ENGRAVER[GTValues.LV].get().getBlock());
-        circuit = machine(REACTOR.north(4).east(2), GTMachines.CIRCUIT_ASSEMBLER[GTValues.LV].get().getBlock());
-        assembler = machine(REACTOR.north(4).west(2), GTMachines.ASSEMBLER[GTValues.LV].get().getBlock());
-        var power = REACTOR.south(4);
+        var spatial = craft(steel, gold, steel, gold, alloy, gold, steel, gold, steel);
+        if (!spatial.is(CoreAE.ISSUE_SPATIAL_CELL.get())) throw new IllegalStateException("Spatial cell crafting conflict");
+        player.setItemInHand(InteractionHand.MAIN_HAND, spatial);
+        if (spatial.use(earth.getServer().getLevel(Level.NETHER), player, InteractionHand.MAIN_HAND) != InteractionResult.FAIL)
+            throw new IllegalStateException("The spatial cell works in the Nether");
+        laser = machine(FLOOR.north(4), GTMachines.LASER_ENGRAVER[GTValues.LV].get().getBlock());
+        circuit = machine(FLOOR.north(4).east(2), GTMachines.CIRCUIT_ASSEMBLER[GTValues.LV].get().getBlock());
+        assembler = machine(FLOOR.north(4).west(2), GTMachines.ASSEMBLER[GTValues.LV].get().getBlock());
+        var power = FLOOR.south(4);
         earth.setBlockAndUpdate(power, AEBlocks.ENERGY_CELL.block().defaultBlockState());
         var cell = (EnergyCellBlockEntity) earth.getBlockEntity(power);
         cell.injectAEPower(cell.getAEMaxPower(), Actionable.MODULATE);
@@ -114,10 +115,20 @@ public final class EarlyStorageTest {
         inscriber = (InscriberBlockEntity) earth.getBlockEntity(power.east());
         earth.setBlockAndUpdate(power.west(), AEBlocks.DRIVE.block().defaultBlockState());
         drive = (DriveBlockEntity) earth.getBlockEntity(power.west());
-        if (!use(earth, REACTOR).consumesAction() || player.level() != ancient
-                || !ancient.getBlockState(player.blockPosition().below()).is(CoreAE.RETURN.get()))
+        changeSides();
+        if (player.level() != mirror || !player.blockPosition().equals(
+                mirror.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, FLOOR)))
             throw new IllegalStateException("Pelara Mirror arrival " + player.level().dimension()
                     + " at " + player.blockPosition() + " over " + player.level().getBlockState(player.blockPosition().below()));
+    }
+
+    /** Holds the spatial cell for as long as it takes. */
+    private void changeSides() {
+        var cell = player.getMainHandItem();
+        if (!cell.use(player.level(), player, InteractionHand.MAIN_HAND).consumesAction())
+            throw new IllegalStateException("The spatial cell refused in " + player.level().dimension());
+        cell.finishUsingItem(player.level(), player);
+        player.stopUsingItem();
     }
 
     private WorkableTieredMachine machine(BlockPos pos, Block block) {
@@ -131,14 +142,8 @@ public final class EarlyStorageTest {
                 .orElseThrow(() -> new IllegalStateException("No recipe for " + grid.items())).value().assemble(grid);
     }
 
-    private InteractionResult use(ServerLevel level, BlockPos pos) {
-        var state = level.getBlockState(pos);
-        return ((PelaraMirror.Reactor) state.getBlock()).useWithoutItem(state, level, pos, player,
-                new BlockHitResult(pos.getCenter(), Direction.UP, pos, false));
-    }
-
     private boolean excavate(int x, int z) {
-        var chunk = ancient.getChunk(x, z);
+        var chunk = mirror.getChunk(x, z);
         if (!missingLeylineOres.isEmpty()) {
             chunk.findBlocks(state -> state.getBlock() instanceof OreBlock ore && missingLeylineOres.contains(ore.material),
                     (pos, state) -> missingLeylineOres.remove(((OreBlock) state.getBlock()).material));
@@ -149,18 +154,18 @@ public final class EarlyStorageTest {
             if (!chunk.getBlockState(pos).is(AEBlocks.SUSPICIOUS_SKY_STONE.block())) continue;
             if (!(chunk.getBlockEntity(pos) instanceof BrushableBlockEntity block))
                 throw new IllegalStateException("Naturally generated suspicious stone has no block entity");
-            var now = ancient.getGameTime();
-            block.brush(now, ancient, player, Direction.UP, brush);
+            var now = mirror.getGameTime();
+            block.brush(now, mirror, player, Direction.UP, brush);
             var loot = block.getItem().copy();
-            for (int i = 1; i < 10; i++) block.brush(now + i * 20L, ancient, player, Direction.UP, brush);
-            var state = ancient.getBlockState(pos);
+            for (int i = 1; i < 10; i++) block.brush(now + i * 20L, mirror, player, Direction.UP, brush);
+            var state = mirror.getBlockState(pos);
             if (loot.isEmpty() || !state.is(AEBlocks.SKY_STONE_BLOCK.block()))
                 throw new IllegalStateException("No brush reward at " + pos + " " + loot + " " + state);
             finds.putIfAbsent(loot.getItem(), loot);
             brushed++;
             if (mined < 3) {
-                var drops = Block.getDrops(state, ancient, pos, null, player, new ItemStack(Items.DIAMOND_PICKAXE));
-                if (!ancient.destroyBlock(pos, false) || drops.size() != 1 || !drops.getFirst().is(AEBlocks.SKY_STONE_BLOCK.asItem()))
+                var drops = Block.getDrops(state, mirror, pos, null, player, new ItemStack(Items.DIAMOND_PICKAXE));
+                if (!mirror.destroyBlock(pos, false) || drops.size() != 1 || !drops.getFirst().is(AEBlocks.SKY_STONE_BLOCK.asItem()))
                     throw new IllegalStateException("Brushed sky stone cannot be harvested");
                 mined++;
             }
@@ -177,9 +182,15 @@ public final class EarlyStorageTest {
         if (mined < 3 || !finds.containsKey(AEItems.LOGIC_PROCESSOR_PRESS.asItem())
                 || !finds.containsKey(AEItems.SILICON_PRESS.asItem()))
             throw new IllegalStateException("Missing press after brushing " + brushed + " stones, found " + finds.keySet());
-        if (!use(ancient, player.blockPosition().below()).consumesAction() || player.level() != earth
-                || !player.blockPosition().equals(REACTOR.above()))
-            throw new IllegalStateException("Ancient return did not find the original reactor");
+        changeSides();
+        if (player.level() != earth || !player.position().equals(START))
+            throw new IllegalStateException("The spatial cell led back to " + player.position() + ", not to " + START);
+        // Someone builds on the spot in the meantime.
+        changeSides();
+        earth.setBlockAndUpdate(FLOOR.above(), Blocks.STONE.defaultBlockState());
+        changeSides();
+        if (player.level() != earth || !player.position().equals(START.add(0, 1, 0)))
+            throw new IllegalStateException("The spatial cell led to " + player.position() + ", not on top of the new block");
     }
 
     private ItemStack process(WorkableTieredMachine machine, ItemStack... items) {

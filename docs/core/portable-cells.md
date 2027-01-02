@@ -11,10 +11,15 @@ AE2's portable cells are the pack's backpacks. GTO gives backpacks as quest rewa
 | First bronze ingot | Item cell |
 | First low-pressure steam machine or boiler | Fluid cell |
 | Brick kiln or primitive blast furnace controller | Item cell |
+| First MV electric motor | Spatial cell |
 
 **Terminal.** It takes up to five portable cells and shows them as one inventory with its own crafting grid. Without cells it is a crafting table. It has no wireless link. Putting in a cell that was not issued earns the advancement **Warranty Void**, a joke without effect.
 
-**Cells.** They hold 512 bytes, with 8 bytes per type: up to 54 types of items or 18 fluids. They need no charge, take no cards and cannot be taken apart. Craft one with a new portable 1K cell to move everything into it. Lost equipment is not replaced.
+**Cells.** They hold 512 bytes, with 8 bytes per type: up to 54 types of items or 18 fluids. They need no charge, take no cards and cannot be taken apart. Craft one with a new portable 1K cell to move everything into it.
+
+**Spatial cell.** It holds no items. It leads to the [Pelara Mirror](ae2.md#pelara-mirror) and back.
+
+Lost equipment is not replaced. Only the spatial cell has a recipe.
 
 AE2's hotkeys open them, also from a Curios slot: the highest tier first, then the worn one.
 

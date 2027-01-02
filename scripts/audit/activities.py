@@ -250,9 +250,9 @@ def nether_and_end(source, vanilla, native_ores):
 
 def storage(graph, source):
     # Natural Overworld meteorites are disabled. The seven brush rewards are alternatives in a
-    # repeatable Pelara Mirror loot table. Access requires the complete 3x3 reactor.
-    source('mirror', ['visit/' + CORE + 'pelara_mirror'], OW, CORE + 'ancient_reactor_core',
-           MC + 'diamond_block', GT + 'steel_block')
+    # repeatable Pelara Mirror loot table. The cell that leads there is issued once to each player.
+    source('issued_spatial_cell', [CORE + 'gregtech_spatial_cell'], GT + 'mv_electric_motor')
+    source('mirror', ['visit/' + CORE + 'pelara_mirror'], OW, CORE + 'gregtech_spatial_cell')
     source('archaeology', group('ae2:', 'silicon_press logic_processor_press engineering_processor_press '
                                         'calculation_processor_press fluix_upgrade_smithing_template '
                                         'certus_quartz_crystal fluix_crystal'),

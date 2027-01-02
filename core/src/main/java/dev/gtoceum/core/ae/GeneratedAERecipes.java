@@ -620,14 +620,6 @@ final class GeneratedAERecipes {
                 'B', RegistriesUtils.getItem("ae2:facility_terminal"),
                 'C', AEBlocks.DENSE_ENERGY_CELL.asItem());
 
-        VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), true, GtoceumCore.id("ancient_reactor_core"), new ItemStack(CoreAE.REACTOR.get().asItem()),
-                "ABA",
-                "BCB",
-                "ABA",
-                'A', new MaterialEntry(TagPrefix.plate, GTMaterials.Steel),
-                'B', new MaterialEntry(TagPrefix.plate, GTMaterials.Gold),
-                'C', new MaterialEntry(TagPrefix.block, GTOMaterials.PulsatingAlloy));
-
         VanillaRecipeHelper.addShapedRecipe(CoreRecipes.output(), GtoceumCore.id("tesseract_target_marker"), new ItemStack(CoreAE.MARKER.get().asItem()),
                 "ABC",
                 " DE",

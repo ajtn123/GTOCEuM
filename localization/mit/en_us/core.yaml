@@ -41,7 +41,6 @@ block:
     mega_bath_tank: High-Capacity Washing Section
     large_crystallization_chamber: Precision Cooling Section
     mana_to_source_converter: Mana-to-Source Converter
-    ancient_return_anchor: Return to Pelara
     ev_me_eu_output: EV ME EU Output Interface
     hv_me_eu_output: HV ME EU Output Interface
     iv_me_eu_output: IV ME EU Output Interface
@@ -509,17 +508,20 @@ gtoceum_core:
     card_limit: §7Shares the limit of Acceleration Cards. Sneak-right-click to replace the lowest tier.
     interface_page: ME Interface page %s/4
     manage: Manage patterns on this network
+    mirror_cell:
+      use: §7On Pelara, hold right-click for three seconds to enter the Pelara Mirror at the same spot. Do the same there to come back.
+      contents: "Contents: 1 planet. Ore not included."
+      elsewhere: This cell only works on Pelara and in the Pelara Mirror
+      no_landing: There is no safe place to arrive. Try again a few blocks away.
     marked: "Destinations: %s · %s (%s)"
     next: Select the next pattern provider
     next_page: Next Universal Terminal Page
-    no_landing: The destination needs solid ground and two clear blocks above it.
     no_orders: No additional craftable materials needed
     no_provider: No available pattern provider
     order: Order missing inputs from this pattern
     order_missing: Check missing materials and request craftable ones
     private: Only the owner has wireless access. Sneak-right-click to share it with your team.
     provider: Provider %s/%s · %s
-    reactor: On Pelara, surround the core with four steel blocks and place diamond blocks at the four corners.
     routes: "%s destinations. Sneak-right-click with an empty hand to take the marker."
     send: Encode and send to the selected provider
     sent: Delivered %s patterns
@@ -780,6 +782,7 @@ item:
       of: Dimension Data (%s)
     debris_deflector: Debris Deflector
     frozen_pearl: Frozen Pearl
+    gregtech_spatial_cell: GregTech™ Standard Issue Portable Spatial Cell
     gregtech_terminal: GregTech™ Standard Issue Crafting Terminal
     mana_p2p_tunnel: Mana P2P Tunnel
     mana_storage_cell_1k: 1k Mana Storage Cell
@@ -850,6 +853,9 @@ advancement:
       multiblock:
         title: Construction Supplies
         description: Obtain a brick kiln or primitive blast furnace controller to receive an item cell.
+      motor:
+        title: Change of Scenery
+        description: Obtain an MV electric motor to receive a portable spatial cell.
 
 config:
   jade:

@@ -7,11 +7,11 @@ The quest book has [four groups](../../pack/config/ftbquests/quests/chapter_grou
 | Technology | `A00000` | Tech I to XV | 441 |
 | Magic | `B00000` | Magic I to XV | 432 |
 | Natural History | `E00000` | Mineralogy | 455 |
-| Miscellaneous | `F00000` | GregTech | 6 |
+| Miscellaneous | `F00000` | GregTech | 7 |
 
 ## Miscellaneous
 
-The [GregTech chapter](../../pack/config/ftbquests/quests/chapters/gregtech.json5) links five personal equipment advancements to the first team research unlock. The advancements grant the equipment. Repeating a quest or joining a party cannot claim a second copy through the chapter.
+The [GregTech chapter](../../pack/config/ftbquests/quests/chapters/gregtech.json5) links six personal equipment advancements to the first team research unlock. The advancements grant the equipment. Repeating a quest or joining a party cannot claim a second copy through the chapter.
 
 ## Technology and magic
 
@@ -21,7 +21,7 @@ Fifteen tech chapters with 441 quests follow this pack's own recipes from flint 
 | --- | --- | --- | --- |
 | [Tech I](../../pack/config/ftbquests/quests/chapters/tech_1.json5) | Steam | 27 | Flint tools, steam machines, the Primitive Blast Furnace, the Coke Oven, the Brick Kiln, the first circuit and ULV machines. Steam power alone reaches every item in it. |
 | [Tech II](../../pack/config/ftbquests/quests/chapters/tech_2.json5) | LV | 20 | The first electric machines, the Electric Blast Furnace and aluminium |
-| [Tech III](../../pack/config/ftbquests/quests/chapters/tech_3.json5) | MV | 29 | Silicon wafers, polyethylene, the Ancient Reactor, the first ME network and stainless steel |
+| [Tech III](../../pack/config/ftbquests/quests/chapters/tech_3.json5) | MV | 29 | Silicon wafers, polyethylene, the Pelara Mirror, the first ME network and stainless steel |
 | [Tech IV](../../pack/config/ftbquests/quests/chapters/tech_4.json5) | HV | 28 | The cleanroom, large multiblocks, titanium, ME autocrafting and wireless access |
 | [Tech V](../../pack/config/ftbquests/quests/chapters/tech_5.json5) | EV | 32 | The first rocket, Pelara Orbit, Lunea, Ravia, Ardis and Vespera, the platinum metals and the first research |
 | [Tech VI](../../pack/config/ftbquests/quests/chapters/tech_6.json5) | IV | 29 | The assembly line and its research, naquadah, larger machines and Lithen |

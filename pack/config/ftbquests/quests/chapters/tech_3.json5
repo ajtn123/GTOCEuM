@@ -753,27 +753,14 @@
           "id": "0000000000A32024",
           "type": "item",
           "item": {
-            "id": "gtoceum_core:ancient_reactor_core",
+            "id": "gtoceum_core:gregtech_spatial_cell",
             "count": 1
           }
         },
         {
           "id": "0000000000A32025",
-          "type": "item",
-          "item": {
-            "id": "minecraft:diamond_block",
-            "count": 1
-          },
-          "count": 4
-        },
-        {
-          "id": "0000000000A32026",
-          "type": "item",
-          "item": {
-            "id": "gtceu:steel_block",
-            "count": 1
-          },
-          "count": 4
+          "type": "dimension",
+          "dimension": "gtoceum_core:pelara_mirror"
         }
       ],
       "rewards": [
