@@ -6,6 +6,7 @@ import java.util.Set;
 import java.util.function.Consumer;
 
 import dev.gtoceum.core.GtoceumCore;
+import dev.gtoceum.core.api.tooltip.ItemDetails;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -27,8 +28,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.ItemUtils;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -102,7 +101,7 @@ public final class PelaraMirror {
     }
 
     /** Standard issue equipment, one per player. Hold it for three seconds to change sides. */
-    public static final class Cell extends Item {
+    public static final class Cell extends Item implements ItemDetails {
         static final int TICKS = 60;
 
         Cell(Properties properties) {
@@ -147,12 +146,10 @@ public final class PelaraMirror {
             return stack;
         }
 
-        @Override public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
-                                              Consumer<Component> lines, TooltipFlag flags) {
+        @Override public void appendDetails(ItemStack stack, Consumer<Component> lines) {
             lines.accept(Component.translatable("gtoceum_core.ae.mirror_cell.use"));
             lines.accept(Component.translatable("gtoceum_core.ae.mirror_cell.contents")
                     .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
-            super.appendHoverText(stack, context, display, lines, flags);
         }
     }
 }

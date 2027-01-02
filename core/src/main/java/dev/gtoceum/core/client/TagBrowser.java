@@ -44,7 +44,7 @@ public final class TagBrowser extends Screen {
         if (fields.size() != 2) return;
         event.addListener(Button.builder(Component.literal("#"), b -> Minecraft.getInstance().pushGuiLayer(
                         new TagBrowser(fields, screen.getMenu().getCarried())))
-                .bounds(screen.getGuiLeft() + 127, screen.getGuiTop() + 3, 19, 17)
+                .bounds(screen.getLeftPos() + 127, screen.getTopPos() + 3, 19, 17)
                 .tooltip(Tooltip.create(label("open"))).build());
     }
 

@@ -96,7 +96,7 @@ final class ManaMenuScreens {
     }
 
     private static void click(AEBaseScreen<?> screen, Slot slot, int button) {
-        var event = new MouseButtonEvent(screen.getGuiLeft() + slot.x + 8, screen.getGuiTop() + slot.y + 8,
+        var event = new MouseButtonEvent(screen.getLeftPos() + slot.x + 8, screen.getTopPos() + slot.y + 8,
                 new MouseButtonInfo(button, 0));
         screen.mouseClicked(event, false);
         screen.mouseReleased(event);

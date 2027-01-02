@@ -14,6 +14,7 @@ import appeng.menu.locator.MenuLocators;
 import appeng.recipes.game.StorageCellDisassemblyRecipe;
 import com.mojang.authlib.GameProfile;
 import com.mojang.serialization.JsonOps;
+import dev.gtoceum.core.ae.CoreAE;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.advancements.CriteriaTriggers;
@@ -21,6 +22,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ClientInformation;
@@ -30,6 +32,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -44,7 +48,19 @@ import net.neoforged.neoforge.common.util.FakePlayerFactory;
 public final class PortableCellTest {
     private static final IActionSource SOURCE = IActionSource.empty();
 
+    private static void checkDetails(GameTestHelper helper, Item item, String... keys) {
+        var lines = new ItemStack(item).getTooltipLines(Item.TooltipContext.of(helper.getLevel()), null, TooltipFlag.NORMAL);
+        for (var key : keys) {
+            long count = lines.stream().filter(line -> line.getContents() instanceof TranslatableContents text
+                    && key.equals(text.getKey())).count();
+            helper.assertTrue(count == 1, key + " added " + count + " times");
+        }
+    }
+
     static void check(GameTestHelper h) {
+        checkDetails(h, CoreAE.ISSUE_SPATIAL_CELL.get(), "gtoceum_core.ae.mirror_cell.use",
+                "gtoceum_core.ae.mirror_cell.contents");
+        checkDetails(h, CoreAE.SPEED_CARDS.getFirst().get(), "gtoceum_core.ae.card_rate", "gtoceum_core.ae.card_limit");
         issued(h, AEItems.ISSUE_ITEM_CELL.get(), AEItems.PORTABLE_ITEM_CELL1K.get(), AEItemKey.of(Items.STONE), 64);
         issued(h, AEItems.ISSUE_FLUID_CELL.get(), AEItems.PORTABLE_FLUID_CELL1K.get(), AEFluidKey.of(Fluids.WATER), 1000);
         var cells = List.of(AEItems.PORTABLE_ITEM_CELL1K, AEItems.PORTABLE_ITEM_CELL4K,
@@ -113,12 +129,12 @@ public final class PortableCellTest {
                 trigger.trigger(player, inv, stack);
             }
             h.assertTrue(player.getInventory().countItem(AEItems.ISSUE_ITEM_CELL.asItem()) == 4
-                    && inv.countItem(dev.gtoceum.core.ae.CoreAE.ISSUE_TERMINAL.get()) == 1
-                    && inv.countItem(dev.gtoceum.core.ae.CoreAE.ISSUE_SPATIAL_CELL.get()) == 1
+                    && inv.countItem(CoreAE.ISSUE_TERMINAL.get()) == 1
+                    && inv.countItem(CoreAE.ISSUE_SPATIAL_CELL.get()) == 1
                     && player.getInventory().countItem(AEItems.ISSUE_FLUID_CELL.asItem()) == 1,
                     "Incorrect personal reward count " + i);
 
-            var terminal = dev.gtoceum.core.ae.CoreAE.ISSUE_TERMINAL.get();
+            var terminal = CoreAE.ISSUE_TERMINAL.get();
             var warranty = level.getServer().getAdvancements().get(dev.gtoceum.core.ae.CoreAE.id("issue/warranty_void"));
             h.assertTrue(warranty != null, "Missing warranty advancement");
             inv.setItem(0, new ItemStack(terminal));

@@ -51,11 +51,11 @@ public final class AccelerationCard extends UpgradeCardItem implements TransferS
         if (limit > 0) for (var card : CoreAE.SPEED_CARDS) Upgrades.add(card.get(), device, limit);
     }
 
-    @Override public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
+    @Override public void appendItemDetails(ItemStack stack, TooltipContext context, TooltipDisplay display,
                                           Consumer<Component> lines, TooltipFlag flags) {
         lines.accept(Component.translatable("gtoceum_core.ae.card_rate",
                 FormattingUtil.formatNumbers(TransferSpeed.multiplier(tier))));
         lines.accept(Component.translatable("gtoceum_core.ae.card_limit"));
-        super.appendHoverText(stack, context, display, lines, flags);
+        super.appendItemDetails(stack, context, display, lines, flags);
     }
 }
