@@ -102,24 +102,20 @@ public final class EffectGallery {
         return shot("window_" + name, machine, -4, 0, 1, 0, 0, 0);
     }
 
-    /** A machine's tooltip as the player sees it, and with Shift held. */
+    /** A machine's tooltip as the player sees it. */
     private static final class TipScreen extends Screen {
         private final MachineDefinition definition;
-        private final List<net.minecraft.network.chat.Component> all = new java.util.ArrayList<>();
 
-        TipScreen(MachineDefinition definition, boolean full) {
+        TipScreen(MachineDefinition definition) {
             super(net.minecraft.network.chat.Component.empty());
             this.definition = definition;
-            if (full) dev.gtoceum.core.api.tooltip.MachineTips.show(
-                    List.of(dev.gtoceum.core.common.data.translation.GTOMachineTooltipsA.DataCenterTooltips), all, true);
         }
 
         @Override
         public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor graphics, int mouseX, int mouseY,
                                        float partial) {
             super.extractRenderState(graphics, mouseX, mouseY, partial);
-            if (all.isEmpty()) graphics.setTooltipForNextFrame(minecraft.font, definition.asStack(), 0, 20);
-            else graphics.setComponentTooltipForNextFrame(minecraft.font, all, 0, 20);
+            graphics.setTooltipForNextFrame(minecraft.font, definition.asStack(), 0, 20);
         }
     }
 
@@ -282,7 +278,7 @@ public final class EffectGallery {
             if (!reactor && shot.chambers() == null && restart == null) work(machine);
             boolean window = shot.name.startsWith("window_");
             if (shot.name.startsWith("window_tip_")) {
-                if (settled == 20) mc.setScreen(new TipScreen(machine.getDefinition(), shot.name.endsWith("full")));
+                if (settled == 20) mc.setScreen(new TipScreen(machine.getDefinition()));
             } else if (window && !reactor && !jei && shot.chambers() == null) {
                 // The client has to know the bank before it opens.
                 if (shot.name.equals("window_bank") && settled == 5) hold(mc, ArcadeItems.PALM_SIZED_BANK.asStack());

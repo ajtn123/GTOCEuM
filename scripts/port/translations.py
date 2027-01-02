@@ -3,7 +3,8 @@
 
 The two folders keep licenses and languages apart. mods/<mod ID>.yaml below them has the texts that GTOCEuM adds to a mod
 in mods/. How the other texts are split into files makes no difference. The texts of a quest or task are at
-quests.<chapter file>.<last six digits of its ID>. The other keys are translation keys.
+quests.<chapter file>.<last six digits of its ID>. Its story and its tips can have a part in each license folder, and
+GTOCore's part comes first. The other keys are translation keys.
 
 This module writes the language files of core, together with the names that names.py has saved from GTOCore, those of the
 quests, the changed lines of GTOCore's machine tooltips, and the texts of the mods. A mod's own build merges those with
@@ -112,26 +113,34 @@ def check_texts(texts):
                 raise ValueError(f'{key}: write the number with "{written[0]}" as plain digits. port-lang formats it.')
             if rounded := ROUNDED_NUMBER.search(part):
                 raise ValueError(f'{key}: write the exact value from the code instead of "{rounded[0]}"')
-        # A key without a text leaves out a tooltip line of GTOCore.
-        if not isinstance(text, list) and not all(both) and (any(both) or not key.startswith(TOOLTIPS + '.')):
+        if not all(both):
             raise ValueError(f'{key} has no text')
 
 
 def load():
     """{language: {name: template}} and {mod ID: {language: {key: text}}} of all the files. The quests are with core."""
-    templates = {language: {} for language in LANGUAGES}
-    mods, origins = defaultdict(lambda: {language: {} for language in LANGUAGES}), {}
+    def empty():
+        return {language: {} for language in LANGUAGES}
+
+    templates, mods, origins = empty(), defaultdict(empty), {}
+    pages = {'gto': empty(), 'mit': empty()}  # The paragraphs of the quests, in the order in which they are joined
     for folder, language, mod, path in sources():
         data = read(path, LICENSES[folder])
         templates[language] |= data.pop('_templates', {})
         for key, text in flatten(data):
-            other, same = origins.setdefault((language, key), (path, text))
+            part = folder if key.endswith(PARAGRAPHS) else None
+            texts = (pages[part] if part else mods[mod])[language]
+            other, same = origins.setdefault((language, key, part), (path, text))
             # Two mods can need the same name, such as that of a vanilla world.
-            if key in mods[mod][language] or same != text:
+            if key in texts or same != text:
                 raise ValueError(f'{key} is in both {other} and {path}')
-            mods[mod][language][key] = text
-    for texts in mods.values():
+            texts[key] = text
+    for texts in (*mods.values(), *pages.values()):
         check_texts(texts)
+    for part in pages.values():
+        for language, texts in part.items():
+            for key, paragraphs in texts.items():
+                mods[CORE][language][key] = mods[CORE][language].get(key, []) + paragraphs
     return templates, dict(mods)
 
 
@@ -232,10 +241,9 @@ def mod_files(mods):
 
 
 def tooltip_changes(texts):
-    """{key: (English, Chinese)} of GTOCore's tooltip lines that GTOCEuM words differently, or None for one left out."""
+    """{key: (English, Chinese)} of GTOCore's tooltip lines that GTOCEuM words differently."""
     english, chinese = (texts[language] for language in LANGUAGES)
-    return {key: (text, chinese[key]) if text else None
-            for key, text in english.items() if key.startswith(TOOLTIPS + '.')}
+    return {key: (text, chinese[key]) for key, text in english.items() if key.startswith(TOOLTIPS + '.')}
 
 
 def check_ids(chapters, groups=()):
@@ -331,16 +339,15 @@ def tooltip_files(texts):
     for language, entries in texts.items():
         path = LOCALIZATION / TOOLTIPS / f'{language}.json'
         data = json.loads(path.read_text())
-        data |= {key: text for key, text in entries.items() if text and key in data}
+        data |= {key: text for key, text in entries.items() if key in data}
         files[path] = styled(language, data)
     return files
 
 
 def unported_tooltips(texts):
-    """The tooltip lines that the YAML adds or leaves out and the ported machines do not yet."""
+    """The tooltip lines in the YAML that the ported machines do not show."""
     ported = json.loads((LOCALIZATION / TOOLTIPS / 'en_us.json').read_text())
-    return [key for key, text in texts['en_us'].items()
-            if key.startswith(TOOLTIPS + '.') and bool(text) != (key in ported)]
+    return [key for key in texts['en_us'] if key.startswith(TOOLTIPS + '.') and key not in ported]
 
 
 def converted():

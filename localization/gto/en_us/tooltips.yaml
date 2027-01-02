@@ -2,48 +2,28 @@
 # Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 # English texts from GTOCore (https://github.com/GregTech-Odyssey/GTOCore-Main)
 # by GregTech Odyssey and GTOCore's contributors. These are the lines of its machine tooltips
-# that GTOCEuM changed. A key without a text leaves its line out. The license texts are in LICENSES/.
+# that GTOCEuM words differently. The license texts are in LICENSES/.
 
 gtoceum_tooltips:
   absolute_baryonic_perfection_purification_unit:
     1: Put §bQuark Releasing Catalysts§r into the input bus to run
-    2: Takes in the catalysts in the input bus every 20 ticks and stops for this cycle after success
     3: Each catalyst taken in also uses 144 mB of §bquark gluon plasma§r
-    4: When the recipe ends, all wrong catalysts return to the output slots
-    5: They are kept for the next cycle when the output slots are full
-    6: A slot holding several catalysts is taken in as a whole
-    9: In each cycle, a different pair of Quark Releasing Catalysts identifies the isolated quarks and completes the recipe
-    10: If the last two catalysts are the right pair, stable baryonic matter is output at once
-    11: The order of the two catalysts does not matter
-    12: The two right catalysts return to the output slots unaligned
   advanced_assembly_line:
     2: The input of each layer must match the recipe
     3: Only Optical Data Reception Hatches can be used
   advanced_infinite_driller:
-    1: With dimensional technology and unbreakable drill heads, it relentlessly draws every drop of blood from the planet
-    2: Startup and Temperature
     3: Must be heated up first with liquid blaze or liquid blazecube
-    4: Heating takes temperature^1.3 mB of it every 5 ticks
-    5: Each time, liquid blaze adds 1 K and liquid blazecube adds 1000 K
-    6: A higher temperature gives a higher efficiency
-    7: Above 10000 K, the drill head melts
-    8: "Heat while Running: |temperature - 2000| / 2000 K every 5 ticks"
-    10: Cooling takes 20000 mB of one coolant every 5 ticks
-    11: "Distilled Water: 1 K each time"
-    12: "Liquid Oxygen: 2 K each time"
-    13: "Liquid Helium: 4 K each time"
-    14: Put a neutronium drill head into an input bus
+    7: Above 10000 K, the machine switches itself off and goes back to 300 K
+    10: Distilled water, liquid oxygen and liquid helium cool it
+    14: Put a drill head into an input bus. With a neutronium one, a higher temperature gives more.
   algae_farm:
-    1: Base Output
     2: Every 10 seconds, uses 5000–9900 mB of water and outputs 1–9 random algae
-    3: Yield Boosts
     4: 10000 mB of fermented biomass → 10–99 algae
     5: n algae of one kind → only that kind, and n / 4 times as many
   beam_access_hatch:
     1: Lets high-energy beam rays into the machine
   beam_generator:
     2: "Overclocking: every 4x in voltage doubles the light intensity"
-    3:
   beam_redirector:
     2: Right-click a face with an empty hand to send the beam out of it
   beam_semi_reflector:
@@ -52,31 +32,17 @@ gtoceum_tooltips:
     1: Needs bedrock below the drill head
     2: Each run has a 10% chance to destroy the bedrock
   bio_oscillation_electric_stimulator:
-    2: Each run consumes that many tissue growth points and grants a temporary power boost based on the tissue's current stage
-    4: At 100% intensity, one stimulation consumes 1000 tissue points. Its power is the stimulation energy listed for the tissue and falls with a lower intensity. Sneak-right-click with an empty hand to set the intensity.
+    4: Each stimulation takes 1000 tissue points at 100% intensity. Sneak-right-click with an empty hand to set the intensity.
+    5: The boost depends on the tissue's stage and lasts up to 60 seconds
   bio_oscillation_generator:
-    2: Before running, load it once with up to 64 tissues and 1000000000 mB of culture medium
-    6: The nutrient availability of the culture medium starts at 100% and falls by 0.1% every 20 ticks. At the set threshold, the medium is emptied and its waste liquid is output. Sneak-right-click with an empty hand to set the threshold.
-    7: Tissue grows every 20 ticks
+    6: When the nutrients of the medium fall to the set threshold, the medium is emptied and its waste liquid comes out. Sneak-right-click with an empty hand to set the threshold.
     8: The connecting rod loses 1 durability point every 20 ticks
-    9: Base power = tissue tier^connecting rod tier × number of tissues × culture medium (mB) × 8 EU/t
-    10: Growth every 20 ticks = 4 × 2^(tissue tier - 1) × nutrient availability / (saturation factor + nutrient availability)
-    11: An energy control module of tier 2 multiplies the power by 1.2, one of tier 3 by 1.5
+    12: The Bio Oscillation Electric Stimulator raises the power further
   biochemical_extraction:
-    1: Operating Mechanism
+    2: It needs a specific fluid at each step. Wrong or missing fluids interrupt the recipe.
     3: Every 20 ticks it takes 1000 mB of nutrient distillation and then sends a redstone pulse
-    4: After 5 seconds of continuous running it takes 1000 mB of concentrated cloud seed
-    5: After 15 seconds of continuous running it takes 1000 mB of fire water
-    6: After 20 seconds of continuous running it takes 1000 mB of vapor of levity
-    7: If a required fluid is missing, the recipe is interrupted
-    8: Nutrient distillation can be put in together with the other fluids at any time
-    9: After these 20 seconds the recipe makes its output. From then on it only takes 50 mB/t of nutrient distillation.
-    10: ME Start Delay (Experimental)
-    11: After the structure forms, the machine waits until all of its ME parts are online
-    12: It waits at most 5 seconds. Meanwhile nothing is consumed and the continuous running time is kept.
   blaze_blast_furnace:
     1: Needs 2^(voltage tier - 2) / 2 mB/t of §6liquid blaze§r, at least 0.5 mB/t
-    2: Takes the first portion as soon as a recipe starts
   block_conversion_room:
     1: Converts random blocks inside the machine every 20 ticks
     3: Converts 1 block at MV and 4 more for each voltage tier above it
@@ -85,31 +51,21 @@ gtoceum_tooltips:
     1: Uses EU to summon an Apotheosis invader that suits the owner's world tier
   catalyst_data_holder:
     1: Install it on chemical plants and similar machines to monitor reactions that use catalysts
-    2: Each time the machine runs a recipe with a catalyst, the Catalysis Sampling Holder records its total efficiency
-    3: Total efficiency = duration × energy of the recipe / (standard duration × standard energy)
-    4: Afterwards, (total efficiency × parallels × original recipe tier) catalysis research points are written into the Sample Crystal inside
   chemical_energy_devourer:
     1: "Provide 16 mB/t of §eliquid oxygen§r and use §adouble§r fuel to produce up to "
     2: "Also provide 24 mB/t of §edinitrogen tetroxide§r and use §afour times§r the fuel to produce up to "
   chemical_factory:
     1: Each coil tier above cupronickel reduces energy use and duration by 5%
   chemical_vapor_deposition:
-    2: "Duration Multiplier: 0.8 × 0.4^((coil temperature - 5400) / 9000)"
-    3: Set by the voltage tier
-    4: "Formula: 4^(voltage tier - 1)"
+    3: The voltage tier sets the parallels
   clarifier_purification_unit:
-    1: The filters clog as water passes through
-    2: Backflushing takes 10000 mB of air for each point of blockage and 200000–299000 mB of water
-    3: Backflushing outputs waste
+    1: The filters clog as water passes through. Backflushing takes air and water and puts out waste.
     4: "Base Success Rate: 70%"
-    5: Purified water of the same grade, 10% of the output, adds 15%
-    6: Each grade higher adds another 5%, up to 100% with grade 4
+    5: Purified water in the input raises the success rate
   cold_ice_freezer:
     1: Needs 2^(voltage tier - 2) / 2 mB/t of §bliquid ice§r, at least 0.5 mB/t
-    2: Takes the first portion as soon as a recipe starts
   common:
     0_9_hermetic_mechanical_casing_tier: 0.9^(Hermetic Casing tier)
-    a_torrent_of_plasma_rushes_forward: A torrent of plasma rushes forward with majestic energy
     accelerate_machine: Overclocks the machine further
     after_installing_this_hatch_the_overclocking: With this hatch, every 4x in power multiplies the duration by as little as 1/%s
     can_hold_atomic_archive_and_lower: Can hold §2Atomic Archives§r and lower-tier data storage media
@@ -121,176 +77,101 @@ gtoceum_tooltips:
     each_rotor_holder_above_s_adds: Each rotor holder tier above %s adds 10%% efficiency and doubles the EU/t
     explode: explosion
     for_every_900k_increase_in_coil: Every 900 K of coil temperature double the parallels
-    formula_2_round_down_temperature_900: "§7Formula: 2^floor(temperature / 900)"
-    formula_max_1_4_tier_4: "Formula: max(1, 4^(tier - 4))"
-    formula_number_of_nano_swarms_2: "Formula: number of nano swarms × 2^(machine tier - recipe tier)"
     from_ev_every_voltage_tier_increase: From EV on, each voltage tier multiplies the parallels by 4
     hermetic_mechanical_casing_tier_4: Hermetic Casing tier × 4
     number_of_fuel_components: Number of fuel components
     operation_duration_adjustment_range_s_100: The duration can be set from %s%% to 100%%
-    output_probability: Success Rate
     parallelism_of_x2_for_the_same: 2 for each robot with the same recipe
     purify_level: "Purified Water Grade: "
-    recommended_use_it_to: "Recommended for "
     requires_the_corresponding_fluid_to_be: Needs the matching fluid in an input hatch
     the_number_of_nano_swarms_in: The number of nano swarms in the machine, doubled for each tier that the machine is above the recipe
     unconditionally_accelerates_machine_operation_speed: Speeds up the machine under all conditions
     use_smb_lubricant_per_hour: Uses %s mB of lubricant every 72 ticks
     void_energy_generated_from_generator_machine: §cVoids the energy that the generator makes§r
     when_the_accelerate_hatch_tier_is: Each tier that the Accelerate Hatch is below the voltage tier of the recipe adds 20% to the duration
-    when_this_hatch_is_not_installed: §mWithout this hatch, every 4x in power multiplies the duration by 1/2§r
   component_assembler:
     1: "The upgraded structure supports recipes up to "
     2: " and Accelerate Hatches"
-    3: The second upgrade also allows Parallel Control Hatches and high-amperage hatches
+    3: The second upgrade also allows a Parallel Control Hatch and Laser Target Hatches
   compound_extreme_cooling_unit:
     1: Plasma Condenser recipes need the Plasma Condenser mode and the Plasma Condensing Wings
   computational_data_holder:
     1: Install it on computers or supercomputing centers to sample their computation
-    2: Every 5 seconds, √(maximum CWU/t) computation research points are written into the Sample Crystal inside
   crystal_exciter:
-    2: Uses energy to excite the crystals
+    1: Uses energy to excite the Excitation Crystals around it
   culturing_tank:
     1: The glass tier limits the recipe tier
   data_center:
     1: Stores recipe data and uses computation for the research of your team
-    3: Takes up to 16 × 2^(glass tier - 6) CWU/t
-    4: Each data hatch slot adds 0.01% and each installed recipe data 1% to this limit, as separate factors
-    5: Limit = 16 × 2^(glass tier - 6) × (1 + slots × 0.0001) × (1 + recipe data × 0.01) CWU/t
+    3: The glass tier sets how much computation it takes
     6: Use /gto_research tree to open the tech tree and /gto_research export to record a recipe
     7: §7Normally uses §f1920 EU/t§7 per data or optical hatch
-    8: §7With an Optical Data Reception Hatch, uses §f30720 EU/t§7 per data or optical hatch
     9: Research doubles the energy use and takes 5 mB/t of PCB coolant
   data_export_machine:
     1: Writes recipe data unlocked in the tech tree onto Data Sticks and other data carriers. Pick the recipe with /gto_research export.
     2: Writing takes 7680 EU/t for a short time
   data_form_testing_plant_machine:
+    4: Tests how densely data can be stored and gives data storage research points
     5: Put in the input items of the recipe and set circuit 1 to start testing
-    9: Provided AE materials are consumed. Each insertion resets the testing progress and raises the fragmentation level.
-    10: The recipe's data density capacity determines the maximum amount of AE material data accepted during testing
-    11: The fragmentation level sets the duration of the analysis stage
-    12: "Each insertion raises the fragmentation level by: type increase + min(ceil(initial capacity / bytes written) - 1, 60)"
-    13: Below one byte, the second part is always 60
-    14: The type increase is 0 if the input is the same as the previous one
-    15: It is 2 for an input that was not there before, and 15 for one that was there earlier
-    16: The analysis stage starts when the input stops or the whole data density capacity is filled
-    18: Converts test results into data storage research points and writes them to the Sample Crystal in the Data Storage Sampling Holder
-    19: Data Storage research points = floor(0.1 × log₂(initial capacity)² × recorded inputs × fill ratio²)
-    20: Fill ratio = bytes written / initial capacity. Recorded inputs are those of the testing stage.
-    21: The analysis stage takes (20 + fragmentation level) seconds at the EU/t of the testing stage
+    8: Then give it any items or fluids through the Data Storage Testing ME Interface
+    9: It destroys everything that it takes in
+    18: The points go into the Sample Crystal in the Data Storage Sampling Holder
   data_holder_universal:
-    1: About Sampling Holders
     2: Collects domain experiment or operational data and writes research points into a Sample Crystal
     3: Must be installed on a matching multiblock to take effect
   digital_miner:
     2: Cuts shafts and galleries to actual ore blocks
     3: Use a compass to plan a shaft or an open pit
-    4: With higher voltage and a matching framework
-    5: The maximum radius doubles up to 128 blocks
-    6: Excavation speed increases up to the server limit
-    7: Power use rises with voltage
-    8:
+    5: Higher voltage and a matching framework raise the radius up to 128 blocks
   disassembly:
     3: Same duration and energy use as the recipe
   dissolving_tank:
     1: Each batch draws the amounts in the recipe. Extra fluid stays in the hatches.
     2: The extension doubles the parallel limit.
   drawer_storage:
-    2: Put empty super or quantum chests and tanks into the input buses to raise the capacity and the type limit
-    3: Each container provides 1 type
-    4:
-    5: Total capacity = capacity of all containers × (lowest Hermetic Casing tier + 1)
-    6: Capacity per type = total capacity / type limit. Right-click the controller with a stack of containers to set the limit to its size.
-    7: "In short: fewer types, more containers and higher Hermetic Casings mean more storage"
+    1: Multiplies the capacity of super containers for a limited number of types
+    2: Put empty super or quantum chests and tanks into the input buses. More containers and higher Hermetic Casings raise the capacity.
+    6: Fewer types give each type more room. Right-click the controller with a stack of containers to set the type limit.
     8: Overflow is never voided. Use Vault Hatches for external I/O
   drawing_tower:
-    1: Duration multiplier = 2 / 1.2^((height / 8) × (temperature - 5000) / 900), at least 0.00001
-    2: Parallels = log₁.₀₈(temperature - 9600) - 84, at least 1
+    1: More height and heat shorten the duration
+    2: More heat also raises the parallels
   drilling_control_center:
     2: Each voltage tier above IV multiplies the output of the fluid drills within 16 blocks by 1.5
   drone_control_center:
     1: Sends drones to repair maintenance hatches within range that have a problem
     2: Sends drones to clean muffler hatches within range that are nearly full
-    3:
     4: Needs charged drones in a Drone Hatch
   dyson_sphere_receiving_station:
     1: Starts working after launching Dyson Swarm Modules
-    2: Needs gelid cryotheum as a coolant
-    3: The number of launched modules sets the power output and the computation needed
+    2: Needs gelid cryotheum and computation
     4: Each launch adds 1 A MAX of power
-    5: Damage
-    6: Each run has a (modules / 128 + 1)% chance to damage a module
-    7: Above 60% damage, the output efficiency falls from 100% to 20%, and a redstone signal grows with the damage
-    8: At 100% damage, one module is lost and the damage is reset
-    9: Above 60% damage, a launch resets the damage instead of adding a module
+    6: Each run can damage the sphere. Above 60% damage the output falls, and the next launch repairs it.
   electroplating_bath:
-    1: The top of the structure has two sides, left and right of the controller. The hatches of each side take the inputs of one half-reaction.
-    2: The inputs of each side look for a half-reaction recipe on their own
-    3: When both sides have half-reactions of the same electrolyte system with opposite charges, and an ion membrane is installed, they combine into one total reaction
-    5: Power of the total reaction = sum of the power of both half-reactions / 2
-    6: Duration of the total reaction = sum of duration × power of both half-reactions / total power
-    7: Ion Membrane
-    11: If the reaction produces several ions, the ion membrane only has to let one of them pass
-    12: The kinds of ion membranes multiply the duration and the energy use differently
-    13: "Membrane Durability per Total Reaction: ⌈√parallels⌉ in an Ion Membrane Hatch, ⌈parallels^0.25⌉ in an Advanced Ion Membrane Hatch"
+    1: The hatches on the left and right of the top take one half-reaction each
+    3: Two half-reactions of the same electrolyte system with opposite charges combine, if an ion membrane is installed
+    13: Each total reaction wears the ion membrane
   energy_data_holder:
     1: Install it on power generators to sample their stability and output
-    2: For each run with an output of UEV or more, (power tier - 10)² energy research points are written into the Sample Crystal inside
   engraving_laser_plant:
     1: Runs Laser Welder recipes at 5x speed
   excitation_crystal:
     1: Crystal Exciters around it excite it, so it doubles the light intensity of the high-energy beam rays that pass through
-    2: Uses 409.6 EU/t on average per unit of input intensity. Several beams share the power of the exciters.
-    3: The tier of the Crystal Exciter limits the power to 2 A × tier
   extreme_temperature_fluctuation_purification_unit:
     1: "One heating cycle: heat the water above 10000 K, then cool it below 10 K"
-    2: Every recipe starts at 298 K
     3: Takes up to 0.5 mB/t of helium plasma and 5 mB/t of liquid helium
     4: Each heating cycle raises the success rate by 33%
-    5: Temperature
-    6: Each 1 mB of helium plasma raises the temperature by 80–120 K
-    7: Each 1 mB of liquid helium lowers the temperature by 4–6 K
     8: Above 12500 K, the recipe fails and outputs supercritical steam
   eye_of_harmony:
-    3: Needs more EU than any normal supply can give
     4: Takes its energy straight from the connected ME network
-    5: Startup energy is taken from the connected ME network before a recipe starts; no power is drawn while running
-    6:
-    7: Actual startup energy = base startup energy × recipe multiplier
-    8: Base startup energy with circuit 1 is 21110623243468800 EU
-    9: Recipe multiplier = (recipe tier - 1) × 4, at least 1
-    10: For example, a tier 10 recipe costs 36x
     13: Programmed circuits set the overclocking. Without a circuit of 1–4, the machine does not run.
-    14: "Circuit 1: no overclocking"
-    15: "Circuits 2–4: 1–3 overclocks"
-    17: 1024000 mB of cosmic element
-    18: 1024000000 mB of hydrogen
-    19: 1024000000 mB of helium
-    20: Each start takes the hydrogen and the helium from the input hatches
-    23: The simulation tier starts at 1. It rises by 1 after 17 + 4 × tier starts of recipes at that tier.
+    17: Each start takes 1024000 mB of cosmic element and 1024000000 mB each of hydrogen and helium
   fast_neutron_breeder:
     2: Up to 2048 parallels, nothing else speeds it up
-    3: Each recipe needs a minimum neutron flux
     4: Particle sources and running recipes raise the neutron flux
-    5: The higher the neutron flux, the faster the reactor heats up
-    6: Graphite dust absorbs neutron flux
-    7: Coolants lower the temperature
+    5: The higher the neutron flux, the faster the reactor heats up. Coolants lower the temperature.
     8: Above 2098 K, the recipe fails and the reactor stays off until it cools down
-    9: Recipes
     10: "Input: Breeder Rods and the dust of an element. Each recipe needs its own neutron flux."
-    11: "Output: Depleted Breeder Rods"
-    12: "The more parallels P, the shorter the duration: T = t × (0.9 - (neutron flux - required neutron flux) / 100 MeV)^√P, where t is the original duration"
-    13: Numbers
-    14: "Each particle source adds: Sb-Be 10 keV, Pu-Be 100 keV, Cf-252 1 MeV"
-    15: The neutron flux falls by 10 keV every 20 ticks
-    16: A tiny pile, a small pile and a dust of graphite absorb 0.1, 0.25 and 1 MeV
-    17: At a flux of E keV, N Iridium Neutron Reflectors in the input buses add √(E × N) keV every 20 ticks (N is at most 64)
-    18: Starts at 298 K, critical above 2098 K
-    19: Every 20 ticks a recipe heats the reactor by H = K × 1.27 × (E / 100)^1.88, where K is the heat value of the recipe
-    20: "Coolants lower it by C K per mB: Distilled Water 1, Liquid Nitrogen 4, Liquid Helium 80"
-    21: They leave as steam, gaseous nitrogen and gaseous helium
-    22: Every 20 ticks, all particle sources and graphite in the input buses are used up, but no more coolant than needed
-    23: So the temperature changes by H - C × M every 20 ticks, where M is the coolant used in mB
   fishing_farm:
     1: "Set the circuit to enable "
     3: "Circuit 1: "
@@ -301,38 +182,20 @@ gtoceum_tooltips:
     9: "Circuit 4: "
     10: catches treasure
   fission_reactor:
-    2: Cooling components must be next to fuel components. The number of such cooling components sets the cooling limit.
+    1: Place fuel components and cooling components inside
+    2: Cooling components must be next to fuel components
     3: The number of fuel components is the parallel limit, but adjacent fuel components make more heat
-    4: "Temperature: starts at 298 K and falls by 1 K every 20 ticks while idle. Above 1500 K, the reactor takes damage and stops when fully damaged."
-    5: "Heating: without cooling, the temperature rises by base heat × (adjacent fuel components + 1) every 20 ticks. The recipe page shows the base heat."
-    6: "Cooling: works when the input covers the demand. Demand = base heat × parallels × temperature / 1500. Limit = (cooling components - adjacent pairs of them / 3) × 8."
-    7: Each unit of demand takes 40 mB/t of distilled water or 1 mB/t of sodium potassium
-    8: An input of n times the demand speeds the recipe up by n times
-    9: "Distilled Water becomes Steam: output = input × min(160, 160 / 1.4^(373 - temperature))"
-    10: Sodium potassium becomes the same amount of hot sodium potassium up to 825 K, or of supercritical sodium potassium above 825 K
+    4: Above 1500 K, the reactor takes damage and stops when fully damaged
+    7: Cool it with distilled water or sodium potassium
   flocculation_purification_unit:
     1: Needs polyaluminium chloride to run
-    2: Outputs recyclable Flocculation Waste Solution
-    3: Takes all polyaluminium chloride in its input hatches every 20 ticks
     4: Each 100000 mB of it raises the success rate by 10%
-    5: "If the total is not a multiple of 100000 mB, the success rate falls:"
-    6: Success rate × 2^(-10 × overflow ratio)
+    5: If the total is not a multiple of 100000 mB, the success rate falls
   fuel_cell_generator:
     1: Stores energy in an electrolyte with the oxidation of fuel, or releases the energy of a charged electrolyte
-    3: The top of the structure has two sides, left and right of the controller. The hatches of each side take the inputs of one half-reaction.
-    4: The inputs of each side look for a half-reaction recipe on their own
-    5: When both sides have half-reactions of the same electrolyte system with opposite charges, and an ion membrane is installed, they combine into one total reaction
-    7: Power of the total reaction = sum of the power of both half-reactions / 2
-    8: Base duration of storage = 1 second × duration multiplier of the ion membrane
-    9: The kinds of ion membranes multiply the duration and the energy use differently
-    10: Their fuel efficiency also multiplies the heat value of the fuel, and so the energy that is stored
-    11: "Membrane Durability per Total Reaction: ⌈√parallels⌉ in an Ion Membrane Hatch, ⌈parallels^0.25⌉ in an Advanced Ion Membrane Hatch"
-    12: This mode has no limit on parallels
-    13: Put an ion membrane that lets the paired ions pass into the Ion Membrane Hatch in the middle of the top. It is locked during reactions.
-    15: Release also needs an ion membrane in the hatch, but any kind works
-    16: The discharge parallels of the ion membrane set the parallel limit
-    17: Release locks the ion membrane too and takes as much durability as the recipe has parallels
-    18: Storage needs energy hatches, release needs dynamo hatches. The middle of the top takes item and fluid outputs and the Ion Membrane Hatch.
+    3: "Storage: the hatches on the left and right of the top take one half-reaction each"
+    13: Put a fitting ion membrane into the Ion Membrane Hatch in the middle of the top
+    18: Storage needs energy hatches, release needs dynamo hatches
   greenhouse:
     1: Needs sunlight to run
     2: Slows down when there is too little sunlight
@@ -343,87 +206,35 @@ gtoceum_tooltips:
   high_energy_laser_purification_unit:
     1: The lens in the Lens Housing has to be changed while the recipe runs
     2: When a change is due, the Lens Indicator Hatch outputs a redstone signal
-    3: Changes are due at random intervals of 6–12 seconds
     4: Change the lens within 4 seconds of the signal
-    5: "Order of the lenses: Red, Orange, Brown, Yellow, Green, Cyan, Blue, Purple, Magenta, Pink"
-    6:
     7: Each successful change followed by 4 seconds of running raises the success rate by 10%
   industrial_flotation_cell:
     2: The side extension adds seven jobs. It takes up to two Laser Target Hatches, one Accelerate Hatch and more input and output hatches.
   industrial_platform_deployment_tools:
-    1: "Miraculous Tools: "
-    7: Core product of the sales department of Pan-Galactic Greg Technology
-    8:
-    9:
+    4: Right-click with industrial components to pay them in. Sneak-right-click with an empty hand to choose the platform.
   integrated_ore_processor:
-    3: "Circuit 1: Crusher → Macerator → Centrifuge"
-    4: "Circuit 2: Crusher → Ore Washer → Thermal Centrifuge → Macerator"
-    5: "Circuit 3: Crusher → Ore Washer → Macerator → Centrifuge"
-    6: "Circuit 4: Crusher → Ore Washer → Sifter → Centrifuge"
-    7: "Circuit 5: Crusher → Chemical Bath → Thermal Centrifuge → Macerator"
-    8: "Circuit 6: Crusher → Chemical Bath → Macerator → Centrifuge"
-    9: "Circuit 7: Crusher → Chemical Bath → Sifter → Centrifuge"
-    10: "Circuit 8: Crusher → Ore Washer → Macerator → Electromagnetic Separator"
+    3: Programmed Circuits 1 to 8 set the route of the ore
     11: Unlocks 8 threads
   intelligent_scanning_management_platform:
     1: Consumes items from an ME network to scan them and write the scan data to a Sample Crystal
     2: Set scan targets in the slots of the ME proxy, or turn on its auto-pull to scan whatever the team has not learned
-    3:
-    4:
-    5:
-    6:
-    7:
-    8:
-    9:
-    10:
-    11:
-    12:
-    13:
     14: Put Sample Crystals into the machine. Each scan uses one.
-    15: Each scan uses up 1 of the item
-    16: Each run takes %s seconds at (8 × scanned bytes + 8) EU/t
-    17: Each run scans only one target of the same material
   intelligent_scanning_me_proxy:
     1: Connects to an ME network and provides its items to the Automated Scanning Array
     2: Sample crystals are excluded from scan targets
-    3:
   kuangbiao_giant_nuclear_fusion_reactor:
-    1: "There are two kinds of modules: high-energy modules and overclock modules"
-    2: Each high-energy module doubles the heat capacity of the reactor
-    4: High-energy modules can double the heat capacity four times
-    5: The overclock module allows an Overclock Hatch or a Thread Hatch
-    6: Only one overclock module can be installed
-    7:
+    2: Each high-energy module doubles the heat capacity, up to four times
+    3: Build the high-energy modules level by level
+    5: One overclock module allows an Overclock Hatch or a Thread Hatch
   large_algae_farm:
-    1: "Energy Use: (voltage of its tier / 2) EU/t"
-    2: The duration is fixed. Overclocking does not shorten it.
     3: A higher voltage tier makes the algae grow faster
     4: Each cycle takes 1 mB of biomass for every algae in the input and for every new one
-    6: The algae grow once per cycle of 10 seconds
-    7: Each time, the number of an algae grows in an S-curve that depends on its capacity and weight
     8: "Note: each algae gains most from lamps of its complementary color"
-    9: Growth = x(cap - x)(1 - f) / (x + f(cap - x))
-    10: where x is the current number
-    11: "cap is the capacity: 4^glass tier × weight"
-    12: "f is the growth factor; the smaller it is, the faster they grow: f = 0.1 + 0.9 × e^(-(voltage tier + 1) × absorption / 2)"
-    13: Light and Weight
-    14: The light sets the growth rate of the algae
-    15: Halide lamps of each color give extra light to the algae that absorb this color, and raise their weight
     16: Put red, green and blue halide lamps into the input bus to raise the light intensity
-    17: Up to 16 halide lamps of each color count
-    18: Light intensity = min(number of lamps, 16)
-    19: "For each color with lamps: share of an algae = its absorption in the table below / the sum of all five algae"
-    20: Weight = the highest of its shares
-    21: Share of a color = lamps of this color / number of lamps
-    22: Absorption = (r × share of red + g × share of green + b × share of blue) / 255 × light intensity / 16
-    23: It sets the growth factor f
-    24: Light that the algae absorb from the lamps
-    25: "Algae that can be grown: red, brown, golden, green and blue algae"
-    26: Use item buses to put in algae and lamps and to collect the harvest
+    25: Grows red, brown, golden, green and blue algae
   large_block_conversion_room:
     1: Converts random blocks inside the machine every 20 ticks
     3: Converts 64 blocks at MV and 64 more for each voltage tier above it, up to UHV
-    4: Above UHV, each voltage tier doubles the number of blocks
     5: Does not convert the same block twice
     6: With a §6Conversion Simulate Card§r in the controller and a Block Bus in the structure, it converts the blocks in the Block Bus
   large_combustion:
@@ -436,619 +247,191 @@ gtoceum_tooltips:
   large_greenhouse:
     1: Grows trees and ordinary crops
     2: Runs without sunlight
-  large_space_station:
-    6: Needs exactly one §bcore module§r
-    7: §bExpansion modules§r can only be installed in fixed positions
-    8: Click the highlight button at the bottom left of the GUI to show the right positions in the world
-    9: Runs on 7680 EU/t
-    10: Each expansion module adds to the use of energy and fluids
-    11: "Fixed use:"
-    12: 0.75 mB/t × (1 + expansion modules) of distilled water
-    13: 0.5 mB/t × (1 + expansion modules) of rocket fuel
-    14: 5 mB/t × (1 + expansion modules) of air
-    15: The extra energy depends on the kinds and numbers of expansion modules
   large_steam_circuit_assembler:
     1: Only runs GT circuit recipes
-    2: Must be engraved with a circuit and then only makes this circuit. Put 16 of it into an input bus and sneak-right-click the controller with an empty hand.
+    2: "Engrave a circuit first: put 16 of it into an input bus and sneak-right-click the controller with an empty hand"
     4: Install a Large Steam Input Hatch to raise the recipe tier to %s
     5: Also unlocks overclocking
     7: Multiply mode doubles the circuits for four times the duration (on by default). Sneak-right-click the controller with an item to switch it.
   large_steam_cracker:
     1: The temperature sets the parallel limit and the degree of steam cracking
-    2: Parallel limit = floor(4^((temperature - %s) / %s))
-    3: Share of severely cracked products = (temperature - %s) / %s
-    4: The temperature counts from %s to %s K. At the upper limit, the machine runs %s parallels and only makes severely cracked products.
     5: After %s batches in a row, the raw material efficiency reaches %s%%
-    6: (JEI shows the base efficiency of 40%)
   large_steam_solar_boiler:
     4: It will stop when the water supply is insufficient
-    5: Usable Size
-    6: "Width: 5"
-    7: "Length: 5–31"
+    6: "Size: 5 wide and 5–31 long"
   large_turbine:
     1: "Speed: 2x"
     2: "Turbine Efficiency: +20%"
     3: "Rotor Wear: 2x"
   laser_computation_testing_platform_machine:
-    3: It can also allow various miscellaneous production lines to gain the ability to harness ultra-high energy, resulting in an epic leap in productivity
-    5: Send beams that meet the requirements into the Beam Access Hatch, and the machine tests photon computation
+    5: Send a beam into the Beam Access Hatch to get optics research points
     6: The input beam needs an intensity of at least 64
-    7: Optics research points per test = log₄(beam intensity) - 1
-    8: Adjustable Semi Reflectors can send a beam through an Excitation Crystal many times. With the right reflectivity, this resonator makes the beam strong enough for the test.
+    8: Adjustable Semi-Reflectors around an Excitation Crystal form a resonator that makes the beam stronger
   lava_furnace:
     2: §7Each cobblestone or stone gives §c1000 mB§7 of lava
   leap_forward_one_blast_furnace:
-    2: The height of the structure sets the base parallels
     3: Each layer of Steel Frames gives 2 parallels
-    4: Every 500 K add 1 to the parallel multiplier
     5: The temperature rises while recipes run and falls while idle
-    6: The duration of the next recipe is multiplied by 400 / temperature
+    6: Heat shortens the recipes and raises the parallels
     7: While running, the heat inside the chimney is deadly!
   magnetic_fluid_generator:
     1: The glass tier limits the tier of the Laser Source Hatch
     2: The heat value of the plasma sets the output
-    3: "Base Parallels: 16"
-    4: Outputs its energy through a Laser Source Hatch
     5: With Hermetic Casings above LuV, the efficiency is multiplied by Hermetic Casing tier / 4
     6: Each tier of the Laser Source Hatch above LV doubles the parallels
     7: Doubles the efficiency
-    8: "Base Parallels: 64"
-    9: Each tier of the Laser Source Hatch above LV triples the parallels instead
-    10: Each overclock multiplies the output by 4, without more parallels
-    11: More overclocks yield less energy per unit of fuel
   me_wireless_connection_machine:
     3: Links the ME networks of two of these machines
     4: Works across dimensions while both ends are loaded
-    5: Linking
     6: Sneak-right-click the first machine with an ME Wireless Machine Configurator, then right-click the second one
     7: Sneak-right-click with an empty hand to disconnect
-    8:
-    9:
   mega_turbine:
-    1: Works like 16 large turbines of the same kind
-    2: Starts up 4 times as fast as a large turbine of the same kind
-    3: Can use more dynamo hatches
+    1: All 12 rotors must be of the same material
     4: Takes a Rotor Hatch, which puts its rotors into empty rotor holders
     5: "Speed: 3x"
     6: "Turbine Efficiency: +30%"
     7: "Rotor Wear: 3x"
-    8: Each coil tier above cupronickel speeds up the start of the rotors by 20%
-    9:
-    10:
-    11:
-    12:
-    13:
-    14:
+    8: Better coils speed up the start of the rotors
   mirror_hatch:
     1: Mirrors an input or output hatch of a multiblock in the same dimension
     2: Sneak-right-click the target hatch with a Data Stick, then right-click the Mirror Hatch to connect them
     3: Works with item, fluid and dual hatches and their ME versions
   molecular_assembly_factory:
     1: Put crafting patterns into its Molecular Assembly Factory Pattern Hatches
-    2: Each run handles one hatch and takes at most one of its slots per thread
     3: A Molecular Assembly Factory Pull Pattern Hatch tops products up to a threshold on its own, without an AE crafting job
-    4: The entire stored output of every taken slot is crafted at once, without a limit
     5: The products go straight into the ME network, without an output bus
-    6: Each crafted item takes 1 EU
-    7: "The Integral Framework tier sets the threads: ULV 1, LV 4, then 4 more per tier (MV 8, …)"
+    7: The Integral Framework tier sets the threads
   nanites_integrated_processing_center:
     1: Each module unlocks its own recipes
     2: Nano swarms in the controller lower the chance of pollution
-    3: "The minimum voltage and the reduction for each kind of nano swarm:"
   nanites_module:
     1: Must be installed on a Nano Integrated Processing Center to work
   nano_forge:
+    1: Extension modules raise the structure tier from 1 to 3
     2: Nano swarms in the controller set the swarm tier
-    4: The lower of the structure tier and the swarm tier counts. Without nano swarms, the machine does not run.
+    4: The lower of the two tiers counts. Without nano swarms, the machine does not run.
   neutron_accelerator:
     1: "Max Input Voltage: %s EU/t (%s§r)"
     2: "Max Energy Use: %s EU/t"
     3: Each EU becomes §e10–20 eV§r of §bneutron kinetic energy§r
   neutron_activator:
-    2: More Speeding Pipes shorten the duration
-    3: but lower the efficiency of the Neutron Accelerators
-    4: "Efficiency: 0.95^(number of extra pipes)"
-    5: Neutron Kinetic Energy
-    6: While no Neutron Accelerator runs, it falls by §e3.6 keV/t§r
+    2: Extra Speeding Pipes shorten the duration
+    3: Each of them also lowers the efficiency of the Neutron Accelerators
+    6: While no Neutron Accelerator runs, the kinetic energy falls by §e3.6 keV/t§r
     7: Each graphite or beryllium dust in the input absorbs §e10 MeV§r at once
   neutron_irradiation_chamber:
     1: Needs no energy. Particle sources give its Neutron Irradiation Hatches their neutron flux.
-    2: Every 20 ticks it takes the particle sources in its input and spreads their flux evenly over the Neutron Irradiation Hatches
-    3: "Lower the flux: graphite dust -1000 eV, small pile -250 eV, tiny pile -100 eV"
-    4: "Raise the flux: antimony-beryllium +10 eV, plutonium-beryllium +100 eV, californium-252 +1000 eV"
-    5: Takes one Neutron Sensor at most. It reports the lowest flux of the hatches by default, or the average when switched, in MeV.
+    4: Antimony-beryllium, plutonium-beryllium and californium-252 raise the neutron flux, graphite lowers it
+    5: One Neutron Sensor can read the flux of the hatches
   neutron_irradiation_part_machine:
     1: Part of the Neutron Irradiation Chamber with 16 slots that work on their own
     2: Each slot holds one stack. Items start a matching Neutron Irradiation recipe, and the products replace them in the same slot.
-    3: Each working slot uses 1 eV of neutron flux every 5 ticks and pauses below the minimum neutron flux of the recipe
     4: Each hatch holds up to 10000 keV (10 MeV) of neutron flux
   neutron_vortex:
     2: With the Energy Acceptor Section built, sneak-right-click the idle controller with an empty hand to switch the Energy Acceptor on or off
     4: When it is on, energy supplies the neutron kinetic energy of the recipe
   ozonation_purification_unit:
-    1: Ozone consumption = input water amount / 10000 mB
     2: "More than 1024000 mB of ozone in the input hatches causes an "
     3: 0–1024000 mB of ozone give a success rate of 0–80%
-    4: Purified water of the same grade, 10% of the output, adds 15%
-    5: The next higher grade adds another 5%
+    4: Purified water in the input raises the success rate
   pcb_factory:
+    1: Extensions raise the structure tier from 1 to 3
     2: Nano swarms in the controller set the swarm tier
-    4: The lower of the structure tier and the swarm tier counts. Without nano swarms, the machine runs at tier 1.
+    4: The lower of the two tiers counts. Without nano swarms, the machine runs at tier 1.
   performance_monitor_machine:
     1: Lists the nearby machines, or the devices of the ME network behind it, that took the most time lately
     2: Right-click with an empty hand to measure machines, sneak-right-click to measure the ME network
   ph_neutralization_purification_unit:
-    1: Each cycle starts at a random pH of 4.5–9.5
     2: A pH Sensor reads the current pH and outputs a redstone signal
     3: Takes all sodium hydroxide and hydrochloric acid in its input every 20 ticks
     4: The recipe succeeds if the pH is 7.00 ± 0.05 at the end of the cycle
-    5: Otherwise it fails
-    6: pH Adjustment
-    7: "Each Sodium Hydroxide Dust: pH +0.01"
-    8: "Each 10 mB of hydrochloric acid: pH -0.01"
+    7: Sodium Hydroxide Dust raises the pH, hydrochloric acid lowers it
+  photovoltaic_plant:
+    1: The dimension and the weather set the power output
+    2: Does not work in an orbit. Use an Explorer Space Station Photovoltaic Sail Controller there.
+    4: With 64 Daybloom Motifs in the input bus, the machine fills the Mana Pool two blocks below the controller instead of making EU
+  photovoltaic_sail:
+    1: Only works in an orbit
+    2: The solar power of the orbit sets the power output. Day, night and weather do not matter.
+    3: Uses 1 mB/t of distilled water for each 1280 EU/t
+    5: The controller must face sideways, and nothing may be above the sails
+    7: With 64 Daybloom Motifs in the input bus, the machine fills the Mana Pool two blocks below the controller instead of making EU
   physical_vapor_deposition:
-    2: "Duration Multiplier: √(1 / glass tier)"
-    3: Set by the voltage tier
-    4: "Formula: 4^(voltage tier - 1)"
+    3: The voltage tier sets the parallels
   planetary_gas_collector:
-    1: Collects gases from the atmosphere of planets (with an amazing efficiency)
+    1: Collects gases from the atmosphere of planets
     2: A station orbiting Pelara can collect gases from Pelara, the Nether and the End
     3: In a space station of another planet, it collects the gases of its atmosphere
-  plasma_condenser:
-    2: "Duration Multiplier: 1 / 1.1^glass tier"
   polymerization_reactor:
     1: Each coil tier above cupronickel reduces energy use and duration by 5%
   precision_assembler:
     1: The machine casing tier limits the recipe tier
   primitive_distillation_tower:
-    1: Operating Mechanism
     2: A higher temperature at the bottom and a longer time without a break speed up the recipes a lot
     3: Up to 11 layers. Each fluid product needs an output hatch at its height.
-    4: A layer can do without an output hatch, but then its product is lost
     5: Only runs recipes up to MV
-    7: Needs more than 400 K to run recipes
-    8:
+    7: Needs at least 400 K to run recipes
   processing_plant:
     1: The tier of the small machine must match the energy hatch. §bTwo energy hatches§r raise it by one.
     2: Does not form with a cleaning maintenance hatch of any kind. Only a cleanroom gives it a clean environment.
-    4: Recipe tier = the lower one of the small machine and the whole structure
     5: Doubles the parallels
   radiation_hatch:
-    1: "The radiation in this hatch:"
-    2: Initial radiation = (recipe radiation - inhibition) × (1 + number of radioactive materials / 64)
+    1: Gives the machine the radiation of the material inside
     3: Without radioactive materials in the hatch, the radiation fades over time
     4: A redstone pulse clears what is left of it
   redstone_timer:
     6: Right-click to open its settings
   residual_decontaminant_degasser_purification_unit:
-    1: The recipe only succeeds with the right materials
-    2: At the start, the Degassing Control Hatch outputs a redstone signal. The machine takes all materials in its input every 20 ticks.
-    3: The signal shows what is needed
-    5: "1, 3, 5, 7, 9: ozone aeration with noble gases"
-    6: "In this order: 10000 mB of helium, 8000 mB of neon, 6000 mB of argon, 4000 mB of krypton, 2000 mB of xenon"
-    7: "2, 4, 6, 8, 10: superconductive deionization"
-    8: Needs 1000 mB of the liquid superconductor of IV, LuV, ZPM, UV or UHV, in this order
-    9: "11, 13, 15: gravitational differential vacuum extraction"
-    10: Needs 2000 mB of liquid amprosium
-    11: "12, 14: Seldonian precipitation"
-    12: Put nothing in
-    13: "0: machine overload"
-    14: In rare cases the machine overloads and outputs no signal
-    15: To prevent damage, put in 10000 mB of liquid helium
+    2: At the start, the Degassing Control Hatch outputs a redstone signal that shows which fluid is needed
+    15: If there is no signal, put in 10000 mB of liquid helium to prevent damage
     16: Any fluid that the signal does not ask for makes the recipe fail
-  road_of_heaven:
-    2: Takes up to 64 expansion modules
-    3: A higher voltage tier makes the modules much faster
-    4: and raises their parallels
-    5: Needs 128 × (voltage tier - 7) CWU/t before it starts
-    6: Connected modules take 0.707 times as long
   rotor_hatch:
-    1: Rotors differ in their efficiency and durability
+    1: Puts its rotors into empty rotor holders of a mega turbine
+  satellite_control_center:
+    1: Launches a satellite to bring back planet data
+    3: Returns the rocket and a Planet Data Chip after the launch
   scan_station_machine:
     1: Turns the data in Sample Crystals into research points for the whole team
     2: Each Sample Crystal takes the same time and energy, no matter how much data it holds
   sensor:
-    2: "Normal: 0 below the minimum and above the maximum, and a signal that grows from 1 to 15 in between"
-    3: "Inverted: 15 below the minimum and above the maximum, and a signal that falls from 15 to 1 in between"
+    2: Between the minimum and the maximum, the signal grows from 1 to 15. Outside it is 0.
+    3: Inverted, it falls from 15 to 1 and is 15 outside
   slaughterhouse:
     1: Spawns mobs with electricity and kills them
-    2: Each voltage tier above LV triples the mobs per run
-    3: A higher voltage tier also gives more luck
-    4: "Luck: voltage tier × 0.5"
     5: The glass tier limits the voltage tier
     6: "Needs a programmed circuit: circuit 1 for peaceful mobs, circuit 2 for hostile mobs"
     7: Sneak-right-click the controller with a §bspawn egg§r to spawn only §bits mob§r
-    8: Sneak-right-click the controller with the §bBoss Summoner§r of Apotheosis to spawn only §bthe Apotheosis bosses of its dimension§r
-    9: Bosses such as the Ender Dragon and the Wither cannot be spawned
-    10: Sweeping weapons such as swords and knives in its input are used. The first one kills the mobs.
-    11: Each weapon adds its attack damage to the attack damage of the machine. Without weapons, the damage of a bare hand counts.
-    12: "Duration of Each Run: max(60, 600 - attack damage) ticks"
-    13: Distinct input buses only use the weapons inside themselves
+    10: Swords, knives and other sweeping weapons in the input make it faster
     14: Outputs XP into an output hatch
   solar_storm_aggregation_reactor:
     1: Only works on the surface of Lumen
     2: Only runs during solar storms
-    3:
-  space_3d_printer:
-    1: GTO engineers found that in the microgravity of a space station, a 3D printer can do without the supports it needs on Pelara
-  space_elevator:
-    2: Takes up to 12 expansion modules
-    3: A higher voltage tier makes the modules faster
-    4: Needs 128 × (voltage tier - 7) CWU/t before it starts
+  space_elevator_engineering_data_module:
+    1: Collects operating data of the other modules of the Space Elevator
+    2: The research points go into the Sample Crystal in the Interstellar Engineering Sampling Holder
+    4: Doubles the research points when connected to a space station
   space_probe_surface_reception:
     1: Only works in an orbit
-    3: Connects to unused Dyson Spheres in the galaxy on its own
-    4: The modules of the Dyson Sphere raise the output
-    5: Output multiplier = max(1, floor(number of modules / 100))
-    6: This does not damage the Dyson Sphere
+    3: An unused Dyson Sphere of the galaxy raises its output
     7: Only one receiver per orbit can raise its output
   space_shield_hatch:
     3: Protects the machine from the environment of space, which would stop it
     4: The machine also needs a Laser Target Hatch
-  space_station:
-    7: Runs on 1920 EU/t
-    8: "Fixed use every 10 seconds:"
-    12: While running, it takes distilled water from its input hatches every 20 ticks and sends it through the supply hatches at the docking ports to connected §bPhotovoltaic Sail Controllers§r
-    13: Every 20 ticks each hatch supplies §b8 mB§r. The GUI can set 0–1000 mB, and 0 stops the supply.
-    14: The supply shares the distilled water with the recipe, so the hatches may get nothing when it runs short
   stellar_forge:
-    2: Energy hatches do not limit the recipe tier, and continuous running pays off
+    2: Energy hatches do not limit the recipe tier
     3: From the second recipe in a row, the duration is reduced by 50%
-    4: "A power shortage while running causes a massive "
     5: With the Magic Module installed, it can run the mana recipes of generating flowers
-    6: Continuous running raises the mana output on a logarithmic scale
-    7: Mana recipes are not overclocked
-    8: Mana that does not fit into its storage is lost
-  story:
-    absolute_baryonic_perfection_purification_unit:
-      2: By correctly identifying the required Quark Release Catalysts, the device will activate the catalysts and stabilize off-kilter particles
-    advanced_assembly_line:
-      2: The whole GTO company sprang into action, and experts from every field gathered together
-      3: The mechanical team built the frame, the electronics team laid the circuits and the logistics team handled the delivery, each showing their skills
-      4: "Their efforts paid off: despite many limitations, the new model is several times as efficient as its predecessors"
-    advanced_integrated_ore_processor:
-      2: Quantum-level parallel processing architecture, handles 9223372036854775807 recipe threads simultaneously
-      4: Crushing, washing, centrifuging, macerating — all in one magical experience
-    advanced_mass_fabricator:
-      1: Creative power within a blood-red shell, making the mass-energy equation routine on the production line
-      3: "Efficiency breaks through the critical point: the output finally exceeds the energy consumption"
-      5: The vibranium casing pulses with a deep crimson glow during operation, like a beating heart
-      6: Industrial realization of mass-energy conversion
-    advanced_sps_crafting:
-      1: A miracle of transdimensional synthesis within pure white SPS casings
-      6: Ultimate form of supercritical synthesis, breaking dimensional limits in material creation
-    algae_farm:
-      1: As one of the most primitive kinds of plants, algae often go unnoticed
-      3: GTO Group tried electroshock therapy, but unfortunately it didn't work as hoped
-      4: For now we still rely on the traditional method and wait patiently for growth, though propagating from existing algae seems much easier
-    atmosphere_collector_room:
-      1: The atmosphere juicer, specialized in collecting planetary breath
-    atomizing_condenser:
-      1: An employee of GTO Group was waiting in front of the alloy blast smelter for the molten alloy to be ready
-    bedrock_drilling_rig:
-      4: "Chairman's stern warning: This is a dangerous game with the universe's fundamental laws"
-    bioengineering_module:
-      4: "The chief engineer excitedly declares: We are standing on the threshold of unraveling life's mysteries"
-    blaze_blast_furnace:
-      1: A new employee transferred from Tinkers' Construct seems particularly fond of blazes, keeping a blaze spawner in the company's electric blast furnace array
-    chemical_complex:
-      2: Command center of molecular engineering, where billions of nano swarms perform chemical symphonies
-      3: Nano swarms conduct atomic dances like microscopic orchestras
-      4: From simple combinations to complex polymerizations, chemical reactions were never so elegant and precise
-      5: Nano swarms emit an ethereal blue glow during operation, like microscopic nebulae
-    circuit_assembly_line:
-      2: Transparent laminated glass reveals the orderly precision assembly by the robots inside, and working together doubles their efficiency
-    clarifier_purification_unit:
-      2: Primary water treatment by rapid sand filtration removes 85% of the bacteria and almost all turbidity (suspended particles and colloids such as silt, fine sand, fine organic matter, inorganic matter and plankton)
-    cold_ice_freezer:
-      3: The high thermal conductivity of tungsten steel pipes creates a vortex circulation, freezing 64 samples in one rotation
-    component_assembly_line:
-      1: Culmination of years of effort by GTO Universe GregTech, a milestone in industrial automation
-    compound_distillation_tower:
-      2: The darkness of crude oil cracks into fragments of light here
-      3: Writing tender love letters of the molecular world with rigid geometric lines
-      5: The latest masterpiece of GregTech's chemical design department
-    compound_extreme_cooling_unit:
-      2: The quantum refrigeration matrix works in concert, instantly absorbing massive thermal energy
-    cracker_hub:
-      2: Six reaction columns work in harmony, achieving precise cracking and recombination of complex molecules
-    crystal_builder:
-      1: The dream factory of the Braggs, father and son, weaving perfect crystal lattices at the atomic level
-    culturing_tank:
-      1: GregTech set its sights on the alien algae of Tau Ceti
-      2: The AFMS-05 incubator is tailor-made for cultivating biological cell materials
-    decay_accelerator:
-      1: Uranium-238 has a half-life of 4468000000 years, and lab scientists clearly don't have that much time
-    digestion_tank:
-      2: "As they say: slow simmering and thorough chewing aid digestion — dissolution and precipitation turned out to purify the waste"
-      3: Employee C-936 was "rewarded" with a fine of 500 technician coins and one day of re-education
-    digital_miner:
-      2: "DD-1672 miner: low energy consumption, stable efficiency, maintenance-free"
-    dimensional_focus_engraving_array:
-      2: During operation, six light beams weave patterns of light on the central sphere like divine fingers
-    dissolution_core:
-      5: Solutions shine in the reactor like liquid rainbows, performing the beauty of the balance between dissolution and precipitation
-    dissolving_tank:
-      1: "GTO was never a company of crude methods: it also needs many highly skilled technicians"
-      2: For pharmacists, ordinary stirring damages the drugs, and only precisely proportioned dissolution keeps them stable
-      3: Of course, these pharmacists dislike titration! Who wants to count drops all day anyway?
-    drone_control_center:
-      3: From repairing faults to clearing ash from muffler hatches, drones now handle the routine work once done by hand
-    electroplating_bath:
-      1: After mastering the technology to extract and separate platinum group metals from ores,
-      2: GTO Group's engineers began trying to mix this material with that
-      3: At first they just mixed them in an alloy blast smelter
-      4: But how could the rhodium-§6§lplated§r palladium ingots they wanted ever come out of that?
-    element_copying:
-      3: A breakthrough in matter reconstruction by GTO Universe Group, defying the conservation of elements
-    energy_injector:
-      2: GTO Group proudly introduces the §6SCL-1000 large energy injector
-      4: Charges items and can also use electricity to repair their durability
-    extreme_electric_furnace:
-      2: From ore smelting to alloy preparation, electrical-thermal conversion efficiency exceeds 99.9%
-      4: Only the subtle sounds of melting materials witness the transformation
-    fishing_farm:
-      2: The AFFL-200 intelligent large fishing ground is a regular on the show A Bite of GregTech
-      3: Its powerful §eintelligent breeding system§r brings great productivity
-      4: Meets the §aseafood needs§r of all employees of the branch office
-    fission_reactor:
-      2: No one is sure whether it infringes intellectual property, but it does work well
-    flocculation_purification_unit:
-      1: The third step of water purification uses a flocculant (in this case, polyaluminium chloride) to remove microscopic contaminants
-      2: such as dust, microplastics and other pollutants, by making the particles suspended in the solution gather into larger clumps for further filtering
-    gemini_containment_system:
-      3: Industrial application of the Pauli exclusion principle, ensuring every package is flawless
-      4: Like the perfect balance of positive and negative charges in the cosmos
-    giant_electrochemical_workstation:
-      6: For Electroplating Bath recipes, the half-reactions of the anode and the cathode must match in input hatches of the same color or in the same slot of an ME Pattern Buffer
-      7: Ion membranes are still provided by Ion Membrane Hatches
-    giant_flotation_tank:
-      5: The foam layer is like a liquid galaxy, shimmering with the brilliance of mineral separation
-      6: "Safety first, keep the alarm bells ringing: always follow the operating procedures"
-    giant_sintering_furnace:
-      4: The higher the coil temperature, the faster it runs
-      5: "Duration Multiplier: log(900) / log(coil temperature)"
-    gravity_bending_device:
-      5: Space slightly distorts during operation, and light shows gravitational lensing around the device
-      6: Moving in the strong gravitational field feels like traveling through spacetime
-    hand_of_arachne:
-      1: Ancient Rome's goddess of weaving
-    heat_exchanger:
-      2: Tungsten steel pipes bring hot fluid and coolant into close contact, making the heat transfer incredibly efficient
-      3: After countless trials it worked, and the machine even produces precious high-grade steam as a bonus
-      4: Now heat never goes to waste, which solves an old problem and brings new gains
-    high_energy_laser_lathe:
-      1: Photon engraving master, reshaping material geometry with laser blades
-      2: Photons dance in the transparent workshop, carving perfect components with nanometer precision
-      3: From metal to diamond, there is nothing the laser cannot carve and no material it cannot work
-      4: Laser paths weave precise patterns on material surfaces like a tapestry of light
-      5: Projects dazzling holograms during operation, like a visual symphony of future factories
-      6: Through the transparent casing, witness the magical moments of photon carving firsthand
-    holy_separator:
-      4: Emits a solemn low-frequency hum, like a chanted hymn of separation
-    industrial_flotation_cell:
-      1: As a general purification process, the Isa U-276 ore separator has become quite mature
-      2: Because of the pine oil used in flotation, the workshop always smells of medicated oil
-      3: Be that as it may, working here does mean fewer mosquito bites
-      4: "Note: Safety first, keep the alarm bells ringing!"
-    infinity_fluid_drilling_rig:
-      4: Now the company's pipes have been flowing non-stop — way better than Minecraft's infinite water!
-    integrated_assembler:
-      1: The essence of GTO Universe Group's spacetime engineering, breaking the dimensional limits of assembly
-      2: Suprachronal assembly units linearly arranged like cross-dimensional conveyor belts
-      5: "\"Make the complex simple, make the impossible routine\" — GTO's design philosophy"
-    integrated_vapor_deposition_system:
-      1: Atomic-level coating sanctuary, where materials perform a dance of rebirth in the gaseous state
-    kerr_newman_homogenizer:
-      6: Homogenization reaches perfect cosmic-level standards
-    kuangbiao_giant_nuclear_fusion_reactor:
-      2: Plasma confined by magnetic fields spins at the speed of light, recreating the energy density of cosmic creation
-      4: At over 100000000 °C, the reactor core is humanity's closest creation to a star
-    large_block_conversion_room:
-      2: Watching common items turn into rare materials inside, the colleagues were amazed
-    large_culturing_tank:
-      1: To meet the ever-growing demand for biological materials,
-      2: the ABFL-411 large incubator was developed
-      3: It features larger culture tanks and a more advanced cultivation management system
-      4: It greatly improves the production efficiency without taking up much more space
-    large_space_station:
-      1: GTO Universe Group's space station has been successfully operating for many years
-    large_steam_circuit_assembler:
-      2: With only steam power and mechanical transmission, it still multiplies the output of circuits
-      3: Perhaps magic? There's no other reasonable explanation.
-    large_steam_solar_boiler:
-      2: But ancient methods can't make high-tech solar panels, so we just lay them out flat to get by
-      3: It's free anyway, so no one complains about it
-    lava_furnace:
-      1: Rocks in, lava out — the brutally simple art of geothermal conversion
-    magic_module:
-      2: They turned their gaze to the neighboring nano swarms, attempting to transform magic through material means
-      3: After countless experiments, the nano swarms finally learned to manipulate the flow of magical energy at the molecular level
-    magnetic_confinement_dimensionality_shock_device:
-      6: Ultimate solution for energetic plasma processing, creating order from chaos
-    magnetic_energy_reaction_furnace:
-      4: Gives off a scent of ozone, fresh yet dangerous like the air after a thunderstorm
-    mantle_crusher:
-      1: This machine harnesses the crushing force of Pelara’s mantle
-      4: "Rock Crusher mode: needs the matching fluid in an input hatch"
-    mass_generator:
-      1: Physics has recently become popular at GTO Universe Group, and many employees idolize Einstein
-      2: This machine, an excellent course assignment, represents a beginner's practice in mass-energy conversion
-      3: Although it takes more energy than its output is worth, its scientific value is irreplaceable
-    matter_fabricator:
-      1: A revolutionary breakthrough of GTO's R&D department, converting waste into universal UU matter
-      4: Although energy-intensive, it offers significant efficiency advantages over traditional manufacturing
-    mega_brewer:
-      3: From wort to amber nectar, brewing by the ten thousand tons was never so precise and elegant
-    mega_vacuum_drying_furnace:
-      3: Magnificent transformation from foam to powder, the vacuum ensures zero oxidation and zero contamination
-      5: Emits a low hum during operation, like an industrial symphony performed in a vacuum
-    mega_wiremill:
-      2: Perfect conductors born under ten thousand tons of pressure
-      3: Forger of industrial veins — transforming metal into energy pathways
-    molecular_oscillation_dehydrator:
-      5: Faint sophon flickering, as if sending signals to Alpha Centauri
-    molecular_transformer:
-      2: Completely transforms the properties of matter by controlling the breaking and forming of chemical bonds
-      3: Emits faint blue Cherenkov radiation, indicating intense changes at the molecular level
-      4: "The transformation is irreversible: check the input and output to avoid losing precious materials"
-      5: Pinnacle of material alchemy, redefining the boundaries of materials science
-    molten_core:
-      3: Superconducting coils generate magnetic fields strong enough to melt spacetime, containing thermonuclear reactions
-      6: In plasma mode, temperatures can exceed those on the surface of Lumen
-    nanites_integrated_processing_center:
-      1: A revolution of nano swarm technology, making traditional chemical production lines obsolete
-      5: Zero waste, zero pollution, zero error — the ultimate answer to perfect manufacturing
-      6: Integration of industrial production and nano swarms
-    nano_phagocytosis_plant:
-      1: Matter terminator, a phagocytosis storm of nano swarms
-      3: No material can withstand the collective phagocytosis of nano swarms
-      6: "Do not input valuables: nano swarms don't distinguish between targets and trash"
-    nanoswarm_circuit_assembly_factory:
-      3: Nano swarm factory — there is no roar of furnaces here
-    neutron_activator:
-      1: An employee observed that neutrons of a specific kinetic energy can activate atomic nuclei
-      3: The chairman heard of it and personally approved the development
-      4: It now processes nuclear recipes at nearly the speed of light and has become a key technology of material activation
-    neutron_forging_anvil:
-      1: As if hearing the heartbeat of a neutron star
-      4: From metal forging to powder compaction, all things take form under a pressure of a trillion pascals
-      5: Ultra-high-pressure operations must strictly follow procedures
-    neutron_vortex:
-      3: Superfluid neutron streams spin at nearly the speed of light, tearing transient micro-wormholes into the fabric of spacetime
-      4: Atomic nuclei are forcibly excited in the neutron vortex, producing reactions impossible under normal physics
-      5: Real-time quantum monitoring keeps the vortex stable, preventing neutron escape and dimensional erosion
-    neutronium_wire_cutting:
-      3: It slices through neutron star matter with ease and cuts through materials from Pelara like butter
-      6: From now on, cutting is as precise as a beam of light
-    nyarlathoteps_tentacle:
-      3: GTO Universe Group's ultimate creation — manufacturing beyond manufacturing
-      4: No mechanical movement required
-    ore_extraction_module:
-      1: Nano swarms precisely separate every element in ores, achieving molecular-level extraction
-      2: "The chairman praised them: like countless tiny miners working in sync, elegant and efficient"
-    ozonation_purification_unit:
-      1: The second step of water purification is ozonation, which injects large amounts of small bubbles
-      2: of highly reactive ozone gas into the water. This removes trace element contaminants such as
-      3: sulfur, iron and manganese by producing insoluble oxides, which are then filtered out
-    particle_stream_matrix_filling_machine:
-      2: Particle streams precisely injected into containers under magnetic guidance, zero loss and zero contamination
-      7: Enable safe storage of even the most unstable substances
-    pcb_factory:
-      1: Nano swarms weave circuits at quantum level, each atom a precisely placed node
-      4: Real-time quantum inspection ensures every PCB meets absolute zero-defect standards
-    petrochemical_plant:
-      4: Cracking, reforming, fractionation — three movements of the petrochemical industry playing in harmony
-    photovoltaic_plant:
-      1: Solar photovoltaic power generation is one of the company's research directions
-      2: The technology of the %s photovoltaic plant was first tested by employees
-      4: Technicians accidentally discovered it can efficiently collect mana
-      5: The improved %s is widely used in another capacity
-    photovoltaic_sail:
-      1: The solar wings of the Explorer Space Station were adapted from the technology of the %s photovoltaic plant
-      3: The cost is constant heating, so the sails depend on distilled water supplied by the space station for cooling
-    plasma_condenser:
-      1: GTO engineers made a major breakthrough in plasma control, solving long-standing stability issues
-      2: By generating extreme cryogenic fields, they condensed high-temperature plasma into a manageable liquid
-    polymer_twisting_module:
-      2: Nano swarms precisely rearrange molecular chains to create unprecedented new materials
-      3: "Materials scientists praise it: the dream of freely editing matter at the molecular level comes true for the first time"
-    polymerization_reactor:
-      2: Behold this stainless steel tank — it possesses the power to forge atomic bonds
-      3: GTO's beloved PE, PTFE, PBI and PEEK are born right here
-    processing_plant:
-      1: During an inspection, the chairman saw employees frantically switching machines and had the idea of integrating them
-      2: Over thirty small processing machines were ingeniously combined into a streamlined automated production system
-      3: It completes many kinds of processing without manual switching, multiplying the production efficiency
-    rare_earth_centrifugal:
-      2: Though its efficiency is limited, it lays an important foundation for the rare earth industry
-    road_of_heaven:
-      4: Stronger than diamond, the carbon nanotube cable reaches a stationary orbit above Pelara’s equator
-      5: Plasma-propelled drones travel at sub-light speed through asteroid belts, collecting rare minerals
-      6: Carry the civilization of Pelara to every corner of the Lumen System
-    sintering_furnace:
-      1: As this is the core equipment of ceramic production,
-      2: GTO Group's designers worked countless days and nights on this sintering furnace
-      3: The HCS-41 sintering furnace has a perfect yield
-      4: The high-quality ceramics produced will become the solid foundation of the industrial empire
-    slaughterhouse:
-      1: As a top automation corporation, one of GTO's mottos is to automate everything possible
-      2: Unfortunately, Mojang's code doesn't allow this, often causing shortages of Wither Skeleton Skulls
-      3: Worse, last year a faulty Wither cage let Withers escape, causing massive damage to the facility
-      4: "Thus this automated slaughterhouse emerged as a hacker: it successfully bypasses the game's player checks"
-    smart_siftering_hub:
-      1: Smart Sifting Hub, the future of mineral processing
-      2: Integrates multiple sifting technologies for efficient and precise mineral separation
-      3: Intelligent revolution in material sifting
-    space_elevator:
-      1: GTO engineers looked at the stars for decades, finally turning the celestial ladder into reality
-      2: This tower rises through the clouds, linking the surface of Pelara to space with carbon nanotube cables
-      4: Now mining drones ascend along the elevator, bringing back minerals from the depths of space
-      5: Humankind finally takes the first step to conquer the stars, with GTO witnessing this historic moment
-    space_station:
-      1: Welcome to GTO Universe Group's Space Station
-      2: You may have noticed that in outer space, most machines cannot function properly due to weightlessness, low pressure, strong radiation, and other reasons
-      6: We wish you pleasant work in space!
-    sps_crafting:
-      1: GTO Universe Group's quantum mechanics department has only a few members, yet contributes crucial scientific achievements
-      2: The G3.1-15 prototype is just a machine the size of a matchbox, even ridiculed by the construction department
-      4: Through the glass, faint flickers inside seem to reveal the gaze of Schrödinger's cat
-    star_ultimate_material_forge_factory:
-      5: Industrial production enters the realm of the gods of creation
-    super_blast_smelter:
-      2: The plasma coils run hotter than the core of Pelara
-    superconducting_magnetic_presser:
-      5: "\"With this arm, I'll shoot through the future\""
-    swarm_core:
-      1: Breeding sanctuary of nano swarms, birth cradle of trillions of intelligent units
-    thermo_press:
-      1: A machine developed to bond metals, ceramics, plastics, and adhesives together
-    three_dimensional_printer:
-      1: Employee A317 had a Taylor Swift disc in their collection, but their child carved it into the shape of a motor and threw it into the printer
-      2: "Surprisingly, it actually printed a finished product: perhaps this child is truly gifted"
-      4: The company sent A317 the full set of albums as a commendation, but that couldn't save the child from a spanking
-    void_fluid_drill:
-      1: The Void Fluid Drill is another masterpiece of GregTech in the void field
-    water_purification_plant:
-      3: To this end, the Group's engineers designed a complete purification process, with the plant coordinating timing and power while eight purification stages work in succession
-    wood_distillation:
-      1: An industrial model of green chemistry, transforming wood fibers into myriad chemical materials
-      6: Sustainable chemistry
   super_molecular_assembler:
     2: Put crafting patterns into its ME Crafting Pattern Hatches
     3: Each run handles all recipes and all input items at once
     4: The products go straight into the ME network, without an output bus
     5: Each crafted item takes 1 EU
   supercomputing:
-    3: The inside must be filled completely. Empty components of the matching tier can fill it.
-    4: Tiers
-    5: Items in the controller set the tier
-    6: The blocks of the structure must match the tier
-    7: Computation
-    8: Maximum output = sum of the computation of all components × correction factor
-    9: At tiers 2 and 3, the correction factor falls over time
-    10: Every 10 ticks it falls by (factor - 0.4)² / 50 × 0.8 / ln(factor + 60), but not below 0.8
-    11: Cooling with Thermal Conductors
-    12: Thermal conductors in the Thermal Conductor Hatch raise the correction factor
-    13: "Highest Factor: 4 at tier 2, 16 at tier 3"
-    14: Thermal conductors are spent after use
-    15: "MFPC: block 0.18, ingot 0.02, nugget 0.0022"
-    16: "Cascade-MFPC: block 0.54, ingot 0.06, nugget 0.0066"
-    29: Supracausal Mainframe
-    17:
-    18: Tiers and Components
-    19: "Tier 1: components of the HPCA series"
-    20: "Slot: nothing"
-    21: "Structure: Tungsten Borosilicate Glass, Computer Casing, Computer Heat Vent"
+    3: Fill the inside completely. Empty components can fill the gaps.
+    6: Casings, glass, vents and components must be of the same tier
+    9: At tiers 2 and 3, the output falls over time. Thermal conductors in the Thermal Conductor Hatch raise it again.
     22: "Coolant: PCB Coolant"
-    23: "Tier 2: components of the NICH series"
-    24: "Slot: "
-    25: Bioware Mainframe
-    26: "Structure: Amprosium Borosilicate Glass, Biocomputer Casing, Phase Change Biocomputer Cooling Vents"
-    27: "Coolant: Liquid Helium (leaves as Helium)"
-    28: "Tier 3: components of the GWCA series"
-    30: "Structure: Taranium Borosilicate Glass, Graviton Computer Casing, Anti Entropy Computer Condensation Matrix"
-    31: Can bridge computation across dimensions
+    31: Tier 3 bridges computation across dimensions
   swarm_core:
     1: Runs Nano Forge recipes of any tier
     2: Always runs at 20x speed
@@ -1058,83 +441,36 @@ gtoceum_tooltips:
   thermal_power_pump:
     2: Turns steam into the same amount of water
   thermodynamic_analysis_platform_machine:
-    1: A former employee of Thermal Expansion says that the company worked on machinery, materials, equipment and many other things, but spent very little on thermodynamics
-    2: (Besides, Thermal Expansion seems to have been digging into thaumaturgy in recent years, with little progress)
-    5: The machine has two closed thermodynamic systems, the §blow-temperature system§r and the §chigh-temperature system§r
-    6: When the two systems are in thermal equilibrium (at most 10 K apart), the analysis starts
-    7: The analysis takes 30 seconds. During this time, the Heat Hatches can heat both systems to change the difference.
+    5: It has two closed systems, a §bcold§r and a §chot§r one
+    6: When they are at most 10 K apart, an analysis of 30 seconds starts
     8: The greater the temperature difference at the end, the more research points it gives
-    9: Thermodynamic research points = temperature difference / 250 K
     11: During the analysis, the platform uses §f122880 EU/t§r
+  tree_growth_simulator:
+    1: Needs a GregTech axe or chainsaw. Sneak-right-click the controller to put it in.
+    2: A faster tool material and a higher harvest level make it faster
+    3: A chainsaw and each level of Fortune add more products
   turbine_high_speed:
     2: High-speed mode raises the speed further, multiplied with the modules
   vault:
-    1: Can store large amounts of resources
     2: Connect a Vault Hatch to an ME network to use what is stored
     3: The number and the tier of the Hermetic Casings set the capacity
     4: "Size: 3x3x3 to 15x15x15"
   vault_hatch:
     1: Connects a vault to an ME network
     2: Each vault uses one hatch
-    3:
-    4:
   void_fluid_drilling_rig:
     1: Put Dimension Data into an input bus to choose the dimension
     2: Needs at least ZPM voltage and 122880 EU/t
-    4:
     5: The Programmed Circuit selects the fluid by its number
   water_purification_plant:
-    1: The central control of the water purification system
-    2: Links purification units, keeps their cycles in step and powers them
-    3: Links
-    4: Links the purification units within §e32§r blocks on its own
-    5: The GUI of the controller shows the range
-    6: Powers the linked units
-    7: Energy Use = input water (mB) × 2^(grade - 2) EU/t
-    8: Cycle
+    2: Links the purification units within §e32§r blocks, keeps their cycles in step and powers them
     9: Each cycle takes 120 seconds
-    10: 1 parallel of a unit = 1000 mB of water per cycle
-    11: All units run in the same cycle. Purified water = 90% of the input water.
     12: If the recipe fails in one of the first three steps, 90% of the input water comes back. Later steps give nothing back.
   wireless_dimension_repeater:
     1: Shows the energy that the connected ME network stores and moves
     2: Right-click the controller with an empty hand to open the energy screen
-    3:
-    4:
-    5:
-    6:
-    7:
   wireless_energy_substation:
     1: Stores energy for the ME network it is connected to. The energy hatches and interfaces on this network use it.
     2: "Size: width 3–11 (odd), depth 3–11, height 3–20"
-    3: Units with different effects can fill the space inside
     4: No unit may have a higher tier than the glass
     5: Supplied voltage = highest tier of its working ordinary units + 1, up to MAX
-    6: "Drawing: devices with a voltage up to the supplied voltage, from the lowest tier that is high enough"
-    7: "Storing: any voltage, into the highest tier first, limited by the input throughput"
-    8: Drawing at another voltage converts by power, for example 4 A HV = 1 A EV
-    9: From UHV on, super storage and transfer units multiply the capacity and the throughput
-    10: Storage arrays on one network with the same supplied voltage form one tier, with their capacity, stored energy and throughput added up
-    11:
-  satellite_control_center:
-    1: Launches a satellite to bring back planet data
-    2:
-    3: Returns the rocket and a Planet Data Chip after the launch
-  photovoltaic_sail:
-    1: Only works in an orbit
-    2: The solar power of the orbit sets the power output. Day, night and weather do not matter.
-    3: "Distilled Water Used: output (EU/t) / 1280 mB/t"
-    4:
-    5: The controller must face sideways, and nothing may be above the sails
-    6: Mana Production
-    7: With 64 Daybloom Motifs in the input bus, the machine fills the Mana Pool two blocks below the controller instead of making EU
-  photovoltaic_plant:
-    1: The dimension and the weather set the power output
-    2: Does not work in an orbit. Use an Explorer Space Station Photovoltaic Sail Controller there.
-    3: Mana Production
-    4: With 64 Daybloom Motifs in the input bus, the machine fills the Mana Pool two blocks below the controller instead of making EU
-  space_elevator_engineering_data_module:
-    1: Collects operating data of the other modules of the Space Elevator
-    2: The research points go into the Sample Crystal in the Interstellar Engineering Sampling Holder
-    3: At voltage tier n of the Space Elevator, the runs needed for each collection are multiplied by 4 / (3 + n)
-    4: Doubles the research points when connected to a space station

@@ -672,14 +672,10 @@ gtoceum_core:
       overheated: 过热
     tooltip:
       loss: 发电乘数：1 / 能量损耗。无冷却剂时，损耗为 %s。
-      coolant: "%s：损耗 %s，至多 %s mB/t"
-      coolant_return: "%s：损耗 %s，至多 %s mB/t，返还%s"
-      plasma: "%s：乘数再变为 %s 倍，峰值效率 %s，每周期每 %sx 乘数消耗 1 mB"
-      matched: 与燃料匹配的等离子体使乘数再变为 %s 倍，峰值效率 %s，每周期每 %sx 乘数消耗 1 mB
-      matched_plasmas: 依次对应 UEV、UXV、OpV、MAX 燃料：%s
+      coolants: 冷却剂（由弱到强）：%s
+      plasmas: 等离子体（由弱到强）：%s
+      matched_plasmas: UEV、UXV、OpV、MAX 燃料依次对应的等离子体：%s
       heat: 堆芯在运行中升温，热量在 %s 至 %s 时效率最佳，最高效率为 %s
-      cap: 乘数受输出仓与界面中的上限限制。功率越低，冷却剂消耗越少。
-      safe: 过热只会降低效率
   jei:
     drone: 最低无人机等级：%s
     power_module_tier: 动力模块等级：%s
@@ -825,7 +821,6 @@ gtoceum_core:
     up: 上
     down: 下
     required: 光束 %s–%s nm，强度至少 %s
-  biooscillation.button.set.electrical.stimulation.desc: 通过界面调整电刺激强度，范围为0%%至100%%；每次完整的电刺激过程持续%s秒
   flotation:
     repeat: 多线程重复配方：%s
   galaxy:
@@ -962,7 +957,6 @@ gtoceum_core:
         0: 玻璃等级限制了内部机器等级
         1: 并行数由内部机器数量决定
     processing_plant:
-      parallel_per_tier_formula: 公式：%s × 等级
       parallel_per_tier_tooltip: 自 ULV 起，电压等级每高 1 级，并行数增加 %s
     duration_multiplier:
       tooltip: 耗时：%s%%
@@ -975,12 +969,6 @@ gtoceum_core:
       duration_multiplier: 耗时乘数
     neutron_activator:
       efficiency: 动能消耗乘数：%sx
-    wireless_data_receiver_hatch:
-      tooltip:
-        0: 手持闪存右击无线光学数据源仓和无线光学数据靶仓，将两者绑定
-    wireless_data_transmitter_hatch:
-      tooltip:
-        0: 手持闪存右击无线光学数据源仓和无线光学数据靶仓，将两者绑定
     recipe:
       run: "运行%s配方时: "
     conversion_rate: §b转换比例：§f%s mB/EU
@@ -992,8 +980,13 @@ gtoceum_core:
     accepted_fluid: §e接受流体：§f%s
     programmablec_hatch:
       extra_tooltip:
-        2: §6虚拟物品槽：§f1
-        1: 可独立指定仓室的配方类型，覆盖机器的默认设置
+        1: 在可同时运行多个配方的机器上，可用螺丝刀单独指定配方类型
+    giant_sintering_array:
+      tooltip: §7耗时乘数：log(900) / log(线圈温度)
+    mantle_crusher:
+      tooltip: §7碎岩机模式下，需要在输入仓中放入对应流体
+    giant_electrochemical_workstation:
+      tooltip: §7运行电镀池配方时，两侧的半反应须在同色输入仓或 ME 样板总成的同一格中
   multiblock:
     me_energy_substation:
       extension:
@@ -1278,10 +1271,6 @@ item:
     wireless_facility_terminal: 无线 ME 设施管理终端
     zpm_4a_wireless_energy_receive_cover: ZPM 4A ME 能源接收器
     zpm_wireless_energy_receive_cover: ZPM 1A ME 能源接收器
-    hui_circuit_1:
-      tooltip: §793015 TFLOPS
-    hui_circuit_4:
-      tooltip: §7第 56 个梅森素数
     coolant_cell_10k: 10k冷却单元
     coolant_cell_30k: 30k冷却单元
     coolant_cell_60k: 60k冷却单元

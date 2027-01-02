@@ -7,11 +7,25 @@ The quest book has [four groups](../../pack/config/ftbquests/quests/chapter_grou
 | Technology | `A00000` | Tech I to XV | 442 |
 | Magic | `B00000` | Magic I to XV | 432 |
 | Natural History | `E00000` | Mineralogy | 455 |
-| Miscellaneous | `F00000` | GregTech | 7 |
+| Miscellaneous | `F00000` | GregTech, Machine Catalog, Circuit Catalog | 7, 367 and 72 |
 
 ## Miscellaneous
 
 The [GregTech chapter](../../pack/config/ftbquests/quests/chapters/gregtech.json5) links six personal equipment advancements to the first team research unlock. The advancements grant the equipment. Repeating a quest or joining a party cannot claim a second copy through the chapter.
+
+### Catalogs
+
+The [Machine Catalog](../../pack/config/ftbquests/quests/chapters/machines.json5) has 352 pages on core's machines and the [Circuit Catalog](../../pack/config/ftbquests/quests/chapters/circuits.json5) 58 on the circuits of GregTech and core. Each page tells a story and has the details of its machine or circuit. The [tooltips](../core/machines.md#tooltips) only have brief tips, and their last line names the catalog.
+
+- **Reading:** All pages are open from the start. A page checks off when the team has had the item. It needs no other quest, gives no reward and never takes the item.
+- **Families:** Items that differ in little but their tier, such as all Laser Hatches, share a page. Its [Smart Filter](../../scripts/port/catalogs.py) reads the tag `#gtoceum_core:catalog/<family>`. The tags `catalog/machines` and `catalog/circuits` hold everything that has a page.
+- **Scope:** Every multiblock of core has a page, and so does every other machine of core that has more to tell than a tooltip. GregTech's own machines, creative machines and machines without a recipe are left out. The five multiblocks that [cannot do anything yet](../core/machines.md#machines-without-a-use) keep a page, but it is optional.
+
+[`catalogs.py`](../../scripts/port/catalogs.py) writes both chapters and the tags. To add a machine:
+
+1. Put its ID at the end of a section in `MACHINES`, or add it to one of the `FAMILIES`. An ID in the middle would move the texts of all later pages to other machines.
+2. Write its texts in English and Chinese under the [ID](#ids) of the page. Texts based on GTOCore's tooltips go into `localization/gto/`, your own into `localization/mit/`. A page can have [a part in each](../../localization/README.md#format).
+3. Run `.\dev.ps1 port-lang`, then `packwiz refresh` in `pack/` and `.\dev.ps1 check-tools`. The [catalog checks](../../scripts/tests/test_catalogs.py) find multiblocks without a page and pages that have no tip besides their story.
 
 ## Technology and magic
 
@@ -94,9 +108,13 @@ Eighteen tech quests, from the first flint axe to the last one of Tech XV, and o
 4. By the evening the land was back from the Mirror and the ore from Accounting. Grass and sky came back yellow, so the design department painted them. Factories had never been in the backup. The network went down and shut F-273 in.
 5. The player is the first employee on site and works through the recovery plan, from one flint axe to one block of bedrock. Their first ME network lets F-273 go home. From Tech IV on, F-273 writes down what they find out. The quest for the rig in Tech XII tells the rest.
 
-Two voices tell it, and each text ends with its sender. The Recovery Department of GregTech™ writes memos without contractions. F-273 writes short notes with them. Keep new texts in line with these rules:
+Two voices tell it, and each text ends with its sender. The Recovery Department of GregTech™ writes memos without contractions. F-273 writes short notes with them.
 
-- A clue may be unclear or misleading, but nothing in a story later turns out to be false.
+The [catalogs](#catalogs) have a third voice. The Marketing Department of GregTech™ prints them and signs only the first page of each. Its pages are jokes about the machines and add nothing to the events above, and they do not give away how Pelara broke.
+
+Keep new texts in line with these rules:
+
+- A clue may be unclear or misleading, but nothing in a story later turns out to be false. A catalog page says who makes a claim that is too good to be true, such as the label or the chairman.
 - The story does not depend on Stellaris or its worlds.
 
 ## Natural History
@@ -124,7 +142,7 @@ Quartz, Nether Quartz and Certus Quartz have independent entries. Ordinary and c
 
 ## Editing texts
 
-Titles and descriptions are in `localization/mit/<language>/quests/`, with one file per chapter and [short quest IDs as keys](../../localization/README.md#format). Run `.\dev.ps1 port-lang` after editing them. It writes the files in `pack/config/ftbquests/quests/lang/`. Copy texts typed in FTB's own editor into the YAML, because the next run overwrites those files.
+Titles and descriptions are in `localization/mit/<language>/quests/`, with one file per chapter and [short quest IDs as keys](../../localization/README.md#format). What the [catalogs](#catalogs) take from GTOCore's tooltips is in files of the same names in `localization/gto/<language>/quests/`. Run `.\dev.ps1 port-lang` after editing them. It writes the files in `pack/config/ftbquests/quests/lang/`. Copy texts typed in FTB's own editor into the YAML, because the next run overwrites those files.
 
 ## Authoring tasks
 
@@ -146,9 +164,9 @@ Every chapter group, chapter, quest, task and reward has its own ID of ten zeros
 | Digit | Meaning | Values |
 | --- | --- | --- |
 | 1 | Line | `A` Technology, `B` Magic, `E` Natural History, `F` Miscellaneous |
-| 2 | Chapter in the line | `0` for a group, `1` to `F` for chapters. Mineralogy uses `E1`, GregTech uses `F1` |
+| 2 | Chapter in the line | `0` for a group, `1` to `F` for chapters. Mineralogy uses `E1`, GregTech `F1`, the Machine Catalog `F2` and the Circuit Catalog `F3` |
 | 3 | Type | `0` group or chapter, `1` quest, `2` task, `3` reward |
-| 4 to 6 | Number | Hexadecimal, from `001`. Groups and chapters use `000`. In Mineralogy the first digit selects the case. In cases 1 to E the bundle badge uses slot 00 and the shulker box badge uses 80. Each badge is followed by its samples. Case 0 is the field guide. |
+| 4 to 6 | Number | Hexadecimal, from `001`. Groups and chapters use `000`. In Mineralogy the first digit selects the case. In cases 1 to E the bundle badge uses slot 00 and the shulker box badge uses 80. Each badge is followed by its samples. Case 0 is the field guide. In the catalogs the first digit is the section, and the other two are `00` for its heading or the place of a page. In the Circuit Catalog, these two are the row and the voltage tier. |
 
 Use a letter from `A` to `F` for a new line too. YAML tools take an ID like `1E1001` for a number.
 
@@ -168,6 +186,7 @@ When a player claims an item reward during death, FTB still checks eligibility, 
 
 ## Checks
 
+- Run `.\dev.ps1 check-tools` to compare the catalogs and Mineralogy with their sources and to find missing texts and wrong IDs.
 - Run `.\dev.ps1 verify-pack --reuse gto_recipes` to check the GregTech links, the Mineralogy filters and groups, the items and both translations of the tech and magic chapters, task registration, JSON5 and network serialization, timers, missing mods and research ownership.
 - Run `.\dev.ps1 verify-logins --1080p` to exercise two independent teams, a gated exchange, JEI lookup, changes in membership and one-time reward delivery through both respawn modes.
 - Run `.\dev.ps1 verify-space --reuse --restore-backup` to reopen the saved timers and pending items on disk and in a scheduled FTB archive.

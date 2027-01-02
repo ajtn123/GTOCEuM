@@ -700,7 +700,6 @@ class ChemistryIntegrationTests(unittest.TestCase):
             body = (f'    public static final MachineEntry<MultiblockMachineDefinition> {field} = '
                     f'multiblock("{chemistry.FITTING_PATHS.get(field, field.lower())}", "tank", factory)\n'
                     f'            .recipeTypes({", ".join(old_modes)})\n'
-                    '            .tips(GTOMachineStories.Test)\n'
                     '            .workableCasingRenderer(shell, front).recipeFluid()\n'
                     '            .register();')
             changed = chemistry.process_fitting(field, body, old_modes)

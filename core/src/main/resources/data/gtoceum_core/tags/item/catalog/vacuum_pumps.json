@@ -1,0 +1,10 @@
+{
+  "values": [
+    "gtoceum_core:vacuum_interface",
+    "gtoceum_core:lp_steam_vacuum_pump",
+    "gtoceum_core:hp_steam_vacuum_pump",
+    "gtoceum_core:lv_vacuum_pump",
+    "gtoceum_core:mv_vacuum_pump",
+    "gtoceum_core:hv_vacuum_pump"
+  ]
+}

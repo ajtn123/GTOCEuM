@@ -51,8 +51,8 @@ class Translations(unittest.TestCase):
         def check(english, chinese):
             translations.check_texts({'en_us': english, 'zh_cn': chinese})
 
-        check({'a': 'A', 'gtoceum_tooltips.mill.1': '', 'quests.x.1.quest_desc': ['A', 'B'], 'quests.x.1.story': ['A']},
-              {'a': '甲', 'gtoceum_tooltips.mill.1': '', 'quests.x.1.quest_desc': ['甲', '乙'], 'quests.x.1.story': ['甲']})
+        check({'a': 'A', 'quests.x.1.quest_desc': ['A', 'B'], 'quests.x.1.story': ['A']},
+              {'a': '甲', 'quests.x.1.quest_desc': ['甲', '乙'], 'quests.x.1.story': ['甲']})
         for english, chinese, message in (
                 ({'a': 'A', 'b': 'B'}, {'a': '甲'}, 'one language only'),
                 ({'q.quest_desc': ['A', 'B']}, {'q.quest_desc': ['甲']}, '2 paragraphs in English and 1 in Chinese'),
@@ -74,18 +74,17 @@ class Translations(unittest.TestCase):
                 check(english, chinese)
 
     def test_keys_go_to_their_own_files(self):
-        texts = {'en_us': {'block.a': 'A', 'gtoceum_tooltips.mill.1': 'Mill', 'gtoceum_tooltips.mill.2': ''},
-                 'zh_cn': {'block.a': '甲', 'gtoceum_tooltips.mill.1': '磨', 'gtoceum_tooltips.mill.2': ''}}
+        texts = {'en_us': {'block.a': 'A', 'gtoceum_tooltips.mill.1': 'Mill'},
+                 'zh_cn': {'block.a': '甲', 'gtoceum_tooltips.mill.1': '磨'}}
         texts['en_us']['quests.x.title'] = texts['zh_cn']['quests.x.title'] = 'X'
         self.assertEqual(translations.core_texts(texts['en_us']), {'block.a': 'A'})
-        self.assertEqual(translations.tooltip_changes(texts),
-                         {'gtoceum_tooltips.mill.1': ('Mill', '磨'), 'gtoceum_tooltips.mill.2': None})
+        self.assertEqual(translations.tooltip_changes(texts), {'gtoceum_tooltips.mill.1': ('Mill', '磨')})
 
 
 class LanguageFiles(unittest.TestCase):
     TEMPLATES = {'en_us': {'wireless_replacements': {'Wireless': 'ME'}}, 'zh_cn': {'wireless_replacements': {'无线': 'ME'}}}
-    TEXTS = {'en_us': {'block.a': 'A', 'gtoceum_tooltips.mill.1': 'Mill', 'gtoceum_tooltips.mill.2': ''},
-             'zh_cn': {'block.a': '甲', 'gtoceum_tooltips.mill.1': '磨', 'gtoceum_tooltips.mill.2': ''}}
+    TEXTS = {'en_us': {'block.a': 'A', 'gtoceum_tooltips.mill.1': 'Mill'},
+             'zh_cn': {'block.a': '甲', 'gtoceum_tooltips.mill.1': '磨'}}
     DRILL = {'en_us': {'item.ours.lv_drill': 'LV Drill'}, 'zh_cn': {'item.ours.lv_drill': 'LV 钻头'}}
 
     def setUp(self):
@@ -186,11 +185,47 @@ class LanguageFiles(unittest.TestCase):
         self.assertEqual(translations.merged('ours', 'zh_cn'),
                          {'a': '已有 3 个', 'b': '旧', 'item.ours.lv_drill': '§7LV§r钻头'})
 
-    def test_added_and_left_out_lines_need_the_machines(self):
-        for present in ({}, {'gtoceum_tooltips.mill.1': 'Mill', 'gtoceum_tooltips.mill.2': 'Left out'}):
-            self.write('gtoceum_tooltips', 'en_us', present)
-            with self.assertRaisesRegex(ValueError, 'port-machines'):
-                translations.check()
+    def test_lines_no_tooltip_shows_need_the_machines(self):
+        self.write('gtoceum_tooltips', 'en_us', {'gtoceum_tooltips.mill.3': "GTOCore's"})
+        with self.assertRaisesRegex(ValueError, 'port-machines'):
+            translations.check()
+
+
+class Parts(unittest.TestCase):
+    """A page of the quest book can have a part in each license folder."""
+
+    def load(self, *files):
+        """The English and the Chinese texts of files with the same text in both languages."""
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.multiple(translations, LOCALIZATION=Path(folder), MODS=[Mod('mods/ours', 'ours', 'ours-*.jar')]):
+            for name, *lines in files:
+                license, *rest = name.split('/')
+                for language in rest[:1] if rest[0] in translations.LANGUAGES else translations.LANGUAGES:
+                    path = Path(folder, license, language, *rest[rest[0] in translations.LANGUAGES:]).with_suffix('.yaml')
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text(f'# SPDX-License-Identifier: {translations.LICENSES[license]}\n' + '\n'.join(lines))
+            return translations.load()[1][translations.CORE]
+
+    def test_parts_are_joined(self):
+        texts = self.load(('mit/quests/mills', 'quests.mills.A1:', '  title: Mill', '  quest_desc: [Ours]',
+                           'quests.mills.A2.quest_desc: [Alone]'),
+                          ('gto/quests/mills', 'quests.mills.A1:', '  story: [Once, Twice]', '  quest_desc: [Theirs, More]'))
+        for language in translations.LANGUAGES:
+            self.assertEqual(texts[language], {
+                'quests.mills.A1.title': 'Mill', 'quests.mills.A1.story': ['Once', 'Twice'],
+                'quests.mills.A1.quest_desc': ['Theirs', 'More', 'Ours'], 'quests.mills.A2.quest_desc': ['Alone']})
+
+    def test_each_part_is_complete(self):
+        ours, theirs = 'quests.mills.A1.quest_desc: [A, B]', 'quests.mills.A1.quest_desc: [A]'
+        for files, message in (
+                # The sums agree here, but a part of each language is missing.
+                ([('mit/en_us/a', ours), ('mit/zh_cn/a', theirs), ('gto/en_us/a', theirs), ('gto/zh_cn/a', ours)],
+                 '2 paragraphs in English and 1 in Chinese|1 paragraphs in English and 2 in Chinese'),
+                ([('mit/a', ours), ('gto/en_us/a', theirs)], 'one language only'),
+                ([('mit/a', ours), ('mit/b', theirs)], 'is in both .*a.yaml and .*b.yaml'),
+                ([('mit/a', 'quests.mills.A1.title: A'), ('gto/a', 'quests.mills.A1.title: B')], 'is in both')):
+            with self.subTest(files), self.assertRaisesRegex(ValueError, message):
+                self.load(*files)
 
 
 class QuestFiles(unittest.TestCase):

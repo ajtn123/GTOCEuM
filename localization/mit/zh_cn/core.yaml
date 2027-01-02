@@ -132,7 +132,6 @@ gtoceum_core:
     dimensionally_transcendent_plasma_forge: 等离子体轰鸣
     super_particle_collider: 粒子束嗡嗡作响
   tip:
-    source: 出自：%s
     laser: 可使用激光仓
     only_laser: 仅可使用激光仓供能
     cross_recipe: 可同时运行多个不同配方
@@ -146,7 +145,6 @@ gtoceum_core:
       multiplier: 乘数：%s
       main_function: 功能：%s
       capacity: 容量：%s
-    nanites: "%s（%s）：-%s%%"
   mana_pool:
     capacity: 占地 3×3，可存储 %s 魔力
     merging: 对齐摆放的同种魔力池会合并
@@ -254,25 +252,25 @@ gtoceum_core:
       extension:
         desc: 基础任务数由一项提升至八项，顶部扩展另计。可安装激光仓、加速仓和输入输出仓。
   refinery:
-    install: §7至少安装 42 个电解器，空余位置用洁净不锈钢机械方块填充。每增加 42 个电解器，并行上限翻倍。装满 168 个时达到线圈并行上限。
+    install: §7需要 42 至 168 个电解器，每增加 42 个，并行数翻倍
     capacity: 电解器：%s/%s · 组数：%s · %s K · 并行上限：%s
     need: 请恢复足够的电解器和线圈容量，以完成本批次的 %s 份并行加工
   lines:
-    bank: §7在正前方安装裂化装置。支持并行控制仓，并保留线圈节能效果。
-    hub: §7在正前方安装裂化装置。线圈温度决定并行上限，安装线程仓即可同时进行裂化和热解。
-    bath: §7在正前方安装大型化学浸洗机。安装线程仓可同时进行洗矿和浸洗，安装并行控制仓可增加每批处理量。
+    bank: §7安装在裂化机控制器的正后方，支持并行控制仓
+    hub: §7安装在裂化机控制器的正后方，使其也能进行热解
+    bath: §7安装在大型化学浸洗机控制器的正后方，支持线程仓和并行控制仓
     cracker: §7在结构预览中选择大型裂化模块或裂化与热解中枢，并将模块放在控制器正后方。只有中枢支持热解。
     washer: §7在结构预览中选择大容量洗涤模块，并将模块放在控制器正后方
     restore: 恢复启动本批次时的结构后即可继续加工。
   crystal:
-    install: §7需要晶种的配方每份消耗一颗晶种。线圈本身须达到配方温度。用精密冷却模块替换顶部正中央的方块即可并行生长。
-    cooling: §7安装在结晶器顶部正中央，最多可同时生长四颗晶体。另装并行控制仓后，并行上限由控制仓设定。
+    install: §7只计算线圈本身的温度。顶部安装精密冷却模块后可并行生长。
+    cooling: §7安装在结晶器顶部正中央，最多可同时生长 4 颗晶体
     basic: 线圈：%s K · 并行上限：%s · 未安装精密冷却模块
     precision: 线圈：%s K · 并行上限：%s · 精密冷却
     need: 请恢复精密冷却，并将并行上限恢复至 %s 或以上，才能完成当前批次
   cascade:
-    banks: §7每将八个钨钢齿轮箱机械方块替换为安普洛齿轮箱机械方块，即可增加一项独立任务。处理混合稀土时，至少预留 17 个空输出槽。
-    install: §7在稀土离心机外壳上安装此模块和八个分级玻璃方块，启用激光供电。并行上限为 4 的最低玻璃等级次方，可用并行控制仓调低。
+    banks: §7每将 8 个钨钢齿轮箱机械方块换成安普洛齿轮箱机械方块，增加一项任务
+    install: §7安装在稀土离心机外壳上，配合 8 个分级玻璃方块启用激光供电
     capacity: 安普洛齿轮箱：%s/%s · 任务数：%s · 每项任务并行数：%s
     installed: 已安装级联模块 · 玻璃：%s/%s · 等级：%s
     open: 未安装级联模块 · 玻璃：%s/%s · 等级：%s
@@ -282,8 +280,8 @@ gtoceum_core:
       grade: 请将全部八个玻璃方块恢复至 %s 级或更高。
       rotors: 所需安普洛齿轮箱机械方块：%s 个
   flotation:
-    install: §7顶部五个外壳中最多四个可替换为浮选矿池单元，每个单元增加一项任务。剩余位置可安装曝气器。用螺丝刀切换是否允许重复配方。
-    aerator: §7安装在工业浮选机顶部，使每项任务的并行数翻倍，每个额外浮选矿池单元可增加两项任务。侧面扩展模块可将基础任务数从一项提升至八项。
+    install: §7顶部最多可装 4 个浮选矿池单元，每个增加一项任务，还可装 1 个大流量曝气器
+    aerator: §7安装在工业浮选机顶部，使每项任务的并行数翻倍
     roof: 顶部单元：%s/%s · 未安装曝气器
     aerated: 顶部单元：%s/%s · 已安装曝气器
     capacity: 任务数上限：%s · 每项任务并行数：%s · 重复配方：%s
@@ -294,9 +292,9 @@ gtoceum_core:
     off: 关闭
     on: 开启
   dryer:
-    trays: §7最多替换三个高气密红钢机械方块。每组提供一份线圈并行数，所需真空等级提高一级。安装第一组即可干燥凯金化合物。
-    unit: §7替换一个高气密红钢机械方块，使脱水并行数翻倍。需要 2 级真空。
-    install: §7至少保留两个高气密红钢机械方块。使用线程仓、超频仓或激光输入仓时，真空干燥需要干燥盘组，脱水需要振动单元。
+    trays: §7安装在真空干燥炉外壳上，最多 3 个。每个提供一组线圈并行，所需真空等级加 1。
+    unit: §7安装在真空干燥炉外壳上，使脱水并行数翻倍，但需要 2 级真空
+    install: §7最多可安装 3 个真空干燥盘组和 1 个分子振动单元，线程仓、超频仓和激光靶仓需配合它们使用
     required: 基础真空等级为 1，每组干燥盘额外需要一级。将真空泵放在控制器或真空接口的水平相邻位置。真空维护仓可提供 4 级真空。
     trinium: 至少安装一组真空干燥盘并提供 2 级真空。每增加一组，所需真空等级提高一级。
     banks: 干燥盘组：%s/%s · 未安装振动单元
@@ -314,9 +312,9 @@ gtoceum_core:
     heat: 消解温度上限 %s K
     distributed: 分配器 · 并行数：%s · 任务数：%s
     single: 单路输入 · 并行数：%s
-    lid: §7安装在浸出罐顶面中央。消解时请远离釜盖上方的高温排气口。
-    manifold: §7替换控制器上方第二格的玻璃，启用可编程输入、线圈并行、激光供电和线程仓
-    install: §7消解需要釜盖、下层玻璃四角的坚固钨钢机械方块，以及围绕底面中心的八个同种加热线圈
+    lid: §7安装在浸出罐顶面中央。请远离上方的高温排气口。
+    manifold: §7替换浸出罐控制器上方第二格的玻璃，启用线圈并行、激光供电和线程仓
+    install: §7消解需要消解釜盖、4 个坚固钨钢机械方块和 8 个同种加热线圈
     need:
       lid: 在罐顶中央安装消解釜盖。
       lining: 把下层玻璃四角的外壳换成坚固钨钢机械方块。
@@ -325,7 +323,7 @@ gtoceum_core:
       extension: 恢复浸出罐扩展模块，继续处理已投入的原料。
   chamber:
     install: §7将内部最多两个聚四氟乙烯管道方块换成高压管道方块，依次解锁反应室 C 和 D
-    expand: §7默认有八个反应室。安装 UV 线程仓可扩展到 12 个，UHV 及以上可扩展到 16 个。线圈决定共用并行上限。
+    expand: §7默认 8 个反应室，安装 UV 线程仓为 12 个，UHV 及以上为 16 个
     front: A–H · 控制器一侧，深度 0–5
     rear: I–P · 后侧，深度 6–12
     complex_ports: 从控制器所在平面开始计算深度。按按钮提示为专用端口染色。未染色端口可以共用，青色输入仓用于供压。
@@ -552,6 +550,10 @@ gtoceum_core:
       busy: 网络无法收回此样板总成中的原料。
       storage: §7潜行右击 ME 存储访问仓以替换它。磁盘及其内容会保留。
       patterns: §7潜行右击更小的 ME 样板总成以替换它。样板、共享物品和镜像会保留。
+  # In the tooltips of what has a page in these chapters of the quest book
+  catalog:
+    machines: 详见《机器目录》
+    circuits: 详见《电路目录》
   condition:
     galaxy: 需要位于%s
   crafted_energy_cell: 创造能源元件（无供电功能）
@@ -607,8 +609,48 @@ gtoceum_core:
       slot: 电动泵（EV 至 MAX）
       missing: 请装入 EV 至 MAX 电动泵
       full: 没有可用的出水空间
+    # GregTech shows <machine ID>.tooltip below the name of a machine.
     stellar_forge:
       tooltip: §7配方运行中断（例如断电）时会爆炸，摧毁半径 100 格内的一切，包括基岩
+    space_elevator:
+      tooltip: §7需要 UV 供电和 256 个纳米管线轴，且所在世界上方有轨道
+    road_of_heaven:
+      tooltip: §7需要 1024 个纳米管线轴的太空电梯，只有它能运行巨型模块
+    assembler_module:
+      tooltip: §7须与运行中的太空电梯相邻
+    resource_collection_module:
+      tooltip: §7须与运行中的太空电梯相邻
+    mega_se_assembler:
+      tooltip: §7只能与运行中的通天之路相邻
+    mega_se_assembly_line:
+      tooltip: §7只能与运行中的通天之路相邻
+    mega_se_mining:
+      tooltip: §7只能与运行中的通天之路相邻
+    space_station:
+      tooltip: §7空间站的核心，最多支持 4 个舱段（含自身），还需要衔接舱与环境维护舱
+    large_expandable_space_station_core_module:
+      tooltip: §7空间站的核心，最多支持 16 个舱段（含自身），每个拓展舱增加 4 个，最多 32 个
+    space_3d_printer:
+      tooltip: §7打印电动马达、电动泵、电力活塞、发射器、传感器和力场发生器的外壳
+    energy_injector:
+      tooltip: §7每次为一件物品充入 EU 或 FE，电池等级不得高于机器
+    element_copying:
+      tooltip: §7用 UU 物质制造数据光盘中记录的元素，光盘由扫描仪写入
+    wireless_energy_substation:
+      tooltip: §7拆除控制器会失去储存的能量
+    wireless_network_computation_transmitter_hatch:
+      tooltip: §7同一队伍、同一频道的仓会自动相连，用螺丝刀切换频道
+    wireless_network_computation_receiver_hatch:
+      tooltip: §7同一队伍、同一频道的仓会自动相连，用螺丝刀切换频道
+    wireless_data_transmitter_hatch:
+      tooltip:
+        0: 同一队伍、同一频道的仓会自动相连，用螺丝刀切换频道
+    wireless_data_receiver_hatch:
+      tooltip:
+        0: 同一队伍、同一频道的仓会自动相连，用螺丝刀切换频道
+    programmablec_hatch:
+      extra_tooltip:
+        0: 仓内原料自成一组，并有自己的编程电路
     elf_exchange:
       tooltip:
         0: §7与精灵批量交易，可安装并行控制仓，不能超频
@@ -741,7 +783,7 @@ gtoceum_core:
     survey: "%s（等级 %s）· 使用 %s 号电路探测"
     survey_help: 在卫星控制中心放入行星扫描卫星、空白芯片、对应等级的引擎和燃料。用队伍的扫描仪读取产出的芯片，再将引擎装到火箭上。
     unknown: "%s（等级 %s）· 未发现"
-    workspace: 需要相邻的已供电轨道空间站对接舱
+    workspace: 需要与已供电轨道空间站的衔接舱相邻
     collection: "%s → %s · %s 刻"
   tree:
     center: "#%s · %s · %s"

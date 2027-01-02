@@ -37,8 +37,16 @@ file = "config/ftbquests/quests/chapter_groups.json5"
 hash = "1db6dca261dcc7fefa6a5ac5ba5ab6464386c0aeb25d391d864a71a121807cfe"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/circuits.json5"
+hash = "432895157494b9a8cf9bb27b5bbd65a28711a0df164a60a448855ff3c0d148c2"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/gregtech.json5"
 hash = "78366f2cb558012394d1a4000638233e1148acecbf6a209115531f2944e2c5a6"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/machines.json5"
+hash = "dd1c5ddb268981c354ec431dfa4979e4f75c34dc258a9794b34e9f338f032d67"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/magic_1.json5"
@@ -173,8 +181,16 @@ file = "config/ftbquests/quests/lang/en_us/chapter_group.json5"
 hash = "4376e3ffdfbd5a44bd6d1d8676682778071ff32f9c87f74fcb43c2ba33d9deee"
 
 [[files]]
+file = "config/ftbquests/quests/lang/en_us/circuits.json5"
+hash = "fbc9553f96cee2129f8e41e4dcdc8a71f5387afbc9422c3bfbe069e31ac34952"
+
+[[files]]
 file = "config/ftbquests/quests/lang/en_us/gregtech.json5"
 hash = "3a333d8529ccbae77b1e482df5fbdc9f971d1f5fd507c0c273517c1bed8d2257"
+
+[[files]]
+file = "config/ftbquests/quests/lang/en_us/machines.json5"
+hash = "f373bb21fcb6296715654b9fc7fa7f2c5c29b73cfa075ee5d75dca71b4ab6ee9"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/magic_1.json5"
@@ -305,8 +321,16 @@ file = "config/ftbquests/quests/lang/zh_cn/chapter_group.json5"
 hash = "70b18232ec114944f07bee069e67df40ecb7bed0498ed964acbf0757180d4ccc"
 
 [[files]]
+file = "config/ftbquests/quests/lang/zh_cn/circuits.json5"
+hash = "00a04701baadf191625b3e2b06dbdfabfe49efab1719b4ca06f502401e7f352c"
+
+[[files]]
 file = "config/ftbquests/quests/lang/zh_cn/gregtech.json5"
 hash = "63442df10fbd5e9d3dcb831ca1bc73698e1af2c91a4cb4fd964a1b22fbedc835"
+
+[[files]]
+file = "config/ftbquests/quests/lang/zh_cn/machines.json5"
+hash = "a32a2933f339b0a54f7f99e8bf7a64deecd6c5024f98d908359d4a8014b6dcb7"
 
 [[files]]
 file = "config/ftbquests/quests/lang/zh_cn/magic_1.json5"

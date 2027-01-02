@@ -3,18 +3,19 @@ package dev.gtoceum.core;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import dev.gtoceum.core.api.tooltip.TipLayout;
 import dev.gtoceum.core.api.tooltip.TipSpec;
 import dev.gtoceum.core.common.data.GTOMachines;
-import dev.gtoceum.core.common.data.machines.MultiBlockD;
-import dev.gtoceum.core.common.data.translation.GTOMachineStories;
 import dev.gtoceum.core.common.data.translation.GTOMachineTooltips;
 import dev.gtoceum.core.common.data.translation.GTOMachineTooltipsA;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.registries.RegisterEvent;
@@ -28,10 +29,16 @@ import java.util.Set;
 import java.util.TreeSet;
 import java.util.regex.Pattern;
 
-/** Every machine tooltip can be built, and each of its lines has a text with the right number of values. */
+/**
+ * Every machine tooltip can be built and is brief, and each of its lines has a text with the right number of values. The
+ * machine catalog of the quest book has the rest, so it needs a page for every multiblock.
+ */
 @EventBusSubscriber(modid = GtoceumCore.ID)
 public final class MachineTooltipTest {
     private static final Pattern VALUE = Pattern.compile("%(?:(\\d+)\\$)?s");
+    private static final TagKey<Item> CATALOG = TagKey.create(Registries.ITEM, GtoceumCore.id("catalog/machines"));
+    /** More lines than this belong in the catalog. */
+    private static final int MOST = 16;
 
     @SubscribeEvent public static void register(RegisterEvent event) {
         event.register(Registries.TEST_FUNCTION, tests ->
@@ -79,7 +86,7 @@ public final class MachineTooltipTest {
         var layout = new TipLayout();
         spec.addTo(layout);
         var lines = new ArrayList<Component>();
-        layout.show(lines, true);
+        layout.show(lines);
         return lines;
     }
 
@@ -93,7 +100,7 @@ public final class MachineTooltipTest {
         var locales = List.of(texts("en_us"), texts("zh_cn"));
         var problems = new TreeSet<String>();
         int specs = 0;
-        for (var type : List.of(GTOMachineTooltips.class, GTOMachineTooltipsA.class, GTOMachineStories.class)) {
+        for (var type : List.of(GTOMachineTooltips.class, GTOMachineTooltipsA.class)) {
             for (var field : type.getDeclaredFields()) {
                 if (field.getType() != TipSpec.class) continue;
                 try {
@@ -113,13 +120,13 @@ public final class MachineTooltipTest {
             var lines = tooltip(definition);
             lines.forEach(line -> inspect(line, locales, problems));
             if (!lines.isEmpty()) machines++;
+            if (lines.size() > MOST) problems.add(lines.size() + " lines on " + definition.getId().getPath());
+            if (definition instanceof MultiblockMachineDefinition && !definition.asStack().is(CATALOG))
+                problems.add("no catalog page for " + definition.getId().getPath());
         }
         helper.assertTrue(problems.isEmpty(), problems.size() + " tooltip problems: " +
                 problems.stream().limit(12).toList());
-        helper.assertTrue(specs > 200 && machines > 250, "Tooltips of " + specs + " kinds on " + machines + " machines");
-        var fusion = tooltip(MultiBlockD.KUANGBIAO_ONE_GIANT_NUCLEAR_FUSION_REACTOR.get());
-        helper.assertTrue(fusion.size() <= TipLayout.SHORT + 12 && fusion.size() > 4,
-                "The fusion reactor's short tooltip has " + fusion.size() + " lines");
+        helper.assertTrue(specs > 100 && machines > 250, "Tooltips of " + specs + " kinds on " + machines + " machines");
         helper.assertTrue(!tooltip(GTOMachines.CREATIVE_HEAT_SOURCE.get()).isEmpty(), "The creative heat source is marked");
         helper.succeed();
     }

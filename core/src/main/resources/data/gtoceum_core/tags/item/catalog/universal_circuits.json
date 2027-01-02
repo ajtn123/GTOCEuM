@@ -1,0 +1,19 @@
+{
+  "values": [
+    "gtoceum_core:universal_circuit_ulv",
+    "gtoceum_core:universal_circuit_lv",
+    "gtoceum_core:universal_circuit_mv",
+    "gtoceum_core:universal_circuit_hv",
+    "gtoceum_core:universal_circuit_ev",
+    "gtoceum_core:universal_circuit_iv",
+    "gtoceum_core:universal_circuit_luv",
+    "gtoceum_core:universal_circuit_zpm",
+    "gtoceum_core:universal_circuit_uv",
+    "gtoceum_core:universal_circuit_uhv",
+    "gtoceum_core:universal_circuit_uev",
+    "gtoceum_core:universal_circuit_uiv",
+    "gtoceum_core:universal_circuit_uxv",
+    "gtoceum_core:universal_circuit_opv",
+    "gtoceum_core:universal_circuit_max"
+  ]
+}

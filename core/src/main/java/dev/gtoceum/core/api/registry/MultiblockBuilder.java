@@ -153,10 +153,6 @@ public final class MultiblockBuilder {
         return this;
     }
 
-    public MultiblockBuilder fromSourceTooltips(String source) {
-        return tips(Tips.lore(Component.translatable("gtoceum_core.tip.source", source)));
-    }
-
     public MultiblockBuilder moduleTooltips(PartAbility... abilities) {
         return this;
     }

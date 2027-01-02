@@ -1,0 +1,6167 @@
+{
+  "id": "0000000000F20000",
+  "group": "0000000000F00000",
+  "filename": "machines",
+  "order_index": 1,
+  "icon": {
+    "id": "gtceu:assembly_line",
+    "count": 1
+  },
+  "autofocus_id": "0000000000F21000",
+  "default_quest_shape": "rsquare",
+  "default_min_width": 300,
+  "quests": [
+    {
+      "id": "0000000000F21000",
+      "x": 0,
+      "y": 0,
+      "shape": "hexagon",
+      "size": 1.5,
+      "icon": {
+        "id": "minecraft:book",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F22000",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21100",
+      "x": -9,
+      "y": 0,
+      "shape": "hexagon",
+      "size": 1.35,
+      "icon": {
+        "id": "gtceu:lv_machine_hull",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F22100",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21101",
+      "x": -15.0,
+      "y": 2.0,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:uhv_parallel_hatch",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22101",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/parallel_hatches)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21102",
+      "x": -13.5,
+      "y": 2.0,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:uv_thread_hatch",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22102",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/thread_hatches)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21103",
+      "x": -12.0,
+      "y": 2.0,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:uv_overclock_hatch",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22103",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/overclock_hatches)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21104",
+      "x": -10.5,
+      "y": 2.0,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:lv_accelerate_hatch",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22104",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/accelerate_hatches)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21105",
+      "x": -9.0,
+      "y": 2.0,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:iv_16384a_laser_target_hatch",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22105",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/laser_hatches)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21106",
+      "x": -7.5,
+      "y": 2.0,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:lv_programmablec_hatch",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22106",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/programmable_hatches)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21107",
+      "x": -6.0,
+      "y": 2.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22107",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:huge_item_import_bus",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21108",
+      "x": -4.5,
+      "y": 2.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22108",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:infinite_intake_hatch",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21109",
+      "x": -3.0,
+      "y": 2.0,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:void_output_bus",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22109",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/void_output_parts)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2110A",
+      "x": -14.25,
+      "y": 3.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2210A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mirror_hatch",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2110B",
+      "x": -12.75,
+      "y": 3.5,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:auto_configuration_maintenance_hatch",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F2210B",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/maintenance_hatches)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2110C",
+      "x": -11.25,
+      "y": 3.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2210C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:drone_control_center",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2110D",
+      "x": -9.75,
+      "y": 3.5,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:vacuum_interface",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F2210D",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/vacuum_pumps)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2110E",
+      "x": -8.25,
+      "y": 3.5,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:heat_hatch",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F2210E",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/heat_hatches)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2110F",
+      "x": -6.75,
+      "y": 3.5,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:ph_sensor",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F2210F",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/sensors)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21110",
+      "x": -5.25,
+      "y": 3.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22110",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:radiation_hatch",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21111",
+      "x": -3.75,
+      "y": 3.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22111",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:exhaust_fan",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21200",
+      "x": 9,
+      "y": 0,
+      "shape": "hexagon",
+      "size": 1.35,
+      "icon": {
+        "id": "gtceu:steam_machine_casing",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F22200",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21201",
+      "x": 3.75,
+      "y": 2.0,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:large_steam_input_hatch",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22201",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/large_steam_hatches)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21202",
+      "x": 5.25,
+      "y": 2.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22202",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:steam_vent_hatch",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21203",
+      "x": 6.75,
+      "y": 2.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22203",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:steam_piston_hammer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21204",
+      "x": 8.25,
+      "y": 2.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22204",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_steam_forge_hammer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21205",
+      "x": 9.75,
+      "y": 2.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22205",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:steam_pressor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21206",
+      "x": 11.25,
+      "y": 2.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22206",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:steam_foundry",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21207",
+      "x": 12.75,
+      "y": 2.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22207",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_steam_macerator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21208",
+      "x": 14.25,
+      "y": 2.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22208",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:steam_mixer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21209",
+      "x": 3.75,
+      "y": 3.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22209",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_steam_mixer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2120A",
+      "x": 5.25,
+      "y": 3.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2220A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:steam_separator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2120B",
+      "x": 6.75,
+      "y": 3.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2220B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_steam_centrifuge",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2120C",
+      "x": 8.25,
+      "y": 3.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2220C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_steam_thermal_centrifuge",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2120D",
+      "x": 9.75,
+      "y": 3.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2220D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:steam_bath",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2120E",
+      "x": 11.25,
+      "y": 3.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2220E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_steam_bath",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2120F",
+      "x": 12.75,
+      "y": 3.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2220F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:steam_ore_washer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21210",
+      "x": 14.25,
+      "y": 3.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22210",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_steam_ore_washer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21211",
+      "x": 3.75,
+      "y": 5.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22211",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_steam_furnace",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21212",
+      "x": 5.25,
+      "y": 5.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22212",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:steam_crusher",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21213",
+      "x": 6.75,
+      "y": 5.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22213",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_steam_crusher",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21214",
+      "x": 8.25,
+      "y": 5.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22214",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_steam_circuit_assembler",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21215",
+      "x": 9.75,
+      "y": 5.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22215",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_steam_solar_boiler",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21216",
+      "x": 11.25,
+      "y": 5.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22216",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_steam_storage_tank",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21217",
+      "x": 12.75,
+      "y": 5.0,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:heater",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22217",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/heat_machines)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21218",
+      "x": 14.25,
+      "y": 5.0,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:ulv_wind_mill_turbine",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22218",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/wind_mill_turbines)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21219",
+      "x": 4.5,
+      "y": 6.5,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:ulv_thermal_generator",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22219",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/thermal_generators)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2121A",
+      "x": 6.0,
+      "y": 6.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2221A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:leap_forward_one_blast_furnace",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2121B",
+      "x": 7.5,
+      "y": 6.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2221B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_coke_oven",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2121C",
+      "x": 9.0,
+      "y": 6.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2221C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:brick_kiln",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2121D",
+      "x": 10.5,
+      "y": 6.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2221D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:primitive_distillation_tower",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2121E",
+      "x": 12.0,
+      "y": 6.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2221E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:steam_cracker",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2121F",
+      "x": 13.5,
+      "y": 6.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2221F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:thermal_power_pump",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21300",
+      "x": -9,
+      "y": 9.0,
+      "shape": "hexagon",
+      "size": 1.35,
+      "icon": {
+        "id": "minecraft:iron_pickaxe",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F22300",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21301",
+      "x": -15.0,
+      "y": 11.0,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:lv_digital_miner",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22301",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/small_digital_miners)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21302",
+      "x": -13.5,
+      "y": 11.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22302",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:digital_miner",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21303",
+      "x": -12.0,
+      "y": 11.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22303",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:void_miner",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21304",
+      "x": -10.5,
+      "y": 11.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22304",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_void_miner",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21305",
+      "x": -9.0,
+      "y": 11.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22305",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:planet_core_drilling",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21306",
+      "x": -7.5,
+      "y": 11.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22306",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:bedrock_drilling_rig",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21307",
+      "x": -6.0,
+      "y": 11.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22307",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:void_fluid_drilling_rig",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21308",
+      "x": -4.5,
+      "y": 11.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22308",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:infinity_fluid_drilling_rig",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21309",
+      "x": -3.0,
+      "y": 11.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22309",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:advanced_infinite_driller",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2130A",
+      "x": -15.0,
+      "y": 12.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2230A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:drilling_control_center",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2130B",
+      "x": -13.5,
+      "y": 12.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2230B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_gas_collector",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2130C",
+      "x": -12.0,
+      "y": 12.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2230C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mv_atmospheric_condenser",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2130D",
+      "x": -10.5,
+      "y": 12.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2230D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_water_intake_station",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2130E",
+      "x": -9.0,
+      "y": 12.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2230E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:lava_furnace",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2130F",
+      "x": -7.5,
+      "y": 12.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2230F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_rock_crusher",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21310",
+      "x": -6.0,
+      "y": 12.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22310",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mantle_crusher",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21311",
+      "x": -4.5,
+      "y": 12.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22311",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_crusher",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21312",
+      "x": -3.0,
+      "y": 12.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22312",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:isa_mill",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21313",
+      "x": -15.0,
+      "y": 14.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22313",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:grind_ball_hatch",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21314",
+      "x": -13.5,
+      "y": 14.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22314",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:nano_phagocytosis_plant",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21315",
+      "x": -12.0,
+      "y": 14.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22315",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:industrial_flotation_cell",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21316",
+      "x": -10.5,
+      "y": 14.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22316",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:giant_flotation_tank",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21317",
+      "x": -9.0,
+      "y": 14.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22317",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:smart_siftering_hub",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21318",
+      "x": -7.5,
+      "y": 14.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22318",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:holy_separator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21319",
+      "x": -6.0,
+      "y": 14.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22319",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:integrated_ore_processor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2131A",
+      "x": -4.5,
+      "y": 14.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2231A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:advanced_integrated_ore_processor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2131B",
+      "x": -3.0,
+      "y": 14.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2231B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mega_bath_tank",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2131C",
+      "x": -14.25,
+      "y": 15.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2231C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:dissolving_tank",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2131D",
+      "x": -12.75,
+      "y": 15.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2231D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:digestion_tank",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2131E",
+      "x": -11.25,
+      "y": 15.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2231E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:dissolution_core",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2131F",
+      "x": -9.75,
+      "y": 15.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2231F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:vacuum_drying_furnace",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21320",
+      "x": -8.25,
+      "y": 15.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22320",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mega_vacuum_drying_furnace",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21321",
+      "x": -6.75,
+      "y": 15.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22321",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:molecular_oscillation_dehydrator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21322",
+      "x": -5.25,
+      "y": 15.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22322",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:rare_earth_centrifugal",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21323",
+      "x": -3.75,
+      "y": 15.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22323",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:comprehensive_tombarthite_processing_facility",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21400",
+      "x": 9,
+      "y": 9.0,
+      "shape": "hexagon",
+      "size": 1.35,
+      "icon": {
+        "id": "minecraft:anvil",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F22400",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21401",
+      "x": 2.25,
+      "y": 11.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22401",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:magnetic_energy_reaction_furnace",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21402",
+      "x": 3.75,
+      "y": 11.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22402",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:extreme_electric_furnace",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21403",
+      "x": 5.25,
+      "y": 11.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22403",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:super_blast_smelter",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21404",
+      "x": 6.75,
+      "y": 11.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22404",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:blaze_blast_furnace",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21405",
+      "x": 8.25,
+      "y": 11.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22405",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:star_ultimate_material_forge_factory",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21406",
+      "x": 9.75,
+      "y": 11.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22406",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:molten_core",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21407",
+      "x": 11.25,
+      "y": 11.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22407",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:cold_ice_freezer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21408",
+      "x": 12.75,
+      "y": 11.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22408",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:compound_extreme_cooling_unit",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21409",
+      "x": 14.25,
+      "y": 11.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22409",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:plasma_condenser",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2140A",
+      "x": 15.75,
+      "y": 11.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2240A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:atomizing_condenser",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2140B",
+      "x": 2.25,
+      "y": 12.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2240B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:phase_change_cube",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2140C",
+      "x": 3.75,
+      "y": 12.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2240C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:liquefaction_furnace",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2140D",
+      "x": 5.25,
+      "y": 12.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2240D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:high_temperature_reaction_hub",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2140E",
+      "x": 6.75,
+      "y": 12.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2240E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:sintering_furnace",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2140F",
+      "x": 8.25,
+      "y": 12.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2240F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:giant_sintering_array",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21410",
+      "x": 9.75,
+      "y": 12.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22410",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:isostatic_press",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21411",
+      "x": 11.25,
+      "y": 12.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22411",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:neutron_forging_anvil",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21412",
+      "x": 12.75,
+      "y": 12.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22412",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_rolling",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21413",
+      "x": 14.25,
+      "y": 12.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22413",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:heavy_rolling",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21414",
+      "x": 15.75,
+      "y": 12.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22414",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mega_wiremill",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21415",
+      "x": 2.25,
+      "y": 14.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22415",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:gravity_bending_device",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21416",
+      "x": 3.75,
+      "y": 14.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22416",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:superconducting_magnetic_presser",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21417",
+      "x": 5.25,
+      "y": 14.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22417",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:field_extruder_factory",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21418",
+      "x": 6.75,
+      "y": 14.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22418",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:electric_implosion_compressor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21419",
+      "x": 8.25,
+      "y": 14.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22419",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:extreme_compressor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2141A",
+      "x": 9.75,
+      "y": 14.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2241A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:gas_compressor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2141B",
+      "x": 11.25,
+      "y": 14.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2241B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:thermo_press",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2141C",
+      "x": 12.75,
+      "y": 14.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2241C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:neutronium_wire_cutting",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2141D",
+      "x": 14.25,
+      "y": 14.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2241D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:high_energy_laser_lathe",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2141E",
+      "x": 15.75,
+      "y": 14.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2241E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_laser_welder",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2141F",
+      "x": 3.0,
+      "y": 15.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2241F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_arc_generator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21420",
+      "x": 4.5,
+      "y": 15.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22420",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:lightning_rod",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21421",
+      "x": 6.0,
+      "y": 15.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22421",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:superconducting_electromagnetism",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21422",
+      "x": 7.5,
+      "y": 15.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22422",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:kerr_newman_homogenizer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21423",
+      "x": 9.0,
+      "y": 15.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22423",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:three_dimensional_printer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21424",
+      "x": 10.5,
+      "y": 15.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22424",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:iv_processing_array",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21425",
+      "x": 12.0,
+      "y": 15.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22425",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:luv_processing_array",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21426",
+      "x": 13.5,
+      "y": 15.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22426",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:machine_access_interface",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21427",
+      "x": 15.0,
+      "y": 15.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22427",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:processing_plant",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21500",
+      "x": -9,
+      "y": 18.0,
+      "shape": "hexagon",
+      "size": 1.35,
+      "icon": {
+        "id": "minecraft:brewing_stand",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F22500",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21501",
+      "x": -14.25,
+      "y": 20.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22501",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:chemical_plant",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21502",
+      "x": -12.75,
+      "y": 20.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22502",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:chemical_complex",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21503",
+      "x": -11.25,
+      "y": 20.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22503",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:reaction_furnace",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21504",
+      "x": -9.75,
+      "y": 20.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22504",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:polymerization_reactor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21505",
+      "x": -8.25,
+      "y": 20.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22505",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:petrochemical_plant",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21506",
+      "x": -6.75,
+      "y": 20.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22506",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_cracker",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21507",
+      "x": -5.25,
+      "y": 20.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22507",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:cracker_hub",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21508",
+      "x": -3.75,
+      "y": 20.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22508",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:desulfurizer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21509",
+      "x": -14.25,
+      "y": 21.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22509",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:fuel_refining_complex",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2150A",
+      "x": -12.75,
+      "y": 21.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2250A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_pyrolyse_oven",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2150B",
+      "x": -11.25,
+      "y": 21.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2250B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:wood_distillation",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2150C",
+      "x": -9.75,
+      "y": 21.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2250C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:compound_distillation_fractionator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2150D",
+      "x": -8.25,
+      "y": 21.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2250D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:evaporation_plant",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2150E",
+      "x": -6.75,
+      "y": 21.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2250E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:drawing_tower",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2150F",
+      "x": -5.25,
+      "y": 21.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2250F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:fiber_extruder",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21510",
+      "x": -3.75,
+      "y": 21.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22510",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:hand_of_arachne",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21511",
+      "x": -14.25,
+      "y": 23.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22511",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:pigment_mixer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21512",
+      "x": -12.75,
+      "y": 23.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22512",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:chemical_vapor_deposition",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21513",
+      "x": -11.25,
+      "y": 23.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22513",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:physical_vapor_deposition",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21514",
+      "x": -9.75,
+      "y": 23.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22514",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:integrated_vapor_deposition_system",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21515",
+      "x": -8.25,
+      "y": 23.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22515",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:electroplating_bath",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21516",
+      "x": -6.75,
+      "y": 23.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22516",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:giant_electrochemical_workstation",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21517",
+      "x": -5.25,
+      "y": 23.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22517",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:crystallization_chamber",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21518",
+      "x": -3.75,
+      "y": 23.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22518",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_crystallization_chamber",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21519",
+      "x": -14.25,
+      "y": 24.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22519",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:crystal_builder",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2151A",
+      "x": -12.75,
+      "y": 24.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2251A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:nanites_integrated_processing_center",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2151B",
+      "x": -11.25,
+      "y": 24.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2251B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:ore_extraction_module",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2151C",
+      "x": -9.75,
+      "y": 24.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2251C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:polymer_twisting_module",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2151D",
+      "x": -8.25,
+      "y": 24.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2251D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:bioengineering_module",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2151E",
+      "x": -6.75,
+      "y": 24.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2251E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:magica_module",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2151F",
+      "x": -5.25,
+      "y": 24.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2251F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:processing_encapsulator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21520",
+      "x": -3.75,
+      "y": 24.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22520",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:encapsulator_execution_module",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21600",
+      "x": 9,
+      "y": 18.0,
+      "shape": "hexagon",
+      "size": 1.35,
+      "icon": {
+        "id": "gtceu:hv_robot_arm",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F22600",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21601",
+      "x": 2.25,
+      "y": 20.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22601",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:integrated_assembler",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21602",
+      "x": 3.75,
+      "y": 20.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22602",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:component_assembler",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21603",
+      "x": 5.25,
+      "y": 20.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22603",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:component_assembly_line",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21604",
+      "x": 6.75,
+      "y": 20.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22604",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:circuit_assembly_line",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21605",
+      "x": 8.25,
+      "y": 20.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22605",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:nanites_circuit_assembly_factory",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21606",
+      "x": 9.75,
+      "y": 20.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22606",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:precision_assembler",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21607",
+      "x": 11.25,
+      "y": 20.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22607",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:precision_assembly_center",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21608",
+      "x": 12.75,
+      "y": 20.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22608",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:advanced_assembly_line",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21609",
+      "x": 14.25,
+      "y": 20.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22609",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:nyarlathoteps_tentacle",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2160A",
+      "x": 15.75,
+      "y": 20.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2260A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:pcb_factory",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2160B",
+      "x": 3.0,
+      "y": 21.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2260B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:engraving_laser_plant",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2160C",
+      "x": 4.5,
+      "y": 21.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2260C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:dimensional_focus_engraving_array",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2160D",
+      "x": 6.0,
+      "y": 21.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2260D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:nano_forge",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2160E",
+      "x": 7.5,
+      "y": 21.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2260E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:swarm_core",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2160F",
+      "x": 9.0,
+      "y": 21.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2260F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:rocket_assembler",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21610",
+      "x": 10.5,
+      "y": 21.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22610",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_laminator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21611",
+      "x": 12.0,
+      "y": 21.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22611",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:particle_stream_matrix_filling_machine",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21612",
+      "x": 13.5,
+      "y": 21.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22612",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:gemini_containment_system",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21613",
+      "x": 15.0,
+      "y": 21.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22613",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:disassembly",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21700",
+      "x": -9,
+      "y": 27.0,
+      "shape": "hexagon",
+      "size": 1.35,
+      "icon": {
+        "id": "gtceu:energy_crystal",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F22700",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21701",
+      "x": -15.0,
+      "y": 29.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22701",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_semi_fluid_generator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21702",
+      "x": -13.5,
+      "y": 29.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22702",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:chemical_energy_devourer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21703",
+      "x": -12.0,
+      "y": 29.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22703",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:rocket_large_turbine",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21704",
+      "x": -10.5,
+      "y": 29.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22704",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:supercritical_steam_turbine",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21705",
+      "x": -9.0,
+      "y": 29.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22705",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:steam_mega_turbine",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21706",
+      "x": -7.5,
+      "y": 29.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22706",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:gas_mega_turbine",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21707",
+      "x": -6.0,
+      "y": 29.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22707",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:rocket_mega_turbine",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21708",
+      "x": -4.5,
+      "y": 29.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22708",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:supercritical_mega_steam_turbine",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21709",
+      "x": -3.0,
+      "y": 29.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22709",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:rotor_hatch",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2170A",
+      "x": -14.25,
+      "y": 30.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2270A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:heat_exchanger",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2170B",
+      "x": -12.75,
+      "y": 30.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2270B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:fission_reactor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2170C",
+      "x": -11.25,
+      "y": 30.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2270C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_naquadah_reactor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2170D",
+      "x": -9.75,
+      "y": 30.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2270D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:hyper_reactor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2170E",
+      "x": -8.25,
+      "y": 30.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2270E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:advanced_hyper_reactor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2170F",
+      "x": -6.75,
+      "y": 30.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2270F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:annihilate_generator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21710",
+      "x": -5.25,
+      "y": 30.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22710",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:magnetic_fluid_generator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21711",
+      "x": -3.75,
+      "y": 30.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22711",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:luv_kuangbiao_one_giant_nuclear_fusion_reactor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21712",
+      "x": -14.25,
+      "y": 32.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22712",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:uhv_fusion_reactor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21713",
+      "x": -12.75,
+      "y": 32.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22713",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:uev_fusion_reactor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21714",
+      "x": -11.25,
+      "y": 32.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22714",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:fuel_cell_generator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21715",
+      "x": -9.75,
+      "y": 32.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22715",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:bio_oscillation_generator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21716",
+      "x": -8.25,
+      "y": 32.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22716",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:bio_oscillation_electric_stimulator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21717",
+      "x": -6.75,
+      "y": 32.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22717",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:generator_array",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21718",
+      "x": -5.25,
+      "y": 32.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22718",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:energetic_photovoltaic_power_station",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21719",
+      "x": -3.75,
+      "y": 32.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22719",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:pulsating_photovoltaic_power_station",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2171A",
+      "x": -14.25,
+      "y": 33.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2271A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:vibrant_photovoltaic_power_station",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2171B",
+      "x": -12.75,
+      "y": 33.5,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:ev_lightning_rod",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F2271B",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/lightning_rods)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2171C",
+      "x": -11.25,
+      "y": 33.5,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:lv_wireless_input_hatch",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F2271C",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/me_power_network)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2171D",
+      "x": -9.75,
+      "y": 33.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2271D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:wireless_energy_substation",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2171E",
+      "x": -8.25,
+      "y": 33.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2271E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:wireless_dimension_repeater",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2171F",
+      "x": -6.75,
+      "y": 33.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2271F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:me_energy_substation",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21720",
+      "x": -5.25,
+      "y": 33.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22720",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:wireless_charger",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21721",
+      "x": -3.75,
+      "y": 33.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22721",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:energy_injector",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21800",
+      "x": 9,
+      "y": 27.0,
+      "shape": "hexagon",
+      "size": 1.35,
+      "icon": {
+        "id": "gtceu:data_stick",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F22800",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21801",
+      "x": 3.75,
+      "y": 29.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22801",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:supercomputing_center",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21802",
+      "x": 5.25,
+      "y": 29.0,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:nich_computing_components",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22802",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/computing_components)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21803",
+      "x": 6.75,
+      "y": 29.0,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:wireless_data_transmitter_hatch",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22803",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/wireless_data_hatches)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21804",
+      "x": 8.25,
+      "y": 29.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22804",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:data_center",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21805",
+      "x": 9.75,
+      "y": 29.0,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:bio_data_access_hatch",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22805",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/data_access_hatches)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21806",
+      "x": 11.25,
+      "y": 29.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22806",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:data_export_machine",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21807",
+      "x": 12.75,
+      "y": 29.0,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:lv_world_data_scanner",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22807",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/world_data_scanners)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21808",
+      "x": 14.25,
+      "y": 29.0,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:computational_data_holder",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22808",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/sampling_holders)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21809",
+      "x": 3.75,
+      "y": 30.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22809",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:dataunit_scanning_station",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2180A",
+      "x": 5.25,
+      "y": 30.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2280A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:analysis_and_research_center",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2180B",
+      "x": 6.75,
+      "y": 30.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2280B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:intelligent_scanning_management_platform",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2180C",
+      "x": 8.25,
+      "y": 30.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2280C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:data_form_testing_plant",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2180D",
+      "x": 9.75,
+      "y": 30.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2280D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:thermodynamic_analysis_platform",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2180E",
+      "x": 11.25,
+      "y": 30.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F2280E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:laser_computation_testing_platform",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F2180F",
+      "x": 12.75,
+      "y": 30.5,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:uv_raybeam_generator",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F2280F",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/beam_machines)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21810",
+      "x": 14.25,
+      "y": 30.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22810",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:virtual_coin_miner",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21900",
+      "x": -9,
+      "y": 36.0,
+      "shape": "hexagon",
+      "size": 1.35,
+      "icon": {
+        "id": "minecraft:water_bucket",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F22900",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21901",
+      "x": -15.0,
+      "y": 38.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22901",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:water_purification_plant",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21902",
+      "x": -13.5,
+      "y": 38.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22902",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:clarifier_purification_unit",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21903",
+      "x": -12.0,
+      "y": 38.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22903",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:ozonation_purification_unit",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21904",
+      "x": -10.5,
+      "y": 38.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22904",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:flocculation_purification_unit",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21905",
+      "x": -9.0,
+      "y": 38.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22905",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:ph_neutralization_purification_unit",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21906",
+      "x": -7.5,
+      "y": 38.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22906",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:extreme_temperature_fluctuation_purification_unit",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21907",
+      "x": -6.0,
+      "y": 38.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22907",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:high_energy_laser_purification_unit",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21908",
+      "x": -4.5,
+      "y": 38.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22908",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:residual_decontaminant_degasser_purification_unit",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21909",
+      "x": -3.0,
+      "y": 38.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22909",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:absolute_baryonic_perfection_purification_unit",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A00",
+      "x": 9,
+      "y": 36.0,
+      "shape": "hexagon",
+      "size": 1.35,
+      "icon": {
+        "id": "ae2:singularity",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A00",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A01",
+      "x": 3.75,
+      "y": 38.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A01",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:recycler",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A02",
+      "x": 5.25,
+      "y": 38.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A02",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mass_fabricator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A03",
+      "x": 6.75,
+      "y": 38.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A03",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:advanced_mass_fabricator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A04",
+      "x": 8.25,
+      "y": 38.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A04",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:matter_fabricator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A05",
+      "x": 9.75,
+      "y": 38.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A05",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:element_copying",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A06",
+      "x": 11.25,
+      "y": 38.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A06",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:molecular_transformer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A07",
+      "x": 12.75,
+      "y": 38.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A07",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:decay_hastener",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A08",
+      "x": 14.25,
+      "y": 38.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A08",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:entropy_flux_engine",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A09",
+      "x": 3.75,
+      "y": 39.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A09",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:neutron_activator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A0A",
+      "x": 5.25,
+      "y": 39.5,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:ulv_neutron_accelerator",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22A0A",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/neutron_accelerators)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A0B",
+      "x": 6.75,
+      "y": 39.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A0B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:neutron_vortex",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A0C",
+      "x": 8.25,
+      "y": 39.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A0C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:neutron_irradiation_chamber",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A0D",
+      "x": 9.75,
+      "y": 39.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A0D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:neutron_irradiation_hatch",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A0E",
+      "x": 11.25,
+      "y": 39.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A0E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:fast_neutron_breeder_reactor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A0F",
+      "x": 12.75,
+      "y": 39.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A0F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:neutron_compressor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A10",
+      "x": 14.25,
+      "y": 39.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A10",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:atomic_energy_excitation_plant",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A11",
+      "x": 3.75,
+      "y": 41.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A11",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:super_particle_collider",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A12",
+      "x": 5.25,
+      "y": 41.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A12",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:quantum_force_transformer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A13",
+      "x": 6.75,
+      "y": 41.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A13",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:stellar_forge",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A14",
+      "x": 8.25,
+      "y": 41.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A14",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:hyperdimensional_plasma_fusion_core",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A15",
+      "x": 9.75,
+      "y": 41.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A15",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:sps_crafting",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A16",
+      "x": 11.25,
+      "y": 41.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A16",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:advanced_sps_crafting",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A17",
+      "x": 12.75,
+      "y": 41.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A17",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:magnetic_confinement_dimensionality_shock_device",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A18",
+      "x": 14.25,
+      "y": 41.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A18",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:eye_of_harmony",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A19",
+      "x": 3.75,
+      "y": 42.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A19",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:block_conversion_room",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A1A",
+      "x": 5.25,
+      "y": 42.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A1A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_block_conversion_room",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A1B",
+      "x": 6.75,
+      "y": 42.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A1B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:dragon_egg_copier",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A1C",
+      "x": 8.25,
+      "y": 42.5,
+      "disable_toast": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A1C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:solar_storm_aggregation_reactor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A1D",
+      "x": 9.75,
+      "y": 42.5,
+      "disable_toast": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A1D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:plasma_centrifuge",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A1E",
+      "x": 11.25,
+      "y": 42.5,
+      "disable_toast": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A1E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:plasma_extraction",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A1F",
+      "x": 12.75,
+      "y": 42.5,
+      "disable_toast": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A1F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:lhc",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21A20",
+      "x": 14.25,
+      "y": 42.5,
+      "disable_toast": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F22A20",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:god_forge",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21B00",
+      "x": -9,
+      "y": 45.0,
+      "shape": "hexagon",
+      "size": 1.35,
+      "icon": {
+        "id": "minecraft:bread",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F22B00",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21B01",
+      "x": -15.0,
+      "y": 47.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22B01",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:electric_cooking",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21B02",
+      "x": -13.5,
+      "y": 47.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22B02",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:fishing_ground",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21B03",
+      "x": -12.0,
+      "y": 47.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22B03",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:greenhouse",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21B04",
+      "x": -10.5,
+      "y": 47.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22B04",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_greenhouse",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21B05",
+      "x": -9.0,
+      "y": 47.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22B05",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:tree_growth_simulator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21B06",
+      "x": -7.5,
+      "y": 47.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22B06",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:transliminal_oasis",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21B07",
+      "x": -6.0,
+      "y": 47.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22B07",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:algae_farm",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21B08",
+      "x": -4.5,
+      "y": 47.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22B08",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_algae_farm",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21B09",
+      "x": -3.0,
+      "y": 47.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22B09",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:incubator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21B0A",
+      "x": -14.25,
+      "y": 48.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22B0A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_incubator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21B0B",
+      "x": -12.75,
+      "y": 48.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22B0B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:microorganism_master",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21B0C",
+      "x": -11.25,
+      "y": 48.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22B0C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:biochemical_reaction",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21B0D",
+      "x": -9.75,
+      "y": 48.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22B0D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:biochemical_extraction",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21B0E",
+      "x": -8.25,
+      "y": 48.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22B0E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:life_forge",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21B0F",
+      "x": -6.75,
+      "y": 48.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22B0F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mega_brewer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21B10",
+      "x": -5.25,
+      "y": 48.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22B10",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:slaughterhouse",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21B11",
+      "x": -3.75,
+      "y": 48.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22B11",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:boss_summoner",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C00",
+      "x": 9,
+      "y": 45.0,
+      "shape": "hexagon",
+      "size": 1.35,
+      "icon": {
+        "id": "ars_nouveau:source_gem",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C00",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C01",
+      "x": 3.0,
+      "y": 47.0,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:lv_mana_input_hatch",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22C01",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/mana_hatches)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C02",
+      "x": 4.5,
+      "y": 47.0,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:ulv_mana_generator",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22C02",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/mana_generators)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C03",
+      "x": 6.0,
+      "y": 47.0,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:super_mana_tank",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22C03",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/mana_tanks)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C04",
+      "x": 7.5,
+      "y": 47.0,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:mana_pool",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22C04",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/magic_stations)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C05",
+      "x": 9.0,
+      "y": 47.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C05",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:base_mana_distributor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C06",
+      "x": 10.5,
+      "y": 47.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C06",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:advanced_mana_distributor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C07",
+      "x": 12.0,
+      "y": 47.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C07",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_infuser",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C08",
+      "x": 13.5,
+      "y": 47.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C08",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_perfusion_device",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C09",
+      "x": 15.0,
+      "y": 47.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C09",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:industrial_altar",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C0A",
+      "x": 3.0,
+      "y": 48.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C0A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:alchemy_cauldron",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C0B",
+      "x": 4.5,
+      "y": 48.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C0B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_alchemical_device",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C0C",
+      "x": 6.0,
+      "y": 48.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C0C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_condenser",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C0D",
+      "x": 7.5,
+      "y": 48.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C0D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_alloy_blast_smelter",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C0E",
+      "x": 9.0,
+      "y": 48.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C0E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_beam_assembler",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C0F",
+      "x": 10.5,
+      "y": 48.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C0F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_garden",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C10",
+      "x": 12.0,
+      "y": 48.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C10",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mana_greenhouse",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C11",
+      "x": 13.5,
+      "y": 48.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C11",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:rune_engraving_chamber",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C12",
+      "x": 15.0,
+      "y": 48.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C12",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:pulse_machine_maintenance_pedestal",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C13",
+      "x": 3.0,
+      "y": 50.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C13",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:elven_portal",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C14",
+      "x": 4.5,
+      "y": 50.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C14",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:elf_exchange",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C15",
+      "x": 6.0,
+      "y": 50.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C15",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:celestial_condenser",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C16",
+      "x": 7.5,
+      "y": 50.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C16",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:cosmic_celestial_spire_of_convergence",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C17",
+      "x": 9.0,
+      "y": 50.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C17",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:the_primordial_reconstructor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C18",
+      "x": 10.5,
+      "y": 50.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C18",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:rarity_forge",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C19",
+      "x": 12.0,
+      "y": 50.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C19",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:resonance_flower",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C1A",
+      "x": 13.5,
+      "y": 50.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C1A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:exp_obelisk",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21C1B",
+      "x": 15.0,
+      "y": 50.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22C1B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:village_trading_station",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D00",
+      "x": -9,
+      "y": 52.5,
+      "shape": "hexagon",
+      "size": 1.35,
+      "icon": {
+        "id": "minecraft:firework_rocket",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D00",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D01",
+      "x": -15.0,
+      "y": 54.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D01",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:satellite_control_center",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D02",
+      "x": -13.5,
+      "y": 54.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D02",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:space_probe_surface_reception",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D03",
+      "x": -12.0,
+      "y": 54.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D03",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:space_station",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D04",
+      "x": -10.5,
+      "y": 54.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D04",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:large_expandable_space_station_core_module",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D05",
+      "x": -9.0,
+      "y": 54.5,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:space_station_docking_module",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22D05",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/station_modules)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D06",
+      "x": -7.5,
+      "y": 54.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D06",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:space_shield_hatch",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D07",
+      "x": -6.0,
+      "y": 54.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D07",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:energetic_photovoltaic_sail_controller",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D08",
+      "x": -4.5,
+      "y": 54.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D08",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:pulsating_photovoltaic_sail_controller",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D09",
+      "x": -3.0,
+      "y": 54.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D09",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:vibrant_photovoltaic_sail_controller",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D0A",
+      "x": -15.0,
+      "y": 56.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D0A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:orbital_smelting_facility",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D0B",
+      "x": -13.5,
+      "y": 56.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D0B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:orbital_fine_materials_factory",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D0C",
+      "x": -12.0,
+      "y": 56.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D0C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:orbital_nanoprecision_processing_chamber",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D0D",
+      "x": -10.5,
+      "y": 56.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D0D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:space_3d_printer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D0E",
+      "x": -9.0,
+      "y": 56.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D0E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:space_bio_research_module",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D0F",
+      "x": -7.5,
+      "y": 56.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D0F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:space_drone_dock",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D10",
+      "x": -6.0,
+      "y": 56.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D10",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:planetary_gas_collector",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D11",
+      "x": -4.5,
+      "y": 56.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D11",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:space_elevator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D12",
+      "x": -3.0,
+      "y": 56.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D12",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:assembler_module",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D13",
+      "x": -14.25,
+      "y": 57.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D13",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:resource_collection_module",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D14",
+      "x": -12.75,
+      "y": 57.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D14",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:engineered_data_module",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D15",
+      "x": -11.25,
+      "y": 57.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D15",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:road_of_heaven",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D16",
+      "x": -9.75,
+      "y": 57.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D16",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mega_se_assembler",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D17",
+      "x": -8.25,
+      "y": 57.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D17",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mega_se_assembly_line",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D18",
+      "x": -6.75,
+      "y": 57.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D18",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:mega_se_mining",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D19",
+      "x": -5.25,
+      "y": 57.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D19",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:dyson_sphere_launch_silo",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21D1A",
+      "x": -3.75,
+      "y": 57.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22D1A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:dyson_sphere_receiving_station",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21E00",
+      "x": 9,
+      "y": 52.5,
+      "shape": "hexagon",
+      "size": 1.35,
+      "icon": {
+        "id": "minecraft:barrel",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F22E00",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21E01",
+      "x": 2.25,
+      "y": 54.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22E01",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:item_vault",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21E02",
+      "x": 3.75,
+      "y": 54.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22E02",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:fluid_vault",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21E03",
+      "x": 5.25,
+      "y": 54.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22E03",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:general_vault",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21E04",
+      "x": 6.75,
+      "y": 54.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22E04",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:drawer_storage",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21E05",
+      "x": 8.25,
+      "y": 54.5,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:me_big_storage_access_hatch",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22E05",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/disk_storage_hatches)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21E06",
+      "x": 9.75,
+      "y": 54.5,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:me_tag_filter_input_bus_v2",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22E06",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/me_parts)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21E07",
+      "x": 11.25,
+      "y": 54.5,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:me_extend_pattern_buffer_v2",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22E07",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/pattern_buffers)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21E08",
+      "x": 12.75,
+      "y": 54.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22E08",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:super_molecular_assembler",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21E09",
+      "x": 14.25,
+      "y": 54.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22E09",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:molecular_assembly_factory",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21E0A",
+      "x": 15.75,
+      "y": 54.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22E0A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:me_wireless_connection_machine",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21E0B",
+      "x": 3.0,
+      "y": 56.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22E0B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:me_teleportation_endpoint",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21E0C",
+      "x": 4.5,
+      "y": 56.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22E0C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:me_muffler_hatch_v2",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21E0D",
+      "x": 6.0,
+      "y": 56.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22E0D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:me_void_box",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21E0E",
+      "x": 7.5,
+      "y": 56.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22E0E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:crafting_station",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21E0F",
+      "x": 9.0,
+      "y": 56.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22E0F",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:redstone_timer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21E10",
+      "x": 10.5,
+      "y": 56.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22E10",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:performance_monitor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21E11",
+      "x": 12.0,
+      "y": 56.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F22E11",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:industrial_platform_deployment_tools",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21E12",
+      "x": 13.5,
+      "y": 56.0,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:lv_trading_station",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22E12",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/trading_stations)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F21E13",
+      "x": 15.0,
+      "y": 56.0,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:slot_machine",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F22E13",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/game_machines)"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

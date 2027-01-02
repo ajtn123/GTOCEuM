@@ -5,8 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
 
-import com.gregtechceu.gtceu.utils.GTUtil;
-
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
@@ -30,12 +28,12 @@ public final class MachineTips implements BiConsumer<ItemStack, List<Component>>
     @Override
     public void accept(ItemStack stack, List<Component> tooltip) {
         for (var lines : builders) lines.accept(stack, tooltip);
-        show(tips, tooltip, GTUtil.isShiftDown());
+        show(tips, tooltip);
     }
 
-    public static void show(List<? extends TipSource> tips, List<Component> tooltip, boolean all) {
+    public static void show(List<? extends TipSource> tips, List<Component> tooltip) {
         var layout = new TipLayout();
         for (TipSource tip : tips) tip.addTo(layout);
-        layout.show(tooltip, all);
+        layout.show(tooltip);
     }
 }

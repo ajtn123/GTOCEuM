@@ -6,7 +6,10 @@ import com.gregtechceu.gtceu.api.item.TagPrefixItem;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.resources.language.I18n;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -24,6 +27,9 @@ import static com.gregtechceu.gtceu.utils.FormattingUtil.formatNumbers;
 public final class CoreClientEvents {
     private static final String ITEM_PREFIX = "item." + GtoceumCore.ID + ".";
     private static final String BLOCK_PREFIX = "block." + GtoceumCore.ID + ".";
+    /** The items that the two catalogs of the quest book have a page for. */
+    private static final TagKey<Item> MACHINES = TagKey.create(Registries.ITEM, GtoceumCore.id("catalog/machines"));
+    private static final TagKey<Item> CIRCUITS = TagKey.create(Registries.ITEM, GtoceumCore.id("catalog/circuits"));
 
     private CoreClientEvents() {}
 
@@ -119,10 +125,6 @@ public final class CoreClientEvents {
                 org.exodusstudio.stellaris.client.renderers.blender.BlenderBlockModel::createBodyLayer);
     }
 
-    /**
-     * Adds an item's summary line (its {@code <description id>.tooltip} text, as GTOCore does) and the lines in
-     * {@link ItemTooltips}.
-     */
     @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
     public static void secondaryItemName(ItemTooltipEvent event) {
         if (!net.neoforged.fml.ModList.get().isLoaded("bilingualtooltips") || event.getItemStack().isEmpty()) return;
@@ -138,6 +140,10 @@ public final class CoreClientEvents {
             SecondaryNames.add(event.getToolTip(), event.getFluidStack().getHoverName(), null);
     }
 
+    /**
+     * Adds an item's summary line (its {@code <description id>.tooltip} text, as GTOCore does) and the lines in
+     * {@link ItemTooltips}.
+     */
     @SubscribeEvent
     public static void onTooltip(ItemTooltipEvent event) {
         var stack = event.getItemStack();
@@ -172,5 +178,15 @@ public final class CoreClientEvents {
         for (var line : ItemTooltips.get(stack.getItem())) {
             tooltip.add(line.get());
         }
+    }
+
+    /** Says which catalog of the quest book has the item's stories and details. */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOW)
+    public static void catalog(ItemTooltipEvent event) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("ftbquests")) return;
+        var stack = event.getItemStack();
+        String name = stack.is(MACHINES) ? "machines" : stack.is(CIRCUITS) ? "circuits" : null;
+        if (name != null) event.getToolTip().add(
+                Component.translatable("gtoceum_core.catalog." + name).withStyle(ChatFormatting.DARK_GRAY));
     }
 }

@@ -360,7 +360,6 @@ public final class MagicMultiblocks {
                     .langValue("Mana Greenhouse")
                     .nonYAxisRotation()
                     .overclock(ManaGreenhouseMachine.ON_MANA)
-                    .tips(Component.translatable("gtoceum_core.machine.mana_greenhouse.tooltip"))
                     .recipeTypes(GTORecipeTypes.GREENHOUSE_RECIPES)
                     .block(GTOBlocks.MANASTEEL_CASING)
                     .structure(definition -> Structure

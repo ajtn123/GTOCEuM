@@ -1,0 +1,15 @@
+{
+  "values": [
+    "gtoceum_core:auto_configuration_maintenance_hatch",
+    "gtoceum_core:modular_configuration_maintenance_hatch",
+    "gtoceum_core:cleaning_configuration_maintenance_hatch",
+    "gtoceum_core:gravity_configuration_hatch",
+    "gtoceum_core:gravity_hatch",
+    "gtoceum_core:vacuum_configuration_hatch",
+    "gtoceum_core:vacuum_hatch",
+    "gtoceum_core:sterile_configuration_cleaning_maintenance_hatch",
+    "gtoceum_core:sterile_cleaning_maintenance_hatch",
+    "gtoceum_core:law_configuration_cleaning_maintenance_hatch",
+    "gtoceum_core:law_cleaning_maintenance_hatch"
+  ]
+}

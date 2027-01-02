@@ -1,0 +1,358 @@
+# SPDX-License-Identifier: MIT
+# localization/gto/zh_cn/quests/circuits.yaml has the parts of these pages that are based on GTOCore's texts.
+
+quests:
+  circuits:
+    title: 电路目录
+
+    F31000:
+      title: 电路目录
+      story:
+        - 《机器目录》的小妹妹，由同一个部门印制。这里的一切都会思考，其中有些正在想着你。
+        - ——格雷科技™ 市场部
+      quest_desc:
+        - 大多数配方只要求电路的电压等级，不限定具体种类，同级的任何电路都能使用。
+        - 每一行是一个系列，每一列是一个电压等级，从左侧的 ULV 到右侧的 MAX。
+        - 一个系列分为 4 步：处理器、集群、超级计算机、主机，每步高一个等级。因此，新系列的集群可以接替上一系列的超级计算机。
+        - 湿件及之前的系列，电路组装机可用熔融锡焊接，也可用一半用量的焊锡。
+
+    F31100:
+      title: 真空管与集成电路
+      story:
+        - 第一代产品。公司就是靠它们起家的，大厅的咖啡机至今还靠其中一块运转。
+      quest_desc:
+        - 它们都不需要超净间，耗电不超过 120 EU/t。
+    F31110:  # vacuum_tube
+      story:
+        - 它会发光，能暖手，一摔就碎。有些客户在家里总点着几个，专供夜晚使用。
+      quest_desc:
+        - 手工制作时，先做粗真空管，再手持它潜行右击运行中的真空泵。
+        - 组装机在 1 级真空下每次制作 2 个。加入熔融红色合金后，2 级真空制作 4 个，3 级真空配合退火铜导线制作 6 个。
+    F31111:  # basic_electronic_circuit
+      story:
+        - 每座工厂都会把第一块挂在墙上，之后的就都装进机器了。
+      quest_desc:
+        - 每块基板手工制作 1 个，用电路组装机制作 2 个。
+    F31112:  # good_electronic_circuit
+      story:
+        - 两块基础电路装上一块更好的基板。我们的创始人常说，没有人会需要比这更好的电路。创始人已经退休了。
+      quest_desc:
+        - 手工制作需要 3 个基础电子电路，用电路组装机只需 2 个。
+    F31120:  # nand_chip
+      story:
+        - 它对一切问题只有一个回答：不能都要。无论是计算还是管理，光靠这一句就能走得很远。
+      quest_desc:
+        - 可代替真空管。一个简易 SoC 在酚醛树脂印刷电路基板上可制作 8 个，在塑料印刷电路基板上可制作 12 个。
+    F31121:  # basic_integrated_circuit
+      story:
+        - 有人为了省导线，把一整块电路做进了一枚芯片。导线部门至今没有原谅他们。
+      quest_desc:
+        - 一枚 ILC 芯片可制作 2 个，不再需要真空管。
+    F31122:  # good_integrated_circuit
+      story:
+        - 同样小的芯片，更大的想法。它会加法，会减法，还会装忙。
+      quest_desc:
+        - 2 个基础集成电路可制作 2 个，所需的基础电路只有优质电子电路的一半。
+    F31123:  # advanced_integrated_circuit
+      story:
+        - 第一款有记忆的电路。你忘了取的每一单，它都记得。
+      quest_desc:
+        - 主要材料为 2 个优质集成电路、2 枚 RAM 芯片和 1 片氧化铝陶瓷薄片，30 EU/t 即可制作。
+
+    F31200:
+      title: 微型处理器
+      story:
+        - 第一批会自己思考的电路。它们想得最多的是：这里太热了。
+      quest_desc:
+        - 可用 SoC 代替 CPU 芯片和小零件，此时每块基板的产量翻倍，耗时降至四分之一。这需要超净间和更多电力，微芯片处理器为 600 EU/t，微型处理器为 2400 EU/t。
+    F31211:  # microchip_processor
+      story:
+        - 一整枚处理器，干的是基础电路的活。它没有抱怨，只是开始写诗了。
+      quest_desc:
+        - 一枚 CPU 芯片可制作 3 个，耗电 60 EU/t。
+    F31212:  # micro_processor
+      story:
+        - 快到你还没交代完，它就已经做完了。请检查一下它都做了什么。
+      quest_desc:
+        - 一枚 CPU 芯片可制作 2 个，耗电 60 EU/t。
+    F31213:  # micro_processor_assembly
+      story:
+        - 两枚处理器共用一块基板。它们事事意见一致，除了“这是谁的主意”。
+      quest_desc:
+        - 2 个微型处理器可制作 2 个集群，此时还不需要超净间。
+    F31214:  # micro_processor_computer
+      story:
+        - 它知道公司里每个人的工资。它已经要求开会了。
+      quest_desc:
+        - 2 个集群可制作 1 台超级计算机。这一步和下一步都需要超净间。
+    F31215:  # micro_processor_mainframe
+      story:
+        - 第一台拥有自己的框架、自己的房间和自己的停车位的计算机。
+      quest_desc:
+        - 2 台超级计算机可制作 1 台主机。使用进阶贴片元件可将耗时减半，1 个可代替 4 个普通元件。
+
+    F31300:
+      title: 纳米处理器
+      story:
+        - 零件已经小到没有人会摔坏了。现在大家只会弄丢。
+      quest_desc:
+        - 全部需要超净间。使用进阶贴片元件可将耗时减半，1 个可代替 4 个普通元件。
+    F31313:  # nano_processor
+      story:
+        - 它能顶一整个微型处理器集群，还能塞进指甲缝。保洁人员已经扫到过好几个了。
+      quest_desc:
+        - 一枚纳米 CPU 芯片在环氧树脂印刷电路基板上可制作 2 个，耗电 600 EU/t。一枚 ASoC 可制作 4 个，耗时为四分之一，耗电 9600 EU/t。
+    F31314:  # nano_processor_assembly
+      story:
+        - 它什么都不会忘，包括你让它删掉的东西。
+      quest_desc:
+        - 2 个纳米处理器和 8 枚 RAM 芯片可制作 2 个集群，耗电 600 EU/t。
+    F31315:  # nano_processor_computer
+      story:
+        - 气象部门用它做天气预报。它每天都报“超净间内无雨”，至今从未出错。
+      quest_desc:
+        - 2 个集群、4 枚 NOR 存储器芯片和 16 枚 RAM 芯片可制作 1 台超级计算机，耗电 600 EU/t。
+    F31316:  # nano_processor_mainframe
+      story:
+        - 要找到里面的处理器得用显微镜，要搬动这台主机得用叉车。这就是进步。
+      quest_desc:
+        - 2 台超级计算机可制作 1 台主机，耗电 1920 EU/t。
+
+    F31400:
+      title: 量子处理器
+      story:
+        - 同时回答“是”与“否”。我们的销售人员多年来一直是这么工作的。
+      quest_desc:
+        - 全部需要超净间。与纳米系列相同，使用进阶贴片元件可将耗时减半，1 个可代替 4 个普通元件。
+    F31414:  # quantum_processor
+      story:
+        - 只要没人看，它就能工作。我们已经请质检员闭上眼睛。
+      quest_desc:
+        - 一枚量子位 CPU 芯片和一枚纳米 CPU 芯片在纤维强化印刷电路基板上可制作 2 个，耗电 2400 EU/t。一枚 ASoC 可制作 4 个，耗时为四分之一，耗电 38400 EU/t。
+    F31415:  # quantum_processor_assembly
+      story:
+        - 两枚紧紧纠缠在一起的处理器。你夸其中一枚，另一枚就会脸红。
+      quest_desc:
+        - 2 个量子处理器可制作 2 个集群，耗电 2400 EU/t。
+    F31416:  # quantum_processor_computer
+      story:
+        - 它同时尝试所有答案，然后留下正确的那个。错误的答案由其他部门负责处理。
+      quest_desc:
+        - 2 个集群、4 枚 NOR 存储器芯片和 16 枚 RAM 芯片可制作 1 台超级计算机，耗电 2400 EU/t。
+    F31417:  # quantum_processor_mainframe
+      story:
+        - 送货单上写着：主机既在箱子里，又不在箱子里。请只开箱一次。
+      quest_desc:
+        - 2 台超级计算机可制作 1 台主机，耗电 7680 EU/t。
+
+    F31500:
+      title: 晶体处理器
+      story:
+        - 光照进去，答案就出来了。它们还很漂亮，设计部门坚称这不是巧合。
+      quest_desc:
+        - 全部只使用进阶贴片元件。
+    F31515:  # crystal_processor
+      story:
+        - 它不是造出来的，而是长出来的。每一枚都有一点小小的瑕疵，因此需要加价。
+      quest_desc:
+        - 一枚晶体 CPU 和 2 枚纳米 CPU 芯片在多层纤维强化印刷电路基板上可制作 2 个，耗电 9600 EU/t。一枚晶体 SoC 可制作 4 个，耗时减半，耗电 86000 EU/t。两种做法都需要超净间。
+    F31516:  # crystal_processor_assembly
+      story:
+        - 一块基板上放两枚晶体，整个房间就会发出降 B 调的嗡鸣。调音不在保修范围内。
+      quest_desc:
+        - 2 个晶体处理器和 24 枚 RAM 芯片可制作 2 个集群，耗电 9600 EU/t，需要超净间。
+    F31517:  # crystal_processor_computer
+      story:
+        - 它读过我们印制的所有说明书，并指出它们互相矛盾。它说得对。
+      quest_desc:
+        - 2 个集群、64 枚 NAND 存储器芯片和 32 枚 NOR 存储器芯片可制作 1 台超级计算机，耗电 9600 EU/t，需要超净间。
+    F31518:  # crystal_processor_mainframe
+      story:
+        - 最后一台没有心跳的主机。请享受这份安静。
+      quest_desc:
+        - 在装配线中用 2 台超级计算机制作，耗电 30720 EU/t，需要同名研究和 1000 mB 氖等离子体。
+
+    F31600:
+      title: 湿件处理器
+      story:
+        - 我们第一批需要吃早饭的电路。食堂已经知情。
+      quest_desc:
+        - 超级计算机和主机在装配线中制作，需要研究“湿件技术”。
+    F31616:  # wetware_processor
+      story:
+        - 它问我们外面天气怎么样，我们告诉它了。从那以后它总在走神，不过结果依然正确。
+      quest_desc:
+        - 一个神经处理单元、一枚晶体 CPU 和一枚纳米 CPU 芯片可制作 2 个，耗电 38400 EU/t，需要超净间。一枚湿件 SoC 可制作 4 个，耗时减半，耗电 150000 EU/t，但需要无菌超净间。
+    F31617:  # wetware_processor_assembly
+      story:
+        - 两枚装进同一个盒子。一开始它们只接对方的话，现在连我们的话也接。
+      quest_desc:
+        - 2 个湿件处理器可制作 2 个集群，耗电 38400 EU/t，需要超净间。
+    F31618:  # wetware_processor_computer
+      story:
+        - 它晚上自己跟自己下棋，双方都投诉过对手。
+      quest_desc:
+        - 在装配线中用 3 个集群和 144 mB 锌等离子体制作，耗电 38400 EU/t。
+    F31619:  # wetware_processor_mainframe
+      story:
+        - 我们邀请它加入董事会。它要求少开会、多制冷，最后只得到了制冷。
+      quest_desc:
+        - 在装配线中用 2 台超级计算机、钛等离子体和氙等离子体制作，耗电 300000 EU/t。
+
+    F31700:
+      title: 生物活性处理器
+      quest_desc:
+        - 电路装配线用 2 个处理器制作 1 个集群，用 3 个集群制作 1 台超级计算机，用 2 台超级计算机制作 1 台主机。主机的耗时是其余两者的 2 倍。
+        - 需要在输入总线中放入精密电路装配机器人，机器人不会消耗。生物活性系列从 MK I 开始，耗电 491520 EU/t。
+        - 机器人每高一级，功率为 4 倍，耗时为四分之一，向下取整到整刻。下方的各个系列也是如此。
+    F31717:  # bioware_processor
+      quest_desc:
+        - 电路组装机用一个生物活性处理器核心、一个神经处理单元和一枚 HASoC 制作 1 个，耗电 491520 EU/t，需要无菌超净间。
+    F31718:  # bioware_assembly
+      quest_desc:
+        - 主要材料为 2 个处理器、48 枚 RAM 芯片和 1000 mB 灭菌生物培养基原液。
+    F31719:  # bioware_computer
+      quest_desc:
+        - 主要材料为 3 个集群、64 枚 RAM 芯片、32 枚 NOR 存储器芯片和 1000 mB 灭菌生物培养基原液。
+    F3171A:  # bioware_mainframe
+      quest_desc:
+        - 主要材料为 2 台超级计算机、64 枚 RAM 芯片和一颗重力之星。
+
+    F31800:
+      title: 光学处理器
+      quest_desc:
+        - 步骤与生物活性系列相同，从 MK II 机器人开始，耗电 1966080 EU/t。
+    F31818:  # optical_processor
+      quest_desc:
+        - 电路组装机用一个光学处理器核心、4 枚光学 RAM 芯片和一枚 HASoC 制作 2 个，耗电 1966080 EU/t，需要超净间。
+    F31819:  # optical_assembly
+      quest_desc:
+        - 主要材料为 2 个处理器、24 枚光学 RAM 芯片和一条高并发密集型光计算通道。
+    F3181A:  # optical_computer
+      quest_desc:
+        - 主要材料为 3 个集群、32 枚光学 RAM 芯片、64 枚 NOR 存储器芯片、64 枚 NAND 存储器芯片和一颗重力之星。
+    F3181B:  # optical_mainframe
+      quest_desc:
+        - 主要材料为 2 台超级计算机、64 枚光学 RAM 芯片和 2 颗重力之星。
+
+    F31900:
+      title: 奇异处理器
+      quest_desc:
+        - 步骤与生物活性系列相同，从 MK III 机器人开始，耗电 7864320 EU/t。
+    F31919:  # exotic_processor
+      quest_desc:
+        - 电路组装机用一个奇异处理器核心、4 枚奇异 RAM 芯片和一枚 HASoC 制作 2 个，耗电 7864320 EU/t，需要超净间。
+    F3191A:  # exotic_assembly
+      quest_desc:
+        - 主要材料为 2 个处理器和 24 枚奇异 RAM 芯片。
+    F3191B:  # exotic_computer
+      quest_desc:
+        - 主要材料为 3 个集群、32 枚奇异 RAM 芯片、128 枚 NOR 存储器芯片和一颗易变之星。
+    F3191C:  # exotic_mainframe
+      quest_desc:
+        - 主要材料为 2 台超级计算机、64 枚奇异 RAM 芯片、16 个闪存和 2 颗易变之星。
+
+    F31A00:
+      title: 寰宇处理器
+      quest_desc:
+        - 步骤与生物活性系列相同，从 MK IV 机器人开始，耗电 31457280 EU/t。
+    F31A1A:  # cosmic_processor
+      quest_desc:
+        - 电路组装机用一个寰宇处理器核心、4 枚寰宇 RAM 芯片和一枚 HASoC 制作 2 个，耗电 31457280 EU/t，需要超净间。
+    F31A1B:  # cosmic_assembly
+      quest_desc:
+        - 主要材料为 2 个处理器和 24 枚寰宇 RAM 芯片。
+    F31A1C:  # cosmic_computer
+      quest_desc:
+        - 主要材料为 3 个集群、32 枚寰宇 RAM 芯片、32 枚奇异 RAM 芯片、64 枚 NOR 存储器芯片和 2 颗易变之星。
+    F31A1D:  # cosmic_mainframe
+      quest_desc:
+        - 主要材料为 2 台超级计算机、64 枚寰宇 RAM 芯片、16 个数据球和 4 颗易变之星。
+
+    F31B00:
+      title: 超因果处理器
+      quest_desc:
+        - 步骤与生物活性系列相同，只能使用 MK V 机器人，耗电 125829120 EU/t。
+    F31B1B:  # supracausal_processor
+      quest_desc:
+        - 电路组装机用一个超因果处理器核心、4 枚超因果 RAM 芯片和一台微型虫洞发生器制作 2 个，耗电 125829120 EU/t，需要超净间。
+    F31B1C:  # supracausal_assembly
+      quest_desc:
+        - 主要材料为 2 个处理器、8 枚简易光学 SoC、1 个递归折叠负空间和 1 个遏制奇异物质。
+    F31B1D:  # supracausal_computer
+      quest_desc:
+        - 主要材料为 3 个集群、32 枚超因果 RAM 芯片、16 个光学闪存和一颗核能之星。
+    F31B1E:  # supracausal_mainframe
+      quest_desc:
+        - 主要材料为 2 台超级计算机、2 颗核能之星和 1 个封闭类时曲线计算单元。
+
+    F31C00:
+      title: 全等级电路
+      story:
+        - 三个几乎覆盖所有电压等级的系列。印刷厂请我们把这一页写短一点。
+      quest_desc:
+        - 与其他电路一样，它们都可作为所属等级的电路使用。
+    F31C10:  # universal_circuits
+      title: 通用电路
+      story:
+        - 一种型号，处处通用。其实我们只换了个盒子。
+      quest_desc:
+        - 打包机可将任意电路变为同级的通用电路。这样样板和仓库里每个等级只需一种电路。
+        - 耗电 7 EU/t，ULV 耗时 2 刻，每高一级耗时翻倍。
+        - 拆解机返还的电路也是这种形式。
+    F32C10:
+      title: 任意通用电路
+    F31C11:  # magneto_resonatic_circuits
+      title: 磁共振电路
+      story:
+        - 有人在晶体旁边哼歌，晶体也跟着哼了起来。从那以后，研究部门就成了合唱团。
+      quest_desc:
+        - 电路组装机用 1 个低一级的磁共振电路、压印磁共振电路板和 1 颗共振紫晶制作 4 个。ULV 以真空管为起点。
+        - 等级从 ULV 到 UIV。ULV 耗电 30 EU/t，每高一级为 4 倍。HV 起需要无瑕的共振紫晶，ZPM 起需要精致的共振紫晶。
+        - 完成研究“磁共振电路升级”后，每次产出 5 个。
+    F32C11:
+      title: 任意磁共振电路
+    F31C12:  # suprachronal_circuits
+      title: 超时空电路
+      story:
+        - 你昨天将会订购它们。它们明天已经准时送到了。
+      quest_desc:
+        - 超时空装配线可制作所有等级的超时空电路，耗电 2013265920 EU/t，不需要其他电路。需要研究“超时空电路”和一架超维度无人机，无人机不会消耗。
+        - ULV 耗时 2 刻，消耗 1 mB 时空、10 mB 原始恒星混合物等离子体、100 mB UU 物质和 100 mB 錭錤錶。每高一级再增加同样的量，MAX 为 15 倍。
+        - 每个电路还需要 1 个时间碎片。
+    F32C12:
+      title: 任意超时空电路
+
+    F31D00:
+      title: 专用电路
+      story:
+        - 它们没有电压等级，并以此为荣。
+      quest_desc:
+        - 配方会直接指定它们，其他电路无法代替。
+    F31D10:  # crystal_circuits
+      title: 晶体电路
+      quest_desc:
+        - 激光蚀刻机用一颗人造宝石和 800 mB 蒸馏水制作 8 个，耗电 1920 EU/t。钻石需要精灵玻璃透镜，其余需要下界之星透镜。
+        - 冲压机床将四种各一个合成为一枚晶体 CPU，耗电 10000 EU/t，需要超净间。
+    F32D10:
+      title: 四种晶体电路中的任意一种
+    F31D11:  # hui_circuit_1
+      quest_desc:
+        - 电路组装机用 8 枚 SoC 和 32 枚 NOR 存储器芯片制作，耗电 7680 EU/t，需要超净间。
+        - 之后的每台工作站都由精密组装机在超净间中用前一台制作。它们用于制造中子设备、聚变线圈和聚变机械方块。
+    F31D12:  # hui_circuit_2
+      quest_desc:
+        - 精密组装机制作，耗电 30720 EU/t。
+    F31D13:  # hui_circuit_3
+      quest_desc:
+        - 精密组装机制作，耗电 30720 EU/t。
+    F31D14:  # hui_circuit_4
+      quest_desc:
+        - 精密组装机制作，耗电 122880 EU/t。
+    F31D15:  # hui_circuit_5
+      quest_desc:
+        - 精密组装机制作，耗电 491520 EU/t。
+    F31D16:  # suprachronal_mainframe_complex
+      quest_desc:
+        - 在装配线中制作，耗电 8053063680 EU/t，需要从微型到超因果每个系列各一台，共 10 台主机，以及研究“创造”。
+        - 制作一个创造电池需要 4 台。

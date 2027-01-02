@@ -1,0 +1,11 @@
+{
+  "values": [
+    "gtoceum_core:uv_thread_hatch",
+    "gtoceum_core:uhv_thread_hatch",
+    "gtoceum_core:uev_thread_hatch",
+    "gtoceum_core:uiv_thread_hatch",
+    "gtoceum_core:uxv_thread_hatch",
+    "gtoceum_core:opv_thread_hatch",
+    "gtoceum_core:max_thread_hatch"
+  ]
+}

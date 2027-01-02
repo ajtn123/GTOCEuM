@@ -20,7 +20,7 @@ GTOCEuM is in development. The [survival audit](progression/survival.md) covers 
 | [Space](core/space.md) | 15 worlds and 12 orbits, stations, the elevator, the Dyson sphere and the Eye of Harmony |
 | [AE2](core/ae2.md) and [power](core/power.md) | ME machines, the Pelara Mirror and power over ME networks |
 | [Magic](core/magic.md) | Mana and Source, Alfheim, Gaia Spirits and resonance |
-| [Quests](pack/quests.md) | 15 tech chapters, 15 magic chapters, Mineralogy in Natural History and GregTech in Miscellaneous |
+| [Quests](pack/quests.md) | 15 tech chapters, 15 magic chapters, Mineralogy in Natural History, and GregTech and the [catalogs](pack/quests.md#catalogs) of machines and circuits in Miscellaneous |
 | [Artwork](pack/rendering.md) | Original textures for items, blocks, machines and parts, progress bars, recipe panels, machine sounds and effects on 22 machine types |
 | [Settings](pack/configuration.md) | Defaults for the mods that affect progression |
 

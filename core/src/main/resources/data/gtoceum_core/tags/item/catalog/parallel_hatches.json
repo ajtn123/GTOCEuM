@@ -1,0 +1,10 @@
+{
+  "values": [
+    "gtoceum_core:uhv_parallel_hatch",
+    "gtoceum_core:uev_parallel_hatch",
+    "gtoceum_core:uiv_parallel_hatch",
+    "gtoceum_core:uxv_parallel_hatch",
+    "gtoceum_core:opv_parallel_hatch",
+    "gtoceum_core:max_parallel_hatch"
+  ]
+}

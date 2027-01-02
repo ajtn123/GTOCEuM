@@ -11,8 +11,10 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 /**
  * What a thermal reactor loses and how it keeps that down. GTOCore's reactors and their specification are in GTOLib,
@@ -83,30 +85,22 @@ public record ThermalReactorSpec(double passiveLoss, double basePeak, CoolantSpe
         return Component.translatable("gtoceum_core.thermal_reactor.tooltip." + key, args).withStyle(ChatFormatting.GRAY);
     }
 
+    private static Component names(Stream<Supplier<? extends Fluid>> fluids) {
+        var names = Component.empty();
+        fluids.forEach(fluid -> FormattingUtil.combineComponents(names, name(fluid)));
+        return names;
+    }
+
+    /** The reactor's page in the machine catalog has the numbers of each coolant and plasma. */
     public List<Component> tooltip() {
         var lines = new ArrayList<Component>();
         lines.add(line("loss", percent(passiveLoss)));
-        for (var coolant : coolants) {
-            String loss = percent(coolant.loss()), flow = FormattingUtil.formatNumbers(coolant.flow() / 20.0);
-            lines.add(coolant.result() == null ? line("coolant", name(coolant.fluid()), loss, flow) :
-                    line("coolant_return", name(coolant.fluid()), loss, flow, name(coolant.result())));
-        }
-        if (boosters.length > 0 && boosters[0].fuelRate() > 0) {
-            var names = Component.empty();
-            for (var booster : boosters) {
-                FormattingUtil.combineComponents(names, name(booster.plasma()));
-            }
-            var booster = boosters[0];
-            lines.add(line("matched", FormattingUtil.formatNumbers(1 / (1 - booster.reduction())), percent(booster.peak()),
-                    FormattingUtil.formatNumbers(booster.loadPerMb())));
-            lines.add(line("matched_plasmas", names));
-        } else for (var booster : boosters) {
-            lines.add(line("plasma", name(booster.plasma()), FormattingUtil.formatNumbers(1 / (1 - booster.reduction())), percent(booster.peak()),
-                    FormattingUtil.formatNumbers(booster.loadPerMb())));
+        lines.add(line("coolants", names(Arrays.stream(coolants).map(CoolantSpec::fluid))));
+        if (boosters.length > 0) {
+            lines.add(line(boosters[0].fuelRate() > 0 ? "matched_plasmas" : "plasmas",
+                    names(Arrays.stream(boosters).map(BoosterSpec::plasma))));
         }
         lines.add(line("heat", percent(SWEET_START), percent(SWEET_END), percent(basePeak)));
-        lines.add(line("cap"));
-        lines.add(line("safe"));
         return lines;
     }
 }

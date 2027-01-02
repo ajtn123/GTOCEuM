@@ -4,11 +4,12 @@ Write the game's texts in the YAML files here. Scripts convert them into the fil
 
 | YAML | Texts | Converted into |
 | --- | --- | --- |
-| `mit/<language>/quests/<chapter>.yaml` | The quests | `pack/config/ftbquests/quests/lang/<language>/<chapter>.json5` |
+| `mit/<language>/quests/<chapter>.yaml` | The quests and our own part of the [catalogs](../docs/pack/quests.md#catalogs) | `pack/config/ftbquests/quests/lang/<language>/<chapter>.json5` |
+| `gto/<language>/quests/<chapter>.yaml` | The part of the catalogs that is based on GTOCore's tooltips | The same file |
 | `mit/<language>/core.yaml` | Names, tooltips and messages of GTOCEuM's own features | `gtoceum_core/<language>.json`, together with the names in `gto/<language>/names.json` |
 | `mit/<language>/planet_names.yaml` | [Planet names](#planet-names) for the pack, grouped by the mod that supplies each text | `planet_names/<namespace>/lang/<language>.json` |
 | `gto/<language>/core.yaml` | Texts with GTOCore's wording, also where GTOCEuM changed it | The same file |
-| `gto/<language>/tooltips.yaml` | Lines of GTOCore's machine tooltips that GTOCEuM changed or leaves out | `gtoceum_tooltips/<language>.json`, together with GTOCore's other lines |
+| `gto/<language>/tooltips.yaml` | Lines of GTOCore's machine tooltips that GTOCEuM words differently | `gtoceum_tooltips/<language>.json`, together with GTOCore's other lines |
 | `mit/<language>/mods/<mod ID>.yaml` | Texts that GTOCEuM adds to a [mod in `mods/`](#mods-in-mods) | `src/localization/<mod ID>/<language>.json` in that mod |
 
 The first two folders keep [licenses](#licensing) and languages apart, and `mods/` keeps the mods apart. Otherwise split the files as you like. The scripts read all of them and go by the keys.
@@ -18,7 +19,7 @@ The first two folders keep [licenses](#licensing) and languages apart, and `mods
 ## Editing
 
 1. Edit English and Chinese together. Both need the same keys, and the tips and the story of each quest need the same number of paragraphs in both.
-2. Run `./dev.ps1 port-lang` from the repository root. When you leave out a line of a machine tooltip or remove an entry from `tooltips.yaml`, run `./dev.ps1 port-machines` instead. It reads GTOCore's line again and updates the ported machines.
+2. Run `./dev.ps1 port-lang` from the repository root. `BRIEF` in [`scripts/port/tooltips.py`](../scripts/port/tooltips.py) lists the lines of GTOCore's machine tooltips that stay. When you change it or remove an entry from `tooltips.yaml`, run `./dev.ps1 port-machines` instead. It reads GTOCore's lines again and updates the ported machines.
 3. After a change to a quest, run `packwiz refresh` from `pack/`.
 4. Commit the converted files with the YAML, those of a mod in its own repository. `./dev.ps1 check-tools` and `./dev.ps1 build` fail when they do not match.
 
@@ -98,9 +99,11 @@ A quest's `story` is a second list beside its tips. What happened in the pack's 
 
 Write it so that one sees who speaks. [Story](../docs/pack/quests.md#story) tells what has happened in the pack's world so far.
 
+A quest can have a part in `gto/` and another in `mit/`, such as a story based on GTOCore's tooltip and tips of our own. `port-lang` joins the two lists of a key, with the paragraphs from `gto/` first. Any other key may only have one text, or `port-lang` stops.
+
 A task can have a `title` too, beside the quests and under the last six digits of its own ID, such as `B12002`. Use one for a filter that takes any of several items, because FTB Quests would call it "Smart Filter".
 
-Under `gtoceum_tooltips`, a key without a text leaves out that line of GTOCore's. `_templates` holds the words that `port-lang` replaces in GTOCore's names of wireless machines.
+Under `gtoceum_tooltips`, `_templates` holds the words that `port-lang` replaces in GTOCore's names of wireless machines. A text under `gtoceum_core.machine.<ID>.tooltip` shows below the name of that machine without any code. Keep it to what one has to know to use the machine. Its story and its details go into the [Machine Catalog](../docs/pack/quests.md#catalogs).
 
 ## Style
 
@@ -168,16 +171,17 @@ The scripts replace or reject the wordings in the last column.
 Put a text in `gto/` when its English or Chinese wording comes from GTOCore, also after you change it. Put all other texts in `mit/`. The first line of each YAML file states its license. The [notices](../NOTICE.md) state the license of the JSON files and credit GregTech Odyssey.
 
 - `mit/` holds GTOCEuM's own texts under the MIT License. They stay MIT in the converted files.
-- `gto/`, `gtoceum_core/` and `gtoceum_tooltips/` hold texts from GTOCore under both of its licenses.
+- `gto/`, `gtoceum_core/` and `gtoceum_tooltips/` hold texts from GTOCore under both of its licenses, and so do the converted quest files of the two catalogs.
 - `mods/` exists only in `mit/`. The LGPL and GPL of those mods do not allow GTOCore's noncommercial texts.
 - Texts taken from another project keep that project's license. Give them a folder of their own beside `mit/` and `gto/`, and add it to `LICENSES` in `scripts/port/translations.py`. [Licensing](../docs/LICENSING.md#sources) lists what may be used. GTOCore's quest and monitor texts may not.
 
 ### Texts from GTOCore
 
-The machine tooltips are GTOCore's statistics, tips and stories at `89da3af61d72e972e49d77e904c4bf9ecc1a3224`. They come from these files in `src/main/java/com/gtocore/common/data/`:
+The machine tooltips and the [catalogs](../docs/pack/quests.md#catalogs) hold GTOCore's statistics, tips and stories at `89da3af61d72e972e49d77e904c4bf9ecc1a3224`. They come from these files in `src/main/java/com/gtocore/`:
 
-- `translation/GTOMachineTooltips.java`, `GTOMachineTooltipsA.java`, `GTOMachineStories.java` and `ComponentSlang.java`
-- `GTOMachines.java` and `machines/`
+- `common/data/translation/GTOMachineTooltips.java`, `GTOMachineTooltipsA.java`, `GTOMachineStories.java` and `ComponentSlang.java`
+- `common/data/GTOMachines.java` and `machines/`
+- `client/Tooltips.java` for the circuits
 
 `gto/<language>/names.json` holds GTOCore's names at the same commit.
 
@@ -186,5 +190,6 @@ GTOCEuM made these changes:
 - The texts were moved out of GTOCore's Java code into language files, many of them with new keys.
 - "EMI" became "JEI", the recipe viewer of this pack.
 - Other names and messages were reworded to fit the port. `gto/<language>/core.yaml` holds them.
+- Stories and details were moved from the tooltips of the machines and circuits to the two catalogs and reworded. `gto/<language>/quests/` holds them.
 - Tooltip lines of machines that GTOCEuM lacks, or describes in its own words, were left out.
-- Tooltip lines that do not hold for GTOCEuM's machines were rewritten or removed. `gto/<language>/tooltips.yaml` lists each one.
+- Tooltip lines that do not hold for GTOCEuM's machines were rewritten or removed. `gto/<language>/tooltips.yaml` lists the rewritten ones.

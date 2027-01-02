@@ -20,6 +20,9 @@ from workspace import write_changed
 
 TEXT = r'("(?:[^"\\]|\\.)*")'
 TIERS = [*style.TIERS]
+# Items whose tooltip in GTOCore is a story. The circuit catalog of the quest book tells it.
+STORIES = re.compile(r'(?:bioware|optical|exotic|cosmic|supracausal)_(?:printed_circuit_board|processor|assembly|computer|'
+                     r'mainframe)|hui_circuit_\d|suprachronal_mainframe_complex')
 
 
 # GTOCore's texts -----------------------------------------------------------------------------------------------------
@@ -115,10 +118,10 @@ def blocks(generated):
 
 
 def with_tooltips(kind, names, generated):
-    """The names, and the tooltips of those that have one."""
+    """The names, and the tooltips of those that have one. The stories of the circuits are in the quest book."""
     for name in names:
         yield f'{kind}.{NAMESPACE}.{name}', generated.get(f'{kind}.gtocore.{name}')
-        if tooltip := generated.get(f'{kind}.gtocore.{name}.tooltip'):
+        if (tooltip := generated.get(f'{kind}.gtocore.{name}.tooltip')) and not STORIES.fullmatch(name):
             yield f'{kind}.{NAMESPACE}.{name}.tooltip', tooltip
 
 

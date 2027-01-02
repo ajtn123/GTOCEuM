@@ -1,0 +1,8 @@
+{
+  "values": [
+    "gtoceum_core:me_extend_pattern_buffer_v2",
+    "gtoceum_core:me_extend_pattern_buffer_ultra_v2",
+    "gtoceum_core:me_catalyst_pattern_buffer_v2",
+    "gtoceum_core:me_wildcard_pattern_buffer_v2"
+  ]
+}

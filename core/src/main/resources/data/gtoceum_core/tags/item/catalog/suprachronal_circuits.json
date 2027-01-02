@@ -1,0 +1,19 @@
+{
+  "values": [
+    "gtoceum_core:suprachronal_circuit_ulv",
+    "gtoceum_core:suprachronal_circuit_lv",
+    "gtoceum_core:suprachronal_circuit_mv",
+    "gtoceum_core:suprachronal_circuit_hv",
+    "gtoceum_core:suprachronal_circuit_ev",
+    "gtoceum_core:suprachronal_circuit_iv",
+    "gtoceum_core:suprachronal_circuit_luv",
+    "gtoceum_core:suprachronal_circuit_zpm",
+    "gtoceum_core:suprachronal_circuit_uv",
+    "gtoceum_core:suprachronal_circuit_uhv",
+    "gtoceum_core:suprachronal_circuit_uev",
+    "gtoceum_core:suprachronal_circuit_uiv",
+    "gtoceum_core:suprachronal_circuit_uxv",
+    "gtoceum_core:suprachronal_circuit_opv",
+    "gtoceum_core:suprachronal_circuit_max"
+  ]
+}

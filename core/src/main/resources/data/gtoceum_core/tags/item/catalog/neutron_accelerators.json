@@ -1,0 +1,19 @@
+{
+  "values": [
+    "gtoceum_core:ulv_neutron_accelerator",
+    "gtoceum_core:lv_neutron_accelerator",
+    "gtoceum_core:mv_neutron_accelerator",
+    "gtoceum_core:hv_neutron_accelerator",
+    "gtoceum_core:ev_neutron_accelerator",
+    "gtoceum_core:iv_neutron_accelerator",
+    "gtoceum_core:luv_neutron_accelerator",
+    "gtoceum_core:zpm_neutron_accelerator",
+    "gtoceum_core:uv_neutron_accelerator",
+    "gtoceum_core:uhv_neutron_accelerator",
+    "gtoceum_core:uev_neutron_accelerator",
+    "gtoceum_core:uiv_neutron_accelerator",
+    "gtoceum_core:uxv_neutron_accelerator",
+    "gtoceum_core:opv_neutron_accelerator",
+    "gtoceum_core:max_neutron_accelerator"
+  ]
+}

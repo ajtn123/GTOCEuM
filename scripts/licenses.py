@@ -92,5 +92,5 @@ These files were built for the pack. Each contains the texts of its licenses and
 
 | File | Licenses | Source |
 | --- | --- | --- |''', *rows, '''
-The pack's settings are under the [MIT License](https://github.com/ajtn123/GTOCEuM/blob/26.1.2/LICENSE). All other mods, resource packs and shader packs are unmodified files of their authors, each with its own license.
+The pack's settings are under the [MIT License](https://github.com/ajtn123/GTOCEuM/blob/26.1.2/LICENSE). Only the quest texts of the Machine Catalog and the Circuit Catalog, `machines.json5` and `circuits.json5` in `config/ftbquests/quests/lang/`, also contain changed texts of [GTOCore](https://github.com/GregTech-Odyssey/GTOCore-Main). Those are under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) and [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). All other mods, resource packs and shader packs are unmodified files of their authors, each with its own license.
 '''])

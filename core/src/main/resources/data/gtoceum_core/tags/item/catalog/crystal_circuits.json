@@ -1,0 +1,8 @@
+{
+  "values": [
+    "gtoceum_core:ruby_crystal_circuit",
+    "gtoceum_core:sapphire_crystal_circuit",
+    "gtoceum_core:emerald_crystal_circuit",
+    "gtoceum_core:diamond_crystal_circuit"
+  ]
+}

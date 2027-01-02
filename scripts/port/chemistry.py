@@ -95,17 +95,13 @@ FITTING_PATHS = {
 
 def process_fitting(field, body, modes):
     method, expected = PROCESS_FITTINGS[field]
-    story = re.search(r'\.tips\(GTOMachineStories\.\w+\)', body)
     casing = re.search(r'\.workableCasingRenderer\([^\n]+\)', body)
     path = FITTING_PATHS.get(field, field.lower())
     if modes != expected or not casing or not re.search(rf'multiblock\(\s*"{path}",', body):
         raise ValueError(f'Review the old machine shell for {field}')
-    if not story and field not in {'LARGE_CRYSTALLIZATION_CHAMBER', 'LARGE_CRACKER'}:
-        raise ValueError(f'Review the old machine story for {field}')
-    lore = f'            {story[0]}\n' if story else ''
     renderer = casing[0].removesuffix('.recipeFluid()')
     return (f'    public static final MachineEntry<MachineDefinition> {field} = ProcessFitting.{method}()\n'
-            f'{lore}            {renderer}\n'
+            f'            {renderer}\n'
             '            .register();')
 
 

@@ -240,9 +240,10 @@ class RouteTests(unittest.TestCase):
                      research={'node': dict(parents=[], work=0)},
                      recipes=[dict(path='first', inputs=[['ore']], outputs=['dust']),
                               dict(path='second', inputs=[['missing']], outputs=['dust'])])
-        self.write('example.json5', dict(quests=[dict(id='quest', tasks=[dict(type='item', item={'id': 'dust'})])]))
+        for name in ('example', 'machines'):  # A page of the catalog does not count.
+            self.write(f'{name}.json5', dict(quests=[dict(id=name, tasks=[dict(type='item', item={'id': 'dust'})])]))
         result = progression(jobs, graph, self.folder)
-        self.assertEqual(result['first'], dict(tier='LV', quests=['quest'], sources={
+        self.assertEqual(result['first'], dict(tier='LV', quests=['example'], sources={
             'ore': 'environment', 'reactor': 'environment', 'research/node': 'unlock/node'}))
         self.assertIsNone(result['second']['tier'])
         self.assertEqual(result['second']['limit'], dict(aboveMax=False, unmet=[['missing']]))

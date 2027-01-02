@@ -1,0 +1,12 @@
+{
+  "values": [
+    "gtoceum_core:lv_trading_station",
+    "gtoceum_core:mv_trading_station",
+    "gtoceum_core:hv_trading_station",
+    "gtoceum_core:ev_trading_station",
+    "gtoceum_core:iv_trading_station",
+    "gtoceum_core:luv_trading_station",
+    "gtoceum_core:zpm_trading_station",
+    "gtoceum_core:uv_trading_station"
+  ]
+}

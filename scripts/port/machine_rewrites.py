@@ -344,9 +344,6 @@ def multiblock_a(text):
         return sub(r'(?s)\n +\.onWorking\(m -> \{.*?\n +\}\)', '', body, count=1)
 
     text = definition(text, 'RECYCLER', recycler)
-    text = in_definition(text, 'STELLAR_FORGE', {
-        '.allRotation()': '.allRotation()\n            '
-                          '.tips(Component.translatable("gtoceum_core.machine.stellar_forge.tooltip"))'})
     # MineController schedules physical work at linked sites. Neither controller runs a recipe map.
     text = add_import(text, 'dev.gtoceum.core.api.mining.MineController')
     for field, factory in [('VOID_MINER', 'outpost'), ('LARGE_VOID_MINER', 'regional')]:

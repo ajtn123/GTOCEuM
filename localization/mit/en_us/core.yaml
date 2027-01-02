@@ -132,7 +132,6 @@ gtoceum_core:
     dimensionally_transcendent_plasma_forge: Plasma roars
     super_particle_collider: Particle beam whirs
   tip:
-    source: "From: %s"
     laser: Accepts Laser Hatches
     only_laser: Accepts only laser hatches for energy
     cross_recipe: Runs several different recipes at once
@@ -146,7 +145,6 @@ gtoceum_core:
       multiplier: "Multiplier: %s"
       main_function: "Function: %s"
       capacity: "Capacity: %s"
-    nanites: "%s (%s): -%s%%"
   mana_pool:
     capacity: Holds %s mana in a 3×3 block
     merging: Aligned pools of the same kind merge
@@ -254,25 +252,25 @@ gtoceum_core:
       extension:
         desc: Raises base capacity from one to eight jobs before roof upgrades. Supports laser, acceleration and input/output hatches.
   refinery:
-    install: §7Install at least 42 Electrolytic Cells. Fill the unused cell positions with Clean Stainless Steel Casings. Each complete bank of 42 doubles throughput up to the full coil limit at 168.
+    install: §7Needs 42 to 168 Electrolytic Cells. Each further 42 double the parallels.
     capacity: "Cells: %s/%s · Banks: %s · %s K · Parallel Limit: %s"
     need: Restore enough cells and coil capacity for %s parallel charges to finish this batch.
   lines:
-    bank: §7Place a Cracking Unit in front. The bank accepts a Parallel Control Hatch and retains the coil energy discount.
-    hub: §7Place a Cracking Unit in front. The hub uses coil temperature for parallel capacity and a Thread Hatch for concurrent cracking and pyrolysis.
-    bath: §7Place a Large Chemical Bath in front. Install a Thread Hatch for concurrent washing and bathing and a Parallel Control Hatch to increase each batch.
+    bank: §7Goes behind the controller of a Cracker. Takes a Parallel Control Hatch.
+    hub: §7Goes behind the controller of a Cracker, which can then run pyrolysis too
+    bath: §7Goes behind the controller of a Large Chemical Bath. Takes a Thread Hatch and a Parallel Control Hatch.
     cracker: §7Select the bank or hub in the structure preview and place its fitting directly behind this controller. Only the hub supports pyrolysis.
     washer: §7Select the washing section in the structure preview. Its fitting goes directly behind this controller.
     restore: Restore the layout that started this batch to finish it.
   crystal:
-    install: §7Each seeded charge consumes its seed. The coils alone must reach the listed temperature. Replace the center of the roof with a Precision Cooling Section for parallel growth.
-    cooling: §7Fit in the center of the Crystallization Chamber roof to grow up to four crystals at once. An optional Parallel Control Hatch sets the limit instead.
+    install: §7Only the coils' own heat counts. A Precision Cooling Section in the roof allows parallels.
+    cooling: §7Goes into the center of the Crystallization Chamber's roof. Grows up to 4 crystals at once.
     basic: "Coils: %s K · Parallel Limit: %s · No precision cooling"
     precision: "Coils: %s K · Parallel Limit: %s · Precision cooling"
     need: Restore precision cooling and a parallel limit of %s to finish this batch
   cascade:
-    banks: §7Every eight Amprosium Gearbox Casings in place of Tungsten Steel Gearbox Casings add one independent job. Allow at least 17 free output slots for the mixed feeds.
-    install: §7Fit in the Rare Earth Centrifuge with eight tiered glass blocks to enable laser power. Each tier of the lowest glass grade quadruples capacity. Use a Parallel Control Hatch to set a lower limit.
+    banks: §7Every 8 Amprosium Gearbox Casings in place of Tungsten Steel Gearbox Casings add one job
+    install: §7Goes into the casing of the Rare Earth Centrifuge. With 8 tiered glass blocks, it allows laser power.
     capacity: "Gearboxes: %s/%s · Jobs: %s · Parallels per Job: %s"
     installed: "Cascade installed · Glass: %s/%s · Tier: %s"
     open: "No cascade · Glass: %s/%s · Tier: %s"
@@ -282,8 +280,8 @@ gtoceum_core:
       grade: Restore all eight windows to tier %s or higher.
       rotors: "Amprosium Gearbox Casings Needed: %s"
   flotation:
-    install: §7Replace up to four of the five roof casings with Flotation Cells. Each adds a job. Fit an aerator in the fifth position. Use a screwdriver to allow or prevent duplicate jobs.
-    aerator: §7Install in the Industrial Flotation Cell roof to double parallels per job. Each extra roof cell now adds two jobs. The side extension raises base capacity from one to eight jobs.
+    install: §7Takes up to 4 Flotation Cells in the roof, each for one more job, and a High-Capacity Aerator
+    aerator: §7Goes into the roof of the Industrial Flotation Cell. Doubles the parallels of each job.
     roof: "Roof Cells: %s/%s · No aerator"
     aerated: "Roof Cells: %s/%s · Aerator installed"
     capacity: "Job Limit: %s · Parallels per Job: %s · Repeat: %s"
@@ -294,9 +292,9 @@ gtoceum_core:
     off: Off
     on: On
   dryer:
-    trays: §7Replace up to three red steel casings. Each bank adds one set of coil parallels and raises the vacuum requirement by one tier. The first unlocks trinium drying.
-    unit: §7Replace one red steel casing to double dehydration parallels. Requires vacuum tier 2.
-    install: §7Keep at least two red steel casings. To use thread, overclock or laser hatches, fit a tray bank for vacuum drying or a vibration unit for dehydration.
+    trays: §7Goes into the casing of the Vacuum Drying Furnace, up to 3 times. Each adds one set of coil parallels and needs one vacuum tier more.
+    unit: §7Goes into the casing of the Vacuum Drying Furnace. Doubles the parallels of dehydration, but needs a tier 2 vacuum.
+    install: §7Takes up to 3 Drying Tray Banks and a Molecular Vibration Unit. Thread, overclock and laser hatches need them.
     required: Vacuum tier 1 plus one per tray bank. Place a pump beside the controller or Vacuum Interface at the same height. A Vacuum Maintenance Hatch supplies tier 4.
     trinium: Install at least one Drying Tray Bank and supply vacuum tier 2. Each extra bank requires one more tier.
     banks: "Tray Banks: %s/%s · No vibration unit"
@@ -314,9 +312,9 @@ gtoceum_core:
     heat: Digestion up to %s K
     distributed: "Manifold · Parallels: %s · Jobs: %s"
     single: "Single feed · Parallels: %s"
-    lid: §7Fit at the center of the tank roof. Keep clear of the hot vent above the lid.
-    manifold: §7Replace the upper window above the controller. Supports programmable inputs, coil parallels, laser power and a Thread Hatch.
-    install: §7For digestion, install a lid, four robust tungsten steel corner casings on the lower window row and eight matching floor coils around the center
+    lid: §7Goes into the center of the Leaching Tank's roof. Keep away from the hot vent above it.
+    manifold: §7Replaces the second glass above the controller of a Leaching Tank. Allows coil parallels, laser power and a Thread Hatch.
+    install: §7Digestion needs a Digestion Lid, 4 robust tungsten steel casings and 8 matching coils
     need:
       lid: Install the Digestion Lid in the center of the roof.
       lining: Fit robust tungsten steel casings at the four lower window corners.
@@ -325,7 +323,7 @@ gtoceum_core:
       extension: Restore the tank extension to finish the paid batch.
   chamber:
     install: §7Replace up to two inner PTFE pipe casings with High-Pressure Pipe Casings to unlock chambers C and D
-    expand: §7Eight chambers. Add a UV Thread Hatch for 12 or one of UHV or above for 16. Coils set the shared parallel limit.
+    expand: §7Eight chambers, 12 with a UV Thread Hatch and 16 with one of UHV or above
     front: A–H · Controller side, depth 0–5
     rear: I–P · Rear side, depth 6–12
     complex_ports: Use the color on each button for dedicated ports. Count depth from the controller. Unpainted ports are shared. Cyan supplies pressure.
@@ -552,6 +550,10 @@ gtoceum_core:
       busy: The network cannot take back the ingredients in this pattern buffer.
       storage: §7Sneak-right-click an ME Storage Access Hatch to replace it. The disk and its contents stay.
       patterns: §7Sneak-right-click a smaller ME Pattern Buffer to replace it. Patterns, shared items and proxies stay.
+  # In the tooltips of what has a page in these chapters of the quest book
+  catalog:
+    machines: More in the Machine Catalog
+    circuits: More in the Circuit Catalog
   condition:
     galaxy: Requires %s
   crafted_energy_cell: Creative Energy Cell (Inert)
@@ -607,8 +609,48 @@ gtoceum_core:
       slot: Electric pump (EV to MAX)
       missing: Insert an EV to MAX electric pump
       full: No room for water in the output
+    # GregTech shows <machine ID>.tooltip below the name of a machine.
     stellar_forge:
       tooltip: "§7Explodes if a recipe is interrupted, by a power failure for example: everything within 100 blocks is destroyed, bedrock included"
+    space_elevator:
+      tooltip: §7Needs UV power, 256 Nanotube Spools and a world with an orbit above it
+    road_of_heaven:
+      tooltip: §7A Space Elevator that needs 1024 Nanotube Spools. Only here do the mega modules run.
+    assembler_module:
+      tooltip: §7Works beside a running Space Elevator
+    resource_collection_module:
+      tooltip: §7Works beside a running Space Elevator
+    mega_se_assembler:
+      tooltip: §7Works only beside a running Road of Heaven
+    mega_se_assembly_line:
+      tooltip: §7Works only beside a running Road of Heaven
+    mega_se_mining:
+      tooltip: §7Works only beside a running Road of Heaven
+    space_station:
+      tooltip: §7The core of a station with up to 4 modules. It also needs a docking module and an environmental maintenance module.
+    large_expandable_space_station_core_module:
+      tooltip: §7The core of a station with up to 16 modules. Each extension module adds 4, up to 32.
+    space_3d_printer:
+      tooltip: §7Prints the housings of motors, pumps, pistons, emitters, sensors and field generators
+    energy_injector:
+      tooltip: §7Charges one item at a time with EU or FE. Batteries must not be of a higher tier than the machine.
+    element_copying:
+      tooltip: §7Makes the element on a Data Disc from UU matter. A scanner writes the disc.
+    wireless_energy_substation:
+      tooltip: §7Breaking the controller loses the stored energy
+    wireless_network_computation_transmitter_hatch:
+      tooltip: §7Hatches of one team on the same channel connect by themselves. Use a screwdriver to change the channel.
+    wireless_network_computation_receiver_hatch:
+      tooltip: §7Hatches of one team on the same channel connect by themselves. Use a screwdriver to change the channel.
+    wireless_data_transmitter_hatch:
+      tooltip:
+        0: Hatches of one team on the same channel connect by themselves. Use a screwdriver to change the channel.
+    wireless_data_receiver_hatch:
+      tooltip:
+        0: Hatches of one team on the same channel connect by themselves. Use a screwdriver to change the channel.
+    programmablec_hatch:
+      extra_tooltip:
+        0: Its contents are a group of inputs of their own, with their own Programmed Circuit
     elf_exchange:
       tooltip:
         0: §7Trades with the elves in bulk. Takes a Parallel Control Hatch. Does not overclock.

@@ -38,31 +38,12 @@ public final class GTOTips {
     }
 
     public GTOTips heading(Component title) {
-        return heading(TipSlot.FEATURES, title);
-    }
-
-    public GTOTips heading(TipSlot slot, Component title) {
-        layout.heading(slot, title);
+        layout.heading(title);
         return this;
     }
 
     public GTOTips group() {
-        layout.heading(TipSlot.FEATURES, null);
-        return this;
-    }
-
-    public GTOTips stats() {
-        layout.heading(TipSlot.STATS, null);
-        return this;
-    }
-
-    public GTOTips details(Component title) {
-        layout.heading(TipSlot.DETAILS, title);
-        return this;
-    }
-
-    /** The layout never sorts the lines of a section. */
-    public GTOTips keepOrder() {
+        layout.heading(null);
         return this;
     }
 
@@ -107,10 +88,6 @@ public final class GTOTips {
         return line(TipRole.UNSUPPORTED, body);
     }
 
-    public GTOTips detail(Component body) {
-        return line(TipRole.DETAIL, body);
-    }
-
     public GTOTips formula(Component body) {
         return line(TipRole.FORMULA, body);
     }
@@ -141,10 +118,6 @@ public final class GTOTips {
 
     public GTOTips stat(StatKind kind, Object value) {
         return line(TipRole.STAT, kind.line(value));
-    }
-
-    public GTOTips lore(Component body) {
-        return line(TipRole.LORE, body);
     }
 
     public GTOTips include(TipSource other) {

@@ -24,7 +24,7 @@ GTOCore also redefines GregTech's large machines. The port only takes the five t
 
 | Status | Calls | Reason |
 | --- | --- | --- |
-| Partly ported | `tips`, `moduleTooltips`, `tooltipBuilder` | [Tooltips](machines.md#tooltips) show GTOCore's statistics, tips and stories. The lines left out name GTOLib's hatch, heat and cleanroom values. |
+| Partly ported | `tips`, `moduleTooltips`, `tooltipBuilder` | [Tooltips](machines.md#tooltips) show GTOCore's statistics and brief tips. Its stories and details are in the [Machine Catalog](../pack/quests.md#catalogs). The lines left out name GTOLib's hatch, heat and cleanroom values. |
 | Optional | `ruleTooltips`, `additionalDisplay`, `renderer` | Notes on difficulty settings, displays and client models. The animated renderers are ported. The rest are static skins that have another model here. |
 | Optional | `onWorking` | A bolt that the lightning rod sometimes shows. It has no effect on production. |
 | Replaced | `recipeModifier`, `recipeModifiers` | These machines use GregTech's overclocking with the [shared upgrades](machines.md#speed-and-parallels) or enforce their own limits. |

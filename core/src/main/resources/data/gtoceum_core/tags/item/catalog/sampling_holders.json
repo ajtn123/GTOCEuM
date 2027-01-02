@@ -1,0 +1,12 @@
+{
+  "values": [
+    "gtoceum_core:computational_data_holder",
+    "gtoceum_core:catalysis_data_holder",
+    "gtoceum_core:energy_data_holder",
+    "gtoceum_core:thermodynamic_data_holder",
+    "gtoceum_core:optical_data_holder",
+    "gtoceum_core:storage_data_holder",
+    "gtoceum_core:biology_data_holder",
+    "gtoceum_core:interstellar_engineering_data_holder"
+  ]
+}

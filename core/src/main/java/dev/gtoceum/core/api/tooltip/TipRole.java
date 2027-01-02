@@ -14,7 +14,6 @@ public enum TipRole {
     PLAIN("", ChatFormatting.GRAY),
     STAT("", ChatFormatting.GRAY),
     FEATURE("• ", ChatFormatting.GRAY),
-    DETAIL("• ", ChatFormatting.GRAY),
     FORMULA("= ", ChatFormatting.GRAY),
     REQUIREMENT("! ", ChatFormatting.GOLD),
     ATTENTION("! ", ChatFormatting.YELLOW),
@@ -26,8 +25,7 @@ public enum TipRole {
     CONTROL("» ", ChatFormatting.AQUA),
     CONTROL_LEFT("» ", ChatFormatting.AQUA),
     CONTROL_RIGHT("» ", ChatFormatting.AQUA),
-    CONTROL_MIDDLE("» ", ChatFormatting.AQUA),
-    LORE("", ChatFormatting.DARK_GRAY);
+    CONTROL_MIDDLE("» ", ChatFormatting.AQUA);
 
     private final String marker;
     private final ChatFormatting colour;
@@ -42,17 +40,14 @@ public enum TipRole {
         return switch (this) {
             case SUMMARY -> TipSlot.SUMMARY;
             case STAT -> TipSlot.STATS;
-            case DETAIL -> TipSlot.DETAILS;
-            case LORE -> TipSlot.LORE;
             default -> TipSlot.FEATURES;
         };
     }
 
     MutableComponent line(Component body) {
-        boolean whole = this == HEADING || this == LORE || this == WARNING;
+        boolean whole = this == HEADING || this == WARNING;
         MutableComponent text = Component.empty()
                 .withStyle(whole ? colour : ownColours(body) ? ChatFormatting.WHITE : ChatFormatting.GRAY);
-        if (this == LORE) text.withStyle(ChatFormatting.ITALIC);
         if (!marker.isEmpty()) text.append(Component.literal(marker).withStyle(colour));
         return text.append(body);
     }

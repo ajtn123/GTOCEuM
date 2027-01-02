@@ -1,0 +1,21 @@
+{
+  "values": [
+    "gtoceum_core:uv_raybeam_generator",
+    "gtoceum_core:uhv_raybeam_generator",
+    "gtoceum_core:uev_raybeam_generator",
+    "gtoceum_core:uiv_raybeam_generator",
+    "gtoceum_core:uxv_raybeam_generator",
+    "gtoceum_core:opv_raybeam_generator",
+    "gtoceum_core:uv_crystal_exciter",
+    "gtoceum_core:uhv_crystal_exciter",
+    "gtoceum_core:uev_crystal_exciter",
+    "gtoceum_core:uiv_crystal_exciter",
+    "gtoceum_core:uxv_crystal_exciter",
+    "gtoceum_core:opv_crystal_exciter",
+    "gtoceum_core:excitation_crystal",
+    "gtoceum_core:beam_access_hatch",
+    "gtoceum_core:beam_redirector",
+    "gtoceum_core:adjustable_semi_reflector",
+    "gtoceum_core:ray_beam_polarizer"
+  ]
+}

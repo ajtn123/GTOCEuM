@@ -21,7 +21,7 @@ Rules for adding files and publishing builds. The [notices](../NOTICE.md) say wh
 | --- | --- | --- |
 | GTOCore-Main, current code | PolyForm Noncommercial 1.0.0 since `be76b59c` (October 20, 2026) | Core and Far Orbits. Keep the noncommercial terms out of LGPL and GPL forks. |
 | GTOCore-Main, [public code at `4c4e354d`](https://github.com/GregTech-Odyssey/GTOCore-Main/tree/4c4e354d2287be04f1f9ebe92234f104ac60ba3c/src/main/java/com/gtocore) | LGPL-3.0 | Mineralogy's materials, hosts, redistributed veins, planetary features, reservoirs and atmospheres. [Chemistry](../mods/gregtech-chemistry/NOTICE.md) adapts chemical definitions, equipment, Java plant layouts, processing and reactions from `com.gtocore` Java at this revision. |
-| GTOCore-Main, textures, models, texts and other assets | CC BY-NC-SA 4.0 | The same. Texts and data written in its code follow both licenses. Some textures come from Darkpuppey's Modded Overhauls and Astral Sorcery with permission given only to GTO. GTO does not list the files, so none of its textures are used. |
+| GTOCore-Main, textures, models, texts and other assets | CC BY-NC-SA 4.0 | The same, and the quest book's [catalogs](pack/quests.md#catalogs), which use its tooltips. Texts and data written in its code follow both licenses. Some textures come from Darkpuppey's Modded Overhauls and Astral Sorcery with permission given only to GTO. GTO does not list the files, so none of its textures are used. |
 | GTOCore's quests: `com/gtocore/data/quest/`, `textures/quest/`, `textures/gui/quest_icons.png`, `ui/questbook.json`, `gtocore.quest.*` | All Rights Reserved | None |
 | GTOCore's monitor system, `com.gtocore.common.machine.monitor` | All Rights Reserved | None |
 | GTOLib, and the mod selection, configuration and scripts of GTO's modpack | All Rights Reserved | None. Rebuild behavior from how GTOCore uses GTOLib. |
@@ -47,7 +47,7 @@ Every JAR that this workspace builds contains
 - `META-INF/NOTICE.md` with the authors, the licenses, GTOCEuM's changes and the address of the source, and
 - the text of each license in the `license` field of its `neoforge.mods.toml`, as `META-INF/LICENSES/<SPDX ID>.txt` without `-only` or `-or-later`. LGPL-3.0 also needs the text of GPL-3.0. A text that names its author has the project behind the ID, such as `MIT-Stellaris.txt`.
 
-`.\dev.ps1 build` and `pack` check this, also for JARs inside of JARs. `pack` writes a `NOTICE.md` into each archive. It lists our JARs with their licenses and the commits they were built from.
+`.\dev.ps1 build` and `pack` check this, also for JARs inside of JARs. `pack` writes a `NOTICE.md` into each archive. It lists our JARs with their licenses and the commits they were built from, and names the quest texts that are not under the MIT License.
 
 ## Publishing
 

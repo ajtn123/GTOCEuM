@@ -5,19 +5,15 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Collects a machine's tooltip lines into sections and lays them out. Without Shift the tooltip stays short: details
- * are hidden, and so are flavour texts and the last sections when there is more than {@link #SHORT} lines to show.
+ * Collects a machine's tooltip lines into sections and lays them out. The lines are brief: stories and details belong in
+ * the machine catalog of the quest book.
  */
 public final class TipLayout {
-    /** Lines shown without Shift. */
-    public static final int SHORT = 16;
-
     private static final class Group {
         final TipSlot slot;
         final @Nullable Component title;
@@ -33,8 +29,8 @@ public final class TipLayout {
     private @Nullable Group open;
 
     /** Starts a section. The lines that follow go under its title. */
-    public void heading(TipSlot slot, @Nullable Component title) {
-        open = new Group(slot, title);
+    public void heading(@Nullable Component title) {
+        open = new Group(TipSlot.FEATURES, title);
         groups.add(open);
     }
 
@@ -44,8 +40,7 @@ public final class TipLayout {
     }
 
     public void line(TipRole role, Component body) {
-        Group group = open;
-        if (role == TipRole.SUMMARY || role == TipRole.LORE || group == null) group = untitled(role.slot());
+        Group group = role == TipRole.SUMMARY || open == null ? untitled(role.slot()) : open;
         group.lines.add(role.line(body));
     }
 
@@ -59,31 +54,12 @@ public final class TipLayout {
     }
 
     /** Appends the laid out lines. */
-    public void show(List<Component> tooltip, boolean all) {
-        List<Component> shown = new ArrayList<>();
-        List<Component> lore = new ArrayList<>();
-        boolean hidden = false;
+    public void show(List<Component> tooltip) {
         groups.sort(Comparator.comparing(group -> group.slot));
         for (Group group : groups) {
             if (group.lines.isEmpty()) continue;
-            if (group.slot == TipSlot.DETAILS && !all) {
-                hidden = true;
-                continue;
-            }
-            List<Component> target = group.slot == TipSlot.LORE ? lore : shown;
-            if (group.title != null) target.add(TipRole.HEADING.line(group.title));
-            target.addAll(group.lines);
-        }
-        if (all || shown.size() + lore.size() <= SHORT) {
-            shown.addAll(lore);
-        } else {
-            hidden = true;
-            if (shown.isEmpty()) shown.addAll(lore);
-            if (shown.size() > SHORT) shown = shown.subList(0, SHORT);
-        }
-        tooltip.addAll(shown);
-        if (hidden) {
-            tooltip.add(Component.translatable("gtceu.tooltip.hold_shift").withStyle(ChatFormatting.DARK_GRAY));
+            if (group.title != null) tooltip.add(TipRole.HEADING.line(group.title));
+            tooltip.addAll(group.lines);
         }
     }
 }

@@ -276,6 +276,8 @@ def progression(routes, graph, chapters):
         pending.update(row.get('copies', {}))
     quests = defaultdict(set)
     for chapter in sorted(chapters.glob('*.json5')):
+        if chapter.stem in ('machines', 'circuits'):
+            continue  # The catalogs have a page for everything, whether the quest lines need it or not.
         for quest in read(chapter)['quests']:
             for task in quest.get('tasks', ()):
                 if task['type'] == 'item' and 'components' not in task['item']:

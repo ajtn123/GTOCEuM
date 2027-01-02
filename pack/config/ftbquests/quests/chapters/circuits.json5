@@ -1,0 +1,1223 @@
+{
+  "id": "0000000000F30000",
+  "group": "0000000000F00000",
+  "filename": "circuits",
+  "order_index": 2,
+  "icon": {
+    "id": "gtceu:advanced_integrated_circuit",
+    "count": 1
+  },
+  "autofocus_id": "0000000000F31000",
+  "default_quest_shape": "rsquare",
+  "default_min_width": 300,
+  "quests": [
+    {
+      "id": "0000000000F31000",
+      "x": 10.5,
+      "y": 1.5,
+      "shape": "hexagon",
+      "size": 1.5,
+      "icon": {
+        "id": "minecraft:book",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F32000",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31100",
+      "x": -2.25,
+      "y": 0.75,
+      "shape": "hexagon",
+      "size": 1.2,
+      "icon": {
+        "id": "gtceu:resin_printed_circuit_board",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F32100",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31110",
+      "x": 0.0,
+      "y": 0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32110",
+          "type": "item",
+          "item": {
+            "id": "gtceu:vacuum_tube",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31111",
+      "x": 1.5,
+      "y": 0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32111",
+          "type": "item",
+          "item": {
+            "id": "gtceu:basic_electronic_circuit",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31112",
+      "x": 3.0,
+      "y": 0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32112",
+          "type": "item",
+          "item": {
+            "id": "gtceu:good_electronic_circuit",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31120",
+      "x": 0.0,
+      "y": 1.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32120",
+          "type": "item",
+          "item": {
+            "id": "gtceu:nand_chip",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31121",
+      "x": 1.5,
+      "y": 1.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32121",
+          "type": "item",
+          "item": {
+            "id": "gtceu:basic_integrated_circuit",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31122",
+      "x": 3.0,
+      "y": 1.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32122",
+          "type": "item",
+          "item": {
+            "id": "gtceu:good_integrated_circuit",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31123",
+      "x": 4.5,
+      "y": 1.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32123",
+          "type": "item",
+          "item": {
+            "id": "gtceu:advanced_integrated_circuit",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31200",
+      "x": -0.75,
+      "y": 3.0,
+      "shape": "hexagon",
+      "size": 1.2,
+      "icon": {
+        "id": "gtceu:plastic_printed_circuit_board",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F32200",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31211",
+      "x": 1.5,
+      "y": 3.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32211",
+          "type": "item",
+          "item": {
+            "id": "gtceu:microchip_processor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31212",
+      "x": 3.0,
+      "y": 3.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32212",
+          "type": "item",
+          "item": {
+            "id": "gtceu:micro_processor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31213",
+      "x": 4.5,
+      "y": 3.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32213",
+          "type": "item",
+          "item": {
+            "id": "gtceu:micro_processor_assembly",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31214",
+      "x": 6.0,
+      "y": 3.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32214",
+          "type": "item",
+          "item": {
+            "id": "gtceu:micro_processor_computer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31215",
+      "x": 7.5,
+      "y": 3.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32215",
+          "type": "item",
+          "item": {
+            "id": "gtceu:micro_processor_mainframe",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31300",
+      "x": 2.25,
+      "y": 4.5,
+      "shape": "hexagon",
+      "size": 1.2,
+      "icon": {
+        "id": "gtceu:epoxy_printed_circuit_board",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F32300",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31313",
+      "x": 4.5,
+      "y": 4.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32313",
+          "type": "item",
+          "item": {
+            "id": "gtceu:nano_processor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31314",
+      "x": 6.0,
+      "y": 4.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32314",
+          "type": "item",
+          "item": {
+            "id": "gtceu:nano_processor_assembly",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31315",
+      "x": 7.5,
+      "y": 4.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32315",
+          "type": "item",
+          "item": {
+            "id": "gtceu:nano_processor_computer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31316",
+      "x": 9.0,
+      "y": 4.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32316",
+          "type": "item",
+          "item": {
+            "id": "gtceu:nano_processor_mainframe",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31400",
+      "x": 3.75,
+      "y": 6.0,
+      "shape": "hexagon",
+      "size": 1.2,
+      "icon": {
+        "id": "gtceu:fiber_reinforced_printed_circuit_board",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F32400",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31414",
+      "x": 6.0,
+      "y": 6.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32414",
+          "type": "item",
+          "item": {
+            "id": "gtceu:quantum_processor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31415",
+      "x": 7.5,
+      "y": 6.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32415",
+          "type": "item",
+          "item": {
+            "id": "gtceu:quantum_processor_assembly",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31416",
+      "x": 9.0,
+      "y": 6.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32416",
+          "type": "item",
+          "item": {
+            "id": "gtceu:quantum_processor_computer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31417",
+      "x": 10.5,
+      "y": 6.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32417",
+          "type": "item",
+          "item": {
+            "id": "gtceu:quantum_processor_mainframe",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31500",
+      "x": 5.25,
+      "y": 7.5,
+      "shape": "hexagon",
+      "size": 1.2,
+      "icon": {
+        "id": "gtceu:multilayer_fiber_reinforced_printed_circuit_board",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F32500",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31515",
+      "x": 7.5,
+      "y": 7.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32515",
+          "type": "item",
+          "item": {
+            "id": "gtceu:crystal_processor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31516",
+      "x": 9.0,
+      "y": 7.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32516",
+          "type": "item",
+          "item": {
+            "id": "gtceu:crystal_processor_assembly",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31517",
+      "x": 10.5,
+      "y": 7.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32517",
+          "type": "item",
+          "item": {
+            "id": "gtceu:crystal_processor_computer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31518",
+      "x": 12.0,
+      "y": 7.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32518",
+          "type": "item",
+          "item": {
+            "id": "gtceu:crystal_processor_mainframe",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31600",
+      "x": 6.75,
+      "y": 9.0,
+      "shape": "hexagon",
+      "size": 1.2,
+      "icon": {
+        "id": "gtceu:wetware_printed_circuit_board",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F32600",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31616",
+      "x": 9.0,
+      "y": 9.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32616",
+          "type": "item",
+          "item": {
+            "id": "gtceu:wetware_processor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31617",
+      "x": 10.5,
+      "y": 9.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32617",
+          "type": "item",
+          "item": {
+            "id": "gtceu:wetware_processor_assembly",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31618",
+      "x": 12.0,
+      "y": 9.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32618",
+          "type": "item",
+          "item": {
+            "id": "gtceu:wetware_processor_computer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31619",
+      "x": 13.5,
+      "y": 9.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32619",
+          "type": "item",
+          "item": {
+            "id": "gtceu:wetware_processor_mainframe",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31700",
+      "x": 8.25,
+      "y": 10.5,
+      "shape": "hexagon",
+      "size": 1.2,
+      "icon": {
+        "id": "gtoceum_core:bioware_printed_circuit_board",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F32700",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31717",
+      "x": 10.5,
+      "y": 10.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32717",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:bioware_processor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31718",
+      "x": 12.0,
+      "y": 10.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32718",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:bioware_assembly",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31719",
+      "x": 13.5,
+      "y": 10.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32719",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:bioware_computer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F3171A",
+      "x": 15.0,
+      "y": 10.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F3271A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:bioware_mainframe",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31800",
+      "x": 9.75,
+      "y": 12.0,
+      "shape": "hexagon",
+      "size": 1.2,
+      "icon": {
+        "id": "gtoceum_core:optical_printed_circuit_board",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F32800",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31818",
+      "x": 12.0,
+      "y": 12.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32818",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:optical_processor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31819",
+      "x": 13.5,
+      "y": 12.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32819",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:optical_assembly",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F3181A",
+      "x": 15.0,
+      "y": 12.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F3281A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:optical_computer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F3181B",
+      "x": 16.5,
+      "y": 12.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F3281B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:optical_mainframe",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31900",
+      "x": 11.25,
+      "y": 13.5,
+      "shape": "hexagon",
+      "size": 1.2,
+      "icon": {
+        "id": "gtoceum_core:exotic_printed_circuit_board",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F32900",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31919",
+      "x": 13.5,
+      "y": 13.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32919",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:exotic_processor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F3191A",
+      "x": 15.0,
+      "y": 13.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F3291A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:exotic_assembly",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F3191B",
+      "x": 16.5,
+      "y": 13.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F3291B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:exotic_computer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F3191C",
+      "x": 18.0,
+      "y": 13.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F3291C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:exotic_mainframe",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31A00",
+      "x": 12.75,
+      "y": 15.0,
+      "shape": "hexagon",
+      "size": 1.2,
+      "icon": {
+        "id": "gtoceum_core:cosmic_printed_circuit_board",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F32A00",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31A1A",
+      "x": 15.0,
+      "y": 15.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32A1A",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:cosmic_processor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31A1B",
+      "x": 16.5,
+      "y": 15.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32A1B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:cosmic_assembly",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31A1C",
+      "x": 18.0,
+      "y": 15.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32A1C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:cosmic_computer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31A1D",
+      "x": 19.5,
+      "y": 15.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32A1D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:cosmic_mainframe",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31B00",
+      "x": 14.25,
+      "y": 16.5,
+      "shape": "hexagon",
+      "size": 1.2,
+      "icon": {
+        "id": "gtoceum_core:supracausal_printed_circuit_board",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F32B00",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31B1B",
+      "x": 16.5,
+      "y": 16.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32B1B",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:supracausal_processor",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31B1C",
+      "x": 18.0,
+      "y": 16.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32B1C",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:supracausal_assembly",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31B1D",
+      "x": 19.5,
+      "y": 16.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32B1D",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:supracausal_computer",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31B1E",
+      "x": 21.0,
+      "y": 16.5,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32B1E",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:supracausal_mainframe",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31C00",
+      "x": -2.25,
+      "y": 18.75,
+      "shape": "hexagon",
+      "size": 1.2,
+      "icon": {
+        "id": "gtoceum_core:universal_circuit_max",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F32C00",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31C10",
+      "x": 0.0,
+      "y": 18.75,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:universal_circuit_ulv",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F32C10",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/universal_circuits)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31C11",
+      "x": 1.5,
+      "y": 18.75,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:magneto_resonatic_circuit_ulv",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F32C11",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/magneto_resonatic_circuits)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31C12",
+      "x": 3.0,
+      "y": 18.75,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:suprachronal_circuit_ulv",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F32C12",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/suprachronal_circuits)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31D00",
+      "x": -2.25,
+      "y": 21.0,
+      "shape": "hexagon",
+      "size": 1.2,
+      "icon": {
+        "id": "gtceu:computer_monitor_cover",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0000000000F32D00",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31D10",
+      "x": 0.0,
+      "y": 21.0,
+      "disable_toast": true,
+      "icon": {
+        "id": "gtoceum_core:ruby_crystal_circuit",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "0000000000F32D10",
+          "type": "item",
+          "item": {
+            "id": "ftbfiltersystem:smart_filter",
+            "count": 1,
+            "components": {
+              "ftbfiltersystem:filter": "item_tag(gtoceum_core:catalog/crystal_circuits)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31D11",
+      "x": 1.5,
+      "y": 21.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32D11",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:hui_circuit_1",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31D12",
+      "x": 3.0,
+      "y": 21.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32D12",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:hui_circuit_2",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31D13",
+      "x": 4.5,
+      "y": 21.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32D13",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:hui_circuit_3",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31D14",
+      "x": 6.0,
+      "y": 21.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32D14",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:hui_circuit_4",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31D15",
+      "x": 7.5,
+      "y": 21.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32D15",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:hui_circuit_5",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000000000F31D16",
+      "x": 9.0,
+      "y": 21.0,
+      "disable_toast": true,
+      "tasks": [
+        {
+          "id": "0000000000F32D16",
+          "type": "item",
+          "item": {
+            "id": "gtoceum_core:suprachronal_mainframe_complex",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "values": [
+    "gtoceum_core:wireless_data_transmitter_hatch",
+    "gtoceum_core:wireless_data_receiver_hatch",
+    "gtoceum_core:wireless_network_computation_transmitter_hatch",
+    "gtoceum_core:wireless_network_computation_receiver_hatch"
+  ]
+}

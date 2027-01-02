@@ -78,7 +78,7 @@ It makes Terrasteel, Alfsteel, Gaiasteel, Gaia, Aerialite and Thaumium with 144 
 
 ## Alchemy Cauldron
 
-A compact Manasteel structure with a heat hatch, buses, hatches and a Mana Input Hatch. The liquid in the heat hatch gives the temperature: lava 1,300 K, molten metal in an Advanced Heat Hatch up to 3,600 K. GTOCore tunes some recipes by parameters. Here they give the best yield. Test: `alchemy_cauldron`.
+A compact Manasteel structure with a heat hatch, buses, hatches and a Mana Input Hatch. The liquid in the heat hatch gives the temperature. A Heat Hatch passes on up to 850 K, an Advanced Heat Hatch up to 3,600 K. Lava has 1,300 K. GTOCore tunes some recipes by parameters. Here they give the best yield. Test: `alchemy_cauldron`.
 
 - **Solvents:** flowers and water make Fractal Petal Solvent. With more flowers, Runerock, Dragonstone, Shimmerwood, Shimmerrock, Bifrost and ethanol it becomes Cycle of Blossoms Solvent. Tiny Gaia dust makes Gaia Solvent.
 - **Animium:** Spirit Fragment, XP Juice and Well of Wisdom water.

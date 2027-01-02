@@ -1,0 +1,8 @@
+{
+  "values": [
+    "gtoceum_core:ph_sensor",
+    "gtoceum_core:heat_sensor",
+    "gtoceum_core:neutron_sensor",
+    "gtoceum_core:tissue_sensor"
+  ]
+}

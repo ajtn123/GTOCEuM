@@ -1,0 +1,18 @@
+{
+  "values": [
+    "gtoceum_core:lv_programmablec_hatch",
+    "gtoceum_core:mv_programmablec_hatch",
+    "gtoceum_core:hv_programmablec_hatch",
+    "gtoceum_core:ev_programmablec_hatch",
+    "gtoceum_core:iv_programmablec_hatch",
+    "gtoceum_core:luv_programmablec_hatch",
+    "gtoceum_core:zpm_programmablec_hatch",
+    "gtoceum_core:uv_programmablec_hatch",
+    "gtoceum_core:uhv_programmablec_hatch",
+    "gtoceum_core:uev_programmablec_hatch",
+    "gtoceum_core:uiv_programmablec_hatch",
+    "gtoceum_core:uxv_programmablec_hatch",
+    "gtoceum_core:opv_programmablec_hatch",
+    "gtoceum_core:max_programmablec_hatch"
+  ]
+}

@@ -1,0 +1,1074 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 AND CC-BY-NC-SA-4.0
+# Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
+# The parts of the Machine Catalog that are based on GTOCore's machine tooltips.
+# localization/mit/en_us/quests/machines.yaml has the other parts.
+
+quests:
+  machines:
+    # Parts and Upgrades
+    F21103:  # overclock_hatches
+      story:
+        - More aggressive overclocking, more powerful machines, more extreme speeds! And a much shorter warranty.
+      quest_desc:
+        - Each overclock gives a recipe 4 times the EU/t, and normally half the time. With this hatch, it cuts the time to 1/3 at UHV, 1/4 at UEV, 1/5 at UIV, 1/6 at UXV, 1/7 at OpV and 1/8 at MAX.
+    F21104:  # accelerate_hatches
+      story:
+        - It speeds up machines with a mysterious power. Our engineers opened one to see what is inside. It was closed again before they got a look. Enjoy it to the fullest!
+      quest_desc:
+        - It shortens every recipe that uses energy, overclocked or not. The duration can be set down to 50% with the LV hatch, and 2% lower with each further tier, down to 24% at MAX.
+        - Each tier that the hatch is below the voltage tier of the recipe adds 20% to the duration, up to 100%.
+    F2110A:  # mirror_hatch
+      quest_desc:
+        - It mirrors an input or output hatch of a multiblock in the same dimension. Buses, hatches and dual hatches work, and so do their ME versions.
+        - Sneak-right-click the target with a Data Stick, then right-click the mirror.
+    F2110C:  # drone_control_center
+      story:
+        - The factory grew, and the maintenance crews had to walk further every day. So the engineers built drones that repair faults and clear the ash out of muffler hatches, all directed from here. The crews have found new work. They maintain the drones.
+    F2110D:  # vacuum_pumps
+      quest_desc:
+        - A pump only serves the blocks to its sides, not those above or below.
+    F2110F:  # sensors
+      quest_desc:
+        - Between the minimum and the maximum, the signal grows from 1 to 15. Outside of them it is 0. Inverted, it falls from 15 to 1, and it is 15 outside.
+    F21110:  # radiation_hatch
+      quest_desc:
+        - Its dose is (radiation of the material - inhibition) × (1 + materials left in the slot / 64).
+        - When no material is left in the slot, the dose slowly falls to half and then ends. A redstone pulse clears it at once.
+    F21111:  # exhaust_fan
+      quest_desc:
+        - It takes the smoke of a muffler hatch whose exhaust faces it.
+
+    # Steam and Early Industry
+    F21201:  # large_steam_hatches
+      quest_desc:
+        - Each EU takes 2 mB of steam, 0.25 mB of high-pressure steam or 0.125 mB of supercritical steam. Each hatch only takes its own kind.
+    F21203:  # steam_piston_hammer
+      quest_desc:
+        - It runs 8 Forge Hammer recipes at once, at 1.5 times the duration.
+    F21204:  # large_steam_forge_hammer
+      quest_desc:
+        - It runs 32 Forge Hammer recipes at once, at 1.2 times the duration.
+    F21205:  # steam_pressor
+      quest_desc:
+        - It runs 8 Compressor recipes at once, at 1.5 times the duration.
+    F21206:  # steam_foundry
+      quest_desc:
+        - It runs 8 Alloy Smelter recipes at once, at 1.5 times the duration.
+    F21207:  # large_steam_macerator
+      quest_desc:
+        - It runs 32 Macerator recipes at once, at 1.2 times the duration.
+    F21208:  # steam_mixer
+      quest_desc:
+        - It runs 8 Mixer recipes at once, at 1.5 times the duration. It cannot take recipes with fluids.
+    F21209:  # large_steam_mixer
+      quest_desc:
+        - It runs 32 Mixer recipes at once, at 1.2 times the duration. It cannot take recipes with fluids.
+    F2120A:  # steam_separator
+      quest_desc:
+        - It runs 8 Centrifuge recipes at once, at 1.5 times the duration.
+    F2120B:  # large_steam_centrifuge
+      quest_desc:
+        - It runs 32 Centrifuge recipes at once, at 1.2 times the duration.
+    F2120C:  # large_steam_thermal_centrifuge
+      quest_desc:
+        - It runs 32 Thermal Centrifuge recipes at once, at 1.2 times the duration.
+    F2120D:  # steam_bath
+      quest_desc:
+        - It runs 8 Chemical Bath recipes at once, at 1.5 times the duration.
+    F2120E:  # large_steam_bath
+      quest_desc:
+        - It runs 32 Chemical Bath recipes at once, at 1.2 times the duration.
+    F2120F:  # steam_ore_washer
+      quest_desc:
+        - It runs 8 Ore Washer recipes at once, at 1.5 times the duration.
+    F21210:  # large_steam_ore_washer
+      quest_desc:
+        - It runs 32 Ore Washer recipes at once, at 1.2 times the duration.
+    F21211:  # large_steam_furnace
+      quest_desc:
+        - It runs 32 Electric Furnace recipes at once, at 1.2 times the duration.
+    F21212:  # steam_crusher
+      quest_desc:
+        - It runs 8 Ore Crusher recipes at once, at 1.5 times the duration.
+    F21213:  # large_steam_crusher
+      quest_desc:
+        - It runs 32 Ore Crusher recipes at once, at 1.2 times the duration.
+    F21214:  # large_steam_circuit_assembler
+      story:
+        - Later engineers cannot explain how the pioneers built this machine with the tools of their day. It runs on steam and gears alone, and still it doubles the circuits. Magic, perhaps. Nobody has come up with a better explanation.
+      quest_desc:
+        - "Engrave a circuit first: put 16 of it into an input bus and sneak-right-click the controller with an empty hand. The machine then only makes this circuit."
+        - It runs circuit recipes up to MV. A Large Steam Input Hatch raises this to HV and unlocks overclocking.
+        - Multiply mode doubles the circuits and takes 4 times as long. It is on at first. Sneak-right-click the controller with any item in your hand to switch it.
+    F21215:  # large_steam_solar_boiler
+      story:
+        - Living off the sky is an old tradition of this company. Our ancestors could not make solar panels, so they laid pipes flat in the sun and hoped for good weather. It is free, so nobody complains.
+    F21218:  # wind_mill_turbines
+      quest_desc:
+        - Wind speed = w × √(height + a random number up to 4 × w). Here w is 1 in dry weather, 1.5 in rain and 2 in thunderstorms.
+        - Rotors of wood turn in winds above 4, of iron and steel above 10 and of carbon above 2. In winds above 10 (wood), 20 (iron), 30 (steel) or 40 (carbon) they break at once.
+    F2121A:  # leap_forward_one_blast_furnace
+      story:
+        - "\"We're on the road!\", the workers sing while they set one more layer of frames on the chimney. Every layer helps the furnace. The song helps the workers."
+      quest_desc:
+        - The chimney has 2 to 32 layers of Steel Frames. Each layer gives 2 parallels. Every full 500 K of temperature add 1 to the parallel multiplier, so the parallels double at 1000 K and quadruple at 2000 K.
+        - While it works, it warms up by 1 K per tick, up to 2000 K. While it is idle, it cools down by 2 K per tick. Above 400 K, the duration of the next recipe is multiplied by 400 / temperature.
+        - The heat inside the chimney is deadly while the furnace runs. The more parallels, the worse.
+    F2121B:  # large_coke_oven
+      quest_desc:
+        - It runs 8 recipes at once.
+    F2121C:  # brick_kiln
+      story:
+        - An ancient kiln and primitive craftsmanship. It has no screen, no cables and no updates. It has never been out of order either.
+    F2121D:  # primitive_distillation_tower
+      quest_desc:
+        - The tower has up to 11 layers and runs recipes up to MV. Every fluid product needs an output hatch on its own layer. A layer can do without one, but then its product is lost.
+    F2121E:  # steam_cracker
+      quest_desc:
+        - "The temperature in the heat hatch sets the parallel limit: floor(4^((temperature - 450) / 450)). It counts from 450 to 1200 K, so the machine runs at most 10 parallels."
+        - "It also sets the share of severely cracked products: (temperature - 450) / 750. At 1200 K, everything is severely cracked."
+        - The raw material efficiency starts at the 40% that JEI shows and reaches 95% after 40 batches in a row.
+    F2121F:  # thermal_power_pump
+      quest_desc:
+        - It turns steam into the same amount of water.
+
+    # Ore and Raw Materials
+    F21302:  # digital_miner
+      story:
+        - Laziness is what drives technology. The DD-1672 digs at low power and a steady pace, and it asks for no maintenance. The perfect choice, says a sales department that has never held a pickaxe.
+    F21306:  # bedrock_drilling_rig
+      story:
+        - "The chairman's stern warning: \"This is a dangerous game with the laws of the universe.\" The drill tunnels into the bedrock and brings up rare elements from far below. In return, it may change the foundation of the world for good. The chairman signed the order himself."
+    F21307:  # void_fluid_drilling_rig
+      story:
+        - There is nothing in the void, the geologists said. The drilling team went anyway and came back with a full tank.
+      quest_desc:
+        - Put Dimension Data into an input bus to choose the world, and a Programmed Circuit to choose the fluid. Neither is used up.
+        - It needs at least ZPM power, 122880 EU/t.
+    F21308:  # infinity_fluid_drilling_rig
+      story:
+        - "Extra! Extra! Survey team finds fluid veins that refill themselves! The engineers built this rig overnight, and it drinks like a straw in a glass that never gets empty. The chairman nearly jumped at the news: all that energy, right under his own building! The pipes have not been quiet since."
+    F21309:  # advanced_infinite_driller
+      story:
+        - Bedrock is a border for other drills. This one ignores borders. With dimensional technology and a drill head that will not break, it relentlessly draws every drop of blood from the planet. The planet has been asked for a statement.
+      quest_desc:
+        - It has to be heated to 2000 K first. Every 5 ticks it takes temperature^1.3 mB of liquid blaze for 1 K, or of liquid blazecube for 1000 K.
+        - "Each run adds |temperature - 2000| / 2000 K. To cool it, supply 20000 mB of one coolant every 5 ticks: Distilled Water takes away 1 K, Liquid Oxygen 2 K, Liquid Helium 4 K."
+    F2130A:  # drilling_control_center
+      quest_desc:
+        - It raises the output of your team's fluid drills within 16 blocks. Each voltage tier above IV multiplies it by 1.5.
+    F2130B:  # large_gas_collector
+      story:
+        - A juicer for the atmosphere. It squeezes the breath out of a planet, from the thin air at the top to the thick air at the bottom. "One bottle beats six", says the label.
+    F2130E:  # lava_furnace
+      story:
+        - Rocks go in, lava comes out. Our engineers wrote a long report about the art of geothermal conversion. This is the summary.
+      quest_desc:
+        - Each cobblestone or stone gives 1000 mB of lava in 200 ticks at 16 EU/t.
+    F2130F:  # large_rock_crusher
+      quest_desc:
+        - It needs the matching fluid in an input hatch.
+    F21310:  # mantle_crusher
+      story:
+        - This machine borrows the strength of Pelara's mantle. Just throw the rocks in and leave the rest to the earthquake. The neighbors have been informed.
+      quest_desc:
+        - In Rock Crusher mode it needs the matching fluid in an input hatch.
+    F21312:  # isa_mill
+      story:
+        - "The Isa 1672N is painted green and is anything but. Heavy balls crush the wet ore by brute force, the exhaust smells, and nobody wants to touch what comes out. Its efficiency is surprisingly high. Our scientists hold their noses and admit: sometimes brute force does solve problems."
+    F21314:  # nano_phagocytosis_plant
+      story:
+        - Trillions of nanites fall upon the material like locusts upon a field. They take it apart, sort the pieces and leave nothing behind. They cannot tell a treasure from rubbish, so mind what you drop.
+    F21315:  # industrial_flotation_cell
+      story:
+        - Safety first, keep the alarm bells ringing! The U-276 has separated ore for a long time and knows its trade. It works with pine oil, so the workshop always smells of medicated oil. Whatever one thinks of that, nobody here gets bitten by mosquitoes.
+    F21316:  # giant_flotation_tank
+      story:
+        - Billions of bubbles work here as tiny elevators. Each takes a grain of mineral up to the top floor, where the foam glitters like a liquid galaxy. They only go up.
+    F21317:  # smart_siftering_hub
+      story:
+        - It knows every way of sifting there is and always picks the right one. Minerals leave it sorted to the grain. It once sorted the staff by shoe size. Nobody had asked for that.
+    F21318:  # holy_separator
+      story:
+        - The platform turns like an altar, and a solemn hum fills the hall like a hymn. The heavy moves out, the light stays in, and density settles every dispute. The staff find it very calming. Only their coffee comes apart.
+    F21319:  # integrated_ore_processor
+      quest_desc:
+        - "The Programmed Circuit sets the route:"
+        - "1: crush, macerate, centrifuge"
+        - "2: crush, wash, thermal centrifuge, macerate"
+        - "3: crush, wash, macerate, centrifuge"
+        - "4: crush, wash, sift, centrifuge"
+        - "5: crush, chemical bath, thermal centrifuge, macerate"
+        - "6: crush, chemical bath, macerate, centrifuge"
+        - "7: crush, chemical bath, sift, centrifuge"
+        - "8: crush, wash, macerate, electromagnetic separator"
+        - The module lets it run 8 different jobs at once.
+    F2131A:  # advanced_integrated_ore_processor
+      story:
+        - "Crushing, washing, centrifuging, macerating: it does everything at once, like an alchemist with endless hands. The older ore lines are said to be worried about their jobs."
+    F2131B:  # mega_bath_tank
+      story:
+        - The industrial version of a hot spring. Thousands of parts soak in a million liters, and gentle ripples run across the pool. Staff must not bathe in it, no matter how inviting it looks. It removes more than dirt.
+    F2131C:  # dissolving_tank
+      story:
+        - Not everything in this company is done with a hammer. Ordinary stirring spoils a medicine, say our pharmacists, and only an exact mixture stays stable. They asked for this tank themselves. Who wants to count drops all day?
+      quest_desc:
+        - Each batch draws only the amounts in the recipe. Extra fluid stays in the hatches.
+        - The extension module doubles the parallel limit and has room for up to 6 energy hatches and an Accelerate Hatch.
+    F2131D:  # digestion_tank
+      story:
+        - Employee C-936 of the canteen took waste from the mining department for salt and threw it into the cooking pot. It simmered slowly, and the waste came out purified. The soup did not. C-936 was rewarded with a fine of 500 technician coins and a cooking course, and the mining department got the pot. This is its lid.
+    F2131E:  # dissolution_core
+      story:
+        - Every substance has a solvent that is right for it, and this machine is the matchmaker. Van der Waals forces and hydrogen bonds take care of the rest, and the tank shines like a liquid rainbow. No couple has asked for a refund so far.
+    F2131F:  # vacuum_drying_furnace
+      quest_desc:
+        - "Vacuum drying: every 900 K above the recipe's temperature multiply the energy use by 95%, before overclocking. Every 1800 K make one overclock lossless."
+        - "Dehydration: the parallels double for every 900 K of coil temperature."
+    F21320:  # mega_vacuum_drying_furnace
+      story:
+        - In a vacuum, water has no choice but to leave. Wet foam goes in, pure powder comes out, and there is no air that could spoil it. While it runs, you hear a low hum. Nothing should hum in a vacuum. We are looking into it.
+    F21321:  # molecular_oscillation_dehydrator
+      story:
+        - '"Dehydrate! Dehydrate!" The war cry of Trisolaris, put to industrial use. It shakes every molecule until the water lets go. Now and then it flickers, as if it were sending signals to Alpha Centauri. Do not answer! Do not answer! Do not answer!'
+    F21322:  # rare_earth_centrifugal
+      story:
+        - "A beginner's machine with a serious job: it spins the earth until the earth gives up its secrets. It is not the most efficient one. The whole rare earth industry still began here."
+    F21323:  # comprehensive_tombarthite_processing_facility
+      story:
+        - From scandium to lutetium, the 17 rare earths look so much alike that chemists needed more than a century to tell them apart. This cascade sends each of them to its proper place. It hums like the heartbeat of the earth, steady and strong.
+
+    # Metalworking
+    F21401:  # magnetic_energy_reaction_furnace
+      story:
+        - Strong magnets hold an arc as hot as the core of a star. It makes things, and it takes things back to their elements. The air smells fresh and dangerous, like the minute after a thunderstorm.
+    F21402:  # extreme_electric_furnace
+      story:
+        - It smelts solids and mixes simple alloys, each in a zone of its own. The only sound is that of metal giving way. Next to a plasma furnace, it counts as gentle.
+    F21403:  # super_blast_smelter
+      story:
+        - Its plasma coils run hotter than the core of Pelara. From tungsten steel to neutron star matter, nothing stays solid in there. The furnace glows like a small captive star. Sunglasses are handed out at the gate.
+    F21404:  # blaze_blast_furnace
+      story:
+        - A colleague from Tinkers' Construct is fond of blazes and kept a spawner among the company's blast furnaces. A day later every furnace was coated in something very hot, ran twice as fast and took 64 items at a time. The spawner had to go. The method stayed.
+      quest_desc:
+        - It uses 2^(voltage tier - 2) / 2 mB/t of liquid blaze, at least 0.5 mB/t. It takes the first portion as soon as a recipe starts.
+        - Each voltage tier above MV raises the temperature by 100 K.
+    F21405:  # star_ultimate_material_forge_factory
+      story:
+        - Some materials only form in the heart of a dying star, so this factory keeps one busy. It is born, it bursts and it starts again, shift after shift. Everything from proto matter to dark matter can be picked up at the gate.
+    F21406:  # molten_core
+      story:
+        - "It imitates the inside of a star and brings any fluid to the heat of a planet's core. Liquid tungsten boils here like water. The \"Caution: Hot\" sticker is the cheapest part of the machine, and the only one that has to be replaced every day."
+    F21407:  # cold_ice_freezer
+      story:
+        - It began with an accident. An employee spilled liquid ice in the cryo control room, the ice reacted with the aluminium frame, and ever since, the pipes freeze 64 samples in a single turn. The chairman treasures this machine like a jewel. Nobody has seen the employee since.
+      quest_desc:
+        - It uses 2^(voltage tier - 2) / 2 mB/t of liquid ice, at least 0.5 mB/t. It takes the first portion as soon as a recipe starts.
+    F21408:  # compound_extreme_cooling_unit
+      story:
+        - "White-hot ingots, molten metal, even plasma: everything turns solid in a moment. Lasers spread the cold evenly, so that nothing cracks. Frost covers the whole machine like a polar glacier. Every summer the canteen asks whether it may borrow it."
+      quest_desc:
+        - Plasma Condenser recipes need the Plasma Condenser mode and the Plasma Condensing Wings. The wings are optional and do not affect the other modes.
+    F21409:  # plasma_condenser
+      story:
+        - For years, plasma was stable only on paper. Then our engineers learned to make a cold so extreme that it settles into a liquid one can pour. It is safer this way, and nothing goes to waste.
+      quest_desc:
+        - Each glass tier divides the duration by 1.1.
+    F2140A:  # atomizing_condenser
+      story:
+        - An operator was waiting for a pot of molten alloy when the lid blew off and alloy sprayed across the hall. The batch was ruined, and the manager would not be pleased. During the cleanup, the operator noticed that the protective gas had cooled the spray into fine grains, as good as any ground powder.
+        - The manager did not scold anyone but wrote it all down and built a machine that does it on purpose. The powder still has to go back into the blast furnace to become an ingot. Nobody has told the manager yet.
+    F2140B:  # phase_change_cube
+      story:
+        - Steel turns to water in here, and lava turns to stone in a blink. The machine rearranges the molecules inside a cube, much like the toy of the same name. Unlike most owners of the toy, it always finishes.
+    F2140D:  # high_temperature_reaction_hub
+      story:
+        - Every chamber keeps its own temperature, and together they glow like small suns being born. The heat reaches far beyond the door. Please check the insulation before you hang up your coat.
+    F2140E:  # sintering_furnace
+      story:
+        - Our designers fought for this furnace for countless days and nights. The HCS-41 has a perfect yield, and the industrial empire will stand on its ceramics. The cups in the canteen come from here as well. None has ever broken.
+    F2140F:  # giant_sintering_array
+      story:
+        - The craft is said to come from Jingdezhen, the old capital of porcelain. Masters taught it to their apprentices for a thousand years. We taught it to a machine, and it also works nights.
+      quest_desc:
+        - "The hotter the coils, the faster it runs. Duration multiplier: log(900) / log(coil temperature)."
+    F21410:  # isostatic_press
+      story:
+        - Materials science has always been the foundation of GregTech™, and industrial ceramics are its flagship. The CML-202 looks just like the press of a hundred years ago. Inside, nothing is the same. The old looks stayed because the chairman walked past the new ones.
+    F21411:  # neutron_forging_anvil
+      story:
+        - "Put your ear to the casing and you may hear the heartbeat of a neutron star. Under a trillion pascals, metal and powder alike take the shape that they are told to. Please follow the procedure strictly. Rule 1: do not reach in."
+    F21413:  # heavy_rolling
+      story:
+        - Ten thousand tonnes of pressure persuade any metal to give up its third dimension. Please do not roll for too long. The manual mentions a "dual-vector foil mode". It is a joke, probably.
+    F21414:  # mega_wiremill
+      story:
+        - What happens when metal meets absolute power? Under ten thousand tonnes of pressure, a thick ingot becomes a wire as fine as a hair, and the wires become the nerves of a whole civilization.
+    F21415:  # gravity_bending_device
+      story:
+        - Why push, when the plate can simply fall into shape? Several sources of gravity turn flat plates into curves and straight rods into rings. Space bends a little around the machine, and so does the light. Some of us spend the lunch break there, for the time travel.
+    F21416:  # superconducting_magnetic_presser
+      story:
+        - "A railgun, used for building instead of breaking. Electromagnets throw the metal into its mold with the force of a cannon shot. The intern who designed it can flick a coin to Mach 3. The note on the fuse box says: \"With this arm, I'll shoot through the future.\""
+    F21417:  # field_extruder_factory
+      story:
+        - "Metal flows into a mold that is not there. Maxwell's demon sits at the controls and sends every atom to its place: gears, pipes, screws, bearings. It works for free, because nobody knows where to send the salary."
+    F21419:  # extreme_compressor
+      story:
+        - Hydraulics that could move a planet, used on an ingot. Ingots become blocks, powder becomes plates, and in the end even the hardest metal sees reason. Its atoms have never been closer.
+    F2141A:  # gas_compressor
+      quest_desc:
+        - Overclocking does not cost any efficiency.
+    F2141B:  # thermo_press
+      story:
+        - Metals, ceramics, plastics and glue do not get along. This machine was developed to press them together until they do. It does not ask for their opinion.
+    F2141C:  # neutronium_wire_cutting
+      story:
+        - A thread of neutrons, kept close to absolute zero, cuts anything. Neutron star matter is no trouble, and whatever comes from Pelara is butter. Blue light means that the cut is going well. Please count your fingers afterwards.
+    F2141D:  # high_energy_laser_lathe
+      story:
+        - Photons dance through the transparent workshop and carve metal and diamond alike. Dazzling holograms appear above the workpiece while it turns. They serve no purpose, but visitors love them.
+    F21420:  # lightning_rod
+      story:
+        - Prometheus stole fire. We harness thunder. Snakes of electricity rage behind the glass like a captive thunder god, and Thor's hammer looks rather small beside them. Please take precautions against lightning before you enter.
+    F21421:  # superconducting_electromagnetism
+      story:
+        - Lorentz and Faraday work side by side in here, cooled by helium that has forgotten what friction is. Without any resistance, Ohm's law has the day off. Whatever leaves this hall has a clear sense of direction.
+    F21422:  # kerr_newman_homogenizer
+      story:
+        - Rotating charges drag spacetime along with them, and everything in it gets stirred. Even substances that cannot stand each other come out in perfect harmony. Human Resources has asked for a trial run.
+    F21423:  # three_dimensional_printer
+      story:
+        - Employee A317 owned a rare music disc. Their child carved it into the shape of a motor and fed it to the printer, and out came a motor that ran. Perhaps the child is a genius. The printer now makes this very motor by the thousand, and the company sent A317 the complete albums to say thank you. The child was grounded all the same.
+    F21424:  # iv_processing_array
+      quest_desc:
+        - Up to 16 single-block machines of one kind go inside. They set the recipes, the voltage and the number of parallels. No machine may have a higher tier than the glass.
+    F21425:  # luv_processing_array
+      quest_desc:
+        - Up to 64 single-block machines of one kind go inside. They set the recipes, the voltage and the number of parallels. No machine may have a higher tier than the glass.
+    F21427:  # processing_plant
+      story:
+        - During an inspection, the chairman saw the staff run from one machine to the next and had an idea. More than thirty small machines moved into a single hall, and the output multiplied. Nobody has to run any more. The company gym reports record numbers.
+
+    # Chemistry
+    F21501:  # chemical_plant
+      story:
+        - In chemistry, every molecule has a story to tell. The chairman holds an electron microscope and seems close to solving the mystery of the elements. His staff know that he is only posing for the photo.
+      quest_desc:
+        - Each coil tier above cupronickel takes 5% off the energy use and the duration.
+    F21502:  # chemical_complex
+      story:
+        - Billions of nanites perform chemistry here like an orchestra, and the reactors glow blue like small nebulae while they play. The chairman once called for an encore. We still have not used up the plastic.
+    F21503:  # reaction_furnace
+      quest_desc:
+        - Each voltage tier above MV raises the temperature by 100 K.
+    F21504:  # polymerization_reactor
+      story:
+        - Ordinary reactors are not good at tying molecules into chains. This stainless steel tank has a gift for it. PE, PTFE, PBI and PEEK, the company's favorite children, were all born here.
+      quest_desc:
+        - Each coil tier above cupronickel takes 5% off the energy use and the duration.
+    F21505:  # petrochemical_plant
+      story:
+        - Crude oil goes in at one end, and what plastics and fibers are made of comes out at the other. Cracking, reforming and fractionation play together like the three movements of a symphony. Our alchemists had looked for gold in the wrong color.
+    F21507:  # cracker_hub
+      story:
+        - Long chains go in, short chains come out. Six columns tear the hydrocarbons apart with heat and pressure, and the pipes carry the pieces away like blood vessels. Cracking is extremely violent. Please check the safety valves. Then check them again.
+    F21508:  # desulfurizer
+      quest_desc:
+        - The parallels double for every 900 K of coil temperature. The extension module takes up to 2 energy hatches, up to 2 Laser Target Hatches, an Overclock Hatch, an Accelerate Hatch and a Thread Hatch, which lets it run different recipes at once.
+    F21509:  # fuel_refining_complex
+      quest_desc:
+        - Each voltage tier above MV raises the temperature by 100 K.
+    F2150B:  # wood_distillation
+      story:
+        - "Green chemistry at its best: from logs to methanol, from sawdust to fibers, and nothing is thrown away. A faint scent of wood hangs in the air, as if the forest itself had moved into the factory. In a way, it has."
+    F2150C:  # compound_distillation_fractionator
+      story:
+        - '"Here the dark night of crude oil cracks into splinters of light, and steel geometry writes love letters to the molecules." Our chemical design department insisted on writing this page itself. It is very proud of the DHG-1020.'
+    F2150E:  # drawing_tower
+      story:
+        - Nothing carries data like optical fiber, and few things are as hard to make. The staff spent a week on a very tall tower, and the chairman asked whether they had nothing better to do. Nobody dared to answer. Then the first fiber came out, and the tower had made its point.
+      quest_desc:
+        - "Duration multiplier: 2 / 1.2^((height / 8) × (temperature - 5000) / 900), at least 0.00001."
+        - "Parallels: log₁.₀₈(temperature - 9600) - 84, at least 1."
+    F2150F:  # fiber_extruder
+      story:
+        - This is no ordinary sewing machine, and no loom either. The industrial empire of the future will hang from the fibers that it spins. They also make excellent curtains.
+    F21510:  # hand_of_arachne
+      story:
+        - Arachne challenged a goddess to a weaving contest and spent the rest of her life as a spider. The extra arms turned out to be useful. This machine has them as well, and it weaves four thin cables into a thick one.
+    F21511:  # pigment_mixer
+      story:
+        - It mixes three colors into all the others. The design department already owns four of these machines. One for each blue, they say.
+    F21512:  # chemical_vapor_deposition
+      quest_desc:
+        - Duration multiplier = 0.8 × 0.4^((coil temperature - 5400) / 9000), at least 0.2.
+        - Parallels = 4^(voltage tier - 1).
+    F21513:  # physical_vapor_deposition
+      quest_desc:
+        - Duration multiplier = √(1 / glass tier).
+        - Parallels = 4^(voltage tier - 1).
+    F21514:  # integrated_vapor_deposition_system
+      story:
+        - In the vacuum, atoms drift like stardust and settle into a perfect film, one layer at a time. From nano coatings to diamond films, nothing is too thin for it. The inspectors complain that they have never seen the product.
+    F21515:  # electroplating_bath
+      story:
+        - Once our engineers could extract the platinum metals, they began to mix this with that and that with this. At first they used an alloy blast smelter. But how could the rhodium-plated palladium ingots that they wanted ever come out of that? The word "plated" should have been a hint.
+      quest_desc:
+        - The top has two sides, left and right of the controller. The hatches of each side take the inputs of one half-reaction, and each side looks for its own recipe.
+        - Two half-reactions become one total reaction if they belong to the same electrolyte system, their charges are opposite and an ion membrane is installed. Either their ions have opposite charges, or one side uses up exactly what the other side makes.
+        - Energy use of the total reaction = sum of the energy use of both sides / 2. Duration = sum of duration × energy use of both sides / total energy use.
+        - "Which membrane fits depends on the ions: the Proton Exchange Membrane for protons, the Cation Exchange Membrane for other cations, the Anion Exchange Membrane for anions. If a reaction makes several ions, one of them has to pass."
+        - Each kind of membrane changes the duration and the energy use in its own way. A total reaction costs ⌈√parallels⌉ durability in an Ion Membrane Hatch and ⌈parallels^0.25⌉ in an Advanced Ion Membrane Hatch.
+    F21516:  # giant_electrochemical_workstation
+      story:
+        - Our chemistry has always been ahead of its time, and this is the latest result of our research. One workstation does the work of a whole street of plating baths, and it never mixes up the anode and the cathode. The street did, once.
+      quest_desc:
+        - For Electroplating Bath recipes, both half-reactions must lie in input hatches of the same color or in the same slot of an ME Pattern Buffer. Ion membranes still come from Ion Membrane Hatches.
+    F21517:  # crystallization_chamber
+      story:
+        - You thought that raw silicon goes straight from the blast furnace into a chip? Wake up! This is GregTech™! Nobody makes precise chips in a rough way. Electronic-grade silicon has to crystallize, slowly, until it is fit for precision work. Take your time. The crystal will.
+    F21519:  # crystal_builder
+      story:
+        - The Braggs, father and son, would have loved this place. Under enormous pressure, crystals grow atom by atom, without a single flaw. This takes patience. The machine has it, so you do not need any.
+    F2151A:  # nanites_integrated_processing_center
+      story:
+        - One center and its modules take the place of a whole chemical line. The nanites repair themselves, learn on the job and tidy up after work. The older lines have been told that they are valued colleagues.
+      quest_desc:
+        - "Each module unlocks its own recipes: Ore Extraction, Polymer Twisting, Bioengineering and Magic Reconstruction."
+        - "Nano swarms in the controller lower the chance of pollution. Each needs its own voltage: Iron (ZPM) 1%, Iridium (UV) 1.1%, Orichalcum (UHV) 1.2%, Infuscolium (UEV) 1.3%, Draconium (UIV) 1.4%, Cosmic Neutronium (UXV) 1.5%, Eternity (OpV) 1.6%."
+    F2151B:  # ore_extraction_module
+      story:
+        - 'The chairman watched the nanites take ore apart, element by element, and was delighted: "Like countless tiny miners, all in step!" Not one of them has ever asked for a raise.'
+    F2151C:  # polymer_twisting_module
+      story:
+        - Materials scientists always dreamed of editing matter like a text. Here the nanites rearrange the chains of molecules until the polymer reads the way you want. A spell checker is still in development.
+    F2151D:  # bioengineering_module
+      story:
+        - The most mysterious of the four modules. When the lights go on in the sterile chamber, the nanites begin to weave living matter, and the biologists hold their breath. "We stand on the threshold of life's mysteries!" the chief engineer declared. Someone asked him to close the door.
+    F2151E:  # magica_module
+      story:
+        - Our magicians had had enough of recipes that only work sometimes. They looked at the nanites next door and asked for help. After countless experiments, the nanites learned to steer magic at the level of molecules, and no magician has complained about chances since.
+
+    # Electronics and Assembly
+    F21601:  # integrated_assembler
+      story:
+        - 'From nano chips to starship engines, everything is put together here, by assembly units that line up like a conveyor belt across dimensions. Above the door it says: "Make the complex simple and the impossible routine." Below, in small print: "Do not reach in during spacetime fluctuations."'
+    F21602:  # component_assembler
+      story:
+        - "A thoughtful gift for our rookies: assembling becomes as easy as stacking blocks. A friendly reminder from the chairman: treat it well, because your first salary might not cover even one of its parts."
+      quest_desc:
+        - It runs recipes up to IV. The upgraded structure goes up to UV and takes Accelerate Hatches. The second upgrade also takes a Parallel Control Hatch and up to 2 Laser Target Hatches. The Component Assembly Line Casings limit the tier as well.
+    F21603:  # component_assembly_line
+      story:
+        - 'Years of work went into this line, and a staggering sum of money. Behind the iridium shell, thousands of servo motors dance in step, and every component comes off the same belt. The chairman said: "This is as close to divine creation as industry will ever get." Then he saw the maintenance bill.'
+    F21604:  # circuit_assembly_line
+      story:
+        - Designed by our best engineers. Behind the laminated glass the robots work in perfect order, and in company they work twice as well. Apparently nobody cares about the details. It makes gadgets that the old methods never could, and that was enough for the board.
+    F21605:  # nanites_circuit_assembly_factory
+      story:
+        - No furnace roars here, and no arm swings. In the silence, billions of nanites whisper to each other in the language of light and build cities inside a grain of silicon. We call these cities circuits. They are the nerves of the company.
+    F21606:  # precision_assembler
+      story:
+        - How does the DSW-17 work? Its program is on GitHub for all to read, and still nobody has managed to rebuild it. The part that matters lies in an isolated vault, and only an engineer's badge opens the door.
+    F21607:  # precision_assembly_center
+      story:
+        - The arms move like ballet dancers, and their errors are smaller than an atom. The platform absorbs every shock, the temperature never changes, and everyone wears a mask, because even heavy breathing disturbs the work. We do not talk about the sneeze.
+    F21608:  # advanced_assembly_line
+      story:
+        - "The staff were tired of the old assembly line, which was slow and a nuisance, and asked for a better one. Then the whole company pitched in: the mechanics built the frame, the electricians laid the circuits, and logistics brought the parts. The new model still has its limits, but it does several times the work."
+    F21609:  # nyarlathoteps_tentacle
+      story:
+        - Nothing moves in here, and yet the work gets done. Tentacles from another dimension handle matter at the level of quanta and weave it together on the loom of spacetime. The company calls it manufacturing beyond manufacturing. Please do not stare at the tentacles. They notice.
+    F2160A:  # pcb_factory
+      story:
+        - Nanites lay out every board atom by atom, on graphene that heals itself. The lithographers next door used to be proud of their microns. They have asked for a different building.
+      quest_desc:
+        - The structure tier is 1 for the main body, 2 with the tier 2 extension and 3 with the tier 3 extension behind it.
+        - "Nano swarms in the controller set the swarm tier: Gold is 1, Orichalcum 2 and Enderium 3. The lower of the two tiers counts. Without nano swarms the machine runs at tier 1."
+    F2160B:  # engraving_laser_plant
+      story:
+        - This hall carves matter with blades of light. Focus terawatts on a few microns and even spacetime bends a little. The beam is fine enough to engrave a QR code on a virus. Nobody knows what for, but the virus now has a website.
+      quest_desc:
+        - The Parallel Control Hatch works for Laser Engraving and Laser Welding recipes. Precision Laser Engraver recipes run one at a time.
+    F2160C:  # dimensional_focus_engraving_array
+      story:
+        - Six beams from different dimensions meet in a single point and draw with light, like the fingers of a god. The sphere in the middle glows in every color, as if a small universe were growing inside. Please do not take it home.
+    F2160D:  # nano_forge
+      quest_desc:
+        - "Structure tier: 1 without modules, 2 with the primary module, 3 with the primary module in its advanced version and the secondary module."
+        - "Put nano swarms into the controller: carbon gives swarm tier 1, amprosium 2, draconium 3. The lower of the two tiers counts. Without swarms the machine does not run."
+        - Parallels = number of swarms × 2^(machine tier - recipe tier).
+    F2160E:  # swarm_core
+      story:
+        - The birthplace of the nano swarms. Trillions of them leave this cradle, and each generation is a little smarter than the last. Please make sure that the control protocols are locked. We have checked twice.
+    F2160F:  # rocket_assembler
+      story:
+        - Airframe, engines and guidance system come together here and become a rocket. Then come the tests for leaks, structure and controls, and only a rocket that passes them all goes to the launch pad. There is no test for the crew.
+    F21611:  # particle_stream_matrix_filling_machine
+      story:
+        - It fills anything into anything, from water into an iron drum to plasma into a force field. Magnets guide every particle, so nothing spills. The engineers say that they have even canned light and sound. The shelf is dark and silent, so it must have worked.
+    F21612:  # gemini_containment_system
+      story:
+        - One twin wraps everything into perfect parcels, and the other brings sealed things back to light, like positive and negative charge. One night nobody was watching, and they packed and unpacked the same box until the morning.
+    F21613:  # disassembly
+      story:
+        - Are you still sorry about the casings of your retired assembly line? GregTech™ has long unlocked the secret of reverse entropy! Full refund if fake, no service fee!
+      quest_desc:
+        - "It takes apart what came out of these recipes: Assembler, Precision Assembler, Space Assembly, Assembly Line, Circuit Assembly Line and Suprachronal Assembly Line."
+        - Taking an item apart needs as much time and energy as making it. Items with several recipes cannot be taken apart.
+
+    # Power
+    F21701:  # large_semi_fluid_generator
+      quest_desc:
+        - It makes 4096 EU/t and uses 1 mB of lubricant every 72 ticks. With 1 mB/t of oxygen it burns twice the fuel and makes up to 12288 EU/t.
+        - The module multiplies the parallels and the maximum power by 4 and has room for up to 3 more dynamo hatches. The machine then takes in air 3 times as fast.
+    F21702:  # chemical_energy_devourer
+      quest_desc:
+        - It makes 131072 EU/t and uses 10 mB of lubricant every 72 ticks.
+        - With 16 mB/t of liquid oxygen it burns twice the fuel and makes up to 524288 EU/t. With 24 mB/t of dinitrogen tetroxide as well, it burns 4 times the fuel and makes up to 2097152 EU/t.
+    F21703:  # rocket_large_turbine
+      quest_desc:
+        - It makes 5120 EU/t. Each rotor holder tier above EV adds 10% efficiency and doubles the EU/t.
+        - The Auxiliary Turbine Array doubles the power and the rotor wear, makes 20% more out of the fuel and has room for up to 3 more dynamo hatches.
+    F21704:  # supercritical_steam_turbine
+      quest_desc:
+        - It makes 16384 EU/t. Each rotor holder tier above IV adds 10% efficiency and doubles the EU/t.
+        - The Auxiliary Turbine Array doubles the power and the rotor wear, makes 20% more out of the fuel and has room for up to 3 more dynamo hatches.
+    F21705:  # steam_mega_turbine
+      quest_desc:
+        - It makes 16384 EU/t. Each rotor holder tier above EV adds 10% efficiency and doubles the EU/t.
+        - All 12 rotors must be of the same material. While the turbine stands still, a Rotor Hatch puts its rotor into an empty rotor holder.
+        - With cupronickel coils, the rotors gain 1 speed per tick, as in a large turbine. With kanthal coils they gain 6.25, and 1.25 more for each further coil tier.
+        - The Auxiliary Turbine Array triples the power and the rotor wear, makes 30% more out of the fuel and has room for up to 4 more dynamo hatches.
+    F21706:  # gas_mega_turbine
+      quest_desc:
+        - It makes 65536 EU/t. Each rotor holder tier above IV adds 10% efficiency and doubles the EU/t.
+        - All 12 rotors must be of the same material. While the turbine stands still, a Rotor Hatch puts its rotor into an empty rotor holder.
+        - With cupronickel coils, the rotors gain 1 speed per tick, as in a large turbine. With kanthal coils they gain 6.25, and 1.25 more for each further coil tier.
+        - The Auxiliary Turbine Array triples the power and the rotor wear, makes 30% more out of the fuel and has room for up to 4 more dynamo hatches.
+    F21707:  # rocket_mega_turbine
+      quest_desc:
+        - It makes 98304 EU/t. Each rotor holder tier above IV adds 10% efficiency and doubles the EU/t.
+        - All 12 rotors must be of the same material. While the turbine stands still, a Rotor Hatch puts its rotor into an empty rotor holder.
+        - With cupronickel coils, the rotors gain 1 speed per tick, as in a large turbine. With kanthal coils they gain 6.25, and 1.25 more for each further coil tier.
+        - The Auxiliary Turbine Array triples the power and the rotor wear, makes 30% more out of the fuel and has room for up to 4 more dynamo hatches.
+    F21708:  # supercritical_mega_steam_turbine
+      quest_desc:
+        - It makes 262144 EU/t. Each rotor holder tier above LuV adds 10% efficiency and doubles the EU/t.
+        - All 12 rotors must be of the same material. While the turbine stands still, a Rotor Hatch puts its rotor into an empty rotor holder.
+        - With cupronickel coils, the rotors gain 1 speed per tick, as in a large turbine. With kanthal coils they gain 6.25, and 1.25 more for each further coil tier.
+        - The Auxiliary Turbine Array triples the power and the rotor wear, makes 30% more out of the fuel and has room for up to 4 more dynamo hatches.
+    F2170A:  # heat_exchanger
+      story:
+        - "Our engineers were losing heat by the tonne when a veteran had an idea: bring the hot fluid and the coolant close together in pipes of tungsten steel. After countless trials it worked, and precious high-grade steam came out as a bonus. Heat never goes to waste now, and the veteran has the warmest office in the building."
+      quest_desc:
+        - Every 10 seconds it returns the cooled alloy and one grade of steam. Supply 160 mB of the listed water for each 1 mB of hot alloy and leave room for both outputs.
+        - The higher grade of steam starts after 40 seconds of continuous operation. A stop resets the warm-up.
+    F2170B:  # fission_reactor
+      story:
+        - A new colleague from Mekanism brought this along on the first day. Nobody is sure whether it infringes somebody's intellectual property, but it does work well. The legal department prefers not to be asked.
+      quest_desc:
+        - Fuel components and cooling components go inside. The number of fuel components is the parallel limit, but fuel components next to each other make more heat.
+        - Cooling components only work next to a fuel component. Cooling limit = (cooling components - adjacent pairs of them / 3) × 8.
+        - The temperature starts at 298 K and falls by 1 K every 20 ticks while the reactor is idle. Above 1500 K the reactor takes damage, and it stops when it is fully damaged.
+        - Without enough cooling, the temperature rises every 20 ticks by base heat × (adjacent fuel components + 1). The recipe page shows the base heat.
+        - Cooling demand = base heat × parallels × temperature / 1500. Each unit takes 40 mB/t of distilled water or 1 mB/t of sodium potassium. An input of n times the demand speeds the recipe up by n times.
+        - "Distilled water becomes steam: output = input × min(160, 160 / 1.4^(373 - temperature)). Sodium potassium becomes the same amount of hot sodium potassium up to 825 K, or of supercritical sodium potassium above 825 K."
+    F21710:  # magnetic_fluid_generator
+      story:
+        - A torrent of plasma rushes past with majestic energy, and nothing in the machine turns. No rotor, no bearings, nothing to grease. The maintenance crew calls it the best colleague they have.
+      quest_desc:
+        - The heat value of the plasma sets the output. The energy leaves through a Laser Source Hatch, and the glass tier limits the tier of this hatch.
+        - It runs 16 parallels, doubled for each tier of the Laser Source Hatch above LV. The module makes this 64 parallels, tripled for each tier, and doubles the efficiency.
+        - Hermetic Casings above LuV multiply the efficiency by their tier / 4.
+        - Each overclock multiplies the output by 4 without more parallels. The fuel then yields less energy per unit.
+    F21711:  # luv_kuangbiao_one_giant_nuclear_fusion_reactor
+      story:
+        - The power of a star, locked up in steel. The plasma races around its magnetic cage at more than 100000000 °C, and still the hall is as quiet as a sleeping infant. Nothing that people have built comes closer to a star.
+      quest_desc:
+        - There are two kinds of modules. Each high-energy module doubles the heat capacity, up to four times. Build them level by level, because a module without the one before it has no effect.
+        - The overclock module takes an Overclock Hatch or a Thread Hatch. Only one of these modules can be installed.
+    F21712:  # uhv_fusion_reactor
+      quest_desc:
+        - It stores up to 1280000000 EU for the start of a reaction.
+    F21713:  # uev_fusion_reactor
+      quest_desc:
+        - It stores up to 2560000000 EU for the start of a reaction.
+    F21714:  # fuel_cell_generator
+      quest_desc:
+        - "Storage: the top has two sides, left and right of the controller. Put fuel with its reactants on one side and spent electrolyte on the other, and a fitting ion membrane into the hatch in the middle. Each side looks for its half-reaction on its own."
+        - Energy use = sum of both half-reactions / 2. Duration = 1 second × duration multiplier of the membrane. The parallels have no limit. Each run costs ⌈√parallels⌉ durability of the membrane in an Ion Membrane Hatch and ⌈parallels^0.25⌉ in an Advanced Ion Membrane Hatch.
+        - The fuel efficiency of the membrane multiplies the heat value of the fuel, and so the energy that is stored.
+        - "Release: any membrane works. Its discharge parallels set the limit, and it loses as much durability as the recipe has parallels."
+        - Storage needs energy hatches, release needs dynamo hatches. Change the mode while the machine is idle.
+    F21715:  # bio_oscillation_generator
+      quest_desc:
+        - Load it once with up to 64 tissues, up to 1000000000 mB of culture medium of a matching tier and a connecting rod.
+        - Base power in EU/t = tissue tier^connecting rod tier × number of tissues × culture medium (mB) × 8. An energy control module of tier 2 multiplies it by 1.2, one of tier 3 by 1.5.
+        - Every 20 ticks the connecting rod loses 1 durability, and the nutrient availability of the medium falls by 0.1% from 100%. At the threshold that you set, the medium is emptied as waste. Sneak-right-click with an empty hand to set it.
+        - The tissue grows from juvenile to adult, mature and elderly, and then it dies. Growth every 20 ticks = 4 × 2^(tissue tier - 1) × nutrient availability / (saturation factor + nutrient availability). A Tissue Sensor shows the growth points.
+    F21716:  # bio_oscillation_electric_stimulator
+      quest_desc:
+        - Connect it to a Bio Oscillation Generator with living tissue. A stimulation takes 12 seconds. At an intensity of 100% it uses 1000 growth points and the stimulation energy that is listed for the tissue. A lower intensity uses less of both. Sneak-right-click with an empty hand to set it.
+        - Afterwards the generator gives more power for up to 60 seconds. The stage of the tissue sets the boost, and more points make it last longer. A new stimulation adds to the time that is left and replaces the boost.
+    F21717:  # generator_array
+      quest_desc:
+        - It takes Steam Turbines, Combustion Generators, Gas Turbines, Semi-Fluid Generators, Rocket Engines and Naquadah Reactors.
+    F21718:  # energetic_photovoltaic_power_station
+      story:
+        - "Solar power is one of the company's fields of research. The staff were the first to try the PG-11, and they left it standing: hard to build, and not much power. Then a technician found out by accident that it is very good at collecting mana. It has had a second career ever since."
+      quest_desc:
+        - With 64 Daybloom Motifs in the input bus, it makes mana instead of EU, 1 for 1, and fills the Mana Pool 2 blocks below the controller.
+    F21719:  # pulsating_photovoltaic_power_station
+      story:
+        - After the second career of the PG-11, the company built a larger model. The PG-12 makes more power than its little sister. Nobody buys it for that.
+      quest_desc:
+        - With 64 Daybloom Motifs in the input bus, it makes mana instead of EU, 1 for 1, and fills the Mana Pool 2 blocks below the controller.
+    F2171A:  # vibrant_photovoltaic_power_station
+      story:
+        - The PG-13 is the largest of the three. The brochure praises its power output on three pages. The customers turn straight to page 4, the one about mana.
+      quest_desc:
+        - With 64 Daybloom Motifs in the input bus, it makes mana instead of EU, 1 for 1, and fills the Mana Pool 2 blocks below the controller.
+    F2171B:  # lightning_rods
+      quest_desc:
+        - "Put a vanilla lightning rod on top of it, pointing up. Each strike gives a random amount of energy, up to everything that the machine can hold: 6249984 EU at EV, 24999936 EU at IV and 99999744 EU at LuV."
+        - It gives out up to 256 A, one voltage tier lower. If lightning strikes while it is full, it explodes.
+        - Strikes within 8 ticks after a strike do not count. Each strike has a 30% chance of breaking the rod on top.
+    F2171D:  # wireless_energy_substation
+      quest_desc:
+        - It stores energy for the ME network that it is connected to. The energy hatches and interfaces of this network draw from it and fill it.
+        - The structure is 3 to 11 blocks wide (odd), 3 to 11 deep and 3 to 20 high. Fill the inside with storage and transfer units. No unit may have a higher tier than the glass.
+        - The supplied voltage is one tier above the highest ordinary unit, up to MAX. Devices can draw at any voltage up to it, and they use the lowest tier that is high enough.
+        - Energy comes in at any voltage and goes into the highest tier first. From UHV on, super storage and transfer units multiply the capacity and the throughput.
+    F2171E:  # wireless_dimension_repeater
+      quest_desc:
+        - Right-click the controller with an empty hand to see what the connected ME network stores and moves.
+    F21721:  # energy_injector
+      story:
+        - Is the battery box too slow for you? GregTech™ proudly presents the SCL-1000, a completely new fast charger. "Charge for 1 second, work for a whole year!" The legal department asks us to add that the length of a year is not guaranteed.
+
+    # Computing and Research
+    F21801:  # supercomputing_center
+      story:
+        - '"Computer Supercomputing Center", says the sign above the door. The sign painter was paid by the word. Inside, a hall full of computers has joined forces, and together they can work out almost anything, except a better name.'
+      quest_desc:
+        - Fill the inside completely. The casings set the tier. Vents, glass and components have to match it, and empty components of the same tier fill the gaps.
+        - "Tier 1: HPCA components, Computer Casing, Computer Heat Vent and Tungsten Borosilicate Glass."
+        - "Tier 2: NICH components, Biocomputer Casing, Phase Change Biocomputer Cooling Vents and Amprosium Borosilicate Glass."
+        - "Tier 3: GWCA components, Graviton Computer Casing, Anti-Entropy Computer Condensation Matrix and Taranium Borosilicate Glass. It bridges computation on its own."
+        - Maximum output = sum of the computation of all components × correction factor. At tiers 2 and 3, the factor falls every 10 ticks by (factor - 0.4)² / 50 × 0.8 / ln(factor + 60), but not below 0.8.
+        - Thermal conductors in the Thermal Conductor Hatch raise the factor again, up to 4 at tier 2 and up to 16 at tier 3. MFPC adds 0.18 per block, 0.02 per ingot and 0.0022 per nugget, Cascade-MFPC three times as much. Spent conductors stay in the hatch, so leave room for them.
+    F21802:  # computing_components
+      quest_desc:
+        - They go into GregTech's High-Performance Computation Array. A computing component gives 64 (NICH), 1024 (GWCA) or 16384 CWU/t (Stellar), and a cooling component of the same grade takes its heat.
+        - At full load, a computing component uses 491520, 7864320 or 503316480 EU/t, and its cooler 16, 64 or 512 mB/t of PCB Coolant.
+    F21804:  # data_center
+      quest_desc:
+        - When you place it, it joins your team and adds a slot to the research queue of the tech tree.
+        - It uses 1920 EU/t per data or optical hatch, or 30720 EU/t with an Optical Data Reception Hatch. Research doubles this and takes 5 mB/t of PCB Coolant.
+        - It takes up to 16 × 2^(glass tier - 6) × (1 + data hatch slots × 0.0001) × (1 + installed recipes × 0.01) CWU/t.
+        - The command /gto_research tree opens the tech tree, and /gto_research export records a recipe onto the data carrier in your hand.
+    F21805:  # data_access_hatches
+      quest_desc:
+        - The Bio Data Access Hatch has 25 slots and takes carriers up to the Atomic Archives. The Black Hole Data Access Hatch has 36 and takes them up to the Obsidian Matrix, the Virtual Universe Data Access Hatch 49 and up to the Microcosm.
+    F21806:  # data_export_machine
+      quest_desc:
+        - It writes a recipe that your team has unlocked in the tech tree onto a Data Stick or another data carrier.
+    F21808:  # sampling_holders
+      quest_desc:
+        - Installed on the right machine, a sampling holder turns what it sees into research points of its field. It writes them into the Sample Crystal inside.
+        - "Computation, on computers: √(maximum CWU/t) points every 100 ticks."
+        - "Catalysis, on chemical plants: each run with a catalyst gives recipe tier × parallels × standard energy / energy used. So thrifty recipes give more."
+        - "Energy, on large generators: after 900 ticks without a break, each run gives 1 point at UEV, 4 at UIV, 9 at UXV, 16 at OpV and 25 at MAX."
+    F21809:  # dataunit_scanning_station
+      quest_desc:
+        - It turns the data on Sample Crystals into research points for the whole team.
+        - Every crystal takes the same time and energy, no matter how much data it holds. Full crystals are therefore the better deal.
+    F2180B:  # intelligent_scanning_management_platform
+      quest_desc:
+        - It takes items from an ME network, one for each scan, and writes what it learns onto a Sample Crystal. Each scan also uses one crystal.
+        - Set the targets in its ME proxy, or switch on auto-pull to scan whatever the team does not know yet. A run takes 15 seconds at 8 × scanned bytes + 8 EU/t and scans each material only once.
+    F2180C:  # data_form_testing_plant
+      story:
+        - 'Why does some data pack so wonderfully tight, while other data turns into a matter ball that no one can ever open again? Why can one file shrink to nothing, and the next one not at all? Welcome to this episode of "I Love Invention": the Data Storage Testing Plant!'
+      quest_desc:
+        - Put in what the recipe asks for and a Programmed Circuit on 1.
+        - "Testing: give the machine any items or fluids through its Data Storage Testing ME Interface, as much as the recipe's data density capacity allows. It destroys everything that it takes in."
+        - Each insertion raises the fragmentation level by the type increase + min(ceil(initial capacity / bytes written) - 1, 60). The type increase is 0 for the same thing as before, 2 for something new and 15 for something that was there earlier.
+        - Analysis starts when the input stops or the capacity is full. It takes 20 + fragmentation level seconds. So offer many different things, each of them once and in large amounts.
+        - Data Storage points = floor(0.1 × log₂(initial capacity)² × number of inputs × fill ratio²). They go into the Sample Crystal in the Data Storage Sampling Holder.
+    F2180D:  # thermodynamic_analysis_platform
+      story:
+        - Its inventor used to work for Thermal Expansion. That company builds machines, materials and equipment of every kind, they told us, and spends next to nothing on thermodynamics. Lately it has been looking into thaumaturgy, without much luck. So the inventor packed up the platform, came to us and founded our Thermodynamics Research Institute.
+      quest_desc:
+        - The platform has a cold and a hot system. When they are at most 10 K apart, an analysis of 30 seconds starts and takes 122880 EU/t.
+        - "During the analysis, heat one system and cool the other through their heat hatches. The difference at the end counts: points = difference / 250 K. A cold side below 50 K and a hot side above 3500 K each add 50%."
+    F2180E:  # laser_computation_testing_platform
+      story:
+        - Computing with light is one of the company's favorite subjects. Solve it, and machines will think faster than ever before, and even the smallest line will be able to ride on ultra-high energy. Until then, the researchers shine lamps at each other and take notes.
+      quest_desc:
+        - Send a beam with an intensity of at least 64 into the Beam Access Hatch. Optics points per test = log₄(intensity) - 1.
+        - To make a beam strong enough, send it through an Excitation Crystal many times. Adjustable Semi-Reflectors on both sides form a resonator. Set how much light they let through.
+    F2180F:  # beam_machines
+      quest_desc:
+        - A Beam Generator sends a beam out of its front while it runs a recipe. Every 4 times the voltage doubles the light intensity.
+        - A Beam Redirector sends the beam out of the face that you right-click with an empty hand. An Adjustable Semi-Reflector only reflects a part of it. Sneak-right-click to change this share by 5%.
+        - An Excitation Crystal with a Crystal Exciter beside it doubles the light intensity. It costs 409.6 EU/t on average for each unit of incoming intensity, and an exciter gives at most 2 A of its voltage.
+        - "A Beam Polarizer turns the plane of the beam. The fluid inside sets the angle: 1000 mB of chloroethoxyethane with circuit 1 turn it by 45 degrees and are not used up."
+
+    # Water Purification
+    F21901:  # water_purification_plant
+      story:
+        - A speck of dirt ruins a chip, and so does a single ion. So the company's engineers lined up eight purification stages, and this plant keeps their time and pays their power bill. From silt that you can see to flaws inside a baryon, no impurity makes it to the end of this chain.
+      quest_desc:
+        - The plant finds the purification units within 32 blocks on its own, keeps their cycles in step and powers them. Its window shows the range.
+        - A cycle takes 120 seconds. Each parallel of a unit treats 1000 mB of water per cycle, and 90% of the water comes out purified.
+        - "Energy use in EU/t: the input water in mB × 2^(grade - 2)."
+        - If one of the first three steps fails, 90% of its water comes back. Later steps give nothing back.
+    F21902:  # clarifier_purification_unit
+      story:
+        - The first step is a physical filter the size of a house. Rapid sand filtration takes out 85% of the bacteria and almost everything that makes water cloudy, from silt to plankton.
+      quest_desc:
+        - "The success rate is 70%. Purified water in the input raises it: grade 1 to 85%, grade 2 to 90%, grade 3 to 95% and grade 4 to 100%. This uses 1/10, 1/20, 1/40 or 1/160 of the amount that comes out."
+        - The filters clog as water passes through. Backflushing takes 10000 mB of air for each point of blockage and 200000 to 299000 mB of water, and it puts out waste.
+    F21903:  # ozonation_purification_unit
+      story:
+        - The second step blows countless small bubbles of ozone through the water. Sulfur, iron and manganese turn into oxides that no longer dissolve, and the filters take them out.
+      quest_desc:
+        - "Each 10000 mB of input water uses 1 mB of ozone. The success rate depends on the ozone in the input hatches: 80 × ln(1 + ozone in mB / 10000) / ln(103) percent, rounded down. That is 80% from 1020000 mB on. Above 1024000 mB the unit explodes."
+        - Purified water in the input adds 15% at grade 2, for 1/10 of the amount that comes out, or 20% at grade 3, for 1/40 of it.
+    F21904:  # flocculation_purification_unit
+      story:
+        - Some dirt is too small for any filter, so the third step makes it bigger. Polyaluminium chloride sticks dust and microplastics together until the clumps can be filtered out.
+      quest_desc:
+        - Every 20 ticks the unit takes all polyaluminium chloride from its input hatches. Each 100000 mB adds 10% to the success rate.
+        - Only whole portions of 100000 mB count. The part that is left over, as a share of a portion, multiplies the success rate by 2^(-10 × share).
+        - It puts out Flocculation Waste Solution, which can be recycled.
+    F21905:  # ph_neutralization_purification_unit
+      story:
+        - Soil and rock leave acids and bases in the water, and sensitive materials suffer from both. The fourth step brings the pH to exactly 7, until the water reacts with nothing at all.
+      quest_desc:
+        - Each cycle starts at a random pH from 4.5 to 9.5. If the pH is 7.00 ± 0.05 at the end, the recipe succeeds. Otherwise it fails.
+        - Every 20 ticks the unit takes all sodium hydroxide and hydrochloric acid from its inputs. Each Sodium Hydroxide Dust raises the pH by 0.01, and each 10 mB of hydrochloric acid lowers it by 0.01.
+        - A pH Sensor shows the pH and turns it into a redstone signal.
+    F21906:  # extreme_temperature_fluctuation_purification_unit
+      story:
+        - Some polymers and microbes shrug off acids, clarifiers and filters. The fifth step puts them under extreme pressure and takes them from scorching to freezing and back, until there is nothing left to shrug.
+      quest_desc:
+        - Each recipe starts at 298 K. Heat the water above 10000 K and then cool it below 10 K to complete a heating cycle. Each cycle adds 33% to the success rate.
+        - Helium plasma heats the water by 80 to 120 K per mB, liquid helium cools it by 4 to 6 K per mB. The unit takes up to 0.5 mB/t of the plasma and 5 mB/t of the liquid.
+        - Above 12500 K the recipe fails and supercritical steam comes out.
+    F21907:  # high_energy_laser_purification_unit
+      story:
+        - Only ions are left now, and they would short out the wafers of tomorrow. The sixth step fires light of ten colors at the water, until each of them has given up its spare electron.
+      quest_desc:
+        - The lens in the Lens Housing has to be changed while the recipe runs. When a change is due, the Lens Indicator Hatch outputs a redstone signal. This happens at random intervals of 6 to 12 seconds, and you have 4 seconds to react.
+        - "Put in the lenses in this order: Red, Orange, Brown, Yellow, Green, Cyan, Blue, Purple, Magenta, Pink."
+        - Each change in time, followed by 4 seconds of running, adds 10% to the success rate.
+    F21908:  # residual_decontaminant_degasser_purification_unit
+      story:
+        - The seventh step removes what the first six have left behind. The degasser studies the water and then orders what it needs, like a guest in a restaurant. It never says please.
+      quest_desc:
+        - At the start, the Degassing Control Hatch outputs a redstone signal. Every 20 ticks the unit takes everything from its inputs. Any fluid that the signal does not ask for makes the recipe fail.
+        - "Signals 1, 3, 5, 7 and 9, ozone aeration: 10000 mB of helium, 8000 mB of neon, 6000 mB of argon, 4000 mB of krypton, 2000 mB of xenon."
+        - "Signals 2, 4, 6, 8 and 10, superconductive deionization: 1000 mB of the liquid superconductor of IV, LuV, ZPM, UV, UHV."
+        - "Signals 11, 13 and 15, vacuum extraction: 2000 mB of liquid amprosium."
+        - "Signals 12 and 14, Seldonian precipitation: put nothing in."
+        - In rare cases the machine overloads and there is no signal at all. Put in 10000 mB of liquid helium, or it gets damaged.
+    F21909:  # absolute_baryonic_perfection_purification_unit
+      story:
+        - The last step leaves atoms behind and looks for the smallest flaws inside the baryons. The right pair of catalysts catches the loose quarks and steadies them. What remains is water, and nothing but water.
+      quest_desc:
+        - Every cycle asks for a different pair of Quark Releasing Catalysts. The order of the two does not matter. Once the last two catalysts taken in are the right pair, stable baryonic matter comes out and the unit stops for this cycle. Without the right pair, the cycle gives nothing.
+        - Every 20 ticks the unit takes the catalysts from the input bus, a whole slot at a time. Each catalyst uses 144 mB of quark gluon plasma. ME Input Buses do not work.
+        - The two right catalysts come back unaligned. The wrong ones come back at the end of the recipe, or after the next cycle when the output slots are full.
+        - "The controller's redstone signal names the pair. 1 to 5: Up with Down, Strange, Charm, Bottom, Top. 6 to 9: Down with Strange, Charm, Bottom, Top. 10 to 12: Strange with Charm, Bottom, Top. 13 and 14: Charm with Bottom, Top. 15: Bottom with Top."
+
+    # Matter and Spacetime
+    F21A01:  # recycler
+      story:
+        - It looks like a plain steel box that any new hire can put together. In truth it is the secret weapon of our environmental department. Even the most stubborn waste finds a second life here. What exactly the department did to it, nobody will say.
+      quest_desc:
+        - Up to EV it runs one recipe at a time. IV runs 4 at once, and every voltage tier above runs 4 times as many.
+    F21A02:  # mass_fabricator
+      story:
+        - "Physics has become fashionable here, and half the staff have a picture of Einstein on the wall. This machine was someone's homework: turning energy into mass, beginner's level. It takes more power than the result is worth. The professor gave it full marks for science and kept it out of the conference paper."
+    F21A03:  # advanced_mass_fabricator
+      story:
+        - The homework, resubmitted. Coils weave energy into something that you can drop on your foot. The vibranium casing glows a deep red and pulses like a heart. This time the professor asked to be named as an author.
+    F21A04:  # matter_fabricator
+      story:
+        - Rubbish goes in, universal matter comes out. The machine takes waste apart down to its smallest units and puts them back together as UU matter. It eats a horrifying amount of power, and Accounting still calls it a bargain.
+    F21A05:  # element_copying
+      story:
+        - The alchemists dreamed of this, and all it takes is electricity and UU matter. Insert a disc, pick an element, and leave the rest to the machine. From hydrogen to californium, the periodic table is your shopping list.
+    F21A06:  # molecular_transformer
+      story:
+        - Break one bond, make another, and matter forgets what it used to be. The faint blue glow means that the molecules are busy. There is no undo button, so check what you put in.
+    F21A07:  # decay_hastener
+      story:
+        - Uranium-238 has a half-life of 4468000000 years. Nobody at the lab has that long. So they wrapped superconducting coils around it and switched on the power, and the uranium did retire a little sooner. It is not much, but it beats waiting.
+    F21A08:  # entropy_flux_engine
+      story:
+        - "Einstein's dream and the ultimate toy for a physicist: it makes mass out of energy. It costs a fortune in power, yields a few milligrams and may slightly violate some conservation laws. But since when does a dream have to pay off?"
+    F21A09:  # neutron_activator
+      story:
+        - An employee noticed that neutrons of just the right energy wake up an atomic nucleus. The chairman heard of it and approved the project himself. The machine now does this at almost the speed of light. Ordinary materials go in, and something rare comes out.
+      quest_desc:
+        - Extra Speeding Pipes shorten the duration, but each of them multiplies the efficiency of the Neutron Accelerators by 0.95.
+        - While no Neutron Accelerator runs, the kinetic energy falls by 3.6 keV/t. Each graphite or beryllium dust in the input absorbs 10 MeV at once.
+    F21A0A:  # neutron_accelerators
+      quest_desc:
+        - It feeds the Neutron Activator. Each EU becomes 10 to 20 eV of neutron kinetic energy.
+    F21A0B:  # neutron_vortex
+      story:
+        - The compressor keeps a tiny neutron star spinning at almost the speed of light, and now and then it tears a small wormhole. Inside, atomic nuclei do things that physics does not allow. Please do not operate it without permission. Physics has not forgiven us for the last time.
+      quest_desc:
+        - The kinetic energy has to be within the range of the recipe, but the recipe does not use it up.
+        - "Build the Energy Acceptor Section and sneak-right-click the idle controller with an empty hand to switch the Energy Acceptor on or off. While it is on, electricity takes the place of the neutrons: recipes need a fifth of the time and 5 × (lowest + highest energy in MeV) EU/t."
+    F21A0C:  # neutron_irradiation_chamber
+      quest_desc:
+        - It needs no energy. Every 20 ticks it takes the particle sources from its input and spreads their neutron flux evenly over the Neutron Irradiation Hatches.
+        - "Sources raise the flux: antimony-beryllium by 10 eV, plutonium-beryllium by 100 eV, californium-252 by 1000 eV. Graphite lowers it: a dust by 1000 eV, a small pile by 250 eV, a tiny pile by 100 eV."
+        - One Neutron Sensor fits in. It reports the lowest flux of all hatches or, when switched, the average, in MeV.
+    F21A0D:  # neutron_irradiation_hatch
+      quest_desc:
+        - It gives the Neutron Irradiation Chamber 16 slots that work on their own. Each holds one stack. Items start a matching recipe by themselves, and the products replace them in the same slot.
+        - Every 5 ticks, each working slot uses 1 eV of neutron flux for each item in it. It pauses below the minimum neutron flux of the recipe.
+        - A hatch holds up to 10000 keV.
+    F21A0E:  # fast_neutron_breeder_reactor
+      quest_desc:
+        - Feed it Breeder Rods and the dust of an element. Each recipe needs a minimum neutron flux. Up to 2048 parallels, and nothing else speeds it up.
+        - "Every 20 ticks it uses up all particle sources in the input buses. Each adds to the flux: antimony-beryllium 10 keV, plutonium-beryllium 100 keV, californium-252 1 MeV. The flux falls by 10 keV at the same time."
+        - "At a flux of E keV, N Iridium Neutron Reflectors in the input buses add √(E × N) keV every 20 ticks. Up to 64 of them count. Graphite takes flux away: 1 MeV per dust, 0.25 MeV per small pile, 0.1 MeV per tiny pile."
+        - "The more flux above the requirement and the more parallels P, the shorter the recipe: duration × (0.9 - (flux - required flux) / 100 MeV)^√P."
+        - The reactor starts at 298 K. Every 20 ticks a recipe heats it by K × 1.27 × (E / 100)^1.88, where K is the heat value of the recipe. Above 2098 K the recipe fails, and the reactor stays off until it has cooled down.
+        - "Each mB of coolant lowers the temperature: Distilled Water by 1 K, Liquid Nitrogen by 4 K, Liquid Helium by 80 K. They leave as steam, nitrogen and helium."
+    F21A13:  # stellar_forge
+      quest_desc:
+        - It explodes when it loses power in the middle of a recipe. Everything within 100 blocks is destroyed, bedrock included.
+        - Energy hatches do not limit the recipe tier. From the second recipe in a row, the duration is halved.
+        - With the Magic Module it runs the mana recipes of generating flowers. Recipes in a row raise their mana on a logarithmic scale. They do not overclock, and mana that does not fit into storage is lost.
+    F21A15:  # sps_crafting
+      story:
+        - Our quantum department has only a handful of people, and the building department laughed when their G3.1-15 came out the size of a matchbox. Nobody told the builders that it is balanced to the Planck length. Look through the glass and something flickers inside. Perhaps it is Schrödinger's cat, looking back.
+    F21A16:  # advanced_sps_crafting
+      story:
+        - The matchbox has grown up. It now holds several supercritical states at once, one for each reality as the department puts it. The building department no longer laughs. It comes by to admire the casing, which is pure white and shimmers like a pearl.
+    F21A17:  # magnetic_confinement_dimensionality_shock_device
+      story:
+        - Layers of magnetic fields hold the plasma exactly where one dimension ends and the next begins. Then the machine shakes it. Each swing rewrites a few constants of nature, and the unlikeliest things drop out. The physicists call it string music.
+    F21A18:  # eye_of_harmony
+      quest_desc:
+        - Each start takes 1024000 mB of Cosmic Element and 1024000000 mB each of Hydrogen and Helium. It takes its startup energy straight from the storage of the connected ME network and draws no power while it runs.
+        - Startup energy = 21110623243468800 EU × (recipe tier - 1) × 4. At tier 1 the multiplier is 1.
+        - A Programmed Circuit from 1 to 4 has to be set. Each step above 1 doubles the speed and multiplies the startup energy by 8.
+        - The simulation tier starts at 1 and limits the recipes. It rises after 17 + 4 × tier starts at the current tier.
+    F21A19:  # block_conversion_room
+      quest_desc:
+        - "Every 20 ticks it converts random blocks in the 5x5x5 room below its controller: one at MV, and 4 more for each voltage tier above it."
+    F21A1A:  # large_block_conversion_room
+      story:
+        - When the aluminium bronze housing closed for the first time, even its inventor held their breath. Plain blocks went in, rare ones came out, and the colleagues were amazed. The machine remembers every spot, so it never converts the same block twice.
+      quest_desc:
+        - "Every 20 ticks it converts random blocks inside: 64 at MV and 64 more for each voltage tier above it, up to UHV. Above UHV, each tier doubles the number."
+        - With a Conversion Simulate Card in the controller and a Block Bus in the structure, it converts the blocks in the Block Bus instead.
+    F21A1C:  # solar_storm_aggregation_reactor
+      quest_desc:
+        - It only works on the surface of Lumen, and only during a solar storm.
+
+    # Life and Food
+    F21B01:  # electric_cooking
+      story:
+        - "\"Where is the electric smoker?\" asked the Electric Blast Furnace on the company's forum. \"I am the electric smoker\", this pot wrote back. The thread has been closed."
+    F21B02:  # fishing_ground
+      story:
+        - Do you like fish? The AFFL-200 is a regular guest on A Bite of GregTech. Its intelligent breeding system covers the seafood needs of a whole branch office. Anyone who asks for something else gets crab.
+      quest_desc:
+        - "The Programmed Circuit sets the catch: 1 for everything, 2 for fish, 3 for junk, 4 for treasure."
+    F21B03:  # greenhouse
+      quest_desc:
+        - It needs daylight and slows down when there is too little of it.
+    F21B04:  # large_greenhouse
+      quest_desc:
+        - It grows trees as well as ordinary crops and needs no sunlight.
+    F21B05:  # tree_growth_simulator
+      quest_desc:
+        - It needs a GregTech axe or chainsaw. Sneak-right-click the controller to put it in, and once more with an empty hand to take it out.
+        - Speed = (1 + 0.5 × tool speed^0.6 + 0.08 × harvest level) × (1 + 0.1 × Efficiency level).
+        - Each level of Fortune adds one more copy of all products, and so does a chainsaw. Each run wears the tool once, and Unbreaking helps as usual.
+    F21B06:  # transliminal_oasis
+      story:
+        - An oasis in the metal jungle. Living blocks beat like hearts beneath the dome, and everything grows. Industry and nature live in harmony here. Neither of them had expected it.
+    F21B07:  # algae_farm
+      story:
+        - Algae are among the most primitive plants, and most people overlook them. The company tried to hurry them along with electric shocks. The algae did not mind, and they did not hurry either. So we wait, like our ancestors. It seems to go faster when a few algae are there already.
+      quest_desc:
+        - Every 10 seconds it uses 5000 to 9900 mB of water and puts out 1 to 9 random algae. With 10000 mB of fermented biomass it puts out 10 to 99.
+        - With n algae of one kind in the input, it grows only that kind, and n / 4 times as many.
+    F21B08:  # large_algae_farm
+      story:
+        - The AFBL-3000 is our latest achievement in algae. Light and nutrients always arrive on time, and the harvest becomes fuel, food and medicine. The algae have no idea how good their life is. They are algae.
+      quest_desc:
+        - Put in algae of any of the five kinds, and red, green and blue halide lamps. A cycle takes 10 seconds, and overclocking does not shorten it. It uses half the voltage of the tier in EU/t, and 1 mB of biomass for every algae in the input and every new one.
+        - Each kind of algae grows in an S-curve towards its capacity. Growth per cycle = x(cap - x)(1 - f) / (x + f(cap - x)). Here x is the current number and cap = 4^glass tier × weight.
+        - The growth factor f = 0.1 + 0.9 × e^(-(voltage tier + 1) × absorption / 2). The smaller it is, the faster they grow.
+        - Absorption = (r × share of red lamps + g × share of green lamps + b × share of blue lamps) / 255 × light / 16. The light is the number of lamps, up to 16. At most 16 lamps of each color count.
+        - "The values r, g and b: 170, 180, 10 for blue algae. 10, 140, 240 for brown algae. 80, 70, 190 for golden algae. 180, 40, 220 for green algae. 40, 200, 230 for red algae. So each kind gains most from its complementary color."
+        - "Weight: for each color with lamps, divide the value of the algae by the sum of all five. The highest of these shares counts."
+    F21B09:  # incubator
+      story:
+        - GregTech™ has set its sights on alien algae. They are particular about light, warmth and neighbors. The AFMS-05 was tailor-made for growing cells and gives each of them a home of its own.
+    F21B0A:  # large_incubator
+      story:
+        - The demand for biological materials kept growing, and so did the tanks. The ABFL-411 has larger ones and looks after them better, and it hardly takes up more space. None of the residents has complained.
+    F21B0B:  # microorganism_master
+      story:
+        - No stray germ survives in here, so that the fragile ones can grow in peace. Ultraviolet lamps decide who may stay. Do not look inside while they are on. They cannot tell you from a germ.
+    F21B0D:  # biochemical_extraction
+      quest_desc:
+        - Every 20 ticks it takes 1000 mB of Nutrient Distillation and sends a redstone pulse.
+        - It also takes 1000 mB of Concentrated Cloud Seed after 5 seconds, of Fire Water after 15 seconds and of Vapor of Levity after 20 seconds. Supply each of them only when it is due. Nutrient Distillation may always flow.
+        - After these 20 seconds the recipe gives its products, and from then on it only takes 50 mB/t of Nutrient Distillation. If a fluid is missing, the recipe is interrupted.
+        - It can run several different recipes at once. After it forms, it waits up to 5 seconds until all of its ME parts are online.
+    F21B0E:  # life_forge
+      story:
+        - From the extraction of cells to the work of enzymes, life goes on here as an industrial process. A dome keeps the radiation in and the biomolecules active. The biologists say that the machine itself is not alive. They say it quietly, so that it does not hear them.
+    F21B0F:  # mega_brewer
+      story:
+        - From wort to amber nectar, by the ten thousand tonnes. Every tank has exactly the temperature that its microbes like best. The scent fills the whole workshop, and the night shift is said to be the most cheerful in the company.
+    F21B10:  # slaughterhouse
+      story:
+        - "\"Automate everything\" is a company motto. Mojang's code does not agree, so Wither Skeleton Skulls were always in short supply. Then last year a faulty cage let the Withers out, and the plant had to be rebuilt. That is why this machine learned to pretend. It passes for a player, and on some days it borrows your name."
+      quest_desc:
+        - Circuit 1 spawns peaceful mobs, circuit 2 hostile ones. Sneak-right-click the controller with a spawn egg to spawn only its mob, or with the Boss Summoner of Apotheosis to spawn only the Apotheosis bosses of the dimension. Bosses such as the Ender Dragon and the Wither never spawn.
+        - Each voltage tier above LV triples the mobs per run. Luck is voltage tier × 0.5. The glass tier limits the voltage tier.
+        - Swords, knives and other sweeping weapons in the input add their attack damage, and the first of them kills the mobs. Without weapons, the damage of a bare hand counts. Each run takes 600 ticks minus the attack damage, but at least 60.
+        - Distinct input buses only use their own weapons. An output hatch collects the XP.
+    F21B11:  # boss_summoner
+      quest_desc:
+        - It uses EU to summon an Apotheosis invader that suits the world tier of its owner.
+
+    # Magic
+    F21C18:  # rarity_forge
+      story:
+        - "GregTech™ and the Apotheosis Group recently held important talks. Both sides exchanged their views in full and reached a broad consensus: Apotheosis may buy our industrial goods and supports us with its tools in return. This forge is the first result. The minutes mention the buffet twice."
+
+    # Space
+    F21D01:  # satellite_control_center
+      story:
+        - Before anyone sets foot on an unknown planet, our engineers let a satellite take the first look. It rides along on a rocket and records on a chip what it sees. When the rocket returns to the launch site, it brings back a map to a new world.
+    F21D02:  # space_probe_surface_reception
+      quest_desc:
+        - It only works in an orbit, and the 9x9 blocks above it must be free.
+        - An unused Dyson Sphere of the galaxy multiplies its output by floor(launches / 100), if that is at least 2. The sphere is not damaged.
+        - Only one receiver per orbit can use the sphere.
+    F21D03:  # space_station
+      story:
+        - Welcome to our space station! You may have noticed that most machines fail in outer space, because of weightlessness, low pressure and strong radiation. In here they have a warm little home. We wish you pleasant work in space!
+    F21D04:  # large_expandable_space_station_core_module
+      story:
+        - Our first space station did well for many years, until the machines grew out of it. This one has more room inside and takes extension modules, so it can keep growing. There is space for industry, for research and for exactly one window seat.
+    F21D06:  # space_shield_hatch
+      story:
+        - A small protective shield that our researchers developed in a great hurry, when our space station technology was not ready yet. After some technical improvements, it now works as well.
+      quest_desc:
+        - It protects a machine from the environment of space, so the machine can work in an orbit without a station. The machine also needs a Laser Target Hatch.
+    F21D07:  # energetic_photovoltaic_sail_controller
+      story:
+        - The solar wings of the Explorer Space Station come from the PG-11. In orbit there is no air and no nightfall, so the sunlight never stops. Neither does the heat, and the station has to cool the sails with distilled water.
+      quest_desc:
+        - "Distilled water used in mB/t: output in EU/t / 1280."
+        - The controller must face sideways, and nothing may be above the sails.
+    F21D08:  # pulsating_photovoltaic_sail_controller
+      story:
+        - The PG-12 has made it into orbit as well. Its sails catch more light and get hotter, so they are thirstier. The plumber of the station has asked for an assistant.
+      quest_desc:
+        - "Distilled water used in mB/t: output in EU/t / 1280."
+        - The controller must face sideways, and nothing may be above the sails.
+    F21D09:  # vibrant_photovoltaic_sail_controller
+      story:
+        - "The PG-13 in orbit: the sunniest workplace in the company. Please bring your own sunscreen."
+      quest_desc:
+        - "Distilled water used in mB/t: output in EU/t / 1280."
+        - The controller must face sideways, and nothing may be above the sails.
+    F21D0D:  # space_3d_printer
+      story:
+        - In the microgravity of a space station, a 3D printer needs none of the supports that hold its work up on Pelara. Our engineers noticed when the first print floated away.
+    F21D10:  # planetary_gas_collector
+      quest_desc:
+        - It collects gases from the atmosphere of a planet.
+    F21D11:  # space_elevator
+      story:
+        - "Our engineers looked up at the stars for decades, and then they built a ladder. It rises through the clouds and ties the ground of Pelara to space with cables of carbon nanotubes. The chairman's voice trembled at the opening: \"Today we break free from the shackles of gravity!\" Gravity has not commented."
+    F21D14:  # engineered_data_module
+      quest_desc:
+        - It collects operating data of the other modules of the Space Elevator. Every 50 pieces of data become 1 point of interstellar engineering.
+        - The points go into the Sample Crystal in the Interstellar Engineering Sampling Holder of its structure.
+        - At voltage tier n of the elevator, the data needed per point is multiplied by 4 / (3 + n).
+    F21D15:  # road_of_heaven
+      story:
+        - The cable is tougher than diamond and ends in an orbit that never moves from its place above Pelara's equator. Hundreds of drones leave from here for the asteroid belts and come back with rare minerals. The company calls it humanity's umbilical cord to the cosmos. The drones call it home.
+    F21D1A:  # dyson_sphere_receiving_station
+      quest_desc:
+        - Each launch of Dyson Swarm Modules gives 1 A of MAX voltage.
+        - Each run has a (launches / 128 + 1)% chance to damage the sphere. Above 60% damage the output falls from 100% to 20%, and the back of the controller gives a redstone signal that grows with the damage.
+        - A launch at more than 60% damage repairs the sphere instead of adding to it. At 100% damage, one launch is lost and the damage starts over.
+
+    # Storage, ME and Utilities
+    F21E01:  # item_vault
+      quest_desc:
+        - A hollow cuboid from 3x3x3 to 15x15x15 blocks, with the controller in the front. Connect it to an ME network through a Vault Hatch.
+        - Each Hermetic Casing inside holds 24 items × 800 × (lowest Hermetic Casing tier + 1). Empty the vault before you upgrade its casings or its controller.
+    F21E02:  # fluid_vault
+      quest_desc:
+        - A hollow cuboid from 3x3x3 to 15x15x15 blocks, with the controller in the front. Connect it to an ME network through a Vault Hatch.
+        - Each Hermetic Casing inside holds 1000 mB × 800 × (lowest Hermetic Casing tier + 1). Empty the vault before you upgrade its casings or its controller.
+    F21E03:  # general_vault
+      quest_desc:
+        - A hollow cuboid from 3x3x3 to 15x15x15 blocks, with the controller in the front. Connect it to an ME network through a Vault Hatch.
+        - Each Hermetic Casing inside holds 800 × (lowest Hermetic Casing tier + 1) units, and 24 items or 1000 mB fill a unit. Empty the vault before you upgrade its casings or its controller.
+    F21E04:  # drawer_storage
+      story:
+        - The pinnacle of storage. It was designed for a fixed number of types, and it is very strict about the number.
+      quest_desc:
+        - Put empty super or quantum chests and tanks into its input buses. Each of them provides 1 type.
+        - Total capacity = capacity of all containers × (lowest Hermetic Casing tier + 1). Each type gets the total divided by the type limit.
+        - Right-click the controller with a stack of containers to lower the type limit to the size of the stack, and the capacity per type rises. Sneak-right-click with an empty hand to remove the limit again.
+        - Overflow is never voided. Use Vault Hatches to put items and fluids in and out.
+    F21E05:  # disk_storage_hatches
+      quest_desc:
+        - They belong on an ME Disk Storage and take ME Storage Disks. Sneak-right-click with an empty hand to take the disk out.
+        - The ME Big Storage Access Hatch stores more than 9223372036854775807 of one resource, if the array has no limit.
+        - The ME IO Port Hatch moves everything into the network, or everything from the network into the array, and then stops.
+        - The ME Configurable Storage Access Hatch limits the stock of up to 81 resources, or keeps a reserve of them back from the network.
+    F21E08:  # super_molecular_assembler
+      quest_desc:
+        - Put the crafting patterns into its ME Crafting Pattern Hatches. Each run crafts all recipes with all their ingredients at once, and the products go straight into the ME network.
+        - Each crafted item costs 1 EU.
+    F21E09:  # molecular_assembly_factory
+      quest_desc:
+        - Put the crafting patterns into its Molecular Assembly Factory Pattern Hatches, 18 in each. Each run takes one hatch and crafts one slot per thread, and for each slot everything that its stored ingredients allow.
+        - "The Integral Framework tier sets the threads: ULV 1, LV 4 and 4 more for each tier after that."
+        - With a Molecular Assembly Factory Pull Pattern Hatch, it keeps products at a threshold without an AE crafting job.
+        - Products go straight into the ME network, and each crafted item costs 1 EU.
+    F21E0A:  # me_wireless_connection_machine
+      story:
+        - A wonder tool! It is a cable without the cable.
+      quest_desc:
+        - Two of these machines join their ME networks, as if a cable ran between them. They may stand in different worlds, as long as both are loaded.
+        - Sneak-right-click the first one with an ME Wireless Machine Configurator, then right-click the second. Sneak-right-click with an empty hand to disconnect.
+    F21E0F:  # redstone_timer
+      quest_desc:
+        - After each interval it gives a signal out of its torch end. Interval, duration and strength are adjustable. The signal only reaches the block beside the torch and does not pass through solid blocks.
+    F21E10:  # performance_monitor
+      quest_desc:
+        - Right-click with an empty hand, and it lists the 8 machines of your team in the 3x3 chunks around it that took the most time.
+        - Sneak-right-click, and it measures the devices of the ME network behind it.
+    F21E11:  # industrial_platform_deployment_tools
+      story:
+        - A wonder tool! Professional equipment for the construction of industrial bases, and the pride of our sales department. It builds in minutes what you wanted to plan for weeks.
+      quest_desc:
+        - It builds one of 37 industrial platforms from blueprints, paid with industrial components.

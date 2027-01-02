@@ -1,0 +1,401 @@
+{
+  "chapter.0000000000F30000.title": "Circuit Catalog",
+  "quest.0000000000F31000.title": "Circuit Catalog",
+  "quest.0000000000F31000.quest_desc": [
+    "§7§oThe little sister of the Machine Catalog, from the same department. Everything in here can think. Some of it thinks about you.",
+    "§7§o— Marketing Department, GregTech™",
+    "",
+    "Most recipes ask for a voltage tier, not for a certain circuit. Any circuit of that tier fits.",
+    "Each row is one family. The columns are the voltage tiers, from ULV on the left to MAX on the right.",
+    "A family has 4 steps: processor, assembly, supercomputer and mainframe, each one tier above the last. So the assembly of a new family takes over from the supercomputer of the one before.",
+    "Up to wetware, the Circuit Assembler solders with molten tin, or with half as much soldering alloy."
+  ],
+  "quest.0000000000F31100.title": "Tubes and Integrated Circuits",
+  "quest.0000000000F31100.quest_desc": [
+    "§7§oThe first generation. These circuits built the company, and one of them still runs the coffee machine in the lobby.",
+    "",
+    "None of them needs a cleanroom or more than 120 EU/t."
+  ],
+  "quest.0000000000F31110.quest_desc": [
+    "§7§oIt glows, it warms your hands and it breaks when you drop it. Some customers keep a few running at home, just for the evenings.",
+    "",
+    "By hand, make a Raw Vacuum Tube and sneak-right-click a running vacuum pump with it.",
+    "The assembler makes 2 at once with vacuum tier 1. With molten red alloy it makes 4 at tier 2, and 6 at tier 3 if the wires are annealed copper."
+  ],
+  "quest.0000000000F31111.quest_desc": [
+    "§7§oEvery factory hangs its first one on the wall. All the others go into machines.",
+    "",
+    "One board gives 1 circuit by hand and 2 in the Circuit Assembler."
+  ],
+  "quest.0000000000F31112.quest_desc": [
+    "§7§oTwo basic circuits on a better board. Our founder used to say that nobody will ever need more than that. The founder has retired.",
+    "",
+    "By hand it takes 3 Basic Electronic Circuits, in the Circuit Assembler only 2."
+  ],
+  "quest.0000000000F31120.quest_desc": [
+    "§7§oIt has one answer to everything: not both. That gets you surprisingly far, in computing and in management.",
+    "",
+    "It does the work of a vacuum tube. One Simple SoC gives 8 chips on a Phenolic Printed Circuit Board and 12 on a plastic one."
+  ],
+  "quest.0000000000F31121.quest_desc": [
+    "§7§oSomebody put a whole circuit on one chip to save wires. The wire department has still not forgiven them.",
+    "",
+    "One ILC Chip gives 2 circuits. No vacuum tubes are needed."
+  ],
+  "quest.0000000000F31122.quest_desc": [
+    "§7§oThe same small chip with bigger ideas. It can add, subtract and look busy.",
+    "",
+    "2 Basic Integrated Circuits make 2 of them. A Good Electronic Circuit takes twice as many basic ones."
+  ],
+  "quest.0000000000F31123.quest_desc": [
+    "§7§oThe first circuit with a memory. It remembers every order that you forgot to collect.",
+    "",
+    "Its main parts are 2 Good Integrated Circuits, 2 RAM Chips and an Alumina Ceramic Flake. 30 EU/t are enough."
+  ],
+  "quest.0000000000F31200.title": "Microprocessors",
+  "quest.0000000000F31200.quest_desc": [
+    "§7§oThe first circuits that think for themselves. Mostly they think that it is too warm in here.",
+    "",
+    "A SoC can take the place of the CPU chip and the small parts. One board then gives twice as many processors in a quarter of the time. This needs a cleanroom and more power, 600 EU/t for the Microchip Processor and 2,400 EU/t for the Microprocessor."
+  ],
+  "quest.0000000000F31211.quest_desc": [
+    "§7§oA whole processor doing the work of a basic circuit. It does not complain. It has started to write poems instead.",
+    "",
+    "One CPU Chip gives 3 of them at 60 EU/t."
+  ],
+  "quest.0000000000F31212.quest_desc": [
+    "§7§oSo fast that it is done before you have finished explaining. Please check what it did.",
+    "",
+    "One CPU Chip gives 2 of them at 60 EU/t."
+  ],
+  "quest.0000000000F31213.quest_desc": [
+    "§7§oTwo processors share one board. They agree on everything except whose idea it was.",
+    "",
+    "2 Microprocessors make 2 assemblies. No cleanroom is needed yet."
+  ],
+  "quest.0000000000F31214.quest_desc": [
+    "§7§oIt knows the salary of everybody in the company. It has asked for a meeting.",
+    "",
+    "2 assemblies make 1 supercomputer. This step and the next need a cleanroom."
+  ],
+  "quest.0000000000F31215.quest_desc": [
+    "§7§oThe first computer with a frame, a room and a parking space of its own.",
+    "",
+    "2 supercomputers make 1 mainframe. Advanced SMD parts halve the time, and 1 of them replaces 4 ordinary ones."
+  ],
+  "quest.0000000000F31300.title": "Nanoprocessors",
+  "quest.0000000000F31300.quest_desc": [
+    "§7§oThe parts have become so small that nobody drops them any more. Now people only lose them.",
+    "",
+    "All of them need a cleanroom. Advanced SMD parts halve the time, and 1 of them replaces 4 ordinary ones."
+  ],
+  "quest.0000000000F31313.quest_desc": [
+    "§7§oIt does the work of a Microprocessor Assembly and fits under a fingernail. The cleaning staff have found several.",
+    "",
+    "One Nano CPU Chip gives 2 of them on an Epoxy Printed Circuit Board at 600 EU/t. One ASoC gives 4 in a quarter of the time at 9,600 EU/t."
+  ],
+  "quest.0000000000F31314.quest_desc": [
+    "§7§oIt forgets nothing, not even the things that you asked it to delete.",
+    "",
+    "2 Nanoprocessors and 8 RAM Chips make 2 assemblies at 600 EU/t."
+  ],
+  "quest.0000000000F31315.quest_desc": [
+    "§7§oOur weather department runs its forecast on one of these. Every day it says that there is no rain in the cleanroom, and it has always been right.",
+    "",
+    "2 assemblies, 4 NOR Memory Chips and 16 RAM Chips make 1 supercomputer at 600 EU/t."
+  ],
+  "quest.0000000000F31316.quest_desc": [
+    "§7§oYou need a microscope to find the processors and a forklift to move the mainframe. That is progress.",
+    "",
+    "2 supercomputers make 1 mainframe at 1,920 EU/t."
+  ],
+  "quest.0000000000F31400.title": "Quantum Processors",
+  "quest.0000000000F31400.quest_desc": [
+    "§7§oYes and no at the same time. Our salespeople have worked like this for years.",
+    "",
+    "All of them need a cleanroom. As in the nano family, advanced SMD parts halve the time, and 1 of them replaces 4 ordinary ones."
+  ],
+  "quest.0000000000F31414.quest_desc": [
+    "§7§oIt works as long as nobody looks. The inspectors have been asked to close their eyes.",
+    "",
+    "One Qubit CPU Chip and one Nano CPU Chip give 2 of them on a Fiber-Reinforced Printed Circuit Board at 2,400 EU/t. One ASoC gives 4 in a quarter of the time at 38,400 EU/t."
+  ],
+  "quest.0000000000F31415.quest_desc": [
+    "§7§oTwo processors, closely entangled. If you praise one of them, the other one blushes.",
+    "",
+    "2 Quantum Processors make 2 assemblies at 2,400 EU/t."
+  ],
+  "quest.0000000000F31416.quest_desc": [
+    "§7§oIt tries every answer at once and keeps the right one. The wrong ones are handled by another department.",
+    "",
+    "2 assemblies, 4 NOR Memory Chips and 16 RAM Chips make 1 supercomputer at 2,400 EU/t."
+  ],
+  "quest.0000000000F31417.quest_desc": [
+    "§7§oThe delivery note says that it is both in the crate and not in the crate. Please open the crate only once.",
+    "",
+    "2 supercomputers make 1 mainframe at 7,680 EU/t."
+  ],
+  "quest.0000000000F31500.title": "Crystal Processors",
+  "quest.0000000000F31500.quest_desc": [
+    "§7§oLight goes in, answers come out. They are also very pretty, and our designers insist that this is no coincidence.",
+    "",
+    "All of them only take advanced SMD parts."
+  ],
+  "quest.0000000000F31515.quest_desc": [
+    "§7§oIt is grown, not built. Each one has a tiny flaw, and we charge extra for that.",
+    "",
+    "One Crystal CPU and 2 Nano CPU Chips give 2 of them on a Multi-Layer Fiber-Reinforced Printed Circuit Board at 9,600 EU/t. One Crystal SoC gives 4 in half the time at 86,000 EU/t. Both need a cleanroom."
+  ],
+  "quest.0000000000F31516.quest_desc": [
+    "§7§oPut two crystals on one board, and the whole room begins to hum in B flat. Tuning is not covered by the warranty.",
+    "",
+    "2 Crystal Processors and 24 RAM Chips make 2 assemblies at 9,600 EU/t in a cleanroom."
+  ],
+  "quest.0000000000F31517.quest_desc": [
+    "§7§oIt has read every manual that we ever printed. It says that they contradict each other. It is right.",
+    "",
+    "2 assemblies, 64 NAND Memory Chips and 32 NOR Memory Chips make 1 supercomputer at 9,600 EU/t in a cleanroom."
+  ],
+  "quest.0000000000F31518.quest_desc": [
+    "§7§oThe last mainframe without a heartbeat. Enjoy the silence.",
+    "",
+    "The Assembly Line makes it from 2 supercomputers at 30,720 EU/t. It needs the research of the same name and 1,000 mB of neon plasma."
+  ],
+  "quest.0000000000F31600.title": "Wetware Processors",
+  "quest.0000000000F31600.quest_desc": [
+    "§7§oOur first circuits that need breakfast. The canteen has been informed.",
+    "",
+    "Supercomputer and mainframe come from the Assembly Line and need the research \"Wetware Technology\"."
+  ],
+  "quest.0000000000F31616.quest_desc": [
+    "§7§oIt asked us what the weather is like outside. We told it. It has been daydreaming ever since, but the results are still correct.",
+    "",
+    "A Neuro Processing Unit, a Crystal CPU and a Nano CPU Chip give 2 of them at 38,400 EU/t in a cleanroom. One Wetware SoC gives 4 in half the time at 150,000 EU/t, but in a sterile cleanroom."
+  ],
+  "quest.0000000000F31617.quest_desc": [
+    "§7§oTwo of them in one case. First they finished each other's sentences. Now they have started on ours.",
+    "",
+    "2 Wetware Processors make 2 assemblies at 38,400 EU/t in a cleanroom."
+  ],
+  "quest.0000000000F31618.quest_desc": [
+    "§7§oAt night it plays chess against itself. Both sides have complained about the opponent.",
+    "",
+    "The Assembly Line makes it from 3 assemblies and 144 mB of zinc plasma at 38,400 EU/t."
+  ],
+  "quest.0000000000F31619.quest_desc": [
+    "§7§oWe offered it a seat on the board. It asked for fewer meetings and more cooling. It got the cooling.",
+    "",
+    "The Assembly Line makes it from 2 supercomputers, titanium plasma and xenon plasma at 300,000 EU/t."
+  ],
+  "quest.0000000000F31700.title": "Bioware Processors",
+  "quest.0000000000F31700.quest_desc": [
+    "§7§oOne morning the boards had mutated on their own. We gave the result a name and a price.",
+    "",
+    "The Circuit Assembly Line makes 1 assembly from 2 processors, 1 supercomputer from 3 assemblies and 1 mainframe from 2 supercomputers. The mainframe takes twice as long as the other two.",
+    "It needs a Precision Circuit Assembly Robot in an input bus, which is not used up. Bioware starts with the MK I at 491,520 EU/t.",
+    "Each better robot takes 4 times as much power and a quarter of the time, rounded down to whole ticks. This also goes for the families below."
+  ],
+  "quest.0000000000F31717.quest_desc": [
+    "§7§oIts surface is covered with a thick organic slurry. Please do not wipe it off. That is the processor.",
+    "",
+    "The Circuit Assembler makes 1 from a Bioware Processing Core, a Neuro Processing Unit and a HASoC, at 491,520 EU/t in a sterile cleanroom."
+  ],
+  "quest.0000000000F31718.quest_desc": [
+    "§7§oHold it to your ear, and you seem to hear whispers. Mostly they are about you.",
+    "",
+    "Its main parts are 2 processors, 48 RAM Chips and 1,000 mB of Sterilized Bio Medium."
+  ],
+  "quest.0000000000F31719.quest_desc": [
+    "§7§oSlime has spread between its metal plates. We scraped it out once, and the next results were much worse.",
+    "",
+    "Its main parts are 3 assemblies, 64 RAM Chips, 32 NOR Memory Chips and 1,000 mB of Sterilized Bio Medium."
+  ],
+  "quest.0000000000F3171A.quest_desc": [
+    "§7§oIts microbes share a single mind. They call themselves \"we\". So do we, but only in this catalog.",
+    "",
+    "Its main parts are 2 supercomputers, 64 RAM Chips and a Gravi-Star."
+  ],
+  "quest.0000000000F31800.title": "Optical Processors",
+  "quest.0000000000F31800.quest_desc": [
+    "§7§oFrom here on, light does the work of electricity. We inject it into the boards, very carefully. Light does not like needles either.",
+    "",
+    "The steps are the same as for bioware. They start with the MK II robot at 1,966,080 EU/t."
+  ],
+  "quest.0000000000F31818.quest_desc": [
+    "§7§oIt computes at the speed of light. The physicists say that nothing can be faster. The salespeople are still negotiating.",
+    "",
+    "The Circuit Assembler makes 2 from an Optical Processing Core, 4 Optical RAM Chips and a HASoC, at 1,966,080 EU/t in a cleanroom."
+  ],
+  "quest.0000000000F31819.quest_desc": [
+    "§7§oThe power of lasers, in a handy size! It also makes an excellent pointer for presentations.",
+    "",
+    "Its main parts are 2 processors, 24 Optical RAM Chips and a Highly Concurrent Intensive Optical Computing Channel."
+  ],
+  "quest.0000000000F3181A.quest_desc": [
+    "§7§oThe work is done in the blink of an eye. We wanted to time it, but somebody blinked.",
+    "",
+    "Its main parts are 3 assemblies, 32 Optical RAM Chips, 64 NOR Memory Chips, 64 NAND Memory Chips and a Gravi-Star."
+  ],
+  "quest.0000000000F3181B.quest_desc": [
+    "§7§o\"Can it be even faster?\" asked the chairman. The mainframe had answered before the question was over.",
+    "",
+    "Its main parts are 2 supercomputers, 64 Optical RAM Chips and 2 Gravi-Stars."
+  ],
+  "quest.0000000000F31900.title": "Exotic Processors",
+  "quest.0000000000F31900.quest_desc": [
+    "§7§oQuantum boards again, only stranger. Our engineers can tell you how they work or where they are, but not both.",
+    "",
+    "The steps are the same as for bioware. They start with the MK III robot at 7,864,320 EU/t."
+  ],
+  "quest.0000000000F31919.quest_desc": [
+    "§7§oHalf semiconductor, half super magnet. It computes very well, and most of the canteen's cutlery is stuck to it.",
+    "",
+    "The Circuit Assembler makes 2 from an Exotic Processing Core, 4 Exotic RAM Chips and a HASoC, at 7,864,320 EU/t in a cleanroom."
+  ],
+  "quest.0000000000F3191A.quest_desc": [
+    "§7§oIt finds the answer by walking at random in every direction at once. Our interns use the same method, one direction at a time.",
+    "",
+    "Its main parts are 2 processors and 24 Exotic RAM Chips."
+  ],
+  "quest.0000000000F3191B.quest_desc": [
+    "§7§oIt controls everything by spin. So does our press office.",
+    "",
+    "Its main parts are 3 assemblies, 32 Exotic RAM Chips, 128 NOR Memory Chips and an Unstable Star."
+  ],
+  "quest.0000000000F3191C.quest_desc": [
+    "§7§oA circuit from the future. The invoice has already arrived.",
+    "",
+    "Its main parts are 2 supercomputers, 64 Exotic RAM Chips, 16 Data Sticks and 2 Unstable Stars."
+  ],
+  "quest.0000000000F31A00.title": "Cosmic Processors",
+  "quest.0000000000F31A00.quest_desc": [
+    "§7§oEvery board carries a universe. Please keep it level.",
+    "",
+    "The steps are the same as for bioware. They start with the MK IV robot at 31,457,280 EU/t."
+  ],
+  "quest.0000000000F31A1A.quest_desc": [
+    "§7§oYou are holding the stars in your hand. They are warm, and they tickle a little.",
+    "",
+    "The Circuit Assembler makes 2 from a Cosmic Processing Core, 4 Cosmic RAM Chips and a HASoC, at 31,457,280 EU/t in a cleanroom."
+  ],
+  "quest.0000000000F31A1B.quest_desc": [
+    "§7§oIt turns gently in your grasp. We did not put a motor into it.",
+    "",
+    "Its main parts are 2 processors and 24 Cosmic RAM Chips."
+  ],
+  "quest.0000000000F31A1C.quest_desc": [
+    "§7§oA little thing, nearly as dense as a singularity. Please lift with your knees.",
+    "",
+    "Its main parts are 3 assemblies, 32 Cosmic RAM Chips, 32 Exotic RAM Chips, 64 NOR Memory Chips and 2 Unstable Stars."
+  ],
+  "quest.0000000000F31A1D.quest_desc": [
+    "§7§oThe power of the universe, feared through the ages! On workdays from 9 to 5.",
+    "",
+    "Its main parts are 2 supercomputers, 64 Cosmic RAM Chips, 16 Data Orbs and 4 Unstable Stars."
+  ],
+  "quest.0000000000F31B00.title": "Supracausal Processors",
+  "quest.0000000000F31B00.quest_desc": [
+    "§7§oThe last circuit boards of all. After them there is nothing left to print.",
+    "",
+    "The steps are the same as for bioware. They only work with the MK V robot at 125,829,120 EU/t."
+  ],
+  "quest.0000000000F31B1B.quest_desc": [
+    "§7§oIt runs on the power of a black hole. Light cannot escape from it, and neither can your budget.",
+    "",
+    "The Circuit Assembler makes 2 from a Supracausal Processing Core, 4 Supracausal RAM Chips and a Microwormhole Generator, at 125,829,120 EU/t in a cleanroom."
+  ],
+  "quest.0000000000F31B1C.quest_desc": [
+    "§7§oA great many singularities, neatly stacked. Do not ask how we did it. We looked inside, and we are still falling.",
+    "",
+    "Its main parts are 2 processors, 8 Simple Optical SoCs, a Recursively Folded Negative Space and a Contained Exotic Matter."
+  ],
+  "quest.0000000000F31B1D.quest_desc": [
+    "§7§oIt takes shortcuts through wormholes, so the answer arrives before the question. Please ask the question anyway.",
+    "",
+    "Its main parts are 3 assemblies, 32 Supracausal RAM Chips, 16 Optical Data Sticks and a Nuclear Star."
+  ],
+  "quest.0000000000F31B1E.quest_desc": [
+    "§7§oIt knew that you were going to build it. It also knows your next question. The answer is 42.",
+    "",
+    "Its main parts are 2 supercomputers, 2 Nuclear Stars and a Closed Timelike Curve Computational Unit."
+  ],
+  "quest.0000000000F31C00.title": "Circuits for Every Tier",
+  "quest.0000000000F31C00.quest_desc": [
+    "§7§oThree families that come in nearly every voltage. The printers asked us to keep this page short.",
+    "",
+    "Each of them counts as a circuit of its tier, like all the others."
+  ],
+  "quest.0000000000F31C10.title": "Universal Circuits",
+  "quest.0000000000F31C10.quest_desc": [
+    "§7§oOne size fits all. We only changed the box.",
+    "",
+    "The Packer turns any circuit into a Universal Circuit of the same tier. With them, patterns and storage need only one circuit for each tier.",
+    "This takes 7 EU/t and 2 ticks at ULV, and twice as long with each tier.",
+    "The Disassembler gives circuits back in this form."
+  ],
+  "task.0000000000F32C10.title": "Any Universal Circuit",
+  "quest.0000000000F31C11.title": "Magneto Resonatic Circuits",
+  "quest.0000000000F31C11.quest_desc": [
+    "§7§oSomebody hummed next to the crystals, and the crystals hummed back. The research department has been a choir ever since.",
+    "",
+    "The Circuit Assembler makes 4 from a Magneto Resonatic Circuit of the tier below, Imprinted Resonatic Circuit Boards and a gem of Magneto Resonatic. ULV starts from a vacuum tube.",
+    "They exist from ULV to UIV. ULV takes 30 EU/t, and each tier above 4 times as much. The gem has to be flawless from HV on and exquisite from ZPM on.",
+    "With the research \"Magneto Resonatic Circuit Upgrade\", a recipe gives 5."
+  ],
+  "task.0000000000F32C11.title": "Any Magneto Resonatic Circuit",
+  "quest.0000000000F31C12.title": "Suprachronal Circuits",
+  "quest.0000000000F31C12.quest_desc": [
+    "§7§oYou will have ordered them yesterday. They will have arrived on time.",
+    "",
+    "The Suprachronal Assembly Line makes them for every tier, at 2,013,265,920 EU/t and without any other circuit. It needs the research \"Suprachronal Circuits\" and a Hyperdimensional Drone, which is not used up.",
+    "ULV takes 2 ticks, 1 mB of spacetime, 10 mB of raw star matter plasma, 100 mB of UU matter and 100 mB of periodicium. Each tier above adds the same amount again, so MAX takes 15 times as much.",
+    "Each circuit also takes 1 Timepiece."
+  ],
+  "task.0000000000F32C12.title": "Any Suprachronal Circuit",
+  "quest.0000000000F31D00.title": "Special Circuits",
+  "quest.0000000000F31D00.quest_desc": [
+    "§7§oThey have no voltage tier, and they are proud of it.",
+    "",
+    "Recipes ask for them by name, so no other circuit can take their place."
+  ],
+  "quest.0000000000F31D10.title": "Crystal Circuits",
+  "quest.0000000000F31D10.quest_desc": [
+    "§7§oRuby takes control, sapphire converts, emerald stores everything, and diamond supplies the logic. They are the only team in the company without a manager.",
+    "",
+    "The Laser Engraver makes 8 from one artificial gem and 800 mB of distilled water, at 1,920 EU/t. Diamond needs an Elf Glass Lens, the others a Nether Star Lens.",
+    "The Forming Press joins one of each into a Crystal CPU, at 10,000 EU/t in a cleanroom."
+  ],
+  "task.0000000000F32D10.title": "Any of the four crystal circuits",
+  "quest.0000000000F31D11.quest_desc": [
+    "§7§oIt does 93,015 TFLOPS. We mainly use it to work out how many the next one should do.",
+    "",
+    "The Circuit Assembler makes it from 8 SoCs and 32 NOR Memory Chips, at 7,680 EU/t in a cleanroom.",
+    "Every workstation after it is made from the one before, by the Precision Assembler in a cleanroom. They go into neutron machines, fusion coils and fusion casings."
+  ],
+  "quest.0000000000F31D12.quest_desc": [
+    "§7§oIt has 76M processing units, and each of them wants to speak first. Luckily, a meeting only takes a nanosecond.",
+    "",
+    "The Precision Assembler makes it at 30,720 EU/t."
+  ],
+  "quest.0000000000F31D13.quest_desc": [
+    "§7§oIn its presence, RSA keys lose all hope. Please keep your passwords out of its sight.",
+    "",
+    "The Precision Assembler makes it at 30,720 EU/t."
+  ],
+  "quest.0000000000F31D14.quest_desc": [
+    "§7§oAsk it for the 56th Mersenne prime, and it answers at once. We believe it, because none of us can check.",
+    "",
+    "The Precision Assembler makes it at 122,880 EU/t."
+  ],
+  "quest.0000000000F31D15.quest_desc": [
+    "§7§oWe asked it whether it always lies. It said yes. We have been thinking about this paradox ever since.",
+    "",
+    "The Precision Assembler makes it at 491,520 EU/t."
+  ],
+  "quest.0000000000F31D16.quest_desc": [
+    "§7§oIt makes computing power out of thin air, says the brochure. The air in the server room has indeed become rather thin.",
+    "",
+    "The Assembly Line makes it at 8,053,063,680 EU/t from 10 mainframes, one of each family from micro to supracausal. It needs the research \"Creation\".",
+    "4 of them go into a Creative Battery."
+  ]
+}

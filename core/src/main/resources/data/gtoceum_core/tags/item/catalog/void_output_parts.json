@@ -1,0 +1,10 @@
+{
+  "values": [
+    "gtoceum_core:void_output_bus",
+    "gtoceum_core:void_output_hatch",
+    "gtoceum_core:filter_void_output_bus",
+    "gtoceum_core:filter_void_output_hatch",
+    "gtoceum_core:tag_filter_void_output_bus",
+    "gtoceum_core:tag_filter_void_output_hatch"
+  ]
+}

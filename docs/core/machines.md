@@ -127,7 +127,7 @@ A reactor runs one load of fuel and multiplies its power. The multiplier is one 
 | --- | --- | --- |
 | Large Naquadah | Liquid Helium ×16.7, 20. Sodium Potassium ×66.7, 10. Liquid Glacio Air ×250, 40. | None |
 | Hyper | Liquid Glacio Air ×16.7, 40. Taranium-enriched Liquid Helium-3 ×66.7, 2. Gelid Cryotheum ×250, 2. | The one for the fuel, ×4 on top, peak 160%, 1 mB per ×16: Orichalcum for UEV, Enderium for UXV, Infuscolium for OpV, Metastable Hassium for MAX |
-| Advanced Hyper | Taranium-enriched Liquid Helium-3 ×66.7, 4. Liquid Starlight ×250, 4. Cosmic Element ×1,000, 4. | Starmetal ×2, peak 145%, or Dense Neutron ×4, peak 175%, 1 mB per ×32 |
+| Advanced Hyper | Taranium-enriched Liquid Helium-3 ×66.7, 4. Starlight ×250, 4. Cosmic Element ×1,000, 4. | Starmetal ×2, peak 145%, or Dense Neutron ×4, peak 175%, 1 mB per ×32 |
 
 - Each second a reactor uses the strongest coolant of which it has enough. Helium, Sodium Potassium, Glacio Air and Helium-3 come back through an output hatch or are vented. Plasma for the whole cycle is taken at the start.
 - Efficiency starts at 60% and reaches 100% at 40% heat. From 70% heat it climbs to its peak, 135% without plasma, between 80% and 90%, and then falls back to 100%. At the rated multiplier the core settles at 85%. Overheating does no damage.
@@ -192,7 +192,9 @@ units can keep treating water.
 | Energy Injector | Charges one item per job and keeps its other data. |
 | Industrial Platform Deployment Tools | 37 layouts, paid with industrial components. Use it to start or pause, and sneak-use it to cancel without a refund. An obstacle or an unloaded chunk pauses the work. |
 
-The God Forge turns its ring for 100 mB of water a second, the Large Hadron Collider is only a structure, and the Solar Storm Aggregation Reactor has no recipes in GTOCore. None of them makes anything.
+### Machines without a use
+
+The God Forge turns its ring for 100 mB of water a second and the Large Hadron Collider is only a structure. The Solar Storm Aggregation Reactor, the Plasma Centrifuge and the Plasma Extraction Tank have no recipes. None of the five makes anything or can be crafted.
 
 ## Arcade and trading
 
@@ -209,11 +211,13 @@ Goods of missing mods are left out. Pipes cannot reach the station, as in GTO, a
 
 ## Tooltips
 
-Machines show GTOCore's statistics, tips and stories in a layout of core's own (`api.tooltip`). Hold Shift for the details. The converter moves the wording to `localization/gtoceum_tooltips/`, under [GTOCore's licenses](../../localization/README.md#texts-from-gtocore).
+Machines show brief tips in a layout of core's own (`api.tooltip`): first the numbers, then what one has to know to build and run them. GTOCore's stories and the details are in the [Machine Catalog](../pack/quests.md#catalogs). The last line says so in the pack, where FTB Quests is installed. The converter moves the wording to `localization/gtoceum_tooltips/`, under [GTOCore's licenses](../../localization/README.md#texts-from-gtocore).
 
-- `localization/gto/<language>/tooltips.yaml` holds the lines that this port words differently, because its machine works differently. A key without a text leaves the line out. Run `port-lang` after an edit, or `port-machines` if you add or remove a key.
+- `BRIEF` in `scripts/port/tooltips.py` lists the lines of GTOCore's tooltips that stay. A tooltip that is not in it keeps all its lines. `LEFT_OUT` has lines that go from everywhere else. Run `port-machines` after a change.
+- `localization/gto/<language>/tooltips.yaml` holds the lines that this port words differently, because they are shorter here or the machine works differently. Run `port-lang` after an edit.
+- A text with the key `gtoceum_core.machine.<ID>.tooltip` needs no code. GregTech shows it below the name of the machine.
 - `VALUES` in `scripts/port/tooltips.py` has the values for GTOCore's difficulty settings.
-- The test `gto_machine_tooltips` checks that every line has a text with the right number of values in both languages.
+- The test `gto_machine_tooltips` checks that every line has a text with the right number of values in both languages, that no tooltip has more than 16 lines and that the catalog has a page for every multiblock.
 
 ## Other differences from GTOCore
 

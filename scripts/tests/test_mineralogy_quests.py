@@ -31,7 +31,7 @@ class MineralogyQuestTests(unittest.TestCase):
             'A00000': [f'tech_{i}' for i in range(1, 16)],
             'B00000': [f'magic_{i}' for i in range(1, 16)],
             'E00000': ['mineralogy'],
-            'F00000': ['gregtech'],
+            'F00000': ['gregtech', 'machines', 'circuits'],
         }
         self.assertEqual([g['id'][-6:] for g in groups], list(expected))
         chapters = {p.stem: read(p) for p in (QUESTS / 'chapters').glob('*.json5')}

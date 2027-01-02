@@ -21,7 +21,7 @@ public final class Tips {
     }
 
     public static TipSource heading(Component title) {
-        return layout -> layout.heading(TipSlot.FEATURES, title);
+        return layout -> layout.heading(title);
     }
 
     public static TipSource stat(Component body) {
@@ -56,20 +56,12 @@ public final class Tips {
         return line(TipRole.FORMULA, body);
     }
 
-    public static TipSource detail(Component body) {
-        return line(TipRole.DETAIL, body);
-    }
-
     public static TipSource control(Component body) {
         return line(TipRole.CONTROL, body);
     }
 
     public static TipSource rightClick(Component body) {
         return line(TipRole.CONTROL_RIGHT, body);
-    }
-
-    public static TipSource lore(Component body) {
-        return line(TipRole.LORE, body);
     }
 
     /** Text that is made anew each time it is drawn, for animated colours and names that load late. */

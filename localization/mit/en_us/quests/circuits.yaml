@@ -1,0 +1,358 @@
+# SPDX-License-Identifier: MIT
+# localization/gto/en_us/quests/circuits.yaml has the parts of these pages that are based on GTOCore's texts.
+
+quests:
+  circuits:
+    title: Circuit Catalog
+
+    F31000:
+      title: Circuit Catalog
+      story:
+        - The little sister of the Machine Catalog, from the same department. Everything in here can think. Some of it thinks about you.
+        - — Marketing Department, GregTech™
+      quest_desc:
+        - Most recipes ask for a voltage tier, not for a certain circuit. Any circuit of that tier fits.
+        - Each row is one family. The columns are the voltage tiers, from ULV on the left to MAX on the right.
+        - "A family has 4 steps: processor, assembly, supercomputer and mainframe, each one tier above the last. So the assembly of a new family takes over from the supercomputer of the one before."
+        - Up to wetware, the Circuit Assembler solders with molten tin, or with half as much soldering alloy.
+
+    F31100:
+      title: Tubes and Integrated Circuits
+      story:
+        - The first generation. These circuits built the company, and one of them still runs the coffee machine in the lobby.
+      quest_desc:
+        - None of them needs a cleanroom or more than 120 EU/t.
+    F31110:  # vacuum_tube
+      story:
+        - It glows, it warms your hands and it breaks when you drop it. Some customers keep a few running at home, just for the evenings.
+      quest_desc:
+        - By hand, make a Raw Vacuum Tube and sneak-right-click a running vacuum pump with it.
+        - The assembler makes 2 at once with vacuum tier 1. With molten red alloy it makes 4 at tier 2, and 6 at tier 3 if the wires are annealed copper.
+    F31111:  # basic_electronic_circuit
+      story:
+        - Every factory hangs its first one on the wall. All the others go into machines.
+      quest_desc:
+        - One board gives 1 circuit by hand and 2 in the Circuit Assembler.
+    F31112:  # good_electronic_circuit
+      story:
+        - Two basic circuits on a better board. Our founder used to say that nobody will ever need more than that. The founder has retired.
+      quest_desc:
+        - By hand it takes 3 Basic Electronic Circuits, in the Circuit Assembler only 2.
+    F31120:  # nand_chip
+      story:
+        - "It has one answer to everything: not both. That gets you surprisingly far, in computing and in management."
+      quest_desc:
+        - It does the work of a vacuum tube. One Simple SoC gives 8 chips on a Phenolic Printed Circuit Board and 12 on a plastic one.
+    F31121:  # basic_integrated_circuit
+      story:
+        - Somebody put a whole circuit on one chip to save wires. The wire department has still not forgiven them.
+      quest_desc:
+        - One ILC Chip gives 2 circuits. No vacuum tubes are needed.
+    F31122:  # good_integrated_circuit
+      story:
+        - The same small chip with bigger ideas. It can add, subtract and look busy.
+      quest_desc:
+        - 2 Basic Integrated Circuits make 2 of them. A Good Electronic Circuit takes twice as many basic ones.
+    F31123:  # advanced_integrated_circuit
+      story:
+        - The first circuit with a memory. It remembers every order that you forgot to collect.
+      quest_desc:
+        - Its main parts are 2 Good Integrated Circuits, 2 RAM Chips and an Alumina Ceramic Flake. 30 EU/t are enough.
+
+    F31200:
+      title: Microprocessors
+      story:
+        - The first circuits that think for themselves. Mostly they think that it is too warm in here.
+      quest_desc:
+        - A SoC can take the place of the CPU chip and the small parts. One board then gives twice as many processors in a quarter of the time. This needs a cleanroom and more power, 600 EU/t for the Microchip Processor and 2400 EU/t for the Microprocessor.
+    F31211:  # microchip_processor
+      story:
+        - A whole processor doing the work of a basic circuit. It does not complain. It has started to write poems instead.
+      quest_desc:
+        - One CPU Chip gives 3 of them at 60 EU/t.
+    F31212:  # micro_processor
+      story:
+        - So fast that it is done before you have finished explaining. Please check what it did.
+      quest_desc:
+        - One CPU Chip gives 2 of them at 60 EU/t.
+    F31213:  # micro_processor_assembly
+      story:
+        - Two processors share one board. They agree on everything except whose idea it was.
+      quest_desc:
+        - 2 Microprocessors make 2 assemblies. No cleanroom is needed yet.
+    F31214:  # micro_processor_computer
+      story:
+        - It knows the salary of everybody in the company. It has asked for a meeting.
+      quest_desc:
+        - 2 assemblies make 1 supercomputer. This step and the next need a cleanroom.
+    F31215:  # micro_processor_mainframe
+      story:
+        - The first computer with a frame, a room and a parking space of its own.
+      quest_desc:
+        - 2 supercomputers make 1 mainframe. Advanced SMD parts halve the time, and 1 of them replaces 4 ordinary ones.
+
+    F31300:
+      title: Nanoprocessors
+      story:
+        - The parts have become so small that nobody drops them any more. Now people only lose them.
+      quest_desc:
+        - All of them need a cleanroom. Advanced SMD parts halve the time, and 1 of them replaces 4 ordinary ones.
+    F31313:  # nano_processor
+      story:
+        - It does the work of a Microprocessor Assembly and fits under a fingernail. The cleaning staff have found several.
+      quest_desc:
+        - One Nano CPU Chip gives 2 of them on an Epoxy Printed Circuit Board at 600 EU/t. One ASoC gives 4 in a quarter of the time at 9600 EU/t.
+    F31314:  # nano_processor_assembly
+      story:
+        - It forgets nothing, not even the things that you asked it to delete.
+      quest_desc:
+        - 2 Nanoprocessors and 8 RAM Chips make 2 assemblies at 600 EU/t.
+    F31315:  # nano_processor_computer
+      story:
+        - Our weather department runs its forecast on one of these. Every day it says that there is no rain in the cleanroom, and it has always been right.
+      quest_desc:
+        - 2 assemblies, 4 NOR Memory Chips and 16 RAM Chips make 1 supercomputer at 600 EU/t.
+    F31316:  # nano_processor_mainframe
+      story:
+        - You need a microscope to find the processors and a forklift to move the mainframe. That is progress.
+      quest_desc:
+        - 2 supercomputers make 1 mainframe at 1920 EU/t.
+
+    F31400:
+      title: Quantum Processors
+      story:
+        - Yes and no at the same time. Our salespeople have worked like this for years.
+      quest_desc:
+        - All of them need a cleanroom. As in the nano family, advanced SMD parts halve the time, and 1 of them replaces 4 ordinary ones.
+    F31414:  # quantum_processor
+      story:
+        - It works as long as nobody looks. The inspectors have been asked to close their eyes.
+      quest_desc:
+        - One Qubit CPU Chip and one Nano CPU Chip give 2 of them on a Fiber-Reinforced Printed Circuit Board at 2400 EU/t. One ASoC gives 4 in a quarter of the time at 38400 EU/t.
+    F31415:  # quantum_processor_assembly
+      story:
+        - Two processors, closely entangled. If you praise one of them, the other one blushes.
+      quest_desc:
+        - 2 Quantum Processors make 2 assemblies at 2400 EU/t.
+    F31416:  # quantum_processor_computer
+      story:
+        - It tries every answer at once and keeps the right one. The wrong ones are handled by another department.
+      quest_desc:
+        - 2 assemblies, 4 NOR Memory Chips and 16 RAM Chips make 1 supercomputer at 2400 EU/t.
+    F31417:  # quantum_processor_mainframe
+      story:
+        - The delivery note says that it is both in the crate and not in the crate. Please open the crate only once.
+      quest_desc:
+        - 2 supercomputers make 1 mainframe at 7680 EU/t.
+
+    F31500:
+      title: Crystal Processors
+      story:
+        - Light goes in, answers come out. They are also very pretty, and our designers insist that this is no coincidence.
+      quest_desc:
+        - All of them only take advanced SMD parts.
+    F31515:  # crystal_processor
+      story:
+        - It is grown, not built. Each one has a tiny flaw, and we charge extra for that.
+      quest_desc:
+        - One Crystal CPU and 2 Nano CPU Chips give 2 of them on a Multi-Layer Fiber-Reinforced Printed Circuit Board at 9600 EU/t. One Crystal SoC gives 4 in half the time at 86000 EU/t. Both need a cleanroom.
+    F31516:  # crystal_processor_assembly
+      story:
+        - Put two crystals on one board, and the whole room begins to hum in B flat. Tuning is not covered by the warranty.
+      quest_desc:
+        - 2 Crystal Processors and 24 RAM Chips make 2 assemblies at 9600 EU/t in a cleanroom.
+    F31517:  # crystal_processor_computer
+      story:
+        - It has read every manual that we ever printed. It says that they contradict each other. It is right.
+      quest_desc:
+        - 2 assemblies, 64 NAND Memory Chips and 32 NOR Memory Chips make 1 supercomputer at 9600 EU/t in a cleanroom.
+    F31518:  # crystal_processor_mainframe
+      story:
+        - The last mainframe without a heartbeat. Enjoy the silence.
+      quest_desc:
+        - The Assembly Line makes it from 2 supercomputers at 30720 EU/t. It needs the research of the same name and 1000 mB of neon plasma.
+
+    F31600:
+      title: Wetware Processors
+      story:
+        - Our first circuits that need breakfast. The canteen has been informed.
+      quest_desc:
+        - Supercomputer and mainframe come from the Assembly Line and need the research "Wetware Technology".
+    F31616:  # wetware_processor
+      story:
+        - It asked us what the weather is like outside. We told it. It has been daydreaming ever since, but the results are still correct.
+      quest_desc:
+        - A Neuro Processing Unit, a Crystal CPU and a Nano CPU Chip give 2 of them at 38400 EU/t in a cleanroom. One Wetware SoC gives 4 in half the time at 150000 EU/t, but in a sterile cleanroom.
+    F31617:  # wetware_processor_assembly
+      story:
+        - Two of them in one case. First they finished each other's sentences. Now they have started on ours.
+      quest_desc:
+        - 2 Wetware Processors make 2 assemblies at 38400 EU/t in a cleanroom.
+    F31618:  # wetware_processor_computer
+      story:
+        - At night it plays chess against itself. Both sides have complained about the opponent.
+      quest_desc:
+        - The Assembly Line makes it from 3 assemblies and 144 mB of zinc plasma at 38400 EU/t.
+    F31619:  # wetware_processor_mainframe
+      story:
+        - We offered it a seat on the board. It asked for fewer meetings and more cooling. It got the cooling.
+      quest_desc:
+        - The Assembly Line makes it from 2 supercomputers, titanium plasma and xenon plasma at 300000 EU/t.
+
+    F31700:
+      title: Bioware Processors
+      quest_desc:
+        - The Circuit Assembly Line makes 1 assembly from 2 processors, 1 supercomputer from 3 assemblies and 1 mainframe from 2 supercomputers. The mainframe takes twice as long as the other two.
+        - It needs a Precision Circuit Assembly Robot in an input bus, which is not used up. Bioware starts with the MK I at 491520 EU/t.
+        - Each better robot takes 4 times as much power and a quarter of the time, rounded down to whole ticks. This also goes for the families below.
+    F31717:  # bioware_processor
+      quest_desc:
+        - The Circuit Assembler makes 1 from a Bioware Processing Core, a Neuro Processing Unit and a HASoC, at 491520 EU/t in a sterile cleanroom.
+    F31718:  # bioware_assembly
+      quest_desc:
+        - Its main parts are 2 processors, 48 RAM Chips and 1000 mB of Sterilized Bio Medium.
+    F31719:  # bioware_computer
+      quest_desc:
+        - Its main parts are 3 assemblies, 64 RAM Chips, 32 NOR Memory Chips and 1000 mB of Sterilized Bio Medium.
+    F3171A:  # bioware_mainframe
+      quest_desc:
+        - Its main parts are 2 supercomputers, 64 RAM Chips and a Gravi-Star.
+
+    F31800:
+      title: Optical Processors
+      quest_desc:
+        - The steps are the same as for bioware. They start with the MK II robot at 1966080 EU/t.
+    F31818:  # optical_processor
+      quest_desc:
+        - The Circuit Assembler makes 2 from an Optical Processing Core, 4 Optical RAM Chips and a HASoC, at 1966080 EU/t in a cleanroom.
+    F31819:  # optical_assembly
+      quest_desc:
+        - Its main parts are 2 processors, 24 Optical RAM Chips and a Highly Concurrent Intensive Optical Computing Channel.
+    F3181A:  # optical_computer
+      quest_desc:
+        - Its main parts are 3 assemblies, 32 Optical RAM Chips, 64 NOR Memory Chips, 64 NAND Memory Chips and a Gravi-Star.
+    F3181B:  # optical_mainframe
+      quest_desc:
+        - Its main parts are 2 supercomputers, 64 Optical RAM Chips and 2 Gravi-Stars.
+
+    F31900:
+      title: Exotic Processors
+      quest_desc:
+        - The steps are the same as for bioware. They start with the MK III robot at 7864320 EU/t.
+    F31919:  # exotic_processor
+      quest_desc:
+        - The Circuit Assembler makes 2 from an Exotic Processing Core, 4 Exotic RAM Chips and a HASoC, at 7864320 EU/t in a cleanroom.
+    F3191A:  # exotic_assembly
+      quest_desc:
+        - Its main parts are 2 processors and 24 Exotic RAM Chips.
+    F3191B:  # exotic_computer
+      quest_desc:
+        - Its main parts are 3 assemblies, 32 Exotic RAM Chips, 128 NOR Memory Chips and an Unstable Star.
+    F3191C:  # exotic_mainframe
+      quest_desc:
+        - Its main parts are 2 supercomputers, 64 Exotic RAM Chips, 16 Data Sticks and 2 Unstable Stars.
+
+    F31A00:
+      title: Cosmic Processors
+      quest_desc:
+        - The steps are the same as for bioware. They start with the MK IV robot at 31457280 EU/t.
+    F31A1A:  # cosmic_processor
+      quest_desc:
+        - The Circuit Assembler makes 2 from a Cosmic Processing Core, 4 Cosmic RAM Chips and a HASoC, at 31457280 EU/t in a cleanroom.
+    F31A1B:  # cosmic_assembly
+      quest_desc:
+        - Its main parts are 2 processors and 24 Cosmic RAM Chips.
+    F31A1C:  # cosmic_computer
+      quest_desc:
+        - Its main parts are 3 assemblies, 32 Cosmic RAM Chips, 32 Exotic RAM Chips, 64 NOR Memory Chips and 2 Unstable Stars.
+    F31A1D:  # cosmic_mainframe
+      quest_desc:
+        - Its main parts are 2 supercomputers, 64 Cosmic RAM Chips, 16 Data Orbs and 4 Unstable Stars.
+
+    F31B00:
+      title: Supracausal Processors
+      quest_desc:
+        - The steps are the same as for bioware. They only work with the MK V robot at 125829120 EU/t.
+    F31B1B:  # supracausal_processor
+      quest_desc:
+        - The Circuit Assembler makes 2 from a Supracausal Processing Core, 4 Supracausal RAM Chips and a Microwormhole Generator, at 125829120 EU/t in a cleanroom.
+    F31B1C:  # supracausal_assembly
+      quest_desc:
+        - Its main parts are 2 processors, 8 Simple Optical SoCs, a Recursively Folded Negative Space and a Contained Exotic Matter.
+    F31B1D:  # supracausal_computer
+      quest_desc:
+        - Its main parts are 3 assemblies, 32 Supracausal RAM Chips, 16 Optical Data Sticks and a Nuclear Star.
+    F31B1E:  # supracausal_mainframe
+      quest_desc:
+        - Its main parts are 2 supercomputers, 2 Nuclear Stars and a Closed Timelike Curve Computational Unit.
+
+    F31C00:
+      title: Circuits for Every Tier
+      story:
+        - Three families that come in nearly every voltage. The printers asked us to keep this page short.
+      quest_desc:
+        - Each of them counts as a circuit of its tier, like all the others.
+    F31C10:  # universal_circuits
+      title: Universal Circuits
+      story:
+        - One size fits all. We only changed the box.
+      quest_desc:
+        - The Packer turns any circuit into a Universal Circuit of the same tier. With them, patterns and storage need only one circuit for each tier.
+        - This takes 7 EU/t and 2 ticks at ULV, and twice as long with each tier.
+        - The Disassembler gives circuits back in this form.
+    F32C10:
+      title: Any Universal Circuit
+    F31C11:  # magneto_resonatic_circuits
+      title: Magneto Resonatic Circuits
+      story:
+        - Somebody hummed next to the crystals, and the crystals hummed back. The research department has been a choir ever since.
+      quest_desc:
+        - The Circuit Assembler makes 4 from a Magneto Resonatic Circuit of the tier below, Imprinted Resonatic Circuit Boards and a gem of Magneto Resonatic. ULV starts from a vacuum tube.
+        - They exist from ULV to UIV. ULV takes 30 EU/t, and each tier above 4 times as much. The gem has to be flawless from HV on and exquisite from ZPM on.
+        - With the research "Magneto Resonatic Circuit Upgrade", a recipe gives 5.
+    F32C11:
+      title: Any Magneto Resonatic Circuit
+    F31C12:  # suprachronal_circuits
+      title: Suprachronal Circuits
+      story:
+        - You will have ordered them yesterday. They will have arrived on time.
+      quest_desc:
+        - The Suprachronal Assembly Line makes them for every tier, at 2013265920 EU/t and without any other circuit. It needs the research "Suprachronal Circuits" and a Hyperdimensional Drone, which is not used up.
+        - ULV takes 2 ticks, 1 mB of spacetime, 10 mB of raw star matter plasma, 100 mB of UU matter and 100 mB of periodicium. Each tier above adds the same amount again, so MAX takes 15 times as much.
+        - Each circuit also takes 1 Timepiece.
+    F32C12:
+      title: Any Suprachronal Circuit
+
+    F31D00:
+      title: Special Circuits
+      story:
+        - They have no voltage tier, and they are proud of it.
+      quest_desc:
+        - Recipes ask for them by name, so no other circuit can take their place.
+    F31D10:  # crystal_circuits
+      title: Crystal Circuits
+      quest_desc:
+        - The Laser Engraver makes 8 from one artificial gem and 800 mB of distilled water, at 1920 EU/t. Diamond needs an Elf Glass Lens, the others a Nether Star Lens.
+        - The Forming Press joins one of each into a Crystal CPU, at 10000 EU/t in a cleanroom.
+    F32D10:
+      title: Any of the four crystal circuits
+    F31D11:  # hui_circuit_1
+      quest_desc:
+        - The Circuit Assembler makes it from 8 SoCs and 32 NOR Memory Chips, at 7680 EU/t in a cleanroom.
+        - Every workstation after it is made from the one before, by the Precision Assembler in a cleanroom. They go into neutron machines, fusion coils and fusion casings.
+    F31D12:  # hui_circuit_2
+      quest_desc:
+        - The Precision Assembler makes it at 30720 EU/t.
+    F31D13:  # hui_circuit_3
+      quest_desc:
+        - The Precision Assembler makes it at 30720 EU/t.
+    F31D14:  # hui_circuit_4
+      quest_desc:
+        - The Precision Assembler makes it at 122880 EU/t.
+    F31D15:  # hui_circuit_5
+      quest_desc:
+        - The Precision Assembler makes it at 491520 EU/t.
+    F31D16:  # suprachronal_mainframe_complex
+      quest_desc:
+        - The Assembly Line makes it at 8053063680 EU/t from 10 mainframes, one of each family from micro to supracausal. It needs the research "Creation".
+        - 4 of them go into a Creative Battery.

@@ -17,7 +17,6 @@ import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.data.chemical.material.stack.MaterialEntry;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
-import dev.gtoceum.core.common.data.translation.GTOMachineStories;
 import dev.gtoceum.core.common.data.translation.GTOMachineTooltips;
 import dev.gtoceum.core.GtoceumCore;
 import dev.gtoceum.core.api.machine.multiblock.ElectricMultiblockMachine;
@@ -39,7 +38,6 @@ public final class SatelliteCenter {
 
     public static final MachineEntry<MultiblockMachineDefinition> CONTROLLER = multiblock(
                     "satellite_control_center", "Satellite Control Center", ElectricMultiblockMachine::new)
-            .tips(GTOMachineStories.SatelliteControlCenterTooltips)
             .tips(GTOMachineTooltips.SatelliteControlCenterTooltips)
             .nonYAxisRotation()
             .recipeTypes(GTORecipeTypes.SATELLITE_LAUNCH_RECIPES)

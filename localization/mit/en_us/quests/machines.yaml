@@ -1,0 +1,1695 @@
+# SPDX-License-Identifier: MIT
+# localization/gto/en_us/quests/machines.yaml has the parts of these pages that are based on GTOCore's texts.
+
+quests:
+  machines:
+    title: Machine Catalog
+
+    F21000:
+      title: Machine Catalog
+      story:
+        - Not one of these machines is in stock. We printed the catalog anyway. You can build nearly all of them yourself, so there is no delivery fee.
+        - — Marketing Department, GregTech™
+      quest_desc:
+        - Each page has 2 parts. The gray lines are ours. The rules below them come from people who have run the machine.
+        - A tooltip only holds the short version. Formulas, special circuits, modules and everything that can explode are in here.
+        - You can read every page from the start. A check mark shows that your team has had the machine.
+
+    F21100:
+      title: Parts and Upgrades
+      story:
+        - A machine is only as good as its hatches. Ours are excellent, and there are a great many of them.
+      quest_desc:
+        - These blocks replace casings of a large machine. Its tooltip and its structure in JEI show which of them it takes.
+    F21101:  # parallel_hatches
+      title: Parallel Control Hatches
+      story:
+        - Why do one thing at a time when you can do 1048576 things at a time? We tried it in the office, too. 3 desks are still smoking.
+      quest_desc:
+        - It sets how many copies of one recipe a large machine runs at the same time. GregTech's hatches allow 4 at IV, 16 at LuV, 64 at ZPM and 256 at UV. These go on with 1024 at UHV, 4096 at UEV, 16384 at UIV, 65536 at UXV, 262144 at OpV and 1048576 at MAX.
+        - Every copy needs its own inputs and its own EU/t. You can set a lower number in the hatch's window.
+    F22101:
+      title: Any Parallel Control Hatch from UHV on
+    F21102:  # thread_hatches
+      title: Thread Hatches
+      story:
+        - It teaches a machine to think about several things at once. Please do not install it in colleagues.
+      quest_desc:
+        - With it, a machine works on several different recipes at the same time. Each job picks its own inputs, mode and recipe, and all of them share the machine's energy hatches.
+        - It allows 4 jobs at UV, 8 at UHV, 16 at UEV, 32 at UIV, 64 at UXV, 128 at OpV and 256 at MAX.
+    F22102:
+      title: Any Thread Hatch
+    F21103:  # overclock_hatches
+      title: Overclock Hatches
+      quest_desc:
+        - So from UEV on, overclocking costs no extra energy, and above that it even saves some. The UV hatch keeps the normal half.
+        - Mana recipes do not overclock.
+    F22103:
+      title: Any Overclock Hatch
+    F21104:  # accelerate_hatches
+      title: Accelerate Hatches
+      quest_desc:
+        - A screwdriver changes the setting by 1%. Sneak to go the other way.
+    F22104:
+      title: Any Accelerate Hatch
+    F21105:  # laser_hatches
+      title: Laser Hatches
+      story:
+        - For customers who looked at our thickest cable and laughed. Do not look into the beam with your remaining eye.
+      quest_desc:
+        - GregTech's laser hatches carry 256, 1024 or 4096 A. These carry 16384, 65536, 262144, 1048576, 4194304 or 16777216 A, from IV to MAX.
+        - Connect a Laser Source Hatch to a Laser Target Hatch with laser pipes. The pipes must run in a straight line.
+    F22105:
+      title: Any Laser Hatch from 16384 A on
+    F21106:  # programmable_hatches
+      title: Programmable Hatches
+      story:
+        - It keeps every meal on its own plate. Machines can be such messy eaters.
+      quest_desc:
+        - It takes items and fluids. An LV hatch has 1 item slot and 1 tank, an EV hatch 16 slots and 4 tanks.
+        - Its contents are a group of inputs of their own, with their own Programmed Circuit. So put everything that one recipe needs into the same hatch.
+        - In machines that run several recipes at once, a screwdriver gives the hatch its own recipe type instead of the controller's. Sneak to see the current one.
+    F22106:
+      title: Any Programmable Hatch
+    F21107:  # huge_item_import_bus
+      story:
+        - It only eats one dish, but it never gets full.
+      quest_desc:
+        - It holds any amount of one kind of item. Recipes see its 8 working slots, which refill from the reserve. The last slot takes what the pipes bring.
+        - It keeps its contents when you break it.
+    F21108:  # infinite_intake_hatch
+      story:
+        - It breathes in, and it never breathes out. We no longer ask where the air goes.
+      quest_desc:
+        - Every 20 ticks it takes in 8000 mB of the air of the world around it. The block in front of it must be free. Its tank holds 64000 mB.
+    F21109:  # void_output_parts
+      title: Void Output Parts
+      story:
+        - For products that you never asked for. Our legal department uses them for documents.
+      quest_desc:
+        - They delete whatever they take. Outputs go to the part with the highest priority first. You set the priority in its window.
+        - The plain bus and hatch take everything. The filter ones take what a GregTech filter lets through, and the tag filter ones what a tag filter lets through. So you can keep the product and lose the byproducts.
+    F22109:
+      title: Any Void Output Bus or Hatch
+    F2110A:  # mirror_hatch
+      story:
+        - Whatever the other hatch does, this one does as well. The other hatch finds it a little creepy.
+      quest_desc:
+        - Both must belong to the same team.
+    F2110B:  # maintenance_hatches
+      title: Maintenance Hatches
+      story:
+        - They fix the machine before it knows that it is broken. Our repair department has sent us a letter about it, with many exclamation marks.
+      quest_desc:
+        - All of them keep a machine in order by themselves. The load regulating ones also multiply the duration of its recipes by 0.8 to 1.2, after overclocking. Mana recipes keep their time.
+        - "The cleaning hatches give a cleanroom to one machine: normal, sterile or absolute clean. Each level includes the lower ones."
+        - The gravity hatches switch between 0 and 100, and the vacuum hatches give vacuum tier 4.
+        - The environment control hatch has slots for an Electric Heater (273 to 4800 K) and for the load regulating gravity, vacuum and cleaning hatches. Without an Electric Heater, it takes in heat through its front.
+    F2210B:
+      title: Any of these maintenance hatches
+    F2110C:  # drone_control_center
+      quest_desc:
+        - An HV drone works within 64 blocks and makes one visit every 80 ticks. An EV drone reaches 256 blocks and needs 40 ticks, an IV drone 512 blocks and 20 ticks. The Drone Hatch has to be of the same tier or higher.
+        - Each visit costs the drone 480 (HV), 1920 (EV) or 7680 EU (IV). It repairs one maintenance hatch or carries up to 64 pieces of ash to the output bus.
+        - Drones only look after the machines of your team, in loaded chunks.
+    F2110D:  # vacuum_pumps
+      title: Vacuum Pumps and the Vacuum Interface
+      story:
+        - We sell nothing, and as much of it as you want. It is pumped fresh every morning.
+      quest_desc:
+        - A machine gets its vacuum from a pump beside it, from a Vacuum Interface in its structure with a pump beside it, or from a Vacuum Maintenance Hatch, which always gives tier 4.
+        - "While it works, an electric pump builds up a vacuum of its own tier plus one: 2 at LV, 3 at MV and 4 at HV."
+        - The low-pressure steam pump reaches tier 1 after 1200 ticks. The high-pressure one reaches tier 1 after 600 ticks and tier 2 after 1200. All pumps lose their vacuum again when they stop.
+        - Sneak-right-click a running pump with a Raw Vacuum Tube to turn it into a Vacuum Tube.
+    F2210D:
+      title: Any Vacuum Pump or a Vacuum Interface
+    F2110E:  # heat_hatches
+      title: Heat Hatches
+      story:
+        - It keeps one hand on the machine and the other one in lava. It has never complained.
+      quest_desc:
+        - The fluid inside sets the temperature that the machine can use. It needs at least 1000 mB, and the fluid is not used up.
+        - A Heat Hatch stops at 850 K, an Advanced Heat Hatch at 3600 K. So lava, with its 1300 K, only gives all of its heat in the advanced one.
+        - "Cold recipes work the same way: liquid helium gives 4 K. A hatch beside a machine also counts."
+    F2210E:
+      title: Either of the two heat hatches
+    F2110F:  # sensors
+      title: Sensors
+      story:
+        - They know exactly how the machine feels. They only talk about it with your redstone.
+      quest_desc:
+        - The signal comes out of the front.
+        - The pH Sensor belongs to the pH Neutralization Purification Unit. The Heat Sensor reads the temperature of the reactors and of the Extreme Temperature Fluctuation Purification Unit.
+        - The Neutron Sensor reads the neutrons of the Neutron Activator, the Neutron Irradiation Chamber and the Fast Neutron Breeder Reactor. The Tissue Sensor reads the points of the Bio Oscillation Generator.
+    F2210F:
+      title: Any of these sensors
+    F21110:  # radiation_hatch
+      story:
+        - Handle it with care. Handle it with gloves. Better still, let somebody else handle it.
+      quest_desc:
+        - You can set an inhibition from 0 to 40 Sv. It lowers the dose, and each point of it makes the material last 0.5% longer.
+        - Machines that ask for radiation run while the dose is within 5 Sv of the one in the recipe.
+    F21111:  # exhaust_fan
+      story:
+        - It carries the smoke away. Where to is a question for your neighbors.
+      quest_desc:
+        - The fan itself needs 3 free blocks in front of it.
+
+    F21200:
+      title: Steam and Early Industry
+      story:
+        - Our company was built on steam. Most of it has escaped by now.
+      quest_desc:
+        - Steam multiblocks run on steam instead of EU. Small ones run 8 recipes at once, at 1.5 times the duration. Large ones run 32 at once, at 1.2 times the duration.
+        - They take recipes of up to 32 EU/t. Only a Large Steam Input Hatch or a better one allows more.
+    F21201:  # large_steam_hatches
+      title: Large Steam Hatches
+      story:
+        - Our old engineers took their tea by the bucket. These hatches take their steam the same way.
+      quest_desc:
+        - Steam multiblocks run recipes of up to 32 EU/t. A Large Steam Input Hatch raises this to 128 EU/t, a High-Pressure Steam Input Hatch to 512 EU/t and a Supercritical Steam Input Hatch to 2048 EU/t.
+        - With them, large steam machines can overclock up to 2, 4 or 6 times. You choose how often in the controller's window.
+    F22201:
+      title: Any of the three steam hatches
+    F21202:  # steam_vent_hatch
+      story:
+        - Steam machines need to let off steam, too. Do not stand in front of one when it does.
+      quest_desc:
+        - After each recipe, a steam multiblock vents here. While the block in front is not free, the next recipe waits. A carpet does not get in the way.
+    F21203:  # steam_piston_hammer
+      story:
+        - The neighbors ask when it will be quiet. Since the day it was installed, the answer has been "on Monday".
+    F21204:  # large_steam_forge_hammer
+      story:
+        - Thirty-two hammers, one beat. The workshop has stopped complaining and started to dance.
+    F21205:  # steam_pressor
+      story:
+        - Whatever does not fit into the warehouse goes in here first.
+    F21206:  # steam_foundry
+      story:
+        - Copper and tin never had much to say to each other. After a while in here, nobody can tell them apart.
+    F21207:  # large_steam_macerator
+      story:
+        - It grinds ore, bones and, one Friday, the shift plan. The plan came out as a very fine powder, and nobody has worked on a Saturday since.
+    F21208:  # steam_mixer
+      story:
+        - The recipe says "stir well". The machine has taken this to heart.
+    F21209:  # large_steam_mixer
+      story:
+        - The canteen has asked for it twice. Both times the engineers replied that metal dust is not a spice.
+    F2120A:  # steam_separator
+      story:
+        - It spins until everyone has found their own side. Management likes to mention it in speeches.
+    F2120B:  # large_steam_centrifuge
+      story:
+        - It needs a while to get going and even longer to stop. The operators say the same about the planning department.
+    F2120C:  # large_steam_thermal_centrifuge
+      story:
+        - Hot and dizzy at the same time. For the ore it is a day at work, for the staff it is a safety briefing.
+    F2120D:  # steam_bath
+      story:
+        - Not for employees. The sign says so in four languages, and there is still a towel on the hook.
+    F2120E:  # large_steam_bath
+      story:
+        - As above, with hooks for 32 towels.
+    F2120F:  # steam_ore_washer
+      story:
+        - Ore goes in dirty and comes out clean. Nobody has found the program for work clothes yet.
+    F21210:  # large_steam_ore_washer
+      story:
+        - It washes, rinses and rattles. The ore is clean now, and the hall has the cleanest floor in the company.
+    F21211:  # large_steam_furnace
+      story:
+        - Thirty-two small furnaces that share one door. In winter, all meetings take place in front of it.
+    F21212:  # steam_crusher
+      story:
+        - Many rocks have gone in. Not one of them has come out as a rock.
+    F21213:  # large_steam_crusher
+      story:
+        - Its foundation was poured twice. The first one is gravel now.
+    F21215:  # large_steam_solar_boiler
+      quest_desc:
+        - It is 5 blocks wide and has 3 to 29 rows. In bright weather, each collector pipe under the open sky makes 15 mB/t of steam.
+    F21216:  # large_steam_storage_tank
+      story:
+        - It holds so much steam that Accounting has entered it in the books as weather.
+      quest_desc:
+        - It holds 2147483647 mB of steam, and nothing else.
+    F21217:  # heat_machines
+      title: Heat Machines
+      story:
+        - Heat always goes from where there is too much of it to where the boss is sitting.
+      quest_desc:
+        - The Heater burns furnace fuel, reaches 800 K and needs a free front. The Electric Heater uses 30 EU/t and reaches 1200 K.
+        - Heat pipes carry the heat to other machines, up to 256 blocks in one network. A Heat Valve closes the path while it has a redstone signal. A screwdriver inverts it.
+        - The Boiler takes heat from below. From 360 K on, it makes 1.6 mB of steam for each K from 6 mB of water every 20 ticks. That is 960 mB at 600 K, its maximum.
+        - The Cooler takes heat away with water, the Advanced Cooler with any fluid below 320 K. A part of the fluid is lost.
+    F22217:
+      title: Any of these heat machines
+    F21218:  # wind_mill_turbines
+      title: Wind Mill Turbines
+      story:
+        - Free energy from the sky! The sky charges for it in broken rotors.
+      quest_desc:
+        - It only turns on Pelara. Right-click it with a rotor, and keep 5x5 blocks behind it free. An empty hand takes the rotor out again.
+        - At full speed it gives voltage × wind speed / (10 × (tier + 1)) EU/t. ULV counts as tier 0.
+    F22218:
+      title: Any Wind Mill Turbine
+    F21219:  # thermal_generators
+      title: Thermal Generators
+      story:
+        - It turns coal into light, warmth and laundry that smells of coal.
+      quest_desc:
+        - From ULV to MV. It burns furnace fuel, lava or creosote for 8 EU/t each, and as many of them at once as its voltage allows. It does not take buckets.
+    F22219:
+      title: Any Thermal Generator
+    F2121B:  # large_coke_oven
+      story:
+        - Eight coke ovens under one roof. The soot stays outside, on the roof next door.
+    F2121C:  # brick_kiln
+      quest_desc:
+        - It needs no power and bakes up to 8 batches at once. Each batch burns 1 coal or charcoal.
+        - "Circuit 1: 8 clay balls give 2 Bricks. Circuit 2: 4 clay balls and 4 sand give 2 Coke Oven Bricks. Both take 120 ticks."
+        - 2 Firebricks take 8 Fireclay Dust and 120 ticks, or 4 Brick Dust, 4 Clay Dust and 150 ticks.
+        - "Compressed clay takes only 80 ticks: 8 Compressed Fireclay give 2 Firebricks, and 8 Compressed Coke Clay give 2 Coke Oven Bricks."
+    F2121D:  # primitive_distillation_tower
+      story:
+        - Before there were pumps and computers, there was a pot, a fire and a lot of patience. We have stacked the pots eleven high. The customer brings the patience.
+      quest_desc:
+        - Fill both heat hatches, the one at the bottom with at least 400 K. At exactly 400 K, a recipe takes its normal time. Above that, the time is multiplied by 800 × √(top temperature - 350) / bottom temperature. After 2000 ticks without a break, it is halved.
+    F2121E:  # steam_cracker
+      story:
+        - It breaks large molecules into small ones. The molecules have written a complaint. It arrived in seven parts, one for each department.
+    F2121F:  # thermal_power_pump
+      story:
+        - Steam goes in, water comes out. A physicist once asked where the advantage lies. The pump was finished before the question was.
+      quest_desc:
+        - Every 20 ticks it delivers up to 16000 mB, multiplied by the share of its biome. Rain and snow make it 1.5 times as much. The Large Water Intake Station's page lists the biomes.
+
+    F21300:
+      title: Ore and Raw Materials
+      story:
+        - Every factory starts with a hole in the ground. Please stop digging before you come out on the other side.
+      quest_desc:
+        - A mine needs a plan. Use a regular compass on the miner or controller, survey the site, read the report and start.
+        - The Integrated Ore Processor takes ore through all the usual steps in one machine.
+        - "The long way gives more: an Isa Mill grinds the ore, an Industrial Flotation Cell turns it into froth, and a Vacuum Drying Furnace dries the froth into dusts."
+    F21301:  # small_digital_miners
+      title: Small Digital Miners
+      story:
+        - The little brother of the big Digital Miner. It digs just as well, but it has to be home for dinner.
+      quest_desc:
+        - Right-click it with a compass to plan a shaft or, from MV on, an open pit. Survey the site, read the report, then start.
+        - The radius goes up to 16 blocks at LV, 32 at MV and 64 at HV. It cuts twice as fast as an ordinary miner of its tier.
+        - A filter decides which ores it looks for. An empty bucket changes what it does with fluids.
+    F22301:
+      title: Any small Digital Miner
+    F21302:  # digital_miner
+      quest_desc:
+        - Right-click the controller with a compass to plan a shaft or an open pit. Survey the site, read the report, then start.
+        - It works on one site at a time. The framework and the energy hatch set the radius, up to 128 blocks. It cuts twice as fast as an ordinary miner of its tier.
+        - A filter decides which ores it looks for. An empty bucket changes what it does with fluids.
+    F21303:  # void_miner
+      story:
+        - The office stays at home, and the hole is dug somewhere else. Expense reports for travel have been zero ever since.
+      quest_desc:
+        - Use a regular compass on the controller to plan a mine, also in another world. The World Data Scanner makes the reusable Dimension Data for that world. Put it into an item input bus.
+        - It runs 2 sites with one head, up to a radius of 48. Each working head needs EV power or higher and 10 mB/t of drilling fluid.
+    F21304:  # large_void_miner
+      story:
+        - Eight mines, one desk. The desk has been reinforced.
+      quest_desc:
+        - It works like the Remote Mining Controller, with 8 sites and 2 heads at once, up to a radius of 96. Each working head needs ZPM power or higher and 25 mB/t of drilling fluid.
+    F21305:  # planet_core_drilling
+      story:
+        - Twenty-four mines on as many worlds as you like. The map in the office shows them all. By now it is mostly holes.
+      quest_desc:
+        - It works like the Remote Mining Controller, with 24 sites and 4 heads at once, up to a radius of 128. It needs UHV power or higher and no drilling fluid.
+    F21306:  # bedrock_drilling_rig
+      quest_desc:
+        - The 9th block below the controller must be bedrock. Each run destroys it with a chance of 10%.
+        - Circuit n, from 1 to 16, takes 2^n Bedrock Drills and gives twice as many Bedrockium Dusts in 400 ticks at 7864320 EU/t.
+        - The drills are not used up, but each run has a chance of 0.1% to lose all of them at once.
+    F21307:  # void_fluid_drilling_rig
+      quest_desc:
+        - Every 20 ticks it gives the average yield of the deposit × 2^(voltage tier - 2) mB.
+    F21308:  # infinity_fluid_drilling_rig
+      quest_desc:
+        - It needs at least ZPM and never depletes a vein. Every 20 ticks it pumps 256 times the yield of the vein at ZPM (122880 EU/t) and 384 times from UV on (491520 EU/t).
+        - A Drilling Control Center within 16 blocks multiplies this by 1.5 for each of its voltage tiers above IV.
+    F21309:  # advanced_infinite_driller
+      quest_desc:
+        - It draws from the deposits of 5x5 chunks and needs any drill head in an input bus. With a neutronium drill head, the output grows with the temperature above 2000 K. It doubles at 6000 K and once more at 8000 K.
+        - Above 10000 K it switches itself off, and the heating starts again at 300 K.
+    F2130A:  # drilling_control_center
+      story:
+        - It does not drill. It stands next to the drills and tells them that they can do better. It is right.
+      quest_desc:
+        - It draws the full power of its own tier. Of several centers in range, only the best one counts.
+    F2130B:  # large_gas_collector
+      quest_desc:
+        - Put Dimension Data of Pelara, the Nether or the End into an input bus. It is not used up.
+        - With circuit 1, each job collects 100000 mB of that air in 200 ticks. With a Vacuum Freezer in the input bus in place of the circuit, it collects 100000 mB of liquid air in 2000 ticks for 4 times the EU/t.
+        - Air takes 120 EU/t from Pelara, 480 EU/t from the Nether and 1920 EU/t from the End. Up to 100000 jobs run at once.
+    F2130C:  # mv_atmospheric_condenser
+      story:
+        - It wrings out the clouds. They were wet anyway.
+      quest_desc:
+        - For 16 EU/t, it collects up to 4000 mB of water every 20 ticks. Its tank holds 16000 mB.
+        - "The biome decides how much of that it gets: 100% by the sea, on beaches and at rivers, 80% in swamps, 35% in jungles, 30% in snowy lands, 25% in plains and forests, 17.5% in cold lands, 17% in sandy lands and 10% elsewhere. In the Nether it finds nothing."
+        - Rain or snow at the machine gives 1.5 times as much.
+    F2130D:  # large_water_intake_station
+      story:
+        - It stands over nine water sources and drinks without ever emptying them. The water has been informed.
+      quest_desc:
+        - Place it over a 3x3 pool of water sources. They stay in place.
+        - "The EV to MAX electric pump in the controller sets the basic rate: every 20 ticks, one full single-tank output hatch of the pump's tier. An EV pump gives 128000 mB. Each bucket takes 10 EU."
+        - "The biome takes its share: ocean, beach and river 100%, swamp 80%, jungle 35%, snowy 30%, plains and forest 25%, cold 17.5%, sandy 17%, others 10%, Nether 0%. Rain and snow make it 1.5 times as much."
+    F2130F:  # large_rock_crusher
+      story:
+        - It makes rocks, so that other machines have something to crush. The name was decided in a hurry.
+    F21311:  # large_crusher
+      story:
+        - Large rocks go in, small rocks come out. It took us nine pages to explain this to the patent office.
+      quest_desc:
+        - It runs the same Ore Crusher recipes as the steam machines, with EU and overclocking.
+    F21312:  # isa_mill
+      quest_desc:
+        - The grinding ball that the recipe names goes into the Grinding Ball Hatch.
+        - "This machine first appeared in GregTech: New Horizons."
+    F21313:  # grind_ball_hatch
+      story:
+        - The ball inside is our only employee who is paid to fall down all day.
+      quest_desc:
+        - It is a part of the Isa Mill and must hold the grinding ball that the recipe names, of soapstone or of aluminium.
+        - Each run costs the ball 1 + parallels / (Unbreaking level + 1) points of durability.
+        - Do not open it while the mill runs. It hurts.
+    F21314:  # nano_phagocytosis_plant
+      quest_desc:
+        - It always runs Macerator recipes. With the Grinding Module it also runs Isa Mill recipes, for which it needs no grinding balls, and Ultra-Fine Grinding, which makes nano-scale dusts at 31457280 EU/t.
+        - A Parallel Control Hatch sets the number of parallels, and with a Thread Hatch it runs different recipes at once.
+    F21315:  # industrial_flotation_cell
+      quest_desc:
+        - Up to four of the five roof casings can be Flotation Cells. Each adds a job. The fifth place takes an aerator. Use a screwdriver to allow or prevent duplicate jobs.
+        - The side extension adds seven jobs. It takes up to two Laser Target Hatches, one Accelerate Hatch and more input and output hatches.
+        - "This machine first appeared in GregTech: New Horizons."
+    F21316:  # giant_flotation_tank
+      quest_desc:
+        - It goes into the roof of the Industrial Flotation Cell and doubles the parallels of every job. Each extra roof cell then adds two jobs. The side extension raises the base from one job to eight.
+    F21317:  # smart_siftering_hub
+      quest_desc:
+        - It runs Sifter recipes. Parallels = 4^(glass tier), and the worst glass block counts. With a Thread Hatch it runs different recipes at once.
+    F21318:  # holy_separator
+      quest_desc:
+        - It runs Centrifuge recipes. A Parallel Control Hatch sets the number of parallels, and with a Thread Hatch it runs different recipes at once.
+    F21319:  # integrated_ore_processor
+      story:
+        - Seven machines once stood in a row, and seven foremen argued about whose turn it was. Now it is one machine with a dial from 1 to 8. The foremen take turns with the dial.
+    F2131A:  # advanced_integrated_ore_processor
+      quest_desc:
+        - It takes the same Programmed Circuits 1 to 8 as the Integrated Ore Processor, but there is practically no limit on the parallels. With a Thread Hatch it runs different recipes at once.
+    F2131B:  # mega_bath_tank
+      quest_desc:
+        - It goes directly behind the controller of a Large Chemical Bath. A Thread Hatch allows washing and bathing at the same time, and a Parallel Control Hatch makes each batch larger.
+    F2131C:  # dissolving_tank
+      quest_desc:
+        - Digestion needs a lid, four robust tungsten steel corner casings on the lower window row and eight matching floor coils around the center.
+    F2131D:  # digestion_tank
+      quest_desc:
+        - It goes into the center of the Leaching Tank's roof. Keep away from the hot vent above the lid while it digests.
+    F2131E:  # dissolution_core
+      quest_desc:
+        - It replaces the second glass above the controller of a Leaching Tank. It allows programmed inputs, parallels from the coils, laser power and a Thread Hatch.
+    F2131F:  # vacuum_drying_furnace
+      story:
+        - Water boils at room temperature here. Tea has been tried. It was ready at once, and it was cold.
+      quest_desc:
+        - Without upgrades, vacuum drying needs a tier 1 vacuum and runs one batch. Each of up to 3 Drying Tray Banks gives one set of coil parallels and needs one vacuum tier more. The Molecular Vibration Unit doubles the parallels for dehydration and needs a tier 2 vacuum.
+        - Place a working pump beside the controller or a Vacuum Interface. Thread, overclock and laser hatches need the fitting of the mode you run. Keep at least two red steel casings.
+    F21320:  # mega_vacuum_drying_furnace
+      quest_desc:
+        - Up to three red steel casings can be Drying Tray Banks. Each of them adds one set of the coils' parallels and raises the vacuum requirement by one tier. The first bank unlocks the drying of trinium.
+    F21321:  # molecular_oscillation_dehydrator
+      quest_desc:
+        - It replaces one red steel casing and doubles the parallels of dehydration. It needs vacuum tier 2.
+    F21322:  # rare_earth_centrifugal
+      quest_desc:
+        - Every eight Amprosium Gearbox Casings in place of Tungsten Steel Gearbox Casings add one independent job. Leave at least 17 output slots free for the mixed feeds.
+    F21323:  # comprehensive_tombarthite_processing_facility
+      quest_desc:
+        - It goes into the casing of the Rare Earth Centrifuge together with eight tiered glass blocks and allows laser power. The parallel limit is 4^(lowest glass tier). A Parallel Control Hatch can set it lower.
+
+    F21400:
+      title: Metalworking
+      story:
+        - Some like it hot, others like it flat. We have both, and at volumes that the neighbors will remember.
+      quest_desc:
+        - Many of these machines get their parallels from their coils or their glass. The tooltip tells you which.
+        - "Coils double them for every full 900 K: 4 at 1800 K, 16 at 3600 K and so on. Glass gives 4 times as many per tier, and the worst glass block counts."
+        - Some machines add 100 K for each voltage tier above MV.
+    F21401:  # magnetic_energy_reaction_furnace
+      quest_desc:
+        - It runs Arc Furnace recipes. The parallels double for every 900 K of coil temperature, and with a Thread Hatch it runs different recipes at once.
+    F21402:  # extreme_electric_furnace
+      quest_desc:
+        - It runs Alloy Smelter and Electric Furnace recipes. The parallels double for every 900 K of coil temperature, and with a Thread Hatch it runs different recipes at once.
+    F21403:  # super_blast_smelter
+      quest_desc:
+        - It runs Electric Blast Furnace and Alloy Blast Smelter recipes. A Parallel Control Hatch sets the number of parallels, and with a Thread Hatch it runs different recipes at once.
+        - The coils must reach the temperature of the recipe. Each voltage tier above MV raises theirs by 100 K.
+    F21404:  # blaze_blast_furnace
+      quest_desc:
+        - It runs up to 64 recipes at once, in half the time.
+    F21405:  # star_ultimate_material_forge_factory
+      quest_desc:
+        - "With UU Matter it makes ever rarer kinds of matter out of one another: Proto, Corporeal, Kinetic, Amorphous, Essentia, Omni, Void, Temporal and finally Dark Matter. Antimatter Pellets come from here as well."
+        - Antimatter Pellets take 125829120 EU/t, everything else 503316480 EU/t. Up to 2147483647 jobs run at once, and with a Thread Hatch also different ones.
+    F21406:  # molten_core
+      quest_desc:
+        - The coils set the parallels, which double for every 900 K. Distillery recipes need the Distillery Chamber.
+    F21407:  # cold_ice_freezer
+      quest_desc:
+        - It runs up to 64 recipes at once, in half the time.
+        - The Atomization Condensation Module adds Atomization Condensation recipes. It has room for up to 6 energy hatches and an Accelerate Hatch.
+    F2140A:  # atomizing_condenser
+      quest_desc:
+        - It runs Atomization Condensation recipes. Parallels = 4 × Hermetic Casing tier.
+        - 144 mB of Superheavy Mix and 144000 mB of High Pressure Nitrogen give 1 Superheavy Mix Dust in 800 ticks at 122880 EU/t. 123408 mB of nitrogen come back, so leave room in an output hatch.
+    F2140B:  # phase_change_cube
+      quest_desc:
+        - It runs Extractor and Fluid Solidifier recipes. The parallels double for every 900 K of coil temperature, and with a Thread Hatch it runs different recipes at once.
+    F2140C:  # liquefaction_furnace
+      story:
+        - An oven for everything that would rather be a liquid. It takes customers from LV on.
+      quest_desc:
+        - It melts tiered glass back into its metal. Most of its recipes wait for a much higher voltage than the furnace itself.
+        - The module has room for a Parallel Control Hatch and an Accelerate Hatch.
+    F2140D:  # high_temperature_reaction_hub
+      quest_desc:
+        - It runs Liquefaction Furnace and Reaction Furnace recipes. A Parallel Control Hatch sets the number of parallels, and with a Thread Hatch it runs different recipes at once.
+        - The coils must reach the temperature of the recipe. A higher voltage does not raise theirs here.
+    F2140E:  # sintering_furnace
+      quest_desc:
+        - It fires rough blanks into ceramic and composite blocks. The coils must reach the temperature of the recipe, 800 to 12600 K.
+        - A Parallel Control Hatch sets the number of parallels.
+    F21410:  # isostatic_press
+      quest_desc:
+        - It presses ceramic dusts and 1000 mB of a binder, such as glue, epoxy or phenolic resin, into rough blanks for the Sintering Furnace.
+        - A Parallel Control Hatch sets the number of parallels. An Accelerate Hatch fits in as well.
+    F21411:  # neutron_forging_anvil
+      quest_desc:
+        - It runs Forge Hammer and Isostatic Pressing recipes. A Parallel Control Hatch sets the number of parallels, and with a Thread Hatch it runs different recipes at once.
+    F21412:  # large_rolling
+      story:
+        - Flat, flatter, foil. The quality inspector once lost a sheet of mica because it was standing on its edge.
+      quest_desc:
+        - "So far, the only thing to roll is mica: a Cluster Mill recipe makes 4 Mica Insulator Foils from a sheet. The Rolling Mill mode has no recipes yet."
+    F21413:  # heavy_rolling
+      quest_desc:
+        - "So far, the only thing to roll is mica: a Cluster Mill recipe makes 4 Mica Insulator Foils from a sheet. The Rolling Mill mode has no recipes yet."
+    F21414:  # mega_wiremill
+      quest_desc:
+        - It runs Wiremill and Fiber Extrusion recipes. The parallels double for every 900 K of coil temperature, and with a Thread Hatch it runs different recipes at once.
+        - For Fiber Extrusion, the coils must reach the temperature of the recipe.
+    F21415:  # gravity_bending_device
+      quest_desc:
+        - It runs Bender recipes. A Parallel Control Hatch sets the number of parallels, and with a Thread Hatch it runs different recipes at once.
+    F21416:  # superconducting_magnetic_presser
+      quest_desc:
+        - It runs Forming Press recipes. A Parallel Control Hatch sets the number of parallels, and with a Thread Hatch it runs different recipes at once.
+    F21417:  # field_extruder_factory
+      quest_desc:
+        - It runs Extruder recipes. A Parallel Control Hatch sets the number of parallels, and with a Thread Hatch it runs different recipes at once.
+    F21418:  # electric_implosion_compressor
+      story:
+        - The old model ran on dynamite. This one runs on electricity, so the noise is now a matter for the neighbors and no longer for the police.
+      quest_desc:
+        - It forges heavy-duty plates and singularities without a single explosive.
+        - The extension module takes up to 2 Laser Target Hatches and an Overclock Hatch.
+    F21419:  # extreme_compressor
+      quest_desc:
+        - It runs Compressor, Gas Compressor and Thermo Pressing recipes. A Parallel Control Hatch sets the number of parallels, and with a Thread Hatch it runs different recipes at once.
+    F2141A:  # gas_compressor
+      story:
+        - It makes gases smaller. They do not like it, and that is why the walls are so thick.
+      quest_desc:
+        - Hydrogen, nitrogen and oxygen have to be compressed here before a Vacuum Freezer can turn them into liquids. It also presses 120000 mB of steam into 30000 mB of high-pressure steam.
+    F2141B:  # thermo_press
+      quest_desc:
+        - It presses rough blanks of composites into blocks. Duration multiplier = 0.9^(Hermetic Casing tier).
+        - A Parallel Control Hatch sets the number of parallels.
+    F2141C:  # neutronium_wire_cutting
+      quest_desc:
+        - It runs Cutter recipes. A Parallel Control Hatch sets the number of parallels, and with a Thread Hatch it runs different recipes at once.
+    F2141D:  # high_energy_laser_lathe
+      quest_desc:
+        - It runs Lathe recipes. A Parallel Control Hatch sets the number of parallels, and with a Thread Hatch it runs different recipes at once.
+    F2141E:  # large_laser_welder
+      story:
+        - The seams are so fine that the inspector had to take our word for them.
+      quest_desc:
+        - It runs Laser Welder recipes, above all housings and frames for components.
+    F2141F:  # large_arc_generator
+      story:
+        - Lightning by the hour. The lamps in this hall were switched off for good, and nobody has noticed yet.
+      quest_desc:
+        - It runs Arc Generator recipes, from charged certus quartz to adamantine.
+    F21420:  # lightning_rod
+      quest_desc:
+        - It runs Arc Generator recipes. Parallels = 4^(glass tier), and the worst glass block counts. With a Thread Hatch it runs different recipes at once.
+    F21421:  # superconducting_electromagnetism
+      quest_desc:
+        - It runs Polarizer and Electromagnetic Separator recipes. A Parallel Control Hatch sets the number of parallels, and with a Thread Hatch it runs different recipes at once.
+    F21422:  # kerr_newman_homogenizer
+      quest_desc:
+        - It runs Mixer recipes. A Parallel Control Hatch sets the number of parallels, and with a Thread Hatch it runs different recipes at once.
+    F21423:  # three_dimensional_printer
+      quest_desc:
+        - It prints a disposable tool from 72 mB of metal. The mold is not used up.
+        - It also prints the housings of motors, pumps, pistons, emitters, sensors and field generators. These recipes need a cleanroom and keep a Data Disc with the scan of a finished part. Make the first part from bent plates in a Laser Welder and scan it in a Scanner with a blank disc.
+        - A Parallel Control Hatch sets the number of parallels.
+    F21424:  # iv_processing_array
+      story:
+        - Sixteen small machines in one hall, all doing the same job at the same moment. The trade union finds it inspiring.
+      quest_desc:
+        - Right-click the finished controller with a stack of machines to install or swap them, or use the Machine Access Interface, which pipes can reach too. The stack is locked while the array runs.
+    F21425:  # luv_processing_array
+      story:
+        - The same hall, four times the size. The sixteen from next door have sent flowers.
+      quest_desc:
+        - It is filled in the same way as the smaller array.
+    F21426:  # machine_access_interface
+      story:
+        - A letterbox for machines. Please do not post anything smaller than a machine.
+      quest_desc:
+        - It is a part of the Processing Array. Players and pipes can put machines into the array through it, and take them out again.
+        - While the array works, its machines are locked.
+    F21427:  # processing_plant
+      quest_desc:
+        - Put one single-block machine of the same tier as the energy hatch into the controller. It sets the recipes. They take 80% of the time and 90% of the energy.
+        - It runs 4 × voltage tier recipes at once, or 8 × voltage tier with the extension module, which also has room for up to 4 more energy hatches and a Catalyst Hatch.
+        - A cleaning maintenance hatch does not fit in. For cleanroom recipes, build a cleanroom around the plant.
+
+    F21500:
+      title: Chemistry
+      story:
+        - Goggles on, coffee off the table. The blue one is not coffee.
+      quest_desc:
+        - Put catalysts into a Catalyst Hatch. It uses 1 point of durability per batch, no matter how many parallels run. An ordinary input bus uses up the whole catalyst.
+    F21501:  # chemical_plant
+      quest_desc:
+        - Replace up to two of the PTFE pipe casings inside with High-Pressure Pipe Casings. The first unlocks chamber C, the second chamber D.
+    F21502:  # chemical_complex
+      quest_desc:
+        - The plant has eight chambers. A UV Thread Hatch gives 12, one of UHV or above gives 16. The coils set the parallel limit that all chambers share.
+    F21503:  # reaction_furnace
+      story:
+        - Chemistry for impatient people. What refuses to react in a flask usually agrees at 2400 K.
+      quest_desc:
+        - A recipe can need hotter coils than its voltage suggests, so check both in JEI. Keep room for the exhaust gas in the output hatches.
+        - The module has room for a Parallel Control Hatch and an Accelerate Hatch.
+    F21505:  # petrochemical_plant
+      quest_desc:
+        - It splits 1000 mB of Light Oil, Oil, Raw Oil or Heavy Oil into all its products at once, at 1920 EU/t.
+        - With 1000 mB of hydrogen this takes 600 ticks and gives above all butane, propane, ethane and methane. With 1000 mB of steam it takes 200 ticks and also gives ethylene, propene, butene, butadiene, benzene and toluene.
+        - The parallels double for every 900 K of coil temperature. The extension module takes an Overclock Hatch and a Thread Hatch, which lets it run different recipes at once.
+    F21506:  # large_cracker
+      story:
+        - One cracker makes gasoline. This bank makes the oil department ask where all the oil has gone.
+      quest_desc:
+        - It goes directly behind the controller of a Cracker. The coils save as much energy as before, and a Parallel Control Hatch lets it run several batches at once.
+        - For pyrolysis, take the Cracking and Pyrolysis Hub instead.
+    F21507:  # cracker_hub
+      quest_desc:
+        - It goes directly behind the controller of a Cracker, which can then run pyrolysis, too. The coil temperature sets the parallel limit. A Thread Hatch allows cracking and pyrolysis at the same time.
+    F21508:  # desulfurizer
+      story:
+        - It takes the sulfur out of the oil and the smell out of the region. The smell took longer.
+    F21509:  # fuel_refining_complex
+      story:
+        - Twelve grades of fuel under one roof, from boosted diesel to hyper fuel. Smoking is now prohibited in the neighboring province, too.
+      quest_desc:
+        - It needs at least 42 Electrolytic Cells. Fill the other positions with Clean Stainless Steel Casings. With 42 cells it runs one eighth of the parallels that the coils allow, with 84 a quarter, with 126 half and with 168 all of them.
+        - A Thread Hatch in the side extension lets it run different jobs at once. An Overclock Hatch fits in there as well.
+    F2150A:  # large_pyrolyse_oven
+      story:
+        - Wood goes in. Charcoal, tar and a letter of apology to the neighbors come out.
+      quest_desc:
+        - Hotter coils shorten the recipes, as in GregTech's Pyrolyse Oven.
+    F2150B:  # wood_distillation
+      quest_desc:
+        - "Each job takes 16 logs, 300 ticks and 120 EU/t. The circuit chooses what goes with them:"
+        - "1: 1000 mB of nitrogen, mainly for benzene, dimethylbenzene and creosote"
+        - "2: 1000 mB of steam, mainly for ammonia, ethylbenzene and naphthalene"
+        - "3: 6000 mB of water, mainly for methane, methanol, ethanol and fertilizer"
+        - For archwood, use circuits 4, 5 and 6 in the same order. Besides the same products, it gives 64 mB of Mana, 16 mB of Gnome and 32 mB of Undine (cascading), Salamander (blazing), Sylph (flourishing) or Aether (vexing archwood).
+        - The parallels double for every 900 K of coil temperature. The extension module takes an Overclock Hatch and a Thread Hatch, which lets it run different recipes at once.
+    F2150C:  # compound_distillation_fractionator
+      quest_desc:
+        - It runs Distillation Tower and Evaporation recipes. A Parallel Control Hatch sets the number of parallels, and with a Thread Hatch it runs different recipes at once.
+    F2150D:  # evaporation_plant
+      story:
+        - For thousands of years, sun and wind and a shallow basin made our salt. We have replaced the sun and the wind, and we have done away with the thousands of years.
+      quest_desc:
+        - It makes 1000 mB of salt water from 50000 mB of water and 1000 mB of raw brine from 20000 mB of salt water.
+        - The module has room for a Parallel Control Hatch and an Accelerate Hatch.
+    F2150F:  # fiber_extruder
+      quest_desc:
+        - It spins dusts into fibers. The coils must reach the temperature of the recipe, 800 to 5000 K. Each voltage tier above MV raises theirs by 100 K.
+        - The parallels double for every 900 K of coil temperature.
+    F21510:  # hand_of_arachne
+      quest_desc:
+        - It runs Loom recipes. A Parallel Control Hatch sets the number of parallels, and with a Thread Hatch it runs different recipes at once.
+    F21511:  # pigment_mixer
+      quest_desc:
+        - 6 Dye Masterbatches, out of black, cyan, magenta, yellow and white, and 16000 mB of Dye Carrier Resin give 24000 mB of dye in 60 ticks at 400 EU/t. The Programmed Circuit chooses one of the 16 colors.
+        - A Parallel Control Hatch sets the number of parallels.
+    F21512:  # chemical_vapor_deposition
+      story:
+        - It grows layers that are a few atoms thick. The painter who gave us a quote for the job has retired.
+    F21513:  # physical_vapor_deposition
+      story:
+        - Metal becomes vapor, and the vapor settles exactly where it is told to. If only the dust in the office did the same.
+    F21514:  # integrated_vapor_deposition_system
+      quest_desc:
+        - It runs Chemical and Physical Vapor Deposition recipes. Parallels = 4^(glass tier), and the worst glass block counts. With a Thread Hatch it runs different recipes at once.
+    F21517:  # crystallization_chamber
+      quest_desc:
+        - Each seeded charge consumes its seed. The coils alone must reach the listed temperature. A Precision Cooling Section in the center of the roof allows parallel growth.
+        - The extension module has room for up to 2 energy hatches and an Accelerate Hatch.
+    F21518:  # large_crystallization_chamber
+      story:
+        - Crystals do not like to be disturbed. With this section, the chamber is so cool and so quiet that four of them grow side by side, and none has noticed the others yet.
+      quest_desc:
+        - It goes into the center of the Crystallization Chamber's roof and grows up to four crystals at once. With a Parallel Control Hatch, the hatch sets the limit instead.
+    F21519:  # crystal_builder
+      quest_desc:
+        - It runs Autoclave and Crystallization recipes. The parallels double for every 900 K of coil temperature, and with a Thread Hatch it runs different recipes at once.
+    F2151B:  # ore_extraction_module
+      quest_desc:
+        - It works only when it is installed on a formed Nano Integrated Processing Center of the same team. The coils of the center must reach the temperature of the recipe.
+        - "Coil temperatures: platinum group metals and acidic naquadah solutions 9000 K, rare earths 10800 K, naquadria and trinium 12600 K, zirconium and hafnium 16200 K."
+        - The nano swarm in the recipe comes back contaminated. Swarms in the controller of the center lower the chance of that.
+        - The module takes a Parallel Control Hatch and an Accelerate Hatch.
+    F2151C:  # polymer_twisting_module
+      quest_desc:
+        - It works only when it is installed on a formed Nano Integrated Processing Center of the same team. The coils of the center must reach the temperature of the recipe.
+        - "Coil temperatures, among others: Polyvinyl Chloride and Polyphenylene Sulfide 800 K, Polytetrafluoroethylene 2600 K, Epoxy 5600 K, Polybenzimidazole 6000 K, Polyimide and Polyetheretherketone 14400 K, Kevlar 17200 K, Zylon 18900 K, EUV photoresist 21600 K, Cosmic Superconductor 36000 K."
+        - The nano swarm in the recipe comes back contaminated. Swarms in the controller of the center lower the chance of that.
+        - The module takes a Parallel Control Hatch and an Accelerate Hatch.
+    F2151D:  # bioengineering_module
+      quest_desc:
+        - It works only when it is installed on a formed Nano Integrated Processing Center of the same team. The coils of the center must reach the temperature of the recipe.
+        - "Coil temperatures: Stem Cells 12200 K, Mutagen and agar 12600 K, Biological Cells and T Ceti E Algae Extract 16200 K."
+        - The nano swarm in the recipe comes back contaminated. Swarms in the controller of the center lower the chance of that.
+        - The module takes a Parallel Control Hatch and an Accelerate Hatch.
+    F2151E:  # magica_module
+      quest_desc:
+        - It works only when it is installed on a formed Nano Integrated Processing Center of the same team. The coils of the center must reach the temperature of the recipe.
+        - A Runerock Nano Swarm makes 4 Unstable Gaia Souls in 8000 ticks at 8800 K and 1048000 EU/t.
+        - The nano swarm in the recipe comes back contaminated. Swarms in the controller of the center lower the chance of that.
+        - The module takes a Parallel Control Hatch and an Accelerate Hatch.
+    F2151F:  # processing_encapsulator
+      story:
+        - Why build the same line twice? It looks at your reactors, remembers what they do and packs the whole line into a box. The reactors have asked for royalties.
+      quest_desc:
+        - Use a data stick on the access port of a running chemical plant, reaction furnace or polymerization reactor, then on a terminal of this machine. Each terminal is one step. They run from bottom to top, then from north to south, then from west to east.
+        - Link this machine to an Encapsulator Execution Module with the data stick. All machines have to be loaded and belong to one team.
+    F21520:  # encapsulator_execution_module
+      story:
+        - The box from next door is opened here. Raw materials go in at one end, the finished product comes out at the other, and everything in between is a trade secret.
+      quest_desc:
+        - It runs all steps of a linked Processing Encapsulator as one. It takes the inputs of the line from outside and hands the products from step to step. Steps with chances are refused.
+        - Overclocking does not cost any efficiency.
+
+    F21600:
+      title: Electronics and Assembly
+      story:
+        - Small parts, big plans, and nobody is allowed to sneeze.
+      quest_desc:
+        - "Many recipes here need a cleanroom. There are 3 levels: Cleanroom, Sterile Cleanroom and Absolute Cleanroom. Each includes the lower ones."
+        - Build a cleanroom around the machine, or give a multiblock a maintenance hatch that cleans.
+    F21601:  # integrated_assembler
+      quest_desc:
+        - It runs Assembler and Laminator recipes. A Parallel Control Hatch sets the number of parallels, and with a Thread Hatch it runs different recipes at once.
+    F21603:  # component_assembly_line
+      quest_desc:
+        - It runs Component Assembly recipes. A Parallel Control Hatch sets the number of parallels, and with a Thread Hatch it runs different recipes at once.
+        - Each job makes 16 components, or 64 at MAX. The Component Assembly Line Casings limit the tier of the recipes.
+        - "Up to OpV, the circuits are: 1 motor, 2 conveyor module, 3 pump, 4 piston, 5 robot arm, 6 emitter, 7 sensor, 8 field generator, 9 Integrated Control Core."
+    F21604:  # circuit_assembly_line
+      quest_desc:
+        - Each recipe needs a Precision Circuit Assembly Robot in an input bus, which is not used up. For the same circuit, each better robot takes 4 times the EU/t and at most a quarter of the time.
+        - Right-click the controller with up to 64 robots of one kind to store them. Sneak-right-click with an empty hand takes them out.
+        - "Each stored robot gives 2 parallels, but only for recipes at exactly its own EU/t: MK I 491520, MK II 1966080, MK III 7864320, MK IV 31457280, MK V 125829120."
+    F21605:  # nanites_circuit_assembly_factory
+      quest_desc:
+        - It runs Circuit Assembler recipes. A Parallel Control Hatch sets the number of parallels, and with a Thread Hatch it runs different recipes at once.
+    F21606:  # precision_assembler
+      quest_desc:
+        - Each glass tier gives 4 times as many parallels, and the worst glass block counts. The machine casings limit the voltage tier of the recipes.
+    F21607:  # precision_assembly_center
+      quest_desc:
+        - It runs Precision Assembler recipes. A Parallel Control Hatch sets the number of parallels, and with a Thread Hatch it runs different recipes at once.
+        - Most of these recipes need a cleanroom, some of them a Sterile or an Absolute Cleanroom.
+    F21608:  # advanced_assembly_line
+      quest_desc:
+        - It runs Assembly Line recipes and is 3 to 15 layers long. The input of each layer must hold the ingredient that the recipe lists in that place.
+        - It gets its research data only through an Optical Data Reception Hatch.
+        - A Parallel Control Hatch sets the number of parallels. Up to 2 Laser Target Hatches fit in.
+    F21609:  # nyarlathoteps_tentacle
+      quest_desc:
+        - It runs Assembly Line, Circuit Assembly Line and Suprachronal Assembly Line recipes. The parallels double for every 900 K of coil temperature, and with a Thread Hatch it runs different recipes at once.
+        - Suprachronal Assembly Line recipes run nowhere else. They make MAX components and suprachronal circuits and take at least 2013265920 EU/t.
+    F2160C:  # dimensional_focus_engraving_array
+      quest_desc:
+        - It makes power IC wafers, High-Precision Crystal SoCs and the extraction nano resins for the rare earths. The lens in each recipe is not used up.
+        - The parallels double for every 900 K of coil temperature, and with a Thread Hatch it runs different recipes at once.
+    F2160D:  # nano_forge
+      story:
+        - Billions of workers, all invisible to the naked eye, are building the next billions. The canteen has given up counting portions.
+      quest_desc:
+        - "Above the recipe's tier, overclocking costs no efficiency. This machine first appeared in GregTech: New Horizons."
+    F2160E:  # swarm_core
+      quest_desc:
+        - It runs Nano Forge recipes of every tier without a swarm in the controller. They take 5% of the time, and up to 8192 run at once.
+    F2160F:  # rocket_assembler
+      quest_desc:
+        - It builds the Explorer Space Station Controller at 500 EU/t, and later the modules of the space station, the orbital machines and the Space Elevator Connector Module.
+        - Every recipe uses up a rocket drive of tier 1, 5, 6 or 7. Only the Space Station Glass Observation Deck needs none. Three recipes need research data.
+    F21610:  # large_laminator
+      story:
+        - It puts an even coat on anything, cables first of all. Someone had the company values laminated. Since then, nothing sticks to them.
+      quest_desc:
+        - It runs Laminator recipes, such as covered ME cables and optical fibers.
+    F21611:  # particle_stream_matrix_filling_machine
+      quest_desc:
+        - It runs Canner recipes. The parallels double for every 900 K of coil temperature, and with a Thread Hatch it runs different recipes at once.
+    F21612:  # gemini_containment_system
+      quest_desc:
+        - It runs Packer and Unpacker recipes. The parallels double for every 900 K of coil temperature, and with a Thread Hatch it runs different recipes at once.
+
+    F21700:
+      title: Power
+      story:
+        - Everything else in this catalog is hungry. Please feed it before it starts looking at you.
+      quest_desc:
+        - Dynamo hatches, Laser Source Hatches and ME Dynamo Hatches take the energy out of a generator. The large ones give far more amperes than a dynamo hatch can carry.
+    F21701:  # large_semi_fluid_generator
+      story:
+        - It burns what other engines refuse. Creosote, biomass and once the old frying fat of the canteen. The fat set the record of the month, and the canteen has raised the price.
+      quest_desc:
+        - Keep the air intakes free.
+    F21702:  # chemical_energy_devourer
+      story:
+        - "Diesel, gas, rocket fuel: it never looks at the menu. With liquid oxygen it eats twice as much, and with dinitrogen tetroxide on top four times. There have been complaints about its table manners."
+      quest_desc:
+        - The side with the air intake needs free space, 11 blocks deep and 9 blocks high.
+    F21703:  # rocket_large_turbine
+      story:
+        - A rocket engine that stays at home. It pushes with all its strength against a building that does not move, and the rotor carries the blame.
+      quest_desc:
+        - High-speed mode, a button in the window, makes 3 times the power, but wears the rotors 10 times and causes maintenance problems 8 times as fast. Switching it stops the rotors.
+    F21704:  # supercritical_steam_turbine
+      story:
+        - Supercritical steam cannot decide whether it is water or gas. The turbine does not mind and takes both.
+      quest_desc:
+        - High-speed mode, a button in the window, makes 3 times the power, but wears the rotors 10 times and causes maintenance problems 8 times as fast. Switching it stops the rotors.
+    F21705:  # steam_mega_turbine
+      story:
+        - Twelve rotors moved in together to save the rent. With good coils, they start much faster than one alone, because none of them wants to be the last.
+      quest_desc:
+        - High-speed mode, a button in the window, makes 3 times the power, but wears the rotors 10 times and causes maintenance problems 8 times as fast. Switching it stops the rotors.
+    F21706:  # gas_mega_turbine
+      story:
+        - Every gas that the refinery does not want ends up here. The refinery calls it disposal. The power station calls it breakfast.
+      quest_desc:
+        - High-speed mode, a button in the window, makes 3 times the power, but wears the rotors 10 times and causes maintenance problems 8 times as fast. Switching it stops the rotors.
+    F21707:  # rocket_mega_turbine
+      story:
+        - Twelve rocket engines, bolted to the floor. Three engineers have checked the floor, and each of them recommended a fourth.
+      quest_desc:
+        - High-speed mode, a button in the window, makes 3 times the power, but wears the rotors 10 times and causes maintenance problems 8 times as fast. Switching it stops the rotors.
+    F21708:  # supercritical_mega_steam_turbine
+      story:
+        - The largest turbine in this catalog. The design department has written a poem about it, in 12 verses, one for each rotor inside.
+      quest_desc:
+        - High-speed mode, a button in the window, makes 3 times the power, but wears the rotors 10 times and causes maintenance problems 8 times as fast. Switching it stops the rotors.
+    F21709:  # rotor_hatch
+      story:
+        - "It hands out rotors the way our canteen hands out spoons: one each, and only to those who have none."
+      quest_desc:
+        - It is a part of the mega turbines. While the turbine stands still, it puts rotors into the empty rotor holders.
+        - All rotors of a mega turbine must be of the same material.
+    F2170C:  # large_naquadah_reactor
+      story:
+        - Naquadah gives off energy by itself. The art is to make it give off less heat. Without a coolant, half of the energy warms the hall, and the hall never asked for that.
+      quest_desc:
+        - The power multiplier is 1 / energy loss. Without a coolant, the loss is 50%.
+        - "Coolants: Liquid Helium gives a 6% loss and takes up to 1 mB/t, Sodium Potassium 1.5% and 0.5 mB/t, Liquid Glacio Air 0.4% and 2 mB/t. They come back warm, so leave room in an output hatch."
+        - The efficiency starts at 60% and reaches 100% at 40% heat. From 70% heat on it climbs to its peak of 135% between 80% and 90%, and above that it falls back to 100%. Overheating does no damage.
+        - The output hatches and the cap in its window hold the multiplier down. Less power takes less coolant.
+    F2170D:  # hyper_reactor
+      story:
+        - Before this reactor, "hyper" was only a word in our brochures. Now it is also a word in the letters of our insurance company.
+      quest_desc:
+        - "Coolants: Liquid Glacio Air gives a 6% loss and takes up to 2 mB/t, Taranium-Enriched Liquid Helium-3 1.5% and 0.1 mB/t, Gelid Cryotheum 0.4% and 0.1 mB/t. The air comes back warm, the helium as Helium-3, and the cryotheum is used up."
+        - "The plasma that suits the fuel multiplies the power by 4 once more, raises the peak efficiency to 160% and takes 1 mB per 16x of the multiplier each cycle: Orichalcum for UEV fuel, Enderium for UXV, Infuscolium for OpV and Metastable Hassium for MAX."
+        - Heat, efficiency and output work as in the Large Naquadah Reactor.
+    F2170E:  # advanced_hyper_reactor
+      story:
+        - It is cooled with starlight. The purchasing department still does not know how to enter that in the books.
+      quest_desc:
+        - "Coolants: Taranium-Enriched Liquid Helium-3 gives a 1.5% loss, Starlight 0.4% and Cosmic Element 0.1%. Each takes up to 0.2 mB/t. Only the helium comes back, as Helium-3."
+        - Starmetal Plasma multiplies the power by 2 once more, with a peak efficiency of 145%. Dense Neutron Plasma multiplies it by 4, with a peak of 175%. Both take 1 mB per 32x of the multiplier each cycle.
+        - Heat, efficiency and output work as in the Large Naquadah Reactor.
+    F2170F:  # annihilate_generator
+      story:
+        - The sun has gone down? This one has a switch. Matter and antimatter meet inside. So far, neither of them has come out again.
+      quest_desc:
+        - It gives its energy through a Laser Source Hatch or an ME EU interface.
+    F21712:  # uhv_fusion_reactor
+      story:
+        - The fourth of its family. The older three were proud of melting hydrogen. This one yawns at hydrogen.
+    F21713:  # uev_fusion_reactor
+      story:
+        - The fifth ring. Before every start it takes a deep breath of 2560000000 EU, and the lights in the canteen flicker.
+    F21714:  # fuel_cell_generator
+      story:
+        - "A battery that you fill like a bathtub: fuel on one side, electrolyte on the other. Between them hangs a thin membrane, so that both sides stay polite."
+      quest_desc:
+        - Each discharge takes 200 mB of charged electrolyte, runs for 10 seconds and returns 190 mB.
+    F21715:  # bio_oscillation_generator
+      story:
+        - It makes power from living tissue that twitches to the beat. The legal department has confirmed in writing that the tissue is not an employee. It has been seen near the canteen all the same.
+    F21716:  # bio_oscillation_electric_stimulator
+      story:
+        - Coffee for the generator next door.
+    F21717:  # generator_array
+      story:
+        - Four small generators moved into one large hall, and now they give 1.3 times the voltage that it says on their labels. We think that they are showing off.
+      quest_desc:
+        - It holds 4 single-block generators of one kind and runs them at 1.3 times their voltage. Side products of the fuel are lost.
+    F21718:  # energetic_photovoltaic_power_station
+      quest_desc:
+        - "By full daylight it makes 15 EU/t × the sunlight of the world: 16 on Pelara, 24 on Lunea, 48 on Viridia, 64 on Ardis and 256 on Lumen, where it is never dark. It needs a clear sky and does not work in an orbit."
+    F21719:  # pulsating_photovoltaic_power_station
+      quest_desc:
+        - "By full daylight it makes 60 EU/t × the sunlight of the world: 16 on Pelara, 24 on Lunea, 48 on Viridia, 64 on Ardis and 256 on Lumen, where it is never dark. It needs a clear sky and does not work in an orbit."
+    F2171A:  # vibrant_photovoltaic_power_station
+      quest_desc:
+        - "By full daylight it makes 240 EU/t × the sunlight of the world: 16 on Pelara, 24 on Lunea, 48 on Viridia, 64 on Ardis and 256 on Lumen, where it is never dark. It needs a clear sky and does not work in an orbit."
+    F2171B:  # lightning_rods
+      title: Lightning Rods
+      story:
+        - Most people run away from lightning. Our customers ask it to come in and sit down.
+    F2271B:
+      title: Any Lightning Rod from EV on
+    F2171C:  # me_power_network
+      title: The ME Power Network
+      story:
+        - Cables are for people with patience.
+      quest_desc:
+        - All machines on one ME network share its EU. ME EU Input Interfaces and the ME Dynamo Hatches of generators feed it. ME Energy Hatches on machines and ME EU Output Interfaces for cables draw on it.
+        - An input interface takes up to 16 A at any voltage up to MAX. An output interface gives up to 16 A at its own voltage, so choose one that your cable can stand.
+        - Energy goes straight to those who need it, and the ME Energy Storage Array keeps the rest.
+        - An ME Grid Power Supply turns up to 1024 EU/t of it into 1024 AE/t for the network itself. An empty network needs power from outside first.
+        - Look at a machine and enter /gto_grid to see its network, or /gto_grid map for a map. With /gto_grid priority 0 to 4 you set the order, higher numbers first.
+    F2271C:
+      title: Any part of the ME power network
+    F2171D:  # wireless_energy_substation
+      story:
+        - All the power of the factory, stored in one tower. Birds do not nest on it. They tried once.
+      quest_desc:
+        - The charge belongs to the controller. Empty the array before you break the controller, because its item does not keep the EU.
+    F2171E:  # wireless_dimension_repeater
+      story:
+        - It shows where the power comes from and where it goes. Accounting has asked for one that does the same with money.
+      quest_desc:
+        - The commands /gto_grid and /gto_grid map show the same while you look at a machine of the network.
+    F2171F:  # me_energy_substation
+      story:
+        - The ME network speaks AE, the factory speaks EU. This tower is the interpreter, and it charges less the better its glass is.
+      quest_desc:
+        - It turns EU into AE for the network behind its ME Energy Access Hatch. Each glass tier adds 30% to the AE per EU, and the extension doubles it.
+    F21720:  # wireless_charger
+      story:
+        - It charges whatever you carry while you walk past. One employee has not taken the helmet off since.
+      quest_desc:
+        - It charges the gear of teammates nearby. With an HV field generator inside and its controller on an ME network, it also charges the inventories on this network that have a charging cover.
+    F21721:  # energy_injector
+      quest_desc:
+        - It charges one item at a time, with EU or FE, and leaves everything else on the item as it is. Batteries may not be of a higher tier than the machine.
+
+    F21800:
+      title: Computing and Research
+      story:
+        - Our computers can think of everything. Our researchers then find out if it was worth it.
+      quest_desc:
+        - Research points come from scanned items and from sampling holders that watch machines at work. Your whole team shares them.
+        - Enter /gto_research tree to open the tech tree and see what each technology needs and gives.
+    F21801:  # supercomputing_center
+      quest_desc:
+        - The coolers take PCB Coolant at every tier.
+    F21802:  # computing_components
+      title: NICH, GWCA and Stellar Components
+      story:
+        - They think so hard that each of them needs a cooler of its own. Please do not ask them simple questions.
+      quest_desc:
+        - Four components of one grade make one of the next.
+    F22802:
+      title: Any of these components
+    F21803:  # wireless_data_hatches
+      title: Wireless Data and Computation
+      story:
+        - Your data flies through the air. Please hold your breath while it passes.
+      quest_desc:
+        - A transmission hatch belongs on a Data Bank or a computer, a reception hatch on the machine that needs the data or the computation.
+        - Hatches of one team on the same channel find each other, in all loaded worlds. A screwdriver changes the channel from 0 to 15. Sneak to go back.
+    F22803:
+      title: Any wireless hatch for data or computation
+    F21804:  # data_center
+      story:
+        - The company's memory. It has forgotten nothing so far, including the karaoke night.
+    F21805:  # data_access_hatches
+      title: Data Access Hatches
+      story:
+        - A library in a single block. It is very quiet, and nobody has ever returned a book late.
+      quest_desc:
+        - In a Research Data Center, each different GregTech recipe on their carriers raises the limit of computation by 1%.
+    F22805:
+      title: Any of these data access hatches
+    F21806:  # data_export_machine
+      story:
+        - It writes down what your team already knows. Assembly lines only believe what they see in writing.
+      quest_desc:
+        - Put a blank carrier in, look at the machine and enter /gto_research export with the name of the recipe. The Tab key completes the name.
+        - Writing takes 600 ticks at 7680 EU/t. Each carrier holds one recipe, and it goes into the Data Access Hatch of the assembly line.
+        - Once your team has a Research Data Center, hold a blank carrier and enter the same command. The copy is then free and takes no time.
+    F21807:  # world_data_scanners
+      title: World Data Scanners
+      story:
+        - It looks at the whole world and sums it up on a Data Stick. Most worlds are disappointed by how little it is.
+      quest_desc:
+        - It makes Dimension Data, which mining controllers, satellites and other machines need to find a world. Scan each world in that world itself.
+        - A scan takes a Data Stick, 64 stone dust, 1000 mB of PCB Coolant and 64000 mB of air, and 4000 ticks at 480 EU/t. In the Nether and in the End, it takes netherrack or end stone dust and the local air instead.
+    F22807:
+      title: Any World Data Scanner
+    F21808:  # sampling_holders
+      title: Sampling Holders
+      story:
+        - It looks over the machine's shoulder and takes notes. Most machines work harder when somebody does.
+      quest_desc:
+        - Thermodynamics, optics and data storage have testing machines of their own. Biology comes from the Space Bio Research Module and interstellar engineering from the Space Elevator.
+    F22808:
+      title: Any sampling holder
+    F21809:  # dataunit_scanning_station
+      story:
+        - A scientist used to look at each sample for a week. The station looks once. The scientist now looks at the station.
+      quest_desc:
+        - Its sampling holder has to face the same way as the controller.
+    F2180A:  # analysis_and_research_center
+      story:
+        - It reads a sample crystal in half the time of the small station and is done before the coffee. The coffee is being researched.
+      quest_desc:
+        - It works like the Sample Analysis Station, in half the time.
+    F2180B:  # intelligent_scanning_management_platform
+      story:
+        - It takes one of everything from the storage and writes down what it was. The store manager has asked for a receipt.
+    F2180F:  # beam_machines
+      title: Beam Machines
+      story:
+        - Light travels in a straight line until our engineers give it directions. It usually gets where it should.
+      quest_desc:
+        - A Beam Access Hatch takes the beam into a machine. Its path may be up to 64 blocks long, and nothing else may stand in the way.
+    F2280F:
+      title: Any of these beam machines
+    F21810:  # virtual_coin_miner
+      story:
+        - It turns electricity into numbers and the numbers into money. Accounting says that this is exactly what Accounting does, only louder.
+      quest_desc:
+        - Each coin takes 1920 EU per CWU and is paid out as an Osmium Coin. The machine uses 1 mB/t of PCB Coolant.
+        - The first coin of your team is free. After n coins, the next one takes 250 × n × (n + 1) CWU.
+
+    F21900:
+      title: Water Purification
+      story:
+        - Water, but better. We are not allowed to say by how much.
+      quest_desc:
+        - There are 8 grades. Each unit turns water of one grade into the next one, and the first unit starts with plain water.
+        - No unit works alone. Build a Water Purification Plant within 32 blocks of them.
+        - "This chain first appeared in GregTech: New Horizons."
+
+    F21A00:
+      title: Matter and Spacetime
+      story:
+        - There is no guarantee on machines in this section. In some of them, it already ran out before you bought them.
+      quest_desc:
+        - Most of them need more power than a few energy hatches can carry. Laser Target Hatches and ME Energy Hatches help.
+        - Neutron machines count kinetic energy in eV. 1 MeV is 1000 keV, and 1 keV is 1000 eV.
+    F21A02:  # mass_fabricator
+      quest_desc:
+        - 1 Matter Ball and 10 mB of UU Amplifier give 10 mB of UU Matter in 20 ticks at 31457280 EU/t.
+        - At 7864320 EU/t, it also makes Quasifissioning Plasma out of uranium-238 and Celenegil out of exquisite Soul Crystals and Chromatic Glass Plasma.
+        - It takes up to 16 energy hatches. A Parallel Control Hatch sets the number of parallels.
+    F21A03:  # advanced_mass_fabricator
+      quest_desc:
+        - It runs Mass Fabricator recipes. A Parallel Control Hatch sets the number of parallels, and with a Thread Hatch it runs different recipes at once.
+    F21A04:  # matter_fabricator
+      quest_desc:
+        - "Circuit 1 makes UU Amplifier in 200 ticks: 1 mB from Scrap, 9 mB from a Scrap Box. Circuit 2 makes Matter Balls in 1 tick: 64 from Scrap, 576 from a Scrap Box."
+        - Scrap takes 491520 EU/t, a Scrap Box 1966080 EU/t.
+        - A Parallel Control Hatch sets the number of parallels. The extension module takes an Overclock Hatch and more input and output hatches.
+    F21A05:  # element_copying
+      quest_desc:
+        - A scanner writes one element onto a Data Disc, from 1 dust or 1000 mB of it, at 480 EU/t. The disc then stays in the copier.
+        - Each run gives 1 dust or 1000 mB. It takes as many mB of UU matter, and as many ticks, as the element has atomic mass, at 134217728 EU/t.
+    F21A06:  # molecular_transformer
+      quest_desc:
+        - "Some of its products: a diamond from 4 coal, graphene from graphite, a Nether Star from 2 wither skeleton skulls, a singularity from 250 Matter Balls."
+        - Iron dust becomes wrought iron, steel and then damascus steel dust here. Sunnarium can only be made by day.
+        - The extension module takes Laser Target Hatches and an Overclock Hatch.
+    F21A07:  # decay_hastener
+      quest_desc:
+        - "It turns 144 mB of one element into another: radium into actinium, bismuth into polonium, hassium into meitnerium, actinium or seaborgium into rutherfordium, ytterbium-178 into hafnium, and copper into copper-76."
+        - 1000 mB of Quasifissioning Plasma give 1000 mB of Flerovium-Ytterbium Plasma at 122880 EU/t.
+        - A Parallel Control Hatch sets the number of parallels.
+    F21A08:  # entropy_flux_engine
+      quest_desc:
+        - It runs Decay Hastener recipes. Parallels = 4^(glass tier), and the worst glass block counts. With a Thread Hatch it runs different recipes at once.
+    F21A09:  # neutron_activator
+      quest_desc:
+        - "This machine first appeared in GregTech: New Horizons."
+    F21A0A:  # neutron_accelerators
+      title: Neutron Accelerators
+      story:
+        - It gives every neutron a push and a few kind words.
+      quest_desc:
+        - "It takes 1 A of its voltage through its front, and uses up to 80% of it: 6 EU/t at ULV, 26 EU/t at LV and 410 EU/t at HV, for example."
+    F22A0A:
+      title: Any Neutron Accelerator
+    F21A0C:  # neutron_irradiation_chamber
+      story:
+        - A tanning salon for matter. Customers come out a little heavier and not always as the same element.
+    F21A0D:  # neutron_irradiation_hatch
+      story:
+        - An oven that bakes atoms. Please do not open the door to see if they are done.
+    F21A0E:  # fast_neutron_breeder_reactor
+      story:
+        - Most reactors use up their fuel. This one hands it back improved, which makes Accounting nervous.
+    F21A0F:  # neutron_compressor
+      story:
+        - It presses things until nothing is left between their atoms, and then it goes on pressing.
+      quest_desc:
+        - It presses 64 blocks each of two metals into a combined singularity, one of the parts of an eternal singularity.
+    F21A10:  # atomic_energy_excitation_plant
+      story:
+        - It makes atoms very excited about becoming fuel. The atoms are not told what happens after that.
+      quest_desc:
+        - It makes enriched naquadah fuel and the hyper fuels for the large reactors. The nanites in its recipes are kept.
+    F21A11:  # super_particle_collider
+      story:
+        - Two particles meet at almost the speed of light. They have never met before, and they never meet again.
+      quest_desc:
+        - It makes antiprotons, antineutrons, antihydrogen and, in the end, antimatter.
+    F21A12:  # quantum_force_transformer
+      story:
+        - It persuades matter on the quantum level. So far it has won every argument, and nobody has been able to say afterwards what the argument was.
+      quest_desc:
+        - It makes eternal singularities, cosmic ingots, research data carriers such as the Neural Matrix, and other things that no furnace can handle.
+    F21A13:  # stellar_forge
+      story:
+        - The heart of a star, with a maintenance hatch. Please read the last page of the manual first. It is the page with the map and the circle with a radius of 100 blocks.
+      quest_desc:
+        - "The Stellar Containment Casings set its tier: UXV, OpV or MAX. On the surface of Lumen, the duration is halved once more."
+    F21A14:  # hyperdimensional_plasma_fusion_core
+      story:
+        - Two furnaces that were too dangerous to stand side by side. We have put one inside the other.
+      quest_desc:
+        - It runs Stellar Forge and Dimensionally Transcendent Plasma Forge recipes, and several different ones at once.
+        - All coils have to be of one kind. Uruium Coil Blocks reach 32000 K, Infinity Coil Blocks 36000 K. Stellar forging needs Uruium coils.
+    F21A15:  # sps_crafting
+      quest_desc:
+        - It runs Transcending Crafting recipes one at a time. All of them use up Transcending Matter and take at least 1048000 EU/t.
+        - Bedrockium, Dragon's Breath, Draconium Dirt, Attuned Tengam and Magmatter come from here, among others.
+    F21A16:  # advanced_sps_crafting
+      quest_desc:
+        - It runs Transcending Crafting recipes. A Parallel Control Hatch sets the number of parallels, and with a Thread Hatch it runs different recipes at once.
+    F21A17:  # magnetic_confinement_dimensionality_shock_device
+      quest_desc:
+        - It runs Dimensionally Transcendent Shock recipes. A Parallel Control Hatch sets the number of parallels, and with a Thread Hatch it runs different recipes at once.
+        - They make mixtures of whole groups of the periodic table, the Dimensionally Transcendent catalysts, Chaos Plasma and Primordial Matter.
+    F21A18:  # eye_of_harmony
+      story:
+        - A universe, small enough for a factory hall. It lives from its first second to its last in there, and all we do is take the ore. The ethics committee has asked for a larger window.
+      quest_desc:
+        - "The Dimension Data in the recipe selects the world whose deposits you get. This machine first appeared in GregTech: New Horizons."
+    F21A19:  # block_conversion_room
+      story:
+        - Put a block in and look away. When you look again, it is a different block. The employees have been asked not to spend their breaks inside.
+      quest_desc:
+        - With a Conversion Simulate Card in the controller, it converts the items in its block bus instead.
+        - Oak Log to Crimson Stem, Birch Log to Warped Stem, Grass Block to Moss Block, Moss Block to Sculk, Calcium Block to Bone Block, Bone Block to Essence Block. JEI lists all of them.
+    F21A1B:  # dragon_egg_copier
+      story:
+        - There is only one dragon egg, says the legend. The legend has been archived.
+      quest_desc:
+        - It makes a second dragon egg from a dragon egg and 100 mB of Sterilized Bio Medium, in an Absolute Cleanroom.
+        - Overclocking does not cost any efficiency.
+    F21A1C:  # solar_storm_aggregation_reactor
+      story:
+        - It waits for bad weather on a star. No other machine in this catalog is so patient.
+      quest_desc:
+        - It is not on sale yet. There is no way to make it, and no recipe uses it.
+    F21A1D:  # plasma_centrifuge
+      story:
+        - It was built to separate one plasma from another. The plasmas are still being looked for.
+      quest_desc:
+        - It is not on sale yet. There is no way to make it, and no recipe uses it.
+    F21A1E:  # plasma_extraction
+      story:
+        - The tank is ready, the pumps are ready, and the staff have put on their protective goggles. Now all that is missing is something to extract.
+      quest_desc:
+        - It is not on sale yet. There is no way to make it, and no recipe uses it.
+    F21A1F:  # lhc
+      story:
+        - The ring is finished, the champagne is cold, and the physicists are still discussing what to collide.
+      quest_desc:
+        - It is not on sale yet. There is no way to make it, and it would only be a building.
+    F21A20:  # god_forge
+      story:
+        - The gods have been informed that their forge is ready. We are waiting for them to send their first order.
+      quest_desc:
+        - It is not on sale yet. There is no way to make it, and it makes nothing. For 100 mB of water every 20 ticks it turns its ring.
+        - "This machine first appeared in GregTech: New Horizons."
+
+    F21B00:
+      title: Life and Food
+      story:
+        - Everything in this section is alive, was alive or wants to be.
+      quest_desc:
+        - Biochemical recipes often need a Sterile Cleanroom. Some also need radiation from a Radiation Hatch.
+    F21B01:  # electric_cooking
+      quest_desc:
+        - Circuit 1 cooks stews and full meals, circuit 2 simple dishes such as rice and tomato sauce, circuit 3 roasts and bakes single ingredients, and circuit 4 makes drinks. Some recipes need no circuit.
+        - Every recipe takes 120 EU/t.
+    F21B03:  # greenhouse
+      story:
+        - Glass, water and a lot of sun. Nobody has managed to talk the sun into overtime yet.
+      quest_desc:
+        - The darkest of its nine planting spots counts. Below a light level of 13 it works at half speed, and at 0 it stops.
+    F21B04:  # large_greenhouse
+      story:
+        - It brings its own sun. The old one from outside is invited to the opening party.
+    F21B05:  # tree_growth_simulator
+      story:
+        - A forest in a box. It grows a tree and fells it before the birds have moved in.
+    F21B06:  # transliminal_oasis
+      quest_desc:
+        - It runs Greenhouse and Tree Growth Simulator recipes. Parallels = 4^(glass tier), and the worst glass block counts. With a Thread Hatch it runs different recipes at once.
+        - Unlike the two smaller machines, it needs neither sunlight nor a tool.
+    F21B09:  # incubator
+      quest_desc:
+        - "The glass tier limits the voltage tier. The worst filter casing sets the filter tier: Filter Casing 1, Sterilizing Filter Casing 2, Absolute Clean Filter Casing 3. Some recipes ask for tier 2 or 3."
+        - For recipes that need radiation, put rods into up to 2 Radiation Hatches. At the end of the recipe, the dose must be within 5 Sv of the one the recipe asks for.
+        - Raw Bio Medium can only be made in zero gravity.
+    F21B0A:  # large_incubator
+      quest_desc:
+        - It runs the recipes of the Incubator, with the same rules for glass, filter casings and radiation. It takes up to 8 Radiation Hatches, and a Parallel Control Hatch sets the number of parallels.
+    F21B0B:  # microorganism_master
+      quest_desc:
+        - It runs Incubator recipes. A Parallel Control Hatch sets the number of parallels, and with a Thread Hatch it runs different recipes at once.
+        - Unlike the Incubator, it asks for neither radiation nor filter casings.
+    F21B0C:  # biochemical_reaction
+      story:
+        - Bacteria work here around the clock for sugar and warm rooms. The trade union is looking into it.
+      quest_desc:
+        - Stem Cells, Biological Cells, Dragon Cells, Rapidly Replicating Animal Cells and Raw Bio Medium need radiation. Put rods into up to 2 Radiation Hatches. At the end of the recipe, the dose must be within 5 Sv of the one the recipe asks for.
+        - A few other recipes need a Sterile Cleanroom.
+    F21B0D:  # biochemical_extraction
+      story:
+        - It asks for its fluids in a fixed order, like a guest in a fine restaurant. The wrong glass at the wrong moment, and it leaves.
+    F21B0E:  # life_forge
+      quest_desc:
+        - It runs Biochemical Extraction and Biochemical Reaction recipes. The parallels double for every 900 K of coil temperature, and with a Thread Hatch it runs different recipes at once.
+        - Unlike the Biochemical Reaction Chamber, it asks for no radiation.
+    F21B0F:  # mega_brewer
+      quest_desc:
+        - It runs Brewery and Fermenter recipes. The parallels double for every 900 K of coil temperature, and with a Thread Hatch it runs different recipes at once.
+        - More than half of the Brewery recipes need a cleanroom.
+    F21B11:  # boss_summoner
+      story:
+        - It calls a monster that suits your abilities. Customers who were not satisfied have not been in touch.
+      quest_desc:
+        - "The higher its voltage tier, the faster it is: one summoning takes 400 / (voltage tier + 1) ticks. The owner has to be in the same world, and the difficulty must not be Peaceful."
+
+    F21C00:
+      title: Magic
+      story:
+        - The Engineering Department says that there is no magic. The Engineering Department has also stopped coming down to this floor.
+      quest_desc:
+        - Magic machines run on mana or Source, which are worth as much as EU. They take them through their own hatches.
+        - Recipes that use mana do not overclock. A Parallel Control Hatch still works where a machine takes one.
+    F21C01:  # mana_hatches
+      title: Mana and Source Hatches
+      story:
+        - Our engineers do not believe in magic. They do believe in hatches.
+      quest_desc:
+        - 1 mana, 1 Source and 1 EU are worth the same. Mana recipes do not overclock, and parallels use more mana per tick.
+        - A Mana Input Hatch takes the bursts of mana spreaders and the mana of sparks. A Mana Output Hatch feeds sparks and fills the pool in front of it.
+        - A Mana Extract Hatch pulls mana or Source out of the pool, jar or tank in front of it, per tick up to 4 times the voltage of its tier.
+        - The Source hatches work with the jars and relays of Ars Nouveau.
+    F22C01:
+      title: Any hatch for mana or Source
+    F21C02:  # mana_generators
+      title: Mana and EU
+      story:
+        - Here magic and physics meet. They shake hands, count their fingers and go their own ways.
+      quest_desc:
+        - A Mana Generator turns 1 EU into 1 mana. It takes EU from every side but its front.
+        - A Primitive Magic Energy Absorber turns 1 mana into 1 EU. It needs obsidian with an End Crystal on top of it, and a soft mallet switches it on.
+        - A Mana-to-Source Converter turns 32 mana/t into Source for the Source Jar in front of it. There is no way back.
+    F22C02:
+      title: Any of these converters
+    F21C03:  # mana_tanks
+      title: Super Mana Tank and ME Mana Interface
+      story:
+        - It holds any amount of mana. We tried to fill it, but we ran out of flowers.
+      quest_desc:
+        - It takes mana and Source, and fills the machines beside it that use either of them. It keeps its contents when you break it.
+        - The ME Mana Interface is such a tank for an ME network, which then sees its contents both as mana and as Source.
+    F22C03:
+      title: A Super Mana Tank or an ME Mana Interface
+    F21C04:  # magic_stations
+      title: Magic Stations
+      story:
+        - All of the magic, without the flowers, the candles and the chanting.
+      quest_desc:
+        - "Each of these blocks does the work of one magic device: Pure Daisy, Mana Pool, Petal Apothecary, Runic Altar, Terrestrial Agglomeration Plate, Imbuement Chamber, Enchanting Apparatus, and the pedestal on which a hammer forges."
+        - They run on mana alone and do not overclock.
+    F22C04:
+      title: Any of these magic stations
+    F21C05:  # base_mana_distributor
+      story:
+        - A cable without the cable. The installers are still looking for it.
+      quest_desc:
+        - It supplies mana to the nearest 16 mana hatches and stations within 32 blocks.
+    F21C06:  # advanced_mana_distributor
+      story:
+        - This one reaches four times as far and comes with a larger cable that does not exist.
+      quest_desc:
+        - It supplies mana to the nearest 64 mana hatches and stations within 128 blocks.
+    F21C07:  # mana_infuser
+      story:
+        - It soaks things in magic until they give in. Our engineers call it an impregnation process, and the botanists have stopped correcting them.
+      quest_desc:
+        - Made of Manasteel Casings, it runs on a Mana Input Hatch and takes up to 17 stacks at once. It gives Infused Gold, Original Bronze, Livingclay, Runerock and Thaumium, and does what a Mana Pool does with a catalyst.
+    F21C08:  # large_perfusion_device
+      story:
+        - Where wizards held a ceremony, this needs 25 ticks for most jobs. The Enchanting Apparatus next door has asked for early retirement.
+      quest_desc:
+        - Made of Source Stone Casings, it does the work of an Enchanting Apparatus, with buses in place of the pedestals. Laureril is made here on circuit 5.
+    F21C09:  # industrial_altar
+      story:
+        - An altar with a conveyor belt. The spirits were asked for their opinion and chose the early shift.
+      quest_desc:
+        - It makes runes, magical flowers, Gilded Potatoes, Photonium and Shadowium.
+        - "Runes are cheapest on circuit 2: 16 Livingrock and one set of the other ingredients give 16 times as many runes. Any runes among the ingredients are used up then, while circuit 1 leaves them."
+    F21C0A:  # alchemy_cauldron
+      story:
+        - Double, double, toil and trouble, in stainless quality and with a thermometer.
+      quest_desc:
+        - "The fluid in its Heat Hatch sets the temperature. A Heat Hatch gives at most 850 K. An Advanced Heat Hatch gives up to 3600 K: 1300 K with lava, more with molten metal."
+    F21C0B:  # large_alchemical_device
+      story:
+        - The alchemists used to stir for weeks. This device stirs for them, and they have taken up painting.
+      quest_desc:
+        - It runs Alchemy Cauldron recipes without outside heat, at 40% of the duration and the same total mana.
+        - The extension module shortens them to 1% of the duration.
+    F21C0C:  # mana_condenser
+      story:
+        - It presses mana into metal. In Alfheim it insists on a different form, out of respect for the locals.
+      quest_desc:
+        - It has two forms. The standard one holds up to 16 Mana Input Hatches and works everywhere but in Alfheim. The Alfheim form holds up to 32 and works only there. The wrong form assembles, but it does not work.
+        - For an ingot it needs 144 mB of the same metal, molten, as a catalyst that is not used up.
+    F21C0D:  # mana_alloy_blast_smelter
+      story:
+        - A smelter with demands. Once a minute it asks for a rune, and it does not like to wait. Two employees now carry runes full time.
+      quest_desc:
+        - It runs Alloy Blast Smelter recipes in half the time, up to 16 at once. On top of the recipe's energy it uses 2^(machine tier) mana/t.
+        - "After every 60 seconds of work it asks for a rune by redstone signal: 1 Water, 2 Fire, 3 Air, 4 Earth, 5 Spring, 6 Summer, 7 Autumn, 8 Winter. If the rune does not arrive within 10 seconds, it uses 4 times as much mana until a requested rune does."
+        - Each voltage tier above MV raises the temperature by 100 K.
+    F21C0E:  # mana_beam_assembler
+      story:
+        - Four pools aim their beams at one table. Please keep your lunch off the table.
+      quest_desc:
+        - "Build it with a Mana Pool in each corner and a pylon above each pool. Each pylon gives 8 (Mana), 32 (Natura), 128 (Alfsteel) or 512 (Gaia) mana/t. Together that is the most a recipe can take, and it is also the price: the machine pays for ten seconds when it starts."
+        - It only runs recipes that take mana, and it takes its items through buses.
+    F21C0F:  # mana_garden
+      story:
+        - Flowers that used to work alone now work together under a dome. Eight times the mana, and not one of them has asked for a raise.
+      quest_desc:
+        - It feeds flowers that make mana, for 120 EU/t, and gives 8 times what a single flower gives. It takes a Parallel Control Hatch and does not overclock.
+    F21C10:  # mana_greenhouse
+      story:
+        - The plants here grow in magic instead of sunlight. Some of them have started to glow. We sell those separately.
+      quest_desc:
+        - It runs Greenhouse recipes on mana, 1 mana for each EU. More and better Mana Input Hatches make it faster at the same total cost.
+    F21C11:  # rune_engraving_chamber
+      story:
+        - Runes used to be one of a kind, and the dwarves were proud of that. They are still proud, nine times over.
+      quest_desc:
+        - Put in a rune, one Livingrock, 9000 mB of Animium and 1000 mB of The Water from the Well of Wisdom. You get nine runes of the same kind, and the first one comes back.
+    F21C12:  # pulse_machine_maintenance_pedestal
+      story:
+        - Shoot magic at a broken machine, and it remembers how to behave. The maintenance department calls it the best kind of repair, because nobody has to get up for it.
+      quest_desc:
+        - A burst with at least 240 mana repairs one fault in a random maintenance hatch of your team within 12 blocks.
+    F21C13:  # elven_portal
+      story:
+        - The elves have opened a counter. They still do not tell us what they need all the wood for.
+      quest_desc:
+        - It makes the trades of the elves for 500 mana each, without a portal. For batches above one stack, build an Elf Exchange.
+        - With circuits 1 to 7 it trades Hero Medals for Pandora's Boxes, reward bags and the Philosopher's Stone.
+        - Placed in Botania's portal frame instead of the Elven Gateway Core, it opens a gate to Alfheim for 200000 mana and keeps it open for 500 mana/t. It also draws on the pools under Natura Pylons within 5 blocks.
+    F21C14:  # elf_exchange
+      story:
+        - Trading with the elves, by the truckload. They wanted to know what a truck is. We sent them one, and it came back full of cookies.
+      quest_desc:
+        - It trades with the elves in bulk. It takes a Parallel Control Hatch and does not overclock.
+        - In the Nether with a circuit set, it barters gold ingots with piglins instead. Each ingot takes 120 ticks at 10 mana/t. Circuit 2 turns away gear, potions and books, but still pays for them.
+    F21C15:  # celestial_condenser
+      story:
+        - It catches the light of the sun, the moon and the stars. The stars have not noticed yet. The news needs a few years to get there.
+      quest_desc:
+        - Under an open sky it gathers 10 units of sunlight every 10 ticks by day, and as much moonlight by night. In the End it gathers void flux just as fast.
+        - In Alfheim it is twice as fast. In an orbit it gathers starlight, four times as fast.
+        - "Its recipes spend this light: Astral Silver, Star Stone and others."
+    F21C16:  # cosmic_celestial_spire_of_convergence
+      story:
+        - The stars used to shine for everyone. Now they shine for the company, a hundred times as bright. Everyone else can still see them, of course.
+      quest_desc:
+        - It gathers light 100 times as fast as a Celestial Condenser and runs its recipes as many times at once as the light allows. It needs no clear sky, but starlight reaches it only in orbit.
+        - Sneak-right-click with an empty hand to change the overclock. Each of its four levels gathers 32 times as much for 16 times the mana. When the mana runs short, it switches off.
+    F21C17:  # the_primordial_reconstructor
+      story:
+        - It takes legendary equipment apart and puts it together again. Usually no parts are left over.
+      quest_desc:
+        - "A Programmed Circuit chooses the work. 1 to 4 take equipment apart: as enchanted books and canvases, as enchantment essences, as affix essences, or crush it all."
+        - 5 writes an enchanted book from essences, 6 merges enchanted books, and 7 writes up to 3 affixes on a canvas.
+        - 8 raises the purity of gems, and 9 crushes them to dust.
+        - 10 enchants, 11 engraves affixes, 12 raises the rarity, 13 adds a socket and 14 inserts gems. An item holds up to ten enchantments and eight sockets.
+    F21C18:  # rarity_forge
+      quest_desc:
+        - "It merges 2 equal gems into one of the next purity in 200 ticks. The Programmed Circuit chooses the kind of gem. This also takes 3 pieces of a material and some Gem Dust, depending on the purity of the two gems:"
+        - "Cracked: Mysterious Scrap Metal, 1 Gem Dust, 480 EU/t"
+        - "Chipped: Timeworn Fabric, 3 Gem Dust, 1920 EU/t"
+        - "Flawed: Luminous Crystal Shard, 5 Gem Dust, 7680 EU/t"
+        - "Normal: Arcane Sands, 7 Gem Dust, 30720 EU/t"
+        - "Flawless: Godforged Pearl, 9 Gem Dust, 122880 EU/t"
+        - It also makes these materials and Gem Dust. With a Thread Hatch it runs different recipes at once.
+    F21C19:  # resonance_flower
+      story:
+        - A flower that hums along with the machines. The more often it runs a recipe, the better it gets at it, which is more than we can say about some interns.
+      quest_desc:
+        - While a recipe runs, the flower wants its resonance ingredient at a steady beat, no matter how many recipes run at once. Without it, the machine waits.
+        - It remembers the last 10 recipes it ran. With each level, a recipe takes less time and runs more often at once. From level 64 it takes a tenth of the time.
+        - Each finished recipe shifts the time and resonance factors at random. Nether Stars give 5 stable operations each, Stabilizer Cores 10000000. Right-click the controller with them to put them in, and the factors stay as they are as long as stable operations are left.
+        - To roll the factors again, put another Resonance Flower with circuit 32 into an input bus. It costs very little, and the flower comes back.
+    F21C1A:  # exp_obelisk
+      story:
+        - It keeps everything that you have learned. It does not check if any of it is right.
+      quest_desc:
+        - It stores experience as XP Juice, 20 mB per point. Pipes can bring and take it, too.
+        - If you want, it collects all orbs within 14 blocks. It also repairs equipment with Mending. It keeps its contents when you break it.
+    F21C1B:  # village_trading_station
+      story:
+        - The villagers said "Hmm". Our legal department counts that as a yes.
+      quest_desc:
+        - Put up to 9 villagers into the top row, as items of Easy Villagers. The number below each of them selects a trade, which then runs every 200 ticks. The villager stays locked until you set 0.
+        - What they ask for goes into the next rows. The goods leave through its back.
+        - Field generators in the slot at the bottom left add uses to each offer, 1 per field generator, up to 256. The tier that it asks for rises every 32 uses, from LV to UV.
+        - Field generators in the boost slot restock the villagers faster, in 600 instead of 2400 ticks at best. Integrated Control Cores from UV to UIV trade 4, 8, 12 or 16 times at once.
+
+    F21D00:
+      title: Space
+      story:
+        - Out there, nobody hears your machines. Finally, a place without complaints.
+      quest_desc:
+        - Orbital machines work in an orbit, beside the dock of a powered space station.
+        - Modules of the Space Elevator work on the ground beside it. Some only accept the Road of Heaven.
+    F21D01:  # satellite_control_center
+      quest_desc:
+        - A Planet Scan Satellite, a Blank Planet Data Chip and 16000 mB of rocket fuel give the data chip of a world in 6000 ticks at 480 EU/t. The rocket drive is not used up, but it must have exactly the tier of that world.
+        - "The tier of the drive sets the fuel, and the circuit chooses the world:"
+        - "Tier 1, Rocket Fuel: 1 Lunea"
+        - "Tier 2, RP-1 Rocket Fuel: 2 Ravia"
+        - "Tier 3, Dense Hydrazine Fuel Mixture: 3 Vespera, 4 Ardis"
+        - "Tier 4, Rocket Fuel (Methylhydrazine Nitrate): 5 Lithen"
+        - "Tier 5, Rocket Fuel (UDMH-Dinitrogen Tetroxide): 6 Pyren, 7 Neris"
+        - "Tier 6, Cryogenic Rocket Fuel: 8 Nivelle, 9 Ambrin, 10 Noxara, 11 Rings of Velis"
+        - "Tier 7, Stellar Energy Rocket Fuel: 12 Glacio, 13 Lumen"
+        - "Tier 8, Stellar Energy Rocket Fuel: 14 Viridia"
+    F21D02:  # space_probe_surface_reception
+      story:
+        - Somewhere out there, a probe is calling home. This machine answers and asks for a sample.
+      quest_desc:
+        - Circuit 1 brings Heavy Lepton Mixture, circuit 2 Starlight and circuit 3 Cosmic Element. Each needs a better probe than the one before.
+    F21D03:  # space_station
+      quest_desc:
+        - It is the core of a station. Together with a docking module and an environmental maintenance module, it gives orbital machines a place to work.
+        - "The core needs HV power: 32 EU/t, and 12 EU/t more for each module. It supports 4 modules, itself included."
+        - The station only protects machines. Players still need their space suits.
+    F21D04:  # large_expandable_space_station_core_module
+      quest_desc:
+        - It is a core like the Explorer Space Station Controller, but it supports 16 modules, itself included. Each extension module adds 4, up to 32.
+        - Only one core may be in a station. Two cores block each other.
+    F21D05:  # station_modules
+      title: Station Modules
+      story:
+        - Some assembly required. Gravity not included.
+      quest_desc:
+        - A station needs a powered core, a docking module and an environmental maintenance module. All modules touch each other, belong to one team and stay loaded. Right-click any of them to inspect the station.
+        - Machines work beside a docking module of either kind or beside the observation deck. Orbital machines take half the time if the station also has a High-Energy Conversion and Dispensing Module with UXV power.
+    F22D05:
+      title: Any of these station modules
+    F21D06:  # space_shield_hatch
+      quest_desc:
+        - It does not give the shorter times of a station with a High-Energy Conversion and Dispensing Module.
+    F21D07:  # energetic_photovoltaic_sail_controller
+      quest_desc:
+        - "It makes 16 EU/t × the sunlight of the orbit: 32 above Pelara, 72 above Ardis, 96 above Viridia, 256 above Glacio and 512 above Lumen."
+    F21D08:  # pulsating_photovoltaic_sail_controller
+      quest_desc:
+        - "It makes 64 EU/t × the sunlight of the orbit: 32 above Pelara, 72 above Ardis, 96 above Viridia, 256 above Glacio and 512 above Lumen."
+    F21D09:  # vibrant_photovoltaic_sail_controller
+      quest_desc:
+        - "It makes 256 EU/t × the sunlight of the orbit: 32 above Pelara, 72 above Ardis, 96 above Viridia, 256 above Glacio and 512 above Lumen."
+    F21D0A:  # orbital_smelting_facility
+      story:
+        - In zero gravity, molten metal forms perfect balls and has no idea which way is down. Neither have we.
+      quest_desc:
+        - It only takes recipes that need zero gravity.
+        - Its Space Smelting recipes need 80% of the energy and 60% of the time, and its Electric Blast Furnace and Alloy Blast Smelter recipes 80% of the energy and 15% of the time.
+        - Each voltage tier above MV raises the temperature by 100 K.
+        - It works beside a docking module of a powered station.
+    F21D0B:  # orbital_fine_materials_factory
+      story:
+        - It folds metal and carbon into each other until they forget who was who.
+      quest_desc:
+        - It runs Supermaterial Forging for composite materials with graphene and carbon nanotubes.
+        - It works beside a docking module of a powered station.
+    F21D0C:  # orbital_nanoprecision_processing_chamber
+      story:
+        - The parts are so small that the workers have to sign for them without having seen any.
+      quest_desc:
+        - It runs Microgravity Nanofabrication for the finest control modules, and for the Large Algae Farm.
+        - It works beside a docking module of a powered station.
+    F21D0D:  # space_3d_printer
+      quest_desc:
+        - It prints the housings of motors, pumps, pistons, emitters, sensors and field generators. Each recipe keeps a Data Disc with the scan of a finished part. Make the first part from bent plates in a Laser Welder and scan it in a Scanner with a blank disc.
+        - It works beside a docking module of a powered station.
+    F21D0E:  # space_bio_research_module
+      story:
+        - Bacteria grow more quickly where they cannot fall. They have already asked for a second laboratory.
+      quest_desc:
+        - It runs Biochemical Reaction, Incubator and Bio Research. Its Bio Research adds biology points to the Sample Crystal in the Biology Sampling Holder of its structure.
+        - For recipes that need radiation, put a rod into its Radiation Hatch. At the end of the recipe, the dose must be within 5 Sv of the one the recipe asks for.
+        - It works beside a docking module of a powered station.
+    F21D0F:  # space_drone_dock
+      story:
+        - Space is full of things that nobody needs. Our drones are not picky.
+      quest_desc:
+        - Its drones collect dust, ice and debris from three galaxies, six tiers of drones in each. They come back, but each flight takes a battery.
+        - It works beside a docking module of a powered station.
+    F21D10:  # planetary_gas_collector
+      story:
+        - It breathes in a planet. We have promised the planet to give the air back, one day.
+      quest_desc:
+        - In orbit around Pelara it can collect the gases of Pelara, of the Nether and of the End. In the orbit of another planet it collects the gases of that planet. A Programmed Circuit selects the gas.
+        - It works beside a docking module of a powered station.
+    F21D11:  # space_elevator
+      quest_desc:
+        - It needs UV power, 256 Nanotube Spools in its input bus and a world with an orbit above it.
+        - The controller of a module stands 3 blocks beside the elevator's, at the same height and facing the same way. Each module has its own energy hatch. The elevator's power module limits their recipes.
+        - To travel, put a Space Elevator Connector Module into a powered station in the orbit, at the same X and Z and with 2 free blocks above. Sneak-right-click either end with an empty hand.
+    F21D12:  # assembler_module
+      story:
+        - A workshop that hangs on a thread 36000 km long. Please do not lean on it.
+      quest_desc:
+        - This module for the Space Elevator runs Space Assembly. It makes the space probes, the drive of tier 8 for the flight to Viridia, and other late parts.
+        - Its controller stands three blocks beside the elevator's, at the same height and facing the same way. It has a power supply of its own. The elevator's power module limits what it can make, and each tier of that module above the first allows four times as many parallels.
+    F21D13:  # resource_collection_module
+      story:
+        - Drones fly out, and ore comes back. Once a drone came back with a thank-you note. We are still looking for the sender.
+      quest_desc:
+        - This module for the Space Elevator takes 16 Space Drones, which it keeps, a Programmed Circuit that selects the target, and rocket fuel.
+        - Space Drilling brings fluids, and better drones are faster. MK I drones on circuit 1, for example, bring 1000000 mB of Hydrogen for 10000 mB of Rocket Fuel.
+        - Space Mining brings ore. Each team gets one shipment every 6000 ticks, no matter how many modules it owns. These jobs have no parallels.
+        - The commands /gto_space mining 1 14 and /gto_space drilling 1 1 show what a drone tier brings back on a circuit.
+    F21D14:  # engineered_data_module
+      story:
+        - It watches the other modules at work and writes everything down. The modules have got used to it.
+      quest_desc:
+        - If a powered station straight above the elevator has a Space Elevator Connector Module at the same X and Z, it gives twice as many points.
+        - It stands beside the elevator, across from the module that does the work.
+    F21D15:  # road_of_heaven
+      quest_desc:
+        - It works like the Space Elevator, but with 1024 Nanotube Spools. Only here do the mega modules run.
+    F21D16:  # mega_se_assembler
+      story:
+        - The assembler module, multiplied. It was finished on time, on budget, and in the wrong size.
+      quest_desc:
+        - A bigger Assembler Module that only works beside the Road of Heaven. Each tier of the elevator's power module above the first allows eight times as many parallels.
+    F21D17:  # mega_se_assembly_line
+      story:
+        - An assembly line so long that the first station is already in a different time zone.
+      quest_desc:
+        - It runs Assembly Line recipes beside the Road of Heaven. Each tier of the elevator's power module above the first doubles the parallels.
+    F21D18:  # mega_se_mining
+      story:
+        - The resource module, multiplied. Entire asteroid belts have asked us to slow down.
+      quest_desc:
+        - A bigger Resource Collection Module that only works beside the Road of Heaven. For fluids, each tier of the elevator's power module above the first allows eight times as many parallels.
+        - "Ore shipments do not come faster: the team still gets one every 6000 ticks."
+    F21D19:  # dyson_sphere_launch_silo
+      story:
+        - The engineers asked how to get more sunlight. The answer was to buy the sun and wrap it.
+      quest_desc:
+        - "Each launch uses 64 Dyson Swarm Modules, 512 CWU/t and 31457280 EU/t. It takes 50 ticks for each unit of distance to the star: 200 ticks from Pelara, 7900 from Noxara."
+        - It only works on the surface of a world. All teams of a galaxy share its sphere, with up to 100000 launches.
+        - Show the state of the sphere with the command /gto_space dyson.
+    F21D1A:  # dyson_sphere_receiving_station
+      story:
+        - The whole light of a star comes down here. Please do not look into the receiver, and do not ask what the last one saw.
+      quest_desc:
+        - For N launches it needs floor(√N) mB of Gelid Cryotheum every 20 ticks, and max(1, floor(N × distance / 10)) CWU/t from the Computation Data Reception Hatch on its top.
+        - Only one station or one boosted receiver can use the sphere at a time.
+
+    F21E00:
+      title: Storage, ME and Utilities
+      story:
+        - For everything that did not fit into the other sections, and for everything that does not fit into your chests.
+      quest_desc:
+        - ME parts need a cable to a powered ME network. Channels are unlimited in this pack.
+        - "A Data Stick copies the settings of most input parts: sneak-right-click to copy, right-click to apply."
+    F21E01:  # item_vault
+      story:
+        - A steel box the size of a house, in which nothing ever gets lost. Things only get hard to find.
+    F21E02:  # fluid_vault
+      story:
+        - A swimming pool without the swimming. The lifeguard has been moved to the chemistry department.
+    F21E03:  # general_vault
+      story:
+        - Items and fluids in the same vault. They have agreed not to mix, and so far they keep their word.
+    F21E05:  # disk_storage_hatches
+      title: Hatches for the ME Disk Storage
+      story:
+        - A few keyholes for one very large cupboard.
+    F22E05:
+      title: Any of these access hatches
+    F21E06:  # me_parts
+      title: ME Input and Output Parts
+      story:
+        - They know what the machine wants before it asks. The network knows it, too, and has already sent a bill.
+      quest_desc:
+        - The tag filter parts take what fits a rule, such as c:ingots/* & !c:ingots/copper. The normal ones keep the most common matches in their slots, and the stocking ones use the network directly.
+        - The requestable parts order what runs short.
+        - The ME Pattern-Configurable Input Buffer keeps the inputs of 9 processing patterns in stock, each with its own circuit. A slot can wait until its product runs low or until a crafting job asks for it.
+        - The ME Export Buffer sends items and fluids to the network.
+    F22E06:
+      title: Any of these ME parts
+    F21E07:  # pattern_buffers
+      title: Pattern Buffers
+      story:
+        - For factories that know more recipes than their owners.
+      quest_desc:
+        - The ME Extended Pattern Buffer holds 108 patterns, the Ultra 324. An upgrade for a placed buffer keeps its contents.
+        - The ME Catalyst Pattern Buffer keeps what a recipe needs but does not use up, such as molds and lenses. Leave these out of the encoded inputs.
+        - The ME Wildcard Pattern Buffer takes a processing pattern with a Pattern Wildcard as its whole input or output. The machine's recipe type fills in the rest.
+    F22E07:
+      title: Any of these pattern buffers
+    F21E08:  # super_molecular_assembler
+      story:
+        - Ordinary molecular assemblers craft one recipe at a time. This one is the Pro Max Edition. Nobody at the company knows what the Max stands for.
+    F21E09:  # molecular_assembly_factory
+      story:
+        - A factory for crafting recipes. The apprentices who used to do this work have been promoted to watching it.
+    F21E0B:  # me_teleportation_endpoint
+      story:
+        - Your network already moves your cobblestone. Now it moves you as well. Please remember which one you are.
+      quest_desc:
+        - Place one at each end, on the same powered ME network. Right-click with an empty hand and choose where to go. Both ends must be loaded, with 2 blocks of air above the destination.
+        - A trip within one world costs 8 EU for each block. Between worlds it costs 32768 EU for each step of the space route, and the distance on the ground does not matter.
+        - It charges with up to 8192 EU/t from HV or higher energy on the network. A renamed Name Tag gives it a name.
+    F21E0C:  # me_muffler_hatch_v2
+      story:
+        - It catches the ash before it reaches the sky and files it under "storage".
+      quest_desc:
+        - It recovers waste like a muffler hatch and sends it to the network. Its front may be blocked.
+        - Put a muffler hatch of LuV or higher inside. 4 to 16 Integrated Control Cores from UV to OpV raise the chance, and above 100% it gives whole extra copies.
+    F21E0D:  # me_void_box
+      story:
+        - It is always hungry, never full, and asks no questions.
+      quest_desc:
+        - It destroys the marked items and fluids that the network sends here. While nothing is marked, it takes everything.
+        - It can also condense them into Matter Balls or Singularities, which the network then sees.
+    F21E0E:  # crafting_station
+      story:
+        - A workbench with a memory. It still does not remember where you put the sticks.
+      quest_desc:
+        - It keeps what lies in its grid when you close it. One player at a time can use it.
+    F21E0F:  # redstone_timer
+      story:
+        - It has done nothing but count since the day it was built. It is the happiest machine in the catalog.
+      quest_desc:
+        - It can always run, run only with a signal from behind, or run only without one. A soft mallet stops it.
+    F21E10:  # performance_monitor
+      story:
+        - It finds the slowest machine in the factory. It does not measure colleagues. We asked.
+    F21E11:  # industrial_platform_deployment_tools
+      quest_desc:
+        - Right-click it with industrial components to pay them in, and sneak-right-click with one to get them back. Sneak-right-click with an empty hand to choose the platform.
+        - Right-click with an empty hand to start, to pause and to go on. While it builds, sneaking with an empty hand cancels the work without a refund. An obstacle or an unloaded chunk stops it.
+    F21E12:  # trading_stations
+      title: Trading Stations
+      story:
+        - We buy, we sell, and we do not ask where it came from. Please do the same for us.
+      quest_desc:
+        - A Palm-Sized Bank opens your wallet with 37 technician coins and sells a Membership Card for 15. With this card in the station, its holder trades from that wallet.
+        - It trades goods, coins and energy. Hand in a machine hull to unlock the energy trades of its tier. The energy comes from the ME network of the station.
+        - Each tier has 32 more slots for goods in and as many for goods out. The next tier is for sale in the station itself.
+        - Pipes cannot reach it.
+    F22E12:
+      title: Any Trading Station
+    F21E13:  # game_machines
+      title: Game Machines
+      story:
+        - The house always wins. This house is yours, so congratulations!
+      quest_desc:
+        - The slot machines take technician coins and pay back 95% in the long run. Their records show who won the most for each coin.
+        - "The other machines cost nothing to play and pay in game coins for points, stars or solved puzzles. In some of them, the number of points for the first coin is high: 1000 or 2000."
+        - The Minesweeper Core lays out its board on the ground, and friends can help. Mines hurt.
+        - Technician coins are sold for game coins.
+    F22E13:
+      title: Any game machine

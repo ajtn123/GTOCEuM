@@ -10,7 +10,7 @@ GTOCEuM Core (`gtoceum_core`) rebuilds GTOCore's gameplay on GregTech Modern 8. 
 - **GTOLib** is private. Use GregTech Modern 8's equivalent, or write a small type from how GTOCore uses it.
 - **GregTech** changes only through hooks in [the fork](forks/gregtech-modern.md#rules).
 - **Preset:** only GTO's normal difficulty.
-- **Quests** are our own, because GTO reserves all rights to its quests. So are any monitor displays, if we ever make some.
+- **Quests** are our own, because GTO reserves all rights to its quests. So are any monitor displays, if we ever make some. The [catalogs](pack/quests.md#catalogs) reword texts of GTOCore's tooltips, none of its quests.
 - **Art:** none of GTO's textures. Core draws its own.
 - **Viewer:** JEI in place of EMI.
 - **Convert or write:** use a converter when it saves work, and write the rest by hand.
@@ -103,7 +103,7 @@ both addons' catalogs alone.
 
 Texts come from the YAML in `localization/` and from GTOCore's names, which `port-names` and every converter above it save: materials from their builders, prefixes and tooltips from `addCNEN` calls, the rest from its generated language files. A text in the YAML wins. GTO-Translations corrects 317 English names but is not used. It would need a folder of its own.
 
-Machine tooltips are written inside GTOCore's Java files. `port-machines` moves them to `localization/gtoceum_tooltips/`. `localization/gto/<language>/tooltips.yaml` holds each line that must differ because the machine works differently here, and a key without text drops the line. After changing a text, `port-lang` is enough. After dropping a line or removing an entry, run `port-machines`. `verify-core gto_machine_tooltips` checks them all.
+Machine tooltips are written inside GTOCore's Java files. `port-machines` moves them to `localization/gtoceum_tooltips/`, but only the lines that `BRIEF` in `tooltips.py` lists. GTOCore's stories and details are in the [Machine Catalog](pack/quests.md#catalogs), reworded. When GTOCore changes one of these, update the catalog by hand. `localization/gto/<language>/tooltips.yaml` holds each line that GTOCEuM words differently. After changing a text, `port-lang` is enough. After changing `BRIEF` or removing an entry from the YAML, run `port-machines`. `verify-core gto_machine_tooltips` checks them all.
 
 ## Common equivalents
 

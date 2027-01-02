@@ -1,0 +1,7 @@
+{
+  "values": [
+    "gtoceum_core:ulv_thermal_generator",
+    "gtoceum_core:lv_thermal_generator",
+    "gtoceum_core:mv_thermal_generator"
+  ]
+}

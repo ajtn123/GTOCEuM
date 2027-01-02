@@ -9,7 +9,6 @@ import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.GTRecipeTypeEntry;
 import com.gregtechceu.gtceu.common.data.*;
-import dev.gtoceum.core.common.data.translation.GTOMachineStories;
 import dev.gtoceum.core.common.data.translation.GTOMachineTooltips;
 import dev.gtoceum.core.common.data.translation.GTOMachineTooltipsA;
 import dev.gtoceum.core.api.pattern.Piece;
@@ -19,6 +18,7 @@ import dev.gtoceum.core.api.recipe.CoreRecipes;
 import dev.gtoceum.core.api.research.ResearchNode;
 import dev.gtoceum.core.common.recipe.condition.ResearchCondition;
 import dev.gtoceum.core.api.registry.MachineRegisterUtils;
+import dev.gtoceum.core.api.tooltip.TipSource;
 import dev.gtoceum.core.api.tooltip.Tips;
 import dev.gtoceum.core.common.data.GTOBlocks;
 import dev.gtoceum.core.common.data.GTORecipeTypes;
@@ -48,10 +48,10 @@ public final class SpaceInfrastructure {
         public int tier() { return this == CONVERTER ? GTValues.UXV : GTValues.HV; }
     }
 
+    private static final TipSource WORKSPACE = Tips.requirement(Component.translatable("gtoceum_core.space.workspace"));
+
     private static MachineEntry<MachineDefinition> module(Part part, String overlay) {
         var builder = MachineRegisterUtils.machine(part.id, null, info -> new StationNode(info, part));
-        if (part == Part.CORE) builder.tips(GTOMachineStories.SpaceStationTooltips);
-        if (part == Part.LARGE_CORE) builder.tips(GTOMachineStories.LargeSpaceStationTooltips);
         return builder.tier(part.tier()).nonYAxisRotation().recipeType(GTORecipeTypes.DUMMY_RECIPES)
                 .workableTieredHullRenderer(GTCEu.id("block/machines/" + overlay)).register();
     }
@@ -69,6 +69,7 @@ public final class SpaceInfrastructure {
     public static final MachineEntry<MultiblockMachineDefinition> COLLECTOR = MachineRegisterUtils.multiblock(
             "planetary_gas_collector", null, OrbitalMachine::new)
             .tips(GTOMachineTooltipsA.planetaryGasCollectorTooltips)
+            .tips(WORKSPACE)
             .nonYAxisRotation().recipeTypes(GTORecipeTypes.SPACE_GAS_COLLECTOR_RECIPES)
             .block(GTOBlocks.SPACE_STATION_CONTROL_CASING)
             .structure(definition -> Structure.root(Piece.start(RelativeDirection.RIGHT, RelativeDirection.UP,
@@ -104,9 +105,8 @@ public final class SpaceInfrastructure {
         boolean smelting = types[0] == GTORecipeTypes.SPACE_SMELTING_RECIPES;
         var builder = smelting ? MachineRegisterUtils.multiblock(id, null, OrbitalSmelter::new)
                 : MachineRegisterUtils.multiblock(id, null, OrbitalMachine::new);
-        if (id.equals("space_3d_printer")) builder.tips(GTOMachineTooltipsA.space3DPrinterTooltips);
         if (smelting) builder.tips(Tips.bonus(Component.translatable("gtceu.machine.electric_blast_furnace.tooltip.2")));
-        return builder
+        return builder.tips(WORKSPACE)
                 .nonYAxisRotation().recipeTypes(types).block(GTOBlocks.SPACE_STATION_CONTROL_CASING)
                 .structure((MultiblockMachineDefinition definition) -> {
                     var shell = blocks(GTOBlocks.SPACE_STATION_CONTROL_CASING.get())

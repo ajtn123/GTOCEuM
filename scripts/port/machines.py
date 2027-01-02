@@ -67,12 +67,13 @@ CHANGES = [
     'Moved from com.gtocore to dev.gtoceum.core. Imports point to NeoForge 26.1, GregTech Modern 8 and GTOCEuM Core. '
     "Core's stand-ins replace the structure API and the renderers of GTOCore's GregTech fork, and GTOLib's machine "
     'builders and generic machine classes.',
-    "Definitions hold GregTech Modern 8's MachineEntry."]
+    "Definitions hold GregTech Modern 8's MachineEntry.",
+    'The stories are in the machine catalog of the quest book.']
 
 # Builder calls that only add to a machine or a structure: an error inside one leaves out the call, not the machine.
 DROPPABLE = set('''
 tips tip tooltips tooltipsText tooltipsKey tooltipsComponent tooltipsSupplier addTooltipsFromClass combinedTooltips
-disabledCombined ruleTooltips moduleTooltips fromSourceTooltips tooltipBuilder attribute genLang
+disabledCombined ruleTooltips moduleTooltips tooltipBuilder attribute genLang
 renderer hasTESR effect recipeFluid fusionRing assemblyLineBeams modelRenderer sidedWorkableCasingRenderer
 partAppearance shape blockProp itemProp editableUI additionalDisplay
 mountedOn onWorking beforeWorking recipeModifier recipeModifiers slots upgradable maxTier recoveryStacks
@@ -178,7 +179,7 @@ def converted(wording):
     classes = Classes(names, STAND_INS)
     files = [Ported(source, OUT / paths[source], convert(source, classes, wording)) for source in SOURCES]
     for source in tooltips.SOURCES:
-        text = tooltips.translation(source, (GTO_JAVA / 'common/data' / source).read_text(), wording)
+        text = tooltips.translation((GTO_JAVA / 'common/data' / source).read_text(), wording)
         text = classes.port_imports(text).replace('package com.gtocore.', 'package dev.gtoceum.core.')
         files.append(Ported(source, OUT / paths[source], text.replace('"gtocore.', '"gtoceum_core.')))
     prune_tooltips(files)

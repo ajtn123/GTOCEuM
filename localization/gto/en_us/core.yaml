@@ -672,14 +672,10 @@ gtoceum_core:
       overheated: Overheated
     tooltip:
       loss: "Power Multiplier: 1 / energy loss. Without a coolant, the loss is %s."
-      coolant: "%s: %s loss, up to %s mB/t"
-      coolant_return: "%s: %s loss, up to %s mB/t, comes back as %s"
-      plasma: "%s: %sx on top, peak efficiency %s, 1 mB per %sx of the multiplier each cycle"
-      matched: The plasma that suits the fuel gives %sx on top and a peak efficiency of %s, and takes 1 mB per %sx of the multiplier each cycle
-      matched_plasmas: "For UEV, UXV, OpV and MAX fuel: %s"
+      coolants: "Coolants, from weak to strong: %s"
+      plasmas: "Plasmas, from weak to strong: %s"
+      matched_plasmas: "Plasmas for UEV, UXV, OpV and MAX fuel: %s"
       heat: The core heats up as it runs. It works best from %s to %s heat, with up to %s efficiency
-      cap: The output hatches and the cap in its window hold the multiplier down. Less power takes less coolant
-      safe: An overheated core only loses efficiency
   jei:
     drone: "Minimum Drone Tier: %s"
     power_module_tier: "Power Module Tier: %s"
@@ -825,7 +821,6 @@ gtoceum_core:
     up: Up
     down: Down
     required: Beam %s–%s nm at intensity %s or higher
-  biooscillation.button.set.electrical.stimulation.desc: Adjust the electrical stimulation intensity through the interface, ranging from 0%% to 100%%; each complete electrical stimulation process lasts for %s seconds
   flotation:
     repeat: "Repeat Recipes across Threads: %s"
   galaxy:
@@ -962,7 +957,6 @@ gtoceum_core:
         0: The glass tier limits the tier of the machines inside
         1: The number of machines inside sets the parallels
     processing_plant:
-      parallel_per_tier_formula: "Formula: %s × tier"
       parallel_per_tier_tooltip: From ULV on, each voltage tier adds %s parallels
     duration_multiplier:
       tooltip: "Duration: %s%%"
@@ -975,12 +969,6 @@ gtoceum_core:
       duration_multiplier: Duration Multiplier
     neutron_activator:
       efficiency: "Kinetic Energy Use Multiplier: %sx"
-    wireless_data_receiver_hatch:
-      tooltip:
-        0: Right-click a Wireless Optical Data Transmission Hatch and a Wireless Optical Data Reception Hatch with a Data Stick to link them
-    wireless_data_transmitter_hatch:
-      tooltip:
-        0: Right-click a Wireless Optical Data Transmission Hatch and a Wireless Optical Data Reception Hatch with a Data Stick to link them
     recipe:
       run: "When running the %s recipe:"
     conversion_rate: "§bConversion Rate: §f%s mB/EU"
@@ -992,8 +980,13 @@ gtoceum_core:
     accepted_fluid: "§eAccepted Fluid: §f%s"
     programmablec_hatch:
       extra_tooltip:
-        2: "§6Virtual Item Slots: §f1"
-        1: Can independently select recipe types, overriding the machine’s default setting
+        1: In machines that run several recipes at once, a screwdriver sets its own recipe type
+    giant_sintering_array:
+      tooltip: "§7Duration Multiplier: log(900) / log(coil temperature)"
+    mantle_crusher:
+      tooltip: §7In Rock Crusher mode, it needs the matching fluid in an input hatch
+    giant_electrochemical_workstation:
+      tooltip: §7For Electroplating Bath recipes, put both half-reactions into input hatches of the same color or into one slot of an ME Pattern Buffer
   multiblock:
     me_energy_substation:
       extension:
@@ -1278,10 +1271,6 @@ item:
     wireless_facility_terminal: Wireless ME Facility Management Terminal
     zpm_4a_wireless_energy_receive_cover: ZPM 4A ME Energy Receiver
     zpm_wireless_energy_receive_cover: ZPM 1A ME Energy Receiver
-    hui_circuit_1:
-      tooltip: §793015 TFLOPS
-    hui_circuit_4:
-      tooltip: §7The 56th Mersenne Prime
     coolant_cell_10k: 10k Coolant Cell
     coolant_cell_30k: 30k Coolant Cell
     coolant_cell_60k: 60k Coolant Cell

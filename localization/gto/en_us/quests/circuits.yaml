@@ -1,0 +1,114 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 AND CC-BY-NC-SA-4.0
+# Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
+# The parts of the Circuit Catalog that are based on GTOCore's item tooltips.
+# localization/mit/en_us/quests/circuits.yaml has the other parts.
+
+quests:
+  circuits:
+    # Bioware Processors
+    F31700:
+      story:
+        - One morning the boards had mutated on their own. We gave the result a name and a price.
+    F31717:  # bioware_processor
+      story:
+        - Its surface is covered with a thick organic slurry. Please do not wipe it off. That is the processor.
+    F31718:  # bioware_assembly
+      story:
+        - Hold it to your ear, and you seem to hear whispers. Mostly they are about you.
+    F31719:  # bioware_computer
+      story:
+        - Slime has spread between its metal plates. We scraped it out once, and the next results were much worse.
+    F3171A:  # bioware_mainframe
+      story:
+        - Its microbes share a single mind. They call themselves "we". So do we, but only in this catalog.
+
+    # Optical Processors
+    F31800:
+      story:
+        - From here on, light does the work of electricity. We inject it into the boards, very carefully. Light does not like needles either.
+    F31818:  # optical_processor
+      story:
+        - It computes at the speed of light. The physicists say that nothing can be faster. The salespeople are still negotiating.
+    F31819:  # optical_assembly
+      story:
+        - The power of lasers, in a handy size! It also makes an excellent pointer for presentations.
+    F3181A:  # optical_computer
+      story:
+        - The work is done in the blink of an eye. We wanted to time it, but somebody blinked.
+    F3181B:  # optical_mainframe
+      story:
+        - '"Can it be even faster?" asked the chairman. The mainframe had answered before the question was over.'
+
+    # Exotic Processors
+    F31900:
+      story:
+        - Quantum boards again, only stranger. Our engineers can tell you how they work or where they are, but not both.
+    F31919:  # exotic_processor
+      story:
+        - Half semiconductor, half super magnet. It computes very well, and most of the canteen's cutlery is stuck to it.
+    F3191A:  # exotic_assembly
+      story:
+        - It finds the answer by walking at random in every direction at once. Our interns use the same method, one direction at a time.
+    F3191B:  # exotic_computer
+      story:
+        - It controls everything by spin. So does our press office.
+    F3191C:  # exotic_mainframe
+      story:
+        - A circuit from the future. The invoice has already arrived.
+
+    # Cosmic Processors
+    F31A00:
+      story:
+        - Every board carries a universe. Please keep it level.
+    F31A1A:  # cosmic_processor
+      story:
+        - You are holding the stars in your hand. They are warm, and they tickle a little.
+    F31A1B:  # cosmic_assembly
+      story:
+        - It turns gently in your grasp. We did not put a motor into it.
+    F31A1C:  # cosmic_computer
+      story:
+        - A little thing, nearly as dense as a singularity. Please lift with your knees.
+    F31A1D:  # cosmic_mainframe
+      story:
+        - The power of the universe, feared through the ages! On workdays from 9 to 5.
+
+    # Supracausal Processors
+    F31B00:
+      story:
+        - The last circuit boards of all. After them there is nothing left to print.
+    F31B1B:  # supracausal_processor
+      story:
+        - It runs on the power of a black hole. Light cannot escape from it, and neither can your budget.
+    F31B1C:  # supracausal_assembly
+      story:
+        - A great many singularities, neatly stacked. Do not ask how we did it. We looked inside, and we are still falling.
+    F31B1D:  # supracausal_computer
+      story:
+        - It takes shortcuts through wormholes, so the answer arrives before the question. Please ask the question anyway.
+    F31B1E:  # supracausal_mainframe
+      story:
+        - It knew that you were going to build it. It also knows your next question. The answer is 42.
+
+    # Special Circuits
+    F31D10:  # crystal_circuits
+      story:
+        - Ruby takes control, sapphire converts, emerald stores everything, and diamond supplies the logic. They are the only team in the company without a manager.
+    F31D11:  # hui_circuit_1
+      story:
+        - It does 93015 TFLOPS. We mainly use it to work out how many the next one should do.
+    F31D12:  # hui_circuit_2
+      story:
+        - It has 76M processing units, and each of them wants to speak first. Luckily, a meeting only takes a nanosecond.
+    F31D13:  # hui_circuit_3
+      story:
+        - In its presence, RSA keys lose all hope. Please keep your passwords out of its sight.
+    F31D14:  # hui_circuit_4
+      story:
+        - Ask it for the 56th Mersenne prime, and it answers at once. We believe it, because none of us can check.
+    F31D15:  # hui_circuit_5
+      story:
+        - We asked it whether it always lies. It said yes. We have been thinking about this paradox ever since.
+    F31D16:  # suprachronal_mainframe_complex
+      story:
+        - It makes computing power out of thin air, says the brochure. The air in the server room has indeed become rather thin.

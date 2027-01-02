@@ -1,0 +1,10 @@
+{
+  "values": [
+    "gtoceum_core:space_station_docking_module",
+    "gtoceum_core:space_station_transparent_docking_module",
+    "gtoceum_core:space_station_extension_module",
+    "gtoceum_core:space_station_environmental_maintenance_module",
+    "gtoceum_core:space_station_observation_deck_module",
+    "gtoceum_core:space_station_energy_conversion_module"
+  ]
+}

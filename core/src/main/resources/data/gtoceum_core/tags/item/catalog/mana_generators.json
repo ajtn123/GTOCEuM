@@ -1,0 +1,11 @@
+{
+  "values": [
+    "gtoceum_core:ulv_mana_generator",
+    "gtoceum_core:lv_mana_generator",
+    "gtoceum_core:mv_mana_generator",
+    "gtoceum_core:hv_mana_generator",
+    "gtoceum_core:lv_primitive_magic_energy",
+    "gtoceum_core:mv_primitive_magic_energy",
+    "gtoceum_core:mana_to_source_converter"
+  ]
+}

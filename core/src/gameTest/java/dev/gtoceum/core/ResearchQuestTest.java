@@ -201,6 +201,34 @@ final class ResearchQuestTest {
         h.assertTrue(count == 407 && nativeFinds == 7, "Catalog specimens and independent native finds");
     }
 
+    /** Each page of the two catalogs asks for an item that exists, or for a family whose first item is its icon. */
+    private static void catalogs(GameTestHelper h, ServerQuestFile file) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("masterfulbotany")) return;
+        var translations = file.getTranslationManager();
+        for (long id : List.of(0xF20000L, 0xF30000L)) {
+            var chapter = file.getChapter(id);
+            h.assertTrue(chapter != null && chapter.getGroup() == file.getChapterGroup(0xF00000L),
+                    "Catalog " + Long.toHexString(id));
+            for (var quest : chapter.getQuests()) {
+                var name = quest.getCodeString();
+                for (var language : List.of("en_us", "zh_cn")) {
+                    h.assertTrue(translations.getStringListTranslation(quest, language, TranslationKey.QUEST_DESC)
+                            .isPresent(), "Text of " + name + " in " + language);
+                }
+                if (!(quest.getTasksAsList().getFirst() instanceof ItemTask task)) continue; // A heading
+                h.assertTrue(!task.getItemStack().isEmpty() && !missing(task.getItemStack()) &&
+                        !task.consumesResources(), "Item of the page " + name);
+                var data = new Json5Object();
+                quest.writeData(data, h.getLevel().registryAccess());
+                if (!(data.get("icon") instanceof Json5Object icon)) continue; // Only families have one
+                var sample = BuiltInRegistries.ITEM.getValue(Identifier.parse(icon.get("id").getAsString()))
+                        .getDefaultInstance();
+                h.assertTrue(!missing(sample) && task.test(sample) && !task.test(Items.STONE.getDefaultInstance()),
+                        "Smart Filter of the page " + name);
+            }
+        }
+    }
+
     /** FTB Quests puts its own placeholder where an item does not exist. */
     private static boolean missing(ItemStack stack) {
         return BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals("ftbquests");
@@ -232,6 +260,7 @@ final class ResearchQuestTest {
         h.assertTrue(file.getTask(0xF12006L) instanceof ResearchTask, "Research link");
         chapters(h, file);
         naturalHistory(h, file);
+        catalogs(h, file);
         var chapter = new Chapter(101, file, file.getDefaultChapterGroup());
         var quest = new Quest(102, chapter);
         var task = new ResearchTask(103, quest);

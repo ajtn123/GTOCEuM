@@ -1,0 +1,17 @@
+{
+  "values": [
+    "gtoceum_core:lv_world_data_scanner",
+    "gtoceum_core:mv_world_data_scanner",
+    "gtoceum_core:hv_world_data_scanner",
+    "gtoceum_core:ev_world_data_scanner",
+    "gtoceum_core:iv_world_data_scanner",
+    "gtoceum_core:luv_world_data_scanner",
+    "gtoceum_core:zpm_world_data_scanner",
+    "gtoceum_core:uv_world_data_scanner",
+    "gtoceum_core:uhv_world_data_scanner",
+    "gtoceum_core:uev_world_data_scanner",
+    "gtoceum_core:uiv_world_data_scanner",
+    "gtoceum_core:uxv_world_data_scanner",
+    "gtoceum_core:opv_world_data_scanner"
+  ]
+}

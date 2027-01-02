@@ -1,0 +1,114 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 AND CC-BY-NC-SA-4.0
+# Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
+# The parts of the Circuit Catalog that are based on GTOCore's item tooltips.
+# localization/mit/zh_cn/quests/circuits.yaml has the other parts.
+
+quests:
+  circuits:
+    # Bioware Processors
+    F31700:
+      story:
+        - 某天早上，电路基板自己发生了基因突变。我们给突变的结果取了名字，定了价格。
+    F31717:  # bioware_processor
+      story:
+        - 表面附着一层粘稠的有机浆液。请不要擦掉，那就是处理器。
+    F31718:  # bioware_assembly
+      story:
+        - 把它放到耳边，似乎能听到窃窃私语，大多是在议论你。
+    F31719:  # bioware_computer
+      story:
+        - 它的金属之间布满了黏菌。我们清理过一次，之后的结果差多了。
+    F3171A:  # bioware_mainframe
+      story:
+        - 它的菌群共享同一个意识，自称“我们”。我们也自称“我们”，不过仅限于本目录。
+
+    # Optical Processors
+    F31800:
+      story:
+        - 从这里开始，光接替了电的工作。我们小心翼翼地把光注入基板。光也怕打针。
+    F31818:  # optical_processor
+      story:
+        - 它以光速计算。物理学家说不可能更快了，销售人员还在谈判。
+    F31819:  # optical_assembly
+      story:
+        - 激光之力，小巧便携！开会时拿来当激光笔也很好用。
+    F3181A:  # optical_computer
+      story:
+        - 眨眼之间，工作就完成了。我们本想给它计时，可惜有人眨了眼。
+    F3181B:  # optical_mainframe
+      story:
+        - “还能更快吗？”董事长问。话音未落，主机就已经回答完了。
+
+    # Exotic Processors
+    F31900:
+      story:
+        - 依旧是量子电路基板，只是更奇怪了。工程师们可以告诉你它们怎么工作，也可以告诉你它们在哪里，但不能两样都说。
+    F31919:  # exotic_processor
+      story:
+        - 一半是半导体，一半是超级磁体。它算得很好，食堂的餐具也大多吸在上面。
+    F3191A:  # exotic_assembly
+      story:
+        - 它靠随机游走寻找答案，而且同时走向所有方向。实习生们用的也是这个方法，只是一次走一个方向。
+    F3191B:  # exotic_computer
+      story:
+        - 它以自旋控制一切。公关部也差不多，靠的是兜圈子。
+    F3191C:  # exotic_mainframe
+      story:
+        - 来自未来的电路。账单倒是已经到了。
+
+    # Cosmic Processors
+    F31A00:
+      story:
+        - 每块基板都承载着一个宇宙。请保持水平放置。
+    F31A1A:  # cosmic_processor
+      story:
+        - 你正手握星辰。它们暖暖的，还有点痒。
+    F31A1B:  # cosmic_assembly
+      story:
+        - 握在手中，它会微微转动。我们并没有给它装电机。
+    F31A1C:  # cosmic_computer
+      story:
+        - 一个小东西，密度却趋近于奇点。搬运时请屈膝，不要弯腰。
+    F31A1D:  # cosmic_mainframe
+      story:
+        - 寰宇之力，震慑古今！仅限工作日上午 9 点至下午 5 点。
+
+    # Supracausal Processors
+    F31B00:
+      story:
+        - 最终的电路基板。在它们之后，已经没有什么可印的了。
+    F31B1B:  # supracausal_processor
+      story:
+        - 它借黑洞之力运转。光逃不出来，你的预算也逃不出来。
+    F31B1C:  # supracausal_assembly
+      story:
+        - 巨量的奇点，码放得整整齐齐。别问是怎么做到的。我们往里看了一眼，现在还在往下掉。
+    F31B1D:  # supracausal_computer
+      story:
+        - 它利用虫洞抄近路，所以答案会比问题先到。请你还是照常提问。
+    F31B1E:  # supracausal_mainframe
+      story:
+        - 它未卜先知，早就知道你会把它造出来，也知道你接下来要问什么。答案是 42。
+
+    # Special Circuits
+    F31D10:  # crystal_circuits
+      story:
+        - 红宝石负责控制，蓝宝石负责转换，绿宝石负责存储，钻石负责逻辑。这是公司里唯一没有经理的小组。
+    F31D11:  # hui_circuit_1
+      story:
+        - 它有 93015 TFLOPS 的算力。我们主要用它来计算，下一台应该有多少。
+    F31D12:  # hui_circuit_2
+      story:
+        - 它有 76M 个处理单元，每一个都想先发言。好在开一次会只需一纳秒。
+    F31D13:  # hui_circuit_3
+      story:
+        - 在它面前，RSA 算法彻底失效。请不要让它看见你的密码。
+    F31D14:  # hui_circuit_4
+      story:
+        - 问它第 56 个梅森素数，它立刻就能回答。我们选择相信，因为谁也没办法验算。
+    F31D15:  # hui_circuit_5
+      story:
+        - 我们问它是不是总在说谎，它说是。我们到现在还在琢磨这个佯谬。
+    F31D16:  # suprachronal_mainframe_complex
+      story:
+        - 宣传册上说，它能凭空产生算力。机房里的空气确实稀薄了不少。

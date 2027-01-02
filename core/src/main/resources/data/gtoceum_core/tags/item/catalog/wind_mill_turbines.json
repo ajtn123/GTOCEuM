@@ -1,0 +1,8 @@
+{
+  "values": [
+    "gtoceum_core:ulv_wind_mill_turbine",
+    "gtoceum_core:lv_wind_mill_turbine",
+    "gtoceum_core:mv_wind_mill_turbine",
+    "gtoceum_core:hv_wind_mill_turbine"
+  ]
+}

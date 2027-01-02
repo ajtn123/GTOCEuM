@@ -1,0 +1,13 @@
+{
+  "values": [
+    "gtoceum_core:nich_computing_components",
+    "gtoceum_core:nich_cooling_components",
+    "gtoceum_core:gwca_computing_components",
+    "gtoceum_core:gwca_cooling_components",
+    "gtoceum_core:stellar_computing_components",
+    "gtoceum_core:stellar_cooling_components",
+    "gtoceum_core:nich_empty_component",
+    "gtoceum_core:gwca_empty_component",
+    "gtoceum_core:nich_bridge_component"
+  ]
+}

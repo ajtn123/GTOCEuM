@@ -1,0 +1,16 @@
+{
+  "values": [
+    "gtoceum_core:slot_machine",
+    "gtoceum_core:wide_slot_machine",
+    "gtoceum_core:just_get_10_game_machine",
+    "gtoceum_core:game_2048_machine",
+    "gtoceum_core:game_24_machine",
+    "gtoceum_core:minesweeper_core",
+    "gtoceum_core:klotski_machine",
+    "gtoceum_core:number_puzzle_machine",
+    "gtoceum_core:slidey_machine",
+    "gtoceum_core:sokoban_machine",
+    "gtoceum_core:sudoku_machine",
+    "gtoceum_core:tetris_machine"
+  ]
+}

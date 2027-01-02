@@ -1,0 +1,10 @@
+{
+  "values": [
+    "gtoceum_core:heater",
+    "gtoceum_core:electric_heater",
+    "gtoceum_core:heat_valve",
+    "gtoceum_core:boiler",
+    "gtoceum_core:cooler",
+    "gtoceum_core:advanced_cooler"
+  ]
+}

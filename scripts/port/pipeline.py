@@ -2,7 +2,7 @@
 """Runs the converters in the order in which they need each other's results."""
 from importlib import import_module
 
-from port import machine_models, names, translations
+from port import catalogs, machine_models, names, translations
 from port.common import GTO_JAVA, GTOCORE
 from status import port_diff
 
@@ -34,9 +34,10 @@ def port(steps=()):
 
 
 def port_lang():
-    """Converts the texts, after it has refreshed the Mineralogy chapter from the catalog in the submodule."""
+    """Converts the texts, after it has written the generated chapters. Mineralogy's comes from the catalog in the submodule."""
     from port import mineralogy
     if (mineralogy.CATALOG / 'minerals.json').exists():
         from port import mineralogy_quests
         mineralogy_quests.port()
+    catalogs.port()
     translations.port()
