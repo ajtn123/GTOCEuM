@@ -26,6 +26,8 @@ QUESTS = PACK / 'config/ftbquests/quests'
 LANGUAGES = ('en_us', 'zh_cn')
 TOOLTIPS = 'gtoceum_tooltips'
 PLANET_NAMES = 'planet_names'
+PARAGRAPHS = ('.quest_desc', '.story')  # The ends of the keys whose texts are lists
+STORY = '§7§o'  # Gray and slanted, as FTB Quests shows a subtitle
 # Folder -> the license in the first line of its files
 LICENSES = {'mit': 'MIT', 'gto': 'PolyForm-Noncommercial-1.0.0 AND CC-BY-NC-SA-4.0'}
 WRITTEN_NUMBER = re.compile(r'\d,\d{3}(?!\d)|\d ?(?:thousand|[mb]illion|trillion|quadrillion|[万亿])')
@@ -97,8 +99,8 @@ def check_texts(texts):
         raise ValueError(f'These keys are in one language only: {sorted(different)}')
     for key, text in english.items():
         both = text, chinese[key]
-        if any(isinstance(t, list) != key.endswith('.quest_desc') for t in both):
-            raise ValueError(f'{key}: a quest_desc, and nothing else, is a list of paragraphs')
+        if any(isinstance(t, list) != key.endswith(PARAGRAPHS) for t in both):
+            raise ValueError(f'{key}: a quest_desc or a story, and nothing else, is a list of paragraphs')
         if isinstance(text, list):
             if len(text) != len(chinese[key]):
                 raise ValueError(f'{key} has {len(text)} paragraphs in English and {len(chinese[key])} in Chinese')
@@ -266,6 +268,18 @@ def check_ids(chapters, groups=()):
             used.add(id)
 
 
+def quest_texts(language, texts):
+    """The formatted texts of the quests. A story becomes the first lines of its quest's description."""
+    entries = {key: style.styled(language, key, text) for key, text in texts.items()
+               if key.startswith('quests.') and not key.endswith('.story')}
+    for key, story in texts.items():
+        if key.startswith('quests.') and key.endswith('.story'):
+            key = key.removesuffix('story') + 'quest_desc'
+            tips = entries.get(key, [])
+            entries[key] = [STORY + line for line in style.styled(language, key, story)] + [''] * bool(tips) + tips
+    return entries
+
+
 def quest_files(texts):
     """{path: content} of the quest language files, in the order of the chapter files."""
     chapters = {path.stem: json.loads(path.read_text())
@@ -275,7 +289,7 @@ def quest_files(texts):
     check_ids(chapters, groups)
     files = {}
     for language, entries in texts.items():
-        entries = {key: style.styled(language, key, text) for key, text in entries.items() if key.startswith('quests.')}
+        entries = quest_texts(language, entries)
         titles = {key: value for key, value in entries.items() if key.startswith('quests.chapter_groups.')}
         if groups:
             data = {}

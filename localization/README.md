@@ -17,7 +17,7 @@ The first two folders keep [licenses](#licensing) and languages apart, and `mods
 
 ## Editing
 
-1. Edit English and Chinese together. Both need the same keys, and each quest needs the same number of paragraphs in both.
+1. Edit English and Chinese together. Both need the same keys, and the tips and the story of each quest need the same number of paragraphs in both.
 2. Run `./dev.ps1 port-lang` from the repository root. When you leave out a line of a machine tooltip or remove an entry from `tooltips.yaml`, run `./dev.ps1 port-machines` instead. It reads GTOCore's line again and updates the ported machines.
 3. After a change to a quest, run `packwiz refresh` from `pack/`.
 4. Commit the converted files with the YAML, those of a mod in its own repository. `./dev.ps1 check-tools` and `./dev.ps1 build` fail when they do not match.
@@ -82,6 +82,18 @@ quests:
       quest_desc:
         - Break gravel for flint and leaves for sticks.
         - The axe takes two flint, a plant fiber and a stick.
+```
+
+A quest's `story` is a second list beside its tips. What happened in the pack's world, and the jokes about it, go there. What helps to play goes into `quest_desc`, because players may skip a story. `port-lang` puts the story above the tips, in gray italics and with an empty line in between:
+
+```yaml
+    A11001:
+      title: First tools
+      story:
+        - "Recovery plan, page 1: one flint axe."
+        - — Recovery Department, GregTech™
+      quest_desc:
+        - Break gravel for flint and leaves for sticks.
 ```
 
 A task can have a `title` too, beside the quests and under the last six digits of its own ID, such as `B12002`. Use one for a filter that takes any of several items, because FTB Quests would call it "Smart Filter".

@@ -51,14 +51,16 @@ class Translations(unittest.TestCase):
         def check(english, chinese):
             translations.check_texts({'en_us': english, 'zh_cn': chinese})
 
-        check({'a': 'A', 'gtoceum_tooltips.mill.1': '', 'quests.x.1.quest_desc': ['A', 'B']},
-              {'a': '甲', 'gtoceum_tooltips.mill.1': '', 'quests.x.1.quest_desc': ['甲', '乙']})
+        check({'a': 'A', 'gtoceum_tooltips.mill.1': '', 'quests.x.1.quest_desc': ['A', 'B'], 'quests.x.1.story': ['A']},
+              {'a': '甲', 'gtoceum_tooltips.mill.1': '', 'quests.x.1.quest_desc': ['甲', '乙'], 'quests.x.1.story': ['甲']})
         for english, chinese, message in (
                 ({'a': 'A', 'b': 'B'}, {'a': '甲'}, 'one language only'),
                 ({'q.quest_desc': ['A', 'B']}, {'q.quest_desc': ['甲']}, '2 paragraphs in English and 1 in Chinese'),
                 ({'q.quest_desc': ['A', 'B']}, {'q.quest_desc': '甲乙'}, 'list of paragraphs'),
                 ({'q.quest_desc': 'A'}, {'q.quest_desc': '甲'}, 'list of paragraphs'),
                 ({'a': ['A']}, {'a': ['甲']}, 'list of paragraphs'),
+                ({'q.story': ['A']}, {'q.story': ['甲', '乙']}, '1 paragraphs in English and 2 in Chinese'),
+                ({'q.story': 'A'}, {'q.story': '甲'}, 'list of paragraphs'),
                 ({'q.quest_desc': ['A', '']}, {'q.quest_desc': ['甲', '乙']}, 'empty paragraph'),
                 ({'q.quest_desc': [{'Note': 'A'}]}, {'q.quest_desc': ['甲']}, 'needs quotes'),
                 ({'a': ''}, {'a': ''}, 'no text'),
@@ -221,6 +223,13 @@ class QuestFiles(unittest.TestCase):
             ('chapter.0000000000A10000.title', 'Steam'), ('quest.0000000000A1100A.title', 'Tools'),
             ('quest.0000000000A1100A.quest_desc', ['First', 'More']),
             ('quest.0000000000A1100B.quest_desc', ['Second'])])
+
+    def test_a_story_stands_above_the_tips(self):
+        (_, content), = self.files(quests__tech__A1100A__story=['Once', 'Twice'], quests__tech__A1100C__story=['Alone']).items()
+        self.assertEqual(list(json.loads(content).items())[2:], [
+            ('quest.0000000000A1100A.quest_desc', ['§7§oOnce', '§7§oTwice', '', 'First', 'More']),
+            ('quest.0000000000A1100B.quest_desc', ['Second']),
+            ('quest.0000000000A1100C.quest_desc', ['§7§oAlone'])])
 
     def test_a_task_can_have_a_title(self):
         (self.folder / 'chapters/tech.json5').write_text(json.dumps({'id': '0000000000A10000', 'quests': [
