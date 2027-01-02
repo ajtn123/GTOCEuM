@@ -267,15 +267,15 @@ ore_vein:
     alfheim/ley: Anima Leyline
     alfheim/mana: Mana Tourmalines
     alfheim/sky: Spring Roots
-    ancient_world/ley: Buried Anima Leyline
-    barnarda_c/calorite: Weathered Calorite
-    barnarda_c/laterite: Red Laterite
-    barnarda_c/naquadah: Naquadah Fractures
-    barnarda_c/phosphate: Phosphate and Potash
-    barnarda_c/red: Cinnabar Cap
-    barnarda_c/sands: Heavy Black Sands
-    barnarda_c/silver: Silver and Antimony
-    barnarda_c/swamp: Buried Peat Basin
+    pelara_mirror/ley: Buried Anima Leyline
+    viridia/calorite: Weathered Calorite
+    viridia/laterite: Red Laterite
+    viridia/naquadah: Naquadah Fractures
+    viridia/phosphate: Phosphate and Potash
+    viridia/red: Cinnabar Cap
+    viridia/sands: Heavy Black Sands
+    viridia/silver: Silver and Antimony
+    viridia/swamp: Buried Peat Basin
     ceres/brine: Borate Brines
     ceres/clay: Hydrated Clay Beds
     ceres/ostrum: Ostrum Feeder
@@ -415,7 +415,7 @@ ore_vein:
 pack:
   gregtech_mineralogy:
     alfheim: "GregTech Mineralogy: Alfheim"
-    ancient_world: "GregTech Mineralogy: Ancient World"
+    pelara_mirror: "GregTech Mineralogy: Pelara Mirror"
     overworld: "GregTech Mineralogy: Overworld"
     stellaris: "GregTech Mineralogy: Stellaris"
 tag_prefix:

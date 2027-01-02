@@ -155,7 +155,7 @@ def resolve_tag(tags, name, trail=()):
 def hosts_by_layer(allowed, tags, standard):
     """Follow Mineralogy's layer filters and resolve ground blocks to registered host prefixes."""
     hosts = {key: {key + '_stone'} for key in allowed}
-    hosts.update(alfheim={'living_rock'}, barnarda_c={'stone'})
+    hosts.update(alfheim={'living_rock'}, viridia={'stone'})
     known = dict(standard)
     for body in ('glacio', 'moon'):
         known[f'{space.mod_of(body)}:{body}_stone'] = body + '_stone'
@@ -164,7 +164,7 @@ def hosts_by_layer(allowed, tags, standard):
     if lunar != {'stellaris:moon_sand', 'stellaris:moon_stone'}:
         raise ValueError('Cheese must accept lunar stone and sand')
     hosts['moon_cheese'] = {known[block] for block in lunar}
-    for layer in ('overworld', 'ancient_world', 'glacio', 'moon'):
+    for layer in ('overworld', 'pelara_mirror', 'glacio', 'moon'):
         blocks = resolve_tag(tags, f'{ADDON}:hosts/{layer}')
         hosts[layer] = {known[block] for block in blocks if block in known}
         if not hosts[layer]:

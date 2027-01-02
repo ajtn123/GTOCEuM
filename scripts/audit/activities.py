@@ -250,15 +250,15 @@ def nether_and_end(source, vanilla, native_ores):
 
 def storage(graph, source):
     # Natural Overworld meteorites are disabled. The seven brush rewards are alternatives in a
-    # repeatable Ancient World loot table. Access requires the complete 3x3 reactor.
-    source('ancient', ['visit/' + CORE + 'ancient_world'], OW, CORE + 'ancient_reactor_core',
+    # repeatable Pelara Mirror loot table. Access requires the complete 3x3 reactor.
+    source('mirror', ['visit/' + CORE + 'pelara_mirror'], OW, CORE + 'ancient_reactor_core',
            MC + 'diamond_block', GT + 'steel_block')
     source('archaeology', group('ae2:', 'silicon_press logic_processor_press engineering_processor_press '
                                         'calculation_processor_press fluix_upgrade_smithing_template '
                                         'certus_quartz_crystal fluix_crystal'),
-           'visit/' + CORE + 'ancient_world', MC + 'brush')
+           'visit/' + CORE + 'pelara_mirror', MC + 'brush')
     source('entro', ['extendedae:entro_crystal'], 'extendedae:entro_seed', 'ae2:fluix_block')
-    source('sky_stone', ['ae2:sky_stone_block'], 'visit/' + CORE + 'ancient_world', MC + 'diamond_pickaxe')
+    source('sky_stone', ['ae2:sky_stone_block'], 'visit/' + CORE + 'pelara_mirror', MC + 'diamond_pickaxe')
     source('vibration', ['source/ae_power'], 'ae2:vibration_chamber', 'source/furnace_fuel')
     source('me_supply', ['source/ae_power'], CORE + 'me_grid_supply', 'source/power')
     source('me_mana_storage', ['source/me_mana'], 'source/botania_mana', 'source/ae_power',
@@ -305,7 +305,7 @@ def flights(graph, data, source):
     launch = group('stellaris:', 'rocket rocket_launch_pad space_suit_helmet space_suit_chestplate '
                    'space_suit_leggings space_suit_boots space_suit_oxygen_module_tier_1 fluid_cell')
     launch += ['fluid/gtceu:oxygen', GT + 'mv_scanner']
-    specials = {'saturn_ring': 'debris_deflector', 'solar_surface': 'thermal_radiation_shield'}
+    specials = {'saturn_ring': 'debris_deflector', 'lumen': 'thermal_radiation_shield'}
     source('earth_orbit', ['visit/stellaris:earth_orbit'], *launch, CORE + 'rocket_drive_1',
            graph['drives']['1']['fuel'])
     for level, tier in data['bodies'].items():
@@ -327,16 +327,16 @@ def flights(graph, data, source):
         # The surface drop is both the meteorite selector and the chemical bath feed.
         if level == 'stellaris_far_orbits:saturn_ring' and level + '_grunt' in graph['items']:
             source('ring_surface', [level + '_grunt'], 'visit/' + level)
-    source('barnarda_forest', ['stellaris_far_orbits:barnarda_c_log'],
-           'visit/stellaris_far_orbits:barnarda_c', GT + 'flint_axe')
+    source('viridia_forest', ['stellaris_far_orbits:viridia_log'],
+           'visit/stellaris_far_orbits:viridia', GT + 'flint_axe')
     # Reports predating specialOres only checked the Tartarite feature's Silk Touch route.
-    if 'specialOres' not in data and 'stellaris_far_orbits:solar_surface' in data['bodies']:
-        source('solar_ore', [CORE + 'tartarite_ore'], 'visit/stellaris_far_orbits:solar_surface', 'source/silk_touch')
+    if 'specialOres' not in data and 'stellaris_far_orbits:lumen' in data['bodies']:
+        source('lumen_ore', [CORE + 'tartarite_ore'], 'visit/stellaris_far_orbits:lumen', 'source/silk_touch')
 
 
 def stations(graph, source):
-    for galaxy, home in [('SOLAR', OW), ('PROXIMA_CENTAURI', 'visit/stellaris_far_orbits:glacio'),
-                         ('BARNARDA', 'visit/stellaris_far_orbits:barnarda_c')]:
+    for galaxy, home in [('LUMEN', OW), ('ISEN', 'visit/stellaris_far_orbits:glacio'),
+                         ('SYLVEN', 'visit/stellaris_far_orbits:viridia')]:
         source('galaxy/' + galaxy, ['galaxy/' + galaxy], home)
     for tier in range(1, 6):
         source(f'elevator/{tier}', [f'elevator/{tier}'], 'power/8', CORE + 'space_elevator', CORE + 'nanotube_spool',
@@ -360,10 +360,10 @@ def environment(graph, source):
     source('cold_contact', ['source/cold_contact'], CORE + 'heat_hatch', 'fluid/gtceu:liquid_helium')
     source('heater', ['source/heater'], CORE + 'heater', 'source/furnace_fuel')
     source('electric_heat', ['source/heater', 'source/electric_heater'], CORE + 'electric_heater', 'power/1')
-    # Earth orbit and the Solar Surface supply the two natural gravity conditions. A vacuum pump
+    # Earth orbit and Lumen supply the two natural gravity conditions. A vacuum pump
     # is also usable beside a single-block host before any orbital infrastructure is available.
     source('orbit', ['source/zero_gravity'] + [f'vacuum/{i}' for i in range(1, 5)], 'visit/stellaris:earth_orbit')
-    source('gravity', ['source/strong_gravity'], 'visit/stellaris_far_orbits:solar_surface')
+    source('gravity', ['source/strong_gravity'], 'visit/stellaris_far_orbits:lumen')
     source('pump/steam', ['vacuum/1', 'source/running_pump'], CORE + 'lp_steam_vacuum_pump',
            GT + 'bronze_huge_fluid_pipe', 'source/steam')
     source('pump/hp', ['vacuum/1', 'vacuum/2', 'source/running_pump'], CORE + 'hp_steam_vacuum_pump',

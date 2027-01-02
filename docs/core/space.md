@@ -5,14 +5,15 @@ Core connects GTOCore's space progression to [Stellaris](../forks/stellaris.md) 
 ## Star chart
 
 The [pack translations](../../localization/README.md#planet-names) use the names below on the star
-map, survey chips, machines and quest pages. Commands and saved dimensions keep the original IDs.
+map, survey chips, machines and quest pages. The star systems, Lumen and Viridia have the same names
+in code, commands and saved dimensions. The other worlds keep the IDs of Stellaris and Far Orbits there.
 For example, `/gto_space gas io` queries Pyren. Pelara is `minecraft:overworld`.
 
 | System | 中文 | Star | System ID |
 | --- | --- | --- | --- |
-| Lumen System | 流明星系 | Lumen · 流明 | `solar` |
-| Isen System | 凝辉星系 | Isen · 凝辉 | `proxima_centauri` |
-| Sylven System | 风栖星系 | Sylven · 风栖 | `barnarda` |
+| Lumen System | 流明星系 | Lumen · 流明 | `lumen` |
+| Isen System | 凝辉星系 | Isen · 凝辉 | `isen` |
+| Sylven System | 风栖星系 | Sylven · 风栖 | `sylven` |
 
 | System | Destination | 中文 | Body ID | Drive | Orbit |
 | --- | --- | --- | --- | --- | --- |
@@ -28,9 +29,9 @@ For example, `/gto_space gas io` queries Pyren. Pelara is `minecraft:overworld`.
 | Lumen | Ambrin | 雾珀 | `titan` | 6 | Yes |
 | Lumen | Noxara | 暮雪星 | `pluto` | 6 | Yes |
 | Lumen | Rings of Velis | 绫光星环 | `saturn_ring` | 6 | — |
-| Lumen | Lumen Surface | 流明表面 | `solar_surface` | 7 | Lumen Orbit · 流明轨道 |
+| Lumen | Lumen | 流明 | `lumen` | 7 | Lumen Orbit · 流明轨道 |
 | Isen | Glacio | 霜原星 | `glacio` | 7 | Yes |
-| Sylven | Viridia | 翠微星 | `barnarda_c` | 8 | Yes |
+| Sylven | Viridia | 翠微星 | `viridia` | 8 | Yes |
 
 Pyren and Neris orbit Orvane (岚海星, Jupiter). Nivelle and Ambrin orbit Velis (绫光星, Saturn).
 The rings have their own destination. The gas giants have no landing sites. Caelis (苍岚星, Uranus)
@@ -59,11 +60,11 @@ spanned both axes in all four maps. Sea ice and small islands may still block a 
 
 ## Viridia
 
-Far Orbits generates Viridia (Barnarda C) with breathable air, stone and eight local biomes
-under `stellaris_far_orbits:barnarda_c/`. It reads the biome and tree definitions from the
+Far Orbits generates Viridia, GTOCore's Barnarda C, with breathable air, stone and eight local biomes
+under `stellaris_far_orbits:viridia/`. It reads the biome and tree definitions from the
 installed game and Terralith at startup. Both clients and servers need Terralith 2.6.2 or
 later and Lithostitched 1.8.1 or later. The climate bands and surface rules come from
-[`scripts/barnarda_c.py`](../../mods/stellaris-far-orbits/scripts/barnarda_c.py) in Far Orbits.
+[`scripts/viridia.py`](../../mods/stellaris-far-orbits/scripts/viridia.py) in Far Orbits.
 Use its `port_gto_worlds.py` to rebuild the dimension and noise settings.
 
 | Habitats | Source | Base water output |
@@ -77,7 +78,7 @@ Core's three `gtceu:water_pump/` biome tags assign these yields without enabling
 Run `port-space` after editing the pump groups in [space.py](../../scripts/port/space.py).
 Precipitation still gives the usual 50% bonus. The planet omits vanilla ores and ore veins,
 geodes, fossils, monster rooms, Apotheosis boss dungeons and rogue spawners. Mineralogy
-still places [eight veins](../../mods/gregtech-mineralogy/src/main/resources/veins/barnarda_c)
+still places [eight veins](../../mods/gregtech-mineralogy/src/main/resources/veins/viridia)
 in ordinary stone.
 
 Only the standing oak and large oak in the lowlands grow Viridia logs and leaves. Birch,
@@ -116,8 +117,8 @@ The drive selects the fuel. A tank holds 3,000 mB and 1,000 mB more per drive ti
 
 - **Oxygen** from a GregTech electrolyzer goes directly into the helmet module or a room distributor. A filled Stellaris helmet works with NanoMuscle and QuarkTech armor.
 - **Temperature:** above 60 °C or below −50 °C, an open suit takes 2 damage a second. A sealed suit or a pressurized room protects.
-- **Rings of Velis:** NanoMuscle or QuarkTech with a charged battery in the chestplate, at 512 EU/s. Without it, radiation does 2 damage a second.
-- **Lumen Surface and orbit:** QuarkTech at 2,048 EU/s, else 4 damage a second.
+- **Rings of Velis:** NanoMuscle or QuarkTech with a charged battery in the chestplate, at 25.6 EU/t. Without it, radiation does 2 damage a second.
+- **Lumen and its orbit:** QuarkTech at 102.4 EU/t, else 4 damage a second.
 
 A pressurized room with a solid roof protects from radiation too. Passengers of a rocket are safe on the way, but its shields do not help after landing.
 
@@ -148,7 +149,7 @@ Energetic, pulsating and vibrant arrays multiply the world's solar value by 1, 4
 | Place | Value | Energetic array |
 | --- | ---: | --- |
 | Rings of Velis | 14 | Up to 210 EU/t by daylight |
-| Lumen Surface | 256 | 3,840 EU/t, always |
+| Lumen | 256 | 3,840 EU/t, always |
 | Lumen Orbit | 512 | 8,192 EU/t with a sail and 128 mB of water |
 
 These three values are choices of the pack. With 64 Daybloom Motifs in a bus and a Mana Pool two blocks below the controller, the array makes mana instead, one per EU.
@@ -221,7 +222,7 @@ The surface yields `stellaris_far_orbits:saturn_ring_grunt` directly. The underl
 The chemical bath consumes one fragment and 100 mB of sulfuric acid for one Asteroid Fragment Dust
 and 100 mB of titanyl sulfate. The bath takes 400 ticks at 1,920 EU/t.
 
-- The Ancient World has the Anima Tree Leyline, Pelara two crystal dikes and Alfheim seven livingrock veins.
+- The Pelara Mirror has the Anima Tree Leyline, Pelara two crystal dikes and Alfheim seven livingrock veins.
 - **Lunea Cheese** competes with the other pack minerals on Lunea at Y 84 to 94. Its dike can replace both stone and sand. GT8 generates the Lunea cheese ore, which drops edible cheese. Silk Touch keeps the ore. The dike also places one storage block per four ore blocks on average. Nine pieces of cheese craft into one block and back.
 - **Tartarite** lies below the lava of the surface of Lumen. Mining circuit 31 carries Vibranium. Circuit 32 carries Starmetal, whose plasma comes from the stellar forge first.
 

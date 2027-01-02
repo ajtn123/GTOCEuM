@@ -830,10 +830,10 @@ gtoceum_core:
   flotation:
     repeat: 多线程重复配方：%s
   galaxy:
-    barnarda: 风栖星系
+    isen: 凝辉星系
+    lumen: 流明星系
     none: 未知星系
-    proxima_centauri: 凝辉星系
-    solar: 流明星系
+    sylven: 风栖星系
   gui:
     program:
       follow: 跟随控制器模式
@@ -1207,7 +1207,7 @@ item:
     affix_canvas: 词缀画布
     affix_essence: 词缀精粹
     enchantment_essence: 附魔精粹
-    barnarda_c_data_chip: 翠微星数据芯片
+    viridia_data_chip: 翠微星数据芯片
     cell_component_16m: 16M ME 存储组件
     cell_component_1m: 1M ME 存储组件
     cell_component_256m: 256M ME 存储组件
@@ -1261,7 +1261,7 @@ item:
     planet_data_chip: 空白星球数据芯片
     pluto_data_chip: 暮雪星数据芯片
     saturn_ring_data_chip: 绫光星环数据芯片
-    solar_surface_data_chip: 流明表面数据芯片
+    lumen_data_chip: 流明数据芯片
     me_wireless_machine_configurator: ME无线机器配置器
     tesseract_target_marker: 超立方体目标标记器
     titan_data_chip: 雾珀数据芯片

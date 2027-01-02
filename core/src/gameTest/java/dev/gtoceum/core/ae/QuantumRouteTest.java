@@ -172,8 +172,8 @@ public final class QuantumRouteTest {
 
     /** Reuse the loose half of the actual pair as a wearable terminal link to the Nether ring. */
     private void testEquippedTerminal() {
-        var solar = earth.getServer().getLevel(SpaceBody.SOLAR_SURFACE.surface());
-        if (solar == null) throw new IllegalStateException("Missing Solar Surface");
+        var solar = earth.getServer().getLevel(SpaceBody.LUMEN.surface());
+        if (solar == null) throw new IllegalStateException("Missing Lumen");
         var visitor = FakePlayerFactory.get(solar, new GameProfile(UUID.randomUUID(), "Solar-Quantum"));
         var terminal = WTDefinition.of("pattern_encoding").universalTerminalStack();
         var item = (ItemWT) terminal.getItem();

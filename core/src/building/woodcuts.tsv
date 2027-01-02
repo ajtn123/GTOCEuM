@@ -72,7 +72,7 @@ minecraft:stripped_warped_stem	minecraft:stripped_warped_hyphae	1
 minecraft:warped_stem	minecraft:warped_hyphae	1
 stellaris:lunar_log	stellaris:lunar_wood	1
 stellaris:stripped_lunar_log	stellaris:stripped_lunar_wood	1
-stellaris_far_orbits:barnarda_c_log	gtoceum_core:barnarda_c_wood	1
+stellaris_far_orbits:viridia_log	gtoceum_core:viridia_wood	1
 world_of_silence:echo_log	world_of_silence:echo_wood	1
 world_of_silence:gloom_sculk_pack_log	world_of_silence:gloom_sculk_pack_wood	1
 world_of_silence:sculk_log	world_of_silence:sculk_wood	1
@@ -373,7 +373,7 @@ stellaris:lunar_planks	stellaris:lunar_sign	1
 stellaris:lunar_planks	stellaris:lunar_slab	2
 stellaris:lunar_planks	stellaris:lunar_stairs	1
 stellaris:lunar_planks	stellaris:lunar_trapdoor	1
-stellaris_far_orbits:barnarda_c_planks	gtoceum_core:barnarda_c_fence	1
+stellaris_far_orbits:viridia_planks	gtoceum_core:viridia_fence	1
 world_of_silence:echo_planks	world_of_silence:echo_button	1
 world_of_silence:echo_planks	world_of_silence:echo_fence	1
 world_of_silence:echo_planks	world_of_silence:echo_pressure_plate	1
@@ -410,9 +410,9 @@ botania:livingwood_planks	botania:framed_livingwood	1
 botania:livingwood_planks	botania:pattern_framed_livingwood	1
 minecraft:bamboo_planks	minecraft:bamboo_mosaic	1
 gtoceum_core:bifrost_wood	gtoceum_core:stripped_bifrost_wood	1
-gtoceum_core:barnarda_c_wood	gtoceum_core:stripped_barnarda_c_wood	1
+gtoceum_core:viridia_wood	gtoceum_core:stripped_viridia_wood	1
 gtoceum_core:stripped_bifrost_log	gtoceum_core:stripped_bifrost_wood	1
-gtoceum_core:stripped_barnarda_c_log	gtoceum_core:stripped_barnarda_c_wood	1
+gtoceum_core:stripped_viridia_log	gtoceum_core:stripped_viridia_wood	1
 gtoceum_core:black_iridescent_wood	gtoceum_core:stripped_black_iridescent_wood	1
 gtoceum_core:stripped_black_iridescent_log	gtoceum_core:stripped_black_iridescent_wood	1
 gtoceum_core:blue_iridescent_wood	gtoceum_core:stripped_blue_iridescent_wood	1

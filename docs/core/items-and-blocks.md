@@ -33,7 +33,7 @@ Charger covers, permanent upgrades and power amplifiers are on the [machine page
 
 **Insulation.** Surround a piece of chainmail with four brown wool, a dust of asbestos and three stone plates. Each piece takes away 25% of GregTech's heat damage and 15% of a machine's heat wave, and wears with use.
 
-**Armor.** The Equipment Foundry makes batteries, movement and flight. A Stellaris oxygen helmet works with NanoMuscle and QuarkTech armor. The Saturn Ring and Solar Surface drain the chestplate. Warden armor needs Deeper and Darker, which the pack does not have. Unlimited phasing and access to the Otherside are left out. [Transportation](../pack/transportation.md) and [space](space.md#life-support) say more.
+**Armor.** The Equipment Foundry makes batteries, movement and flight. A Stellaris oxygen helmet works with NanoMuscle and QuarkTech armor. The Saturn Ring and Lumen drain the chestplate. Warden armor needs Deeper and Darker, which the pack does not have. Unlimited phasing and access to the Otherside are left out. [Transportation](../pack/transportation.md) and [space](space.md#life-support) say more.
 
 **Storage.** The five MAX batteries and the ultimate drone battery use GregTech's electric items. The charger looks at the ME grid of the machine. [ME arrays](power.md) store surplus EU. GTOCore's tower parts do not make a wireless network.
 

@@ -44,6 +44,8 @@ def bind_ores(text):
 
 
 def port_common(text):
+    text = text.replace('BarnardaAir', 'ViridiaAir').replace('"barnarda_air"', '"viridia_air"')
+    text = text.replace('"fluid.gtocore.', '"fluid.gtoceum_core.')
     return re.sub(r'^((?:package|import|import static) )com\.gtocore\.', r'\1dev.gtoceum.core.', text, flags=re.M)
 
 

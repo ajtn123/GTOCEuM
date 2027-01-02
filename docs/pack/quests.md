@@ -27,7 +27,7 @@ Fifteen tech chapters with 441 quests follow this pack's own recipes from flint 
 | [Tech VI](../../pack/config/ftbquests/quests/chapters/tech_6.json5) | IV | 29 | The assembly line and its research, naquadah, larger machines and Lithen |
 | [Tech VII](../../pack/config/ftbquests/quests/chapters/tech_7.json5) | LuV | 24 | The first fusion reactor, crystal processors, data orbs, lasers, Pyren and Neris |
 | [Tech VIII](../../pack/config/ftbquests/quests/chapters/tech_8.json5) | ZPM | 29 | The Research Data Center, special ceramics, wetware, Nivelle, Ambrin, Noxara and the Rings of Velis |
-| [Tech IX](../../pack/config/ftbquests/quests/chapters/tech_9.json5) | UV | 30 | Nanites, fibers, circuits by the line, Glacio, Lumen Surface, the Space Station and the Space Elevator |
+| [Tech IX](../../pack/config/ftbquests/quests/chapters/tech_9.json5) | UV | 30 | Nanites, fibers, circuits by the line, Glacio, Lumen, the Space Station and the Space Elevator |
 | [Tech X](../../pack/config/ftbquests/quests/chapters/tech_10.json5) | UHV | 34 | Elevator modules, Viridia, bioware, optical processors and the fourth fusion reactor |
 | [Tech XI](../../pack/config/ftbquests/quests/chapters/tech_11.json5) | UEV | 24 | The Stellar Forge, optical computers, antimatter and the Hyper Reactor |
 | [Tech XII](../../pack/config/ftbquests/quests/chapters/tech_12.json5) | UIV | 33 | Bedrock, exotic processors, planet drilling and the first Dyson swarm module |

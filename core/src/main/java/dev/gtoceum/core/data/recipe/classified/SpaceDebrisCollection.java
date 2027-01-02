@@ -32,18 +32,18 @@ import static dev.gtoceum.core.common.data.GTORecipeTypes.SPACE_DEBRIS_COLLECTIO
 final class SpaceDebrisCollection {
 
     public static void init() {
-        cosmicPile(Galaxy.SOLAR, 1, 120,
+        cosmicPile(Galaxy.LUMEN, 1, 120,
                 output(GTOMaterials.CosmicDust, 2500, 500),
                 output(GTOMaterials.FrozenVolatileIce, 2500, 500),
                 output(GTOMaterials.AerogelPorousParticles, 2500, 500),
                 output(GTOMaterials.MetalCompoundParticles, 2500, 500));
-        cosmicPile(Galaxy.PROXIMA_CENTAURI, 2, 300,
+        cosmicPile(Galaxy.ISEN, 2, 300,
                 output(GTOMaterials.CosmicDust, 2300, 600),
                 output(GTOMaterials.FrozenVolatileIce, 2100, 400),
                 output(GTOMaterials.AerogelPorousParticles, 2800, 100),
                 output(GTOMaterials.PlasmaQuenchedBeads, 1500, 300),
                 output(GTOMaterials.DarkMatterBoundNodes, 1300, 200));
-        cosmicPile(Galaxy.BARNARDA, 3, 500,
+        cosmicPile(Galaxy.SYLVEN, 3, 500,
                 output(GTOMaterials.CosmicDust, 1700, 300),
                 output(GTOMaterials.FrozenVolatileIce, 2100, 700),
                 output(GTOMaterials.AerogelPorousParticles, 1200, 100),

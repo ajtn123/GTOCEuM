@@ -1086,7 +1086,7 @@
         {
           "id": "0000000000A92030",
           "type": "dimension",
-          "dimension": "stellaris_far_orbits:solar_surface"
+          "dimension": "stellaris_far_orbits:lumen"
         }
       ],
       "rewards": [

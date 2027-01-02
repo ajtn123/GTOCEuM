@@ -217,14 +217,14 @@ final class SupplyAudit {
                                     .anyMatch(input -> ItemRecipeCapability.CAP.of(input.content()).test(fragments))),
                     "Wash the surface drop without a Core intermediate");
         }
-        if (!SpaceBody.SOLAR_SURFACE.installed()) return;
+        if (!SpaceBody.LUMEN.installed()) return;
         for (int tier = 1; tier <= 10; tier++) helper.assertTrue(tiers.contains(tier), "Unreachable simulation tier " + tier);
         var registry = helper.getLevel().registryAccess();
         var biome = registry.lookupOrThrow(Registries.BIOME).getOrThrow(ResourceKey.create(Registries.BIOME,
-                Identifier.fromNamespaceAndPath("stellaris_far_orbits", "solar_surface_tartarite_biome"))).value();
+                Identifier.fromNamespaceAndPath("stellaris_far_orbits", "lumen_tartarite_biome"))).value();
         var blob = registry.lookupOrThrow(Registries.PLACED_FEATURE).getOrThrow(ResourceKey.create(
-                Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(Mineralogy.ID, "solar_surface_tartarite"))).value();
-        helper.assertTrue(biome.getGenerationSettings().hasFeature(blob), "Missing Solar Surface Tartarite deposits");
+                Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(Mineralogy.ID, "lumen_tartarite"))).value();
+        helper.assertTrue(biome.getGenerationSettings().hasFeature(blob), "Missing Lumen Tartarite deposits");
         supplied.add(item(ChemicalHelper.get(TagPrefix.ore, GTOMaterials.Tartarite)));
     }
 

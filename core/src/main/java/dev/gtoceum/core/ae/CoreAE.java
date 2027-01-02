@@ -17,7 +17,7 @@ import appeng.items.materials.StorageComponentItem;
 import appeng.items.parts.PartItem;
 import appeng.items.tools.powered.WirelessTerminalItem;
 import appeng.items.tools.powered.powersink.PoweredItemCapabilities;
-import cc.aoii.mineralogy.gto.AncientDeposit;
+import cc.aoii.mineralogy.gto.MirrorDeposit;
 import dev.gtoceum.core.GtoceumCore;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -52,10 +52,10 @@ public final class CoreAE {
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(GtoceumCore.ID);
     public static net.minecraft.world.level.block.Block ancientReactor() { return REACTOR.get(); }
 
-    static final DeferredBlock<AncientWorld.Reactor> REACTOR = BLOCKS.registerBlock("ancient_reactor_core",
-            AncientWorld.Reactor::new, () -> BlockBehaviour.Properties.of().strength(5, 10));
-    static final Supplier<AncientWorld.Reactor> RETURN = BLOCKS.registerBlock("ancient_return_anchor",
-            AncientWorld.Reactor::new, () -> BlockBehaviour.Properties.of().strength(5, 1200).noLootTable());
+    static final DeferredBlock<PelaraMirror.Reactor> REACTOR = BLOCKS.registerBlock("ancient_reactor_core",
+            PelaraMirror.Reactor::new, () -> BlockBehaviour.Properties.of().strength(5, 10));
+    static final Supplier<PelaraMirror.Reactor> RETURN = BLOCKS.registerBlock("ancient_return_anchor",
+            PelaraMirror.Reactor::new, () -> BlockBehaviour.Properties.of().strength(5, 1200).noLootTable());
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, GtoceumCore.ID);
 
@@ -127,10 +127,10 @@ public final class CoreAE {
 
     public static void register(IEventBus bus) {
         appeng.api.config.PowerUnit.setFePerEu(() -> com.gregtechceu.gtceu.api.capability.compat.FeCompat.ratio(false));
-        // The upstream AE2 fallback lacks the brushable block needed by the Ancient World.
+        // The upstream AE2 fallback lacks the brushable block needed by the Pelara Mirror.
         bus.addListener((AddPackFindersEvent event) -> event.addPackFinders(id("ae_progression"),
                 PackType.SERVER_DATA, Component.translatable("pack.gtoceum_core.ae2"), PackSource.BUILT_IN, true, Pack.Position.TOP));
-        AncientDeposit.register(bus, AncientWorld.DIMENSION,
+        MirrorDeposit.register(bus, PelaraMirror.DIMENSION,
                 () -> AEBlocks.SKY_STONE_BLOCK.block(), () -> AEBlocks.SUSPICIOUS_SKY_STONE.block());
         ITEMS.registerSimpleBlockItem(REACTOR);
         for (String suffix : List.of("ii", "iii", "iv", "v")) {

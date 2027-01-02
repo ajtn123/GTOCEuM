@@ -31,7 +31,7 @@ public final class SpaceHazards {
         var body = SpaceBody.of(level.dimension());
         if (body == null || body == SpaceBody.EARTH && level.dimension() == body.surface()) return Exposure.NONE;
         boolean pressurized = OxygenUtils.isOxygenated(level, pos);
-        if (body == SpaceBody.SOLAR_SURFACE || body == SpaceBody.SATURN_RING) {
+        if (body == SpaceBody.LUMEN || body == SpaceBody.SATURN_RING) {
             if (pressurized && level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ()) > pos.getY() + 1)
                 return Exposure.NONE;
             return body == SpaceBody.SATURN_RING ? Exposure.RING : Exposure.SOLAR;

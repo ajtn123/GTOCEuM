@@ -17,7 +17,7 @@ MOD_ID = 'gregtech_mineralogy'
 JAVA = ADDON / 'src/main/java/cc/aoii/mineralogy/gto'
 RESOURCES = ADDON / 'src/main/resources'
 CATALOG = ADDON / 'src/main/catalog'
-PROFILES = ('overworld', 'stellaris', 'alfheim', 'ancient_world')
+PROFILES = ('overworld', 'stellaris', 'alfheim', 'pelara_mirror')
 
 
 @cache

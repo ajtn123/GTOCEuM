@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | Replaced | `ADVANCED_TESSERACT_GENERATOR`, `TESSERACT_GENERATOR`, `ME_CPU`, `ME_DISK_STORAGE`, `ME_STORAGE` | [Core's AE2 machines](ae2.md): the ordinary interface, Advanced Tesseract, ME Super Computer, disk array and storage access hatch. |
 | Replaced | `WORLD_ACCELERATOR` | GregTech Modern 8 has World Accelerators from LV to UV, with a recipe. |
-| Replaced | `ANCIENT_REACTOR_CORE` | The [Ancient World](ae2.md) has a reactor block and a return portal that adapts to the terrain. |
+| Replaced | `ANCIENT_REACTOR_CORE` | The [Pelara Mirror](ae2.md#pelara-mirror) has a reactor block and a return portal that adapts to the terrain. |
 | Ported by hand | `ME_ENERGY_SUBSTATION` | With its access hatch in [EnergyAccessHatch](../../core/src/main/java/dev/gtoceum/core/ae/EnergyAccessHatch.java). The test `ae_hatch_energy` forms it with and without its extension. |
 | Replaced | `ME_SIMPLE_PATTERN_BUFFER`, `LEGACY_ME_SIMPLE_PATTERN_BUFFER` | GregTech Modern 8's pattern buffer. GTOCore only offers both with its simple buffer rule. |
 | Removed | `CARVING_CENTER` | It needs Chisel, which the pack does not have. |

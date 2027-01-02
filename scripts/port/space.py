@@ -2,7 +2,7 @@
 """Build the Stellaris pack, Pelara's coastline and Viridia's water pump tags. Seed reservoirs on request."""
 import re
 
-from port.common import RESOURCES, Outputs
+from port.common import RESOURCES, Outputs, own_name
 from port import mineralogy
 from port.java import snake
 
@@ -27,7 +27,7 @@ def reservoirs():
         match = re.search(r'\.dimensions\(Collections.singleton\((\w+)\)\)', body)
         if not match or match[1] in ('VOID', 'FLAT', 'ALFHEIM'):
             continue
-        planet = match[1].lower()
+        planet = own_name(match[1].lower())
         mod = mod_of(planet)
         # In ternaries the second alternative is the normal preset.
         fluid = re.findall(r'GTO?Materials\.(\w+)(?:::|\.)getFluid', body)[-1]
@@ -82,5 +82,5 @@ def port():
     }
     for kind, biomes in water.items():
         out.json(SPACE / f'stellaris/data/gtceu/tags/worldgen/biome/water_pump/{kind}.json', {
-            'values': [{'id': f'stellaris_far_orbits:barnarda_c/{name}', 'required': False} for name in biomes]})
+            'values': [{'id': f'stellaris_far_orbits:viridia/{name}', 'required': False} for name in biomes]})
     out.close()

@@ -17,8 +17,8 @@ own processing route, separate from the family of Quartz varieties.
 [Specimens](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/Specimens.java) adds **213**
 materials with distinct ore identities. These comprise 173 mineral species, 38 varieties, Amber as an
 organic specimen and Chert as a rock. There are 109 gem entries and 104 dust entries. Iolite is the gem
-name for Cordierite. The grid covers 206 specimens. Six more occur only in the Ancient
-World features, and Schreibersite occurs only in meteorites in the Rings of Velis.
+name for Cordierite. The grid covers 206 specimens. Six more occur only in the features of
+the Pelara Mirror, and Schreibersite occurs only in meteorites in the Rings of Velis.
 
 A variety retains its own ore, raw ore, crushed forms, impure and pure dusts and available gem grades.
 All 38 new varieties use their parent's ore settings where available. Clean dust, small dust and tiny
@@ -91,7 +91,7 @@ Their product IDs and labels are unchanged. Cooperite and Opal display as 硫铂
 | [Nether](../../mods/gregtech-mineralogy/src/main/resources/veins/nether) | 14 | 2 | 0 | 5 |
 | [The End](../../mods/gregtech-mineralogy/src/main/resources/veins/end) | 7 | 1 | 0 | 4 |
 | [Alfheim](../../mods/gregtech-mineralogy/src/main/resources/veins/alfheim) | 11 | 2 | 0 | 2 |
-| [Ancient World](../../mods/gregtech-mineralogy/src/main/resources/veins/ancient_world) | 1 | 1 | 2 | 0 |
+| [Pelara Mirror](../../mods/gregtech-mineralogy/src/main/resources/veins/pelara_mirror) | 1 | 1 | 2 | 0 |
 | [Otherside](../../mods/gregtech-mineralogy/src/main/resources/veins/otherside) | 11 | 3 | 0 | 0 |
 | [Lunea](../../mods/gregtech-mineralogy/src/main/resources/veins/moon) | 8 | 2 | 0 | 3 |
 | [Ravia](../../mods/gregtech-mineralogy/src/main/resources/veins/mars) | 7 | 1 | 0 | 3 |
@@ -105,8 +105,8 @@ Their product IDs and labels are unchanged. Cooperite and Opal display as 硫铂
 | [Noxara](../../mods/gregtech-mineralogy/src/main/resources/veins/pluto) | 6 | 1 | 0 | 2 |
 | Rings of Velis | 0 | 0 | 1 | 0 |
 | [Glacio](../../mods/gregtech-mineralogy/src/main/resources/veins/glacio) | 9 | 1 | 0 | 3 |
-| Lumen Surface | 0 | 0 | 1 | 0 |
-| [Viridia](../../mods/gregtech-mineralogy/src/main/resources/veins/barnarda_c) | 8 | 1 | 0 | 3 |
+| Lumen | 0 | 0 | 1 | 0 |
+| [Viridia](../../mods/gregtech-mineralogy/src/main/resources/veins/viridia) | 8 | 1 | 0 | 3 |
 | **Total** | **157** | **26** | **4** | **55** |
 
 Each eligible grid point has one weighted draw per pool. The default grid spacing is three chunks on
@@ -139,7 +139,7 @@ pockets. [District generation](../../mods/gregtech-mineralogy/README.md#industri
 only the part inside the current chunk. [Mining and surveys](mining.md) describes how to find them.
 
 The four [features](../../mods/gregtech-mineralogy/src/main/resources/deposits) have their own placement
-rules. The Ancient World adds silica around Certus and amphiboles around Sky Stone. Meteorites in the Rings of Velis
+rules. The Pelara Mirror adds silica around Certus and amphiboles around Sky Stone. Meteorites in the Rings of Velis
 receive attached metal nodules. On the surface of Lumen, the refractory rim can replace lava
 next to Tartarite in its sea biome. These additions depend on a successful parent placement.
 
@@ -148,7 +148,7 @@ next to Tartarite in its sea biome. These additions depend on a successful paren
 The [Stellaris pack](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/gto/VeinPack.java)
 requires Core, Stellaris and Far Orbits. It contains 80 veins. One replaces Pelara titanium, eight
 generate on Lunea, seven on Ravia and 64 in Far Orbits worlds. The same pack enables Lunea cheese
-recipes, meteorites in the Rings of Velis, Lumen Surface Tartarite and the Stellaris placement removals.
+recipes, meteorites in the Rings of Velis, Lumen Tartarite and the Stellaris placement removals.
 When any dependency is absent, Stellaris keeps its own generation.
 
 ## Ore blocks and other sources

@@ -105,7 +105,7 @@ final class ProgressionTest {
     }
 
     static void archaeology(GameTestHelper helper) {
-        for (var name : List.of("ancient_certus", "ancient_sky_stone")) {
+        for (var name : List.of("mirror_certus", "mirror_sky_stone")) {
             helper.assertTrue(BuiltInRegistries.FEATURE.containsKey(Identifier.parse("gregtech_mineralogy:" + name))
                     && !BuiltInRegistries.FEATURE.containsKey(CoreAE.id(name)), "Mineralogy feature " + name);
         }

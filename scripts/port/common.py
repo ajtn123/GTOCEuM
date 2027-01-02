@@ -20,6 +20,16 @@ RESOURCES = CORE / 'src/main/resources'
 NAMESPACE = 'gtoceum_core'
 ASSETS = RESOURCES / 'assets' / NAMESPACE
 HERE = Path(__file__).parent
+# Core's names for GTOCore's worlds. GTOCore's names of blocks and items start with the world they come from.
+WORLDS = {'ancient_world': 'pelara_mirror', 'barnarda_c': 'viridia', 'solar_surface': 'lumen'}
+
+
+def own_name(name):
+    """Core's name for a world of GTOCore, or for something named after one."""
+    for theirs, ours in WORLDS.items():
+        if name.startswith(theirs):
+            return ours + name.removeprefix(theirs)
+    return name
 
 
 @cache

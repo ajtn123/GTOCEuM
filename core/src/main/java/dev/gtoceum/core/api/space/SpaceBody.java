@@ -20,9 +20,9 @@ import java.util.OptionalInt;
  * The pack assigns Saturn Ring the Titan orbit value and the Sun 256 at the surface, 512 in orbit.
  */
 public enum SpaceBody {
-    EARTH("stellaris", 0, Galaxy.SOLAR, 16, 32),
-    MOON("stellaris", 1, Galaxy.SOLAR, 24, 0),
-    MARS("stellaris", 2, Galaxy.SOLAR, 12, 0),
+    EARTH("stellaris", 0, Galaxy.LUMEN, 16, 32),
+    MOON("stellaris", 1, Galaxy.LUMEN, 24, 0),
+    MARS("stellaris", 2, Galaxy.LUMEN, 12, 0),
     VENUS(3, 8, 48),
     MERCURY(3, 64, 72),
     CERES(4, 8, 16),
@@ -32,12 +32,12 @@ public enum SpaceBody {
     TITAN(6, 6, 14),
     PLUTO(6, 7, 14),
     SATURN_RING(6, 14, 0),
-    GLACIO("stellaris_far_orbits", 7, Galaxy.PROXIMA_CENTAURI, 14, 256),
-    SOLAR_SURFACE(7, 256, 512),
-    BARNARDA_C("stellaris_far_orbits", 8, Galaxy.BARNARDA, 48, 96);
+    GLACIO("stellaris_far_orbits", 7, Galaxy.ISEN, 14, 256),
+    LUMEN(7, 256, 512),
+    VIRIDIA("stellaris_far_orbits", 8, Galaxy.SYLVEN, 48, 96);
 
     public enum Galaxy {
-        SOLAR, PROXIMA_CENTAURI, BARNARDA, NONE;
+        LUMEN, ISEN, SYLVEN, NONE;
 
         public Component displayName() {
             return Component.translatable("gtoceum_core.galaxy." + name().toLowerCase(Locale.ROOT));
@@ -61,7 +61,7 @@ public enum SpaceBody {
     private final @Nullable ResourceKey<Level> orbit;
 
     SpaceBody(int tier, int surfacePower, int orbitPower) {
-        this("stellaris_far_orbits", tier, Galaxy.SOLAR, surfacePower, orbitPower);
+        this("stellaris_far_orbits", tier, Galaxy.LUMEN, surfacePower, orbitPower);
     }
 
     SpaceBody(String namespace, int tier, Galaxy galaxy, int surfacePower, int orbitPower) {
@@ -89,11 +89,11 @@ public enum SpaceBody {
     /** Mean stellar radius in Stellaris units (100 per AU). Moons share their parent planet's solar distance. */
     public int stellarDistance() {
         return switch (this) {
-            case SOLAR_SURFACE -> 0;
+            case LUMEN -> 0;
             case MERCURY -> 39;
             case VENUS -> 72;
             case EARTH, MOON, GLACIO -> 100;
-            case BARNARDA_C -> 30;
+            case VIRIDIA -> 30;
             case MARS -> 152;
             case CERES -> 277;
             case IO, GANYMEDE -> 520;
@@ -140,7 +140,7 @@ public enum SpaceBody {
     public static Galaxy galaxyOf(ResourceKey<Level> dimension) {
         var body = of(dimension);
         if (body != null) return body.galaxy;
-        return dimension == Level.NETHER || dimension == Level.END ? Galaxy.SOLAR : Galaxy.NONE;
+        return dimension == Level.NETHER || dimension == Level.END ? Galaxy.LUMEN : Galaxy.NONE;
     }
 
     public static boolean isOrbit(ResourceKey<Level> dimension) {

@@ -81,11 +81,11 @@ quests:
       title: The Ancient Reactor
       quest_desc:
         - Iron and ender pearls fuse into pulsating alloy in an alloy smelter. A block of it, four steel plates and four gold plates make the core.
-        - Lay a flat 3x3 square on Pelara with the core in the middle, diamond blocks in the corners and steel blocks on the sides. Right-click the core with an empty hand to enter the Ancient World. The block you arrive on takes you back.
+        - Lay a flat 3x3 square on Pelara with the core in the middle, diamond blocks in the corners and steel blocks on the sides. Right-click the core with an empty hand to enter the Pelara Mirror. The block you arrive on takes you back.
     A31015:
       title: Presses from the past
       quest_desc:
-        - Search the Ancient World between Y 20 and 120 for certus quartz. Check all three layers of the deposit for Suspicious Sky Stone, including the quartzite below and barite above.
+        - Search the Pelara Mirror between Y 20 and 120 for certus quartz. Check all three layers of the deposit for Suspicious Sky Stone, including the quartzite below and barite above.
         - Brush it like suspicious sand. Each block gives one of seven rewards, and four of them are the presses. Bring back some Sky Stone as well.
     A31016:
       title: ME processors

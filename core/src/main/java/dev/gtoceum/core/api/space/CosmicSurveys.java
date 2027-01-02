@@ -41,7 +41,7 @@ public final class CosmicSurveys {
         survey(registries, Level.END, 3);
         for (var body : SpaceBody.values()) {
             if (body == SpaceBody.EARTH || !body.installed()) continue;
-            // Overworld starts the sequence. Barnarda C unlocks the final charge simulation.
+            // Overworld starts the sequence. Viridia unlocks the final charge simulation.
             survey(registries, body.surface(), body.tier() + 1);
         }
     }
@@ -51,7 +51,7 @@ public final class CosmicSurveys {
         // Convert display shares to the old reward scale. Shares of 1, 4, 9, 16 and 25 start tiers 1–5.
         IndustrialOre.in(registries, world).forEach(ore ->
                 ores.merge(ore.material(), Math.min(5, (int) Math.sqrt(ore.share())), Math::max));
-        if (world.equals(SpaceBody.SOLAR_SURFACE.surface())) ores.put(GTOMaterials.Tartarite.get(), 1);
+        if (world.equals(SpaceBody.LUMEN.surface())) ores.put(GTOMaterials.Tartarite.get(), 1);
         var dusts = new TreeMap<Item, Integer>(Comparator.comparing(BuiltInRegistries.ITEM::getKey));
         ores.forEach((material, weight) -> {
             var property = material.getProperty(PropertyKey.ORE);

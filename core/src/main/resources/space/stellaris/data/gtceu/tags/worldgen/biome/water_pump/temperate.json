@@ -1,15 +1,15 @@
 {
   "values": [
     {
-      "id": "stellaris_far_orbits:barnarda_c/yosemite_lowlands",
+      "id": "stellaris_far_orbits:viridia/yosemite_lowlands",
       "required": false
     },
     {
-      "id": "stellaris_far_orbits:barnarda_c/blooming_valley",
+      "id": "stellaris_far_orbits:viridia/blooming_valley",
       "required": false
     },
     {
-      "id": "stellaris_far_orbits:barnarda_c/cloud_forest",
+      "id": "stellaris_far_orbits:viridia/cloud_forest",
       "required": false
     }
   ]

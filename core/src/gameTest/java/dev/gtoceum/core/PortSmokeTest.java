@@ -406,7 +406,7 @@ public final class PortSmokeTest {
             "Casings must be mined like GregTech's");
         for (var path : List.of("ceres_stone", "enceladus_stone", "ganymede_stone", "io_stone", "pluto_stone",
                 "saturn_ring_stone", "titan_stone", "ceres_grunt", "ganymede_grunt", "io_ash", "pluto_grunt",
-                "saturn_ring_grunt", "titan_grunt", "barnarda_c_log", "barnarda_c_leaves")) {
+                "saturn_ring_grunt", "titan_grunt", "viridia_log", "viridia_leaves")) {
             helper.assertFalse(BuiltInRegistries.ITEM.containsKey(GtoceumCore.id(path))
                     || BuiltInRegistries.BLOCK.containsKey(GtoceumCore.id(path)), "Duplicate planetary block " + path);
             if (ModList.get().isLoaded("stellaris_far_orbits")) {

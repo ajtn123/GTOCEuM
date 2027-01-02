@@ -248,7 +248,7 @@ class Factory:
             if path.startswith('source/power/opv/'):
                 # The tier boost requires two installed hatches even if both inputs chose the same model.
                 held |= Counter(chosen)
-            if path == 'source/ancient':
+            if path == 'source/mirror':
                 held[MC + 'diamond_block'] = held[GT + 'steel_block'] = 4
             if path.startswith('source/elevator/'):
                 held[CORE + 'nanotube_spool'] = 256

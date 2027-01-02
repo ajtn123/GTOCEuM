@@ -21,11 +21,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** The Ancient World dimension and its two-way reactor. */
-public final class AncientWorld {
-    public static final ResourceKey<Level> DIMENSION = ResourceKey.create(Registries.DIMENSION, GtoceumCore.id("ancient_world"));
+/** The Pelara Mirror dimension and its two-way reactor. */
+public final class PelaraMirror {
+    public static final ResourceKey<Level> DIMENSION = ResourceKey.create(Registries.DIMENSION, GtoceumCore.id("pelara_mirror"));
 
-    private AncientWorld() {}
+    private PelaraMirror() {}
 
     static final class Reactor extends Block {
         Reactor(Properties properties) {

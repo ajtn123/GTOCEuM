@@ -50,7 +50,7 @@ def research_checks(graph, completed):
 
 
 CUTS = {
-    'ancient': ('ancient',),
+    'mirror': ('mirror',),
     'presses': ('archaeology',),
     'steam': ('steam',),
     'first_grid': ('turbine',),

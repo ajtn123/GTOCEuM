@@ -1,19 +1,19 @@
 {
   "values": [
     {
-      "id": "stellaris_far_orbits:barnarda_c/warm_river",
+      "id": "stellaris_far_orbits:viridia/warm_river",
       "required": false
     },
     {
-      "id": "stellaris_far_orbits:barnarda_c/beach",
+      "id": "stellaris_far_orbits:viridia/beach",
       "required": false
     },
     {
-      "id": "stellaris_far_orbits:barnarda_c/lukewarm_ocean",
+      "id": "stellaris_far_orbits:viridia/lukewarm_ocean",
       "required": false
     },
     {
-      "id": "stellaris_far_orbits:barnarda_c/deep_lukewarm_ocean",
+      "id": "stellaris_far_orbits:viridia/deep_lukewarm_ocean",
       "required": false
     }
   ]

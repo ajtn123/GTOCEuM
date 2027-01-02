@@ -30,7 +30,7 @@ final class ChemicalBath {
                 .feed(TagPrefix.dust, GTMaterials.Steel)
                 .feedFluid(GTMaterials.Lubricant, 100)
                 .yieldItem(TagPrefix.dust, GTMaterials.DamascusSteel)
-                .dimension(dev.gtoceum.core.ae.AncientWorld.DIMENSION)
+                .dimension(dev.gtoceum.core.ae.PelaraMirror.DIMENSION)
                 .register(CoreRecipes.output());
 
         special(Process.WORKPIECE, CHEMICAL_BATH_RECIPES,

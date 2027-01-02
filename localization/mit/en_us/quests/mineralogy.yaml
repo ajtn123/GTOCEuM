@@ -140,8 +140,8 @@ quests:
       quest_subtitle: Meteorites, elements and curiosities · Rock
       quest_desc:
         - Pelara · Coal Measures · Y 14–104 · bands
-        - Ancient World · Certus Quartz deposits · fringe
-        - Chert is a rock. Look along the beds beside coal, or inspect the fringe around Certus Quartz in the Ancient World.
+        - Pelara Mirror · Certus Quartz deposits · fringe
+        - Chert is a rock. Look along the beds beside coal, or inspect the fringe around Certus Quartz in the Pelara Mirror.
 
     # Quartz and its relatives
     E11200:
@@ -190,8 +190,8 @@ quests:
       title: Tiger’s Eye
       quest_subtitle: Quartz and its relatives · Variety of Quartz
       quest_desc:
-        - Ancient World · Certus Quartz deposits · fringe
-        - The Ancient World’s Certus deposits have a silica fringe. Look around the edge before moving the drill to the next deposit.
+        - Pelara Mirror · Certus Quartz deposits · fringe
+        - The Pelara Mirror’s Certus deposits have a silica fringe. Look around the edge before moving the drill to the next deposit.
         - Record the named variety before refining. The final dust is Quartz dust.
     E11207:
       title: Chalcedony
@@ -237,14 +237,14 @@ quests:
       quest_subtitle: Quartz and its relatives · Variety of Chalcedony
       quest_desc:
         - Otherside · Resonant Fault · Y -64–0 · bands
-        - Ancient World · Certus Quartz deposits · fringe
+        - Pelara Mirror · Certus Quartz deposits · fringe
         - Related forms · Onyx → Chalcedony → Quartz
         - Record the named variety before refining. The final dust is Quartz dust.
     E1120D:
       title: Sardonyx
       quest_subtitle: Quartz and its relatives · Variety of Onyx
       quest_desc:
-        - Ancient World · Certus Quartz deposits · fringe
+        - Pelara Mirror · Certus Quartz deposits · fringe
         - Look around the Certus deposit for bands of Onyx and keep the red variety separate. They share a parent after processing.
         - Related forms · Sardonyx → Onyx → Chalcedony → Quartz
         - Record the named variety before refining. The final dust is Quartz dust.
@@ -443,7 +443,7 @@ quests:
       quest_subtitle: Oxides and hydroxides · Mineral species
       quest_desc:
         - Pelara · Corundum Belt · Y -42–-10 · bands
-        - Lumen Surface · Tartarite deposits · fringe
+        - Lumen · Tartarite deposits · fringe
         - Searching this belt also gives you a chance at Taaffeite. Each separate vein gets one pocket roll.
     E11402:
       title: Chrysoberyl
@@ -1040,7 +1040,7 @@ quests:
       quest_subtitle: Island silicates · Mineral species
       quest_desc:
         - Pelara · Mica Schist · Y -44–-10 · bands
-        - Ancient World · Sky Stone deposits · fringe
+        - Pelara Mirror · Sky Stone deposits · fringe
         - While exploring Mica Schist, look for Andalusite and Sillimanite in the same deposit.
     E1190A:
       title: Dumortierite
@@ -1181,7 +1181,7 @@ quests:
       title: Dravite
       quest_subtitle: Ring silicates · Mineral species
       quest_desc:
-        - Ancient World · Sky Stone deposits · fringe
+        - Pelara Mirror · Sky Stone deposits · fringe
         - Search the stone surrounding the deposit. Actinolite and Anthophyllite can occur along this same fringe.
     E11B0B:
       title: Schorl
@@ -1209,7 +1209,7 @@ quests:
       title: Chain silicates
       quest_subtitle: Collection 12 · 21 specimens
       quest_desc:
-        - Compare the minerals of lava flows on Lunea with the fringe around Ancient World Sky Stone. The two environments offer very different samples.
+        - Compare the minerals of lava flows on Lunea with the fringe around Pelara Mirror Sky Stone. The two environments offer very different samples.
         - Record all 21 specimens in this case, then tick the bundle to seal your collection.
     E11C01:
       title: Augite
@@ -1255,7 +1255,7 @@ quests:
       title: Jadeite
       quest_subtitle: Chain silicates · Mineral species
       quest_desc:
-        - Ancient World · Buried Anima Leyline · Y -60–-11 · fringe
+        - Pelara Mirror · Buried Anima Leyline · Y -60–-11 · fringe
         - While exploring Buried Anima Leyline, look for Tremolite and Glaucophane in the same deposit.
     E11C08:
       title: Aegirine
@@ -1281,7 +1281,7 @@ quests:
       title: Pectolite
       quest_subtitle: Chain silicates · Mineral species
       quest_desc:
-        - Ancient World · Buried Anima Leyline · Y -60–-11 · fringe
+        - Pelara Mirror · Buried Anima Leyline · Y -60–-11 · fringe
         - Nivelle · Titanium Vent Roots · Y -40–-18 · bands
         - While exploring Buried Anima Leyline, look for Jadeite and Tremolite in the same deposit.
     E11C0C:
@@ -1295,20 +1295,20 @@ quests:
       title: Tremolite
       quest_subtitle: Chain silicates · Mineral species
       quest_desc:
-        - Ancient World · Buried Anima Leyline · Y -60–-11 · fringe
+        - Pelara Mirror · Buried Anima Leyline · Y -60–-11 · fringe
         - While exploring Buried Anima Leyline, look for Jadeite and Glaucophane in the same deposit.
     E11C0E:
       title: Nephrite
       quest_subtitle: Chain silicates · Variety of Tremolite
       quest_desc:
         - Pelara · Serpentinized Mantle · Y -34–-10 · traces
-        - Ancient World · Buried Anima Leyline · Y -60–-11 · fringe
+        - Pelara Mirror · Buried Anima Leyline · Y -60–-11 · fringe
         - Record the named variety before refining. The final dust is Tremolite dust.
     E11C0F:
       title: Actinolite
       quest_subtitle: Chain silicates · Mineral species
       quest_desc:
-        - Ancient World · Sky Stone deposits · fringe
+        - Pelara Mirror · Sky Stone deposits · fringe
         - Search the stone surrounding the deposit. Dravite and Anthophyllite can occur along this same fringe.
     E11C10:
       title: Magnesio-hornblende
@@ -1320,13 +1320,13 @@ quests:
       title: Anthophyllite
       quest_subtitle: Chain silicates · Mineral species
       quest_desc:
-        - Ancient World · Sky Stone deposits · fringe
+        - Pelara Mirror · Sky Stone deposits · fringe
         - Search the stone surrounding the deposit. Dravite and Actinolite can occur along this same fringe.
     E11C12:
       title: Glaucophane
       quest_subtitle: Chain silicates · Mineral species
       quest_desc:
-        - Ancient World · Buried Anima Leyline · Y -60–-11 · fringe
+        - Pelara Mirror · Buried Anima Leyline · Y -60–-11 · fringe
         - While exploring Buried Anima Leyline, look for Jadeite and Tremolite in the same deposit.
     E11C13:
       title: Riebeckite
@@ -1379,7 +1379,7 @@ quests:
       title: Clinochlore
       quest_subtitle: Sheet silicates · Mineral species
       quest_desc:
-        - Ancient World · Sky Stone deposits · fringe
+        - Pelara Mirror · Sky Stone deposits · fringe
         - Search the stone surrounding the deposit. Dravite and Actinolite can occur along this same fringe.
     E11D05:
       title: Vermiculite
@@ -2397,7 +2397,7 @@ quests:
       title: Tartarite
       quest_subtitle: Industrial and exotic ores · Pack material
       quest_desc:
-        - Lumen Surface · Tartarite deposits · core
+        - Lumen · Tartarite deposits · core
         - Look for the central ore among the small deposits on the surface of Lumen. Moissanite, Spinel, Periclase and Corundum can occur around their edges.
 
     # Crystals and mana deposits
@@ -2495,80 +2495,80 @@ quests:
         - Alfheim · Gaia Heart · Y -18–56 · main body
         - Look for Thaumium and Nether Ember in the same deposit.
 
-    # Ancient worlds and distant moons
+    # Pelara Mirror and distant moons
     E11A80:
-      title: Ancient worlds and distant moons
+      title: Pelara Mirror and distant moons
       quest_subtitle: Collection 24 · 11 specimens
       quest_desc:
         - Search by depth within a crystal dike, then compare those samples with the ores on moons and planets. Leave room for a piece of Lunea Cheese.
         - Record all 11 specimens, then tick this shulker box to complete the collection.
     E11A81:
       title: Nether Quartz
-      quest_subtitle: Ancient worlds and distant moons · Pack material
+      quest_subtitle: Pelara Mirror and distant moons · Pack material
       quest_desc:
         - Nether · Quartz Reef · Y 42–80 · main body
         - Nether · Barite Roof · Y 80–114 · bands
         - Minecraft Nether Quartz and its ore count here. Mineralogy’s Quartz has its own entry beside the other silica specimens.
     E11A82:
       title: Redstone
-      quest_subtitle: Ancient worlds and distant moons · Pack material
+      quest_subtitle: Pelara Mirror and distant moons · Pack material
       quest_desc:
         - Pelara · Cinnabar Fracture · Y -58–-12 · main body
         - Nether · Redstone Vent · Y 8–39 · main body
     E11A83:
       title: Certus Quartz
-      quest_subtitle: Ancient worlds and distant moons · Pack material
+      quest_subtitle: Pelara Mirror and distant moons · Pack material
       quest_desc:
         - Nether · Barite Roof · Y 80–114 · main body
         - Noxara · Violet Quartz Chambers · Y 20–52 · main body
-        - In the Ancient World, look for a seam of Certus Quartz between Quartzite and Barite. Check exposed rock there and the walls of Noxara’s violet chambers for budding quartz.
+        - In the Pelara Mirror, look for a seam of Certus Quartz between Quartzite and Barite. Check exposed rock there and the walls of Noxara’s violet chambers for budding quartz.
         - Ordinary and charged crystals, budding blocks, buds and clusters all count. Leave a budding block in place and harvest the clusters as they grow.
     E11A84:
       title: Remnant Spirit Stone
-      quest_subtitle: Ancient worlds and distant moons · Pack material
+      quest_subtitle: Pelara Mirror and distant moons · Pack material
       quest_desc:
         - Alfheim · Anima Leyline · Y 0–100 · dike
-        - Ancient World · Buried Anima Leyline · Y 0–100 · dike
+        - Pelara Mirror · Buried Anima Leyline · Y 0–100 · dike
     E11A85:
       title: Origin Core Crystal
-      quest_subtitle: Ancient worlds and distant moons · Pack material
+      quest_subtitle: Pelara Mirror and distant moons · Pack material
       quest_desc:
         - Alfheim · Anima Leyline · Y -60–0 · dike
-        - Ancient World · Buried Anima Leyline · Y -60–0 · dike
+        - Pelara Mirror · Buried Anima Leyline · Y -60–0 · dike
     E11A86:
       title: Soul Jade Crystal
-      quest_subtitle: Ancient worlds and distant moons · Pack material
+      quest_subtitle: Pelara Mirror and distant moons · Pack material
       quest_desc:
         - Alfheim · Anima Leyline · Y -20–80 · dike
-        - Ancient World · Buried Anima Leyline · Y -20–80 · dike
+        - Pelara Mirror · Buried Anima Leyline · Y -20–80 · dike
     E11A87:
       title: Star Blood Crystal
-      quest_subtitle: Ancient worlds and distant moons · Pack material
+      quest_subtitle: Pelara Mirror and distant moons · Pack material
       quest_desc:
         - Alfheim · Anima Leyline · Y -40–60 · dike
-        - Ancient World · Buried Anima Leyline · Y -40–60 · dike
+        - Pelara Mirror · Buried Anima Leyline · Y -40–60 · dike
     E11A88:
       title: Desh
-      quest_subtitle: Ancient worlds and distant moons · Pack material
+      quest_subtitle: Pelara Mirror and distant moons · Pack material
       quest_desc:
         - Vespera · Desh Feeder · Y -42–-10 · main body
         - Ambrin · Desh Keel · Y -42–-8 · main body
         - A piece of Stellaris Raw Desh from Lunea also counts.
     E11A89:
       title: Ostrum
-      quest_subtitle: Ancient worlds and distant moons · Pack material
+      quest_subtitle: Pelara Mirror and distant moons · Pack material
       quest_desc:
         - Lithen · Ostrum Feeder · Y -42–-12 · main body
         - Glacio · Ostrum Shear · Y -42–-10 · main body
     E11A8A:
       title: Calorite
-      quest_subtitle: Ancient worlds and distant moons · Pack material
+      quest_subtitle: Pelara Mirror and distant moons · Pack material
       quest_desc:
         - Ardis · Calorite Core · Y -46–-14 · main body
         - Viridia · Weathered Calorite · Y -40–-12 · main body
     E11A8B:
       title: Lunea Cheese
-      quest_subtitle: Ancient worlds and distant moons · Pack material
+      quest_subtitle: Pelara Mirror and distant moons · Pack material
       quest_desc:
         - Lunea · Cheese Stratum · Y 84–94 · dike
         - Keep a piece of Lunea Cheese before eating it. The ore in Lunea stone and the full Cheese Block both count too.
@@ -2957,7 +2957,7 @@ quests:
         - Bring back an Astrum Vitreus cluster or its block. Both forms record the same find.
     E11F87:
       title: Sky Stone
-      quest_subtitle: Ancient World · Meteorite rock
+      quest_subtitle: Pelara Mirror · Meteorite rock
       quest_desc:
-        - Bring back a block of Sky Stone. Look for dark masses of this meteorite rock between Y 20 and 120 in the Ancient World. The Ars Meteorites ritual can also summon it.
+        - Bring back a block of Sky Stone. Look for dark masses of this meteorite rock between Y 20 and 120 in the Pelara Mirror. The Ars Meteorites ritual can also summon it.
         - Carry a brush when exploring nearby Certus Quartz deposits. Suspicious Sky Stone can hold a processor press, an upgrade template or a crystal. Brush it before mining.

@@ -8,7 +8,7 @@ import re
 
 from port import chemical_equipment, magic
 from port.chemistry import bind_fluids, bind_processes, pack_recipes
-from port.common import CORE_JAVA, GTO_JAVA, Rewrites
+from port.common import CORE_JAVA, GTO_JAVA, Rewrites, own_name
 from port.java import Source, add_import, argument, replace, replace_calls, snake, split_args, sub
 from port.javac import class_names
 from port.mineralogy import ORE_REPLACEMENTS
@@ -54,6 +54,11 @@ RENAMED_PATTERNS = {
     r'\bOilLight\b': 'LightOil',
     r'\b(Trinium)\.getBlastTemperature\(\)': r'\1.get().getBlastTemperature()',
     r'\b(Concrete)\.getBucket\(\)': r'\1.get().getBucket()',
+    # Core's names for GTOCore's star systems and for the air of Barnarda C
+    r'\bGalaxy\.SOLAR\b': 'Galaxy.LUMEN',
+    r'\bGalaxy\.PROXIMA_CENTAURI\b': 'Galaxy.ISEN',
+    r'\bGalaxy\.BARNARDA\b': 'Galaxy.SYLVEN',
+    r'\bBarnardaAir\b': 'ViridiaAir',
     r'new FluidContainerIngredient\((\w+)\.getFluid\((\d+)\)\)': r'new FluidContainerIngredient('
         r'net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient.of(\1.getFluid(), \2))',
     r'\.chancedOutput\((\w+)\.getFluid\(\), (\d+), ': r'.chancedOutput(\1.getFluid(\2), ',
@@ -239,7 +244,7 @@ def far_orbits_terrain(text):
                lambda m: '        if (CoreRecipes.hasMods("stellaris_far_orbits")) {\n            '
                + m[1].replace('\n', '\n    ') + '\n        }', text, 2 if 'variation_wood' in text else 1)
     return re.sub(r'GTOBlocks\.(BARNARDA_C_LOG|SATURN_RING_STONE|SATURN_RING_GRUNT)\.asItem\(\)',
-                  lambda m: f'CoreRecipes.modItem("stellaris_far_orbits:{m[1].lower()}")', text)
+                  lambda m: f'CoreRecipes.modItem("stellaris_far_orbits:{own_name(m[1].lower())}")', text)
 
 
 @after('classified/ExpertFluidProcessing.java', 'magic/BotaniaRecipes.java')
@@ -684,7 +689,7 @@ def chances(text):
 def dimensions(text):
     """Core's and vanilla's keys for GTOCore's dimensions. The pack has no void and no flat world. GTOCore scans the End
     and the Nether there, but api/recipe/DimensionRecords scans them on site, so those two recipes stay out."""
-    text = text.replace('GTODimensions.ANCIENT_WORLD)', 'dev.gtoceum.core.ae.AncientWorld.DIMENSION)')
+    text = text.replace('GTODimensions.ANCIENT_WORLD)', 'dev.gtoceum.core.ae.PelaraMirror.DIMENSION)')
     # A dimension record must compare all stack components. A plain item ingredient aliases all three records.
     levels = {'OVERWORLD': 'OVERWORLD', 'THE_NETHER': 'NETHER', 'THE_END': 'END'}
     names = '|'.join(levels)

@@ -24,7 +24,7 @@ import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.data.GTMaterialBlocks;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.recipe.condition.DimensionCondition;
-import dev.gtoceum.core.ae.AncientWorld;
+import dev.gtoceum.core.ae.PelaraMirror;
 import dev.gtoceum.core.common.machine.mana.ManaCondenserMachine;
 import dev.gtoceum.core.api.machine.multiblock.CoilMultiblockMachine;
 import dev.gtoceum.core.api.research.DataCrystal;
@@ -495,7 +495,7 @@ final class SurvivalReport {
     private static boolean installed(GameTestHelper helper, ResourceKey<Level> dimension) {
         // GameTestServer instantiates only the three vanilla levels. Dedicated travel checks cover
         // the installed Stellaris destinations in the same profile.
-        if (dimension.equals(AncientWorld.DIMENSION) || dimension.equals(ManaCondenserMachine.ALFHEIM) ||
+        if (dimension.equals(PelaraMirror.DIMENSION) || dimension.equals(ManaCondenserMachine.ALFHEIM) ||
                 dimension.identifier().equals(Identifier.parse("world_of_silence:otherside"))) {
             var path = dimension.identifier().withPrefix("dimension/").withSuffix(".json");
             return helper.getLevel().getServer().getResourceManager().getResource(path).isPresent();
@@ -595,9 +595,9 @@ final class SurvivalReport {
                         .add("fluid/" + BuiltInRegistries.FLUID.getKey(deposit.getStoredFluid()));
             }
         }
-        featureOres(helper, AncientWorld.DIMENSION, "gtoceum_core:ancient_world_biome");
+        featureOres(helper, PelaraMirror.DIMENSION, "gtoceum_core:pelara_mirror_biome");
         featureOres(helper, SpaceBody.SATURN_RING.surface(), "stellaris_far_orbits:saturn_ring_biome");
-        featureOres(helper, SpaceBody.SOLAR_SURFACE.surface(), "stellaris_far_orbits:solar_surface_tartarite_biome");
+        featureOres(helper, SpaceBody.LUMEN.surface(), "stellaris_far_orbits:lumen_tartarite_biome");
         var pockets = new HashMap<Identifier, List<Material>>();
         for (var material : GTRegistries.MATERIALS) {
             for (var site : MineralCatalog.pockets(material)) {

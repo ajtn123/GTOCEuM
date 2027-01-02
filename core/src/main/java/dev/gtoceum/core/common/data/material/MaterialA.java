@@ -143,7 +143,7 @@ public final class MaterialA {
                 .cableProperties(2048, 1, 0, true)
                 .components(Endstone, 1, DarkSteel, 1, Obsidian, 1));
 
-        BarnardaAir = Atmospheres.BarnardaAir;
+        ViridiaAir = Atmospheres.ViridiaAir;
 
         JupiterAir = Atmospheres.JupiterAir;
 
@@ -709,7 +709,7 @@ public final class MaterialA {
                 .blastTemp(10800, HIGHER, GTValues.VA[GTValues.UV], 1800)
                 .components(StainlessSteel, 5, TungstenCarbide, 5, Nichrome, 5, Bronze, 5,
                         IncoloyMA956, 5, Iodine, 1, Germanium, 1, Radon, 1, Hafnium, 1,
-                        BarnardaAir, 1)
+                        ViridiaAir, 1)
                 .color(0x9e706a)
                 .iconSet(METALLIC)
                 .flags(GENERATE_FINE_WIRE, DISABLE_DECOMPOSITION)

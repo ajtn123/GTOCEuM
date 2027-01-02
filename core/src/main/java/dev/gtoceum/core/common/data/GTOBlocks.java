@@ -10,7 +10,7 @@
 //   texture paths are not repeated here.
 // - Render layers are left out: 26.1 picks a block's layer from its textures.
 // - Use Chemistry’s entries and resources for its enclosures, glass and pipe casings.
-// - Far Orbits supplies the planetary terrain and Barnarda C tree blocks.
+// - Far Orbits supplies the planetary terrain and Viridia's tree blocks.
 // - Glass casings are TransparentBlocks, as GregTech Modern 8's are.
 // - The Laureril mana pools and source jars are in dev.gtoceum.core.integration.magic.
 // - Wireless tower units store their tier and role. The controller saves the energy. Left out until their features:

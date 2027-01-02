@@ -49,7 +49,7 @@ import net.minecraft.world.level.block.entity.BrushableBlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.common.util.FakePlayer;
 
-/** Supply the GT workshop and raw parts. Obtain the two presses and sky stone from a generated Ancient World. */
+/** Supply the GT workshop and raw parts. Obtain the two presses and sky stone from a generated Pelara Mirror. */
 public final class EarlyStorageTest {
     private static final BlockPos REACTOR = new BlockPos(104, 206, 104);
     private final ServerLevel earth, ancient;
@@ -76,8 +76,8 @@ public final class EarlyStorageTest {
 
     private EarlyStorageTest(ServerLevel earth) {
         this.earth = earth;
-        ancient = earth.getServer().getLevel(AncientWorld.DIMENSION);
-        if (ancient == null) throw new IllegalStateException("Missing Ancient World");
+        ancient = earth.getServer().getLevel(PelaraMirror.DIMENSION);
+        if (ancient == null) throw new IllegalStateException("Missing Pelara Mirror");
         earth.setChunkForced(6, 6, true);
         earth.getChunk(6, 6);
         player = new FakePlayer(earth, new GameProfile(UUID.randomUUID(), "ME-Explorer")) {
@@ -116,7 +116,7 @@ public final class EarlyStorageTest {
         drive = (DriveBlockEntity) earth.getBlockEntity(power.west());
         if (!use(earth, REACTOR).consumesAction() || player.level() != ancient
                 || !ancient.getBlockState(player.blockPosition().below()).is(CoreAE.RETURN.get()))
-            throw new IllegalStateException("Ancient World arrival " + player.level().dimension()
+            throw new IllegalStateException("Pelara Mirror arrival " + player.level().dimension()
                     + " at " + player.blockPosition() + " over " + player.level().getBlockState(player.blockPosition().below()));
     }
 
@@ -133,7 +133,7 @@ public final class EarlyStorageTest {
 
     private InteractionResult use(ServerLevel level, BlockPos pos) {
         var state = level.getBlockState(pos);
-        return ((AncientWorld.Reactor) state.getBlock()).useWithoutItem(state, level, pos, player,
+        return ((PelaraMirror.Reactor) state.getBlock()).useWithoutItem(state, level, pos, player,
                 new BlockHitResult(pos.getCenter(), Direction.UP, pos, false));
     }
 
@@ -172,8 +172,8 @@ public final class EarlyStorageTest {
 
     private void returnHome() {
         if (!missingLeylineOres.isEmpty())
-            throw new IllegalStateException("Missing natural Ancient World leyline ores: " + missingLeylineOres);
-        GtoceumCore.LOGGER.info("Ancient World leyline generated all four materials");
+            throw new IllegalStateException("Missing natural Pelara Mirror leyline ores: " + missingLeylineOres);
+        GtoceumCore.LOGGER.info("Pelara Mirror leyline generated all four materials");
         if (mined < 3 || !finds.containsKey(AEItems.LOGIC_PROCESSOR_PRESS.asItem())
                 || !finds.containsKey(AEItems.SILICON_PRESS.asItem()))
             throw new IllegalStateException("Missing press after brushing " + brushed + " stones, found " + finds.keySet());

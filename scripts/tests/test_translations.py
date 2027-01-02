@@ -15,8 +15,8 @@ class Translations(unittest.TestCase):
     def test_planet_names_override_each_provider_only_in_the_pack(self):
         key = 'dimension.minecraft.overworld'
         entries = {'planet_names.ae2.' + key: 'Pelara', 'planet_names.gtceu.' + key: 'Pelara',
-                   'gtoceum_core.galaxy.solar': 'Lumen System'}
-        self.assertEqual(translations.core_texts(entries), {'gtoceum_core.galaxy.solar': 'Lumen System'})
+                   'gtoceum_core.galaxy.lumen': 'Lumen System'}
+        self.assertEqual(translations.core_texts(entries), {'gtoceum_core.galaxy.lumen': 'Lumen System'})
         files = translations.planet_files({'en_us': entries})
         self.assertEqual({path.relative_to(translations.LOCALIZATION).as_posix(): json.loads(data)
                           for path, data in files.items()},

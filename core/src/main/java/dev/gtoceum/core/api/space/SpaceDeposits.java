@@ -3,7 +3,7 @@ package dev.gtoceum.core.api.space;
 
 import cc.aoii.mineralogy.gto.MeteoriteFeature;
 import cc.aoii.mineralogy.gto.MeteoriteFeature.Deposit;
-import cc.aoii.mineralogy.gto.SolarSurfaceBlobFeature;
+import cc.aoii.mineralogy.gto.LumenBlobFeature;
 import cc.aoii.mineralogy.gto.VeinPack;
 import dev.gtoceum.core.GtoceumCore;
 import net.minecraft.core.registries.Registries;
@@ -23,7 +23,7 @@ public final class SpaceDeposits {
         DeferredRegister<Feature<?>> features = DeferredRegister.create(Registries.FEATURE, GtoceumCore.ID);
         features.register("meteorite", () -> new MeteoriteFeature(
                 ModList.get().isLoaded("arsmeteorites") ? Ars::select : random -> null));
-        features.register("solar_surface_blob", () -> new SolarSurfaceBlobFeature(SpaceBody.SOLAR_SURFACE.surface()));
+        features.register("lumen_blob", () -> new LumenBlobFeature(SpaceBody.LUMEN.surface()));
         features.register(bus);
     }
 

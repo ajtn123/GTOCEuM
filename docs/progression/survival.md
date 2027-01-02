@@ -59,7 +59,7 @@ blocked outlets and parallel wear. Refresh older exports with `verify-pack` befo
 checking these routes.
 
 The mining report reads ore drops from the installed veins, rare pockets and deposit
-bands in the Ancient World, Rings of Velis and Lumen Surface. Silk Touch is a separate
+bands in the Pelara Mirror, Rings of Velis and Lumen. Silk Touch is a separate
 route. The Integrated Ore Processor also offers recipes for forms that have no natural
 source. Indium, tellurium, rubidium, enriched naquadah, adamantine compounds and
 rare earth metal must still have a route to their dust. The audit lists the unused
@@ -72,7 +72,7 @@ ore variants separately and fails on a new missing ore or a missing machine.
 | ULV | Brick Kiln and hatch, the six ULV components, the first LV turbine and electronic circuit | Steam only. It can run nominal LV recipes for glass and steel. |
 | LV | A turbine, hull, assembler and storage | A basic circuit, a motor, the ULV Super Chest and Tank |
 | MV | Electric Blast Furnace, Dark Steel | A hull, motor, scanner and Precision Steam Mechanism |
-| HV and AE2 | [Ancient Reactor](../core/ae2.md#ancient-world) and suspicious Sky Stone | A whole ME network with autocrafting, wireless terminals and two [teleportation endpoints](../pack/transportation.md#me-teleportation) with a Quantum Bridge |
+| HV and AE2 | [Ancient Reactor](../core/ae2.md#pelara-mirror) and suspicious Sky Stone | A whole ME network with autocrafting, wireless terminals and two [teleportation endpoints](../pack/transportation.md#me-teleportation) with a Quantum Bridge |
 | ME expansion | Faster processing and pattern editing | A tier III speed card and interface and the Pattern Content Access Terminal |
 | EV and Lunea | Pelara Orbit, the Quantum Eye, Satellite Control Center, survey of Lunea | The flight equipment and fuel without landing on any planet |
 | IV | Recording assembly templates | Motor, scanner, Recipe Exporter, MK I crystal, Rocket Assembler |

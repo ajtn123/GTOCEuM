@@ -93,7 +93,7 @@ public final class StarMapScreen extends Screen {
     private record Point(int x, int y) {}
     private static Point position(SpaceBody body) {
         return switch (body) {
-            case SOLAR_SURFACE -> new Point(50, 50);
+            case LUMEN -> new Point(50, 50);
             case MERCURY -> new Point(38, 35);
             case VENUS -> new Point(63, 30);
             case EARTH -> new Point(31, 58);
@@ -106,7 +106,7 @@ public final class StarMapScreen extends Screen {
             case TITAN -> new Point(78, 84);
             case ENCELADUS -> new Point(81, 13);
             case PLUTO -> new Point(6, 49);
-            case BARNARDA_C, GLACIO -> new Point(77, 32);
+            case VIRIDIA, GLACIO -> new Point(77, 32);
         };
     }
 
@@ -128,7 +128,7 @@ public final class StarMapScreen extends Screen {
         protected void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
             int x = getX() + 8, y = getY() + 8;
             int color = known(body) ? AQUA : DIM;
-            if (body == SpaceBody.SOLAR_SURFACE) color = GOLD;
+            if (body == SpaceBody.LUMEN) color = GOLD;
             if (selected == body || isHoveredOrFocused()) g.outline(x - 7, y - 7, 15, 15, GOLD);
             g.fill(x - 3, y - 2, x + 4, y + 3, color);
             g.fill(x - 2, y - 3, x + 3, y + 4, color);
@@ -189,7 +189,7 @@ public final class StarMapScreen extends Screen {
             else if (SpaceTravel.driveTier(rocket.getRocketModules()) < body.tier()) lines.add(failure);
         }
         if (body == SpaceBody.SATURN_RING) lines.add(label("map_ring"));
-        else if (body == SpaceBody.SOLAR_SURFACE) lines.add(label("map_solar_suit"));
+        else if (body == SpaceBody.LUMEN) lines.add(label("map_lumen_suit"));
         else if (body != SpaceBody.EARTH) lines.add(label("map_seal"));
         for (var line : lines) {
             for (var part : font.split(line, end - x - 6)) {

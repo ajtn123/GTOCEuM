@@ -3,7 +3,7 @@
 
 dimension:
   gtoceum_core:
-    ancient_world: 远古世界
+    pelara_mirror: 云汐镜像
   masterfulbotany:
     alfheim: 亚尔夫海姆
   stellaris:
@@ -707,7 +707,7 @@ gtoceum_core:
     dyson_status: "%s · 已发射：%s/%s · 损坏：%s%% · %s EU/t"
     foreign: 该空间站属于其他队伍
     gas: "%s 号电路 · %s mB %s"
-    hazard_help: 请穿戴密封太空服。绫光星环还需要已充电的纳米纤维或夸克物质套装胸甲。流明表面及其轨道需要已充电的夸克物质套装胸甲。
+    hazard_help: 请穿戴密封太空服。绫光星环还需要已充电的纳米纤维或夸克物质套装胸甲。流明及其轨道需要已充电的夸克物质套装胸甲。
     hazard_ring: 绫光星环辐射！请穿戴密封太空服和已充电的纳米纤维或夸克物质套装胸甲（25.6 EU/t）。
     hazard_solar: 太阳辐射！请穿戴密封太空服和已充电的夸克物质套装胸甲（102.4 EU/t）。
     hazard_temperature: 极端温度！请穿戴密封太空服或进入供氧舱。
@@ -726,7 +726,7 @@ gtoceum_core:
     map_research_pending: ○ %s
     map_ring: 密封太空服和已充电的纳米纤维或夸克物质套装胸甲（25.6 EU/t）
     map_seal: 携带密封太空服和氧气。
-    map_solar_suit: 密封太空服和已充电的夸克物质套装胸甲（102.4 EU/t）
+    map_lumen_suit: 密封太空服和已充电的夸克物质套装胸甲（102.4 EU/t）
     map_survey: 探测：%s 号电路 · %s 级引擎
     map_team: 队伍探测：%s/%s
     module: 需要：%s

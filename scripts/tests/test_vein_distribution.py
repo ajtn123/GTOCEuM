@@ -91,7 +91,7 @@ class VeinDistributionTests(unittest.TestCase):
             return {path.split(':')[1] for path, v in self.veins.items() if material in materials(v)}
 
         self.assertEqual(routes('gregtech_mineralogy:fluorite'), {'overworld/galena'})
-        self.assertEqual(routes('gtceu:rutile'), {'barnarda_c/sands'})
+        self.assertEqual(routes('gtceu:rutile'), {'viridia/sands'})
         self.assertEqual(routes('gregtech_mineralogy:rose_quartz'), {'overworld/tin', 'alfheim/agate'})
         self.assertEqual(routes('gregtech_mineralogy:magnesio_hornblende'), {'overworld/garnet'})
         self.assertEqual(routes('gregtech_mineralogy:pigeonite'), {'moon/mare'})
@@ -133,7 +133,7 @@ class VeinDistributionTests(unittest.TestCase):
         self.assertEqual(sum(host in ('sculkstone', 'echo_slade') for host, mat in inventory), 9)
         self.assertEqual({host for host, mat in pairs(self.veins['gregtech_mineralogy:nether/basalt'])},
                          {'basalt', 'blackstone'})
-        ley = pairs(self.veins['gregtech_mineralogy:ancient_world/ley'])
+        ley = pairs(self.veins['gregtech_mineralogy:pelara_mirror/ley'])
         self.assertEqual({host for host, mat in ley if mat in self.specimens}, {'deepslate'})
 
     def test_all_regional_transfers(self):
@@ -154,7 +154,7 @@ class VeinDistributionTests(unittest.TestCase):
                 rules[key] = dict(y=80, biomes=vein['biomes'], only=True, amount=5)
         self.assertEqual((len(pools), len(rules), sum(v['only'] for v in rules.values())), (26, 26, 15))
         totals = {'gtceu:stone': 1000, 'gtceu:deepslate': 450, 'gtceu:endstone': 160, 'gtceu:netherrack': 600,
-                  'gtoceum_core:moon': 400, 'gtoceum_core:alfheim': 120, 'gtoceum_core:ancient_world': 5,
+                  'gtoceum_core:moon': 400, 'gtoceum_core:alfheim': 120, 'gtoceum_core:pelara_mirror': 5,
                   'gtoceum_core:overworld': 40, 'gregtech_mineralogy:titanium': 6, 'gregtech_mineralogy:moon': 32,
                   'gregtech_mineralogy:alfheim': 8, 'gregtech_mineralogy:nether_debris': 2,
                   'gregtech_mineralogy:echo_slade': 93, 'gregtech_mineralogy:sculkstone': 115,
@@ -191,13 +191,13 @@ class VeinDistributionTests(unittest.TestCase):
         self.assertIn('gtceu:certus_quartz', [part['block'] for part in pluto['main']])
         deposits = {path.parent.name: json.loads(path.read_text()) for path in
                     (mineralogy.RESOURCES / 'deposits').glob('*/configured.json')}
-        self.assertEqual({name for name, data in deposits.items() if 'growth' in data['config']}, {'ancient_certus'})
-        for name in ('ancient_certus', 'ancient_sky_stone'):
+        self.assertEqual({name for name, data in deposits.items() if 'growth' in data['config']}, {'mirror_certus'})
+        for name in ('mirror_certus', 'mirror_sky_stone'):
             self.assertEqual(deposits[name]['type'], 'gregtech_mineralogy:' + name)
-        ancient = deposits['ancient_certus']['config']
-        self.assertEqual(ancient['core'][1], 'gtceu:certus_quartz')
+        mirror = deposits['mirror_certus']['config']
+        self.assertEqual(mirror['core'][1], 'gtceu:certus_quartz')
         samples = json.loads((mineralogy.CATALOG / 'sample_items.json').read_text())['gtceu:certus_quartz']
-        for site, frequency, weights in ((ancient, 4, [70, 25, 5]), (pluto, 3, [20, 59, 20, 1])):
+        for site, frequency, weights in ((mirror, 4, [70, 25, 5]), (pluto, 3, [20, 59, 20, 1])):
             growth = site['growth']
             self.assertEqual(growth['one_in'], frequency)
             grades = ('damaged', 'chipped', 'flawed', 'flawless')
@@ -208,9 +208,9 @@ class VeinDistributionTests(unittest.TestCase):
 
     def test_feature_mixtures(self):
         expected = {
-            'ancient_certus': (['gtceu:quartzite', 'gtceu:certus_quartz', 'gtceu:barite'], 10, 18),
-            'ancient_sky_stone': ([], 10, 18), 'meteorite': ([], 4, 8),
-            'solar_surface_tartarite': (['gtoceum_core:tartarite'], 3, 6),
+            'mirror_certus': (['gtceu:quartzite', 'gtceu:certus_quartz', 'gtceu:barite'], 10, 18),
+            'mirror_sky_stone': ([], 10, 18), 'meteorite': ([], 4, 8),
+            'lumen_tartarite': (['gtoceum_core:tartarite'], 3, 6),
         }
         self.assertEqual(feature_materials().keys(), expected.keys())
         for name, (bands, low, high) in expected.items():
@@ -248,14 +248,14 @@ class VeinDistributionTests(unittest.TestCase):
             'overworld': 'tin iron copper chalcopyrite coal gold vanadium_magnetite ruby sapphire green_sapphire redstone',
             'nether': 'quartzite bastnasite monazite', 'end': 'ilmenite naquadah plutonium_239',
             'alfheim': 'gaia_core elementium dragonstone manasteel origin_core_crystal',
-            'ancient_world': 'certus_quartz quartzite barite origin_core_crystal',
+            'pelara_mirror': 'certus_quartz quartzite barite origin_core_crystal',
             'otherside': 'echo_slade_resonant_quarz_ore resonant_quarz_ore',
             'moon': 'moon_desh_ore moon_titanium_ore moon_stone_iron_ore neodymium bauxite uraninite pitchblende cheese',
             'mars': 'scheelite lithium platinum palladium', 'venus': 'desh molybdenum',
             'mercury': 'calorite cobalt platinum', 'ceres': 'ostrum borax scheelite wolframite',
             'io': 'naquadah plutonium_239 celestine', 'ganymede': 'beryllium pollucite',
             'enceladus': 'titanium platinum', 'titan': 'desh chromite', 'pluto': 'naquadah plutonium_239',
-            'glacio': 'ostrum celestine zircon lithium tungsten platinum', 'barnarda_c': 'naquadah plutonium_239',
+            'glacio': 'ostrum celestine zircon lithium tungsten platinum', 'viridia': 'naquadah plutonium_239',
         }
         sources = defaultdict(set)
         established = set()
@@ -271,8 +271,8 @@ class VeinDistributionTests(unittest.TestCase):
                 else:
                     sources[world].update(item['state']['Name'].split(':')[1] for item in block)
         features = feature_materials()
-        for key in ('ancient_certus', 'ancient_sky_stone'):
-            sources['ancient_world'].update(mat.split(':')[1] for mat in features[key])
+        for key in ('mirror_certus', 'mirror_sky_stone'):
+            sources['pelara_mirror'].update(mat.split(':')[1] for mat in features[key])
         self.assertEqual(len(established), 144)
         self.assertNotIn('gtoceum_core:enderium', established)
         for world, ids in required.items():

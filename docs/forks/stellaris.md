@@ -33,14 +33,14 @@
 
 | Worlds | Source |
 | --- | --- |
-| Ceres, Ganymede, Io, Enceladus, Titan, Pluto, Barnarda C, each with an orbit | GTOCore `3121e23`, converted by `scripts/port_gto_worlds.py` |
-| Saturn Ring (no orbit), Solar Surface with its orbit | GTOCore-Main, by the same script |
+| Ceres, Ganymede, Io, Enceladus, Titan, Pluto and Viridia, GTO's Barnarda C, each with an orbit | GTOCore `3121e23`, converted by `scripts/port_gto_worlds.py` |
+| Saturn Ring (no orbit), Lumen, GTO's Solar Surface, with its orbit | GTOCore-Main, by the same script |
 | Glacio, Venus, Mercury, each with an orbit | Ad Astra 1.15.21's MIT data, by `scripts/port_ad_astra_worlds.py`. Its mobs, structures and own ores are left out. |
 
-- **Values:** real bodies have published gravity and temperatures. Glacio and Barnarda C keep Ad Astra's and GTO's, and only these two have breathable air. The values of Saturn Ring and the Solar Surface are our own, because GTO's are in the private GTOLib. Water evaporates everywhere except on Barnarda C and Glacio. Orbits have no gravity.
+- **Values:** real bodies have published gravity and temperatures. Glacio and Viridia keep Ad Astra's and GTO's, and only these two have breathable air. The values of Saturn Ring and Lumen are our own, because GTO's are in the private GTOLib. Water evaporates everywhere except on Viridia and Glacio. Orbits have no gravity.
 - **Terrain:** GTO's worlds use vanilla's Overworld shape. The value 26.1 needs for it (`preliminary_surface_level`) is built as in vanilla.
-- **Far Orbits** adds 24 blocks with recolored Stellaris textures, including Barnarda C logs, leaves, saplings and planks. The Sky Stone is Far Orbits' own, and the Sun's sea is lava.
-- **[Viridia](../core/space.md#viridia)** is the name of Barnarda C in the modpack. Far Orbits supplies all eight biomes, the surface rules and the local oak trees. Core assigns water yields, changes the display names and adds the wood's building forms.
+- **Far Orbits** adds 24 blocks with recolored Stellaris textures, including Viridia logs, leaves, saplings and planks. The Sky Stone is Far Orbits' own, and Lumen's sea is lava.
+- **[Viridia](../core/space.md#viridia):** Far Orbits supplies all eight biomes, the surface rules and the local oak trees. Core assigns water yields and adds the wood's building forms.
 - **Skies:** `node scripts/draw_skies.mjs` draws 14 bodies and 12 altitude bars. `--check` compares them.
 - **Mineralogy** loads its [planetary veins](../core/ores.md#planetary-pack), special deposits and Moon Cheese together when Core, Stellaris and Far Orbits are all installed. Far Orbits alone registers no ores, cheese or ore placements.
 
@@ -50,7 +50,7 @@ Nine globe textures and `barnard_star.png` of GTO are recolored from Ad Astra, s
 
 `.\dev.ps1 build` includes Far Orbits. In `mods/stellaris-far-orbits`:
 
-- `.\gradlew.bat runGameTestServer` checks the data and samples each terrain. It also checks Barnarda C's eight biomes, structure exclusion and local trees without Core.
+- `.\gradlew.bat runGameTestServer` checks the data and samples each terrain. It also checks Viridia's eight biomes, structure exclusion and local trees without Core.
 - `python scripts/make_textures.py <stellaris.jar>` rebuilds the block textures, skies and altitude bars. Use the pinned Stellaris release, Pillow, JDK 25 and Node.js 22.2 or newer.
 - `.\gradlew.bat runServer -Pverify` makes every world and checks shape, blocks, water and planet records.
 

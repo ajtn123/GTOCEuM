@@ -26,8 +26,8 @@ final class SpaceIcons extends Icon {
     private enum Target {
         PLANET(0x566b89), MOON(0xcad0d5), MARS(0xdb643d), MERCURY(0xae8173), VENUS(0xf2c376),
         CERES(0x817f94), GANYMEDE(0xa68b73), IO(0xf6bc39), ENCELADUS(0xb5efff),
-        TITAN(0xf3ae57), SATURN_RING(0xffdb99), PLUTO(0xd0917e), BARNARDA_C(0x36b39d),
-        GLACIO(0x579dd8), SOLAR_SURFACE(0xff8129);
+        TITAN(0xf3ae57), SATURN_RING(0xffdb99), PLUTO(0xd0917e), VIRIDIA(0x36b39d),
+        GLACIO(0x579dd8), LUMEN(0xff8129);
 
         final int color;
 
@@ -55,7 +55,7 @@ final class SpaceIcons extends Icon {
             box(ICE, 16, 10, 2, 8);
             return;
         }
-        if (body == Target.SOLAR_SURFACE) {
+        if (body == Target.LUMEN) {
             spark(GOLD, 17, 14, 10);
             diamond(RED, 17, 14, 9, 9);
         }
@@ -118,7 +118,7 @@ final class SpaceIcons extends Icon {
                 disc(FOG, 20, 13, 3);
                 poly(FOG, 11, 13, 23, 13, 17, 19);
             }
-            case BARNARDA_C -> {
+            case VIRIDIA -> {
                 poly(GREEN, 11, 11, 19, 7, 17, 13, 12, 17);
                 disc(PINK, 14, 11, 3);
                 disc(PURPLE, 20, 16, 3);
@@ -128,7 +128,7 @@ final class SpaceIcons extends Icon {
                 poly(ICE, 9, 14, 13, 9, 17, 13, 21, 9, 23, 14, 14, 18);
                 box(LIGHT, 14, 7, 6, 3);
             }
-            case SOLAR_SURFACE -> {
+            case LUMEN -> {
                 disc(GOLD, 16, 13, 6);
                 spark(LIGHT, 15, 12, 4);
                 box(RED, 18, 14, 3, 2);

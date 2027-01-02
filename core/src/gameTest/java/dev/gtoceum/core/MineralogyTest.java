@@ -376,8 +376,8 @@ final class MineralogyTest {
         }
         var registry = registries.lookupOrThrow(Registries.PLACED_FEATURE);
         var deposits = new HashSet<String>();
-        if (ModList.get().isLoaded("ae2")) deposits.addAll(Set.of("ancient_certus", "ancient_sky_stone"));
-        if (planetary) deposits.addAll(Set.of("meteorite", "solar_surface_tartarite"));
+        if (ModList.get().isLoaded("ae2")) deposits.addAll(Set.of("mirror_certus", "mirror_sky_stone"));
+        if (planetary) deposits.addAll(Set.of("meteorite", "lumen_tartarite"));
         for (var id : registry.keySet()) {
             if (!id.getNamespace().equals(Mineralogy.ID)) continue;
             helper.assertTrue(deposits.remove(id.getPath()) && attached.contains(id),

@@ -52,7 +52,7 @@ public final class DimensionRecords {
                     .outputItems(stack(key)).dimension(key).EUt(480).duration(4000).save(CoreRecipes.output());
         }
         int circuit = 25;
-        for (var location : List.of("masterfulbotany:alfheim", "world_of_silence:otherside", "gtoceum_core:ancient_world")) {
+        for (var location : List.of("masterfulbotany:alfheim", "world_of_silence:otherside", "gtoceum_core:pelara_mirror")) {
             var id = net.minecraft.resources.Identifier.parse(location);
             int selector = circuit++;
             if (!net.neoforged.fml.ModList.get().isLoaded(id.getNamespace())) continue;

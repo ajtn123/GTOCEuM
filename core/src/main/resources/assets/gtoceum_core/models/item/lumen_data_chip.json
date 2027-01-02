@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "gtoceum_core:item/barnarda_c_data_chip"
+    "layer0": "gtoceum_core:item/lumen_data_chip"
   }
 }

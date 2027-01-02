@@ -65,7 +65,7 @@ final class ViridiaTest {
 
         // The flat GameTest preset omits planetary levels. Decode the active pack with the real registries.
         var registries = level.registryAccess();
-        var world = SpaceBody.BARNARDA_C.surface().identifier();
+        var world = SpaceBody.VIRIDIA.surface().identifier();
         LevelStem stem;
         try (var in = server.getResourceManager().openAsReader(world.withPrefix("dimension/").withSuffix(".json"))) {
             stem = LevelStem.CODEC.parse(registries.createSerializationContext(JsonOps.INSTANCE),
@@ -134,6 +134,6 @@ final class ViridiaTest {
     }
 
     private static Block wood(String part) {
-        return BuiltInRegistries.BLOCK.getValue(Identifier.parse("stellaris_far_orbits:barnarda_c_" + part));
+        return BuiltInRegistries.BLOCK.getValue(Identifier.parse("stellaris_far_orbits:viridia_" + part));
     }
 }

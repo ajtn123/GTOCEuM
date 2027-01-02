@@ -11,7 +11,7 @@ The pack's own balance rules and the checks behind them. `.\dev.ps1 audit-balanc
 | Drives and elevators | The tier 7 drive needs Super Rocket Tech. The elevator controller, assembler module and resource collection module need Space Elevator, the probe receiver Space Probe Reception Technology. |
 | Really Max Battery | The assembler module's recipe stays open without Ultimate Battery II, as in GTOCore. It needs a tier 3 power module and 8,388,608 EU/t. |
 | Lunea | Optional. All assembly recipes and research nodes can be reached without it, but Pelara Orbit is needed. |
-| AE2 | The first cell, controller and bridge pair need the Ancient World. Creative Energy Cells that players craft give no power. |
+| AE2 | The first cell, controller and bridge pair need the Pelara Mirror. Creative Energy Cells that players craft give no power. |
 | Snow | Machines take a whole snow block for water or ice. A single layer used to be enough, which made water from nothing. |
 | Mana Infuser | Copying coal takes 2,100 mana and a blaze rod 2,000, as in the Mana Pool Station. For less, an Endoflame could pay for the copy by burning it. |
 

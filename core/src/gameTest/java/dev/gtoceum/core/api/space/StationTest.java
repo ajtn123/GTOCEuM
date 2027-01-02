@@ -122,8 +122,8 @@ final class StationTest {
         var server = earth.getServer();
         var ring = server.getLevel(SpaceBody.SATURN_RING.surface());
         checkSolarRate(ring, false, 14 * Math.max(0, 15 - ring.getSkyDarken() * 15 / 11), owner);
-        checkSolarRate(server.getLevel(SpaceBody.SOLAR_SURFACE.surface()), false, 3840, owner);
-        checkSolarRate(server.getLevel(SpaceBody.SOLAR_SURFACE.orbit()), true, 8192, owner);
+        checkSolarRate(server.getLevel(SpaceBody.LUMEN.surface()), false, 3840, owner);
+        checkSolarRate(server.getLevel(SpaceBody.LUMEN.orbit()), true, 8192, owner);
         verifyUpgrades(earth, orbit, owner);
         var player = FakePlayerFactory.get(earth, new GameProfile(owner, "Lift-Test"));
         var pos = new BlockPos(8, 160, 8);
@@ -564,7 +564,7 @@ final class StationTest {
         var distant = (DysonSilo) form(pluto, new BlockPos(8, 190, 8), DysonMachines.SILO.get(), owner);
         if (distant.fullModifyRecipe(launch).duration != 7900 || launch.duration != 200)
             throw new IllegalStateException("Pluto launch duration or shared recipe mutation");
-        if (SpaceBody.PLUTO.receiverCWU(100000) != 1580000 || SpaceBody.SOLAR_SURFACE.launchTicks(200) != 50)
+        if (SpaceBody.PLUTO.receiverCWU(100000) != 1580000 || SpaceBody.LUMEN.launchTicks(200) != 50)
             throw new IllegalStateException("Dyson distance extremes");
         bus.insertItem(0, GTOItems.DYSON_SWARM_MODULE.asStack(64), false);
         var logic = silo.getRecipeLogic();

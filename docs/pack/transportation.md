@@ -74,7 +74,7 @@ Ars Nouveau offers Summon Steed, Leap, Launch, Blink and Glide. A [Warp Scroll](
 | Destination | Route |
 | --- | --- |
 | Nether | Vanilla Nether portal and linked portals for long-distance travel |
-| Ancient World | [Ancient Reactor Core and Return Anchor](../core/ae2.md#ancient-world) |
+| Pelara Mirror | [Ancient Reactor Core and Return Anchor](../core/ae2.md#pelara-mirror) |
 | The Otherside | [Ancient city portal and Sculk Flint and Steel](mods.md#world-of-silence) |
 | End | End Remastered portal progression. The Dimension Changer recipe is disabled. |
 | Planetary surfaces and orbits | Stellaris rockets with a team survey, suitable drive, fuel and protective equipment |
@@ -88,7 +88,7 @@ Ars Nouveau offers Summon Steed, Leap, Launch, Blink and Glide. A [Warp Scroll](
 | T4 | IV | Lithen |
 | T5 | LuV | Pyren, Neris |
 | T6 | ZPM | Nivelle, Ambrin, Noxara, Rings of Velis |
-| T7 | ZPM | Glacio, Lumen Surface |
+| T7 | ZPM | Glacio, Lumen |
 | T8 | UV elevator assembler | Viridia |
 
 The first Lunea survey satellite and drive together require six Advanced Power Thrusters. The survey consumes the satellite and 16,000 mB of fuel, and retains the drive. Scan the recorded chip to unlock the body and its orbit for the team. Higher drives cover lower destinations. Pelara and Pelara Orbit are available without a GTO drive.

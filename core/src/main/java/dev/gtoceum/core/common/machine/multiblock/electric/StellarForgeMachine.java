@@ -51,7 +51,7 @@ public final class StellarForgeMachine extends TierCasingMultiblockMachine {
         // A shorter recipe would make less mana. Recipes in a row make more of it instead.
         if (ManaRecipeCapability.hasTickMana(job)) return withManaBonus(job, getRecipeLogic().getConsecutiveRecipes());
         int shift = getRecipeLogic().getConsecutiveRecipes() > 0 ? 1 : 0;
-        if (getLevel() != null && getLevel().dimension().equals(SpaceBody.SOLAR_SURFACE.surface())) shift++;
+        if (getLevel() != null && getLevel().dimension().equals(SpaceBody.LUMEN.surface())) shift++;
         if (shift == 0) return job;
         var scaled = job.copy();
         scaled.duration = Math.max(1, job.duration >> shift);

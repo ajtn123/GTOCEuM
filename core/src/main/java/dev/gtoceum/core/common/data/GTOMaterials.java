@@ -664,7 +664,7 @@ public final class GTOMaterials {
     public static MaterialRegistryEntry CarbonDisulfide;
     public static MaterialRegistryEntry SpecialCeramics;
     public static MaterialRegistryEntry HydroiodicAcid;
-    public static MaterialRegistryEntry BarnardaAir;
+    public static MaterialRegistryEntry ViridiaAir;
     public static MaterialRegistryEntry JupiterAir;
     public static MaterialRegistryEntry GlacioAir;
     public static MaterialRegistryEntry AlienAlgae;

@@ -267,15 +267,15 @@ ore_vein:
     alfheim/ley: 灵树地脉
     alfheim/mana: 魔力电气石
     alfheim/sky: 春之根脉
-    ancient_world/ley: 深埋灵树地脉
-    barnarda_c/calorite: 风化耐热金属矿
-    barnarda_c/laterite: 红土矿层
-    barnarda_c/naquadah: 硅岩裂隙
-    barnarda_c/phosphate: 磷钾盐矿层
-    barnarda_c/red: 朱砂矿帽
-    barnarda_c/sands: 黑色重矿砂
-    barnarda_c/silver: 银锑矿脉
-    barnarda_c/swamp: 埋藏泥炭盆地
+    pelara_mirror/ley: 深埋灵树地脉
+    viridia/calorite: 风化耐热金属矿
+    viridia/laterite: 红土矿层
+    viridia/naquadah: 硅岩裂隙
+    viridia/phosphate: 磷钾盐矿层
+    viridia/red: 朱砂矿帽
+    viridia/sands: 黑色重矿砂
+    viridia/silver: 银锑矿脉
+    viridia/swamp: 埋藏泥炭盆地
     ceres/brine: 硼酸盐卤水
     ceres/clay: 含水黏土层
     ceres/ostrum: 紫金供矿通道
@@ -415,7 +415,7 @@ ore_vein:
 pack:
   gregtech_mineralogy:
     alfheim: 格雷科技矿物学：亚尔夫海姆
-    ancient_world: 格雷科技矿物学：远古世界
+    pelara_mirror: 格雷科技矿物学：云汐镜像
     overworld: 格雷科技矿物学：主世界
     stellaris: 格雷科技矿物学：Stellaris
 tag_prefix:

@@ -48,7 +48,7 @@ ITEMS = {
                                       'heros_soul'),
     'Mana stations': group(CORE, 'pure_daisy mana_pool petal_apothecary runic_altar terra_plate pedestal '
                                  'imbuement_chamber enchanting_apparatus'),
-    'Ancient World leyline byproducts': group(CORE, 'source_spirit_debris holy_root_mycelium star_debris_sand '
+    'Pelara Mirror leyline byproducts': group(CORE, 'source_spirit_debris holy_root_mycelium star_debris_sand '
                                                     'vein_blood_mucus soul_shadow_dust consciousness_thread '
                                                     'bone_ash_granule spirit_bone_fragment'),
     'Source Energy Catalyst Crystal route': group(
@@ -77,7 +77,7 @@ ITEMS = {
     'First production': [
         *group('source/', 'ae_power computation upload station'), 'elevator/1', 'research/wetware_tech',
         CORE + 'nanotube_spool', *group(GT, 'uv_scanner wetware_processor_mainframe uhv_electric_motor'),
-        'visit/' + CORE + 'ancient_world', 'visit/stellaris:moon'],
+        'visit/' + CORE + 'pelara_mirror', 'visit/stellaris:moon'],
     'ME add-ons': [
         GT + 'silicon_block',
         *group('extendedae:', 'assembler_matrix_frame assembler_matrix_wall assembler_matrix_glass '

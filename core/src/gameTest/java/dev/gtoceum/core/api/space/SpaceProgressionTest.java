@@ -236,15 +236,15 @@ public final class SpaceProgressionTest {
         helper.assertTrue(SpaceBody.EARTH.installed() == stellaris && SpaceBody.IO.installed() == far,
                 "Installed planet records must match the staged mods");
         helper.assertTrue(SpaceBody.of(Level.OVERWORLD) == SpaceBody.EARTH &&
-                SpaceBody.galaxyOf(SpaceBody.GLACIO.orbit()) == SpaceBody.Galaxy.PROXIMA_CENTAURI &&
-                SpaceBody.galaxyOf(SpaceBody.BARNARDA_C.surface()) == SpaceBody.Galaxy.BARNARDA &&
+                SpaceBody.galaxyOf(SpaceBody.GLACIO.orbit()) == SpaceBody.Galaxy.ISEN &&
+                SpaceBody.galaxyOf(SpaceBody.VIRIDIA.surface()) == SpaceBody.Galaxy.SYLVEN &&
                 SpaceBody.solarPower(SpaceBody.GLACIO.orbit()).orElseThrow() == 256 &&
                 SpaceBody.SATURN_RING.orbit() == null, "Planet and orbit metadata must remain distinct");
         helper.assertTrue(SpaceEnvironment.satisfiesGravity(SpaceBody.EARTH.orbit(), true) &&
-                SpaceEnvironment.satisfiesGravity(SpaceBody.SOLAR_SURFACE.surface(), false) &&
+                SpaceEnvironment.satisfiesGravity(SpaceBody.LUMEN.surface(), false) &&
                 !SpaceEnvironment.satisfiesGravity(SpaceBody.MOON.surface(), true) &&
                 !SpaceEnvironment.vacuum(helper.getLevel(), helper.absolutePos(net.minecraft.core.BlockPos.ZERO)),
-                "GTO gravity applies to orbits and the solar surface only");
+                "GTO gravity applies to orbits and Lumen only");
         for (var body : SpaceBody.values()) {
             helper.assertTrue(SpaceBody.of(body.surface()) == body && (body.orbit() == null ||
                     SpaceBody.of(body.orbit()) == body), "Dimension lookup failed for " + body);
@@ -278,7 +278,7 @@ public final class SpaceProgressionTest {
                 "Mineralogy enables Moon Cheese with the planetary veins");
         helper.assertTrue(veins.size() == expectedVeins, "Expected " + expectedVeins + " veins, got " + veins.size());
         helper.assertValueEqual(veins.stream().filter(entry -> entry.value().dimensionFilter()
-                        .contains(SpaceBody.BARNARDA_C.surface())).count(),
+                        .contains(SpaceBody.VIRIDIA.surface())).count(),
                 planetaryOres ? 8L : 0L, "Viridia veins");
         // Every chunk in every dimension searches as far as the largest vein. The leyline must not widen that.
         int searchSize = com.gregtechceu.gtceu.common.data.GTOreVeins.getLargestVeinSize();
@@ -295,7 +295,7 @@ public final class SpaceProgressionTest {
                     vein.dimensionFilter().equals(Set.of(dimension)) && vein.layer().getLevels().equals(Set.of(dimension)) &&
                     path.startsWith(body.path() + "/"), "Wrong layer for " + entry.key());
             // The shared Glacio layer accepts both rocks. Each deposit selects just one of them.
-            var prefix = body == SpaceBody.BARNARDA_C ? TagPrefix.ore.value() :
+            var prefix = body == SpaceBody.VIRIDIA ? TagPrefix.ore.value() :
                     deepGlacio.contains(path) ? TagPrefix.oreDeepslate.value() : PlanetaryOres.prefix(body);
             var host = TagPrefix.ORES.get(prefix).stoneType().get();
             var target = vein.layer().getTarget();

@@ -92,7 +92,7 @@ A compact Manasteel structure with a heat hatch, buses, hatches and a Mana Input
 
 ## Leylines
 
-The **Anima Tree Leyline** in the [Ancient World](ae2.md#ancient-world) and in Alfheim has Origin Core, Star Blood and Soul Jade Crystals and Remnant Spirit Stone.
+The **Anima Tree Leyline** in the [Pelara Mirror](ae2.md#pelara-mirror) and in Alfheim has Origin Core, Star Blood and Soul Jade Crystals and Remnant Spirit Stone.
 
 **Source Energy Catalyst Crystal**
 

@@ -36,7 +36,7 @@ public final class SpaceCommand {
             var player = ctx.getSource().getPlayerOrException();
             if (SpaceBody.MOON.installed()) {
                 player.sendSystemMessage(Component.translatable("gtoceum_core.space.survey_help"));
-                if (SpaceBody.SOLAR_SURFACE.installed()) {
+                if (SpaceBody.LUMEN.installed()) {
                     player.sendSystemMessage(Component.translatable("gtoceum_core.space.hazard_help"));
                 }
             }

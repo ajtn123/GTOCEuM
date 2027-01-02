@@ -204,7 +204,7 @@ final class SpaceTravelTest {
 
     static void verifySuit(ServerLevel level) {
         var player = FakePlayerFactory.get(level, new GameProfile(UUID.randomUUID(), "Suit-Test"));
-        var solar = level.getServer().getLevel(SpaceBody.SOLAR_SURFACE.surface());
+        var solar = level.getServer().getLevel(SpaceBody.LUMEN.surface());
         // Use a survival player with the fixture's packet sink for the health check.
         var exposed = new ServerPlayer(solar.getServer(), solar, new GameProfile(UUID.randomUUID(), "Exposure-Test"),
                 net.minecraft.server.level.ClientInformation.createDefault());
@@ -229,10 +229,10 @@ final class SpaceTravelTest {
                 !SpaceHazards.protect(player, SpaceHazards.Exposure.HEAT) ||
                 SpaceHazards.protect(player, SpaceHazards.Exposure.SOLAR))
             throw new IllegalStateException("Thermal seal or solar protection");
-        for (var body : List.of(SpaceBody.SATURN_RING, SpaceBody.SOLAR_SURFACE)) {
+        for (var body : List.of(SpaceBody.SATURN_RING, SpaceBody.LUMEN)) {
             var destination = level.getServer().getLevel(body.surface());
             var risk = SpaceHazards.exposure(destination, new BlockPos(8, 200, 8));
-            boolean solarBody = body == SpaceBody.SOLAR_SURFACE;
+            boolean solarBody = body == SpaceBody.LUMEN;
             if (risk != (solarBody ? SpaceHazards.Exposure.SOLAR : SpaceHazards.Exposure.RING))
                 throw new IllegalStateException("Wrong exposure on " + body);
             var chest = solarBody ? GTItems.QUANTUM_CHESTPLATE.asStack() : GTItems.NANO_CHESTPLATE.asStack();
@@ -359,8 +359,8 @@ final class SpaceTravelTest {
                 SpaceTravel.equipment(SpaceBody.IO, List.of(SpaceTravel.drive(4))) != null &&
                 SpaceTravel.equipment(SpaceBody.SATURN_RING, List.of(high)) != null &&
                 SpaceTravel.equipment(SpaceBody.SATURN_RING, List.of(high, SpaceTravel.DEFLECTOR.get())) == null &&
-                SpaceTravel.equipment(SpaceBody.SOLAR_SURFACE, List.of(high, SpaceTravel.DEFLECTOR.get())) != null &&
-                SpaceTravel.equipment(SpaceBody.SOLAR_SURFACE, List.of(high, SpaceTravel.SHIELD.get())) == null,
+                SpaceTravel.equipment(SpaceBody.LUMEN, List.of(high, SpaceTravel.DEFLECTOR.get())) != null &&
+                SpaceTravel.equipment(SpaceBody.LUMEN, List.of(high, SpaceTravel.SHIELD.get())) == null,
                 "Higher drives and special protection");
         helper.succeed();
     }

@@ -75,7 +75,7 @@ class VeinOriginsTests(unittest.TestCase):
         tags = {
             'minecraft:stone_ore_replaceables': {'minecraft:stone', 'gtceu:marble', 'other:unregistered'},
             'gregtech_mineralogy:hosts/overworld': {'#minecraft:stone_ore_replaceables'},
-            'gregtech_mineralogy:hosts/ancient_world': {'#minecraft:stone_ore_replaceables'},
+            'gregtech_mineralogy:hosts/pelara_mirror': {'#minecraft:stone_ore_replaceables'},
             'gregtech_mineralogy:hosts/glacio': {'stellaris_far_orbits:glacio_stone', 'minecraft:deepslate'},
             'gregtech_mineralogy:hosts/moon': {'stellaris:moon_stone'},
             'gregtech_mineralogy:hosts/moon_cheese': {'stellaris:moon_stone', 'stellaris:moon_sand'},
@@ -87,8 +87,8 @@ class VeinOriginsTests(unittest.TestCase):
         self.assertEqual(hosts['moon_cheese'], {'moon_stone'})
         self.assertEqual(hosts['glacio'], {'glacio_stone', 'deepslate'})
         self.assertEqual(hosts['overworld'], {'stone', 'marble'})
-        self.assertEqual(hosts['ancient_world'], hosts['overworld'])
-        self.assertEqual(hosts['barnarda_c'], {'stone'})
+        self.assertEqual(hosts['pelara_mirror'], hosts['overworld'])
+        self.assertEqual(hosts['viridia'], {'stone'})
         self.assertEqual(hosts['alfheim'], {'living_rock'})
         with self.assertRaisesRegex(ValueError, 'host tag'):
             resolve_tag({'a': {'#b'}, 'b': {'#a'}}, 'a')
@@ -166,7 +166,7 @@ class MineralogyResourceTests(unittest.TestCase):
             names.add(path)
             counts[prefix] += 1
         self.assertEqual(len(names), 157)
-        self.assertEqual(counts, {'': 67, 'gtoceum/overworld': 2, 'gtoceum/ancient_world': 1,
+        self.assertEqual(counts, {'': 67, 'gtoceum/overworld': 2, 'gtoceum/pelara_mirror': 1,
                                   'gtoceum/alfheim': 7, 'gtoceum/stellaris': 80})
         with self.assertRaisesRegex(ValueError, 'No Mineralogy resource path'):
             mineralogy.packaged_path(self.resources / 'unknown/iron.json')
@@ -203,7 +203,7 @@ class MineralogyResourceTests(unittest.TestCase):
 
     def test_combined_planetary_pack(self):
         packs = {key.split('/')[1] for key in self.data if key.startswith('gtoceum/')}
-        self.assertEqual(packs, {'overworld', 'alfheim', 'ancient_world', 'stellaris'})
+        self.assertEqual(packs, {'overworld', 'alfheim', 'pelara_mirror', 'stellaris'})
         template = (self.resources / 'pack.mcmeta.template').read_text()
         for pack in packs:
             metadata = json.loads(template.replace('$profile', pack))['pack']
@@ -219,13 +219,13 @@ class MineralogyResourceTests(unittest.TestCase):
 
     def test_special_deposit_ids(self):
         biome_file = ROOT / ('core/src/main/resources/ae_progression/data/gtoceum_core/'
-                             'worldgen/biome/ancient_world_biome.json')
+                             'worldgen/biome/pelara_mirror_biome.json')
         biome = json.loads(biome_file.read_text())
-        for name in ('ancient_certus', 'ancient_sky_stone', 'meteorite', 'solar_surface_tartarite'):
-            ancient = name.startswith('ancient_')
-            root = ('gtoceum/ancient_world/data/' if ancient else self.space) + 'gregtech_mineralogy/'
+        for name in ('mirror_certus', 'mirror_sky_stone', 'meteorite', 'lumen_tartarite'):
+            mirror = name.startswith('mirror_')
+            root = ('gtoceum/pelara_mirror/data/' if mirror else self.space) + 'gregtech_mineralogy/'
             key = 'gregtech_mineralogy:' + name
-            if ancient:
+            if mirror:
                 self.assertTrue(any(key in step for step in biome['features']))
             else:
                 modifier = self.data[root + f'neoforge/biome_modifier/{name}.json']

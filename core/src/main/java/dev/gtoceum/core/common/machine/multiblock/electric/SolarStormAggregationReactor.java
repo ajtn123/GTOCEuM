@@ -2,7 +2,7 @@
 // Source: src/main/java/com/gtocore/common/machine/multiblock/electric/SolarStormAggregationReactor.java
 // Required Notice: Copyright GregTech Odyssey (https://github.com/GregTech-Odyssey)
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// Changes: Match the solar surface weather rule used by the pack’s AE links.
+// Changes: Match the weather rule that the pack’s AE links follow on Lumen.
 package dev.gtoceum.core.common.machine.multiblock.electric;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;

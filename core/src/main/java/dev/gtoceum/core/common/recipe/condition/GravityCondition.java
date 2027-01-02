@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // Changes:
 // - Moved from com.gtocore to dev.gtoceum.core and written for GregTech Modern 8's recipe conditions, with a codec.
-// - A configured gravity part overrides the natural orbit and solar surface rules.
+// - A configured gravity part overrides the natural rules of orbits and Lumen.
 package dev.gtoceum.core.common.recipe.condition;
 
 import dev.gtoceum.core.common.machine.multiblock.part.maintenance.ModularHatchPartMachine;

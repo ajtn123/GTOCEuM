@@ -43,7 +43,7 @@ final class Incubator {
 
         if (CoreRecipes.hasMods("stellaris_far_orbits")) {
             INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("variation_wood"))
-                    .inputItems(CoreRecipes.modItem("stellaris_far_orbits:barnarda_c_log"), 64)
+                    .inputItems(CoreRecipes.modItem("stellaris_far_orbits:viridia_log"), 64)
                     .inputItems(Blocks.CRIMSON_STEM.asItem(), 16)
                     .inputItems(TagPrefix.dust, GTMaterials.Wood, 64)
                     .inputItems(TagPrefix.dust, GTMaterials.Lapotron)
@@ -165,7 +165,7 @@ final class Incubator {
 
         if (CoreRecipes.hasMods("stellaris_far_orbits")) {
             INCUBATOR_RECIPES.recipeBuilder(CoreRecipes.id("variation_wood1"))
-                    .inputItems(CoreRecipes.modItem("stellaris_far_orbits:barnarda_c_log"), 64)
+                    .inputItems(CoreRecipes.modItem("stellaris_far_orbits:viridia_log"), 64)
                     .inputItems(Blocks.WARPED_STEM.asItem(), 16)
                     .inputItems(TagPrefix.dust, GTMaterials.Wood, 64)
                     .inputItems(TagPrefix.dust, GTMaterials.Lapotron)

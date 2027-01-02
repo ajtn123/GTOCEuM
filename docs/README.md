@@ -25,7 +25,7 @@ What GTOCEuM Core has, how to use it and where it differs from GTOCore.
 | [Power](core/power.md) | Energy over ME networks |
 | [Research](core/research.md) | Scanning, data centers and computation |
 | [Space](core/space.md) | Worlds, stations, the elevator, the Dyson sphere and the Eye of Harmony |
-| [AE2](core/ae2.md) | ME machines, terminals and the Ancient World |
+| [AE2](core/ae2.md) | ME machines, terminals and the Pelara Mirror |
 | [Portable cells](core/portable-cells.md) | Cells to carry |
 | [Magic](core/magic.md) | Mana, Source, Alfheim and resonance |
 | [Organs](core/organs.md) | A GTOCore system that is not ported |

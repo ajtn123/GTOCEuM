@@ -13,11 +13,11 @@ dimension:
     titan_orbit: Titan Orbit
     pluto: Pluto
     pluto_orbit: Pluto Orbit
-    barnarda_c: Barnarda C
-    barnarda_c_orbit: Barnarda C Orbit
+    viridia: Viridia
+    viridia_orbit: Viridia Orbit
     saturn_ring: Saturn Ring
-    solar_surface: Solar Surface
-    solar_surface_orbit: Solar Surface Orbit
+    lumen: Lumen
+    lumen_orbit: Lumen Orbit
     glacio: Glacio
     glacio_orbit: Glacio Orbit
     venus: Venus
@@ -26,15 +26,15 @@ dimension:
     mercury_orbit: Mercury Orbit
 biome:
   stellaris_far_orbits:
-    barnarda_c:
-      yosemite_lowlands: Barnarda C Yosemite Lowlands
-      warm_river: Barnarda C Warm River
-      blooming_valley: Barnarda C Blooming Valley
-      cloud_forest: Barnarda C Cloud Forest
-      orchid_swamp: Barnarda C Orchid Swamp
-      beach: Barnarda C Beach
-      lukewarm_ocean: Barnarda C Lukewarm Ocean
-      deep_lukewarm_ocean: Barnarda C Deep Lukewarm Ocean
+    viridia:
+      yosemite_lowlands: Viridia Yosemite Lowlands
+      warm_river: Viridia Warm River
+      blooming_valley: Viridia Blooming Valley
+      cloud_forest: Viridia Cloud Forest
+      orchid_swamp: Viridia Orchid Swamp
+      beach: Viridia Beach
+      lukewarm_ocean: Viridia Lukewarm Ocean
+      deep_lukewarm_ocean: Viridia Deep Lukewarm Ocean
     ceres_biome: Ceres Surface
     enceladus_biome: Enceladus Surface
     ganymede_biome: Ganymede Surface
@@ -45,8 +45,8 @@ biome:
     mercury_deltas: Mercury Deltas
     pluto_biome: Pluto Surface
     saturn_ring_biome: Saturn Ring
-    solar_surface_biome: Solar Surface
-    solar_surface_tartarite_biome: Solar Tartarite Field
+    lumen_biome: Lumen Surface
+    lumen_tartarite_biome: Lumen Tartarite Field
     titan_biome: Titan Surface
     venus_wastelands: Venus Wastelands
 itemGroup:
@@ -60,8 +60,8 @@ block:
     venus_sand: Venus Sand
     venus_sandstone: Venus Sandstone
     mercury_stone: Mercury Stone
-    barnarda_c_sapling: Barnarda C Sapling
-    barnarda_c_planks: Barnarda C Planks
+    viridia_sapling: Viridia Sapling
+    viridia_planks: Viridia Planks
 pack:
   stellaris_far_orbits:
-    barnarda_c: Barnarda C Biomes
+    viridia: Viridia Biomes

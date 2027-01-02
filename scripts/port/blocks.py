@@ -31,7 +31,7 @@ PLAIN_FACTORIES = {'Block::new', 'RotatedPillarBlock::new'}
 FILTER_TYPES = {'LAW_FILTER_CASING': 'FILTER_CASING_LAW'}
 # Capacity variants of Botania's and Ars Nouveau's containers, written by hand in core's integration.magic package
 MAGIC_STORAGE = {'LAURERIL_MANA_POOL', 'LARGE_LAURERIL_MANA_POOL', 'STANDARD_LAURERIL_JAR', 'LARGE_LAURERIL_JAR'}
-# Far Orbits supplies these blocks, their world generation, drops and block items.
+# Far Orbits supplies these blocks, their world generation, drops and block items. It calls Barnarda C Viridia.
 FAR_ORBITS = (
     'ceres_stone', 'enceladus_stone', 'ganymede_stone', 'io_stone',
     'pluto_stone', 'saturn_ring_stone', 'titan_stone', 'ceres_grunt',
@@ -49,7 +49,7 @@ CHANGES = [
     'texture paths are not repeated here.',
     "Render layers are left out: 26.1 picks a block's layer from its textures.",
     "Use Chemistry’s entries and resources for its enclosures, glass and pipe casings.",
-    "Far Orbits supplies the planetary terrain and Barnarda C tree blocks.",
+    "Far Orbits supplies the planetary terrain and Viridia's tree blocks.",
     "Glass casings are TransparentBlocks, as GregTech Modern 8's are.",
     'The Laureril mana pools and source jars are in dev.gtoceum.core.integration.magic.',
 ]

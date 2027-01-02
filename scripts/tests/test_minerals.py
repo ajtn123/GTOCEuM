@@ -114,7 +114,7 @@ class MineralCatalogTests(unittest.TestCase):
                          {'gregtech_mineralogy:cheese', 'gregtech_mineralogy:wolframite',
                           'gregtech_mineralogy:fluorite', 'gregtech_mineralogy:phosphorite'})
         self.assertEqual({key for key, ids in targets.items() if 'gregtech_mineralogy:phosphorite' in ids},
-                         {d + '/phosphate' for d in ('barnarda_c', 'mars', 'overworld', 'pluto', 'titan')})
+                         {d + '/phosphate' for d in ('viridia', 'mars', 'overworld', 'pluto', 'titan')})
         scheelite = {key for key, ids in targets.items() if 'gregtech_mineralogy:wolframite' in ids}
         self.assertEqual(scheelite, {d + '/tungsten' for d in ('ceres', 'end', 'glacio', 'mars')})
         for key in scheelite:

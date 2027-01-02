@@ -830,10 +830,10 @@ gtoceum_core:
   flotation:
     repeat: "Repeat Recipes across Threads: %s"
   galaxy:
-    barnarda: Sylven System
+    isen: Isen System
+    lumen: Lumen System
     none: Outside known star systems
-    proxima_centauri: Isen System
-    solar: Lumen System
+    sylven: Sylven System
   gui:
     program:
       follow: Follow Controller Mode
@@ -1207,7 +1207,7 @@ item:
     affix_canvas: Affix Canvas
     affix_essence: Affix Essence
     enchantment_essence: Enchantment Essence
-    barnarda_c_data_chip: Viridia Data Chip
+    viridia_data_chip: Viridia Data Chip
     cell_component_16m: 16M ME Storage Component
     cell_component_1m: 1M ME Storage Component
     cell_component_256m: 256M ME Storage Component
@@ -1261,7 +1261,7 @@ item:
     planet_data_chip: Blank Planet Data Chip
     pluto_data_chip: Noxara Data Chip
     saturn_ring_data_chip: Rings of Velis Data Chip
-    solar_surface_data_chip: Lumen Surface Data Chip
+    lumen_data_chip: Lumen Data Chip
     me_wireless_machine_configurator: ME Wireless Machine Configurator
     tesseract_target_marker: Tesseract Target Marker
     titan_data_chip: Ambrin Data Chip

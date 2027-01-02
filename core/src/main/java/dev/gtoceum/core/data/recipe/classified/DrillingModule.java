@@ -24,8 +24,8 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import static com.gregtechceu.gtceu.api.GTValues.VA;
 import static com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys.PLASMA;
 import static com.gregtechceu.gtceu.common.data.GTMaterials.*;
-import static dev.gtoceum.core.common.data.GTOMaterials.BarnardaAir;
 import static dev.gtoceum.core.common.data.GTOMaterials.UnknowWater;
+import static dev.gtoceum.core.common.data.GTOMaterials.ViridiaAir;
 import static dev.gtoceum.core.common.data.GTORecipeTypes.DRILLING_MODULE_RECIPES;
 
 final class DrillingModule {
@@ -105,7 +105,7 @@ final class DrillingModule {
         buildDrillingModule(25, 3, RefineryGas.getFluid(1000000));
         buildDrillingModule(26, 3, CoalGas.getFluid(1000000));
         buildDrillingModule(27, 3, Bromine.getFluid(1000000));
-        buildDrillingModule(28, 3, BarnardaAir.getFluid(1000000));
+        buildDrillingModule(28, 3, ViridiaAir.getFluid(1000000));
 
         // 复用电路时用不同燃料区分，保留原有配方。
         buildDrillingModule("space_fluid_oil", 13, 1, Oil.getFluid(1000000));

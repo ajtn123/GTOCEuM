@@ -22,7 +22,7 @@ RESOURCES = CORE / 'src/main/resources'
 RESOURCE = re.compile(r'data/([^/]+)/(worldgen/configured_feature|worldgen/placed_feature|'
                       r'neoforge/biome_modifier|gtceu/ore_vein)/(.+)\.json')
 FEATURES = {f'{ADDON}:{name}' for name in (
-    'ancient_certus', 'ancient_sky_stone', 'meteorite', 'solar_surface_tartarite'
+    'mirror_certus', 'mirror_sky_stone', 'meteorite', 'lumen_tartarite'
 )}
 
 

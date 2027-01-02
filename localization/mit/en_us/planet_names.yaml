@@ -213,14 +213,6 @@ planet_names:
     advancements.nether.uneasy_alliance.description: Escort a Ghast safely from the Nether to Pelara… then kill it
 
   stellaris_far_orbits:
-    biome.stellaris_far_orbits.barnarda_c.yosemite_lowlands: Viridia Yosemite Lowlands
-    biome.stellaris_far_orbits.barnarda_c.warm_river: Viridia Warm River
-    biome.stellaris_far_orbits.barnarda_c.blooming_valley: Viridia Blooming Valley
-    biome.stellaris_far_orbits.barnarda_c.cloud_forest: Viridia Cloud Forest
-    biome.stellaris_far_orbits.barnarda_c.orchid_swamp: Viridia Orchid Swamp
-    biome.stellaris_far_orbits.barnarda_c.beach: Viridia Beach
-    biome.stellaris_far_orbits.barnarda_c.lukewarm_ocean: Viridia Lukewarm Ocean
-    biome.stellaris_far_orbits.barnarda_c.deep_lukewarm_ocean: Viridia Deep Lukewarm Ocean
     biome.stellaris_far_orbits.ceres_biome: Lithen Surface
     biome.stellaris_far_orbits.enceladus_biome: Nivelle Surface
     biome.stellaris_far_orbits.ganymede_biome: Neris Surface
@@ -229,14 +221,8 @@ planet_names:
     biome.stellaris_far_orbits.mercury_deltas: Ardis Deltas
     biome.stellaris_far_orbits.pluto_biome: Noxara Surface
     biome.stellaris_far_orbits.saturn_ring_biome: Rings of Velis
-    biome.stellaris_far_orbits.solar_surface_biome: Lumen Surface
-    biome.stellaris_far_orbits.solar_surface_tartarite_biome: Lumen Tartarite Field
     biome.stellaris_far_orbits.titan_biome: Ambrin Surface
     biome.stellaris_far_orbits.venus_wastelands: Vespera Wastelands
-    block.stellaris_far_orbits.barnarda_c_leaves: Viridia Leaves
-    block.stellaris_far_orbits.barnarda_c_log: Viridia Log
-    block.stellaris_far_orbits.barnarda_c_sapling: Viridia Sapling
-    block.stellaris_far_orbits.barnarda_c_planks: Viridia Planks
     block.stellaris_far_orbits.ceres_grunt: Lithen Regolith
     block.stellaris_far_orbits.ceres_stone: Lithen Stone
     block.stellaris_far_orbits.enceladus_stone: Nivelle Stone
@@ -254,8 +240,6 @@ planet_names:
     block.stellaris_far_orbits.venus_sand: Vespera Sand
     block.stellaris_far_orbits.venus_sandstone: Vespera Sandstone
     block.stellaris_far_orbits.venus_stone: Vespera Stone
-    dimension.stellaris_far_orbits.barnarda_c: Viridia
-    dimension.stellaris_far_orbits.barnarda_c_orbit: Viridia Orbit
     dimension.stellaris_far_orbits.ceres: Lithen
     dimension.stellaris_far_orbits.ceres_orbit: Lithen Orbit
     dimension.stellaris_far_orbits.enceladus: Nivelle
@@ -269,15 +253,10 @@ planet_names:
     dimension.stellaris_far_orbits.pluto: Noxara
     dimension.stellaris_far_orbits.pluto_orbit: Noxara Orbit
     dimension.stellaris_far_orbits.saturn_ring: Rings of Velis
-    dimension.stellaris_far_orbits.solar_surface: Lumen Surface
-    dimension.stellaris_far_orbits.solar_surface_orbit: Lumen Orbit
     dimension.stellaris_far_orbits.titan: Ambrin
     dimension.stellaris_far_orbits.titan_orbit: Ambrin Orbit
     dimension.stellaris_far_orbits.venus: Vespera
     dimension.stellaris_far_orbits.venus_orbit: Vespera Orbit
-    pack.stellaris_far_orbits.barnarda_c: Viridia Biomes
-    planet.stellaris_far_orbits.barnarda_c: Viridia
-    planet.stellaris_far_orbits.barnarda_c_orbit: Viridia Orbit
     planet.stellaris_far_orbits.ceres: Lithen
     planet.stellaris_far_orbits.ceres_orbit: Lithen Orbit
     planet.stellaris_far_orbits.enceladus: Nivelle
@@ -291,15 +270,12 @@ planet_names:
     planet.stellaris_far_orbits.pluto: Noxara
     planet.stellaris_far_orbits.pluto_orbit: Noxara Orbit
     planet.stellaris_far_orbits.saturn_ring: Rings of Velis
-    planet.stellaris_far_orbits.solar_surface: Lumen Surface
-    planet.stellaris_far_orbits.solar_surface_orbit: Lumen Orbit
     planet.stellaris_far_orbits.titan: Ambrin
     planet.stellaris_far_orbits.titan_orbit: Ambrin Orbit
     planet.stellaris_far_orbits.venus: Vespera
     planet.stellaris_far_orbits.venus_orbit: Vespera Orbit
 
   gregtech_chemistry:
-    material.gregtech_chemistry.barnarda_air: Viridia Air
     material.gregtech_chemistry.jupiter_air: Orvane Air
 
   botania:

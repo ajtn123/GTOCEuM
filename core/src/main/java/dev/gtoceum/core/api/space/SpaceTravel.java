@@ -116,7 +116,7 @@ public final class SpaceTravel {
     public static @Nullable RocketModule requiredModule(SpaceBody body) {
         return switch (body) {
             case SATURN_RING -> DEFLECTOR.get();
-            case SOLAR_SURFACE -> SHIELD.get();
+            case LUMEN -> SHIELD.get();
             default -> null;
         };
     }

@@ -406,8 +406,8 @@ public final class SurvivalFlight {
                         if (mapTicks == 40) capture(mc, "map");
                         if (mapTicks == 50) press(mc, SpaceBody.SATURN_RING.translationKey());
                         if (mapTicks == 75) capture(mc, "ring");
-                        if (mapTicks == 80) press(mc, "gtoceum_core.space.map_barnarda");
-                        if (mapTicks == 90) press(mc, SpaceBody.BARNARDA_C.translationKey());
+                        if (mapTicks == 80) press(mc, "gtoceum_core.galaxy.sylven");
+                        if (mapTicks == 90) press(mc, SpaceBody.VIRIDIA.translationKey());
                         if (mapTicks == 100) map.onClose();
                         return;
                     }

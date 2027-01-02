@@ -13,11 +13,11 @@ dimension:
     titan_orbit: 土卫六轨道
     pluto: 冥王星
     pluto_orbit: 冥王星轨道
-    barnarda_c: 巴纳德C
-    barnarda_c_orbit: 巴纳德C轨道
+    viridia: 翠微星
+    viridia_orbit: 翠微星轨道
     saturn_ring: 土星环
-    solar_surface: 太阳表面
-    solar_surface_orbit: 太阳表面轨道
+    lumen: 流明
+    lumen_orbit: 流明轨道
     glacio: 霜原星
     glacio_orbit: 霜原星轨道
     venus: 金星
@@ -26,15 +26,15 @@ dimension:
     mercury_orbit: 水星轨道
 biome:
   stellaris_far_orbits:
-    barnarda_c:
-      yosemite_lowlands: 巴纳德C约塞米蒂低地
-      warm_river: 巴纳德C暖水河
-      blooming_valley: 巴纳德C繁盛峡谷
-      cloud_forest: 巴纳德C云白森林
-      orchid_swamp: 巴纳德C兰花沼泽
-      beach: 巴纳德C沙滩
-      lukewarm_ocean: 巴纳德C温水海洋
-      deep_lukewarm_ocean: 巴纳德C温水深海
+    viridia:
+      yosemite_lowlands: 翠微星约塞米蒂低地
+      warm_river: 翠微星暖水河
+      blooming_valley: 翠微星繁盛峡谷
+      cloud_forest: 翠微星云白森林
+      orchid_swamp: 翠微星兰花沼泽
+      beach: 翠微星沙滩
+      lukewarm_ocean: 翠微星温水海洋
+      deep_lukewarm_ocean: 翠微星温水深海
     ceres_biome: 谷神星地表
     enceladus_biome: 土卫二地表
     ganymede_biome: 木卫三地表
@@ -45,8 +45,8 @@ biome:
     mercury_deltas: 水星三角洲
     pluto_biome: 冥王星地表
     saturn_ring_biome: 土星环
-    solar_surface_biome: 太阳表面
-    solar_surface_tartarite_biome: 太阳溶火之石原
+    lumen_biome: 流明表面
+    lumen_tartarite_biome: 流明溶火之石原
     titan_biome: 土卫六地表
     venus_wastelands: 金星荒原
 itemGroup:
@@ -60,8 +60,8 @@ block:
     venus_sand: 金星沙
     venus_sandstone: 金星砂岩
     mercury_stone: 水星岩石
-    barnarda_c_sapling: 巴纳德C树苗
-    barnarda_c_planks: 巴纳德C木板
+    viridia_sapling: 翠微木树苗
+    viridia_planks: 翠微木板
 pack:
   stellaris_far_orbits:
-    barnarda_c: 巴纳德C群系
+    viridia: 翠微星群系

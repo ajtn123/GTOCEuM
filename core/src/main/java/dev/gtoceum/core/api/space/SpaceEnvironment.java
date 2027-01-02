@@ -20,12 +20,12 @@ public final class SpaceEnvironment {
     }
 
     public static boolean satisfiesGravity(ResourceKey<Level> dimension, boolean zero) {
-        return zero ? SpaceBody.isOrbit(dimension) : dimension == SpaceBody.SOLAR_SURFACE.surface();
+        return zero ? SpaceBody.isOrbit(dimension) : dimension == SpaceBody.LUMEN.surface();
     }
 
-    /** Solar Surface has no skylight. Use the saved storm flag, which also responds immediately to /weather. */
+    /** Lumen has no skylight. Use the saved storm flag, which also responds immediately to /weather. */
     public static boolean solarStorm(Level level) {
-        return level instanceof ServerLevel server && level.dimension() == SpaceBody.SOLAR_SURFACE.surface()
+        return level instanceof ServerLevel server && level.dimension() == SpaceBody.LUMEN.surface()
                 && server.getWeatherData().isRaining();
     }
 

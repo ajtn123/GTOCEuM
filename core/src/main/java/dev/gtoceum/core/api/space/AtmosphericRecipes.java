@@ -62,7 +62,7 @@ public final class AtmosphericRecipes {
             case AIR -> (entry.liquid() ? GTMaterials.LiquidAir : GTMaterials.Air).getFluid();
             case NETHER_AIR -> (entry.liquid() ? GTMaterials.LiquidNetherAir : GTMaterials.NetherAir).getFluid();
             case ENDER_AIR -> (entry.liquid() ? GTMaterials.LiquidEnderAir : GTMaterials.EnderAir).getFluid();
-            case BARNARDA -> GTOMaterials.BarnardaAir.getFluid();
+            case VIRIDIA -> GTOMaterials.ViridiaAir.getFluid();
             case JUPITER -> GTOMaterials.JupiterAir.getFluid(entry.liquid() ? LIQUID : GAS);
             case GLACIO -> GTOMaterials.GlacioAir.getFluid(entry.liquid() ? LIQUID : GAS);
         };

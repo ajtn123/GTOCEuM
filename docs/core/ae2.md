@@ -1,8 +1,8 @@
 # AE2 in core
 
-Core adds GTOCore's AE2 progression, machines and the Ancient World on top of the [AE2 fork](../forks/applied-energistics-2.md). Its machines are in core's creative tab. [AE2 add-ons](../pack/ae-addons.md) covers ExtendedAE, the wireless terminals and ME Requester, and [portable cells](portable-cells.md) the personal storage. Tests: `ae_*`, `gto_craft_hatch`, `gto_molecular_factory`, `gto_me_vault`, `gto_me_connector`.
+Core adds GTOCore's AE2 progression, machines and the Pelara Mirror on top of the [AE2 fork](../forks/applied-energistics-2.md). Its machines are in core's creative tab. [AE2 add-ons](../pack/ae-addons.md) covers ExtendedAE, the wireless terminals and ME Requester, and [portable cells](portable-cells.md) the personal storage. Tests: `ae_*`, `gto_craft_hatch`, `gto_molecular_factory`, `gto_me_vault`, `gto_me_connector`.
 
-## Ancient World
+## Pelara Mirror
 
 Craft the Ancient Reactor Core from a block of Pulsating Alloy, steel plates in the corners and gold plates on the sides. On Pelara, put it in the middle of a flat 3×3 with diamond blocks in the corners and steel blocks on the sides, and use it with an empty hand. The Return Anchor on the other side leads back above the reactor, or to a safe place if it is gone.
 
@@ -10,16 +10,16 @@ Craft the Ancient Reactor Core from a block of Pulsating Alloy, steel plates in 
 
 As in GTO, AE2's meteorites do not appear on Pelara. The [Ars Meteorites ritual](../forks/ars-meteorites.md) calls them. The data is in [`ae_progression`](../../core/src/main/resources/ae_progression) and only loads with the AE2 fork.
 
-Core uses vanilla Overworld terrain with one biome and puts a return block on the surface at the same X and Z. Core supplies the dimension and native AE2 blocks to [Mineralogy](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/gto/AncientDeposit.java), which registers and places both features. Each chunk has a 1 in 2 chance of a Certus attempt and a 1 in 4 chance of a Sky Stone attempt. Each selected position in the Certus deposit has a 1 in 12 chance to hold Suspicious Sky Stone. GTOCore's original dimension generator is private and its ruins are not ported.
+Core uses vanilla Overworld terrain with one biome and puts a return block on the surface at the same X and Z. Core supplies the dimension and native AE2 blocks to [Mineralogy](../../mods/gregtech-mineralogy/src/main/java/cc/aoii/mineralogy/gto/MirrorDeposit.java), which registers and places both features. Each chunk has a 1 in 2 chance of a Certus attempt and a 1 in 4 chance of a Sky Stone attempt. Each selected position in the Certus deposit has a 1 in 12 chance to hold Suspicious Sky Stone. GTOCore's original dimension generator is private and its ruins are not ported.
 
 ### Growing Certus Quartz
 
 | Location | Attempt rate | Damaged | Chipped | Flawed | Flawless |
 | --- | --- | ---: | ---: | ---: | ---: |
-| [Ancient World](../../mods/gregtech-mineralogy/src/main/resources/deposits/ancient_certus/configured.json) | 1 in 4 successful deposits | 70% | 25% | 5% | 0% |
+| [Pelara Mirror](../../mods/gregtech-mineralogy/src/main/resources/deposits/mirror_certus/configured.json) | 1 in 4 successful deposits | 70% | 25% | 5% | 0% |
 | [Noxara](../../mods/gregtech-mineralogy/src/main/resources/veins/pluto/violet.json) | 1 in 3 opened violet vugs | 20% | 59% | 20% | 1% |
 
-Each successful attempt places at most one budding block. In the Ancient World it needs an exposed Certus face with two air blocks in front. On Noxara it occupies a cell at the edge of the cavity. AE2 handles bud growth and wear. Flawless blocks keep growing crystals indefinitely. The Nether retains its bed of Certus and Barite.
+Each successful attempt places at most one budding block. In the Pelara Mirror it needs an exposed Certus face with two air blocks in front. On Noxara it occupies a cell at the edge of the cavity. AE2 handles bud growth and wear. Flawless blocks keep growing crystals indefinitely. The Nether retains its bed of Certus and Barite.
 
 ## Materials
 
@@ -106,7 +106,7 @@ Disk Box and access hatch draw 96 AE/t.
 - **ME Wireless Connection Machine:** a real cable between two of them, see [utilities](machines.md#utilities).
 - **Advanced Tesseract:** a Target Marker remembers up to 20 block faces. Put it into the Tesseract and connect a provider or pipe. Unloaded targets are skipped.
 - **Wireless Access Control:** only the owner may use the network. Sneak-use shares it with their scoreboard team. All controllers must agree.
-- **Solar storms:** while it rains on the server, links between Lumen Surface and other places pause. Local ones go on.
+- **Solar storms:** while it rains on the server, links between Lumen and other places pause. Local ones go on.
 
 ## Quest detector
 

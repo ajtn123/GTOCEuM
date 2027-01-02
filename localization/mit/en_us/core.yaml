@@ -3,7 +3,7 @@
 
 dimension:
   gtoceum_core:
-    ancient_world: Ancient World
+    pelara_mirror: Pelara Mirror
   masterfulbotany:
     alfheim: Alfheim
   stellaris:
@@ -726,7 +726,7 @@ gtoceum_core:
     map_research_pending: ○ %s
     map_ring: Sealed suit and charged Nano-Fiber or Quark-Matter Suit Chestplate (25.6 EU/t)
     map_seal: Carry a sealed suit and oxygen.
-    map_solar_suit: Sealed suit and charged Quark-Matter Suit Chestplate (102.4 EU/t)
+    map_lumen_suit: Sealed suit and charged Quark-Matter Suit Chestplate (102.4 EU/t)
     map_survey: "Survey: circuit %s · Tier %s drive"
     map_team: "Team Surveys: %s/%s"
     module: "Requires: %s"

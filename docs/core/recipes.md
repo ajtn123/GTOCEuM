@@ -126,7 +126,7 @@ A recipe is `gtoceum_core:<type>/<name>`. GTOCore's recipes shared GregTech's na
 - **Rules** are fixed. `GTORules` only has those that recipes read, at GTOCore's normal preset.
 - **Chances** have no boost per voltage tier, because GregTech Modern 8 has none.
 - **Catalysts:** a recipe takes one catalyst item, which a bus uses up. The catalyst hatch only holds catalysts and wears them by one point per run, whatever the parallel. The ME catalyst pattern buffer supplies shared inputs that are not used up.
-- **Gases:** large gas collectors need the record of the exact dimension. The World Data Scanner records the vanilla dimensions on the spot. Planetary gases use the dimensions of Stellaris and Far Orbits, and Damascus steel the Ancient World. The Otherside is not available.
+- **Gases:** large gas collectors need the record of the exact dimension. The World Data Scanner records the vanilla dimensions on the spot. Planetary gases use the dimensions of Stellaris and Far Orbits, and Damascus steel the Pelara Mirror. The Otherside is not available.
 - **Pelara scrubbing** uses circuit 7. In the extractor, circuit 1 gives liquid sunshine from glowstone or a sapling from rubber leaves, and circuit 2 raw rubber from 16 leaves. Circuit 1 also selects light concrete cobblestone and the H8N4C2O4 rocket fuel mixture.
 - **Slots:** the brick furnace has one more for its circuit, and the centrifuge a seventh output for depleted breeder rods.
 - **Blocks:** the pack uses GregTech's steel blocks, and farmland where a recipe needs Farmer's Delight's rich soil. The Rarity Forge needs blocks of two magic mods.

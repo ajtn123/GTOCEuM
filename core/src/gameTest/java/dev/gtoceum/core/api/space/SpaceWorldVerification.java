@@ -389,10 +389,10 @@ public final class SpaceWorldVerification {
     }
 
     private static String ore(ServerLevel level, SpaceBody body, int x, int z) {
-        var solarOre = body == SpaceBody.SOLAR_SURFACE ?
+        var solarOre = body == SpaceBody.LUMEN ?
                 ChemicalHelper.getBlockOrThrow(TagPrefix.ore, GTOMaterials.Tartarite) : null;
         return ore(level, x, z, ore -> solarOre != null ? ore == solarOre :
-                body == SpaceBody.BARNARDA_C ? ore.tagPrefix == TagPrefix.ore.get() :
+                body == SpaceBody.VIRIDIA ? ore.tagPrefix == TagPrefix.ore.get() :
                 ore.tagPrefix == PlanetaryOres.prefix(body) ||
                 body == SpaceBody.GLACIO && ore.tagPrefix == TagPrefix.oreDeepslate.get());
     }

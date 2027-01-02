@@ -30,8 +30,10 @@ The scripts write English and Simplified Chinese. To add another language to Cor
 
 ### Planet names
 
-Use the [star chart](../docs/core/space.md#star-chart) for player-facing names. Keep the original IDs in
-commands, dimension data, resource paths and translation keys. The forked mods keep their standalone names.
+Use the [star chart](../docs/core/space.md#star-chart) for player-facing names. Lumen, Viridia, the Pelara
+Mirror and the star systems have the same names in IDs and in the mods that add them. Keep the original IDs of
+the other worlds in commands, dimension data, resource paths and translation keys. The forked mods keep their
+standalone names for those.
 
 In `planet_names.yaml`, put each key under the namespace of the language file that supplies it.
 Several mods supply `dimension.minecraft.overworld`. Give every copy the same text because Minecraft
