@@ -517,7 +517,7 @@ public final class MultiBlockD {
             .fromSourceTooltips("GregTech: New Horizons")
             .recipeTypes(GTORecipeTypes.NEUTRON_ACTIVATOR_RECIPES)
             .block(GTBlocks.CASING_STAINLESS_CLEAN)
-            .structure(definition -> {
+            .structure((MultiblockMachineDefinition definition) -> {
                 var symbols = Symbols.create()
                         .where('G', controller(definition))
                         .wherePart('A', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get())
@@ -597,7 +597,7 @@ public final class MultiBlockD {
             .laserTooltips()
             .assemblyLine()
             .block(GTBlocks.CASING_STEEL_SOLID)
-            .structure(definition -> {
+            .structure((MultiblockMachineDefinition definition) -> {
                 var symbols = Symbols.create()
                         .where('S', controller(definition))
                         .wherePart('F', blocks(GTBlocks.CASING_STEEL_SOLID.get())
@@ -697,7 +697,7 @@ public final class MultiBlockD {
                     .tips(Tips.stat(StatKind.ENERGY_CAPACITY, FusionReactorMachine.calculateEnergyStorageFactor(tier, 16)))
                     .perfectOCTooltips()
                     .block(() -> (tier == GTValues.UHV ? GTOBlocks.FUSION_CASING_MK4 : GTOBlocks.FUSION_CASING_MK5).get())
-                    .structure(definition -> {
+                    .structure((MultiblockMachineDefinition definition) -> {
                         var casing = blocks((tier == GTValues.UHV ? GTOBlocks.FUSION_CASING_MK4 : GTOBlocks.FUSION_CASING_MK5).get());
                         return Structure.root(Piece.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.FRONT)
                                 .aisle("###############", "######OGO######", "###############")
@@ -750,7 +750,7 @@ public final class MultiBlockD {
             .moduleTooltips(THREAD_HATCH, OVERCLOCK_HATCH)
             .laserTooltips()
             .block(() -> GTBlocks.FUSION_CASING.get())
-            .structure(definition -> {
+            .structure((MultiblockMachineDefinition definition) -> {
                 var casing = blocks(GTBlocks.FUSION_CASING.get());
                 return Structure.root(MultiBlockFileReader.piece("kuangbiao1")
                         .port('M', AdvancedFusionReactorMachine.HIGH_ENERGY_OUT, RelativeDirection.BACK)

@@ -1194,7 +1194,7 @@ public final class MultiBlockA {
             .tips(GTOMachineTooltips.LeapForwardOneBlastFurnaceTooltips)
             .recipeTypes(GTRecipeTypes.PRIMITIVE_BLAST_FURNACE_RECIPES)
             .block(GTBlocks.CASING_PRIMITIVE_BRICKS)
-            .structure(definition -> {
+            .structure((MultiblockMachineDefinition definition) -> {
                 var base = Piece.start(BACK, RIGHT, UP)
                         .aisle("     AAAAA     ", "  DDDDDDDDDDD  ", " DDDDDDDDDDDDD ", " DDDDDDDDDDDDD ", " DDDDDDDDDDDDD ", "ADDDDDDDDDDDDDA", "ADDDDDDDDDDDDDA", "ADDDDDDDDDDDDDA", "ADDDDDDDDDDDDDA", "ADDDDDDDDDDDDDA", " DDDDDDDDDDDDD ", " DDDDDDDDDDDDD ", " DDDDDDDDDDDDD ", "  DDDDDDDDDDD  ", "     AAAAA     ")
                         .aisle("     AAAAA     ", "    DEEEEED    ", "   DEJJJJJED   ", "  DEJJJJJJJED  ", " DEJJJJJJJJJED ", "AEJJJJJJJJJJJEA", "AEJJJJJJJJJJJEA", "GEJJJJJJJJJJJEA", "AEJJJJJJJJJJJEA", "AEJJJJJJJJJJJEA", " DEJJJJJJJJJED ", "  DEJJJJJJJED  ", "   DEJJJJJED   ", "    DEEEEED    ", "     AAAAA     ")

@@ -108,7 +108,7 @@ public final class SpaceInfrastructure {
         if (smelting) builder.tips(Tips.bonus(Component.translatable("gtceu.machine.electric_blast_furnace.tooltip.2")));
         return builder
                 .nonYAxisRotation().recipeTypes(types).block(GTOBlocks.SPACE_STATION_CONTROL_CASING)
-                .structure(definition -> {
+                .structure((MultiblockMachineDefinition definition) -> {
                     var shell = blocks(GTOBlocks.SPACE_STATION_CONTROL_CASING.get())
                             .or(abilities(IMPORT_ITEMS).setExactLimit(1))
                             .or(abilities(EXPORT_ITEMS).setExactLimit(1))

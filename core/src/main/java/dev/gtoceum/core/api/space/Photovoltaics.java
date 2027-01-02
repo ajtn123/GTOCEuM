@@ -69,7 +69,7 @@ public final class Photovoltaics {
                     .tips(orbital ? GTOMachineStories.PhotovoltaicSailTooltips(model) : GTOMachineStories.PhotovoltaicPlantTooltips(model))
                     .tips(orbital ? GTOMachineTooltips.PhotovoltaicSailTooltips : GTOMachineTooltips.PhotovoltaicPlantTooltips)
                     .generator().noRecipeModifier().recipeTypes(GTRecipeTypes.DUMMY_RECIPES).block(casing)
-                    .structure(def -> {
+                    .structure((MultiblockMachineDefinition def) -> {
                         var shell = blocks(casing.get()).or(abilities(OUTPUT_ENERGY).setExactLimit(1));
                         if (BOTANIA) shell = shell.or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(1, 1));
                         if (orbital) shell = shell.or(abilities(IMPORT_FLUIDS).setExactLimit(1));

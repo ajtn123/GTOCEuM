@@ -83,7 +83,7 @@ public final class TierCasings {
     }
 
     private static synchronized Reference2IntOpenHashMap<Block> blockTiers(String key) {
-        return BLOCK_TIERS.computeIfAbsent(key, k -> {
+        return BLOCK_TIERS.computeIfAbsent(key, (String k) -> {
             var result = new Reference2IntOpenHashMap<Block>();
             for (var entry : MAPS.get(k).int2ObjectEntrySet()) {
                 result.put((Block) entry.getValue().get(), entry.getIntKey());

@@ -392,7 +392,7 @@ public final class MultiBlockG {
             .tips(GTOMachineTooltips.DrawingTowerTooltips)
             .recipeTypes(GTORecipeTypes.DRAWING_RECIPES)
             .block(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST)
-            .structure(definition -> {
+            .structure((MultiblockMachineDefinition definition) -> {
                 var symbols = Symbols.create()
                         .where('A', blocks(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get()))
                         .where('M', abilities(IMPORT_ITEMS).setExactLimit(1))

@@ -721,6 +721,9 @@ def single_machines(text):
 
 # GTOCore's calls: (pattern, replacement, imported class)
 CALLS = [
+    # While inferring a block lambda javac 25 tries the deprecated controller(MultiPredicate) overload.
+    (r'\.structure\(definition -> \{', '.structure((MultiblockMachineDefinition definition) -> {',
+     'com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition'),
     (r'\bGTMachineModify::tinydustFromDustOutput\b', 'MufflerRecovery::tinyDust',
      'dev.gtoceum.core.api.machine.multiblock.MufflerRecovery'),
     # The cracker needs GTO's discount cap for extended coils. Modern supplies the oven's modifier.
